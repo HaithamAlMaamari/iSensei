@@ -1,0 +1,166 @@
+// Settings screen logic: plain functions over what the sidecar reports, tested in
+// settings.test.ts. Mirrors the sidecar's `models.config` and `keys.status`.
+
+export interface ProviderInfo {
+  kind: "openai" | "anthropic" | "gemini";
+  base_url: string | null;
+  key: string | null;
+  local: boolean;
+}
+
+export interface RoleInfo {
+  provider: string;
+  model: string;
+  effort: Effort | null;
+}
+
+export interface ModelsInfo {
+  source: string;
+  local_only: boolean;
+  providers: Record<string, ProviderInfo>;
+  roles: Record<string, RoleInfo>;
+}
+
+export type KeysStatus = Record<string, boolean>;
+
+export const EFFORTS = ["low", "medium", "high", "xhigh", "max"] as const;
+export type Effort = (typeof EFFORTS)[number];
+
+/** Roles in the order the screen shows them. */
+export const ROLE_ORDER = ["picker", "checker", "grounder"] as const;
+
+/** Keys in the order the screen shows them; any others follow by name. */
+export const KEY_ORDER = ["anthropic", "gemini", "openai", "hcompany"];
+
+/** Company and product names are the same in every language. */
+const PROVIDER_NAMES: Record<string, string> = {
+  anthropic: "Anthropic (Claude)",
+  gemini: "Google (Gemini)",
+  openai: "OpenAI",
+  hcompany: "H Company (Holo)",
+  ollama: "Ollama",
+  lmstudio: "LM Studio",
+};
+
+export function providerName(id: string): string {
+  return PROVIDER_NAMES[id] ?? id;
+}
+
+/** String key for a role's name. */
+export function roleKey(role: string): string | null {
+  switch (role) {
+    case "picker":
+      return "settings.rolePicker";
+    case "checker":
+      return "settings.roleChecker";
+    case "grounder":
+      return "settings.roleGrounder";
+    default:
+      return null;
+  }
+}
+
+export function effortKey(effort: Effort): string {
+  return `settings.effort${effort[0].toUpperCase()}${effort.slice(1)}`;
+}
+
+/** Roles shown on screen: the known ones first, then any others in the file. */
+export function orderedRoles(models: ModelsInfo): string[] {
+  const known = ROLE_ORDER.filter((r) => r in models.roles);
+  const rest = Object.keys(models.roles)
+    .filter((r) => !(ROLE_ORDER as readonly string[]).includes(r))
+    .sort();
+  return [...known, ...rest];
+}
+
+/** Key names to show: every key a configured provider uses, in a stable order. */
+export function orderedKeys(keys: KeysStatus): string[] {
+  const names = Object.keys(keys);
+  const known = KEY_ORDER.filter((k) => names.includes(k));
+  const rest = names.filter((k) => !KEY_ORDER.includes(k)).sort();
+  return [...known, ...rest];
+}
+
+/** Which roles use a key now (through their provider). */
+export function rolesUsingKey(models: ModelsInfo, key: string): string[] {
+  return orderedRoles(models).filter(
+    (r) => models.providers[models.roles[r].provider]?.key === key,
+  );
+}
+
+/** Roles whose provider needs a key that is not stored. */
+export function rolesMissingKey(
+  models: ModelsInfo,
+  keys: KeysStatus,
+): string[] {
+  return orderedRoles(models).filter((r) => {
+    const key = models.providers[models.roles[r].provider]?.key;
+    return key != null && keys[key] !== true;
+  });
+}
+
+/** True when the picker can run: without it iSensei can't answer at all. */
+export function pickerReady(models: ModelsInfo, keys: KeysStatus): boolean {
+  return (
+    "picker" in models.roles &&
+    !rolesMissingKey(models, keys).includes("picker")
+  );
+}
+
+/** The roles that changed, in the shape `models.save` takes. */
+export function roleChanges(
+  saved: ModelsInfo,
+  edited: Record<string, RoleInfo>,
+): Record<string, { provider: string; model: string; effort: Effort | "" }> {
+  const out: Record<
+    string,
+    { provider: string; model: string; effort: Effort | "" }
+  > = {};
+  for (const [role, e] of Object.entries(edited)) {
+    const s = saved.roles[role];
+    const model = e.model.trim();
+    if (
+      !s ||
+      s.provider !== e.provider ||
+      s.model !== model ||
+      (s.effort ?? null) !== (e.effort ?? null)
+    ) {
+      out[role] = { provider: e.provider, model, effort: e.effort ?? "" };
+    }
+  }
+  return out;
+}
+
+/** Thinking effort applies to Anthropic and OpenAI models, not Gemini. */
+export function supportsEffort(p: ProviderInfo | undefined): boolean {
+  return p !== undefined && p.kind !== "gemini";
+}
+
+const CHECK_ERRORS: Record<string, string> = {
+  no_key: "settings.errNoKey",
+  auth: "settings.errAuth",
+  no_credit: "settings.errNoCredit",
+  rate_limit: "settings.errRateLimit",
+  timeout: "settings.errTimeout",
+  unavailable: "settings.errUnavailable",
+  config: "settings.errConfig",
+  local_only: "settings.errLocalOnly",
+  bad_request: "settings.errBadRequest",
+};
+
+/** Wording for a failed test or save, from the sidecar's error code. */
+export function errorKey(code: string | undefined): string {
+  return (code && CHECK_ERRORS[code]) || "settings.errFailed";
+}
+
+/** Every string key this file can produce, for the test that checks they exist. */
+export const ALL_KEYS: string[] = [
+  ...ROLE_ORDER.map((r) => roleKey(r) as string),
+  ...EFFORTS.map(effortKey),
+  ...Object.values(CHECK_ERRORS),
+  "settings.errFailed",
+];
+
+/** The admin PowerShell command that installs the Arabic OCR pack. */
+export const ARABIC_OCR_COMMAND =
+  'Add-WindowsCapability -Online -Name "Language.OCR~~~ar-SA~0.0.1.0"';

@@ -6,6 +6,7 @@
 //! - [`privacy`]: hide secrets before anything leaves the machine (WP7)
 //! - [`sidecar`]: start the Python sidecar and talk to it over stdio JSON-RPC (WP3)
 //! - [`ask`]: the question-to-pointer loop that ties them together (WP5)
+//! - [`settings`]: API keys, model roles and the first-run checks (WP9)
 //!
 //! Rule for every module: iSensei points and explains. It never clicks or types for the user.
 
@@ -13,6 +14,7 @@ pub mod ask;
 pub mod overlay;
 pub mod privacy;
 pub mod see;
+pub mod settings;
 pub mod sidecar;
 
 use serde::Serialize;
@@ -60,7 +62,27 @@ pub fn run() {
             see::see_snapshot,
             ask::commands::ask_question,
             ask::commands::cancel_question,
+            settings::commands::settings_models,
+            settings::commands::settings_keys,
+            settings::commands::settings_set_key,
+            settings::commands::settings_delete_key,
+            settings::commands::settings_save_models,
+            settings::commands::settings_check_role,
+            settings::commands::system_check,
+            settings::commands::open_language_settings,
+            settings::commands::open_settings,
+            settings::commands::quit_app,
         ])
+        // Closing the main window hides it; the hotkey and question box keep
+        // working, and "Quit" in the main window ends the app.
+        .on_window_event(|window, event| {
+            if window.label() == settings::MAIN_LABEL
+                && let tauri::WindowEvent::CloseRequested { api, .. } = event
+            {
+                api.prevent_close();
+                window.hide().ok();
+            }
+        })
         .run(tauri::generate_context!())
         .expect("error while running iSensei");
 }
