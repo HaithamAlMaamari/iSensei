@@ -98,7 +98,7 @@ kind = "task"
 [[items]]
 id = "calc.main.ar.016"
 q = "كيف أدمج هذه الخلايا في خلية واحدة؟"
-targets = ["merge_center", "menu_format"]
+targets = ["merge_cells", "merge_center", "menu_format"]
 kind = "task"
 
 [[items]]

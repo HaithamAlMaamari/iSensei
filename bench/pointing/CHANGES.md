@@ -153,3 +153,25 @@ search box. Both reworded, in both languages, to ask for the help page.
 
 "أحتاج مساعدة في هذه النافذة" (I need help with this window, `fc_numbers.*.004`)
 asks about the window itself, so the Help button is its one answer; unchanged.
+
+## 2026-12-11: stage-1 rerun review
+
+**Merge Cells toolbar button (twin control missed).** The Formatting toolbar has a
+plain Merge Cells button (ادمج الخلايا) next to Merge and Center. It merges the
+selected cells into one in one click, so it is right for "merge these cells". The
+twin check in the earlier entry missed it because the key had no target for it.
+New target `merge_cells`, added to `calc.main.*.016` and `calc.sidebar_props.*.012`.
+It is greyed on the captures (one cell selected), which by the greyed-control rule
+leaves it the answer. Not added to "center the text" (`main.*.012`): merging does
+not center.
+
+**Zoom factor in the status bar.** The `zoom` target always meant the slider, the
+zoom buttons or the zoom factor, but the status bar is read by OCR only, and OCR
+reads "100%" as "10096", so the target never matched. The zoom factor is LibreOffice's
+zoom control (double-click opens Zoom and View Layout, right-click lists zoom
+levels), so pointing at it is right; the key now matches its OCR text. The slider's
+OCR text is garbled beyond matching and stays unmatched. On the Arabic capture OCR
+did not read the zoom factor at all, so there the View menu remains the only answer.
+
+**Not changed.** "ترجم هذه الخلية لليابانية" pointed at Tools: Calc 26.8 has no
+translate feature in Tools, so that wrong point stands.
