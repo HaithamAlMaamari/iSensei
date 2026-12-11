@@ -37,3 +37,6 @@ debug-captures/
 .DS_Store
 Thumbs.db
 *.sw?
+
+# Packaged sidecar copied in by scripts/build-installer.ps1
+src-tauri/binaries/

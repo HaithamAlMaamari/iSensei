@@ -1,41 +1,546 @@
-import React from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import ReactDOM from "react-dom/client";
+import { invoke } from "@tauri-apps/api/core";
+import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
 import { APP_NAME, LANGUAGES } from "../../lib/app";
 import { initI18n, isLanguage, useLanguage } from "../../i18n";
 import { loadFonts } from "../../i18n/fonts";
+import {
+  ARABIC_OCR_COMMAND,
+  EFFORTS,
+  effortKey,
+  errorKey,
+  orderedKeys,
+  orderedRoles,
+  pickerReady,
+  providerName,
+  roleChanges,
+  roleKey,
+  rolesUsingKey,
+  supportsEffort,
+  type Effort,
+  type KeysStatus,
+  type ModelsInfo,
+  type RoleInfo,
+} from "./settings";
+import "./main.css";
 
 initI18n();
 loadFonts();
 
-// Main window placeholder. Settings (keys, model) arrive in WP9; the language
-// choice is here already and applies to every window.
+// Main window (WP9): language, first-run checks and settings (API keys, models).
+// Shown at start; closing it only hides it. The question box opens it at the
+// keys or models section when a key is missing or a model refuses.
+
+interface SystemCheck {
+  platform: string;
+  ocrLanguages: string[];
+  arabicOcr: boolean;
+  englishOcr: boolean;
+  canOpenLanguageSettings: boolean;
+}
+
+interface AppInfo {
+  name: string;
+  version: string;
+}
+
+interface CmdError {
+  code?: string;
+  message?: string;
+}
+
+type Note = { key: string; tone: "ok" | "error" } | null;
+
 function MainWindow() {
   const { t, lang, dir, setLanguage } = useLanguage();
+  const [info, setInfo] = useState<AppInfo | null>(null);
+  const [check, setCheck] = useState<SystemCheck | null>(null);
+  const [models, setModels] = useState<ModelsInfo | null>(null);
+  const [keys, setKeys] = useState<KeysStatus | null>(null);
+  const [down, setDown] = useState(false);
+
+  const loadSettings = useCallback(
+    () =>
+      Promise.all([
+        invoke<ModelsInfo>("settings_models"),
+        invoke<KeysStatus>("settings_keys"),
+      ]).then(
+        ([m, k]) => {
+          setModels(m);
+          setKeys(k);
+          setDown(false);
+        },
+        () => setDown(true),
+      ),
+    [],
+  );
+
+  const runCheck = useCallback(() => {
+    invoke<SystemCheck>("system_check").then(setCheck, () => setCheck(null));
+  }, []);
+
+  useEffect(() => {
+    invoke<AppInfo>("get_app_info").then(setInfo, () => {});
+    invoke<SystemCheck>("system_check").then(setCheck, () => setCheck(null));
+    void loadSettings();
+    const un = getCurrentWebviewWindow().listen<string>(
+      "isensei://open-settings",
+      ({ payload }) => {
+        void loadSettings();
+        document
+          .getElementById(`section-${payload}`)
+          ?.scrollIntoView({ block: "start" });
+      },
+    );
+    return () => {
+      un.then((f) => f());
+    };
+  }, [loadSettings]);
+
   return (
-    <main
-      lang={lang}
-      dir={dir}
-      style={{ font: "15px/1.5 var(--isensei-font)", padding: "2rem" }}
-    >
-      <h1>{APP_NAME}</h1>
-      <p>{t("main.tagline")}</p>
-      <p>{t("main.skeleton")}</p>
-      <label>
-        {t("language.label")}{" "}
-        <select
-          value={lang}
-          onChange={(e) =>
-            isLanguage(e.target.value) && setLanguage(e.target.value)
-          }
-        >
-          {LANGUAGES.map((l) => (
-            <option key={l} value={l} lang={l}>
-              {t("language.name", { lng: l })}
-            </option>
-          ))}
-        </select>
-      </label>
+    <main className="main" lang={lang} dir={dir}>
+      <header className="row">
+        <div className="grow">
+          <h1>{APP_NAME}</h1>
+          <p className="muted">{t("main.tagline")}</p>
+        </div>
+        <label>
+          {t("language.label")}{" "}
+          <select
+            value={lang}
+            onChange={(e) =>
+              isLanguage(e.target.value) && setLanguage(e.target.value)
+            }
+          >
+            {LANGUAGES.map((l) => (
+              <option key={l} value={l} lang={l}>
+                {t("language.name", { lng: l })}
+              </option>
+            ))}
+          </select>
+        </label>
+      </header>
+
+      <SetupChecks
+        check={check}
+        models={models}
+        keys={keys}
+        onRecheck={runCheck}
+      />
+
+      {down && (
+        <p className="note" data-tone="error" role="alert">
+          {t("settings.sidecarDown")}
+        </p>
+      )}
+      {models && keys && (
+        <>
+          <KeysSection models={models} keys={keys} onChange={setKeys} />
+          {/* Keyed by what was loaded, so a reload resets unsaved edits. */}
+          <ModelsSection
+            key={JSON.stringify(models)}
+            models={models}
+            onSaved={setModels}
+          />
+        </>
+      )}
+
+      <footer className="row muted">
+        <span className="grow">
+          {info && t("main.version", { version: info.version })} ·{" "}
+          {t("main.closeHint")}
+        </span>
+        <button type="button" onClick={() => void invoke("quit_app")}>
+          {t("main.quit")}
+        </button>
+      </footer>
     </main>
+  );
+}
+
+function SetupChecks({
+  check,
+  models,
+  keys,
+  onRecheck,
+}: {
+  check: SystemCheck | null;
+  models: ModelsInfo | null;
+  keys: KeysStatus | null;
+  onRecheck: () => void;
+}) {
+  const { t } = useLanguage();
+  const [copied, setCopied] = useState(false);
+  const copy = () =>
+    navigator.clipboard.writeText(ARABIC_OCR_COMMAND).then(
+      () => setCopied(true),
+      () => {},
+    );
+  const windows = check?.platform === "windows";
+  return (
+    <section id="section-ocr" aria-labelledby="setup-title">
+      <h2 id="setup-title">{t("setup.title")}</h2>
+      <p>
+        {t("setup.hotkey")} <kbd dir="ltr">Ctrl+Shift+Space</kbd>
+      </p>
+      {check && !windows && <p className="note">{t("setup.notWindows")}</p>}
+      {check && windows && check.arabicOcr && (
+        <p className="note" data-tone="ok">
+          {t("setup.ocrOk")}
+        </p>
+      )}
+      {check && windows && !check.arabicOcr && (
+        <div className="note" data-tone="warn" role="alert">
+          <p>{t("setup.ocrMissing")}</p>
+          <ol>
+            <li>
+              {t("setup.ocrStep1")}{" "}
+              {check.canOpenLanguageSettings && (
+                <button
+                  type="button"
+                  onClick={() => void invoke("open_language_settings")}
+                >
+                  {t("setup.ocrOpen")}
+                </button>
+              )}
+            </li>
+            <li>
+              {t("setup.ocrStep2")}
+              <pre dir="ltr">
+                <code>{ARABIC_OCR_COMMAND}</code>
+              </pre>
+              <button type="button" onClick={() => void copy()}>
+                {t("setup.ocrCopy")}
+              </button>{" "}
+              {copied && <span role="status">{t("setup.copied")}</span>}
+            </li>
+          </ol>
+          <p className="row">
+            <span className="grow muted">{t("setup.ocrRestart")}</span>
+            <button type="button" onClick={onRecheck}>
+              {t("setup.checkAgain")}
+            </button>
+          </p>
+        </div>
+      )}
+      {check && windows && !check.englishOcr && (
+        <p className="note" data-tone="warn">
+          {t("setup.englishMissing")}
+        </p>
+      )}
+      {models && keys && (
+        <p
+          className="note"
+          data-tone={pickerReady(models, keys) ? "ok" : "warn"}
+        >
+          {t(pickerReady(models, keys) ? "setup.keysOk" : "setup.keysMissing")}
+        </p>
+      )}
+    </section>
+  );
+}
+
+function KeysSection({
+  models,
+  keys,
+  onChange,
+}: {
+  models: ModelsInfo;
+  keys: KeysStatus;
+  onChange: (k: KeysStatus) => void;
+}) {
+  const { t } = useLanguage();
+  return (
+    <section id="section-keys" aria-labelledby="keys-title">
+      <h2 id="keys-title">{t("settings.keysTitle")}</h2>
+      <p className="muted">{t("settings.keysIntro")}</p>
+      {orderedKeys(keys).map((name) => (
+        <KeyRow
+          key={name}
+          name={name}
+          stored={keys[name]}
+          usedBy={rolesUsingKey(models, name)}
+          onStored={(stored) => onChange({ ...keys, [name]: stored })}
+        />
+      ))}
+    </section>
+  );
+}
+
+function KeyRow({
+  name,
+  stored,
+  usedBy,
+  onStored,
+}: {
+  name: string;
+  stored: boolean;
+  usedBy: string[];
+  onStored: (stored: boolean) => void;
+}) {
+  const { t, lang } = useLanguage();
+  const [value, setValue] = useState("");
+  const [note, setNote] = useState<Note>(null);
+  const roleNames = usedBy
+    .map((r) => (roleKey(r) ? t(roleKey(r) as string) : r))
+    .join(lang === "ar" ? "، " : ", ");
+
+  const save = async () => {
+    try {
+      await invoke("settings_set_key", { name, value });
+      setValue(""); // the key never stays in the page
+      onStored(true);
+      setNote({ key: "settings.keySaved", tone: "ok" });
+    } catch (e) {
+      setNote({ key: errorKey((e as CmdError).code), tone: "error" });
+    }
+  };
+  const remove = async () => {
+    try {
+      await invoke("settings_delete_key", { name });
+      onStored(false);
+      setNote({ key: "settings.keyRemoved", tone: "ok" });
+    } catch (e) {
+      setNote({ key: errorKey((e as CmdError).code), tone: "error" });
+    }
+  };
+
+  const id = `key-${name}`;
+  return (
+    <div className="card">
+      <div className="row">
+        <label htmlFor={id} className="grow" lang="en" dir="ltr">
+          <strong>{providerName(name)}</strong>
+        </label>
+        <span className="chip" data-on={stored}>
+          {t(stored ? "settings.keyStored" : "settings.keyMissing")}
+        </span>
+      </div>
+      <p className="muted">
+        {usedBy.length
+          ? t("settings.usedBy", { roles: roleNames })
+          : t("settings.notUsed")}
+      </p>
+      <form
+        className="row"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (value.trim()) void save();
+        }}
+      >
+        <input
+          id={id}
+          className="grow"
+          type="password"
+          dir="ltr"
+          autoComplete="off"
+          spellCheck={false}
+          value={value}
+          placeholder={t("settings.keyPlaceholder")}
+          onChange={(e) => setValue(e.target.value)}
+        />
+        <button type="submit" disabled={!value.trim()}>
+          {t("settings.save")}
+        </button>
+        {stored && (
+          <button type="button" onClick={() => void remove()}>
+            {t("settings.remove")}
+          </button>
+        )}
+      </form>
+      {note && (
+        <p className="note" data-tone={note.tone} role="status">
+          {t(note.key)}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function ModelsSection({
+  models,
+  onSaved,
+}: {
+  models: ModelsInfo;
+  onSaved: (m: ModelsInfo) => void;
+}) {
+  const { t } = useLanguage();
+  const [edited, setEdited] = useState<Record<string, RoleInfo>>(models.roles);
+  const [localOnly, setLocalOnly] = useState(models.local_only);
+  const [note, setNote] = useState<Note>(null);
+
+  const changes = roleChanges(models, edited);
+  const dirty =
+    Object.keys(changes).length > 0 || localOnly !== models.local_only;
+  const forced = models.local_only && !localOnly; // env var keeps it on
+
+  const save = async () => {
+    try {
+      const m = await invoke<ModelsInfo>("settings_save_models", {
+        roles: changes,
+        localOnly,
+      });
+      onSaved(m);
+      setNote({ key: "settings.saved", tone: "ok" });
+    } catch (e) {
+      setNote({ key: errorKey((e as CmdError).code), tone: "error" });
+    }
+  };
+
+  const fromFile = models.source !== "built-in defaults";
+  return (
+    <section id="section-models" aria-labelledby="models-title">
+      <h2 id="models-title">{t("settings.modelsTitle")}</h2>
+      <p className="muted">{t("settings.modelsIntro")}</p>
+      {orderedRoles(models).map((role) => (
+        <RoleRow
+          key={role}
+          role={role}
+          value={edited[role] ?? models.roles[role]}
+          models={models}
+          changed={role in changes}
+          onChange={(v) => {
+            setNote(null);
+            setEdited({ ...edited, [role]: v });
+          }}
+        />
+      ))}
+      <label className="row">
+        <input
+          type="checkbox"
+          checked={localOnly}
+          onChange={(e) => {
+            setNote(null);
+            setLocalOnly(e.target.checked);
+          }}
+        />
+        <span className="grow">{t("settings.localOnly")}</span>
+      </label>
+      {forced && <p className="muted">{t("settings.localOnlyForced")}</p>}
+      <div className="row">
+        <span className="grow muted" dir="auto">
+          {fromFile
+            ? t("settings.file", { path: models.source })
+            : t("settings.builtIn")}
+        </span>
+        {dirty && <span className="muted">{t("settings.unsaved")}</span>}
+        <button type="button" disabled={!dirty} onClick={() => void save()}>
+          {t("settings.saveModels")}
+        </button>
+      </div>
+      {note && (
+        <p className="note" data-tone={note.tone} role="status">
+          {t(note.key)}
+        </p>
+      )}
+    </section>
+  );
+}
+
+function RoleRow({
+  role,
+  value,
+  models,
+  changed,
+  onChange,
+}: {
+  role: string;
+  value: RoleInfo;
+  models: ModelsInfo;
+  changed: boolean;
+  onChange: (v: RoleInfo) => void;
+}) {
+  const { t } = useLanguage();
+  const [testing, setTesting] = useState(false);
+  const [result, setResult] = useState<Note>(null);
+  const provider = models.providers[value.provider];
+  const name = roleKey(role);
+
+  const test = async () => {
+    setTesting(true);
+    setResult(null);
+    try {
+      const r = await invoke<{ ok: boolean; error?: CmdError | null }>(
+        "settings_check_role",
+        { role },
+      );
+      setResult(
+        r.ok
+          ? { key: "settings.testOk", tone: "ok" }
+          : { key: errorKey(r.error?.code), tone: "error" },
+      );
+    } catch (e) {
+      setResult({ key: errorKey((e as CmdError).code), tone: "error" });
+    } finally {
+      setTesting(false);
+    }
+  };
+
+  return (
+    <div className="card">
+      <div className="row">
+        <strong className="grow">{name ? t(name) : role}</strong>
+        <button
+          type="button"
+          disabled={testing || changed}
+          onClick={() => void test()}
+        >
+          {t(testing ? "settings.testing" : "settings.test")}
+        </button>
+      </div>
+      <div className="fields">
+        <label>
+          {t("settings.provider")}
+          <select
+            value={value.provider}
+            onChange={(e) => onChange({ ...value, provider: e.target.value })}
+          >
+            {Object.entries(models.providers).map(([id, p]) => (
+              <option key={id} value={id}>
+                {providerName(id)}
+                {p.local ? ` (${t("settings.onThisComputer")})` : ""}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {t("settings.model")}
+          <input
+            dir="ltr"
+            spellCheck={false}
+            value={value.model}
+            onChange={(e) => onChange({ ...value, model: e.target.value })}
+          />
+        </label>
+        {supportsEffort(provider) && (
+          <label>
+            {t("settings.effort")}
+            <select
+              value={value.effort ?? ""}
+              onChange={(e) =>
+                onChange({
+                  ...value,
+                  effort: (e.target.value || null) as Effort | null,
+                })
+              }
+            >
+              <option value="">{t("settings.effortDefault")}</option>
+              {EFFORTS.map((x) => (
+                <option key={x} value={x}>
+                  {t(effortKey(x))}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+      </div>
+      {result && (
+        <p className="note" data-tone={result.tone} role="status">
+          {t(result.key)}
+        </p>
+      )}
+    </div>
   );
 }
 

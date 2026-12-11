@@ -5,6 +5,7 @@
 | `system.ping`   | none                                 | `{"version": str}`                      |
 | `models.config` | none                                 | providers and roles, key names only     |
 | `models.reload` | none                                 | same as `models.config`                 |
+| `models.save`   | `{"roles": {...}, "local_only": bool}` | same as `models.config`, after saving |
 | `models.ask`    | `{"roles": [str], "request": {...}}` | `{"results": {role: {"ok", ...}}}`      |
 | `point.ask`     | question, snapshot, settings (WP4)   | the pointing decision                   |
 | `keys.status`   | none                                 | `{key_name: bool}` for configured keys  |
@@ -17,10 +18,13 @@ App errors use code -32000 with `data.code` set to one of the adapter error code
 from __future__ import annotations
 
 from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 
 from isensei_sidecar import __version__
 from isensei_sidecar.brain import AdapterError, Brain, ModelsConfig, load_config
+from isensei_sidecar.brain.config import config_path_for_saving, with_changes
+from isensei_sidecar.brain.save import save_config
 from isensei_sidecar.brain.types import parse_request
 from isensei_sidecar.keys import KeyStore, KeyStoreError
 from isensei_sidecar.point import PointRequest, RequestError, decide
@@ -32,7 +36,10 @@ def _app_error(exc: AdapterError) -> RpcError:
 
 
 def build_methods(
-    brain: Brain, keys: KeyStore, reload: Callable[[], ModelsConfig] = load_config
+    brain: Brain,
+    keys: KeyStore,
+    reload: Callable[[], ModelsConfig] = load_config,
+    save_path: Callable[[], Path] = config_path_for_saving,
 ) -> dict[str, Handler]:
     async def ping(_: dict[str, Any]) -> dict[str, Any]:
         return {"version": __version__}
@@ -43,6 +50,27 @@ def build_methods(
     async def models_reload(_: dict[str, Any]) -> dict[str, Any]:
         try:
             brain.config = reload()
+        except AdapterError as exc:
+            raise _app_error(exc) from None
+        return brain.config.summary()
+
+    async def models_save(params: dict[str, Any]) -> dict[str, Any]:
+        # The settings screen changes which model plays each role. Keys never pass here.
+        roles = params.get("roles", {})
+        local_only = params.get("local_only")
+        if not isinstance(roles, dict):
+            raise RpcError(INVALID_PARAMS, "'roles' must be an object")
+        if local_only is not None and not isinstance(local_only, bool):
+            raise RpcError(INVALID_PARAMS, "'local_only' must be true or false")
+        if brain.config.source.startswith("invalid"):
+            raise _app_error(
+                AdapterError(
+                    "config", f"fix or remove the models file first ({brain.config.source})"
+                )
+            )
+        try:
+            changed = with_changes(brain.config, roles, local_only)
+            brain.config = save_config(changed, save_path())
         except AdapterError as exc:
             raise _app_error(exc) from None
         return brain.config.summary()
@@ -99,6 +127,7 @@ def build_methods(
         "system.ping": ping,
         "models.config": models_config,
         "models.reload": models_reload,
+        "models.save": models_save,
         "models.ask": models_ask,
         "point.ask": point_ask,
         "keys.status": keys_status,

@@ -102,6 +102,26 @@ describe("question box states", () => {
     ).toBe("error");
   });
 
+  it("key, credit and model errors lead to the right part of Settings", () => {
+    const settings = (o: Partial<Outcome>) =>
+      describeOutcome(outcome(o), "en")?.settings;
+    expect(settings({ kind: "error", reason: "no_credit" })).toBe("keys");
+    expect(
+      keys(
+        describeOutcome(outcome({ kind: "error", reason: "no_credit" }), "en")
+          ?.lines,
+      ),
+    ).toEqual(["answer.noCredit"]);
+    expect(settings({ kind: "error", reason: "no_key" })).toBe("keys");
+    expect(settings({ kind: "error", reason: "auth" })).toBe("keys");
+    expect(settings({ kind: "error", reason: "config" })).toBe("models");
+    expect(settings({ kind: "error", reason: "timeout" })).toBeUndefined();
+    expect(
+      settings({ kind: "not_sure", reason: "disagree", keyMissing: true }),
+    ).toBe("keys");
+    expect(settings({ kind: "not_sure", reason: "disagree" })).toBeUndefined();
+  });
+
   it("windows it cannot or may not read", () => {
     const see = (reason: string) =>
       keys(
