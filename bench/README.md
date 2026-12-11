@@ -1,5 +1,75 @@
 # Test bench
 
-Pointing test set and test bot (WP8 onwards). This is the only place in the repo where automation (clicking, typing, replaying input) is allowed. Product code must never import from here.
+Pointing test set, its scorer and report (WP8), and later the test bot. This is the only place in the repo where automation (clicking, typing, replaying input) is allowed. Product code must never import from here. Today nothing in the bench clicks or types: screens are set up by hand.
 
-Fixtures describe the expected control by name and type, never by screen coordinates. Use public apps only (first demo: LibreOffice Calc). No employer screens or data.
+Fixtures describe the expected control by name and type, never by screen coordinates. Public apps only (demo app: LibreOffice Calc; sanity checks on Notepad, Paint and Calculator). No employer screens or data.
+
+## What it measures
+
+Each item is a typed question, in English or Arabic, asked on one screen of a public app, with the controls that would be a right answer, or "none" when nothing on that screen answers it. A pointer (the product's WP4 logic, or a baseline) answers each case, and the bench scores it:
+
+| Outcome | When |
+| --- | --- |
+| right | pointed at an accepted control, or did not point when the answer is "none" |
+| wrong | pointed at any other control, at nothing, or at anything when the answer is "none" |
+| refused | said none / not sure / can't see although a right control was on screen (never wrong) |
+| error | the pointer failed (network, key); counted in the total, never right |
+
+**Pass bar (SPEC v0.4):** on the demo app, per question language, right at least 90% and wrong under 2%. The report also shows 95% intervals: with about 200 cases, 2% is 4 wrong points, so the bar needs roughly 0 to 3 wrong per language to be convincing.
+
+Arabic questions run on both an Arabic and an English UI (many Arabic speakers use English software); English questions run on the English UI.
+
+## Layout
+
+```
+pointing/
+  targets/<app>.toml          controls: types + names per UI language (+ automation id)
+  states/<app>.toml           screen states and how to set each up by hand
+  items/<app>/<state>.<lang>.toml   questions (append only; ids never change)
+  screens/<app>/<state>.<ui>/ screen.toml, dump.json (WP2 see_dump), image.png
+  configs/bakeoff.toml        models config for the bake-off (names only, no keys)
+  sample/                     public sample files to open while capturing
+results/                      run outputs (git-ignored)
+```
+
+Today: 213 English and 213 Arabic questions on Calc (about 13% "none"), 60 per language on the sanity apps, 22 screens to capture.
+
+## Commands
+
+```powershell
+cd bench
+uv sync
+uv run isensei-bench status                 # counts, and which screens still need capturing
+uv run isensei-bench validate -v            # check the files (CI runs this)
+uv run isensei-bench capture calc main en   # Windows: file a live screen (see below)
+uv run isensei-bench resolve --app calc     # which marks match each target on captured screens
+uv run isensei-bench run --label opus+flash # score WP4 with the default models config
+uv run isensei-bench report results/a.jsonl results/b.jsonl   # compare runs
+uv run isensei-bench export out/ --app calc # cases in WP4's own eval format
+uv run pytest; uv run ruff check .; uv run ruff format --check .; uv run mypy
+```
+
+`run` options: `--pointer wp4|baseline`, `--config <models.toml>`, `--roles`, and filters `--app --lang --ui --state --id --limit`. Results hold decisions, not scores: `report` scores them against the current catalogue, so fixing a target name never needs a paid re-run. Items whose targets are not found on their screen are listed as broken and not scored.
+
+### Choosing the checker (bake-off)
+
+Keys go in the OS keychain (`cd sidecar; uv run python -m isensei_sidecar keys set anthropic`, and `gemini`, `openai`, `hcompany`). Then:
+
+```powershell
+uv run isensei-bench run --config pointing/configs/bakeoff.toml --roles picker,checker,grounder --label flash
+uv run isensei-bench run --config pointing/configs/bakeoff.toml --roles picker,checker_astra,grounder --label astra
+uv run isensei-bench report results/flash.jsonl results/astra.jsonl
+```
+
+The comparison shows per language right / wrong / refused, pass or not, latency, tokens, and how many of the picker's wrong picks each checker caught and how many right ones it lost. `--pointer baseline --roles sonnet` scores one model alone.
+
+## Capturing screens (Windows, public apps only)
+
+`capture` runs WP2's `see_dump --image` (which refuses non-public apps and greys password fields), keeps the screenshot and candidate list, removes the window handle and process id, and files them under `pointing/screens/`. It then prints, for each target the screen's items use, the marks that match it or `MISSING` with near misses.
+
+1. Set the app's UI language (LibreOffice: Tools > Options > Language Settings > Languages > User interface, then restart; Windows apps follow the Windows display language).
+2. `uv run isensei-bench capture <app> <state> <ui> --app-version "LibreOffice 25.8.x"`: it prints the setup steps for that state. Set the screen up, press Enter, click into the app window within 6 seconds and keep still.
+3. Fix every `MISSING` target in `pointing/targets/<app>.toml` from the real names it suggests (Arabic names were written before any Arabic capture). Never edit items to fit a wrong catalogue.
+4. Open `image.png` and check it shows only the public app with the sample data. Then commit the screen folder.
+
+Synthetic screens (`isensei-bench synth <dir>`, then `--screens <dir>`) are built from the catalogue to test the bench itself; they say nothing about a model.

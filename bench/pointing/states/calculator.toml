@@ -1,0 +1,8 @@
+# Windows 11 Calculator, Standard mode. Display language = the screen's UI language.
+# Its buttons have language-neutral automation ids, which the targets use first.
+app = "calculator"
+processes = ["calculatorapp.exe", "applicationframehost.exe"]
+
+[states.main]
+title = "Calculator in Standard mode showing 1250"
+setup = ["Open Calculator, Standard mode, default size. Type 1250."]

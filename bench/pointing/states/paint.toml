@@ -1,0 +1,7 @@
+# Windows 11 Paint. Display language = the screen's UI language.
+app = "paint"
+processes = ["mspaint.exe"]
+
+[states.main]
+title = "Paint with a blank canvas"
+setup = ["Open Paint, maximise it, blank canvas, Pencil tool selected."]

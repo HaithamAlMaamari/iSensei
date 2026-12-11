@@ -1,0 +1,109 @@
+# calc / find_replace, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "calc"
+state = "find_replace"
+lang = "ar"
+ui = ["ar", "en"]
+
+[[items]]
+id = "calc.find_replace.ar.001"
+q = "وين أكتب الكلمة اللي أدور عليها؟"
+targets = ["fr_find"]
+kind = "direct"
+
+[[items]]
+id = "calc.find_replace.ar.002"
+q = "وين أكتب الكلمة الجديدة البديلة؟"
+targets = ["fr_replace_box"]
+kind = "direct"
+
+[[items]]
+id = "calc.find_replace.ar.003"
+q = "أبي يطابق حالة الأحرف بالضبط، Rent بحرف كبير بس"
+targets = ["fr_match_case"]
+kind = "task"
+
+[[items]]
+id = "calc.find_replace.ar.004"
+q = "طابق الخلايا اللي فيها هذه الكلمة بالضبط وبس"
+targets = ["fr_entire"]
+kind = "task"
+
+[[items]]
+id = "calc.find_replace.ar.005"
+q = "ابحث في كل الأوراق مو بس هذه"
+targets = ["fr_all_sheets"]
+kind = "task"
+
+[[items]]
+id = "calc.find_replace.ar.006"
+q = "حدد كل النتائج مرة وحدة"
+targets = ["fr_find_all"]
+kind = "task"
+
+[[items]]
+id = "calc.find_replace.ar.007"
+q = "روح للنتيجة اللي بعدها"
+targets = ["fr_next"]
+kind = "task"
+
+[[items]]
+id = "calc.find_replace.ar.008"
+q = "ارجع للنتيجة السابقة"
+targets = ["fr_prev"]
+kind = "task"
+
+[[items]]
+id = "calc.find_replace.ar.009"
+q = "استبدل هذه بس"
+targets = ["fr_replace_btn"]
+kind = "task"
+
+[[items]]
+id = "calc.find_replace.ar.010"
+q = "استبدلها كلها مرة وحدة"
+targets = ["fr_replace_all"]
+kind = "task"
+risk = "delete"
+
+[[items]]
+id = "calc.find_replace.ar.011"
+q = "أبي أبحث داخل المعادلات أو التعليقات"
+targets = ["fr_other"]
+kind = "task"
+
+[[items]]
+id = "calc.find_replace.ar.012"
+q = "أبي أستخدم التعابير النمطية"
+targets = ["fr_other"]
+kind = "first_step"
+
+[[items]]
+id = "calc.find_replace.ar.013"
+q = "خلصت، سكّر النافذة"
+targets = ["fr_close"]
+kind = "task"
+
+[[items]]
+id = "calc.find_replace.ar.014"
+q = "أبي مساعدة في البحث والاستبدال"
+targets = ["dlg_help"]
+kind = "task"
+
+[[items]]
+id = "calc.find_replace.ar.015"
+q = "ابحث عن هذه الكلمة في الإنترنت"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.find_replace.ar.016"
+q = "ساعدني ألقى جوالي الضايع"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.find_replace.ar.017"
+q = "ترجم كلمة البحث للإنجليزي"
+none = true
+kind = "none"

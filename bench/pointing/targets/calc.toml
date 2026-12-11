@@ -1,0 +1,963 @@
+# Controls of LibreOffice Calc, by type and name in each UI language. Never coordinates.
+# Names are matched after normalising case, accelerators, shortcuts like "(Ctrl+B)",
+# trailing "...", direction marks and Arabic diacritics; "Name*" matches by prefix.
+# `types` lists accepted UI Automation control types ("Text" = read by OCR only).
+# Arabic names marked by `isensei-bench resolve` as MISSING after a capture must be
+# corrected from the real screen (they were written before any Arabic capture).
+app = "calc"
+name = "LibreOffice Calc"
+demo = true
+
+[targets.menu_file]
+where = "Menu bar"
+types = ["MenuItem", "Text"]
+en = ["File"]
+ar = ["ملف"]
+
+[targets.menu_edit]
+where = "Menu bar"
+types = ["MenuItem", "Text"]
+en = ["Edit"]
+ar = ["تحرير"]
+
+[targets.menu_view]
+where = "Menu bar"
+types = ["MenuItem", "Text"]
+en = ["View"]
+ar = ["عرض"]
+
+[targets.menu_insert]
+where = "Menu bar"
+types = ["MenuItem", "Text"]
+en = ["Insert"]
+ar = ["إدراج"]
+
+[targets.menu_format]
+where = "Menu bar"
+types = ["MenuItem", "Text"]
+en = ["Format"]
+ar = ["تنسيق"]
+
+[targets.menu_styles]
+where = "Menu bar"
+types = ["MenuItem", "Text"]
+en = ["Styles"]
+ar = ["أنماط"]
+
+[targets.menu_sheet]
+where = "Menu bar"
+types = ["MenuItem", "Text"]
+en = ["Sheet"]
+ar = ["ورقة"]
+
+[targets.menu_data]
+where = "Menu bar"
+types = ["MenuItem", "Text"]
+en = ["Data"]
+ar = ["بيانات"]
+
+[targets.menu_tools]
+where = "Menu bar"
+types = ["MenuItem", "Text"]
+en = ["Tools"]
+ar = ["أدوات"]
+
+[targets.menu_window]
+where = "Menu bar"
+types = ["MenuItem", "Text"]
+en = ["Window"]
+ar = ["نافذة"]
+
+[targets.menu_help]
+where = "Menu bar"
+types = ["MenuItem", "Text"]
+en = ["Help"]
+ar = ["مساعدة"]
+
+[targets.new]
+where = "Standard toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["New", "New Spreadsheet"]
+ar = ["جديد", "جدول ممتد جديد"]
+
+[targets.open]
+where = "Standard toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Open", "Open..."]
+ar = ["فتح", "افتح"]
+
+[targets.save]
+where = "Standard toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Save"]
+ar = ["حفظ", "احفظ"]
+
+[targets.export_pdf]
+where = "Standard toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Export Directly as PDF", "Export as PDF*"]
+ar = ["تصدير مباشر*", "صدّر مباشرة*", "تصدير كـ PDF*"]
+
+[targets.print]
+where = "Standard toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Print", "Print Directly"]
+ar = ["طباعة", "اطبع", "طباعة مباشرة"]
+
+[targets.print_preview]
+where = "Standard toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Toggle Print Preview", "Print Preview"]
+ar = ["تبديل معاينة الطباعة", "معاينة الطباعة"]
+
+[targets.cut]
+where = "Standard toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Cut"]
+ar = ["قص", "قُص"]
+
+[targets.copy]
+where = "Standard toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Copy"]
+ar = ["نسخ", "انسخ"]
+
+[targets.paste]
+where = "Standard toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Paste"]
+ar = ["لصق", "الصق"]
+
+[targets.clone_formatting]
+where = "Standard toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Clone Formatting", "Clone"]
+ar = ["استنساخ التنسيق", "نسخ التنسيق"]
+
+[targets.clear_formatting]
+where = "Standard toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Clear Direct Formatting"]
+ar = ["مسح التنسيق المباشر", "امسح التنسيق المباشر"]
+
+[targets.undo]
+where = "Standard toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Undo"]
+ar = ["تراجع", "تراجَع"]
+
+[targets.redo]
+where = "Standard toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Redo"]
+ar = ["إعادة", "أعد"]
+
+[targets.find_replace]
+where = "Standard toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Find & Replace", "Find and Replace"]
+ar = ["بحث واستبدال", "ابحث واستبدل", "البحث والاستبدال"]
+
+[targets.spelling]
+where = "Standard toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Spelling", "Check Spelling"]
+ar = ["تدقيق إملائي", "الإملاء", "التدقيق الإملائي"]
+
+[targets.sort]
+where = "Standard toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Sort"]
+ar = ["فرز"]
+
+[targets.sort_asc]
+where = "Standard toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Sort Ascending"]
+ar = ["فرز تصاعدي", "فرز تصاعديًا"]
+
+[targets.sort_desc]
+where = "Standard toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Sort Descending"]
+ar = ["فرز تنازلي", "فرز تنازليًا"]
+
+[targets.autofilter]
+where = "Standard toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["AutoFilter"]
+ar = ["مرشح آلي", "ترشيح تلقائي", "المرشح التلقائي"]
+
+[targets.insert_image]
+where = "Standard toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Insert Image", "Image"]
+ar = ["إدراج صورة", "صورة"]
+
+[targets.insert_chart]
+where = "Standard toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Insert Chart", "Chart"]
+ar = ["إدراج مخطط", "مخطط", "إدراج رسم بياني"]
+
+[targets.pivot_table]
+where = "Standard toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Insert or Edit Pivot Table", "Pivot Table*"]
+ar = ["إدراج أو تحرير جدول محوري", "جدول محوري*"]
+
+[targets.special_char]
+where = "Standard toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Insert Special Character", "Special Character*"]
+ar = ["إدراج حرف خاص", "حرف خاص*", "رموز خاصة*"]
+
+[targets.hyperlink]
+where = "Standard toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Insert Hyperlink", "Hyperlink"]
+ar = ["إدراج ارتباط تشعبي", "ارتباط تشعبي"]
+
+[targets.comment]
+where = "Standard toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Insert Comment", "Comment"]
+ar = ["إدراج تعليق", "تعليق"]
+
+[targets.headers_footers]
+where = "Standard toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Headers and Footers*"]
+ar = ["الترويسات والتذييلات*", "رأس وتذييل*"]
+
+[targets.print_area]
+where = "Standard toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Define Print Area", "Print Area*"]
+ar = ["تحديد نطاق الطباعة", "تعريف نطاق الطباعة", "نطاق الطباعة*"]
+
+[targets.freeze]
+where = "Standard toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Freeze Rows and Columns", "Freeze*"]
+ar = ["تجميد الصفوف والأعمدة", "تجميد*"]
+
+[targets.split_window]
+where = "Standard toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Split Window"]
+ar = ["تقسيم النافذة", "قسّم النافذة"]
+
+[targets.draw_functions]
+where = "Standard toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Show Draw Functions"]
+ar = ["إظهار دالات الرسم", "إظهار وظائف الرسم"]
+
+[targets.font_name]
+where = "Formatting toolbar"
+types = ["ComboBox", "Edit", "Spinner"]
+en = ["Font Name"]
+ar = ["اسم الخط"]
+
+[targets.font_size]
+where = "Formatting toolbar"
+types = ["ComboBox", "Edit", "Spinner"]
+en = ["Font Size"]
+ar = ["حجم الخط"]
+
+[targets.bold]
+where = "Formatting toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Bold"]
+ar = ["عريض", "غامق"]
+
+[targets.italic]
+where = "Formatting toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Italic"]
+ar = ["مائل"]
+
+[targets.underline]
+where = "Formatting toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Underline", "Single Underline"]
+ar = ["تسطير", "خط سفلي", "تسطير مفرد"]
+
+[targets.font_color]
+where = "Formatting toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Font Color"]
+ar = ["لون الخط"]
+
+[targets.bg_color]
+where = "Formatting toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Background Color", "Cell Background*"]
+ar = ["لون الخلفية", "خلفية الخلية*"]
+
+[targets.align_left]
+where = "Formatting toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Align Left"]
+ar = ["محاذاة لليسار", "محاذاة إلى اليسار", "محاذاة يسار"]
+
+[targets.align_center]
+where = "Formatting toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Align Center", "Align Center Horizontally", "Center Horizontally"]
+ar = ["توسيط", "توسيط أفقي", "محاذاة للوسط", "توسيط أفقيًا"]
+
+[targets.align_right]
+where = "Formatting toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Align Right"]
+ar = ["محاذاة لليمين", "محاذاة إلى اليمين", "محاذاة يمين"]
+
+[targets.justified]
+where = "Formatting toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Justified"]
+ar = ["ضبط", "مضبوط", "محاذاة للجانبين"]
+
+[targets.wrap_text]
+where = "Formatting toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Wrap Text", "Wrap Text Automatically"]
+ar = ["التفاف النص", "التفاف النص تلقائيًا", "لف النص"]
+
+[targets.merge_center]
+where = "Formatting toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Merge and Center Cells", "Merge and Center*"]
+ar = ["دمج وتوسيط الخلايا", "دمج وتوسيط*"]
+
+[targets.align_top]
+where = "Formatting toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Align Top"]
+ar = ["محاذاة لأعلى", "محاذاة للأعلى"]
+
+[targets.center_vertical]
+where = "Formatting toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Center Vertically"]
+ar = ["توسيط عمودي", "توسيط عموديًا"]
+
+[targets.align_bottom]
+where = "Formatting toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Align Bottom"]
+ar = ["محاذاة لأسفل", "محاذاة للأسفل"]
+
+[targets.fmt_currency]
+where = "Formatting toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Format as Currency"]
+ar = ["التنسيق كعملة", "تنسيق كعملة", "عملة"]
+
+[targets.fmt_percent]
+where = "Formatting toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Format as Percent"]
+ar = ["التنسيق كنسبة مئوية", "تنسيق كنسبة مئوية", "نسبة مئوية"]
+
+[targets.fmt_number]
+where = "Formatting toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Format as Number"]
+ar = ["التنسيق كرقم", "تنسيق كرقم", "رقم"]
+
+[targets.fmt_date]
+where = "Formatting toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Format as Date"]
+ar = ["التنسيق كتاريخ", "تنسيق كتاريخ", "تاريخ"]
+
+[targets.add_decimal]
+where = "Formatting toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Add Decimal Place"]
+ar = ["إضافة منزلة عشرية", "أضف منزلة عشرية"]
+
+[targets.del_decimal]
+where = "Formatting toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Delete Decimal Place"]
+ar = ["حذف منزلة عشرية", "احذف منزلة عشرية"]
+
+[targets.indent_more]
+where = "Formatting toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Increase Indent"]
+ar = ["زيادة المسافة البادئة", "زيادة الإزاحة"]
+
+[targets.indent_less]
+where = "Formatting toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Decrease Indent"]
+ar = ["إنقاص المسافة البادئة", "تقليل المسافة البادئة", "إنقاص الإزاحة"]
+
+[targets.borders]
+where = "Formatting toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Borders*"]
+ar = ["حدود*", "الحدود*"]
+
+[targets.border_style]
+where = "Formatting toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Border Style"]
+ar = ["نمط الحدود", "نمط الحد"]
+
+[targets.border_color]
+where = "Formatting toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Border Color"]
+ar = ["لون الحدود", "لون الحد"]
+
+[targets.conditional]
+where = "Formatting toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Conditional", "Conditional Formatting*"]
+ar = ["شرطي", "التنسيق الشرطي*"]
+
+[targets.name_box]
+where = "Formula bar"
+types = ["ComboBox", "Edit"]
+en = ["Name Box"]
+ar = ["صندوق الاسم", "مربع الاسم"]
+
+[targets.function_wizard]
+where = "Formula bar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Function Wizard"]
+ar = ["معالج الدالات", "معالج الدوال"]
+
+[targets.select_function]
+where = "Formula bar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Select Function", "Sum"]
+ar = ["تحديد الدالة", "اختيار دالة", "مجموع"]
+
+[targets.formula]
+where = "Formula bar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Formula"]
+ar = ["صيغة"]
+
+[targets.input_line]
+where = "Formula bar"
+types = ["Edit", "Document", "Custom", "ComboBox"]
+en = ["Input line"]
+ar = ["سطر الإدخال", "سطر الادخال"]
+
+[targets.sheet_tab]
+where = "Sheet tabs"
+types = ["TabItem", "ListItem", "Button"]
+en = ["Budget"]
+ar = ["الميزانية"]
+note = "the sample file's only sheet"
+
+[targets.add_sheet]
+where = "Sheet tabs"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Insert Sheet", "Add Sheet", "Append Sheet*", "Insert sheet*"]
+ar = ["إدراج ورقة", "أضف ورقة", "إضافة ورقة*", "إلحاق ورقة*"]
+
+[targets.zoom]
+where = "Status bar"
+types = ["Slider", "Button", "Text", "Custom"]
+en = ["Zoom*"]
+ar = ["تكبير*", "تكبير/تصغير*", "التكبير*"]
+note = "slider, zoom in/out buttons or zoom factor"
+
+[targets.sb_properties]
+where = "Sidebar tab bar"
+types = ["Button", "TabItem", "RadioButton", "CheckBox"]
+en = ["Properties"]
+ar = ["خصائص"]
+
+[targets.sb_styles]
+where = "Sidebar tab bar"
+types = ["Button", "TabItem", "RadioButton", "CheckBox"]
+en = ["Styles"]
+ar = ["أنماط"]
+
+[targets.sb_gallery]
+where = "Sidebar tab bar"
+types = ["Button", "TabItem", "RadioButton", "CheckBox"]
+en = ["Gallery"]
+ar = ["معرض"]
+
+[targets.sb_navigator]
+where = "Sidebar tab bar"
+types = ["Button", "TabItem", "RadioButton", "CheckBox"]
+en = ["Navigator"]
+ar = ["المتصفح", "مستكشف", "المستكشف", "متصفح"]
+
+[targets.sb_functions]
+where = "Sidebar tab bar"
+types = ["Button", "TabItem", "RadioButton", "CheckBox"]
+en = ["Functions"]
+ar = ["دالات", "الدالات", "الدوال"]
+
+[targets.sb_settings]
+where = "Sidebar tab bar"
+types = ["Button", "TabItem", "RadioButton", "CheckBox"]
+en = ["Sidebar Settings", "More Options"]
+ar = ["إعدادات الشريط الجانبي", "خيارات أخرى"]
+
+[targets.sbp_strike]
+where = "Sidebar, Properties deck"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Strikethrough"]
+ar = ["يتوسطه خط", "خط في المنتصف", "شطب"]
+
+[targets.sbp_shadow]
+where = "Sidebar, Properties deck"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Shadow"]
+ar = ["ظل"]
+
+[targets.sbp_grow]
+where = "Sidebar, Properties deck"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Increase Font Size"]
+ar = ["تكبير حجم الخط", "زيادة حجم الخط", "تكبير الخط"]
+
+[targets.sbp_shrink]
+where = "Sidebar, Properties deck"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Decrease Font Size"]
+ar = ["تصغير حجم الخط", "إنقاص حجم الخط", "تصغير الخط"]
+
+[targets.sbp_category]
+where = "Sidebar, Properties deck"
+types = ["ComboBox", "List"]
+en = ["Category", "Select a category*"]
+ar = ["الفئة", "اختر فئة*"]
+
+[targets.sbp_decimals]
+where = "Sidebar, Properties deck"
+types = ["Spinner", "Edit"]
+en = ["Decimal places*"]
+ar = ["منازل عشرية*", "المنازل العشرية*"]
+
+[targets.sbp_thousands]
+where = "Sidebar, Properties deck"
+types = ["CheckBox"]
+en = ["Thousands separator"]
+ar = ["فاصل الآلاف", "فاصلة الآلاف"]
+
+[targets.sbp_neg_red]
+where = "Sidebar, Properties deck"
+types = ["CheckBox"]
+en = ["Negative numbers red", "Negative numbers in red"]
+ar = ["الأرقام السالبة باللون الأحمر", "السالب بالأحمر*", "الأعداد السالبة بالأحمر"]
+
+[targets.sbp_leading_zeroes]
+where = "Sidebar, Properties deck"
+types = ["Spinner", "Edit"]
+en = ["Leading zeroes*"]
+ar = ["أصفار بادئة*", "الأصفار البادئة*"]
+
+[targets.sbp_wrap]
+where = "Sidebar, Properties deck"
+types = ["CheckBox"]
+en = ["Wrap text", "Wrap Text"]
+ar = ["التفاف النص", "لف النص"]
+
+[targets.sbp_merge]
+where = "Sidebar, Properties deck"
+types = ["CheckBox"]
+en = ["Merge cells", "Merge Cells"]
+ar = ["دمج الخلايا", "ادمج الخلايا"]
+
+[targets.sbp_rotation]
+where = "Sidebar, Properties deck"
+types = ["Spinner", "Edit", "ComboBox"]
+en = ["Text orientation", "Rotation*"]
+ar = ["اتجاه النص", "تدوير*", "زاوية النص"]
+
+[targets.sbp_cell_bg]
+where = "Sidebar, Properties deck"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Cell Background*", "Background Color"]
+ar = ["خلفية الخلية*", "لون الخلفية"]
+
+[targets.sbp_cell_border]
+where = "Sidebar, Properties deck"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Cell Border*", "Borders*"]
+ar = ["حد الخلية*", "حدود الخلية*", "حدود*"]
+
+[targets.sbp_more_number]
+where = "Sidebar, Properties deck"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["More Options", "Number Format*"]
+ar = ["خيارات أخرى", "مزيد من الخيارات", "تنسيق الأرقام*"]
+note = "panel title button opens Format Cells, Numbers"
+
+[targets.fc_tab_numbers]
+where = "Format Cells dialog"
+types = ["TabItem"]
+en = ["Numbers"]
+ar = ["أرقام", "الأرقام", "أعداد"]
+
+[targets.fc_tab_font]
+where = "Format Cells dialog"
+types = ["TabItem"]
+en = ["Font"]
+ar = ["الخط", "خط"]
+
+[targets.fc_tab_effects]
+where = "Format Cells dialog"
+types = ["TabItem"]
+en = ["Font Effects"]
+ar = ["تأثيرات الخط", "مؤثرات الخط"]
+
+[targets.fc_tab_alignment]
+where = "Format Cells dialog"
+types = ["TabItem"]
+en = ["Alignment"]
+ar = ["محاذاة", "المحاذاة"]
+
+[targets.fc_tab_borders]
+where = "Format Cells dialog"
+types = ["TabItem"]
+en = ["Borders"]
+ar = ["حدود", "الحدود"]
+
+[targets.fc_tab_background]
+where = "Format Cells dialog"
+types = ["TabItem"]
+en = ["Background"]
+ar = ["خلفية", "الخلفية"]
+
+[targets.fc_tab_protection]
+where = "Format Cells dialog"
+types = ["TabItem"]
+en = ["Cell Protection"]
+ar = ["حماية الخلية", "حماية الخلايا"]
+
+[targets.dlg_ok]
+where = "Format Cells dialog"
+types = ["Button"]
+en = ["OK"]
+ar = ["موافق", "حسنًا", "حسنا"]
+
+[targets.dlg_cancel]
+where = "Format Cells dialog"
+types = ["Button"]
+en = ["Cancel"]
+ar = ["إلغاء", "ألغِ", "الغاء"]
+
+[targets.dlg_help]
+where = "Format Cells dialog"
+types = ["Button"]
+en = ["Help"]
+ar = ["مساعدة", "تعليمات"]
+
+[targets.dlg_reset]
+where = "Format Cells dialog"
+types = ["Button"]
+en = ["Reset"]
+ar = ["إعادة تعيين", "صفّر", "استعادة"]
+
+[targets.fcn_category]
+where = "Format Cells, Numbers tab"
+types = ["ListItem", "TreeItem", "DataItem", "List"]
+en = ["Category*"]
+ar = ["الفئة*"]
+note = "the category list itself"
+
+[targets.fcn_currency]
+where = "Format Cells, Numbers tab"
+types = ["ListItem", "TreeItem", "DataItem"]
+en = ["Currency"]
+ar = ["عملة"]
+
+[targets.fcn_percent]
+where = "Format Cells, Numbers tab"
+types = ["ListItem", "TreeItem", "DataItem"]
+en = ["Percent"]
+ar = ["نسبة مئوية", "النسبة المئوية"]
+
+[targets.fcn_date]
+where = "Format Cells, Numbers tab"
+types = ["ListItem", "TreeItem", "DataItem"]
+en = ["Date"]
+ar = ["تاريخ"]
+
+[targets.fcn_time]
+where = "Format Cells, Numbers tab"
+types = ["ListItem", "TreeItem", "DataItem"]
+en = ["Time"]
+ar = ["وقت", "الوقت"]
+
+[targets.fcn_fraction]
+where = "Format Cells, Numbers tab"
+types = ["ListItem", "TreeItem", "DataItem"]
+en = ["Fraction"]
+ar = ["كسر", "كسور"]
+
+[targets.fcn_text]
+where = "Format Cells, Numbers tab"
+types = ["ListItem", "TreeItem", "DataItem"]
+en = ["Text"]
+ar = ["نص"]
+
+[targets.fcn_scientific]
+where = "Format Cells, Numbers tab"
+types = ["ListItem", "TreeItem", "DataItem"]
+en = ["Scientific"]
+ar = ["علمي", "علمية"]
+
+[targets.fcn_language]
+where = "Format Cells, Numbers tab"
+types = ["ComboBox"]
+en = ["Language*"]
+ar = ["اللغة*", "لغة*"]
+
+[targets.fcn_decimals]
+where = "Format Cells, Numbers tab"
+types = ["Spinner", "Edit"]
+en = ["Decimal places*"]
+ar = ["منازل عشرية*", "المنازل العشرية*"]
+
+[targets.fcn_leading_zeroes]
+where = "Format Cells, Numbers tab"
+types = ["Spinner", "Edit"]
+en = ["Leading zeroes*"]
+ar = ["أصفار بادئة*", "الأصفار البادئة*"]
+
+[targets.fcn_neg_red]
+where = "Format Cells, Numbers tab"
+types = ["CheckBox"]
+en = ["Negative numbers in red"]
+ar = ["الأرقام السالبة باللون الأحمر", "الأعداد السالبة بالأحمر", "السالب بالأحمر*"]
+
+[targets.fcn_thousands]
+where = "Format Cells, Numbers tab"
+types = ["CheckBox"]
+en = ["Thousands separator"]
+ar = ["فاصل الآلاف", "فاصلة الآلاف"]
+
+[targets.fcn_format_code]
+where = "Format Cells, Numbers tab"
+types = ["Edit"]
+en = ["Format code*"]
+ar = ["رمز التنسيق*", "شفرة التنسيق*"]
+
+[targets.fca_horizontal]
+where = "Format Cells, Alignment tab"
+types = ["ComboBox"]
+en = ["Horizontal*"]
+ar = ["أفقي*", "أفقيًا*"]
+
+[targets.fca_vertical]
+where = "Format Cells, Alignment tab"
+types = ["ComboBox"]
+en = ["Vertical*"]
+ar = ["عمودي*", "رأسي*", "عموديًا*"]
+
+[targets.fca_indent]
+where = "Format Cells, Alignment tab"
+types = ["Spinner", "Edit"]
+en = ["Indent*"]
+ar = ["المسافة البادئة*", "إزاحة*"]
+
+[targets.fca_degrees]
+where = "Format Cells, Alignment tab"
+types = ["Spinner", "Edit"]
+en = ["Degrees*"]
+ar = ["درجات*", "الدرجات*"]
+
+[targets.fca_stacked]
+where = "Format Cells, Alignment tab"
+types = ["CheckBox"]
+en = ["Vertically stacked"]
+ar = ["مرصوص عموديًا", "مكدس عموديًا", "مكدّس رأسيًا"]
+
+[targets.fca_wrap]
+where = "Format Cells, Alignment tab"
+types = ["CheckBox"]
+en = ["Wrap text automatically"]
+ar = ["التفاف النص تلقائيًا", "لف النص تلقائيًا"]
+
+[targets.fca_shrink]
+where = "Format Cells, Alignment tab"
+types = ["CheckBox"]
+en = ["Shrink to fit cell size"]
+ar = ["تقليص ليلائم حجم الخلية", "تصغير لملاءمة حجم الخلية"]
+
+[targets.fca_hyphen]
+where = "Format Cells, Alignment tab"
+types = ["CheckBox"]
+en = ["Hyphenation active"]
+ar = ["تفعيل الواصلة", "الواصلة نشطة"]
+
+[targets.fca_direction]
+where = "Format Cells, Alignment tab"
+types = ["ComboBox"]
+en = ["Text direction*"]
+ar = ["اتجاه النص*"]
+
+[targets.fcb_presets]
+where = "Format Cells, Borders tab"
+types = ["Button", "ListItem", "RadioButton"]
+en = ["No Borders", "Box", "Outer Border*", "Remove Borders", "Set Outer Border*", "Set No Borders"]
+ar = ["بلا حدود", "إزالة الحدود", "حد خارجي*", "الحد الخارجي*", "تعيين الحد الخارجي*"]
+note = "line arrangement presets"
+
+[targets.fcb_style]
+where = "Format Cells, Borders tab"
+types = ["ComboBox", "Button", "List"]
+en = ["Style*"]
+ar = ["النمط*", "نمط*"]
+
+[targets.fcb_color]
+where = "Format Cells, Borders tab"
+types = ["ComboBox", "Button"]
+en = ["Color*"]
+ar = ["اللون*", "لون*"]
+
+[targets.fcb_width]
+where = "Format Cells, Borders tab"
+types = ["ComboBox", "Spinner", "Edit"]
+en = ["Width*"]
+ar = ["العرض*", "عرض*"]
+
+[targets.fcb_padding_sync]
+where = "Format Cells, Borders tab"
+types = ["CheckBox"]
+en = ["Synchronize"]
+ar = ["مزامنة", "تزامن"]
+
+[targets.fcb_shadow]
+where = "Format Cells, Borders tab"
+types = ["Button", "ListItem", "RadioButton"]
+en = ["Cast Shadow*", "No Shadow", "Shadow*"]
+ar = ["ظل*", "إلقاء ظل*", "بدون ظل"]
+
+[targets.fr_find]
+where = "Find & Replace dialog"
+types = ["ComboBox", "Edit"]
+en = ["Find", "Find:"]
+ar = ["بحث", "ابحث عن", "بحث:"]
+
+[targets.fr_replace_box]
+where = "Find & Replace dialog"
+types = ["ComboBox", "Edit"]
+en = ["Replace", "Replace:"]
+ar = ["استبدال", "استبدل بـ", "استبدال:"]
+
+[targets.fr_match_case]
+where = "Find & Replace dialog"
+types = ["CheckBox"]
+en = ["Match case"]
+ar = ["مطابقة حالة الأحرف", "حساسية حالة الأحرف"]
+
+[targets.fr_entire]
+where = "Find & Replace dialog"
+types = ["CheckBox"]
+en = ["Entire cells", "Entire cells only"]
+ar = ["الخلايا كاملة", "خلايا كاملة", "الخلية بأكملها"]
+
+[targets.fr_all_sheets]
+where = "Find & Replace dialog"
+types = ["CheckBox"]
+en = ["All sheets"]
+ar = ["كل الأوراق", "جميع الأوراق"]
+
+[targets.fr_find_all]
+where = "Find & Replace dialog"
+types = ["Button"]
+en = ["Find All"]
+ar = ["بحث الكل", "ابحث عن الكل", "البحث عن الكل"]
+
+[targets.fr_prev]
+where = "Find & Replace dialog"
+types = ["Button"]
+en = ["Find Previous"]
+ar = ["بحث السابق", "ابحث عن السابق", "السابق"]
+
+[targets.fr_next]
+where = "Find & Replace dialog"
+types = ["Button"]
+en = ["Find Next"]
+ar = ["بحث التالي", "ابحث عن التالي", "التالي"]
+
+[targets.fr_replace_btn]
+where = "Find & Replace dialog"
+types = ["Button"]
+en = ["Replace"]
+ar = ["استبدال", "استبدل"]
+
+[targets.fr_replace_all]
+where = "Find & Replace dialog"
+types = ["Button"]
+en = ["Replace All"]
+ar = ["استبدال الكل", "استبدل الكل"]
+
+[targets.fr_other]
+where = "Find & Replace dialog"
+types = ["Button", "TreeItem", "Group", "CheckBox"]
+en = ["Other options"]
+ar = ["خيارات أخرى", "خيارات إضافية"]
+
+[targets.fr_close]
+where = "Find & Replace dialog"
+types = ["Button"]
+en = ["Close"]
+ar = ["إغلاق", "أغلق"]
+
+[targets.so_tab_options]
+where = "Sort dialog"
+types = ["TabItem"]
+en = ["Options"]
+ar = ["خيارات", "الخيارات"]
+
+[targets.so_key1]
+where = "Sort dialog"
+types = ["ComboBox"]
+en = ["Sort Key 1*"]
+ar = ["مفتاح الفرز 1*", "مفتاح الترتيب 1*"]
+
+[targets.so_key2]
+where = "Sort dialog"
+types = ["ComboBox"]
+en = ["Sort Key 2*"]
+ar = ["مفتاح الفرز 2*", "مفتاح الترتيب 2*"]
+
+[targets.so_asc]
+where = "Sort dialog"
+types = ["RadioButton"]
+en = ["Ascending"]
+ar = ["تصاعدي", "تصاعديًا"]
+note = "first one is Sort Key 1"
+
+[targets.so_desc]
+where = "Sort dialog"
+types = ["RadioButton"]
+en = ["Descending"]
+ar = ["تنازلي", "تنازليًا"]
+
+[targets.ds_yes]
+where = "Delete sheet confirmation"
+types = ["Button"]
+en = ["Yes"]
+ar = ["نعم"]
+
+[targets.ds_no]
+where = "Delete sheet confirmation"
+types = ["Button"]
+en = ["No"]
+ar = ["لا"]
+
+[targets.sb_close]
+where = "Sidebar deck title bar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
+en = ["Close Sidebar Deck", "Close Sidebar*", "Close"]
+ar = ["إغلاق لوحة الشريط الجانبي", "إغلاق الشريط الجانبي*", "إغلاق", "أغلق"]

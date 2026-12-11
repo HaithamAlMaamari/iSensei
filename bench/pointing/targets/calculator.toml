@@ -1,0 +1,148 @@
+# Controls of Calculator (Windows 11), by type and name in each UI language. Never coordinates.
+# Names are matched after normalising case, accelerators, shortcuts like "(Ctrl+B)",
+# trailing "...", direction marks and Arabic diacritics; "Name*" matches by prefix.
+# `types` lists accepted UI Automation control types ("Text" = read by OCR only).
+# Arabic names marked by `isensei-bench resolve` as MISSING after a capture must be
+# corrected from the real screen (they were written before any Arabic capture).
+app = "calculator"
+name = "Calculator (Windows 11)"
+
+[targets.plus]
+where = "Standard keypad"
+types = ["Button"]
+en = ["Plus"]
+ar = ["زائد", "جمع"]
+automation_id = "plusButton"
+
+[targets.minus]
+where = "Standard keypad"
+types = ["Button"]
+en = ["Minus"]
+ar = ["ناقص", "طرح"]
+automation_id = "minusButton"
+
+[targets.multiply]
+where = "Standard keypad"
+types = ["Button"]
+en = ["Multiply by"]
+ar = ["ضرب في", "ضرب"]
+automation_id = "multiplyButton"
+
+[targets.divide]
+where = "Standard keypad"
+types = ["Button"]
+en = ["Divide by"]
+ar = ["قسمة على", "قسمة"]
+automation_id = "divideButton"
+
+[targets.equals]
+where = "Standard keypad"
+types = ["Button"]
+en = ["Equals"]
+ar = ["يساوي", "يساوي"]
+automation_id = "equalButton"
+
+[targets.clear]
+where = "Standard keypad"
+types = ["Button"]
+en = ["Clear"]
+ar = ["مسح", "مسح الكل"]
+automation_id = "clearButton"
+
+[targets.clear_entry]
+where = "Standard keypad"
+types = ["Button"]
+en = ["Clear entry"]
+ar = ["مسح الإدخال"]
+automation_id = "clearEntryButton"
+
+[targets.backspace]
+where = "Standard keypad"
+types = ["Button"]
+en = ["Backspace"]
+ar = ["مسافة للخلف", "حذف للخلف"]
+automation_id = "backSpaceButton"
+
+[targets.percent]
+where = "Standard keypad"
+types = ["Button"]
+en = ["Percent"]
+ar = ["نسبة مئوية", "النسبة المئوية"]
+automation_id = "percentButton"
+
+[targets.sqrt]
+where = "Standard keypad"
+types = ["Button"]
+en = ["Square root"]
+ar = ["الجذر التربيعي", "جذر تربيعي"]
+automation_id = "squareRootButton"
+
+[targets.square]
+where = "Standard keypad"
+types = ["Button"]
+en = ["Square"]
+ar = ["تربيع", "مربع"]
+automation_id = "xpower2Button"
+
+[targets.reciprocal]
+where = "Standard keypad"
+types = ["Button"]
+en = ["Reciprocal"]
+ar = ["مقلوب", "المقلوب"]
+automation_id = "invertButton"
+
+[targets.negate]
+where = "Standard keypad"
+types = ["Button"]
+en = ["Positive negative"]
+ar = ["موجب سالب", "موجب/سالب"]
+automation_id = "negateButton"
+
+[targets.decimal]
+where = "Standard keypad"
+types = ["Button"]
+en = ["Decimal separator"]
+ar = ["فاصل عشري", "الفاصلة العشرية"]
+automation_id = "decimalSeparatorButton"
+
+[targets.seven]
+where = "Standard keypad"
+types = ["Button"]
+en = ["Seven"]
+ar = ["سبعة"]
+automation_id = "num7Button"
+
+[targets.nav]
+where = "Title bar"
+types = ["Button"]
+en = ["Open Navigation"]
+ar = ["فتح التنقل", "فتح قائمة التنقل"]
+automation_id = "TogglePaneButton"
+
+[targets.history]
+where = "Title bar"
+types = ["Button"]
+en = ["Open history flyout", "History*"]
+ar = ["فتح لوحة المحفوظات", "المحفوظات*", "السجل*"]
+automation_id = "HistoryButton"
+
+[targets.mem_store]
+where = "Memory row"
+types = ["Button"]
+en = ["Memory store"]
+ar = ["تخزين في الذاكرة", "تخزين الذاكرة"]
+automation_id = "memButton"
+
+[targets.mem_recall]
+where = "Memory row"
+types = ["Button"]
+en = ["Memory recall"]
+ar = ["استدعاء الذاكرة"]
+automation_id = "MemRecall"
+
+[targets.on_top]
+where = "Title bar"
+types = ["Button"]
+en = ["Keep on top"]
+ar = ["الإبقاء في المقدمة", "إبقاء في الأعلى"]
+automation_id = "NormalAlwaysOnTopButton"

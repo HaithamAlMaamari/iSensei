@@ -1,0 +1,51 @@
+# Screen states of LibreOffice Calc, and how to set each one up by hand.
+# Common start for every state:
+#   - LibreOffice UI language matches the screen's UI language (Tools > Options >
+#     Language Settings > Languages > User interface; restart LibreOffice).
+#   - Open bench/pointing/sample/budget-en.fods for an English UI, budget-ar.fods for Arabic.
+#   - Window maximised on the main monitor. Default toolbars (Standard, Formatting),
+#     formula bar and status bar on (View menu). No other documents open.
+app = "calc"
+processes = ["soffice.bin", "soffice.exe", "scalc.exe"]
+
+[states.main]
+title = "Main window, sample budget open, sidebar collapsed"
+setup = [
+  "Open the sample budget file and maximise the window.",
+  "View > Sidebar on, then click the highlighted sidebar tab (Properties) so only the sidebar's icon strip shows.",
+  "Click cell B2 (a number).",
+]
+
+[states.sidebar_props]
+title = "Main window with the sidebar's Properties deck open"
+setup = [
+  "Same as main, then click Properties on the sidebar icon strip so the deck opens.",
+  "Click cell B2. Expand the Character, Number Format, Alignment and Cell Appearance panels if collapsed.",
+]
+
+[states.fc_numbers]
+title = "Format Cells dialog, Numbers tab"
+setup = ["From main: click B2, press Ctrl+1 (Format > Cells), click the Numbers tab."]
+
+[states.fc_alignment]
+title = "Format Cells dialog, Alignment tab"
+setup = ["From main: click A1, press Ctrl+1, click the Alignment tab."]
+
+[states.fc_borders]
+title = "Format Cells dialog, Borders tab"
+setup = ["From main: select A1:F7, press Ctrl+1, click the Borders tab."]
+
+[states.find_replace]
+title = "Find and Replace dialog, other options collapsed"
+setup = ["From main: press Ctrl+H (Edit > Find and Replace). Leave Other options collapsed."]
+
+[states.sort]
+title = "Sort dialog, Sort Criteria tab"
+setup = ["From main: select A1:F7, choose Data > Sort, stay on the Sort Criteria tab."]
+
+[states.delete_sheet]
+title = "Delete sheet confirmation"
+setup = [
+  "From main: right-click the sheet tab, choose Delete Sheet. Leave the question box open.",
+  "Do NOT answer it during capture. Afterwards press No.",
+]

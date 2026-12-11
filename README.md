@@ -42,6 +42,7 @@ Checks, the same ones CI runs:
 npm run lint; npm test; npm run build                     # frontend
 cd src-tauri; cargo fmt --check; cargo clippy --all-targets -- -D warnings; cargo test; cd ..
 cd sidecar; uv sync; uv run ruff check .; uv run mypy; uv run pytest; cd ..
+cd bench; uv sync; uv run isensei-bench validate; uv run ruff check .; uv run mypy; uv run pytest; cd ..
 ```
 
 Installer build (unsigned until binaries are published): `npm run tauri build`.

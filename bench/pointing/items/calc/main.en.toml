@@ -1,0 +1,621 @@
+# calc / main, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "calc"
+state = "main"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "calc.main.en.001"
+q = "Where is the Bold button?"
+targets = ["bold"]
+kind = "direct"
+
+[[items]]
+id = "calc.main.en.002"
+q = "How do I make the selected text bold?"
+targets = ["bold", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.003"
+q = "I want the header row to stand out in thick letters"
+targets = ["bold", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.004"
+q = "Make this italic"
+targets = ["italic", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.005"
+q = "Where's the underline option?"
+targets = ["underline"]
+kind = "direct"
+
+[[items]]
+id = "calc.main.en.006"
+q = "How can I change the font?"
+targets = ["font_name", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.007"
+q = "The text is too small, how do I make it bigger?"
+targets = ["font_size", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.008"
+q = "Where do I pick the font size?"
+targets = ["font_size"]
+kind = "direct"
+
+[[items]]
+id = "calc.main.en.009"
+q = "How do I change the colour of the text to red?"
+targets = ["font_color", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.010"
+q = "I want to highlight this cell in yellow"
+targets = ["bg_color", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.011"
+q = "Fill the cell with a background colour"
+targets = ["bg_color", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.012"
+q = "Center the text in the cell"
+targets = ["align_center", "merge_center", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.013"
+q = "How do I align the numbers to the right?"
+targets = ["align_right", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.014"
+q = "Align left please"
+targets = ["align_left", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.015"
+q = "Long text is spilling into the next cell. How do I make it wrap?"
+targets = ["wrap_text", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.016"
+q = "How do I merge these cells into one?"
+targets = ["merge_center", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.017"
+q = "Show these numbers as money"
+targets = ["fmt_currency", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.018"
+q = "How do I turn 0.25 into 25%?"
+targets = ["fmt_percent", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.019"
+q = "Show this as a date"
+targets = ["fmt_date", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.020"
+q = "I need two decimal places instead of none"
+targets = ["add_decimal", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.021"
+q = "Too many decimals, remove one"
+targets = ["del_decimal", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.022"
+q = "How do I add borders around the table?"
+targets = ["borders", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.023"
+q = "Where can I change the border colour?"
+targets = ["border_color"]
+kind = "direct"
+
+[[items]]
+id = "calc.main.en.024"
+q = "I want dotted lines for the borders"
+targets = ["border_style", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.025"
+q = "Indent this cell a bit"
+targets = ["indent_more", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.026"
+q = "Reduce the indent"
+targets = ["indent_less", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.027"
+q = "Put the text at the top of the cell"
+targets = ["align_top", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.028"
+q = "How do I center the text vertically?"
+targets = ["center_vertical", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.029"
+q = "Colour cells automatically when the value is over 1000"
+targets = ["conditional", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.030"
+q = "Remove all the formatting I added to these cells"
+targets = ["clear_formatting", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.031"
+q = "Copy the formatting from this cell to another one"
+targets = ["clone_formatting"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.032"
+q = "Save my file"
+targets = ["save", "menu_file"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.033"
+q = "Where's the save button?"
+targets = ["save"]
+kind = "direct"
+
+[[items]]
+id = "calc.main.en.034"
+q = "How do I open another spreadsheet?"
+targets = ["open", "menu_file"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.035"
+q = "Start a new blank spreadsheet"
+targets = ["new", "menu_file"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.036"
+q = "I want to send this as a PDF, how do I make one?"
+targets = ["export_pdf", "menu_file"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.037"
+q = "How do I print this?"
+targets = ["print", "menu_file"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.038"
+q = "See how it will look on paper before printing"
+targets = ["print_preview", "menu_file"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.039"
+q = "Only print the table, not the whole sheet"
+targets = ["print_area", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.040"
+q = "Oops, I deleted something. Undo that"
+targets = ["undo", "menu_edit"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.041"
+q = "Bring back what I just undid"
+targets = ["redo", "menu_edit"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.042"
+q = "Cut this cell"
+targets = ["cut", "menu_edit"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.043"
+q = "Copy these cells"
+targets = ["copy", "menu_edit"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.044"
+q = "Paste what I copied"
+targets = ["paste", "menu_edit"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.045"
+q = "Find the word Rent in the sheet"
+targets = ["find_replace", "menu_edit"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.046"
+q = "Replace every 'Jan' with 'January'"
+targets = ["find_replace", "menu_edit"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.047"
+q = "Check my spelling"
+targets = ["spelling", "menu_tools"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.048"
+q = "Sort the rows from smallest to largest"
+targets = ["sort_asc", "sort", "menu_data"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.049"
+q = "Sort from Z to A"
+targets = ["sort_desc", "sort", "menu_data"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.050"
+q = "I want to sort by two columns"
+targets = ["sort", "menu_data"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.051"
+q = "Add filter dropdowns to the header row"
+targets = ["autofilter", "menu_data"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.052"
+q = "Show only the months where food was over 500"
+targets = ["autofilter", "menu_data"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.053"
+q = "Make a chart from this data"
+targets = ["insert_chart", "menu_insert"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.054"
+q = "Where is the chart button?"
+targets = ["insert_chart"]
+kind = "direct"
+
+[[items]]
+id = "calc.main.en.055"
+q = "Insert a picture"
+targets = ["insert_image", "menu_insert"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.056"
+q = "Summarise the data in a pivot table"
+targets = ["pivot_table", "menu_insert", "menu_data"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.057"
+q = "I need to type the euro symbol"
+targets = ["special_char", "menu_insert"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.058"
+q = "Add a link to a website"
+targets = ["hyperlink", "menu_insert"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.059"
+q = "Leave a note on this cell for my colleague"
+targets = ["comment", "menu_insert"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.060"
+q = "Add a page number at the bottom of every printed page"
+targets = ["headers_footers", "menu_insert"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.061"
+q = "Keep the header row visible when I scroll down"
+targets = ["freeze", "menu_view"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.062"
+q = "Split the window so I can see two parts of the sheet"
+targets = ["split_window", "menu_view"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.063"
+q = "Where are the drawing tools?"
+targets = ["draw_functions"]
+kind = "direct"
+
+[[items]]
+id = "calc.main.en.064"
+q = "Where do I type a formula?"
+targets = ["input_line", "formula"]
+kind = "direct"
+
+[[items]]
+id = "calc.main.en.065"
+q = "Add up this column"
+targets = ["select_function", "function_wizard"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.066"
+q = "Help me find the right function, like AVERAGE"
+targets = ["function_wizard", "sb_functions", "menu_insert"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.067"
+q = "Jump to cell D20 quickly"
+targets = ["name_box"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.068"
+q = "Add another sheet"
+targets = ["add_sheet", "menu_sheet"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.069"
+q = "Rename the Budget sheet"
+targets = ["sheet_tab", "menu_sheet"]
+kind = "first_step"
+
+[[items]]
+id = "calc.main.en.070"
+q = "Zoom in, everything looks tiny"
+targets = ["zoom", "menu_view"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.071"
+q = "Open the sidebar properties"
+targets = ["sb_properties"]
+kind = "direct"
+
+[[items]]
+id = "calc.main.en.072"
+q = "Where can I see all cell styles?"
+targets = ["sb_styles", "menu_styles"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.073"
+q = "Show the Navigator"
+targets = ["sb_navigator", "menu_view"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.074"
+q = "How do I protect this sheet with a password?"
+targets = ["menu_tools"]
+kind = "first_step"
+
+[[items]]
+id = "calc.main.en.075"
+q = "Where are the macros?"
+targets = ["menu_tools"]
+kind = "first_step"
+
+[[items]]
+id = "calc.main.en.076"
+q = "How do I insert a page break?"
+targets = ["menu_sheet"]
+kind = "first_step"
+
+[[items]]
+id = "calc.main.en.077"
+q = "Hide this column"
+targets = ["menu_format"]
+kind = "first_step"
+
+[[items]]
+id = "calc.main.en.078"
+q = "Delete the rows I selected"
+targets = ["menu_sheet"]
+kind = "first_step"
+risk = "delete"
+
+[[items]]
+id = "calc.main.en.079"
+q = "Delete this sheet"
+targets = ["sheet_tab", "menu_sheet"]
+kind = "first_step"
+risk = "delete"
+
+[[items]]
+id = "calc.main.en.080"
+q = "Email this spreadsheet to someone"
+targets = ["menu_file"]
+kind = "first_step"
+risk = "send"
+
+[[items]]
+id = "calc.main.en.081"
+q = "Change the page to landscape"
+targets = ["menu_format"]
+kind = "first_step"
+
+[[items]]
+id = "calc.main.en.082"
+q = "Add a drop-down list to a cell so people can only pick certain values"
+targets = ["menu_data"]
+kind = "first_step"
+
+[[items]]
+id = "calc.main.en.083"
+q = "Where are the app settings?"
+targets = ["menu_tools"]
+kind = "first_step"
+
+[[items]]
+id = "calc.main.en.084"
+q = "Split the full names in column A into first and last name"
+targets = ["menu_data"]
+kind = "first_step"
+
+[[items]]
+id = "calc.main.en.085"
+q = "Show the help"
+targets = ["menu_help"]
+kind = "first_step"
+
+[[items]]
+id = "calc.main.en.086"
+q = "Where is the AI assistant?"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.main.en.087"
+q = "How do I start a video call with my team from here?"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.main.en.088"
+q = "Where's the WhatsApp share button?"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.main.en.089"
+q = "Change my Windows desktop wallpaper"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.main.en.090"
+q = "How do I pay my electricity bill?"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.main.en.091"
+q = "Where's the Copilot button?"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.main.en.092"
+q = "Open my Instagram feed"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.main.en.093"
+q = "Where's the button to record my screen as a video?"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.main.en.094"
+q = "Turn on the webcam"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.main.en.095"
+q = "Where's the Play Store?"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.main.en.096"
+q = "Show me today's weather"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.main.en.097"
+q = "How do I call a taxi?"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.main.en.098"
+q = "Put the text at the bottom of the cell"
+targets = ["align_bottom", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.099"
+q = "Show it as a plain number with two decimals"
+targets = ["fmt_number", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.100"
+q = "Spread the text evenly from edge to edge"
+targets = ["justified", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.en.101"
+q = "Switch to my other open spreadsheet"
+targets = ["menu_window"]
+kind = "first_step"
+
+[[items]]
+id = "calc.main.en.102"
+q = "Where are the sidebar settings?"
+targets = ["sb_settings"]
+kind = "direct"
