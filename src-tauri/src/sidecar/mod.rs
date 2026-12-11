@@ -52,10 +52,10 @@ impl SidecarState {
     }
 }
 
-/// Called once at startup from [`crate::run`]. Starts the sidecar in the
+/// Called once at startup from [`crate::run`], which already manages
+/// [`SidecarState`]. Starts the sidecar in the
 /// background so the first question does not wait for Python to load.
 pub fn setup(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
-    app.manage(SidecarState::default());
     let handle = app.handle().clone();
     std::thread::spawn(move || {
         let state = handle.state::<SidecarState>();
