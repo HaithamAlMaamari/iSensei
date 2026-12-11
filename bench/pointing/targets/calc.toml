@@ -77,7 +77,7 @@ ar = ["مساعدة"]
 [targets.new]
 where = "Standard toolbar"
 types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
-en = ["New", "New Spreadsheet"]
+en = ["New", "New Spreadsheet", "New Document"]
 ar = ["جديد", "جدول ممتد جديد"]
 
 [targets.open]
@@ -137,7 +137,7 @@ ar = ["استنساخ التنسيق", "نسخ التنسيق"]
 [targets.clear_formatting]
 where = "Standard toolbar"
 types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
-en = ["Clear Direct Formatting"]
+en = ["Clear Direct Formatting", "Clear"]
 ar = ["مسح التنسيق المباشر", "امسح التنسيق المباشر"]
 
 [targets.undo]
@@ -209,7 +209,7 @@ ar = ["إدراج أو تحرير جدول محوري", "جدول محوري*"]
 [targets.special_char]
 where = "Standard toolbar"
 types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
-en = ["Insert Special Character", "Special Character*"]
+en = ["Insert Special Character", "Special Character*", "Symbol"]
 ar = ["إدراج حرف خاص", "حرف خاص*", "رموز خاصة*"]
 
 [targets.hyperlink]
@@ -251,7 +251,7 @@ ar = ["تقسيم النافذة", "قسّم النافذة"]
 [targets.draw_functions]
 where = "Standard toolbar"
 types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
-en = ["Show Draw Functions"]
+en = ["Show Draw Functions", "Draw Functions"]
 ar = ["إظهار دالات الرسم", "إظهار وظائف الرسم"]
 
 [targets.font_name]
@@ -353,25 +353,25 @@ ar = ["محاذاة لأسفل", "محاذاة للأسفل"]
 [targets.fmt_currency]
 where = "Formatting toolbar"
 types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
-en = ["Format as Currency"]
+en = ["Format as Currency", "Currency"]
 ar = ["التنسيق كعملة", "تنسيق كعملة", "عملة"]
 
 [targets.fmt_percent]
 where = "Formatting toolbar"
 types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
-en = ["Format as Percent"]
+en = ["Format as Percent", "Percent"]
 ar = ["التنسيق كنسبة مئوية", "تنسيق كنسبة مئوية", "نسبة مئوية"]
 
 [targets.fmt_number]
 where = "Formatting toolbar"
 types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
-en = ["Format as Number"]
+en = ["Format as Number", "Number"]
 ar = ["التنسيق كرقم", "تنسيق كرقم", "رقم"]
 
 [targets.fmt_date]
 where = "Formatting toolbar"
 types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
-en = ["Format as Date"]
+en = ["Format as Date", "Date"]
 ar = ["التنسيق كتاريخ", "تنسيق كتاريخ", "تاريخ"]
 
 [targets.add_decimal]
@@ -389,13 +389,13 @@ ar = ["حذف منزلة عشرية", "احذف منزلة عشرية"]
 [targets.indent_more]
 where = "Formatting toolbar"
 types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
-en = ["Increase Indent"]
+en = ["Increase Indent", "Increase"]
 ar = ["زيادة المسافة البادئة", "زيادة الإزاحة"]
 
 [targets.indent_less]
 where = "Formatting toolbar"
 types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
-en = ["Decrease Indent"]
+en = ["Decrease Indent", "Decrease"]
 ar = ["إنقاص المسافة البادئة", "تقليل المسافة البادئة", "إنقاص الإزاحة"]
 
 [targets.borders]
@@ -462,7 +462,7 @@ note = "the sample file's only sheet"
 [targets.add_sheet]
 where = "Sheet tabs"
 types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
-en = ["Insert Sheet", "Add Sheet", "Append Sheet*", "Insert sheet*"]
+en = ["Insert Sheet", "Add Sheet", "Append Sheet*", "Insert sheet*", "Add"]
 ar = ["إدراج ورقة", "أضف ورقة", "إضافة ورقة*", "إلحاق ورقة*"]
 
 [targets.zoom]
@@ -534,7 +534,7 @@ ar = ["تصغير حجم الخط", "إنقاص حجم الخط", "تصغير ا
 
 [targets.sbp_category]
 where = "Sidebar, Properties deck"
-types = ["ComboBox", "List"]
+types = ["ComboBox", "List", "Edit"]
 en = ["Category", "Select a category*"]
 ar = ["الفئة", "اختر فئة*"]
 
@@ -577,7 +577,7 @@ ar = ["دمج الخلايا", "ادمج الخلايا"]
 [targets.sbp_rotation]
 where = "Sidebar, Properties deck"
 types = ["Spinner", "Edit", "ComboBox"]
-en = ["Text orientation", "Rotation*"]
+en = ["Text orientation*", "Rotation*"]
 ar = ["اتجاه النص", "تدوير*", "زاوية النص"]
 
 [targets.sbp_cell_bg]
@@ -601,43 +601,43 @@ note = "panel title button opens Format Cells, Numbers"
 
 [targets.fc_tab_numbers]
 where = "Format Cells dialog"
-types = ["TabItem"]
+types = ["TabItem", "ListItem"]
 en = ["Numbers"]
 ar = ["أرقام", "الأرقام", "أعداد"]
 
 [targets.fc_tab_font]
 where = "Format Cells dialog"
-types = ["TabItem"]
+types = ["TabItem", "ListItem"]
 en = ["Font"]
 ar = ["الخط", "خط"]
 
 [targets.fc_tab_effects]
 where = "Format Cells dialog"
-types = ["TabItem"]
+types = ["TabItem", "ListItem"]
 en = ["Font Effects"]
 ar = ["تأثيرات الخط", "مؤثرات الخط"]
 
 [targets.fc_tab_alignment]
 where = "Format Cells dialog"
-types = ["TabItem"]
+types = ["TabItem", "ListItem"]
 en = ["Alignment"]
 ar = ["محاذاة", "المحاذاة"]
 
 [targets.fc_tab_borders]
 where = "Format Cells dialog"
-types = ["TabItem"]
-en = ["Borders"]
+types = ["TabItem", "ListItem"]
+en = ["Borders", "Border"]
 ar = ["حدود", "الحدود"]
 
 [targets.fc_tab_background]
 where = "Format Cells dialog"
-types = ["TabItem"]
+types = ["TabItem", "ListItem"]
 en = ["Background"]
 ar = ["خلفية", "الخلفية"]
 
 [targets.fc_tab_protection]
 where = "Format Cells dialog"
-types = ["TabItem"]
+types = ["TabItem", "ListItem"]
 en = ["Cell Protection"]
 ar = ["حماية الخلية", "حماية الخلايا"]
 
@@ -716,8 +716,8 @@ ar = ["علمي", "علمية"]
 
 [targets.fcn_language]
 where = "Format Cells, Numbers tab"
-types = ["ComboBox"]
-en = ["Language*"]
+types = ["ComboBox", "Edit"]
+en = ["Language*", "Locale*"]
 ar = ["اللغة*", "لغة*"]
 
 [targets.fcn_decimals]
@@ -735,7 +735,7 @@ ar = ["أصفار بادئة*", "الأصفار البادئة*"]
 [targets.fcn_neg_red]
 where = "Format Cells, Numbers tab"
 types = ["CheckBox"]
-en = ["Negative numbers in red"]
+en = ["Negative numbers in red", "Negative numbers red"]
 ar = ["الأرقام السالبة باللون الأحمر", "الأعداد السالبة بالأحمر", "السالب بالأحمر*"]
 
 [targets.fcn_thousands]
@@ -752,13 +752,13 @@ ar = ["رمز التنسيق*", "شفرة التنسيق*"]
 
 [targets.fca_horizontal]
 where = "Format Cells, Alignment tab"
-types = ["ComboBox"]
+types = ["ComboBox", "Edit"]
 en = ["Horizontal*"]
 ar = ["أفقي*", "أفقيًا*"]
 
 [targets.fca_vertical]
 where = "Format Cells, Alignment tab"
-types = ["ComboBox"]
+types = ["ComboBox", "Edit"]
 en = ["Vertical*"]
 ar = ["عمودي*", "رأسي*", "عموديًا*"]
 
@@ -800,7 +800,7 @@ ar = ["تفعيل الواصلة", "الواصلة نشطة"]
 
 [targets.fca_direction]
 where = "Format Cells, Alignment tab"
-types = ["ComboBox"]
+types = ["ComboBox", "Edit"]
 en = ["Text direction*"]
 ar = ["اتجاه النص*"]
 
@@ -813,7 +813,7 @@ note = "line arrangement presets"
 
 [targets.fcb_style]
 where = "Format Cells, Borders tab"
-types = ["ComboBox", "Button", "List"]
+types = ["ComboBox", "Button", "List", "MenuItem"]
 en = ["Style*"]
 ar = ["النمط*", "نمط*"]
 
@@ -826,7 +826,7 @@ ar = ["اللون*", "لون*"]
 [targets.fcb_width]
 where = "Format Cells, Borders tab"
 types = ["ComboBox", "Spinner", "Edit"]
-en = ["Width*"]
+en = ["Width*", "Thickness*"]
 ar = ["العرض*", "عرض*"]
 
 [targets.fcb_padding_sync]
@@ -915,7 +915,7 @@ ar = ["إغلاق", "أغلق"]
 
 [targets.so_tab_options]
 where = "Sort dialog"
-types = ["TabItem"]
+types = ["TabItem", "ListItem"]
 en = ["Options"]
 ar = ["خيارات", "الخيارات"]
 

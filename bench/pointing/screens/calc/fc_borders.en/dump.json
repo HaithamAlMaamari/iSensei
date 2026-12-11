@@ -1,0 +1,2115 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "soffice.bin",
+  "title": "Format Cells",
+  "class_name": "SALSUBFRAME",
+  "rect": {
+   "left": 582,
+   "top": 234,
+   "right": 1337,
+   "bottom": 791
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "image_size": [
+  755,
+  557
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 7,
+  "accessibility": 119,
+  "ocr": 469,
+  "candidates": 1,
+  "total": 599
+ },
+ "counts": {
+  "accessibility_nodes": 86,
+  "ocr_lines": 28,
+  "candidates": 64,
+  "from_accessibility": 64,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimise",
+   "rect": {
+    "left": 1197,
+    "top": 235,
+    "right": 1244,
+    "bottom": 265
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Maximise",
+   "rect": {
+    "left": 1244,
+    "top": 235,
+    "right": 1290,
+    "bottom": 265
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "rect": {
+    "left": 1290,
+    "top": 235,
+    "right": 1337,
+    "bottom": 265
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Numbers",
+   "containers": [
+    "Format Cells"
+   ],
+   "ocr_text": "O.O Nunoers",
+   "rect": {
+    "left": 595,
+    "top": 277,
+    "right": 730,
+    "bottom": 309
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Line Arrangement",
+   "containers": [
+    "Line Arrangement",
+    "Format Cells"
+   ],
+   "ocr_text": "LiE ru.gandlt&",
+   "rect": {
+    "left": 740,
+    "top": 279,
+    "right": 839,
+    "bottom": 295
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Padding",
+   "containers": [
+    "Padding",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 996,
+    "top": 279,
+    "right": 1041,
+    "bottom": 295
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Font",
+   "containers": [
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 595,
+    "top": 309,
+    "right": 730,
+    "bottom": 341
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Presets:",
+   "containers": [
+    "Line Arrangement",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 752,
+    "top": 302,
+    "right": 793,
+    "bottom": 324
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "List",
+   "name": "Presets:",
+   "containers": [
+    "Line Arrangement",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 799,
+    "top": 301,
+    "right": 924,
+    "bottom": 326
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "No Borders",
+   "containers": [
+    "Presets:",
+    "Line Arrangement",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 799,
+    "top": 301,
+    "right": 824,
+    "bottom": 326
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Outer Border Only",
+   "containers": [
+    "Presets:",
+    "Line Arrangement",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 824,
+    "top": 301,
+    "right": 849,
+    "bottom": 326
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Outer Border and Horizontal Lines",
+   "containers": [
+    "Presets:",
+    "Line Arrangement",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 849,
+    "top": 301,
+    "right": 874,
+    "bottom": 326
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Outer Border and All Inner Lines",
+   "containers": [
+    "Presets:",
+    "Line Arrangement",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 874,
+    "top": 301,
+    "right": 899,
+    "bottom": 326
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Outer Border Without Changing Inner Lines",
+   "containers": [
+    "Presets:",
+    "Line Arrangement",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 899,
+    "top": 301,
+    "right": 924,
+    "bottom": 326
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Left:",
+   "containers": [
+    "Padding",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 1008,
+    "top": 301,
+    "right": 1057,
+    "bottom": 323
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Spinner",
+   "name": "Left:",
+   "containers": [
+    "Padding",
+    "Format Cells"
+   ],
+   "ocr_text": "0.35 rrm",
+   "rect": {
+    "left": 1063,
+    "top": 301,
+    "right": 1169,
+    "bottom": 323
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "User-defined:",
+   "containers": [
+    "Line Arrangement",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 752,
+    "top": 329,
+    "right": 958,
+    "bottom": 345
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Right:",
+   "containers": [
+    "Padding",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 1008,
+    "top": 326,
+    "right": 1057,
+    "bottom": 348
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Spinner",
+   "name": "Right:",
+   "containers": [
+    "Padding",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 1063,
+    "top": 326,
+    "right": 1169,
+    "bottom": 348
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Font Effects",
+   "containers": [
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 595,
+    "top": 341,
+    "right": 730,
+    "bottom": 373
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Top border line",
+   "containers": [
+    "Border setting",
+    "Line Arrangement",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 805,
+    "top": 354,
+    "right": 920,
+    "bottom": 370
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Top:",
+   "containers": [
+    "Padding",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 1008,
+    "top": 351,
+    "right": 1057,
+    "bottom": 373
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Spinner",
+   "name": "Top:",
+   "containers": [
+    "Padding",
+    "Format Cells"
+   ],
+   "ocr_text": "0.35 rrm",
+   "rect": {
+    "left": 1063,
+    "top": 351,
+    "right": 1169,
+    "bottom": 373
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Alignment",
+   "containers": [
+    "Format Cells"
+   ],
+   "ocr_text": "AliYMTE1t",
+   "rect": {
+    "left": 595,
+    "top": 373,
+    "right": 730,
+    "bottom": 405
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Bottom:",
+   "containers": [
+    "Padding",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 1008,
+    "top": 376,
+    "right": 1057,
+    "bottom": 398
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "Spinner",
+   "name": "Bottom:",
+   "containers": [
+    "Padding",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 1063,
+    "top": 376,
+    "right": 1169,
+    "bottom": 398
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Asian Typography",
+   "containers": [
+    "Format Cells"
+   ],
+   "ocr_text": "A Asian Typcyaphy",
+   "rect": {
+    "left": 595,
+    "top": 405,
+    "right": 730,
+    "bottom": 437
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "Custom",
+   "name": "Border setting",
+   "containers": [
+    "Line Arrangement",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 800,
+    "top": 349,
+    "right": 957,
+    "bottom": 479
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Left border line",
+   "containers": [
+    "Border setting",
+    "Line Arrangement",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 805,
+    "top": 354,
+    "right": 821,
+    "bottom": 469
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Horizontal border line",
+   "containers": [
+    "Border setting",
+    "Line Arrangement",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 805,
+    "top": 405,
+    "right": 920,
+    "bottom": 418
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 31,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Diagonal border line from top left to bottom right",
+   "containers": [
+    "Border setting",
+    "Line Arrangement",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 821,
+    "top": 370,
+    "right": 906,
+    "bottom": 455
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 32,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Diagonal border line from bottom left to top right",
+   "containers": [
+    "Border setting",
+    "Line Arrangement",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 821,
+    "top": 370,
+    "right": 906,
+    "bottom": 455
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 33,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Vertical border line",
+   "containers": [
+    "Border setting",
+    "Line Arrangement",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 856,
+    "top": 354,
+    "right": 869,
+    "bottom": 469
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 34,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Right border line",
+   "containers": [
+    "Border setting",
+    "Line Arrangement",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 904,
+    "top": 354,
+    "right": 920,
+    "bottom": 469
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 35,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Synchronize",
+   "containers": [
+    "Padding",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 1008,
+    "top": 401,
+    "right": 1169,
+    "bottom": 417
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 36,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Border",
+   "containers": [
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 595,
+    "top": 437,
+    "right": 730,
+    "bottom": 469
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 37,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Bottom border line",
+   "containers": [
+    "Border setting",
+    "Line Arrangement",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 805,
+    "top": 453,
+    "right": 920,
+    "bottom": 469
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 38,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Background",
+   "containers": [
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 595,
+    "top": 469,
+    "right": 730,
+    "bottom": 501
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 39,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Adjacent Cells:",
+   "containers": [
+    "Line Arrangement",
+    "Format Cells"
+   ],
+   "ocr_text": "AcWd1t",
+   "rect": {
+    "left": 752,
+    "top": 483,
+    "right": 958,
+    "bottom": 499
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 40,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Cell Protection",
+   "containers": [
+    "Format Cells"
+   ],
+   "ocr_text": "a Cell Protecbon",
+   "rect": {
+    "left": 595,
+    "top": 501,
+    "right": 730,
+    "bottom": 533
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 41,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Remove border",
+   "containers": [
+    "Line Arrangement",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 752,
+    "top": 502,
+    "right": 958,
+    "bottom": 518
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 42,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Line",
+   "containers": [
+    "Line",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 740,
+    "top": 530,
+    "right": 763,
+    "bottom": 546
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 43,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Shadow Style",
+   "containers": [
+    "Shadow Style",
+    "Format Cells"
+   ],
+   "ocr_text": "Stwiow",
+   "rect": {
+    "left": 996,
+    "top": 530,
+    "right": 1070,
+    "bottom": 546
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 44,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Style:",
+   "containers": [
+    "Line",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 752,
+    "top": 552,
+    "right": 807,
+    "bottom": 582
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 45,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "Style:",
+   "containers": [
+    "Line",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 813,
+    "top": 552,
+    "right": 972,
+    "bottom": 582
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 46,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Position:",
+   "containers": [
+    "Shadow Style",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 1008,
+    "top": 552,
+    "right": 1057,
+    "bottom": 582
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 47,
+   "source": "uia",
+   "control_type": "List",
+   "name": "Position:",
+   "containers": [
+    "Shadow Style",
+    "Format Cells"
+   ],
+   "ocr_text": "QÄ O O O",
+   "rect": {
+    "left": 1063,
+    "top": 552,
+    "right": 1193,
+    "bottom": 578
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 48,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "No Shadow",
+   "containers": [
+    "Position:",
+    "Shadow Style",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 1063,
+    "top": 552,
+    "right": 1089,
+    "bottom": 578
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 49,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Cast Shadow to Bottom Right",
+   "containers": [
+    "Position:",
+    "Shadow Style",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 1089,
+    "top": 552,
+    "right": 1115,
+    "bottom": 578
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 50,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Cast Shadow to Top Right",
+   "containers": [
+    "Position:",
+    "Shadow Style",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 1115,
+    "top": 552,
+    "right": 1141,
+    "bottom": 578
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 51,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Cast Shadow to Bottom Left",
+   "containers": [
+    "Position:",
+    "Shadow Style",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 1141,
+    "top": 552,
+    "right": 1167,
+    "bottom": 578
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 52,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Cast Shadow to Top Left",
+   "containers": [
+    "Position:",
+    "Shadow Style",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 1167,
+    "top": 552,
+    "right": 1193,
+    "bottom": 578
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 53,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Color:",
+   "containers": [
+    "Line",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 752,
+    "top": 585,
+    "right": 807,
+    "bottom": 615
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 54,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "Black",
+   "containers": [
+    "Line",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 813,
+    "top": 585,
+    "right": 972,
+    "bottom": 615
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 55,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Color:",
+   "containers": [
+    "Shadow Style",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 1008,
+    "top": 585,
+    "right": 1057,
+    "bottom": 615
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 56,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "Gray",
+   "containers": [
+    "Shadow Style",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 1063,
+    "top": 585,
+    "right": 1222,
+    "bottom": 615
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 57,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Thickness:",
+   "containers": [
+    "Line",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 752,
+    "top": 618,
+    "right": 807,
+    "bottom": 641
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 58,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Thickness:",
+   "containers": [
+    "Line",
+    "Format Cells"
+   ],
+   "ocr_text": "(U75pt)",
+   "value": "Thin (0.75pt)",
+   "rect": {
+    "left": 813,
+    "top": 618,
+    "right": 928,
+    "bottom": 641
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 59,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Distance:",
+   "containers": [
+    "Shadow Style",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 1008,
+    "top": 618,
+    "right": 1057,
+    "bottom": 640
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 60,
+   "source": "uia",
+   "control_type": "Spinner",
+   "name": "Distance:",
+   "containers": [
+    "Shadow Style",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 1063,
+    "top": 618,
+    "right": 1169,
+    "bottom": 640
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 61,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Help",
+   "containers": [
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 596,
+    "top": 747,
+    "right": 681,
+    "bottom": 777
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 62,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Reset",
+   "containers": [
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 1056,
+    "top": 747,
+    "right": 1141,
+    "bottom": 777
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 63,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "OK",
+   "containers": [
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 1147,
+    "top": 747,
+    "right": 1232,
+    "bottom": 777
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 64,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Cancel",
+   "containers": [
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 1238,
+    "top": 747,
+    "right": 1323,
+    "bottom": 777
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "Format Cells",
+   "rect": {
+    "left": 592,
+    "top": 245,
+    "right": 657,
+    "bottom": 255
+   },
+   "words": [
+    {
+     "text": "Format",
+     "rect": {
+      "left": 592,
+      "top": 245,
+      "right": 629,
+      "bottom": 255
+     }
+    },
+    {
+     "text": "Cells",
+     "rect": {
+      "left": 632,
+      "top": 245,
+      "right": 657,
+      "bottom": 255
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "LiE ru.gandlt&",
+   "rect": {
+    "left": 740,
+    "top": 283,
+    "right": 838,
+    "bottom": 295
+   },
+   "words": [
+    {
+     "text": "LiE",
+     "rect": {
+      "left": 740,
+      "top": 283,
+      "right": 763,
+      "bottom": 293
+     }
+    },
+    {
+     "text": "ru.gandlt&",
+     "rect": {
+      "left": 765,
+      "top": 283,
+      "right": 838,
+      "bottom": 295
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "O.O Nunoers",
+   "rect": {
+    "left": 600,
+    "top": 286,
+    "right": 680,
+    "bottom": 304
+   },
+   "words": [
+    {
+     "text": "O.O",
+     "rect": {
+      "left": 600,
+      "top": 286,
+      "right": 623,
+      "bottom": 304
+     }
+    },
+    {
+     "text": "Nunoers",
+     "rect": {
+      "left": 631,
+      "top": 290,
+      "right": 680,
+      "bottom": 300
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "0.35 rrm",
+   "rect": {
+    "left": 1066,
+    "top": 308,
+    "right": 1110,
+    "bottom": 318
+   },
+   "words": [
+    {
+     "text": "0.35",
+     "rect": {
+      "left": 1066,
+      "top": 308,
+      "right": 1087,
+      "bottom": 318
+     }
+    },
+    {
+     "text": "rrm",
+     "rect": {
+      "left": 1090,
+      "top": 311,
+      "right": 1110,
+      "bottom": 318
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Presets:",
+   "rect": {
+    "left": 752,
+    "top": 309,
+    "right": 792,
+    "bottom": 319
+   },
+   "words": [
+    {
+     "text": "Presets:",
+     "rect": {
+      "left": 752,
+      "top": 309,
+      "right": 792,
+      "bottom": 319
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Font",
+   "rect": {
+    "left": 631,
+    "top": 322,
+    "right": 656,
+    "bottom": 332
+   },
+   "words": [
+    {
+     "text": "Font",
+     "rect": {
+      "left": 631,
+      "top": 322,
+      "right": 656,
+      "bottom": 332
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "User-defined:",
+   "rect": {
+    "left": 752,
+    "top": 333,
+    "right": 823,
+    "bottom": 343
+   },
+   "words": [
+    {
+     "text": "User-defined:",
+     "rect": {
+      "left": 752,
+      "top": 333,
+      "right": 823,
+      "bottom": 343
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "A Font Effects",
+   "rect": {
+    "left": 605,
+    "top": 349,
+    "right": 694,
+    "bottom": 364
+   },
+   "words": [
+    {
+     "text": "A",
+     "rect": {
+      "left": 605,
+      "top": 349,
+      "right": 618,
+      "bottom": 364
+     }
+    },
+    {
+     "text": "Font",
+     "rect": {
+      "left": 631,
+      "top": 354,
+      "right": 656,
+      "bottom": 364
+     }
+    },
+    {
+     "text": "Effects",
+     "rect": {
+      "left": 659,
+      "top": 354,
+      "right": 694,
+      "bottom": 364
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Top:",
+   "rect": {
+    "left": 1008,
+    "top": 358,
+    "right": 1030,
+    "bottom": 370
+   },
+   "words": [
+    {
+     "text": "Top:",
+     "rect": {
+      "left": 1008,
+      "top": 358,
+      "right": 1030,
+      "bottom": 370
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "0.35 rrm",
+   "rect": {
+    "left": 1066,
+    "top": 358,
+    "right": 1110,
+    "bottom": 368
+   },
+   "words": [
+    {
+     "text": "0.35",
+     "rect": {
+      "left": 1066,
+      "top": 358,
+      "right": 1087,
+      "bottom": 367
+     }
+    },
+    {
+     "text": "rrm",
+     "rect": {
+      "left": 1090,
+      "top": 361,
+      "right": 1110,
+      "bottom": 368
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Bottorn: 0.35",
+   "rect": {
+    "left": 1008,
+    "top": 383,
+    "right": 1087,
+    "bottom": 393
+   },
+   "words": [
+    {
+     "text": "Bottorn:",
+     "rect": {
+      "left": 1008,
+      "top": 383,
+      "right": 1050,
+      "bottom": 393
+     }
+    },
+    {
+     "text": "0.35",
+     "rect": {
+      "left": 1066,
+      "top": 383,
+      "right": 1087,
+      "bottom": 393
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "AliYMTE1t",
+   "rect": {
+    "left": 631,
+    "top": 386,
+    "right": 687,
+    "bottom": 399
+   },
+   "words": [
+    {
+     "text": "AliYMTE1t",
+     "rect": {
+      "left": 631,
+      "top": 386,
+      "right": 687,
+      "bottom": 399
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Synchronize",
+   "rect": {
+    "left": 1025,
+    "top": 405,
+    "right": 1090,
+    "bottom": 418
+   },
+   "words": [
+    {
+     "text": "Synchronize",
+     "rect": {
+      "left": 1025,
+      "top": 405,
+      "right": 1090,
+      "bottom": 418
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "A Asian Typcyaphy",
+   "rect": {
+    "left": 605,
+    "top": 415,
+    "right": 726,
+    "bottom": 431
+   },
+   "words": [
+    {
+     "text": "A",
+     "rect": {
+      "left": 605,
+      "top": 415,
+      "right": 617,
+      "bottom": 430
+     }
+    },
+    {
+     "text": "Asian",
+     "rect": {
+      "left": 631,
+      "top": 418,
+      "right": 660,
+      "bottom": 428
+     }
+    },
+    {
+     "text": "Typcyaphy",
+     "rect": {
+      "left": 663,
+      "top": 418,
+      "right": 726,
+      "bottom": 431
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Background",
+   "rect": {
+    "left": 631,
+    "top": 482,
+    "right": 695,
+    "bottom": 495
+   },
+   "words": [
+    {
+     "text": "Background",
+     "rect": {
+      "left": 631,
+      "top": 482,
+      "right": 695,
+      "bottom": 495
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "AcWd1t",
+   "rect": {
+    "left": 752,
+    "top": 487,
+    "right": 800,
+    "bottom": 499
+   },
+   "words": [
+    {
+     "text": "AcWd1t",
+     "rect": {
+      "left": 752,
+      "top": 487,
+      "right": 800,
+      "bottom": 499
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Remove border",
+   "rect": {
+    "left": 770,
+    "top": 506,
+    "right": 850,
+    "bottom": 515
+   },
+   "words": [
+    {
+     "text": "Remove",
+     "rect": {
+      "left": 770,
+      "top": 506,
+      "right": 811,
+      "bottom": 515
+     }
+    },
+    {
+     "text": "border",
+     "rect": {
+      "left": 815,
+      "top": 506,
+      "right": 850,
+      "bottom": 515
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "a Cell Protecbon",
+   "rect": {
+    "left": 603,
+    "top": 508,
+    "right": 708,
+    "bottom": 529
+   },
+   "words": [
+    {
+     "text": "a",
+     "rect": {
+      "left": 603,
+      "top": 508,
+      "right": 619,
+      "bottom": 529
+     }
+    },
+    {
+     "text": "Cell",
+     "rect": {
+      "left": 631,
+      "top": 514,
+      "right": 650,
+      "bottom": 524
+     }
+    },
+    {
+     "text": "Protecbon",
+     "rect": {
+      "left": 654,
+      "top": 514,
+      "right": 708,
+      "bottom": 524
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Stwiow",
+   "rect": {
+    "left": 996,
+    "top": 534,
+    "right": 1040,
+    "bottom": 544
+   },
+   "words": [
+    {
+     "text": "Stwiow",
+     "rect": {
+      "left": 996,
+      "top": 534,
+      "right": 1040,
+      "bottom": 544
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "QÄ O O O",
+   "rect": {
+    "left": 1063,
+    "top": 552,
+    "right": 1187,
+    "bottom": 578
+   },
+   "words": [
+    {
+     "text": "QÄ",
+     "rect": {
+      "left": 1063,
+      "top": 552,
+      "right": 1110,
+      "bottom": 578
+     }
+    },
+    {
+     "text": "O",
+     "rect": {
+      "left": 1122,
+      "top": 557,
+      "right": 1137,
+      "bottom": 572
+     }
+    },
+    {
+     "text": "O",
+     "rect": {
+      "left": 1146,
+      "top": 559,
+      "right": 1161,
+      "bottom": 574
+     }
+    },
+    {
+     "text": "O",
+     "rect": {
+      "left": 1172,
+      "top": 557,
+      "right": 1187,
+      "bottom": 572
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "Style",
+   "rect": {
+    "left": 752,
+    "top": 563,
+    "right": 780,
+    "bottom": 575
+   },
+   "words": [
+    {
+     "text": "Style",
+     "rect": {
+      "left": 752,
+      "top": 563,
+      "right": 780,
+      "bottom": 575
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Color.",
+   "rect": {
+    "left": 1008,
+    "top": 596,
+    "right": 1038,
+    "bottom": 605
+   },
+   "words": [
+    {
+     "text": "Color.",
+     "rect": {
+      "left": 1008,
+      "top": 596,
+      "right": 1038,
+      "bottom": 605
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Gray",
+   "rect": {
+    "left": 1102,
+    "top": 596,
+    "right": 1125,
+    "bottom": 608
+   },
+   "words": [
+    {
+     "text": "Gray",
+     "rect": {
+      "left": 1102,
+      "top": 596,
+      "right": 1125,
+      "bottom": 608
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Thickness",
+   "rect": {
+    "left": 752,
+    "top": 625,
+    "right": 806,
+    "bottom": 635
+   },
+   "words": [
+    {
+     "text": "Thickness",
+     "rect": {
+      "left": 752,
+      "top": 625,
+      "right": 806,
+      "bottom": 635
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "(U75pt)",
+   "rect": {
+    "left": 841,
+    "top": 625,
+    "right": 881,
+    "bottom": 637
+   },
+   "words": [
+    {
+     "text": "(U75pt)",
+     "rect": {
+      "left": 841,
+      "top": 625,
+      "right": 881,
+      "bottom": 637
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Distance: 1.76 mm",
+   "rect": {
+    "left": 1009,
+    "top": 625,
+    "right": 1110,
+    "bottom": 634
+   },
+   "words": [
+    {
+     "text": "Distance:",
+     "rect": {
+      "left": 1009,
+      "top": 625,
+      "right": 1055,
+      "bottom": 634
+     }
+    },
+    {
+     "text": "1.76",
+     "rect": {
+      "left": 1067,
+      "top": 625,
+      "right": 1087,
+      "bottom": 634
+     }
+    },
+    {
+     "text": "mm",
+     "rect": {
+      "left": 1091,
+      "top": 628,
+      "right": 1110,
+      "bottom": 634
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Help",
+   "rect": {
+    "left": 626,
+    "top": 758,
+    "right": 651,
+    "bottom": 770
+   },
+   "words": [
+    {
+     "text": "Help",
+     "rect": {
+      "left": 626,
+      "top": 758,
+      "right": 651,
+      "bottom": 770
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Cancel",
+   "rect": {
+    "left": 1263,
+    "top": 758,
+    "right": 1298,
+    "bottom": 768
+   },
+   "words": [
+    {
+     "text": "Cancel",
+     "rect": {
+      "left": 1263,
+      "top": 758,
+      "right": 1298,
+      "bottom": 768
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+app = "calculator"
+state = "main"
+ui = "en"
+captured = "2026-12-11"
+process = "calculatorapp.exe"
+title = "Calculator"
+image_size = [322, 533]
+scale = 1.0
+rtl_layout = false
+candidates = 43
+os = "Windows-11-10.0.26300-SP0"

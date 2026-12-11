@@ -76,7 +76,7 @@ ar = ["ممحاة", "الممحاة"]
 [targets.picker]
 where = "Paint toolbar"
 types = ["Button", "SplitButton", "CheckBox", "RadioButton", "MenuItem"]
-en = ["Color picker", "Pick color"]
+en = ["Color picker", "Pick color", "Colour picker"]
 ar = ["منتقي الألوان", "انتقاء لون"]
 
 [targets.magnifier]
@@ -106,7 +106,7 @@ ar = ["الحجم", "حجم"]
 [targets.edit_colors]
 where = "Paint toolbar"
 types = ["Button", "SplitButton", "CheckBox", "RadioButton", "MenuItem"]
-en = ["Edit colors"]
+en = ["Edit colors", "Edit colours"]
 ar = ["تحرير الألوان", "تعديل الألوان"]
 
 [targets.layers]
