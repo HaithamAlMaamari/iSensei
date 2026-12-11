@@ -27,8 +27,10 @@ body,
 
 .label {
   position: fixed;
-  inset-block-start: 0;
-  inset-inline-start: 0;
+  /* Physical, not logical: dir="auto" makes an Arabic label right-to-left, and
+     inset-inline-start would then anchor it to the right edge, pushing it off-screen. */
+  top: 0;
+  left: 0;
   max-inline-size: 22rem;
   padding: 0.45rem 0.7rem;
   border-radius: 0.6rem;
