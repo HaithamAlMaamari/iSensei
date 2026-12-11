@@ -63,7 +63,7 @@ v0.1 ships on Windows only, but the code is laid out so other OSes are an additi
 - **Above the boundary, use plain types only**: candidates (name, control type, nearby text, rectangle in physical pixels), monitors, images. No `windows` crate types, HWNDs or UIA objects leak out of `platform/`.
 - **Windows-only crates** go under `[target.'cfg(windows)'.dependencies]` in `Cargo.toml`.
 - **Cross-platform by default**: the React UI, the Python sidecar, the brain, the lesson format and the test set must not assume Windows. For API keys use the OS keychain through a cross-platform library (Credential Manager on Windows, Keychain on macOS, Secret Service on Linux).
-- **CI guards it**: a macOS job runs `cargo check` and the tests, so a Windows-only call outside `platform/` fails the build.
+- **CI guards it**: a Linux job builds the Rust core and runs its tests (macOS joins when the macOS port starts), so a Windows-only call outside `platform/` fails the build.
 
 Rough mapping for later: UI Automation ↔ macOS Accessibility (AXUIElement) ↔ Linux AT-SPI; Windows.Graphics.Capture ↔ ScreenCaptureKit ↔ PipeWire portal; Windows.Media.Ocr ↔ Apple Vision ↔ RapidOCR.
 

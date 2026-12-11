@@ -1,0 +1,71 @@
+name: Release
+
+# Builds the Windows installer from the chosen commit, tests it (install,
+# reinstall, uninstall), and creates a DRAFT GitHub release with the installer
+# and its SHA-256 checksum attached. Publishing the draft is done by hand.
+#
+# Release notes come from docs/releases/v<version>.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version without the v, e.g. 0.1.0 (must match tauri.conf.json)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    name: Build, test and draft the release
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the version and notes
+        shell: pwsh
+        run: |
+          if ($env:VERSION -notmatch '^\d+\.\d+\.\d+$') { throw "Version must look like 0.1.0" }
+          $app = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          if ($app -ne $env:VERSION) { throw "tauri.conf.json says $app, not $env:VERSION" }
+          if (-not (Test-Path "docs/releases/v$env:VERSION.md")) { throw "Missing docs/releases/v$env:VERSION.md" }
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: rustup toolchain install stable --profile minimal
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+          key: installer
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - run: npm ci
+      - name: Build sidecar and installer
+        shell: pwsh
+        run: ./scripts/build-installer.ps1 -SkipNpmInstall -KeychainSmokeTest
+      - name: Install, reinstall and uninstall
+        shell: pwsh
+        run: ./scripts/test-installer.ps1
+      - name: Create the draft release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $setup = "src-tauri/target/release/bundle/nsis/iSensei_$($env:VERSION)_x64-setup.exe"
+          if (-not (Test-Path $setup)) { throw "Installer not found: $setup" }
+          $hash = (Get-FileHash $setup -Algorithm SHA256).Hash.ToLower()
+          $sum = "$setup.sha256"
+          Set-Content -Path $sum -Value "$hash  $(Split-Path $setup -Leaf)" -NoNewline
+          gh release create "v$env:VERSION" $setup $sum --draft --title "iSensei $env:VERSION" `
+            --notes-file "docs/releases/v$env:VERSION.md" --target $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { throw "gh release create failed" }
+          Write-Host "Draft release v$env:VERSION created. SHA-256: $hash"
