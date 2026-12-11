@@ -113,7 +113,7 @@ fn base64(data: &[u8]) -> String {
 
 fn png_data_uri(img: &Image) -> Result<String, String> {
     let mut rgba = img.bgra.clone();
-    for px in rgba.chunks_exact_mut(4) {
+    for px in rgba.as_chunks_mut::<4>().0 {
         px.swap(0, 2);
     }
     let mut bytes = Vec::new();

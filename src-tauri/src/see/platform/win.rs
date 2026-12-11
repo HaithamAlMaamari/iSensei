@@ -371,7 +371,7 @@ fn copy_out(dib: &Dib, crop: Rect) -> Image {
         let start = (crop.top as usize + y) * stride + crop.left as usize * 4;
         out.extend_from_slice(&src[start..start + w * 4]);
     }
-    for px in out.chunks_exact_mut(4) {
+    for px in out.as_chunks_mut::<4>().0 {
         px[3] = 255;
     }
     Image {
