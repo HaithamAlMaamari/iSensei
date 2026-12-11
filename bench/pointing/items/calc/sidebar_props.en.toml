@@ -74,7 +74,7 @@ kind = "task"
 [[items]]
 id = "calc.sidebar_props.en.012"
 q = "Merge the selected cells"
-targets = ["sbp_merge", "merge_center"]
+targets = ["sbp_merge", "merge_cells", "merge_center"]
 kind = "task"
 
 [[items]]

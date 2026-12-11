@@ -98,7 +98,7 @@ kind = "task"
 [[items]]
 id = "calc.main.en.016"
 q = "How do I merge these cells into one?"
-targets = ["merge_center", "menu_format"]
+targets = ["merge_cells", "merge_center", "menu_format"]
 kind = "task"
 
 [[items]]

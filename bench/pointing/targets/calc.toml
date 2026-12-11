@@ -473,9 +473,9 @@ ar = ["إدراج ورقة", "أضف ورقة", "إضافة ورقة*", "إلح�
 [targets.zoom]
 where = "Status bar"
 types = ["Slider", "Button", "Text", "Custom"]
-en = ["Zoom*"]
-ar = ["تكبير*", "تكبير/تصغير*", "التكبير*"]
-note = "slider, zoom in/out buttons or zoom factor"
+en = ["Zoom*", "100%", "10096"]
+ar = ["تكبير*", "تكبير/تصغير*", "التكبير*", "100%", "10096"]
+note = "slider, zoom in/out buttons or zoom factor; the status bar is read by OCR only, which reads 100% as 10096"
 
 [targets.sb_properties]
 where = "Sidebar tab bar"
@@ -1025,3 +1025,12 @@ ar = ["-1234.57", "-1,234.57", "(1,234.57)"]
 in_en = ["Format"]
 in_ar = ["التنسيق", "Format"]
 note = "formats with two decimals; Decimal places is greyed while the format is General"
+
+[targets.merge_cells]
+where = "Formatting toolbar"
+types = ["Button", "SplitButton"]
+en = ["Merge Cells"]
+ar = ["ادمج الخلايا", "دمج الخلايا"]
+in_en = ["Formatting"]
+in_ar = ["التنسيق", "Formatting"]
+note = "plain Merge Cells, next to Merge and Center"
