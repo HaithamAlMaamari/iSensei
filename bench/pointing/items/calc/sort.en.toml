@@ -38,14 +38,14 @@ kind = "task"
 [[items]]
 id = "calc.sort.en.006"
 q = "My first row is headers, don't sort it"
-targets = ["so_tab_options"]
-kind = "first_step"
+targets = ["so_headers"]
+kind = "task"
 
 [[items]]
 id = "calc.sort.en.007"
 q = "Sort left to right instead of top to bottom"
-targets = ["so_tab_options"]
-kind = "first_step"
+targets = ["so_left_right"]
+kind = "task"
 
 [[items]]
 id = "calc.sort.en.008"

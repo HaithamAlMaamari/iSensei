@@ -15,6 +15,7 @@ from isensei_bench.score import (
     outcome_of,
     solo_tallies,
     tally_by,
+    targets_of,
 )
 
 LANG_NAMES = {"en": "English", "ar": "Arabic"}
@@ -161,7 +162,7 @@ def single(ts: TestSet, head: dict[str, Any], records: list[dict[str, Any]]) -> 
     wrong = [r for r in records if outcome_of(ts, r) == "wrong"]
     out += [f"## Wrong points ({len(wrong)})", ""]
     for r in wrong:
-        expected = ", ".join(r["targets"]) or "none on this screen"
+        expected = ", ".join(targets_of(ts, r)) or "none on this screen"
         out.append(
             f"- `{r['case']}` {r['question']}  \n"
             f"  pointed at {_cand(r.get('picked'))}; expected {expected}"
@@ -171,7 +172,7 @@ def single(ts: TestSet, head: dict[str, Any], records: list[dict[str, Any]]) -> 
     refused = [r for r in records if outcome_of(ts, r) == "refused"]
     out += [f"## Refused although a right control was on screen ({len(refused)})", ""]
     for r in refused[:40]:
-        out.append(f"- `{r['case']}` {r['question']} (expected {', '.join(r['targets'])})")
+        out.append(f"- `{r['case']}` {r['question']} (expected {', '.join(targets_of(ts, r))})")
     if len(refused) > 40:
         out.append(f"- ... {len(refused) - 40} more")
     out.append("")

@@ -7,6 +7,8 @@ Names are normalised first: case, accelerator marks, trailing shortcuts like
 
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 import unicodedata
 from typing import Any
@@ -39,17 +41,26 @@ def normalise(text: str) -> str:
 
 
 def name_matches(pattern: str, name: str) -> bool:
-    """``pattern`` ending in ``*`` matches by prefix; otherwise the whole name."""
-    if not name:
-        return False
+    """``Name*`` matches by prefix, ``*`` matches any name (even none), ``""`` matches
+    only an unnamed control; anything else must equal the whole name."""
     n = normalise(name)
+    if pattern == "*":
+        return True
+    if pattern == "":
+        return n == ""
+    if not n:
+        return False
     if pattern.endswith("*"):
         p = normalise(pattern[:-1])
         return bool(p) and n.startswith(p)
     return n == normalise(pattern)
 
 
-def target_matches(target: Target, cand: dict[str, Any], ui: str) -> bool:
+def target_matches(
+    target: Target, cand: dict[str, Any], ui: str, screen: Screen | None = None
+) -> bool:
+    """Whether ``cand`` is this target. With ``screen``, a target's ``section`` is
+    checked too; without it (an old result whose screen changed) it is ignored."""
     ctype = str(cand.get("control_type") or "")
     if target.types and ctype not in target.types:
         return False
@@ -58,20 +69,45 @@ def target_matches(target: Target, cand: dict[str, Any], ui: str) -> bool:
     patterns = target.names.get(ui, ())
     if not patterns:
         return False
-    labels = [str(cand.get("name") or ""), str(cand.get("ocr_text") or "")]
-    if not any(name_matches(p, label) for p in patterns for label in labels):
+    # OCR text inside a box is used only when the box has no name of its own:
+    # OCR sometimes attaches a neighbour's words to a named button.
+    name = str(cand.get("name") or "")
+    label = name if normalise(name) else str(cand.get("ocr_text") or "")
+    if not any(name_matches(p, label) for p in patterns):
         return False
     within = target.containers.get(ui, ())
     if within:
         containers = [str(c) for c in cand.get("containers") or []]
         if not any(name_matches(p, c) for p in within for c in containers):
             return False
+    if screen is not None and target.section.get(ui):
+        return in_section(target.section[ui], screen, int(cand.get("id", 0)))
     return True
+
+
+def in_section(headers: tuple[str, ...], screen: Screen, cid: int) -> bool:
+    """Whether mark ``cid`` sits in the panel headed by one of ``headers``: after that
+    header in reading order and before the next control of the header's type (the
+    next panel's header). For panels the accessibility tree does not group, such as
+    the sidebar's Character and Number Format panels."""
+    cands = sorted(screen.candidates, key=lambda c: int(c.get("id", 0)))
+    for i, c in enumerate(cands):
+        if not any(name_matches(h, str(c.get("name") or "")) for h in headers):
+            continue
+        start = int(c["id"])
+        end = None
+        for nxt in cands[i + 1 :]:
+            if nxt.get("control_type") == c.get("control_type"):
+                end = int(nxt["id"])
+                break
+        if start < cid and (end is None or cid < end):
+            return True
+    return False
 
 
 def resolve(target: Target, screen: Screen) -> list[int]:
     """Ids of the candidates on ``screen`` that are this target."""
-    return [int(c["id"]) for c in screen.candidates if target_matches(target, c, screen.ui)]
+    return [int(c["id"]) for c in screen.candidates if target_matches(target, c, screen.ui, screen)]
 
 
 def candidate_at(screen: Screen, x: float, y: float) -> dict[str, Any] | None:
@@ -109,3 +145,9 @@ def near_misses(target: Target, screen: Screen, limit: int = 6) -> list[dict[str
             scored.append((score, c))
     scored.sort(key=lambda sc: -sc[0])
     return [c for _, c in scored[:limit]]
+
+
+def screen_digest(screen: Screen) -> str:
+    """Short hash of a screen's candidates: tells whether a result's screen changed."""
+    h = hashlib.sha256(json.dumps(screen.candidates, sort_keys=True).encode("utf-8"))
+    return h.hexdigest()[:12]

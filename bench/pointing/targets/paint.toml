@@ -91,15 +91,9 @@ types = ["Button", "SplitButton", "CheckBox", "RadioButton", "MenuItem"]
 en = ["Brushes"]
 ar = ["الفرش", "فرش"]
 
-[targets.shapes]
-where = "Paint toolbar"
-types = ["Button", "SplitButton", "CheckBox", "RadioButton", "MenuItem"]
-en = ["Shapes", "Shape*"]
-ar = ["أشكال", "الأشكال"]
-
 [targets.size]
-where = "Paint toolbar"
-types = ["Button", "SplitButton", "CheckBox", "RadioButton", "MenuItem"]
+where = "Paint toolbar, or the Size slider in the side panel"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton", "MenuItem", "Slider"]
 en = ["Size"]
 ar = ["الحجم", "حجم"]
 
@@ -110,13 +104,24 @@ en = ["Edit colors", "Edit colours"]
 ar = ["تحرير الألوان", "تعديل الألوان"]
 
 [targets.layers]
-where = "Paint toolbar"
+where = "Paint toolbar, Layers group"
 types = ["Button", "SplitButton", "CheckBox", "RadioButton", "MenuItem"]
-en = ["Layers"]
-ar = ["الطبقات", "طبقات"]
+en = ["Layers", "*"]
+ar = ["الطبقات", "طبقات", "*"]
+in_en = ["Layers"]
+in_ar = ["الطبقات", "طبقات", "Layers"]
+note = "the Layers button inside the Layers group; its name comes through garbled, so any name is accepted there"
 
 [targets.remove_bg]
 where = "Paint toolbar"
 types = ["Button", "SplitButton", "CheckBox", "RadioButton", "MenuItem"]
 en = ["Remove background"]
 ar = ["إزالة الخلفية"]
+
+[targets.shape_rect]
+where = "Paint toolbar, Shapes gallery"
+types = ["ListItem", "Button"]
+en = ["Rectangle"]
+ar = ["مستطيل", "المستطيل"]
+in_en = ["Shapes"]
+in_ar = ["الأشكال", "أشكال", "Shapes"]

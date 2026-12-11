@@ -146,7 +146,7 @@ kind = "direct"
 [[items]]
 id = "calc.main.en.024"
 q = "I want dotted lines for the borders"
-targets = ["border_style", "menu_format"]
+targets = ["border_style", "borders", "menu_format"]
 kind = "task"
 
 [[items]]
@@ -470,7 +470,7 @@ kind = "first_step"
 [[items]]
 id = "calc.main.en.078"
 q = "Delete the rows I selected"
-targets = ["menu_sheet"]
+targets = ["row_menu", "menu_sheet"]
 kind = "first_step"
 risk = "delete"
 
