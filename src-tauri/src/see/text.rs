@@ -134,6 +134,88 @@ pub fn clean(text: &str, max: usize) -> String {
     }
 }
 
+/// Folds the shapes OCR mixes up ("rn" read for "m", "0" for "o", "1" or "|"
+/// for "l") so a misread still matches its control's real name.
+pub fn fold_ocr(text: &str) -> String {
+    normalize(text)
+        .replace("rn", "m")
+        .replace("vv", "w")
+        .replace("cl", "d")
+        .chars()
+        .map(|c| match c {
+            '0' => 'o',
+            '1' | 'i' | '|' | '!' => 'l',
+            '5' => 's',
+            c => c,
+        })
+        .collect()
+}
+
+fn edit_distance(a: &[char], b: &[char]) -> usize {
+    let mut prev: Vec<usize> = (0..=b.len()).collect();
+    for (i, ca) in a.iter().enumerate() {
+        let mut cur = vec![i + 1; b.len() + 1];
+        for (j, cb) in b.iter().enumerate() {
+            let cost = usize::from(ca != cb);
+            cur[j + 1] = (prev[j] + cost).min(prev[j + 1] + 1).min(cur[j] + 1);
+        }
+        prev = cur;
+    }
+    prev[b.len()]
+}
+
+/// Whether OCR text is (a misread of) the same words as `name`: equal after
+/// folding OCR look-alikes, one containing the other, or at most one edit per
+/// five letters apart.
+pub fn similar(ocr: &str, name: &str) -> bool {
+    let (a, b) = (fold_ocr(ocr), fold_ocr(name));
+    if a.is_empty() || b.is_empty() {
+        return false;
+    }
+    if a == b {
+        return true;
+    }
+    let (short, long) = if a.len() <= b.len() {
+        (&a, &b)
+    } else {
+        (&b, &a)
+    };
+    if short.chars().count() >= 3 && long.contains(short.as_str()) {
+        return true;
+    }
+    let (ac, bc): (Vec<char>, Vec<char>) = (a.chars().collect(), b.chars().collect());
+    let longest = ac.len().max(bc.len());
+    longest >= 4 && edit_distance(&ac, &bc) * 5 <= longest
+}
+
+/// A spreadsheet cell or range reference such as `A1`, `AB12` or `A1:C5`.
+/// Calc's Name Box reports its current reference as its name.
+pub fn is_cell_reference(text: &str) -> bool {
+    let t = text.trim();
+    let one = |p: &str| {
+        let p = p.trim_start_matches('$');
+        let letters = p.chars().take_while(|c| c.is_ascii_alphabetic()).count();
+        let rest = p[letters..].trim_start_matches('$');
+        (1..=3).contains(&letters)
+            && !rest.is_empty()
+            && rest.len() <= 7
+            && rest.chars().all(|c| c.is_ascii_digit())
+    };
+    match t.split_once(':') {
+        Some((a, b)) => one(a) && one(b),
+        None => one(t),
+    }
+}
+
+/// Only digits (and separators): row numbers, page numbers, counters.
+pub fn is_number_only(text: &str) -> bool {
+    let t = text.trim();
+    !t.is_empty()
+        && t.chars().any(|c| c.is_ascii_digit())
+        && t.chars()
+            .all(|c| c.is_ascii_digit() || matches!(c, '.' | ',' | ' ' | '-'))
+}
+
 /// Words that describe a control rather than name it.
 pub const GENERIC_WORDS: &[&str] = &[
     "button", "btn", "menu", "icon", "link", "tab", "field", "box", "option", "item", "toggle",
@@ -296,6 +378,32 @@ mod tests {
         assert_eq!(fold("مـلـف"), "ملف");
         assert_eq!(normalize("  Save  As… "), "save as");
         assert_eq!(words("حفظ باسم..."), vec!["حفظ", "باسم"]);
+    }
+
+    #[test]
+    fn similar_catches_ocr_misreads() {
+        assert!(similar("Surn", "Sum"));
+        assert!(similar("Fi1e", "File"));
+        assert!(similar("Sheet", "Sheet"));
+        assert!(similar("Untitled 1 - LibreOffice Calc", "LibreOffice Calc"));
+        assert!(similar("Forrnat", "Format"));
+        assert!(!similar("Sum", "Sort"));
+        assert!(!similar("Bold", "Italic"));
+        assert!(!similar("", "x"));
+    }
+
+    #[test]
+    fn cell_references_and_numbers() {
+        assert!(is_cell_reference("A1"));
+        assert!(is_cell_reference("$AB$12"));
+        assert!(is_cell_reference("A1:C5"));
+        assert!(!is_cell_reference("Bold"));
+        assert!(!is_cell_reference("ABCD1"));
+        assert!(!is_cell_reference("12"));
+        assert!(is_number_only("12"));
+        assert!(is_number_only("1,024"));
+        assert!(!is_number_only("Page 1"));
+        assert!(!is_number_only("-"));
     }
 
     #[test]

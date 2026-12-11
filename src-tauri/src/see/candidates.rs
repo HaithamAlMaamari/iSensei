@@ -8,10 +8,15 @@
 //!    their own button's caption.
 //! 2. Huge grids and lists (a spreadsheet's cells) become one candidate for the
 //!    grid, so the list stays short enough for a model to read.
+//!    A box whose name is really its content (Calc's Name Box calls itself
+//!    "A1") is named by its tooltip instead and keeps the content as its value.
+//!    An unnamed control borrows its tooltip or a named text or image inside it.
 //! 3. Unnamed boxes take the label beside them: on the left for a left-to-right
 //!    label, on the right for an Arabic one, or just above.
-//! 4. OCR lines inside a small control or a text box join that control; the rest
-//!    become text candidates of their own.
+//! 4. OCR lines inside (or mostly over) a small control or a text box join that
+//!    control. Dropped as noise: the window title, misreads of a control's name
+//!    right next to it ("Surn" by "Sum"), and numbers lined up as row or column
+//!    headers. The rest become text candidates of their own.
 //! 5. Password fields keep their label but lose any value or OCR text.
 //! 6. Numbered in reading order: rows top to bottom, then left to right, or right
 //!    to left for an Arabic window.
@@ -54,6 +59,9 @@ const ITEM_CONTAINERS: &[&str] = &[
     "DataGrid", "Table", "List", "Tree", "Document", "Pane", "Custom",
 ];
 const ITEMS: &[&str] = &["DataItem", "ListItem", "TreeItem", "Custom", "Edit", "Text"];
+
+/// Boxes that show a value, which some apps also report as their name.
+const VALUE_BOXES: &[&str] = &["ComboBox", "Edit", "Spinner"];
 
 /// Text-holding controls that absorb the OCR lines inside them.
 const TEXT_HOLDERS: &[&str] = &["Edit", "Document"];
@@ -185,6 +193,16 @@ pub fn build(window: &WindowInfo, nodes: &[UiNode], ocr: &[OcrLine], opts: &Opti
     }
     let collapsed_items = under_root.iter().filter(|r| r.is_some()).count();
 
+    // Children of each node, for borrowing a child's name.
+    let mut children: Vec<Vec<usize>> = vec![Vec::new(); nodes.len()];
+    for (i, n) in nodes.iter().enumerate() {
+        if let Some(p) = n.parent
+            && p < i
+        {
+            children[p].push(i);
+        }
+    }
+
     // 1-2. Accessibility candidates.
     let mut work: Vec<Work> = Vec::new();
     for (i, n) in nodes.iter().enumerate() {
@@ -196,7 +214,21 @@ pub fn build(window: &WindowInfo, nodes: &[UiNode], ocr: &[OcrLine], opts: &Opti
             continue;
         }
         let t = n.control_type.as_str();
-        let name = text::clean(&n.name, 120);
+        let mut name = text::clean(&n.name, 120);
+        let mut raw_value = n.value.clone();
+        // A box whose "name" is really its content (Calc's Name Box says "A1",
+        // the font box says "Liberation Sans"): that is its value, not its role.
+        if is_one_of(t, VALUE_BOXES)
+            && !name.is_empty()
+            && (raw_value.as_deref().is_some_and(|v| same_text(v, &name))
+                || text::is_cell_reference(&name))
+        {
+            raw_value.get_or_insert_with(|| name.clone());
+            name.clear();
+        }
+        if name.is_empty() && is_actionable(t) {
+            name = role_name(nodes, &children, i, raw_value.as_deref());
+        }
         let collapsed = collapsed_roots.contains(&i);
         let actionable = is_actionable(t);
         let keep = collapsed
@@ -212,7 +244,7 @@ pub fn build(window: &WindowInfo, nodes: &[UiNode], ocr: &[OcrLine], opts: &Opti
         let value = if n.is_password || t == "Document" {
             None
         } else {
-            n.value
+            raw_value
                 .as_deref()
                 .map(|v| text::clean(v, 60))
                 .filter(|v| !v.is_empty() && text::normalize(v) != text::normalize(&name))
@@ -233,9 +265,6 @@ pub fn build(window: &WindowInfo, nodes: &[UiNode], ocr: &[OcrLine], opts: &Opti
             masked: n.is_password,
             script: String::new(),
         };
-        if c.name.is_empty() && !n.help_text.is_empty() {
-            c.name = text::clean(&n.help_text, 120);
-        }
         if collapsed {
             c.nearby_text
                 .push(format!("{} items, not listed one by one", item_children[i]));
@@ -319,26 +348,60 @@ pub fn build(window: &WindowInfo, nodes: &[UiNode], ocr: &[OcrLine], opts: &Opti
         .filter(|w| w.c.masked)
         .map(|w| w.c.rect)
         .collect();
-    for line in ocr {
+    let rulers = ruler_lines(ocr, scale);
+    let title_band = win.top + (48.0 * scale) as i32;
+    let near = (12.0 * scale) as i32;
+    let uia_count = work.len();
+    for (li, line) in ocr.iter().enumerate() {
         let rect = line.rect.intersection(&win);
         if rect.is_empty() || masked.iter().any(|m| rect.fraction_inside(m) > 0.3) {
             continue;
         }
         let line_text = text::clean(&line.text, 120);
         let meaningful = line_text.chars().filter(|c| c.is_alphanumeric()).count();
-        if meaningful == 0 {
+        if meaningful == 0 || rulers.contains(&li) {
+            continue; // nothing readable, or row/column numbers
+        }
+        // The window title is already known.
+        if rect.top < title_band && text::similar(&line_text, &window.title) {
             continue;
         }
-        let host = smallest_containing(&work, &rect, 0.6, |w, _| {
+        let can_host = |w: &Work| {
             let small = (w.c.rect.area() as f64) < win_area * opts.absorb_area_share;
             let document_ok = w.c.control_type != "Document" || !thin_tree;
             (small || w.holder) && document_ok
+        };
+        // Inside a control, or mostly overlapping one (OCR boxes run a few pixels off).
+        let host = smallest_containing(&work, &rect, 0.6, |w, _| can_host(w)).or_else(|| {
+            work.iter()
+                .enumerate()
+                .filter(|(_, w)| can_host(w) && w.node.is_some())
+                .map(|(j, w)| (j, rect.fraction_inside(&w.c.rect)))
+                .filter(|(_, f)| *f >= 0.3)
+                .max_by(|a, b| a.1.partial_cmp(&b.1).unwrap_or(std::cmp::Ordering::Equal))
+                .map(|(j, _)| j)
         });
+        // Or a misread of a control's name right next to it.
+        let twin = || {
+            work[..uia_count].iter().any(|w| {
+                !w.c.name.is_empty()
+                    && gap(&w.c.rect, &rect) <= near
+                    && text::similar(&line_text, &w.c.name)
+            })
+        };
+        if host.is_none() && twin() {
+            continue;
+        }
         if let Some(h) = host {
             let c = &mut work[h].c;
             if c.name.is_empty() {
                 c.name = line_text;
-            } else if !contains_text(&c.name, &line_text) {
+            } else if !text::similar(&line_text, &c.name)
+                && !c
+                    .value
+                    .as_deref()
+                    .is_some_and(|v| text::similar(&line_text, v))
+            {
                 let joined = match c.ocr_text.take() {
                     Some(prev) => format!("{prev} | {line_text}"),
                     None => line_text,
@@ -457,6 +520,38 @@ pub fn build(window: &WindowInfo, nodes: &[UiNode], ocr: &[OcrLine], opts: &Opti
     }
 }
 
+/// A name for an unnamed element: its tooltip text (help text or description),
+/// else the name of a text-like child within two levels. Never its own value.
+fn role_name(nodes: &[UiNode], children: &[Vec<usize>], i: usize, value: Option<&str>) -> String {
+    let n = &nodes[i];
+    let not_value = |s: &str| {
+        !s.trim().is_empty()
+            && !value.is_some_and(|v| same_text(v, s))
+            && !text::is_cell_reference(s)
+    };
+    for s in [&n.help_text, &n.description] {
+        if not_value(s) {
+            return text::clean(s, 120);
+        }
+    }
+    let mut frontier: Vec<usize> = children[i].clone();
+    for _ in 0..2 {
+        let mut next = Vec::new();
+        for &c in &frontier {
+            let child = &nodes[c];
+            if matches!(child.control_type.as_str(), "Text" | "Image" | "Edit")
+                && !child.is_password
+                && not_value(&child.name)
+            {
+                return text::clean(&child.name, 120);
+            }
+            next.extend(children[c].iter().copied());
+        }
+        frontier = next;
+    }
+    String::new()
+}
+
 fn is_collapsed(w: &Work) -> bool {
     w.holder && !is_one_of(&w.c.control_type, TEXT_HOLDERS)
 }
@@ -474,13 +569,42 @@ fn smallest_containing(
         .map(|(j, _)| j)
 }
 
-fn same_text(a: &str, b: &str) -> bool {
-    text::normalize(a) == text::normalize(b)
+/// Pixels between two rectangles (0 when they touch or overlap).
+fn gap(a: &Rect, b: &Rect) -> i32 {
+    let dx = (a.left - b.right).max(b.left - a.right).max(0);
+    let dy = (a.top - b.bottom).max(b.top - a.bottom).max(0);
+    dx.max(dy)
 }
 
-fn contains_text(hay: &str, needle: &str) -> bool {
-    let (h, n) = (text::normalize(hay), text::normalize(needle));
-    !n.is_empty() && h.contains(&n)
+/// OCR lines that are numbers lined up with two or more other numbers in a
+/// column or row: spreadsheet row and column headers, rulers, line numbers.
+fn ruler_lines(ocr: &[OcrLine], scale: f64) -> std::collections::HashSet<usize> {
+    let numeric: Vec<usize> = (0..ocr.len())
+        .filter(|&i| text::is_number_only(&ocr[i].text) && ocr[i].text.trim().len() <= 5)
+        .collect();
+    let tol = (6.0 * scale).round() as i32;
+    let mut out = std::collections::HashSet::new();
+    for &i in &numeric {
+        let a = &ocr[i].rect;
+        let aligned = numeric
+            .iter()
+            .filter(|&&j| j != i)
+            .filter(|&&j| {
+                let b = &ocr[j].rect;
+                let column = (a.right - b.right).abs() <= tol || (a.left - b.left).abs() <= tol;
+                let row = (a.top - b.top).abs() <= tol && (a.bottom - b.bottom).abs() <= tol;
+                column || row
+            })
+            .count();
+        if aligned >= 2 {
+            out.insert(i);
+        }
+    }
+    out
+}
+
+fn same_text(a: &str, b: &str) -> bool {
+    text::normalize(a) == text::normalize(b)
 }
 
 fn push_unique(list: &mut Vec<String>, item: String) {
@@ -796,14 +920,15 @@ mod tests {
         let lines = vec![
             ocr("Cancel", Rect::from_xywh(20, 15, 50, 18)), // names the unnamed button
             ocr("OK", Rect::from_xywh(130, 15, 20, 18)),    // repeats the name: ignored
-            ocr("Appiy", Rect::from_xywh(220, 15, 50, 18)), // differs: kept as ocr_text
+            ocr("Appiy", Rect::from_xywh(220, 15, 50, 18)), // misread of the name: ignored
+            ocr("Ctrl+A", Rect::from_xywh(220, 25, 50, 10)), // differs: kept as ocr_text
             ocr("Welcome back", Rect::from_xywh(10, 400, 200, 20)), // free text
             ocr("|", Rect::from_xywh(500, 500, 2, 20)),     // noise
         ];
         let b = build(&window(false), &nodes, &lines, &Options::default());
         assert_eq!(names(&b), vec!["Cancel", "OK", "Apply", "Welcome back"]);
         assert_eq!(b.candidates[1].ocr_text, None);
-        assert_eq!(b.candidates[2].ocr_text.as_deref(), Some("Appiy"));
+        assert_eq!(b.candidates[2].ocr_text.as_deref(), Some("Ctrl+A"));
         assert_eq!(b.candidates[3].source, Source::Ocr);
     }
 
@@ -911,6 +1036,131 @@ mod tests {
             deletes,
             vec![vec!["Inbox row".to_string()], vec!["Sent row".to_string()]]
         );
+    }
+
+    /// The three weak spots from the first PC check on LibreOffice Calc 26.8.
+    #[test]
+    fn calc_ocr_junk_value_names_and_unnamed_controls() {
+        let mut w = window(false);
+        w.title = "numbers.fods — LibreOffice Calc".into();
+        let mut nodes = vec![
+            node(
+                "Window",
+                &w.title,
+                Rect::from_xywh(0, 0, 1000, 800),
+                0,
+                None,
+            ),
+            node(
+                "MenuItem",
+                "File",
+                Rect::from_xywh(10, 35, 30, 16),
+                1,
+                Some(0),
+            ),
+            node(
+                "Button",
+                "Sum",
+                Rect::from_xywh(190, 140, 20, 20),
+                1,
+                Some(0),
+            ),
+            // Name Box: named after its value, tooltip in the help text.
+            node(
+                "ComboBox",
+                "A1",
+                Rect::from_xywh(5, 140, 140, 22),
+                1,
+                Some(0),
+            ),
+            // Font name box: named after its value, tooltip in the description.
+            node(
+                "ComboBox",
+                "Liberation Sans",
+                Rect::from_xywh(5, 100, 170, 22),
+                1,
+                Some(0),
+            ),
+            // Icon button with no name, but a named image inside.
+            node("Button", "", Rect::from_xywh(300, 60, 24, 24), 1, Some(0)),
+            node(
+                "Image",
+                "Insert Chart",
+                Rect::from_xywh(302, 62, 20, 20),
+                2,
+                Some(5),
+            ),
+            node(
+                "Table",
+                "Sheet1",
+                Rect::from_xywh(37, 180, 900, 560),
+                1,
+                Some(0),
+            ),
+        ];
+        nodes[3].value = Some("A1".into());
+        nodes[3].help_text = "Name Box".into();
+        nodes[4].value = Some("Liberation Sans".into());
+        nodes[4].description = "Font Name".into();
+        let mut lines = vec![
+            ocr(
+                "mbers.fods — LibreOffice Calc",
+                Rect::from_xywh(380, 4, 240, 16),
+            ),
+            ocr("File", Rect::from_xywh(16, 44, 30, 14)),
+            ocr("Surn", Rect::from_xywh(214, 144, 30, 14)),
+            ocr("Page 1 of 1", Rect::from_xywh(40, 770, 80, 14)),
+        ];
+        for r in 10..20 {
+            lines.push(ocr(
+                &r.to_string(),
+                Rect::from_xywh(8, 180 + (r - 9) * 17, 20, 14),
+            ));
+        }
+        let b = build(&w, &nodes, &lines, &Options::default());
+
+        // 1. OCR junk is gone: no title, no twin of "File" or "Sum", no row numbers.
+        let ocr_only: Vec<_> = b
+            .candidates
+            .iter()
+            .filter(|c| c.source == Source::Ocr)
+            .map(|c| c.name.as_str())
+            .collect();
+        assert_eq!(ocr_only, vec!["Page 1 of 1"]);
+
+        // 2. Boxes are named by role, with their content as the value.
+        let name_box = b
+            .candidates
+            .iter()
+            .find(|c| c.rect.top == 140 && c.rect.left == 5);
+        let name_box = name_box.unwrap();
+        assert_eq!(name_box.name, "Name Box");
+        assert_eq!(name_box.value.as_deref(), Some("A1"));
+        let font = b.candidates.iter().find(|c| c.rect.top == 100).unwrap();
+        assert_eq!(font.name, "Font Name");
+        assert_eq!(font.value.as_deref(), Some("Liberation Sans"));
+
+        // 3. The unnamed icon button borrows its image's name.
+        let chart = b.candidates.iter().find(|c| c.rect.left == 300).unwrap();
+        assert_eq!(chart.name, "Insert Chart");
+    }
+
+    #[test]
+    fn name_box_without_tooltip_keeps_value_not_name() {
+        let mut nodes = vec![
+            node("Window", "Calc", Rect::from_xywh(0, 0, 1000, 800), 0, None),
+            node(
+                "ComboBox",
+                "B7",
+                Rect::from_xywh(5, 140, 140, 22),
+                1,
+                Some(0),
+            ),
+        ];
+        nodes[1].value = None;
+        let b = build(&window(false), &nodes, &[], &Options::default());
+        assert_eq!(b.candidates[0].name, "");
+        assert_eq!(b.candidates[0].value.as_deref(), Some("B7"));
     }
 
     #[test]
