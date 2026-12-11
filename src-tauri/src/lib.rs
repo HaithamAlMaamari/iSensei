@@ -42,7 +42,10 @@ pub fn run() {
             Ok(())
         })
         // Register module commands here (e.g. `see::commands::dump_candidates`).
-        .invoke_handler(tauri::generate_handler![get_app_info,])
+        .invoke_handler(tauri::generate_handler![
+            get_app_info,
+            sidecar::commands::sidecar_ping,
+        ])
         .run(tauri::generate_context!())
         .expect("error while running iSensei");
 }
