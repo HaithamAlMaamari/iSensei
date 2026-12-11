@@ -117,3 +117,26 @@ def single_mark_view(snapshot: Snapshot, stand_in: Candidate) -> View | None:
     crop = snapshot.image.crop(region).enlarge(factor)
     box = snapshot.to_image(stand_in.rect).intersection(region).offset(-region.left, -region.top)
     return View(draw_marks(crop, [(stand_in.id, box.scale(factor))]).to_png_base64(), (stand_in,))
+
+
+def proposal_view(snapshot: Snapshot, proposed: tuple[Candidate, ...]) -> View:
+    """The region around the proposed boxes, enlarged when it is small, with only
+    those boxes drawn. Falls back to the whole window when there is no image."""
+    if snapshot.image is None:
+        return View(None, proposed)
+    region = zoom_region(snapshot, [c.rect for c in proposed])
+    if region.is_empty():
+        region = snapshot.image.rect
+    factor = max(1, min(ZOOM_MAX_FACTOR, ZOOM_TARGET_SIDE // max(region.width, region.height)))
+    crop = snapshot.image.crop(region).enlarge(factor)
+    boxes = [
+        (
+            c.id,
+            snapshot.to_image(c.rect)
+            .intersection(region)
+            .offset(-region.left, -region.top)
+            .scale(factor),
+        )
+        for c in proposed
+    ]
+    return View(draw_marks(crop, boxes).to_png_base64(), proposed)
