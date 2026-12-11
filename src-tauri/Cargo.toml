@@ -21,7 +21,8 @@ tauri = { version = "2", features = [] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 
-# Windows-only crates (UI Automation, capture, OCR) go here, owned by WP2.
+# Windows-only crates (UI Automation, capture, OCR, window flags) go here and are
+# used only inside `see/platform/` and `overlay/platform/`. See docs/architecture.md.
 # [target.'cfg(windows)'.dependencies]
 
 [profile.release]

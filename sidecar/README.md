@@ -12,4 +12,4 @@ uv run mypy             # types
 uv run python -m isensei_sidecar --version
 ```
 
-Rules: no LiteLLM (backdoored PyPI releases in 2026); every dependency hash-pinned in `uv.lock`; API keys come from Windows Credential Manager and never appear in files or logs.
+Rules: no LiteLLM (backdoored PyPI releases in 2026); every dependency hash-pinned in `uv.lock`; API keys come from the OS keychain (Windows Credential Manager in v0.1) and never appear in files or logs.

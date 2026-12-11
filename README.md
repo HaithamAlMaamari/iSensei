@@ -5,6 +5,8 @@ An open-source on-screen teacher. A second cursor and a short explanation walk y
 Arabic and English are first-class from day one, including right-to-left UI. Bring your own API keys, or run fully local models.
 
 > Status: v0.1 in development. This is the repo skeleton; nothing works yet.
+>
+> Windows first. OS-specific code sits behind a platform boundary so macOS and Linux can be added later without a rewrite (see [docs/architecture.md](docs/architecture.md)).
 
 ## v0.1 goal
 

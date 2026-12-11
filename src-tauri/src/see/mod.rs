@@ -5,6 +5,8 @@
 //! targets by name, type and nearby text; rectangles are for this moment only and
 //! are never stored in lessons.
 
+pub mod platform;
+
 use tauri::App;
 
 /// Called once at startup from [`crate::run`].

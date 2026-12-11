@@ -3,6 +3,8 @@
 //! One transparent, click-through, non-activating window per monitor, plus a
 //! small focusable question box. The overlay only draws; it never sends input.
 
+pub mod platform;
+
 use tauri::App;
 
 /// Called once at startup from [`crate::run`].
