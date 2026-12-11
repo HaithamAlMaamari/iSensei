@@ -1,0 +1,467 @@
+//! Can the accessibility tree's rectangles be trusted for this window?
+//!
+//! Some apps mirror what they draw for right-to-left languages but keep
+//! reporting left-to-right rectangles. LibreOffice in Arabic reports Bold near
+//! x=300 while drawing it near x=1620, so pointing at the reported box lands on
+//! the mirror image. Native Windows apps (Notepad, Settings) report the true
+//! boxes in Arabic, so this is checked per window, never assumed for all
+//! right-to-left apps.
+//!
+//! OCR reads pixels, so its boxes are true. Named elements whose name OCR also
+//! reads vote: "the text is where the element says it is" (direct) or "the text
+//! is at the mirror image of where it says" (mirrored). With clear votes the
+//! boxes are kept or flipped; with no clear verdict in a right-to-left window
+//! the tree's geometry is not used at all, because a wrong point is worse than
+//! a refusal.
+
+use std::collections::HashMap;
+use std::sync::Mutex;
+use std::time::{Duration, Instant};
+
+use serde::Serialize;
+
+use super::text;
+use super::types::{OcrLine, Rect, UiNode, WindowInfo};
+
+/// What was decided about a window's accessibility rectangles.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize)]
+#[serde(rename_all = "snake_case", tag = "kind")]
+pub enum Verdict {
+    /// Rectangles match the screen (or the window is left-to-right with no sign
+    /// of trouble).
+    Trusted,
+    /// Rectangles are mirrored around the vertical line `axis` (screen x); fixed.
+    Mirrored { axis: f64 },
+    /// Right-to-left window without clear evidence either way: do not use them.
+    Unverified,
+}
+
+/// Evidence counts, for the dump and tests.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Serialize)]
+pub struct Votes {
+    pub direct: usize,
+    pub mirrored: usize,
+}
+
+/// Fewest agreeing elements for a verdict.
+const MIN_VOTES: usize = 3;
+
+fn mirror(r: &Rect, axis: f64) -> Rect {
+    let l = (2.0 * axis - f64::from(r.right)).round() as i32;
+    let rr = (2.0 * axis - f64::from(r.left)).round() as i32;
+    Rect::new(l, r.top, rr, r.bottom)
+}
+
+fn gap(a: &Rect, b: &Rect) -> i32 {
+    let dx = (a.left - b.right).max(b.left - a.right).max(0);
+    let dy = (a.top - b.bottom).max(b.top - a.bottom).max(0);
+    dx.max(dy)
+}
+
+/// Text spans OCR read: every run of 1 to `max_words` consecutive words in a
+/// line, with the union of their boxes.
+fn spans(ocr: &[OcrLine], max_words: usize) -> Vec<(String, Rect)> {
+    let mut out = Vec::new();
+    for line in ocr {
+        let words = &line.words;
+        for start in 0..words.len() {
+            let mut rect = Rect::default();
+            let mut parts: Vec<&str> = Vec::new();
+            for w in words.iter().skip(start).take(max_words) {
+                rect = rect.union(&w.rect);
+                parts.push(&w.text);
+                out.push((parts.join(" "), rect));
+            }
+        }
+    }
+    out
+}
+
+/// Elements worth checking: named, visible, not the window itself, not drawn
+/// by Windows (title bar), and with a name long enough to be distinctive.
+fn checkable(nodes: &[UiNode]) -> Vec<usize> {
+    let in_title_bar = system_drawn(nodes);
+    (1..nodes.len())
+        .filter(|&i| {
+            let n = &nodes[i];
+            let folded = text::fold_ocr(&n.name);
+            !n.offscreen
+                && !n.is_password
+                && !n.rect.is_empty()
+                && !in_title_bar[i]
+                && folded.chars().filter(|c| c.is_alphanumeric()).count() >= 2
+                && !text::is_cell_reference(&n.name)
+        })
+        .collect()
+}
+
+/// Nodes inside the title bar: Windows draws those, so they are never mirrored
+/// by the app.
+fn system_drawn(nodes: &[UiNode]) -> Vec<bool> {
+    let mut out = vec![false; nodes.len()];
+    for (i, n) in nodes.iter().enumerate() {
+        let parent = n.parent.filter(|&p| p < i).map(|p| out[p]).unwrap_or(false);
+        out[i] = parent || n.control_type == "TitleBar";
+    }
+    out
+}
+
+/// Counts which way the evidence points. `axis` is the mirror line to test.
+fn count(
+    nodes: &[UiNode],
+    ocr: &[OcrLine],
+    axis: f64,
+    scale: f64,
+) -> (Votes, Vec<f64>, Vec<usize>) {
+    let mut votes = Votes::default();
+    let mut axes = Vec::new();
+    let mut direct_nodes = Vec::new();
+    let max_words = 4;
+    let spans = spans(ocr, max_words);
+    for i in checkable(nodes) {
+        let n = &nodes[i];
+        let words = text::words(&n.name).len().clamp(1, max_words);
+        let tol = ((8.0 * scale) as i32).max(n.rect.height() / 4);
+        let (mut direct, mut mirrored) = (false, false);
+        let mut pair_axis = None;
+        let flipped = mirror(&n.rect, axis);
+        for (t, r) in &spans {
+            if text::words(t).len() > words + 1 || !text::similar(t, &n.name) {
+                continue;
+            }
+            // Short names must match exactly (after folding), not by containment.
+            if text::fold_ocr(&n.name).chars().count() < 4
+                && text::fold_ocr(t) != text::fold_ocr(&n.name)
+            {
+                continue;
+            }
+            if gap(r, &n.rect) <= tol {
+                direct = true;
+            }
+            if gap(r, &flipped) <= tol {
+                mirrored = true;
+                let (tc, nc) = (r.center().0, n.rect.center().0);
+                pair_axis = Some((tc + nc) / 2.0);
+            }
+        }
+        match (direct, mirrored) {
+            (true, false) => {
+                votes.direct += 1;
+                direct_nodes.push(i);
+            }
+            (false, true) => {
+                votes.mirrored += 1;
+                axes.extend(pair_axis);
+            }
+            _ => {} // no evidence, or the element sits on the axis
+        }
+    }
+    (votes, axes, direct_nodes)
+}
+
+fn median(mut v: Vec<f64>) -> Option<f64> {
+    if v.is_empty() {
+        return None;
+    }
+    v.sort_by(f64::total_cmp);
+    Some(v[v.len() / 2])
+}
+
+/// Looks for a right-to-left interface: a mirrored window style, or OCR text
+/// that is mostly Arabic over several lines (an Arabic document in an English
+/// app is not enough).
+pub fn looks_rtl(window: &WindowInfo, ocr: &[OcrLine]) -> bool {
+    if window.rtl_layout {
+        return true;
+    }
+    let arabic_lines = ocr
+        .iter()
+        .filter(|l| text::arabic_share(&l.text) >= 0.5)
+        .count();
+    let all: String = ocr
+        .iter()
+        .map(|l| l.text.as_str())
+        .collect::<Vec<_>>()
+        .join(" ");
+    arabic_lines >= 3 && text::arabic_share(&all) >= 0.6
+}
+
+/// Decides whether the tree's rectangles can be trusted, using OCR as ground truth.
+pub fn check(window: &WindowInfo, nodes: &[UiNode], ocr: &[OcrLine]) -> (Verdict, Votes) {
+    let scale = if window.scale > 0.0 {
+        window.scale
+    } else {
+        1.0
+    };
+    let centre = window.rect.center().0;
+    let (votes, axes, _) = count(nodes, ocr, centre, scale);
+    if votes.mirrored >= MIN_VOTES && votes.mirrored > 2 * votes.direct {
+        let axis = median(axes).unwrap_or(centre);
+        // Confirm with the refined axis before trusting it.
+        let (again, _, _) = count(nodes, ocr, axis, scale);
+        if again.mirrored >= MIN_VOTES && again.mirrored > 2 * again.direct {
+            return (Verdict::Mirrored { axis }, again);
+        }
+        return (Verdict::Unverified, again);
+    }
+    if votes.direct >= MIN_VOTES && votes.direct > 2 * votes.mirrored {
+        return (Verdict::Trusted, votes);
+    }
+    if looks_rtl(window, ocr) {
+        (Verdict::Unverified, votes)
+    } else {
+        (Verdict::Trusted, votes)
+    }
+}
+
+/// Flips mirrored rectangles in place. The window itself, the title bar (drawn
+/// by Windows) and elements whose text OCR found exactly where they say stay put.
+pub fn apply(window: &WindowInfo, nodes: &mut [UiNode], ocr: &[OcrLine], axis: f64) {
+    let scale = if window.scale > 0.0 {
+        window.scale
+    } else {
+        1.0
+    };
+    let (_, _, direct) = count(nodes, ocr, axis, scale);
+    let system = system_drawn(nodes);
+    for i in 1..nodes.len() {
+        if system[i] || direct.contains(&i) || nodes[i].rect.is_empty() {
+            continue;
+        }
+        nodes[i].rect = mirror(&nodes[i].rect, axis);
+    }
+}
+
+/// Recent verdicts per window, so a quick re-read without OCR (the check just
+/// before pointing) applies the same correction.
+struct Cached {
+    process_id: u32,
+    /// Axis relative to the window's left edge, so it follows a moved window.
+    axis_from_left: Option<f64>,
+    trusted: bool,
+    at: Instant,
+}
+
+static CACHE: Mutex<Option<HashMap<u64, Cached>>> = Mutex::new(None);
+const CACHE_TTL: Duration = Duration::from_secs(600);
+
+pub fn remember(window: &WindowInfo, verdict: Verdict) {
+    let Ok(mut guard) = CACHE.lock() else { return };
+    let map = guard.get_or_insert_with(HashMap::new);
+    map.retain(|_, c| c.at.elapsed() < CACHE_TTL);
+    map.insert(
+        window.handle,
+        Cached {
+            process_id: window.process_id,
+            axis_from_left: match verdict {
+                Verdict::Mirrored { axis } => Some(axis - f64::from(window.rect.left)),
+                _ => None,
+            },
+            trusted: verdict == Verdict::Trusted,
+            at: Instant::now(),
+        },
+    );
+}
+
+/// The last verdict for this window, if recent.
+pub fn recall(window: &WindowInfo) -> Option<Verdict> {
+    let guard = CACHE.lock().ok()?;
+    let c = guard.as_ref()?.get(&window.handle)?;
+    if c.process_id != window.process_id || c.at.elapsed() >= CACHE_TTL {
+        return None;
+    }
+    Some(match c.axis_from_left {
+        Some(a) => Verdict::Mirrored {
+            axis: a + f64::from(window.rect.left),
+        },
+        None if c.trusted => Verdict::Trusted,
+        None => Verdict::Unverified,
+    })
+}
+
+#[cfg(test)]
+pub(crate) mod tests {
+    use super::*;
+    use crate::see::types::OcrWord;
+
+    pub(crate) fn win(rtl_layout: bool) -> WindowInfo {
+        WindowInfo {
+            handle: 99,
+            process_id: 5,
+            process_name: "soffice.bin".into(),
+            title: "Calc".into(),
+            class_name: "SALFRAME".into(),
+            rect: Rect::from_xywh(0, 0, 1920, 1040),
+            scale: 1.0,
+            rtl_layout,
+            minimized: false,
+            elevated_above_us: Some(false),
+        }
+    }
+
+    fn node(t: &str, name: &str, r: Rect, parent: Option<usize>) -> UiNode {
+        UiNode {
+            control_type: t.into(),
+            name: name.into(),
+            rect: r,
+            enabled: true,
+            depth: u32::from(parent.is_some()),
+            parent,
+            ..Default::default()
+        }
+    }
+
+    fn line(words: &[(&str, Rect)]) -> OcrLine {
+        let words: Vec<OcrWord> = words
+            .iter()
+            .map(|(t, r)| OcrWord {
+                text: (*t).into(),
+                rect: *r,
+            })
+            .collect();
+        OcrLine {
+            text: words
+                .iter()
+                .map(|w| w.text.as_str())
+                .collect::<Vec<_>>()
+                .join(" "),
+            rect: words.iter().fold(Rect::default(), |a, w| a.union(&w.rect)),
+            words,
+            engine: "ar-SA".into(),
+            rtl: true,
+        }
+    }
+
+    /// Arabic Calc menu: the tree says left to right, the screen shows right to left.
+    pub(crate) fn mirrored_calc() -> (Vec<UiNode>, Vec<OcrLine>) {
+        let names = ["ملف", "تحرير", "عرض", "إدراج", "تنسيق"];
+        let mut nodes = vec![node(
+            "Window",
+            "Calc",
+            Rect::from_xywh(0, 0, 1920, 1040),
+            None,
+        )];
+        nodes.push(node(
+            "TitleBar",
+            "",
+            Rect::from_xywh(0, 0, 1920, 30),
+            Some(0),
+        ));
+        nodes.push(node(
+            "Button",
+            "إغلاق",
+            Rect::from_xywh(1874, 0, 46, 30),
+            Some(1),
+        ));
+        let mut words = Vec::new();
+        for (k, n) in names.iter().enumerate() {
+            let x = 10 + k as i32 * 60;
+            nodes.push(node("MenuItem", n, Rect::from_xywh(x, 35, 50, 20), Some(0)));
+            // Drawn mirrored across the window: 1920 - x - 50.
+            words.push((*n, Rect::from_xywh(1920 - x - 50 + 5, 38, 40, 14)));
+        }
+        // Bold: an icon, no text; reported at x=300, drawn near x=1620.
+        nodes.push(node(
+            "Button",
+            "غامق",
+            Rect::from_xywh(290, 70, 24, 24),
+            Some(0),
+        ));
+        // OCR often splits a menu bar into several lines.
+        let ocr = words.iter().map(|w| line(&[*w])).collect();
+        (nodes, ocr)
+    }
+
+    #[test]
+    fn detects_and_fixes_mirrored_geometry() {
+        let w = win(false);
+        let (mut nodes, ocr) = mirrored_calc();
+        let (verdict, votes) = check(&w, &nodes, &ocr);
+        assert_eq!(votes.mirrored, 5);
+        let Verdict::Mirrored { axis } = verdict else {
+            panic!("{verdict:?}")
+        };
+        assert!((axis - 960.0).abs() <= 3.0, "axis {axis}");
+        apply(&w, &mut nodes, &ocr, axis);
+        // Bold moves to the right side, near x=1620.
+        let bold = nodes.iter().find(|n| n.name == "غامق").unwrap();
+        assert!((bold.rect.left - 1606).abs() <= 6, "{:?}", bold.rect);
+        // The title bar's close button is drawn by Windows: unchanged.
+        let close = nodes.iter().find(|n| n.name == "إغلاق").unwrap();
+        assert_eq!(close.rect, Rect::from_xywh(1874, 0, 46, 30));
+        // After the fix, the menu items sit on their text.
+        let (again, votes) = check(&w, &nodes, &ocr);
+        assert_eq!(again, Verdict::Trusted);
+        assert_eq!(votes.direct, 5);
+    }
+
+    #[test]
+    fn native_arabic_app_is_trusted() {
+        // Notepad in Arabic: the tree already reports the drawn positions.
+        let w = win(true);
+        let (mut nodes, ocr) = mirrored_calc();
+        let axis = 960.0;
+        for n in nodes.iter_mut().skip(3) {
+            n.rect = mirror(&n.rect, axis);
+        }
+        let (verdict, votes) = check(&w, &nodes, &ocr);
+        assert_eq!(verdict, Verdict::Trusted);
+        assert_eq!(votes.mirrored, 0);
+    }
+
+    #[test]
+    fn rtl_window_without_evidence_is_unverified() {
+        let w = win(true);
+        let (nodes, _) = mirrored_calc();
+        let (verdict, _) = check(&w, &nodes, &[]);
+        assert_eq!(verdict, Verdict::Unverified);
+        // A left-to-right window without evidence keeps today's behaviour.
+        let (verdict, _) = check(&win(false), &nodes, &[]);
+        assert_eq!(verdict, Verdict::Trusted);
+    }
+
+    #[test]
+    fn mixed_evidence_is_unverified() {
+        let w = win(false);
+        let (mut nodes, mut ocr) = mirrored_calc();
+        // Three more items whose text is exactly where the tree says.
+        for (k, n) in ["Sheet", "Data", "Tools"].iter().enumerate() {
+            let r = Rect::from_xywh(400 + k as i32 * 80, 35, 60, 20);
+            nodes.push(node("MenuItem", n, r, Some(0)));
+            ocr.push(line(&[(n, Rect::from_xywh(r.left + 5, 38, 50, 14))]));
+        }
+        let (verdict, votes) = check(&w, &nodes, &ocr);
+        assert_eq!(
+            votes,
+            Votes {
+                direct: 3,
+                mirrored: 5
+            }
+        );
+        assert_eq!(verdict, Verdict::Unverified);
+    }
+
+    #[test]
+    fn arabic_text_in_an_english_app_is_not_rtl() {
+        let w = win(false);
+        let ocr = vec![
+            line(&[("File", Rect::from_xywh(0, 0, 30, 14))]),
+            line(&[("Edit", Rect::from_xywh(40, 0, 30, 14))]),
+            line(&[("مرحبا", Rect::from_xywh(0, 100, 50, 14))]),
+        ];
+        assert!(!looks_rtl(&w, &ocr));
+        let (_, arabic) = mirrored_calc();
+        assert!(looks_rtl(&w, &arabic));
+    }
+
+    #[test]
+    fn cache_follows_a_moved_window() {
+        let mut w = win(false);
+        w.handle = 4242;
+        remember(&w, Verdict::Mirrored { axis: 960.0 });
+        w.rect = Rect::from_xywh(100, 0, 1920, 1040);
+        assert_eq!(recall(&w), Some(Verdict::Mirrored { axis: 1060.0 }));
+        w.process_id = 6;
+        assert_eq!(recall(&w), None);
+    }
+}
