@@ -73,7 +73,9 @@ class GeminiProvider:
                 config=types.GenerateContentConfig(**config),
             )
         except genai_errors.APIError as exc:
-            raise error_from_status(exc.code, exc.message or exc.status or "") from None
+            raise error_from_status(
+                exc.code, exc.message or exc.status or "", exc.details
+            ) from None
         except httpx2.TimeoutException:
             raise AdapterError("timeout", "the provider did not answer in time") from None
         except httpx2.TransportError:

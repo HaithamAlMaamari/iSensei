@@ -82,7 +82,7 @@ class AnthropicProvider:
         except anthropic.APIConnectionError:
             raise AdapterError("unavailable", "cannot reach the provider") from None
         except anthropic.APIStatusError as exc:
-            raise error_from_status(exc.status_code, exc.message) from None
+            raise error_from_status(exc.status_code, exc.message, exc.body) from None
         finally:
             await self._client.close()
 

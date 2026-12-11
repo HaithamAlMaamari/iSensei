@@ -14,6 +14,7 @@ ErrorCode = Literal[
     "no_key",  # the provider needs a key and none is stored
     "auth",  # the provider rejected the key
     "rate_limit",
+    "no_credit",  # the account is out of credit, over its spend limit, or has no billing set up
     "timeout",
     "unavailable",  # network error, 5xx, local server not running
     "refused",  # the model declined to answer
