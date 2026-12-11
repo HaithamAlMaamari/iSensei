@@ -1,0 +1,39 @@
+name: Bug report
+description: iSensei pointed at the wrong thing, crashed, or misbehaved.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not attach screenshots that show private or work data. Use a public app to reproduce if you can.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you asked, what iSensei did, and what you expected.
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: App you were using
+      placeholder: LibreOffice Calc 25.8
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options: [English, Arabic, Both]
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and display scaling
+      placeholder: Windows 11 24H2, 150%
+  - type: input
+    id: model
+    attributes:
+      label: Model and provider
+      placeholder: Ollama qwen3-vl:8b
+  - type: input
+    id: version
+    attributes:
+      label: iSensei version or commit
