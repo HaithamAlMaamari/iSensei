@@ -8,12 +8,12 @@ Fixtures describe the expected control by name and type, never by screen coordin
 
 Each item is a typed question, in English or Arabic, asked on one screen of a public app, with the controls that would be a right answer, or "none" when nothing on that screen answers it. A pointer (the product's WP4 logic, or a baseline) answers each case, and the bench scores it:
 
-| Outcome | When |
-| --- | --- |
-| right | pointed at an accepted control, or did not point when the answer is "none" |
-| wrong | pointed at any other control, at nothing, or at anything when the answer is "none" |
+| Outcome | When                                                                                  |
+| ------- | ------------------------------------------------------------------------------------- |
+| right   | pointed at an accepted control, or did not point when the answer is "none"            |
+| wrong   | pointed at any other control, at nothing, or at anything when the answer is "none"    |
 | refused | said none / not sure / can't see although a right control was on screen (never wrong) |
-| error | the pointer failed (network, key); counted in the total, never right |
+| error   | the pointer failed (network, key); counted in the total, never right                  |
 
 **Pass bar (SPEC v0.4):** on the demo app, per question language, right at least 90% and wrong under 2%. The report also shows 95% intervals: with about 200 cases, 2% is 4 wrong points, so the bar needs roughly 0 to 3 wrong per language to be convincing.
 
