@@ -2,7 +2,8 @@ name: Release
 
 # Builds the Windows installer from the chosen commit, tests it (install,
 # reinstall, uninstall), and creates a DRAFT GitHub release with the installer
-# and its SHA-256 checksum attached. Publishing the draft is done by hand.
+# and its SHA-256 checksum attached, replacing an older draft of the same
+# version. Publishing the draft is done by hand.
 #
 # Release notes come from docs/releases/v<version>.md.
 
@@ -55,6 +56,20 @@ jobs:
       - name: Install, reinstall and uninstall
         shell: pwsh
         run: ./scripts/test-installer.ps1
+      - name: Replace an older draft of this version
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Only drafts are replaced. A published release of this version stops the run.
+          $all = gh api "repos/$env:GITHUB_REPOSITORY/releases?per_page=100" | ConvertFrom-Json
+          $same = @($all | Where-Object { $_.tag_name -eq "v$env:VERSION" })
+          if ($same | Where-Object { -not $_.draft }) { throw "v$env:VERSION is already published" }
+          foreach ($r in $same) {
+            gh api -X DELETE "repos/$env:GITHUB_REPOSITORY/releases/$($r.id)"
+            if ($LASTEXITCODE -ne 0) { throw "Could not delete draft $($r.id)" }
+            Write-Host "Deleted older draft $($r.id)"
+          }
       - name: Create the draft release
         shell: pwsh
         env:
