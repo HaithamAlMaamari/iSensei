@@ -1016,3 +1016,12 @@ types = ["SplitButton", "Button"]
 en = ["Row"]
 ar = ["صف", "Row"]
 note = "Row menu button; Delete Rows is inside"
+
+[targets.fcn_two_decimals]
+where = "Format Cells, Numbers tab, Format list"
+types = ["ListItem"]
+en = ["-1234.57", "-1,234.57", "(1,234.57)"]
+ar = ["-1234.57", "-1,234.57", "(1,234.57)"]
+in_en = ["Format"]
+in_ar = ["التنسيق", "Format"]
+note = "formats with two decimals; Decimal places is greyed while the format is General"

@@ -78,3 +78,46 @@ key they were recorded with.
 
 Checked all other Arabic questions for the same kind of double reading (open vs
 new, view vs content, width vs view); none found.
+
+## 2026-12-11: rules for greyed controls, settings already in place, and twin controls
+
+Three rules for what a good teacher points at, applied across the whole key in
+both languages.
+
+**1. The asked control is greyed out.** If another control on the screen must be
+set first, that control is right, and so is the greyed one (the accessibility tree
+sometimes reports greyed controls as enabled, and pointing at it with "first do X"
+still teaches). If what is missing is not a control but the situation (one cell
+selected for "merge", nothing to undo, nothing in memory), the greyed control stays
+the answer: the teacher points at it and says what to do first. A refusal is never
+wrong.
+
+| Item                                                                                           | Greyed control | Now accepts                                | Change                                                 |
+| ---------------------------------------------------------------------------------------------- | -------------- | ------------------------------------------ | ------------------------------------------------------ |
+| `calc.fc_alignment.*.012` hyphenation                                                          | Hyphenation    | Wrap text automatically, Hyphenation       | none (done above); Shrink to fit stays wrong           |
+| `calc.fc_alignment.*.007` indent                                                               | Indent         | Horizontal, Indent                         | none (done above)                                      |
+| `calc.main.*.024` dotted borders                                                               | Border Style   | Borders, Border Style, Format menu         | none (done above)                                      |
+| `calc.fc_numbers.*.013` two decimals                                                           | Decimal places | new `fcn_two_decimals`, Decimal places     | added: a format with two decimals (-1234.57 and so on) |
+| `calc.sidebar_props.*.012`, `main.*.016` merge                                                 | Merge cells    | Merge cells (sidebar and toolbar)          | none: the fix is selecting cells, not a control        |
+| `calc.main.*.040/041`, `paint.main.*.014/019` undo/redo, `calculator.main.*.023` memory recall | Undo, Redo, MR | the greyed control (and Edit menu in Calc) | none                                                   |
+| `paint.main.*.011` crop                                                                        | Crop           | Select, Crop                               | none                                                   |
+
+**2. The asked setting is already in place.** The capture of the Sort dialog
+already has Ascending and "Range contains column labels" ticked. Pointing at the
+setting (to show it is set) or at OK (to carry out the sort) are both right;
+anything else is wrong.
+
+| Item                        | Change                                 |
+| --------------------------- | -------------------------------------- |
+| `calc.sort.*.004` ascending | `so_asc` -> `so_asc`, `dlg_ok`         |
+| `calc.sort.*.006` headers   | `so_headers` -> `so_headers`, `dlg_ok` |
+
+"Biggest first" (`.005`) is not in place, so OK stays wrong there.
+
+**3. Twin controls.** Every control on the screen that does the asked action in one
+step is right. Checked every Calc item on the main and sidebar screens against the
+pairs toolbar/sidebar/menu (wrap, merge, background, borders, decimals, number
+categories, styles). Every pair is already accepted, including "all cell styles"
+(sidebar Styles and the Styles menu): the remaining refusal there is the models',
+not the key's. Sidebar controls behind an open dialog are not counted: the dialog
+blocks them.

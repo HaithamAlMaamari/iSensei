@@ -75,10 +75,15 @@ def single(ts: TestSet, head: dict[str, Any], records: list[dict[str, Any]]) -> 
     out.append(f"- Setup: {_setup_line(head)}")
     out.append(f"- Started: {head.get('started', '?')}, commit {head.get('commit') or '?'}")
     broken = [r for r in records if r.get("broken")]
+    stale = [r for r in records if not r.get("broken") and targets_of(ts, r) is None]
     synthetic = any(r.get("synthetic") for r in records)
-    out.append(
-        f"- Cases: {len(records) - len(broken)} scored, {len(broken)} broken (target not on screen)"
+    line = (
+        f"- Cases: {len(records) - len(broken) - len(stale)} scored, "
+        f"{len(broken)} broken (target not on screen)"
     )
+    if stale:
+        line += f", {len(stale)} left out (question reworded since)"
+    out.append(line)
     if synthetic:
         out.append("- **Synthetic screens: this run checks the bench, not a model.**")
     out.append("")
@@ -162,7 +167,7 @@ def single(ts: TestSet, head: dict[str, Any], records: list[dict[str, Any]]) -> 
     wrong = [r for r in records if outcome_of(ts, r) == "wrong"]
     out += [f"## Wrong points ({len(wrong)})", ""]
     for r in wrong:
-        expected = ", ".join(targets_of(ts, r)) or "none on this screen"
+        expected = ", ".join(targets_of(ts, r) or ()) or "none on this screen"
         out.append(
             f"- `{r['case']}` {r['question']}  \n"
             f"  pointed at {_cand(r.get('picked'))}; expected {expected}"
@@ -172,7 +177,9 @@ def single(ts: TestSet, head: dict[str, Any], records: list[dict[str, Any]]) -> 
     refused = [r for r in records if outcome_of(ts, r) == "refused"]
     out += [f"## Refused although a right control was on screen ({len(refused)})", ""]
     for r in refused[:40]:
-        out.append(f"- `{r['case']}` {r['question']} (expected {', '.join(targets_of(ts, r))})")
+        out.append(
+            f"- `{r['case']}` {r['question']} (expected {', '.join(targets_of(ts, r) or ())})"
+        )
     if len(refused) > 40:
         out.append(f"- ... {len(refused) - 40} more")
     out.append("")

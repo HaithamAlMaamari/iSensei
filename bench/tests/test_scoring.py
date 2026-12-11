@@ -166,9 +166,11 @@ def test_export_for_wp4(tmp_path: Path, synth: TestSet) -> None:
     assert obj["language"] in ("en", "ar")
 
 
-def test_reworded_items_keep_the_key_they_were_run_with(synth: TestSet) -> None:
+def test_reworded_items_are_left_out(synth: TestSet) -> None:
     it = synth.items[0]
     rec = {"item": it.id, "question": it.question, "targets": ["old_target"]}
     assert targets_of(synth, rec) == it.targets
     rec["question"] = "an older wording"
+    assert targets_of(synth, rec) is None
+    rec["item"] = "gone.item"
     assert targets_of(synth, rec) == ("old_target",)

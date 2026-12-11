@@ -80,7 +80,7 @@ kind = "task"
 [[items]]
 id = "calc.fc_numbers.en.013"
 q = "Set the decimal places to 2"
-targets = ["fcn_decimals"]
+targets = ["fcn_two_decimals", "fcn_decimals"]
 kind = "task"
 
 [[items]]
