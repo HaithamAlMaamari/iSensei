@@ -2,7 +2,8 @@ name: Release
 
 # Builds the Windows installer from the chosen commit, tests it (install,
 # reinstall, uninstall), and creates a DRAFT GitHub release with the installer
-# and its SHA-256 checksum attached. Publishing the draft is done by hand.
+# and its SHA-256 checksum attached, replacing an older draft of the same
+# version. Publishing the draft is done by hand.
 #
 # Release notes come from docs/releases/v<version>.md.
 
@@ -55,6 +56,25 @@ jobs:
       - name: Install, reinstall and uninstall
         shell: pwsh
         run: ./scripts/test-installer.ps1
+      - name: Replace an older draft of this version
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Only unpublished drafts are replaced. A published release or an existing
+          # tag for this version stops the run; neither is ever deleted.
+          $all = gh api "repos/$env:GITHUB_REPOSITORY/releases?per_page=100" | ConvertFrom-Json
+          $same = @($all | Where-Object { $_.tag_name -eq "v$env:VERSION" })
+          if ($same | Where-Object { -not $_.draft }) { throw "v$env:VERSION is already published" }
+          # Drafts have no tag yet. An existing tag means this version was released.
+          gh api "repos/$env:GITHUB_REPOSITORY/git/ref/tags/v$env:VERSION" --silent 2>$null
+          if ($LASTEXITCODE -eq 0) { throw "Tag v$env:VERSION already exists" }
+          foreach ($r in $same) {
+            gh api -X DELETE "repos/$env:GITHUB_REPOSITORY/releases/$($r.id)"
+            if ($LASTEXITCODE -ne 0) { throw "Could not delete draft $($r.id)" }
+            Write-Host "Deleted older draft $($r.id)"
+          }
+          exit 0 # the tag lookup above leaves a non-zero exit code when no tag exists
       - name: Create the draft release
         shell: pwsh
         env:
