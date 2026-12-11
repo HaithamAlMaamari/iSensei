@@ -1,0 +1,348 @@
+"""The pointing decision: which numbered box to point at, or none.
+
+Accuracy first (a wrong point is far worse than "not sure"):
+
+1. The picker and the checker (models from different families) each pick a box on
+   the full marked screenshot, independently and at the same time.
+2. Both pick the same box: point at it.
+3. Both say none: don't point. If either saw the control without a box, ask the
+   raw-vision grounder (step 6).
+4. They disagree: zoom in around the boxes they picked and ask both again. Same box
+   now: point. Otherwise say "not sure" and name the boxes they picked, without
+   pointing.
+5. No checker (not configured, or it failed): the picker alone must be highly
+   confident, and pick the same box again on the zoomed view.
+6. No usable boxes, or a control the boxes missed: the grounder gives a raw point.
+   It counts only if it lands on a real control, and the picker and checker then
+   both confirm that control on a zoomed view with only it marked.
+"""
+
+from __future__ import annotations
+
+import logging
+from collections.abc import Sequence
+from typing import Any, Protocol
+
+from isensei_sidecar.brain.adapter import RoleOutcome
+from isensei_sidecar.brain.types import ChatRequest, ImagePart, Message, TextPart
+from isensei_sidecar.point import marks
+from isensei_sidecar.point.geometry import Rect
+from isensei_sidecar.point.prompt import (
+    GROUND_SYSTEM,
+    REPLY_SCHEMA,
+    BadReplyError,
+    detect_language,
+    ground_text,
+    matches_language,
+    parse_point,
+    parse_reply,
+    risk_from_text,
+    system_prompt,
+    user_text,
+)
+from isensei_sidecar.point.types import (
+    READABLE,
+    RISK_KINDS,
+    Candidate,
+    Decision,
+    Language,
+    Pick,
+    PointRequest,
+    RiskKind,
+    Round,
+    Target,
+)
+
+log = logging.getLogger(__name__)
+
+
+class _Roles(Protocol):
+    @property
+    def roles(self) -> dict[str, Any]: ...
+
+
+class Asker(Protocol):
+    """What :func:`decide` needs from the brain (``Brain`` fits; tests use fakes)."""
+
+    @property
+    def config(self) -> _Roles: ...
+
+    async def ask_roles(self, roles: Sequence[str], request: ChatRequest) -> list[RoleOutcome]: ...
+
+
+def _pick(outcome: RoleOutcome, valid_ids: set[int]) -> Pick:
+    if outcome.result is None:
+        code = outcome.error.code if outcome.error else "bad_response"
+        return Pick(role=outcome.role, error=code)
+    res = outcome.result
+    meta: dict[str, Any] = {
+        "role": outcome.role,
+        "model": res.model,
+        "latency_ms": res.latency_ms,
+        "input_tokens": res.usage.input_tokens,
+        "output_tokens": res.usage.output_tokens,
+    }
+    try:
+        reply = parse_reply(res.text, valid_ids)
+    except BadReplyError:
+        return Pick(error="bad_reply", **meta)
+    return Pick(**reply, **meta)
+
+
+class _Run:
+    def __init__(self, brain: Asker, req: PointRequest, language: Language) -> None:
+        self.brain = brain
+        self.req = req
+        self.snap = req.snapshot
+        self.lang = language
+        self.rounds: list[Round] = []
+        roles = brain.config.roles
+        s = req.settings
+        self.picker = s.picker
+        self.checker = s.checker if s.checker and s.checker in roles else None
+        self.grounder = s.grounder if s.grounder and s.grounder in roles else None
+        self.by_id = {c.id: c for c in self.snap.candidates}
+
+    # --- asking ---
+
+    async def ask(
+        self, kind: str, roles: list[str], view: marks.View, zoomed: bool
+    ) -> dict[str, Pick]:
+        parts: list[ImagePart | TextPart] = []
+        if view.png_base64 is not None:
+            parts.append(ImagePart(view.png_base64))
+        parts.append(TextPart(user_text(self.req.question, self.lang, view.candidates, zoomed)))
+        request = ChatRequest(
+            system=system_prompt(self.lang),
+            messages=(Message(role="user", parts=tuple(parts)),),
+            json_schema=REPLY_SCHEMA,
+        )
+        outcomes = await self.brain.ask_roles(roles, request)
+        valid = {c.id for c in view.candidates}
+        picks = tuple(_pick(o, valid) for o in outcomes)
+        self.rounds.append(
+            Round(kind=kind, picks=picks, candidate_ids=tuple(sorted(valid)))  # type: ignore[arg-type]
+        )
+        return {p.role: p for p in picks}
+
+    # --- results ---
+
+    def decision(self, action: str, reason: str, **kw: Any) -> Decision:
+        d = Decision(
+            action=action,  # type: ignore[arg-type]
+            language=self.lang,
+            reason=reason,
+            rounds=tuple(self.rounds),
+            **kw,
+        )
+        log.info(
+            "point: action=%s reason=%s rounds=%s target=%s",
+            d.action,
+            d.reason,
+            ",".join(r.kind for r in d.rounds),
+            d.target.id if d.target else None,
+        )
+        return d
+
+    def explanation(self, picks: Sequence[Pick], box: int | None) -> str:
+        """The first answer from a model that agreed, in the question's language."""
+        for p in picks:
+            if p.ok and p.box == box and matches_language(p.answer, self.lang):
+                return p.answer
+        return ""
+
+    def risk(self, picks: Sequence[Pick], target_name: str) -> tuple[RiskKind, ...]:
+        found: set[RiskKind] = set(risk_from_text(self.req.question, target_name))
+        for p in picks:
+            found.update(p.risk)
+        return tuple(k for k in RISK_KINDS if k in found)
+
+    def point(
+        self, c: Candidate, picks: Sequence[Pick], reason: str, less_sure: bool = False
+    ) -> Decision:
+        target = Target(c.id, c.name, c.control_type, c.rect, c.enabled)
+        return self.decision(
+            "point",
+            reason,
+            target=target,
+            explanation=self.explanation(picks, c.id),
+            risk=self.risk(picks, c.name),
+            less_sure=less_sure,
+        )
+
+    def alternatives(self, boxes: Sequence[int | None]) -> tuple[dict[str, Any], ...]:
+        seen: list[int] = []
+        for b in boxes:
+            if b is not None and b not in seen and b in self.by_id:
+                seen.append(b)
+        return tuple(self.by_id[b].brief() for b in seen)
+
+    def all_picks(self) -> list[Pick]:
+        """Every pick, latest round first."""
+        return [p for r in reversed(self.rounds) for p in r.picks]
+
+    def not_sure(self, reason: str) -> Decision:
+        boxes = [p.box for p in self.all_picks() if p.ok]
+        return self.decision("not_sure", reason, alternatives=self.alternatives(boxes))
+
+    # --- the flow ---
+
+    async def run(self) -> Decision:
+        if self.snap.status not in READABLE:
+            return self.decision("cannot_see", f"window_{self.snap.status}")
+        if self.picker not in self.brain.config.roles:
+            return self.decision("error", "no_picker")
+        cands = tuple(c for c in self.snap.candidates if marks.visible(self.snap, c))
+        if not cands:
+            return await self.ground("no_candidates")
+
+        roles = [self.picker] + ([self.checker] if self.checker else [])
+        first = await self.ask("full", roles, marks.full_view(self.snap, cands), zoomed=False)
+        p = first[self.picker]
+        c = first.get(self.checker) if self.checker else None
+
+        if not p.ok:
+            # Never fall back to the checker alone: it is the weaker model by design.
+            return self.decision("error", f"picker_{p.error}")
+        if c is None or not c.ok:
+            return await self.single(p, cands, checked=c is None)
+
+        if p.box is not None and p.box == c.box:
+            return self.point(self.by_id[p.box], [p, c], "agreed")
+        if p.box is None and c.box is None:
+            if p.unmarked_visible or c.unmarked_visible:
+                return await self.ground("unmarked")
+            return self.decision("none", "both_none", explanation=self.explanation([p, c], None))
+
+        # They disagree: look closer.
+        focus = [self.by_id[b].rect for b in (p.box, c.box) if b is not None]
+        view = marks.zoom_view(self.snap, cands, focus) if self.req.settings.zoom else None
+        if view is None:
+            return self.not_sure("disagree")
+        second = await self.ask("zoom", roles, view, zoomed=True)
+        p2, c2 = second[self.picker], second[c.role]
+        if p2.ok and c2.ok and p2.box is not None and p2.box == c2.box:
+            return self.point(self.by_id[p2.box], [p2, c2], "agreed_after_zoom")
+        return self.not_sure("disagree")
+
+    async def single(self, p: Pick, cands: tuple[Candidate, ...], checked: bool) -> Decision:
+        """Only the picker answered: stricter rule."""
+        why = "single" if checked else "checker_failed"
+        if p.box is None:
+            if p.unmarked_visible:
+                return await self.ground("unmarked")
+            return self.decision("none", f"{why}_none", explanation=self.explanation([p], None))
+        if p.confidence != "high" or not self.req.settings.zoom:
+            return self.not_sure(f"{why}_low_confidence")
+        view = marks.zoom_view(self.snap, cands, [self.by_id[p.box].rect])
+        if view is None:
+            return self.not_sure(f"{why}_no_zoom")
+        again = (await self.ask("zoom", [self.picker], view, zoomed=True))[self.picker]
+        if again.ok and again.box == p.box and again.confidence == "high":
+            return self.point(self.by_id[p.box], [again, p], f"{why}_confirmed")
+        return self.not_sure(f"{why}_not_confirmed")
+
+    async def ground(self, why: str) -> Decision:
+        """Raw-vision fallback. Counts only on a real control, confirmed by the
+        picker and the checker."""
+        if self.grounder is None or self.snap.image is None:
+            return self.not_sure(why)
+        img = self.snap.image
+        request = ChatRequest(
+            system=GROUND_SYSTEM,
+            messages=(
+                Message(
+                    role="user",
+                    parts=(
+                        ImagePart(img.to_png_base64()),
+                        TextPart(ground_text(self.req.question)),
+                    ),
+                ),
+            ),
+        )
+        (outcome,) = await self.brain.ask_roles([self.grounder], request)
+        pick = _pick_point(outcome)
+        frac = pick[1]
+        point = None
+        if frac is not None:
+            point = (
+                self.snap.window.left + min(img.width - 1, int(frac[0] * img.width)),
+                self.snap.window.top + min(img.height - 1, int(frac[1] * img.height)),
+            )
+        self.rounds.append(Round(kind="ground", picks=(pick[0],), point=point))
+        if point is None:
+            return self.not_sure(f"{why}_ground_none")
+
+        hit = self.landing(point)
+        if hit is None:
+            return self.not_sure(f"{why}_ground_off_target")
+        # Shown alone under its own number (1 for a control that had no mark).
+        mark = hit.id or 1
+        stand_in = Candidate(id=mark, control_type=hit.control_type, name=hit.name, rect=hit.rect)
+        view = marks.single_mark_view(self.snap, stand_in)
+        if view is None:
+            return self.not_sure(f"{why}_ground_off_target")
+        roles = [self.picker] + ([self.checker] if self.checker else [])
+        picks = await self.ask("verify", roles, view, zoomed=True)
+        ok = all(q.ok and q.box == mark for q in picks.values())
+        if self.checker is None:
+            ok = ok and picks[self.picker].confidence == "high"
+        if not ok:
+            return self.not_sure(f"{why}_ground_not_confirmed")
+        target = Target(hit.id, hit.name, hit.control_type, hit.rect, hit.enabled)
+        ordered = [picks[r] for r in roles]
+        return self.decision(
+            "point",
+            f"{why}_ground_confirmed",
+            target=target,
+            explanation=self.explanation(ordered, mark),
+            risk=self.risk(ordered, hit.name),
+            less_sure=True,
+        )
+
+    def landing(self, point: tuple[int, int]) -> Candidate | None:
+        """The smallest real control under the point: a numbered candidate if one
+        holds it, else any UI Automation element or OCR line."""
+        x, y = point
+        best: Candidate | None = None
+        for c in self.snap.candidates:
+            if c.rect.contains_point(x, y) and (best is None or c.rect.area < best.rect.area):
+                best = c
+        if best is not None:
+            return best
+        area_cap = max(1, self.snap.window.area // 4)  # the window itself or a pane is no target
+        for ctl in self.snap.controls:
+            r = ctl.rect
+            if r.contains_point(x, y) and 0 < r.area <= area_cap:
+                if best is None or r.area < best.rect.area:
+                    best = Candidate(id=0, control_type=ctl.control_type, name=ctl.name, rect=r)
+        return best
+
+
+def _pick_point(outcome: RoleOutcome) -> tuple[Pick, tuple[float, float] | None]:
+    if outcome.result is None:
+        code = outcome.error.code if outcome.error else "bad_response"
+        return Pick(role=outcome.role, error=code), None
+    res = outcome.result
+    meta: dict[str, Any] = {
+        "role": outcome.role,
+        "model": res.model,
+        "latency_ms": res.latency_ms,
+        "input_tokens": res.usage.input_tokens,
+        "output_tokens": res.usage.output_tokens,
+    }
+    try:
+        frac = parse_point(res.text)
+    except BadReplyError:
+        return Pick(error="bad_reply", **meta), None
+    return Pick(**meta), frac
+
+
+async def decide(brain: Asker, req: PointRequest) -> Decision:
+    """Decide where to point for one question. Never raises for model trouble:
+    every failure becomes a decision that does not point."""
+    language = req.language or detect_language(req.question)
+    return await _Run(brain, req, language).run()
+
+
+__all__ = ["Asker", "Rect", "decide"]

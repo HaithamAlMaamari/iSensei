@@ -6,6 +6,7 @@
 | `models.config` | none                                 | providers and roles, key names only     |
 | `models.reload` | none                                 | same as `models.config`                 |
 | `models.ask`    | `{"roles": [str], "request": {...}}` | `{"results": {role: {"ok", ...}}}`      |
+| `point.ask`     | question, snapshot, settings (WP4)   | the pointing decision                   |
 | `keys.status`   | none                                 | `{key_name: bool}` for configured keys  |
 | `keys.set`      | `{"name": str, "value": str}`        | `{}`, the value is never echoed/logged  |
 | `keys.delete`   | `{"name": str}`                      | `{}`                                    |
@@ -22,6 +23,7 @@ from isensei_sidecar import __version__
 from isensei_sidecar.brain import AdapterError, Brain, ModelsConfig, load_config
 from isensei_sidecar.brain.types import parse_request
 from isensei_sidecar.keys import KeyStore, KeyStoreError
+from isensei_sidecar.point import PointRequest, RequestError, decide
 from isensei_sidecar.rpc import APP_ERROR, INVALID_PARAMS, Handler, RpcError
 
 
@@ -55,6 +57,13 @@ def build_methods(
         except AdapterError as exc:
             raise _app_error(exc) from None
         return {"results": {o.role: o.to_json() for o in outcomes}}
+
+    async def point_ask(params: dict[str, Any]) -> dict[str, Any]:
+        try:
+            request = PointRequest.from_json(params)
+        except RequestError as exc:
+            raise RpcError(INVALID_PARAMS, str(exc)) from None
+        return (await decide(brain, request)).to_json()
 
     def _name(params: dict[str, Any]) -> str:
         name = params.get("name")
@@ -91,6 +100,7 @@ def build_methods(
         "models.config": models_config,
         "models.reload": models_reload,
         "models.ask": models_ask,
+        "point.ask": point_ask,
         "keys.status": keys_status,
         "keys.set": keys_set,
         "keys.delete": keys_delete,
