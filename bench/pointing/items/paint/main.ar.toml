@@ -1,0 +1,126 @@
+# paint / main, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "paint"
+state = "main"
+lang = "ar"
+ui = ["ar", "en"]
+
+[[items]]
+id = "paint.main.ar.001"
+q = "وين قلم الرصاص؟"
+targets = ["pencil"]
+kind = "direct"
+
+[[items]]
+id = "paint.main.ar.002"
+q = "لوّن هذه المنطقة بالأحمر"
+targets = ["fill"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.003"
+q = "أبي أكتب كلام على الصورة"
+targets = ["text"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.004"
+q = "امسح هذا الغلط"
+targets = ["eraser"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.005"
+q = "خذ لون من الصورة"
+targets = ["picker"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.006"
+q = "كبّر على جزء صغير"
+targets = ["magnifier"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.007"
+q = "أرسم بفرشاة ألوان مائية"
+targets = ["brushes"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.008"
+q = "ارسم مستطيل"
+targets = ["shapes"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.009"
+q = "خلّ الخط أعرض"
+targets = ["size"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.010"
+q = "أبي أخلط لون خاص فيني"
+targets = ["edit_colors"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.011"
+q = "قص أطراف الصورة"
+targets = ["crop", "selection"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.012"
+q = "صغّر الصورة"
+targets = ["resize"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.013"
+q = "اقلب الصورة رأسًا على عقب"
+targets = ["rotate"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.014"
+q = "تراجع عن آخر خط رسمته"
+targets = ["undo"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.015"
+q = "احفظ الصورة"
+targets = ["menu_file"]
+kind = "first_step"
+
+[[items]]
+id = "paint.main.ar.016"
+q = "شيل الخلفية اللي ورا الشخص"
+targets = ["remove_bg"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.017"
+q = "أضف معادلة تجمع هذه الأرقام"
+none = true
+kind = "none"
+
+[[items]]
+id = "paint.main.ar.018"
+q = "سجّل ملاحظة صوتية"
+none = true
+kind = "none"
+
+[[items]]
+id = "paint.main.ar.019"
+q = "رجّع الخطوة اللي تراجعت عنها"
+targets = ["redo"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.020"
+q = "أبي أرسم على طبقة منفصلة"
+targets = ["layers"]
+kind = "task"

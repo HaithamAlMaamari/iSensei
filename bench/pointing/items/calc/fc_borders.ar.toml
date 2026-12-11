@@ -1,0 +1,90 @@
+# calc / fc_borders, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "calc"
+state = "fc_borders"
+lang = "ar"
+ui = ["ar", "en"]
+
+[[items]]
+id = "calc.fc_borders.ar.001"
+q = "طبّق الإعدادات وسكّر النافذة"
+targets = ["dlg_ok"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_borders.ar.002"
+q = "خلاص ما أبي أغيّر شي، سكّرها"
+targets = ["dlg_cancel"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_borders.ar.003"
+q = "اقفل هذه الخلية عشان ما أحد يعدّلها"
+targets = ["fc_tab_protection"]
+kind = "first_step"
+
+[[items]]
+id = "calc.fc_borders.ar.004"
+q = "لوّن خلفية الخلية"
+targets = ["fc_tab_background"]
+kind = "first_step"
+
+[[items]]
+id = "calc.fc_borders.ar.005"
+q = "حط إطار حول الخلايا"
+targets = ["fcb_presets"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_borders.ar.006"
+q = "شيل كل الحدود"
+targets = ["fcb_presets"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_borders.ar.007"
+q = "أبي خطوط الحدود متقطعة"
+targets = ["fcb_style"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_borders.ar.008"
+q = "غيّر لون الحدود للأزرق"
+targets = ["fcb_color"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_borders.ar.009"
+q = "خلّ الحدود أسمك"
+targets = ["fcb_width"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_borders.ar.010"
+q = "أبي نفس الحشوة من كل الجهات"
+targets = ["fcb_padding_sync"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_borders.ar.011"
+q = "أضف ظل تحت الخلايا"
+targets = ["fcb_shadow"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_borders.ar.012"
+q = "روح لإعدادات الخط"
+targets = ["fc_tab_font"]
+kind = "first_step"
+
+[[items]]
+id = "calc.fc_borders.ar.013"
+q = "ارسم إطار ثلاثي الأبعاد يدور"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.fc_borders.ar.014"
+q = "وين فلتر الصور؟"
+none = true
+kind = "none"

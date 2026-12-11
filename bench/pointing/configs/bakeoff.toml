@@ -1,0 +1,64 @@
+# Models config for the bake-off (sidecar format: names and URLs only, never keys).
+# Keys live in the OS keychain:  cd sidecar; uv run python -m isensei_sidecar keys set <name>
+#
+# Compare checkers with the same picker (WP4 pointer):
+#   uv run isensei-bench run --config pointing/configs/bakeoff.toml --roles picker,checker,grounder --label gemini-flash
+#   uv run isensei-bench run --config pointing/configs/bakeoff.toml --roles picker,checker_astra,grounder --label gpt6-astra
+# Each model alone (baseline pointer):
+#   uv run isensei-bench run --pointer baseline --config pointing/configs/bakeoff.toml --roles sonnet --label sonnet-alone
+#
+# Model ids follow the providers' names as of December 2026: check them against each
+# provider's model list before a paid run.
+
+[providers.anthropic]
+kind = "anthropic"
+key = "anthropic"
+
+[providers.gemini]
+kind = "gemini"
+key = "gemini"
+
+[providers.openai]
+kind = "openai"
+key = "openai"
+
+[providers.hcompany]
+kind = "openai"
+base_url = "https://api.hcompany.ai/v1/"
+key = "hcompany"
+
+[providers.ollama]
+kind = "openai"
+base_url = "http://localhost:11434/v1"
+
+[roles.picker]
+provider = "anthropic"
+model = "claude-opus-5-5"
+effort = "high"
+max_tokens = 4096
+
+[roles.checker]
+provider = "gemini"
+model = "gemini-3.6-flash"
+max_tokens = 4096
+
+[roles.checker_astra]
+provider = "openai"
+model = "gpt-6-astra"
+max_tokens = 4096
+
+[roles.grounder]
+provider = "hcompany"
+model = "holo4-35b-a3b"
+max_tokens = 1024
+
+[roles.sonnet]
+provider = "anthropic"
+model = "claude-sonnet-5-5"
+max_tokens = 4096
+
+[roles.local]
+provider = "ollama"
+model = "qwen3.8:27b"
+max_tokens = 2048
+temperature = 0

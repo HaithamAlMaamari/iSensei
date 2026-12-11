@@ -1,0 +1,90 @@
+# calc / fc_borders, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "calc"
+state = "fc_borders"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "calc.fc_borders.en.001"
+q = "Apply these settings and close"
+targets = ["dlg_ok"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_borders.en.002"
+q = "Never mind, close this without changing anything"
+targets = ["dlg_cancel"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_borders.en.003"
+q = "Lock this cell so it can't be edited"
+targets = ["fc_tab_protection"]
+kind = "first_step"
+
+[[items]]
+id = "calc.fc_borders.en.004"
+q = "Fill the cell with a colour"
+targets = ["fc_tab_background"]
+kind = "first_step"
+
+[[items]]
+id = "calc.fc_borders.en.005"
+q = "Put a box around the cells"
+targets = ["fcb_presets"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_borders.en.006"
+q = "Remove all borders"
+targets = ["fcb_presets"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_borders.en.007"
+q = "Make the border lines dashed"
+targets = ["fcb_style"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_borders.en.008"
+q = "Change the border colour to blue"
+targets = ["fcb_color"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_borders.en.009"
+q = "Make the border thicker"
+targets = ["fcb_width"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_borders.en.010"
+q = "Set the same padding on all sides"
+targets = ["fcb_padding_sync"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_borders.en.011"
+q = "Add a shadow under the cells"
+targets = ["fcb_shadow"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_borders.en.012"
+q = "Go to the font settings"
+targets = ["fc_tab_font"]
+kind = "first_step"
+
+[[items]]
+id = "calc.fc_borders.en.013"
+q = "Draw a 3D frame that spins"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.fc_borders.en.014"
+q = "Where's the photo filter?"
+none = true
+kind = "none"

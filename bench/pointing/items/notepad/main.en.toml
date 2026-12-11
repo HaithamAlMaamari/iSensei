@@ -1,0 +1,102 @@
+# notepad / main, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "notepad"
+state = "main"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "notepad.main.en.001"
+q = "Where's the File menu?"
+targets = ["menu_file"]
+kind = "direct"
+
+[[items]]
+id = "notepad.main.en.002"
+q = "Save this note"
+targets = ["menu_file"]
+kind = "first_step"
+
+[[items]]
+id = "notepad.main.en.003"
+q = "Open a text file from my computer"
+targets = ["menu_file"]
+kind = "first_step"
+
+[[items]]
+id = "notepad.main.en.004"
+q = "Print this"
+targets = ["menu_file"]
+kind = "first_step"
+
+[[items]]
+id = "notepad.main.en.005"
+q = "Find a word in this note"
+targets = ["menu_edit"]
+kind = "first_step"
+
+[[items]]
+id = "notepad.main.en.006"
+q = "Replace one word with another everywhere"
+targets = ["menu_edit"]
+kind = "first_step"
+
+[[items]]
+id = "notepad.main.en.007"
+q = "Add the current date and time"
+targets = ["menu_edit"]
+kind = "first_step"
+
+[[items]]
+id = "notepad.main.en.008"
+q = "Turn on word wrap"
+targets = ["menu_view"]
+kind = "first_step"
+
+[[items]]
+id = "notepad.main.en.009"
+q = "Change the font"
+targets = ["settings", "menu_edit"]
+kind = "first_step"
+
+[[items]]
+id = "notepad.main.en.010"
+q = "Switch Notepad to dark mode"
+targets = ["settings"]
+kind = "first_step"
+
+[[items]]
+id = "notepad.main.en.011"
+q = "Open another tab"
+targets = ["new_tab", "menu_file"]
+kind = "task"
+
+[[items]]
+id = "notepad.main.en.012"
+q = "Where do I type?"
+targets = ["text_area"]
+kind = "direct"
+
+[[items]]
+id = "notepad.main.en.013"
+q = "Make the text bigger on screen"
+targets = ["menu_view", "zoom"]
+kind = "task"
+
+[[items]]
+id = "notepad.main.en.014"
+q = "Make a chart from these numbers"
+none = true
+kind = "none"
+
+[[items]]
+id = "notepad.main.en.015"
+q = "Insert a table with three columns"
+none = true
+kind = "none"
+
+[[items]]
+id = "notepad.main.en.016"
+q = "Where's the spreadsheet formula bar?"
+none = true
+kind = "none"

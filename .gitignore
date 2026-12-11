@@ -18,6 +18,8 @@ __pycache__/
 .mypy_cache/
 sidecar/build/
 sidecar/dist/
+bench/.venv/
+bench/results/
 
 # Secrets: API keys live in Windows Credential Manager, never in files
 .env

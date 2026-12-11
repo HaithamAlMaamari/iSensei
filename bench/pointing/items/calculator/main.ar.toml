@@ -1,0 +1,150 @@
+# calculator / main, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "calculator"
+state = "main"
+lang = "ar"
+ui = ["ar", "en"]
+
+[[items]]
+id = "calculator.main.ar.001"
+q = "وين زر الجمع؟"
+targets = ["plus"]
+kind = "direct"
+
+[[items]]
+id = "calculator.main.ar.002"
+q = "اجمع هذين الرقمين"
+targets = ["plus"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.ar.003"
+q = "اطرح منه 50"
+targets = ["minus"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.ar.004"
+q = "اضرب في 12"
+targets = ["multiply"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.ar.005"
+q = "أبي أقسم المبلغ على 4 أشخاص"
+targets = ["divide"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.ar.006"
+q = "اعرض النتيجة"
+targets = ["equals"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.ar.007"
+q = "ابدأ من الصفر"
+targets = ["clear"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.ar.008"
+q = "كتبت آخر رقم غلط، امسحه هو بس"
+targets = ["clear_entry", "backspace"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.ar.009"
+q = "احذف آخر خانة"
+targets = ["backspace"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.ar.010"
+q = "احسب 15% من هذا المبلغ"
+targets = ["percent"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.ar.011"
+q = "كم الجذر التربيعي؟"
+targets = ["sqrt"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.ar.012"
+q = "خلّ الرقم سالب"
+targets = ["negate"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.ar.013"
+q = "أبي أكتب فاصلة عشرية"
+targets = ["decimal"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.ar.014"
+q = "حوّل للحاسبة العلمية"
+targets = ["nav"]
+kind = "first_step"
+
+[[items]]
+id = "calculator.main.ar.015"
+q = "حوّل من دولار إلى درهم"
+targets = ["nav"]
+kind = "first_step"
+
+[[items]]
+id = "calculator.main.ar.016"
+q = "اعرض حساباتي السابقة"
+targets = ["history"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.ar.017"
+q = "خلّ الحاسبة فوق كل النوافذ"
+targets = ["on_top"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.ar.018"
+q = "احفظ هذا الرقم في الذاكرة"
+targets = ["mem_store"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.ar.019"
+q = "سوّ رسم بياني بالأعمدة لمصاريفي"
+none = true
+kind = "none"
+
+[[items]]
+id = "calculator.main.ar.020"
+q = "خلّ النتيجة بخط عريض"
+none = true
+kind = "none"
+
+[[items]]
+id = "calculator.main.ar.021"
+q = "أبي واحد مقسوم على هذا الرقم"
+targets = ["reciprocal"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.ar.022"
+q = "ربّع هذا الرقم"
+targets = ["square"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.ar.023"
+q = "رجّع الرقم اللي حفظته في الذاكرة"
+targets = ["mem_recall"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.ar.024"
+q = "اكتب 7"
+targets = ["seven"]
+kind = "task"

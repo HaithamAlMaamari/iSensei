@@ -1,0 +1,109 @@
+# calc / find_replace, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "calc"
+state = "find_replace"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "calc.find_replace.en.001"
+q = "Where do I type what I'm looking for?"
+targets = ["fr_find"]
+kind = "direct"
+
+[[items]]
+id = "calc.find_replace.en.002"
+q = "Where do I type the new word?"
+targets = ["fr_replace_box"]
+kind = "direct"
+
+[[items]]
+id = "calc.find_replace.en.003"
+q = "Only find 'Rent' with a capital R"
+targets = ["fr_match_case"]
+kind = "task"
+
+[[items]]
+id = "calc.find_replace.en.004"
+q = "Only match cells that contain exactly this word"
+targets = ["fr_entire"]
+kind = "task"
+
+[[items]]
+id = "calc.find_replace.en.005"
+q = "Search in every sheet, not just this one"
+targets = ["fr_all_sheets"]
+kind = "task"
+
+[[items]]
+id = "calc.find_replace.en.006"
+q = "Select every match at once"
+targets = ["fr_find_all"]
+kind = "task"
+
+[[items]]
+id = "calc.find_replace.en.007"
+q = "Go to the next match"
+targets = ["fr_next"]
+kind = "task"
+
+[[items]]
+id = "calc.find_replace.en.008"
+q = "Go back to the previous match"
+targets = ["fr_prev"]
+kind = "task"
+
+[[items]]
+id = "calc.find_replace.en.009"
+q = "Replace just this one"
+targets = ["fr_replace_btn"]
+kind = "task"
+
+[[items]]
+id = "calc.find_replace.en.010"
+q = "Replace them all in one go"
+targets = ["fr_replace_all"]
+kind = "task"
+risk = "delete"
+
+[[items]]
+id = "calc.find_replace.en.011"
+q = "Search inside formulas or comments"
+targets = ["fr_other"]
+kind = "task"
+
+[[items]]
+id = "calc.find_replace.en.012"
+q = "Use regular expressions"
+targets = ["fr_other"]
+kind = "first_step"
+
+[[items]]
+id = "calc.find_replace.en.013"
+q = "I'm done, close this"
+targets = ["fr_close"]
+kind = "task"
+
+[[items]]
+id = "calc.find_replace.en.014"
+q = "Help with find and replace"
+targets = ["dlg_help"]
+kind = "task"
+
+[[items]]
+id = "calc.find_replace.en.015"
+q = "Search the internet for this word"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.find_replace.en.016"
+q = "Find my lost phone"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.find_replace.en.017"
+q = "Translate the search word into Arabic"
+none = true
+kind = "none"

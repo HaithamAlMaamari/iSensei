@@ -1,0 +1,122 @@
+# Controls of Paint (Windows 11), by type and name in each UI language. Never coordinates.
+# Names are matched after normalising case, accelerators, shortcuts like "(Ctrl+B)",
+# trailing "...", direction marks and Arabic diacritics; "Name*" matches by prefix.
+# `types` lists accepted UI Automation control types ("Text" = read by OCR only).
+# Arabic names marked by `isensei-bench resolve` as MISSING after a capture must be
+# corrected from the real screen (they were written before any Arabic capture).
+app = "paint"
+name = "Paint (Windows 11)"
+
+[targets.menu_file]
+where = "Toolbar"
+types = ["MenuItem", "Text", "Button"]
+en = ["File"]
+ar = ["ملف"]
+
+[targets.undo]
+where = "Paint toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton", "MenuItem"]
+en = ["Undo"]
+ar = ["تراجع"]
+
+[targets.redo]
+where = "Paint toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton", "MenuItem"]
+en = ["Redo"]
+ar = ["إعادة", "إعادة الإجراء"]
+
+[targets.selection]
+where = "Paint toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton", "MenuItem"]
+en = ["Selection", "Select*"]
+ar = ["تحديد", "التحديد"]
+
+[targets.crop]
+where = "Paint toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton", "MenuItem"]
+en = ["Crop"]
+ar = ["اقتصاص", "قص"]
+
+[targets.resize]
+where = "Paint toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton", "MenuItem"]
+en = ["Resize and skew", "Resize*"]
+ar = ["تغيير الحجم والانحراف", "تغيير الحجم*"]
+
+[targets.rotate]
+where = "Paint toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton", "MenuItem"]
+en = ["Rotate", "Rotate*"]
+ar = ["استدارة", "تدوير*"]
+
+[targets.pencil]
+where = "Paint toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton", "MenuItem"]
+en = ["Pencil"]
+ar = ["قلم رصاص", "قلم الرصاص"]
+
+[targets.fill]
+where = "Paint toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton", "MenuItem"]
+en = ["Fill", "Fill with color"]
+ar = ["تعبئة", "تعبئة باللون"]
+
+[targets.text]
+where = "Paint toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton", "MenuItem"]
+en = ["Text"]
+ar = ["نص"]
+
+[targets.eraser]
+where = "Paint toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton", "MenuItem"]
+en = ["Eraser"]
+ar = ["ممحاة", "الممحاة"]
+
+[targets.picker]
+where = "Paint toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton", "MenuItem"]
+en = ["Color picker", "Pick color"]
+ar = ["منتقي الألوان", "انتقاء لون"]
+
+[targets.magnifier]
+where = "Paint toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton", "MenuItem"]
+en = ["Magnifier"]
+ar = ["المكبر", "مكبر"]
+
+[targets.brushes]
+where = "Paint toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton", "MenuItem"]
+en = ["Brushes"]
+ar = ["الفرش", "فرش"]
+
+[targets.shapes]
+where = "Paint toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton", "MenuItem"]
+en = ["Shapes", "Shape*"]
+ar = ["أشكال", "الأشكال"]
+
+[targets.size]
+where = "Paint toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton", "MenuItem"]
+en = ["Size"]
+ar = ["الحجم", "حجم"]
+
+[targets.edit_colors]
+where = "Paint toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton", "MenuItem"]
+en = ["Edit colors"]
+ar = ["تحرير الألوان", "تعديل الألوان"]
+
+[targets.layers]
+where = "Paint toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton", "MenuItem"]
+en = ["Layers"]
+ar = ["الطبقات", "طبقات"]
+
+[targets.remove_bg]
+where = "Paint toolbar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton", "MenuItem"]
+en = ["Remove background"]
+ar = ["إزالة الخلفية"]

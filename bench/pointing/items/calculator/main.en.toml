@@ -1,0 +1,150 @@
+# calculator / main, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "calculator"
+state = "main"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "calculator.main.en.001"
+q = "Where is the plus button?"
+targets = ["plus"]
+kind = "direct"
+
+[[items]]
+id = "calculator.main.en.002"
+q = "Add these two numbers"
+targets = ["plus"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.en.003"
+q = "Take 50 away from it"
+targets = ["minus"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.en.004"
+q = "Multiply by 12"
+targets = ["multiply"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.en.005"
+q = "Split this between 4 people"
+targets = ["divide"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.en.006"
+q = "Show me the result"
+targets = ["equals"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.en.007"
+q = "Start over from zero"
+targets = ["clear"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.en.008"
+q = "I typed the last number wrong, clear only that"
+targets = ["clear_entry", "backspace"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.en.009"
+q = "Delete the last digit"
+targets = ["backspace"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.en.010"
+q = "Work out 15 percent of this"
+targets = ["percent"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.en.011"
+q = "What's the square root?"
+targets = ["sqrt"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.en.012"
+q = "Make the number negative"
+targets = ["negate"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.en.013"
+q = "Type a decimal point"
+targets = ["decimal"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.en.014"
+q = "Switch to the scientific calculator"
+targets = ["nav"]
+kind = "first_step"
+
+[[items]]
+id = "calculator.main.en.015"
+q = "Convert dollars to dirhams"
+targets = ["nav"]
+kind = "first_step"
+
+[[items]]
+id = "calculator.main.en.016"
+q = "Show my earlier calculations"
+targets = ["history"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.en.017"
+q = "Keep the calculator above other windows"
+targets = ["on_top"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.en.018"
+q = "Save this number to memory"
+targets = ["mem_store"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.en.019"
+q = "Make a bar chart of my expenses"
+none = true
+kind = "none"
+
+[[items]]
+id = "calculator.main.en.020"
+q = "Bold the result"
+none = true
+kind = "none"
+
+[[items]]
+id = "calculator.main.en.021"
+q = "Divide one by this number"
+targets = ["reciprocal"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.en.022"
+q = "Square this number"
+targets = ["square"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.en.023"
+q = "Bring back the number I saved in memory"
+targets = ["mem_recall"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.en.024"
+q = "Type a 7"
+targets = ["seven"]
+kind = "task"

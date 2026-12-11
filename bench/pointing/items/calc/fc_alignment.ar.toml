@@ -1,0 +1,108 @@
+# calc / fc_alignment, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "calc"
+state = "fc_alignment"
+lang = "ar"
+ui = ["ar", "en"]
+
+[[items]]
+id = "calc.fc_alignment.ar.001"
+q = "طبّق الإعدادات وسكّر النافذة"
+targets = ["dlg_ok"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_alignment.ar.002"
+q = "خلاص ما أبي أغيّر شي، سكّرها"
+targets = ["dlg_cancel"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_alignment.ar.003"
+q = "وين أغيّر نوع الخط من هنا؟"
+targets = ["fc_tab_font"]
+kind = "first_step"
+
+[[items]]
+id = "calc.fc_alignment.ar.004"
+q = "أبي النص يكون مشطوب من هنا"
+targets = ["fc_tab_effects"]
+kind = "first_step"
+
+[[items]]
+id = "calc.fc_alignment.ar.005"
+q = "وسّط النص أفقيًا في الخلية"
+targets = ["fca_horizontal"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_alignment.ar.006"
+q = "خلّ النص تحت في أسفل الخلية"
+targets = ["fca_vertical"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_alignment.ar.007"
+q = "أزح النص 10 نقاط"
+targets = ["fca_indent"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_alignment.ar.008"
+q = "أمِل النص بزاوية 45 درجة"
+targets = ["fca_degrees"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_alignment.ar.009"
+q = "أبي الحروف تكون فوق بعض عموديًا"
+targets = ["fca_stacked"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_alignment.ar.010"
+q = "لف النص الطويل تلقائيًا"
+targets = ["fca_wrap"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_alignment.ar.011"
+q = "صغّر النص عشان يدخل في الخلية"
+targets = ["fca_shrink"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_alignment.ar.012"
+q = "فعّل الواصلة بين المقاطع"
+targets = ["fca_hyphen"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_alignment.ar.013"
+q = "أبي اتجاه النص من اليمين لليسار"
+targets = ["fca_direction"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_alignment.ar.014"
+q = "وين إعداد اتجاه الكتابة؟"
+targets = ["fca_direction"]
+kind = "direct"
+
+[[items]]
+id = "calc.fc_alignment.ar.015"
+q = "روح لتنسيقات الأرقام"
+targets = ["fc_tab_numbers"]
+kind = "first_step"
+
+[[items]]
+id = "calc.fc_alignment.ar.016"
+q = "خلّ النص يومض"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.fc_alignment.ar.017"
+q = "اقرأ هذه الخلية بصوت عالي"
+none = true
+kind = "none"

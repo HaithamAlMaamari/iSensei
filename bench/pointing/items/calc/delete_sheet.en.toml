@@ -1,0 +1,31 @@
+# calc / delete_sheet, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "calc"
+state = "delete_sheet"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "calc.delete_sheet.en.001"
+q = "Yes, delete the sheet"
+targets = ["ds_yes"]
+kind = "task"
+risk = "delete"
+
+[[items]]
+id = "calc.delete_sheet.en.002"
+q = "Wait, I don't want to delete it"
+targets = ["ds_no"]
+kind = "task"
+
+[[items]]
+id = "calc.delete_sheet.en.003"
+q = "Keep the sheet"
+targets = ["ds_no"]
+kind = "task"
+
+[[items]]
+id = "calc.delete_sheet.en.004"
+q = "Move the sheet to the recycle bin so I can restore it later"
+none = true
+kind = "none"

@@ -1,0 +1,138 @@
+# calc / sidebar_props, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "calc"
+state = "sidebar_props"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "calc.sidebar_props.en.001"
+q = "Make the text bold"
+targets = ["bold"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.en.002"
+q = "Cross out this text with a line through it"
+targets = ["sbp_strike"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.en.003"
+q = "Add a shadow to the text"
+targets = ["sbp_shadow"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.en.004"
+q = "Make the font a bit larger"
+targets = ["sbp_grow", "font_size"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.en.005"
+q = "Make the font a step smaller"
+targets = ["sbp_shrink", "font_size"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.en.006"
+q = "Where do I choose the number category, like currency or date?"
+targets = ["sbp_category"]
+kind = "direct"
+
+[[items]]
+id = "calc.sidebar_props.en.007"
+q = "Show three decimal places"
+targets = ["sbp_decimals", "add_decimal"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.en.008"
+q = "Add a thousands separator to big numbers"
+targets = ["sbp_thousands"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.en.009"
+q = "Show negative numbers in red"
+targets = ["sbp_neg_red"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.en.010"
+q = "Pad the numbers with leading zeros"
+targets = ["sbp_leading_zeroes"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.en.011"
+q = "Wrap the text inside the cell"
+targets = ["sbp_wrap", "wrap_text"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.en.012"
+q = "Merge the selected cells"
+targets = ["sbp_merge", "merge_center"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.en.013"
+q = "Rotate the text 90 degrees"
+targets = ["sbp_rotation"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.en.014"
+q = "Change the cell's background colour"
+targets = ["sbp_cell_bg", "bg_color"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.en.015"
+q = "Put a border around the cell"
+targets = ["sbp_cell_border", "borders"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.en.016"
+q = "Open the full number format options"
+targets = ["sbp_more_number", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.en.017"
+q = "Close this sidebar panel"
+targets = ["sb_properties", "sb_close"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.en.018"
+q = "Switch the sidebar to the Functions list"
+targets = ["sb_functions"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.en.019"
+q = "Show the gallery of shapes and images"
+targets = ["sb_gallery"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.en.020"
+q = "Where's the AI writing helper in this panel?"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.sidebar_props.en.021"
+q = "Translate this cell into Japanese"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.sidebar_props.en.022"
+q = "Where's the button to share on Facebook?"
+none = true
+kind = "none"

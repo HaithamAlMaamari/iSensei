@@ -1,0 +1,31 @@
+# calc / delete_sheet, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "calc"
+state = "delete_sheet"
+lang = "ar"
+ui = ["ar", "en"]
+
+[[items]]
+id = "calc.delete_sheet.ar.001"
+q = "نعم، احذف الورقة"
+targets = ["ds_yes"]
+kind = "task"
+risk = "delete"
+
+[[items]]
+id = "calc.delete_sheet.ar.002"
+q = "لحظة، ما أبي أحذفها"
+targets = ["ds_no"]
+kind = "task"
+
+[[items]]
+id = "calc.delete_sheet.ar.003"
+q = "خلّ الورقة لا تحذفها"
+targets = ["ds_no"]
+kind = "task"
+
+[[items]]
+id = "calc.delete_sheet.ar.004"
+q = "انقل الورقة لسلة المحذوفات عشان أرجعها بعدين"
+none = true
+kind = "none"

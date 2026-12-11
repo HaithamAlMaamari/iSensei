@@ -1,0 +1,311 @@
+"""Command line: ``uv run isensei-bench <command>`` (or ``python -m isensei_bench``)."""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import datetime as dt
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+from isensei_bench import report as report_mod
+from isensei_bench.capture import CaptureError, capture, file_screen, resolve_report
+from isensei_bench.export import export_wp4
+from isensei_bench.load import DataError, TestSet, load_testset
+from isensei_bench.pointers.base import POINTERS, make_pointer
+from isensei_bench.run import (
+    RESULTS_DIR,
+    Selection,
+    build_cases,
+    header,
+    read_results,
+    run_cases,
+    write_results,
+)
+from isensei_bench.validate import validate
+
+
+def _ts(args: argparse.Namespace) -> TestSet:
+    return load_testset(args.data, args.screens)
+
+
+def _selection(args: argparse.Namespace) -> Selection:
+    def split(v: str | None) -> tuple[str, ...]:
+        return tuple(x for x in (v or "").split(",") if x)
+
+    return Selection(
+        apps=split(args.app),
+        langs=split(args.lang),
+        uis=split(args.ui),
+        states=split(args.state),
+        ids=split(args.id),
+        limit=args.limit or 0,
+    )
+
+
+def cmd_status(args: argparse.Namespace) -> int:
+    ts = _ts(args)
+    print(f"test set: {ts.root}")
+    print(
+        f"targets: {len(ts.targets)}  states: {len(ts.states)}  items: {len(ts.items)}  "
+        f"screens captured: {len(ts.screens)}"
+    )
+    by = Counter((i.app, i.lang, "none" if i.expects_none else "target") for i in ts.items)
+    print("\nquestions per app and language (none = nothing on screen answers it):")
+    for app in sorted(ts.apps):
+        for lang in ("en", "ar"):
+            t, n = by[(app, lang, "target")], by[(app, lang, "none")]
+            if t + n:
+                print(f"  {app:10} {lang}: {t + n:4} ({n} none, {100 * n / (t + n):.0f}%)")
+    cases, pending = build_cases(ts)
+    runs = Counter((c.item.app, c.item.lang) for c in cases)
+    print(f"\ncases ready to run: {len(cases)}  waiting for a screen: {len(pending)}")
+    for (app, lang), n in sorted(runs.items()):
+        print(f"  {app:10} {lang}: {n}")
+    need = sorted({(i.app, i.state, ui) for i, ui in pending})
+    if need:
+        print("\nscreens to capture:")
+        for app, state, ui in need:
+            st = ts.states.get((app, state))
+            print(f"  {app}/{state}.{ui}  {st.title if st else ''}")
+    return 0
+
+
+def cmd_validate(args: argparse.Namespace) -> int:
+    ts = _ts(args)
+    f = validate(ts)
+    for w in f.warnings if args.verbose else []:
+        print(f"warning: {w}")
+    for e in f.errors:
+        print(f"error: {e}")
+    print(
+        f"{len(ts.items)} items, {len(ts.targets)} targets, {len(ts.screens)} screens: "
+        f"{len(f.errors)} errors, {len(f.warnings)} warnings"
+        + ("" if args.verbose or not f.warnings else " (--verbose to list)")
+    )
+    return 0 if f.ok else 1
+
+
+def cmd_resolve(args: argparse.Namespace) -> int:
+    ts = _ts(args)
+    sel = _selection(args)
+    found = False
+    for s in ts.screens.values():
+        if (
+            (sel.apps and s.app not in sel.apps)
+            or (sel.states and s.state not in sel.states)
+            or (sel.uis and s.ui not in sel.uis)
+        ):
+            continue
+        found = True
+        print("\n".join(resolve_report(ts, s)))
+    if not found:
+        print("no captured screens match")
+    return 0
+
+
+def cmd_capture(args: argparse.Namespace) -> int:
+    ts = _ts(args)
+    st = ts.states.get((args.capture_app, args.capture_state))
+    if st is None:
+        print(
+            f"unknown state {args.capture_app}/{args.capture_state}; see `status`", file=sys.stderr
+        )
+        return 2
+    dest_root = args.screens or ts.root / "screens"
+    try:
+        if args.dump:
+            dest = file_screen(
+                ts,
+                st.app,
+                st.id,
+                args.capture_ui,
+                args.dump,
+                args.svg,
+                dest_root,
+                args.note,
+                args.app_version,
+            )
+        else:
+            print(f"Set up: {st.title} (UI language: {args.capture_ui})")
+            for i, step in enumerate(st.setup, 1):
+                print(f"  {i}. {step}")
+            input("Press Enter, then click into the app window within the delay and keep still. ")
+            dest = capture(
+                ts,
+                st.app,
+                st.id,
+                args.capture_ui,
+                args.delay,
+                dest_root,
+                args.note,
+                args.app_version,
+            )
+    except (CaptureError, OSError) as exc:
+        print(f"capture failed: {exc}", file=sys.stderr)
+        return 1
+    print(f"filed {dest}")
+    ts = load_testset(args.data, args.screens)
+    screen = ts.screens.get((st.app, st.id, args.capture_ui))
+    if screen is not None:
+        print("\n".join(resolve_report(ts, screen)))
+    print(
+        "Open image.png and check it shows only the public app with sample data before committing."
+    )
+    return 0
+
+
+def _slug(s: str) -> str:
+    return re.sub(r"[^A-Za-z0-9._-]+", "-", s).strip("-") or "run"
+
+
+def cmd_run(args: argparse.Namespace) -> int:
+    ts = _ts(args)
+    sel = _selection(args)
+    cases, pending = build_cases(ts, sel)
+    if not cases:
+        print(f"nothing to run ({len(pending)} cases are waiting for captured screens)")
+        return 1
+    roles = [r for r in (args.roles or "").split(",") if r]
+    try:
+        pointer = make_pointer(args.pointer, ts, args.config, roles)
+    except (RuntimeError, ValueError) as exc:
+        print(f"cannot start pointer: {exc}", file=sys.stderr)
+        return 2
+    label = args.label or f"{args.pointer}-{dt.datetime.now():%Y%m%d-%H%M}"
+    out = args.out or RESULTS_DIR / f"{_slug(label)}.jsonl"
+    print(f"running {len(cases)} cases with {args.pointer} ({len(pending)} waiting for screens)")
+
+    def progress(done: int, total: int, rec: dict[str, object]) -> None:
+        if done % 10 == 0 or done == total:
+            print(f"  {done}/{total}", flush=True)
+
+    records = asyncio.run(run_cases(ts, pointer, cases, args.concurrency, progress))
+    head = header(pointer, label, sel)
+    write_results(out, head, records)
+    md = report_mod.single(ts, head, records)
+    out.with_suffix(".md").write_text(md + "\n", encoding="utf-8", newline="\n")
+    print(f"wrote {out}\nwrote {out.with_suffix('.md')}")
+    pt = report_mod.pass_tallies(ts, records)
+    pct = report_mod.pct
+    for lang, t in sorted(pt.items()):
+        print(
+            f"  {lang}: right {pct(t.rate('right'))}, wrong {pct(t.rate('wrong'))}, "
+            f"refused {pct(t.rate('refused'))} over {t.n} -> {'pass' if t.passes() else 'fail'}"
+        )
+    return 0
+
+
+def cmd_report(args: argparse.Namespace) -> int:
+    ts = _ts(args)
+    runs = [read_results(p) for p in args.results]
+    text = report_mod.single(ts, *runs[0]) if len(runs) == 1 else report_mod.compare(ts, runs)
+    if args.out:
+        args.out.write_text(text + "\n", encoding="utf-8", newline="\n")
+        print(f"wrote {args.out}")
+    else:
+        print(text)
+    return 0
+
+
+def cmd_export(args: argparse.Namespace) -> int:
+    ts = _ts(args)
+    cases, _ = build_cases(ts, _selection(args))
+    n = export_wp4(ts, cases, args.export_dir)
+    print(f"wrote {n} cases to {args.export_dir}")
+    return 0
+
+
+def cmd_synth(args: argparse.Namespace) -> int:
+    from isensei_bench.synthetic import write_screens
+
+    n = write_screens(_ts(args), args.synth_dir)
+    print(
+        f"wrote {n} synthetic screens to {args.synth_dir}; use them with --screens {args.synth_dir}"
+    )
+    return 0
+
+
+def _add_selection(p: argparse.ArgumentParser) -> None:
+    p.add_argument("--app", help="comma-separated app ids (calc, notepad, paint, settings)")
+    p.add_argument("--lang", help="question language: en, ar")
+    p.add_argument("--ui", help="UI language of the screen: en, ar")
+    p.add_argument("--state", help="comma-separated screen states")
+    p.add_argument("--id", help="comma-separated item ids")
+    p.add_argument("--limit", type=int, help="run at most this many cases")
+
+
+def parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="isensei-bench", description="iSensei pointing test bench")
+    p.add_argument(
+        "--data", type=Path, default=None, help="test set folder (default bench/pointing)"
+    )
+    p.add_argument("--screens", type=Path, default=None, help="captured screens folder override")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    sub.add_parser("status", help="counts, and which screens still need capturing").set_defaults(
+        func=cmd_status
+    )
+
+    v = sub.add_parser("validate", help="check the test set files (CI)")
+    v.add_argument("--verbose", "-v", action="store_true")
+    v.set_defaults(func=cmd_validate)
+
+    r = sub.add_parser("resolve", help="show which marks match each target on captured screens")
+    _add_selection(r)
+    r.set_defaults(func=cmd_resolve)
+
+    c = sub.add_parser("capture", help="file a live window as a screen (Windows, public apps only)")
+    c.add_argument("capture_app")
+    c.add_argument("capture_state")
+    c.add_argument("capture_ui", choices=["en", "ar"])
+    c.add_argument("--delay", type=int, default=6, help="seconds to click into the app")
+    c.add_argument("--note", default="")
+    c.add_argument("--app-version", default="", help="e.g. 'LibreOffice 25.8.3'")
+    c.add_argument("--dump", type=Path, help="file an existing see_dump JSON instead of capturing")
+    c.add_argument("--svg", type=Path, help="the see_dump SVG that goes with --dump")
+    c.set_defaults(func=cmd_capture)
+
+    run = sub.add_parser("run", help="ask a pointer every case and write results + report")
+    run.add_argument("--pointer", default="wp4", choices=sorted(POINTERS))
+    run.add_argument("--config", type=Path, help="models config TOML (see bench/pointing/configs)")
+    run.add_argument(
+        "--roles",
+        help="baseline: roles that must agree (picker,checker); "
+        "wp4: picker,checker,grounder role names, - for off",
+    )
+    run.add_argument("--label", help="name of this run in reports")
+    run.add_argument("--out", type=Path, help="results file (.jsonl)")
+    run.add_argument("--concurrency", type=int, default=4)
+    _add_selection(run)
+    run.set_defaults(func=cmd_run)
+
+    rep = sub.add_parser("report", help="report one results file, or compare several")
+    rep.add_argument("results", type=Path, nargs="+")
+    rep.add_argument("--out", type=Path)
+    rep.set_defaults(func=cmd_report)
+
+    e = sub.add_parser("export", help="write cases in WP4's eval format")
+    e.add_argument("export_dir", type=Path)
+    _add_selection(e)
+    e.set_defaults(func=cmd_export)
+    sy = sub.add_parser(
+        "synth", help="write synthetic screens from the catalogue (tests the bench only)"
+    )
+    sy.add_argument("synth_dir", type=Path)
+    sy.set_defaults(func=cmd_synth)
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):  # Arabic names on a Windows console
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+    args = parser().parse_args(argv)
+    try:
+        return int(args.func(args))
+    except DataError as exc:
+        print(f"test set error: {exc}", file=sys.stderr)
+        return 1
