@@ -139,9 +139,11 @@ A wrong box is much worse than null.
 - If several boxes would each work, pick the most direct one: a button or field already \
 on screen over a menu that leads to it.
 - A combo box and the text box inside it are one control: pick the combo box.
-- If the control the person needs is greyed out (dimmed) because something must be \
-done first, such as typing a search term or selecting cells, pick the box for that first \
-step and say what comes after it.
+- If the control the person needs is greyed out (dimmed) only because a box in the \
+same window is still empty, such as the search term, pick that box as the first step and \
+say what comes after it. If something must be selected in the document first (cells, \
+text), still pick the control for the action and say what to select first; never pick \
+the document or sheet area itself. If it is greyed out for any other reason, still pick it.
 - Some controls keep English names even in an Arabic interface. Use "near" (labels next \
 to the box) and "in" (the groups it sits in) as well as "name".
 - Set "unmarked_visible" to true only if you can see the right control in the screenshot \

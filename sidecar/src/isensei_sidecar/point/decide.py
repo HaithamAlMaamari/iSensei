@@ -170,6 +170,17 @@ class _Run:
     def point(
         self, c: Candidate, picks: Sequence[Pick], reason: str, less_sure: bool = False
     ) -> Decision:
+        if c.control_type in CONTAINER_TYPES and not any(
+            q.role == self.picker
+            and q.box is not None
+            and q.confidence == "high"
+            and self.same_control(q.box, c.id)
+            for q in self.all_picks()
+        ):
+            # A container (the sheet, a pane, a list) is rarely the control itself:
+            # both models settling on one usually means neither found the real
+            # control. Only point at one when the picker was sure of it.
+            return self.not_sure("container_unsure")
         target = Target(c.id, c.name, c.control_type, c.rect, c.enabled)
         return self.decision(
             "point",

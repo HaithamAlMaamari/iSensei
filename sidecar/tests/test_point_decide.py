@@ -437,3 +437,23 @@ def test_question_text_is_not_logged(caplog: pytest.LogCaptureFixture) -> None:
     run({"picker": [reply(7)], "checker": [reply(7)]}, question="secret plan for Q3 bold")
     assert "secret plan" not in caplog.text
     assert "action=point" in caplog.text
+
+
+def _with_document(box: int) -> dict[str, Any]:
+    snap = snapshot()
+    for c in snap["candidates"]:
+        if c["id"] == box:
+            c["control_type"] = "Document"
+    return snap
+
+
+def test_agreement_on_a_container_needs_a_sure_picker() -> None:
+    # Both settling on the sheet itself usually means neither found the control.
+    d, _ = run(
+        {"picker": [reply(7, confidence="medium")], "checker": [reply(7)]},
+        snap=_with_document(7),
+    )
+    assert d.action == "not_sure" and d.reason == "container_unsure"
+
+    d, _ = run({"picker": [reply(7)], "checker": [reply(7)]}, snap=_with_document(7))
+    assert d.action == "point" and d.target is not None and d.target.id == 7
