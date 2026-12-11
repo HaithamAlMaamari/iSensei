@@ -73,7 +73,7 @@ kind = "task"
 
 [[items]]
 id = "calc.sort.en.012"
-q = "Help me with sorting"
+q = "Open the help page for the Sort dialog"
 targets = ["dlg_help"]
 kind = "task"
 

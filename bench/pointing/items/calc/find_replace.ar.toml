@@ -38,32 +38,32 @@ kind = "task"
 [[items]]
 id = "calc.find_replace.ar.006"
 q = "حدد كل النتائج مرة وحدة"
-targets = ["fr_find_all"]
-kind = "task"
+targets = ["fr_find", "fr_find_all"]
+kind = "first_step"
 
 [[items]]
 id = "calc.find_replace.ar.007"
 q = "روح للنتيجة اللي بعدها"
-targets = ["fr_next"]
-kind = "task"
+targets = ["fr_find", "fr_next"]
+kind = "first_step"
 
 [[items]]
 id = "calc.find_replace.ar.008"
 q = "ارجع للنتيجة السابقة"
-targets = ["fr_prev"]
-kind = "task"
+targets = ["fr_find", "fr_prev"]
+kind = "first_step"
 
 [[items]]
 id = "calc.find_replace.ar.009"
 q = "استبدل هذه بس"
-targets = ["fr_replace_btn"]
-kind = "task"
+targets = ["fr_find", "fr_replace_btn"]
+kind = "first_step"
 
 [[items]]
 id = "calc.find_replace.ar.010"
 q = "استبدلها كلها مرة وحدة"
-targets = ["fr_replace_all"]
-kind = "task"
+targets = ["fr_find", "fr_replace_all"]
+kind = "first_step"
 risk = "delete"
 
 [[items]]
@@ -86,7 +86,7 @@ kind = "task"
 
 [[items]]
 id = "calc.find_replace.ar.014"
-q = "أبي مساعدة في البحث والاستبدال"
+q = "افتح صفحة التعليمات الخاصة بالبحث والاستبدال"
 targets = ["dlg_help"]
 kind = "task"
 

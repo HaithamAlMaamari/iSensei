@@ -38,32 +38,32 @@ kind = "task"
 [[items]]
 id = "calc.find_replace.en.006"
 q = "Select every match at once"
-targets = ["fr_find_all"]
-kind = "task"
+targets = ["fr_find", "fr_find_all"]
+kind = "first_step"
 
 [[items]]
 id = "calc.find_replace.en.007"
 q = "Go to the next match"
-targets = ["fr_next"]
-kind = "task"
+targets = ["fr_find", "fr_next"]
+kind = "first_step"
 
 [[items]]
 id = "calc.find_replace.en.008"
 q = "Go back to the previous match"
-targets = ["fr_prev"]
-kind = "task"
+targets = ["fr_find", "fr_prev"]
+kind = "first_step"
 
 [[items]]
 id = "calc.find_replace.en.009"
 q = "Replace just this one"
-targets = ["fr_replace_btn"]
-kind = "task"
+targets = ["fr_find", "fr_replace_btn"]
+kind = "first_step"
 
 [[items]]
 id = "calc.find_replace.en.010"
 q = "Replace them all in one go"
-targets = ["fr_replace_all"]
-kind = "task"
+targets = ["fr_find", "fr_replace_all"]
+kind = "first_step"
 risk = "delete"
 
 [[items]]
@@ -86,7 +86,7 @@ kind = "task"
 
 [[items]]
 id = "calc.find_replace.en.014"
-q = "Help with find and replace"
+q = "Open the help page for Find and Replace"
 targets = ["dlg_help"]
 kind = "task"
 
