@@ -11,6 +11,7 @@
 
 pub mod candidates;
 pub mod dump;
+pub mod geometry;
 pub mod image;
 pub mod ocr;
 pub mod platform;
@@ -153,7 +154,7 @@ pub fn read_window<R: WindowReader>(
 
     // Accessibility tree.
     let t = Instant::now();
-    let nodes = match reader.accessibility_tree(&window, &opts.walk) {
+    let mut nodes = match reader.accessibility_tree(&window, &opts.walk) {
         Ok(n) => n,
         Err(SeeError::WindowGone) => return Err(SeeError::WindowGone),
         Err(e) => {
@@ -198,6 +199,51 @@ pub fn read_window<R: WindowReader>(
         snap.ocr_lines = ocr::merge(per_engine);
     }
     timings.ocr = ms(t);
+
+    // Some apps mirror what they draw for Arabic but report unmirrored boxes.
+    // Check the tree against OCR (true pixels); reuse the verdict on quick
+    // re-reads without OCR.
+    if nodes.len() > 1 {
+        let verdict = if opts.skip_ocr {
+            geometry::recall(&window)
+        } else {
+            let (v, votes) = geometry::check(&window, &nodes, &snap.ocr_lines);
+            geometry::remember(&window, v);
+            if votes.direct + votes.mirrored > 0 {
+                snap.warnings.push(format!(
+                    "geometry_votes: direct {} mirrored {}",
+                    votes.direct, votes.mirrored
+                ));
+            }
+            Some(v)
+        };
+        match verdict {
+            Some(geometry::Verdict::Mirrored { axis }) => {
+                geometry::apply(&window, &mut nodes, &snap.ocr_lines, axis);
+                snap.warnings.push("geometry_mirrored_fixed".into());
+            }
+            Some(geometry::Verdict::Unverified) => {
+                // A wrong point is worse than none: keep only what pixels prove.
+                // Password fields stay, masked at both possible places.
+                let axis = window.rect.center().0;
+                let mut kept = vec![nodes[0].clone()];
+                for n in nodes.iter().skip(1).filter(|n| n.is_password) {
+                    let mut a = n.clone();
+                    a.parent = Some(0);
+                    a.depth = 1;
+                    let mut b = a.clone();
+                    let (l, r) = (b.rect.left, b.rect.right);
+                    b.rect.left = (2.0 * axis - f64::from(r)).round() as i32;
+                    b.rect.right = (2.0 * axis - f64::from(l)).round() as i32;
+                    kept.push(a);
+                    kept.push(b);
+                }
+                nodes = kept;
+                snap.warnings.push("geometry_unverified".into());
+            }
+            _ => {}
+        }
+    }
 
     // Candidates.
     let t = Instant::now();
@@ -513,6 +559,67 @@ mod tests {
         // Screen (110, 380) is image (10, 280).
         let i = (280 * img.width as usize + 10) * 4;
         assert_eq!(&img.bgra[i..i + 4], &[128, 128, 128, 255]);
+    }
+
+    /// Arabic LibreOffice: tree boxes unmirrored, pixels mirrored.
+    struct MirrorFake;
+
+    impl WindowReader for MirrorFake {
+        fn platform(&self) -> &'static str {
+            "fake"
+        }
+        fn find_window(&self, _t: Target) -> Result<Option<WindowInfo>, SeeError> {
+            Ok(Some(geometry::tests::win(false)))
+        }
+        fn capture(&self, _w: &WindowInfo) -> Result<Captured, SeeError> {
+            let mut img = Image::filled(1920, 1040, [255, 255, 255, 255]);
+            for i in 0..5000 {
+                img.bgra[i * 4] = 0;
+            }
+            Ok(Captured {
+                image: img,
+                from_screen: false,
+            })
+        }
+        fn accessibility_tree(
+            &self,
+            _w: &WindowInfo,
+            _l: &WalkLimits,
+        ) -> Result<Vec<UiNode>, SeeError> {
+            Ok(geometry::tests::mirrored_calc().0)
+        }
+        fn ocr_languages(&self) -> Vec<String> {
+            vec!["ar-SA".into()]
+        }
+        fn ocr_max_dimension(&self) -> u32 {
+            1920 // no upscale, so OCR boxes are screen boxes
+        }
+        fn ocr(&self, _img: &Image, _lang: &str) -> Result<Vec<RawLine>, SeeError> {
+            Ok(geometry::tests::mirrored_calc()
+                .1
+                .into_iter()
+                .map(|l| RawLine { words: l.words })
+                .collect())
+        }
+    }
+
+    #[test]
+    fn mirrored_arabic_window_is_corrected_and_remembered() {
+        let snap = read_window(&MirrorFake, Target::Handle(99), &ReadOptions::default()).unwrap();
+        assert!(
+            snap.warnings
+                .contains(&"geometry_mirrored_fixed".to_string())
+        );
+        let bold = snap.candidates.iter().find(|c| c.name == "غامق").unwrap();
+        assert!(bold.rect.left > 1500, "{:?}", bold.rect);
+        // The quick re-read before pointing (no OCR) applies the same fix.
+        let quick = ReadOptions {
+            skip_ocr: true,
+            ..ReadOptions::default()
+        };
+        let again = read_window(&MirrorFake, Target::Handle(99), &quick).unwrap();
+        let bold_again = again.nodes.iter().find(|n| n.name == "غامق").unwrap();
+        assert_eq!(bold_again.rect, bold.rect);
     }
 
     #[test]
