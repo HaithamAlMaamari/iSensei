@@ -1,0 +1,12 @@
+app = "calc"
+state = "delete_sheet"
+ui = "en"
+captured = "2026-12-11"
+process = "soffice.bin"
+title = "Confirmation"
+image_size = [326, 138]
+scale = 1.0
+rtl_layout = false
+candidates = 4
+os = "Windows-11-10.0.26300-SP0"
+app_version = "LibreOffice 26.8.3.1"

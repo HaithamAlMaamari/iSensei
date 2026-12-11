@@ -1,0 +1,263 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "soffice.bin",
+  "title": "Confirmation",
+  "class_name": "SALSUBFRAME",
+  "rect": {
+   "left": 796,
+   "top": 443,
+   "right": 1122,
+   "bottom": 581
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "image_size": [
+  326,
+  138
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 3,
+  "accessibility": 43,
+  "ocr": 73,
+  "candidates": 0,
+  "total": 124
+ },
+ "counts": {
+  "accessibility_nodes": 11,
+  "ocr_lines": 3,
+  "candidates": 4,
+  "from_accessibility": 4,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "rect": {
+    "left": 1088,
+    "top": 444,
+    "right": 1122,
+    "bottom": 474
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Are you sure you want to delete the selected sheet?",
+   "value": "Are you sure you want to delete the selected sheet?",
+   "rect": {
+    "left": 846,
+    "top": 479,
+    "right": 1116,
+    "bottom": 495
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Yes",
+   "rect": {
+    "left": 935,
+    "top": 540,
+    "right": 1020,
+    "bottom": 570
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "No",
+   "rect": {
+    "left": 1026,
+    "top": 540,
+    "right": 1111,
+    "bottom": 570
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "Confirmation",
+   "rect": {
+    "left": 806,
+    "top": 454,
+    "right": 875,
+    "bottom": 464
+   },
+   "words": [
+    {
+     "text": "Confirmation",
+     "rect": {
+      "left": 806,
+      "top": 454,
+      "right": 875,
+      "bottom": 464
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Are you sure you want to delete the selected sheet?",
+   "rect": {
+    "left": 846,
+    "top": 483,
+    "right": 1116,
+    "bottom": 496
+   },
+   "words": [
+    {
+     "text": "Are",
+     "rect": {
+      "left": 846,
+      "top": 483,
+      "right": 865,
+      "bottom": 493
+     }
+    },
+    {
+     "text": "you",
+     "rect": {
+      "left": 867,
+      "top": 486,
+      "right": 887,
+      "bottom": 496
+     }
+    },
+    {
+     "text": "sure",
+     "rect": {
+      "left": 890,
+      "top": 486,
+      "right": 913,
+      "bottom": 493
+     }
+    },
+    {
+     "text": "you",
+     "rect": {
+      "left": 915,
+      "top": 486,
+      "right": 935,
+      "bottom": 496
+     }
+    },
+    {
+     "text": "want",
+     "rect": {
+      "left": 938,
+      "top": 484,
+      "right": 965,
+      "bottom": 493
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 967,
+      "top": 484,
+      "right": 978,
+      "bottom": 493
+     }
+    },
+    {
+     "text": "delete",
+     "rect": {
+      "left": 981,
+      "top": 483,
+      "right": 1014,
+      "bottom": 493
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 1016,
+      "top": 483,
+      "right": 1034,
+      "bottom": 493
+     }
+    },
+    {
+     "text": "selected",
+     "rect": {
+      "left": 1036,
+      "top": 483,
+      "right": 1079,
+      "bottom": 493
+     }
+    },
+    {
+     "text": "sheet?",
+     "rect": {
+      "left": 1082,
+      "top": 483,
+      "right": 1116,
+      "bottom": 493
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Yes.",
+   "rect": {
+    "left": 968,
+    "top": 551,
+    "right": 988,
+    "bottom": 561
+   },
+   "words": [
+    {
+     "text": "Yes.",
+     "rect": {
+      "left": 968,
+      "top": 551,
+      "right": 988,
+      "bottom": 561
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}
