@@ -9,7 +9,15 @@ import {
   type FrameState,
   type Point,
 } from "./flight";
+import { initI18n, textDirection, currentLanguage } from "../../i18n";
+import { bubbleLayout } from "../../i18n/bubble";
+import { loadFonts } from "../../i18n/fonts";
+import { directionOf } from "../../lib/app";
+import "../../i18n/bubble.css";
 import "./overlay.css";
+
+initI18n();
+loadFonts();
 
 // Cursor overlay window (one per monitor). Owned by WP1.
 // Transparent and click-through: it only draws. It never clicks or types.
@@ -123,19 +131,27 @@ function Pointer({ at }: { at: Point }) {
   );
 }
 
-/** Short text beside the pointer. Flips to the left near the right edge of the monitor. */
+/**
+ * Explanation bubble beside the pointer. It opens on the reading side of its
+ * text (right for English, left for Arabic) and flips near the monitor edges.
+ * The pointer itself never mirrors. See src/i18n/bubble.ts.
+ */
 function Label({ at, text }: { at: Point; text: string }) {
-  const nearRight = at.x > window.innerWidth - 380;
-  const nearBottom = at.y > window.innerHeight - 120;
-  const x = nearRight ? at.x - 12 : at.x + POINTER_W;
-  const y = nearBottom ? at.y - 12 : at.y + POINTER_H - 6;
-  const shift = `${nearRight ? "-100%" : "0"}, ${nearBottom ? "-100%" : "0"}`;
+  const dir = textDirection(text, directionOf(currentLanguage()));
+  const b = bubbleLayout(
+    at,
+    { width: window.innerWidth, height: window.innerHeight },
+    dir,
+  );
   return (
     <div
-      className="label"
+      className="bubble"
       dir="auto"
+      data-dir={dir}
+      data-side={b.side}
+      data-vertical={b.vertical}
       style={{
-        transform: `translate3d(${x}px, ${y}px, 0) translate(${shift})`,
+        transform: `translate3d(${b.x}px, ${b.y}px, 0) translate(${b.shift})`,
       }}
     >
       {text}

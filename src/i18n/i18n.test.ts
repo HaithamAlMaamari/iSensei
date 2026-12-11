@@ -1,0 +1,163 @@
+import { describe, expect, it } from "vitest";
+import { ar } from "./locales/ar";
+import { en } from "./locales/en";
+import { bubbleLayout } from "./bubble";
+import { detectLanguage, formatNumber, i18n, initI18n } from "./index";
+import { textDirection } from "./direction";
+
+const PLURAL = /_(zero|one|two|few|many|other)$/;
+
+/** Keys with plural suffixes folded into one base key. */
+function baseKeys(o: Record<string, Record<string, string>>): string[] {
+  return Object.entries(o)
+    .flatMap(([ns, v]) =>
+      Object.keys(v).map((k) => `${ns}.${k.replace(PLURAL, "")}`),
+    )
+    .filter((k, i, a) => a.indexOf(k) === i)
+    .sort();
+}
+
+describe("strings", () => {
+  it("Arabic has every English key and no extra ones", () => {
+    expect(baseKeys(ar)).toEqual(baseKeys(en));
+  });
+
+  it("Arabic plurals have all six forms", () => {
+    for (const [ns, v] of Object.entries(ar)) {
+      const plurals = Object.keys(v as object).filter((k) => PLURAL.test(k));
+      const bases = new Set(plurals.map((k) => k.replace(PLURAL, "")));
+      for (const b of bases) {
+        for (const f of ["zero", "one", "two", "few", "many", "other"]) {
+          expect(plurals, `${ns}.${b}`).toContain(`${b}_${f}`);
+        }
+      }
+    }
+  });
+
+  it("no string is empty and Arabic strings are in Arabic", () => {
+    for (const v of Object.values(ar)) {
+      for (const [k, s] of Object.entries(v as Record<string, string>)) {
+        expect(s.trim(), k).not.toBe("");
+        if (k !== "switchTo") expect(s, k).toMatch(/[؀-ۿ]/);
+      }
+    }
+  });
+
+  it("placeholders match between languages", () => {
+    const vars = (s: string) =>
+      [...s.matchAll(/{{\s*(\w+)/g)].map((m) => m[1]).sort();
+    for (const [ns, v] of Object.entries(en)) {
+      for (const [k, s] of Object.entries(v as Record<string, string>)) {
+        const base = k.replace(PLURAL, "");
+        const arV = ar[ns as keyof typeof ar] as Record<string, string>;
+        const arKeys = Object.keys(arV).filter(
+          (x) => x.replace(PLURAL, "") === base,
+        );
+        const wanted = vars(s).filter((x) => x !== "count");
+        for (const ak of arKeys) {
+          expect(
+            vars(arV[ak]).filter((x) => x !== "count"),
+            `${ns}.${ak}`,
+          ).toEqual(wanted);
+        }
+      }
+    }
+  });
+});
+
+describe("i18next", () => {
+  initI18n("en");
+
+  it("uses Arabic plural rules and Arabic-Indic digits", async () => {
+    await i18n.changeLanguage("ar");
+    expect(i18n.t("question.monitors", { count: 0 })).toBe("لا توجد شاشات");
+    expect(i18n.t("question.monitors", { count: 1 })).toBe("شاشة واحدة");
+    expect(i18n.t("question.monitors", { count: 2 })).toBe("شاشتان");
+    expect(i18n.t("question.monitors", { count: 3 })).toBe("٣ شاشات");
+    expect(i18n.t("question.monitors", { count: 11 })).toBe("١١ شاشة");
+    await i18n.changeLanguage("en");
+    expect(i18n.t("question.monitors", { count: 1 })).toBe("1 monitor");
+    expect(i18n.t("question.monitors", { count: 2 })).toBe("2 monitors");
+  });
+
+  it("formats numbers per language", () => {
+    expect(formatNumber(1234, "en")).toBe("1,234");
+    expect(formatNumber(3, "ar")).toBe("٣");
+  });
+
+  it("picks Arabic or English from the OS language list", () => {
+    expect(detectLanguage(["ar-OM", "en-US"])).toBe("ar");
+    expect(detectLanguage(["fr-FR", "en-GB"])).toBe("en");
+    expect(detectLanguage(["fr-FR"])).toBe("en");
+    expect(detectLanguage([])).toBe("en");
+  });
+});
+
+describe("textDirection", () => {
+  it("follows the first strong letter", () => {
+    expect(textDirection("اضغط على زر Save")).toBe("rtl");
+    expect(textDirection("Click Save، ثم")).toBe("ltr");
+    expect(textDirection("123 ثم")).toBe("rtl");
+    expect(textDirection("…", "rtl")).toBe("rtl");
+  });
+});
+
+describe("bubbleLayout", () => {
+  const screen = { width: 1920, height: 1080 };
+  const mid = { x: 960, y: 500 };
+
+  it("opens right for English and left for Arabic", () => {
+    expect(bubbleLayout(mid, screen, "ltr").side).toBe("right");
+    expect(bubbleLayout(mid, screen, "rtl").side).toBe("left");
+  });
+
+  it("flips near the edges", () => {
+    expect(bubbleLayout({ x: 1800, y: 500 }, screen, "ltr").side).toBe("left");
+    expect(bubbleLayout({ x: 40, y: 500 }, screen, "rtl").side).toBe("right");
+    expect(bubbleLayout({ x: 960, y: 1050 }, screen, "ltr").vertical).toBe(
+      "above",
+    );
+  });
+
+  it("never moves the anchor off the pointer's side", () => {
+    const l = bubbleLayout(mid, screen, "rtl");
+    expect(l.x).toBeLessThan(mid.x);
+    expect(l.shift.startsWith("-100%")).toBe(true);
+    const r = bubbleLayout(mid, screen, "ltr");
+    expect(r.x).toBeGreaterThan(mid.x);
+  });
+});
+
+describe("CSS rules for right-to-left", () => {
+  const css = import.meta.glob("../**/*.css", {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }) as Record<string, string>;
+
+  it("found the stylesheets", () => {
+    expect(Object.keys(css).sort()).toEqual([
+      "../windows/overlay/overlay.css",
+      "../windows/question/question.css",
+      "./bubble.css",
+      "./fonts.css",
+    ]);
+  });
+
+  it("uses logical properties, except lines marked /* screen */", () => {
+    const physical =
+      /^\s*(margin|padding|border)-(left|right)\b|^\s*(left|right)\s*:|text-align:\s*(left|right)|float:\s*(left|right)/;
+    for (const [file, text] of Object.entries(css)) {
+      text.split("\n").forEach((line, i) => {
+        if (line.includes("/* screen */")) return;
+        expect(physical.test(line), `${file}:${i + 1} ${line}`).toBe(false);
+      });
+    }
+  });
+
+  it("never sets letter-spacing (it breaks Arabic joins)", () => {
+    for (const [file, text] of Object.entries(css)) {
+      expect(text, file).not.toMatch(/letter-spacing\s*:/);
+    }
+  });
+});

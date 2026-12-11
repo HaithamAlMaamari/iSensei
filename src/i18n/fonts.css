@@ -1,0 +1,20 @@
+/* Font stack for every window. "iSensei Arabic" covers Arabic letters only
+   (see fonts.ts), so Latin text falls through to Segoe UI.
+   Never use letter-spacing on Arabic: it breaks the joins between letters. */
+:root {
+  --isensei-font: "iSensei Arabic", "Segoe UI", system-ui, sans-serif;
+}
+
+:lang(ar) {
+  /* Arabic needs a little more line height for dots and marks. */
+  line-height: 1.6;
+}
+
+kbd {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 0.9em;
+  padding: 0 0.3em;
+  border: 1px solid currentcolor;
+  border-radius: 0.25em;
+  opacity: 0.85;
+}
