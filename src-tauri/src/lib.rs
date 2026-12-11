@@ -41,6 +41,9 @@ fn get_app_info() -> AppInfo {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        // Managed before any window loads: a window can call a settings command
+        // before the setup hook below has run.
+        .manage(sidecar::SidecarState::default())
         .setup(|app| {
             overlay::setup(app)?;
             see::setup(app)?;
