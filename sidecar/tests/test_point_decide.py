@@ -81,11 +81,16 @@ def test_disagree_then_agree_in_the_runoff() -> None:
     assert zw > 300 and zh > 300  # enlarged crop of a small region
 
 
-def test_runoff_needs_high_confidence_from_both() -> None:
+def test_runoff_agreement_on_a_confident_proposal_points_at_any_runoff_confidence() -> None:
+    # Recorded on the PC (main.ar.007): the picker had no pick, the checker proposed
+    # Font Size with high confidence, and the picker then agreed with medium.
     d, _ = run(
-        {"picker": [reply(7), reply(7)], "checker": [reply(8), reply(7, confidence="medium")]}
+        {
+            "picker": [reply(None, confidence="medium"), reply(7, confidence="medium")],
+            "checker": [reply(7), reply(7)],
+        }
     )
-    assert d.action == "not_sure" and d.reason == "disagree"
+    assert d.action == "point" and d.reason == "agreed_after_runoff"
 
 
 def test_runoff_cannot_settle_on_a_shaky_first_proposal() -> None:
