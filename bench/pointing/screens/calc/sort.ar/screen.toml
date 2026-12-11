@@ -1,0 +1,12 @@
+app = "calc"
+state = "sort"
+ui = "ar"
+captured = "2026-12-11"
+process = "soffice.bin"
+title = "فرز"
+image_size = [505, 500]
+scale = 1.0
+rtl_layout = false
+candidates = 30
+os = "Windows-11-10.0.26300-SP0"
+app_version = "LibreOffice 26.8.3.1"
