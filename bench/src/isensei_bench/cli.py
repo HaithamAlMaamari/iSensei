@@ -9,6 +9,7 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
+from typing import Any
 
 from isensei_bench import report as report_mod
 from isensei_bench.capture import CaptureError, capture, file_screen, resolve_report
@@ -169,11 +170,22 @@ def cmd_run(args: argparse.Namespace) -> int:
         print(f"nothing to run ({len(pending)} cases are waiting for captured screens)")
         return 1
     roles = [r for r in (args.roles or "").split(",") if r]
-    try:
-        pointer = make_pointer(args.pointer, ts, args.config, roles)
-    except (RuntimeError, ValueError) as exc:
-        print(f"cannot start pointer: {exc}", file=sys.stderr)
-        return 2
+    replay = None
+    if args.pointer == "replay":
+        from isensei_bench.pointers.replay import ReplayPointer
+
+        if args.replay_from is None:
+            print("--pointer replay needs --from <results.jsonl>", file=sys.stderr)
+            return 2
+        replay = ReplayPointer(args.replay_from)
+        cases = [c for c in cases if c.id in replay.case_ids()]
+        pointer: Any = replay
+    else:
+        try:
+            pointer = make_pointer(args.pointer, ts, args.config, roles)
+        except (RuntimeError, ValueError) as exc:
+            print(f"cannot start pointer: {exc}", file=sys.stderr)
+            return 2
     label = args.label or f"{args.pointer}-{dt.datetime.now():%Y%m%d-%H%M}"
     out = args.out or RESULTS_DIR / f"{_slug(label)}.jsonl"
     print(f"running {len(cases)} cases with {args.pointer} ({len(pending)} waiting for screens)")
@@ -188,6 +200,13 @@ def cmd_run(args: argparse.Namespace) -> int:
     md = report_mod.single(ts, head, records)
     out.with_suffix(".md").write_text(md + "\n", encoding="utf-8", newline="\n")
     print(f"wrote {out}\nwrote {out.with_suffix('.md')}")
+    if replay is not None and replay.unreplayable:
+        print(
+            f"  {len(replay.unreplayable)} cases need a live call (the new logic asked "
+            "something the recording never asked); they show as errors:"
+        )
+        for cid in replay.unreplayable:
+            print(f"    {cid}")
     pt = report_mod.pass_tallies(ts, records)
     pct = report_mod.pct
     for lang, t in sorted(pt.items()):
@@ -269,7 +288,13 @@ def parser() -> argparse.ArgumentParser:
     c.set_defaults(func=cmd_capture)
 
     run = sub.add_parser("run", help="ask a pointer every case and write results + report")
-    run.add_argument("--pointer", default="wp4", choices=sorted(POINTERS))
+    run.add_argument("--pointer", default="wp4", choices=sorted([*POINTERS, "replay"]))
+    run.add_argument(
+        "--from",
+        dest="replay_from",
+        type=Path,
+        help="replay: a recorded results file to play back through the current WP4 logic",
+    )
     run.add_argument("--config", type=Path, help="models config TOML (see bench/pointing/configs)")
     run.add_argument(
         "--roles",

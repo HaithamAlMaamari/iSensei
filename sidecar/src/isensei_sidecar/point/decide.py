@@ -9,8 +9,8 @@ Accuracy first (a wrong point is far worse than "not sure"):
 3. Both say none: don't point. If either saw the control without a box, ask the
    raw-vision grounder (step 6).
 4. They disagree: show both models only the boxes that were proposed, close up,
-   and ask each again on its own. Both pick the same one, with high confidence, and
-   it was first proposed with high confidence: point. Otherwise say "not sure" and
+   and ask each again on its own. Both pick the same one, and it was first proposed
+   with high confidence: point. Otherwise say "not sure" and
    name the boxes, without pointing.
 5. No checker (not configured, or it failed): the picker alone must be highly
    confident, and pick the same box again on the zoomed view.
@@ -227,7 +227,7 @@ class _Run:
             return self.not_sure("disagree")
 
         # They disagree. Show both models only the proposed boxes, close up, and ask
-        # each again on its own. Point only if both now pick the same one, sure of it.
+        # each again on its own. Point only if both now pick the same one.
         proposed = tuple(b for b in (p.box, c.box) if b is not None)
         view = marks.proposal_view(self.snap, tuple(self.by_id[b] for b in proposed))
         second = await self.ask("runoff", roles, view, zoomed=True, proposed=proposed)
@@ -238,8 +238,6 @@ class _Run:
             and p2.box is not None
             and c2.box is not None
             and self.same_control(p2.box, c2.box)
-            and p2.confidence == "high"
-            and c2.confidence == "high"
             and any(
                 q.box is not None and q.confidence == "high" and self.same_control(q.box, p2.box)
                 for q in (p, c)

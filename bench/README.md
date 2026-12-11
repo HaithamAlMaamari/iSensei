@@ -44,10 +44,13 @@ uv run isensei-bench validate -v            # check the files (CI runs this)
 uv run isensei-bench capture calc main en   # Windows: file a live screen (see below)
 uv run isensei-bench resolve --app calc     # which marks match each target on captured screens
 uv run isensei-bench run --label opus+flash # score WP4 with the default models config
+uv run isensei-bench run --pointer replay --from results/a.jsonl --label rule-x   # free, see below
 uv run isensei-bench report results/a.jsonl results/b.jsonl   # compare runs
 uv run isensei-bench export out/ --app calc # cases in WP4's own eval format
 uv run pytest; uv run ruff check .; uv run ruff format --check .; uv run mypy
 ```
+
+**Replaying a recorded run (no model calls, no cost).** `--pointer replay --from <results.jsonl>` plays each case's recorded picks (role, box, confidence per round) back through the current WP4 logic and scores the result like any run. Use it to check a change to the agreement rules before paying for a live run: replaying a run on the logic that made it reproduces it exactly. The recording keeps picks, not the models' words, so explanations are empty and risk comes only from words. A case where the new logic asks something the recording never asked (an extra round, or a different kind of round) is listed as needing a live call and counted as an error, never as a refusal.
 
 `run` options: `--pointer wp4|baseline`, `--config <models.toml>`, `--roles`, and filters `--app --lang --ui --state --id --limit`. Results hold decisions, not scores: `report` scores them against the current catalogue, so fixing a target name never needs a paid re-run. Items whose targets are not found on their screen are listed as broken and not scored.
 
