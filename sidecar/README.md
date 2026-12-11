@@ -104,7 +104,8 @@ A request is `{"system"?, "max_tokens"?, "json_schema"?, "messages": [{"role":
 "image", "data": base64, "media_type": "image/png"|"image/jpeg"|"image/webp"}]}]}`,
 up to 5 images of 15 MB each. Roles are asked concurrently; one failing role never
 hides the others. Error codes: `bad_request`, `config`, `no_key`, `auth`,
-`rate_limit`, `timeout`, `unavailable`, `refused`, `bad_response`.
+`rate_limit`, `no_credit` (account out of credit, over its spend limit or without
+billing), `timeout`, `unavailable`, `refused`, `bad_response`.
 
 ## Pointing (`point.ask`, WP4)
 

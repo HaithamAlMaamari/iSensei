@@ -84,7 +84,7 @@ class OpenAICompatProvider:
             where = "the local model server" if self._config.is_local else "the provider"
             raise AdapterError("unavailable", f"cannot reach {where}") from None
         except openai.APIStatusError as exc:
-            raise error_from_status(exc.status_code, exc.message) from None
+            raise error_from_status(exc.status_code, exc.message, exc.body) from None
         finally:
             await self._client.close()
 
