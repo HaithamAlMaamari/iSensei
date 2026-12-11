@@ -269,7 +269,7 @@ class Pick:
 
 @dataclass(frozen=True)
 class Round:
-    kind: Literal["full", "zoom", "ground", "verify"]
+    kind: Literal["full", "zoom", "runoff", "ground", "verify"]
     picks: tuple[Pick, ...]
     candidate_ids: tuple[int, ...] = ()
     point: tuple[int, int] | None = None  # grounder only, screen pixels

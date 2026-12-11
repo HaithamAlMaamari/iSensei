@@ -135,6 +135,11 @@ Rules:
 control has no box, is not visible, or you are unsure between boxes, set "box" to null. \
 A wrong box is much worse than null.
 - If the task needs a menu or tab opened first, pick the box that opens it.
+- If several boxes would each work, pick the most direct one: a button or field already \
+on screen over a menu that leads to it.
+- A combo box and the text box inside it are one control: pick the combo box.
+- Some controls keep English names even in an Arabic interface. Use "near" (labels next \
+to the box) and "in" (the groups it sits in) as well as "name".
 - Set "unmarked_visible" to true only if you can see the right control in the screenshot \
 but it has no box.
 - "answer": one or two short sentences in {language}, saying what to do and why. Name the \
@@ -154,13 +159,36 @@ def system_prompt(language: Language) -> str:
     return SYSTEM.format(language=_LANG_NAME[language])
 
 
+# Control types that hold other controls rather than being one.
+CONTAINER_TYPES = frozenset(
+    {
+        "ToolBar",
+        "Pane",
+        "Group",
+        "Document",
+        "Window",
+        "MenuBar",
+        "Menu",
+        "List",
+        "Tree",
+        "Table",
+        "DataGrid",
+        "Tab",
+        "StatusBar",
+        "TitleBar",
+        "Custom",
+    }
+)
+
+
 def describe(c: Candidate) -> dict[str, Any]:
     """The text-list entry for one box. Names come in as text, which models read
     more reliably than Arabic glyphs in a screenshot."""
     d: dict[str, Any] = {"box": c.id, "type": c.control_type or "Unknown"}
     if c.name:
         d["name"] = _clean(c.name)
-    if c.ocr_text and c.ocr_text != c.name:
+    # OCR text read across a whole toolbar or document is noise, not a label.
+    if c.ocr_text and c.ocr_text != c.name and c.control_type not in CONTAINER_TYPES:
         d["text"] = _clean(c.ocr_text)
     if c.nearby_text:
         d["near"] = [_clean(t, 40) for t in c.nearby_text[:3]]
@@ -178,7 +206,11 @@ def describe(c: Candidate) -> dict[str, Any]:
 
 
 def user_text(
-    question: str, language: Language, candidates: tuple[Candidate, ...], zoomed: bool
+    question: str,
+    language: Language,
+    candidates: tuple[Candidate, ...],
+    zoomed: bool,
+    proposed: tuple[int, ...] = (),
 ) -> str:
     lines = [
         "Question from the person:",
@@ -186,7 +218,20 @@ def user_text(
         f"Answer in {_LANG_NAME[language]}.",
         "",
     ]
-    if zoomed:
+    if len(proposed) > 1:
+        nums = " and ".join(str(b) for b in proposed)
+        lines.append(
+            f"Two different boxes were proposed for this question: {nums}. Only they are "
+            "drawn. Check each one against the question and pick the one that is the "
+            "correct next step. If both would work, pick the more direct one. If neither "
+            "is right, answer null. Do not pick a box just because it was proposed."
+        )
+    elif proposed:
+        lines.append(
+            f"Box {proposed[0]} was proposed for this question. Only it is drawn. Pick it "
+            "only if it is the correct next step; otherwise answer null."
+        )
+    elif zoomed:
         lines.append(
             "This is a zoomed-in part of the window, to check closely. Only the boxes "
             "listed below are drawn. If none of them is right, answer null."

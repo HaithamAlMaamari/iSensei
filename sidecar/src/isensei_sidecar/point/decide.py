@@ -4,12 +4,14 @@ Accuracy first (a wrong point is far worse than "not sure"):
 
 1. The picker and the checker (models from different families) each pick a box on
    the full marked screenshot, independently and at the same time.
-2. Both pick the same box: point at it.
+2. Both pick the same control: point at it. Two marks for one control (a combo box
+   and the text box inside it, same name) count as the same.
 3. Both say none: don't point. If either saw the control without a box, ask the
    raw-vision grounder (step 6).
-4. They disagree: zoom in around the boxes they picked and ask both again. Same box
-   now: point. Otherwise say "not sure" and name the boxes they picked, without
-   pointing.
+4. They disagree: show both models only the boxes that were proposed, close up,
+   and ask each again on its own. Both pick the same one, with high confidence, and
+   it was first proposed with high confidence: point. Otherwise say "not sure" and
+   name the boxes, without pointing.
 5. No checker (not configured, or it failed): the picker alone must be highly
    confident, and pick the same box again on the zoomed view.
 6. No usable boxes, or a control the boxes missed: the grounder gives a raw point.
@@ -28,6 +30,7 @@ from isensei_sidecar.brain.types import ChatRequest, ImagePart, Message, TextPar
 from isensei_sidecar.point import marks
 from isensei_sidecar.point.geometry import Rect
 from isensei_sidecar.point.prompt import (
+    CONTAINER_TYPES,
     GROUND_SYSTEM,
     REPLY_SCHEMA,
     BadReplyError,
@@ -106,12 +109,18 @@ class _Run:
     # --- asking ---
 
     async def ask(
-        self, kind: str, roles: list[str], view: marks.View, zoomed: bool
+        self,
+        kind: str,
+        roles: list[str],
+        view: marks.View,
+        zoomed: bool,
+        proposed: tuple[int, ...] = (),
     ) -> dict[str, Pick]:
         parts: list[ImagePart | TextPart] = []
         if view.png_base64 is not None:
             parts.append(ImagePart(view.png_base64))
-        parts.append(TextPart(user_text(self.req.question, self.lang, view.candidates, zoomed)))
+        text = user_text(self.req.question, self.lang, view.candidates, zoomed, proposed)
+        parts.append(TextPart(text))
         request = ChatRequest(
             system=system_prompt(self.lang),
             messages=(Message(role="user", parts=tuple(parts)),),
@@ -207,23 +216,56 @@ class _Run:
         if c is None or not c.ok:
             return await self.single(p, cands, checked=c is None)
 
-        if p.box is not None and p.box == c.box:
-            return self.point(self.by_id[p.box], [p, c], "agreed")
+        if p.box is not None and c.box is not None and self.same_control(p.box, c.box):
+            reason = "agreed" if p.box == c.box else "agreed_same_control"
+            return self.point(self.by_id[p.box], [p, c], reason)
         if p.box is None and c.box is None:
             if p.unmarked_visible or c.unmarked_visible:
                 return await self.ground("unmarked")
             return self.decision("none", "both_none", explanation=self.explanation([p, c], None))
-
-        # They disagree: look closer.
-        focus = [self.by_id[b].rect for b in (p.box, c.box) if b is not None]
-        view = marks.zoom_view(self.snap, cands, focus) if self.req.settings.zoom else None
-        if view is None:
+        if not self.req.settings.zoom:
             return self.not_sure("disagree")
-        second = await self.ask("zoom", roles, view, zoomed=True)
+
+        # They disagree. Show both models only the proposed boxes, close up, and ask
+        # each again on its own. Point only if both now pick the same one, sure of it.
+        proposed = tuple(b for b in (p.box, c.box) if b is not None)
+        view = marks.proposal_view(self.snap, tuple(self.by_id[b] for b in proposed))
+        second = await self.ask("runoff", roles, view, zoomed=True, proposed=proposed)
         p2, c2 = second[self.picker], second[c.role]
-        if p2.ok and c2.ok and p2.box is not None and p2.box == c2.box:
-            return self.point(self.by_id[p2.box], [p2, c2], "agreed_after_zoom")
+        if (
+            p2.ok
+            and c2.ok
+            and p2.box is not None
+            and c2.box is not None
+            and self.same_control(p2.box, c2.box)
+            and p2.confidence == "high"
+            and c2.confidence == "high"
+            and any(
+                q.box is not None and q.confidence == "high" and self.same_control(q.box, p2.box)
+                for q in (p, c)
+            )
+        ):
+            # The box they settle on must also have been proposed with high confidence
+            # in the first round: on the PC run, the picker's medium-confidence picks
+            # were wrong about half the time, so they must not win by persuasion.
+            return self.point(self.by_id[p2.box], [p2, c2], "agreed_after_runoff")
         return self.not_sure("disagree")
+
+    def same_control(self, a: int, b: int) -> bool:
+        """Two marks for one control, e.g. a combo box and the text box inside it:
+        same name, not a container, one (nearly) inside the other."""
+        if a == b:
+            return True
+        ca, cb = self.by_id.get(a), self.by_id.get(b)
+        if ca is None or cb is None:
+            return False
+        if ca.control_type in CONTAINER_TYPES or cb.control_type in CONTAINER_TYPES:
+            return False
+        name_a, name_b = _norm(ca.name), _norm(cb.name)
+        if not name_a or name_a != name_b:
+            return False
+        small, big = sorted((ca, cb), key=lambda c: c.rect.area)
+        return small.rect.fraction_inside(big.rect) >= 0.9
 
     async def single(self, p: Pick, cands: tuple[Candidate, ...], checked: bool) -> Decision:
         """Only the picker answered: stricter rule."""
@@ -317,6 +359,10 @@ class _Run:
                 if best is None or r.area < best.rect.area:
                     best = Candidate(id=0, control_type=ctl.control_type, name=ctl.name, rect=r)
         return best
+
+
+def _norm(name: str) -> str:
+    return " ".join(name.split()).casefold()
 
 
 def _pick_point(outcome: RoleOutcome) -> tuple[Pick, tuple[float, float] | None]:

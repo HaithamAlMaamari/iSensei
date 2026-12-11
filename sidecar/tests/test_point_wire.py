@@ -275,3 +275,21 @@ def test_eval_accepts_any_listed_target() -> None:
     assert outcome(d, bold) == "wrong"
     assert outcome(d, bold, [bold, menu]) == "right"
     assert outcome(Decision("not_sure", "en", "disagree"), None, [menu]) == "refused"
+
+
+def test_prompt_guides_both_models_the_same_way() -> None:
+    from isensei_sidecar.point.prompt import system_prompt
+
+    text = system_prompt("ar")
+    assert "most direct one" in text
+    assert "combo box and the text box inside it" in text
+    assert "English names even in an Arabic interface" in text
+
+
+def test_toolbar_ocr_noise_is_not_sent() -> None:
+    bar = Candidate(
+        id=1, control_type="ToolBar", name="قياسي", rect=Rect(0, 0, 9, 9), ocr_text="، ا واو"
+    )
+    assert "text" not in describe(bar)
+    btn = Candidate(id=2, control_type="Button", name="", rect=Rect(0, 0, 9, 9), ocr_text="حفظ")
+    assert describe(btn)["text"] == "حفظ"
