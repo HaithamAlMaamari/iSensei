@@ -2,9 +2,8 @@
 
 An AI teacher for Windows that points at the button you need and tells you what it does, in English or Arabic. It never clicks for you, so you actually learn.
 
-<!-- DEMO PLACEHOLDER: replace docs/media/demo.gif with the real recording before launch. -->
 
-![iSensei pointing at a control in LibreOffice Calc](docs/media/demo.gif)
+![iSensei pointing at controls in LibreOffice Calc, Paint and Calculator](docs/media/demo.gif)
 
 **[Download for Windows](https://github.com/HaithamAlMaamari/iSensei/releases/latest)** · free and open source (Apache-2.0)
 
