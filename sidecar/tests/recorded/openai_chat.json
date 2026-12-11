@@ -1,0 +1,17 @@
+{
+  "status": 200,
+  "body": {
+    "id": "chatcmpl-TESTRECORDED",
+    "object": "chat.completion",
+    "created": 1797000000,
+    "model": "holo4-35b-a3b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {"role": "assistant", "content": "{\"answer\": \"Click Bold\", \"box\": 7, \"risk\": false}", "refusal": null},
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {"prompt_tokens": 980, "completion_tokens": 21, "total_tokens": 1001}
+  }
+}

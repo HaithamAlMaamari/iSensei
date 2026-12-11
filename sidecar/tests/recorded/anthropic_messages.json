@@ -1,0 +1,16 @@
+{
+  "status": 200,
+  "body": {
+    "id": "msg_01TESTRECORDED",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-opus-5-5",
+    "content": [
+      {"type": "thinking", "thinking": "", "signature": "c2lnbmF0dXJl"},
+      {"type": "text", "text": "{\"answer\": \"اضغط زر غامق\", \"box\": 7, \"risk\": false}"}
+    ],
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "usage": {"input_tokens": 1520, "output_tokens": 48}
+  }
+}

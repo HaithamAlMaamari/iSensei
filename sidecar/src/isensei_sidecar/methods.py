@@ -1,0 +1,97 @@
+"""The sidecar's JSON-RPC methods.
+
+| Method          | Params                               | Result                                  |
+| --------------- | ------------------------------------ | --------------------------------------- |
+| `system.ping`   | none                                 | `{"version": str}`                      |
+| `models.config` | none                                 | providers and roles, key names only     |
+| `models.reload` | none                                 | same as `models.config`                 |
+| `models.ask`    | `{"roles": [str], "request": {...}}` | `{"results": {role: {"ok", ...}}}`      |
+| `keys.status`   | none                                 | `{key_name: bool}` for configured keys  |
+| `keys.set`      | `{"name": str, "value": str}`        | `{}`, the value is never echoed/logged  |
+| `keys.delete`   | `{"name": str}`                      | `{}`                                    |
+
+App errors use code -32000 with `data.code` set to one of the adapter error codes.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from typing import Any
+
+from isensei_sidecar import __version__
+from isensei_sidecar.brain import AdapterError, Brain, ModelsConfig, load_config
+from isensei_sidecar.brain.types import parse_request
+from isensei_sidecar.keys import KeyStore, KeyStoreError
+from isensei_sidecar.rpc import APP_ERROR, INVALID_PARAMS, Handler, RpcError
+
+
+def _app_error(exc: AdapterError) -> RpcError:
+    return RpcError(APP_ERROR, exc.message, {"code": exc.code})
+
+
+def build_methods(
+    brain: Brain, keys: KeyStore, reload: Callable[[], ModelsConfig] = load_config
+) -> dict[str, Handler]:
+    async def ping(_: dict[str, Any]) -> dict[str, Any]:
+        return {"version": __version__}
+
+    async def models_config(_: dict[str, Any]) -> dict[str, Any]:
+        return brain.config.summary()
+
+    async def models_reload(_: dict[str, Any]) -> dict[str, Any]:
+        try:
+            brain.config = reload()
+        except AdapterError as exc:
+            raise _app_error(exc) from None
+        return brain.config.summary()
+
+    async def models_ask(params: dict[str, Any]) -> dict[str, Any]:
+        roles = params.get("roles")
+        if not isinstance(roles, list) or not all(isinstance(r, str) for r in roles):
+            raise RpcError(INVALID_PARAMS, "'roles' must be a list of role names")
+        try:
+            request = parse_request(params.get("request"))
+            outcomes = await brain.ask_roles(roles, request)
+        except AdapterError as exc:
+            raise _app_error(exc) from None
+        return {"results": {o.role: o.to_json() for o in outcomes}}
+
+    def _name(params: dict[str, Any]) -> str:
+        name = params.get("name")
+        if not isinstance(name, str):
+            raise RpcError(INVALID_PARAMS, "'name' must be a string")
+        return name
+
+    async def keys_status(_: dict[str, Any]) -> dict[str, bool]:
+        names = sorted({p.key for p in brain.config.providers.values() if p.key})
+        try:
+            return {name: keys.get(name) is not None for name in names}
+        except KeyStoreError as exc:
+            raise RpcError(APP_ERROR, str(exc), {"code": "no_key"}) from None
+
+    async def keys_set(params: dict[str, Any]) -> dict[str, Any]:
+        value = params.get("value")
+        if not isinstance(value, str):
+            raise RpcError(INVALID_PARAMS, "'value' must be a string")
+        try:
+            keys.set(_name(params), value)
+        except KeyStoreError as exc:
+            raise RpcError(INVALID_PARAMS, str(exc)) from None
+        return {}
+
+    async def keys_delete(params: dict[str, Any]) -> dict[str, Any]:
+        try:
+            keys.delete(_name(params))
+        except KeyStoreError as exc:
+            raise RpcError(INVALID_PARAMS, str(exc)) from None
+        return {}
+
+    return {
+        "system.ping": ping,
+        "models.config": models_config,
+        "models.reload": models_reload,
+        "models.ask": models_ask,
+        "keys.status": keys_status,
+        "keys.set": keys_set,
+        "keys.delete": keys_delete,
+    }
