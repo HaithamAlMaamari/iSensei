@@ -1,11 +1,65 @@
-//! Windows backend: WS_EX_TRANSPARENT / WS_EX_NOACTIVATE / WS_EX_LAYERED, per-monitor-v2 DPI.
+//! Windows backend: reads back WS_EX_NOACTIVATE / WS_EX_TRANSPARENT / WS_EX_TOPMOST,
+//! display affinity and per-monitor-v2 DPI awareness. Read-only: it never sends input.
+//!
+//! Tauri (tao) sets the flags itself from `focusable(false)` and
+//! `set_ignore_cursor_events(true)`, and rewrites the extended style whenever its own
+//! state changes, so we do not set them by hand; we check them.
 
-use super::OverlayPlatform;
+use super::{OverlayPlatform, WindowFlags};
+use windows_sys::Win32::UI::HiDpi::{
+    AreDpiAwarenessContextsEqual, DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE,
+    DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, DPI_AWARENESS_CONTEXT_SYSTEM_AWARE,
+    DPI_AWARENESS_CONTEXT_UNAWARE, DPI_AWARENESS_CONTEXT_UNAWARE_GDISCALED,
+    GetThreadDpiAwarenessContext,
+};
+use windows_sys::Win32::UI::WindowsAndMessaging::{
+    GWL_EXSTYLE, GetWindowDisplayAffinity, GetWindowLongPtrW, WDA_EXCLUDEFROMCAPTURE,
+    WS_EX_LAYERED, WS_EX_NOACTIVATE, WS_EX_TOPMOST, WS_EX_TRANSPARENT,
+};
 
 pub struct Backend;
 
 impl OverlayPlatform for Backend {
     fn platform(&self) -> &'static str {
         "windows"
+    }
+
+    fn window_flags(&self, window: &tauri::WebviewWindow) -> Option<WindowFlags> {
+        let hwnd = window.hwnd().ok()?.0 as windows_sys::Win32::Foundation::HWND;
+        // SAFETY: `hwnd` is a live window owned by this process; both calls only read.
+        let (style, affinity) = unsafe {
+            let style = GetWindowLongPtrW(hwnd, GWL_EXSTYLE) as u32;
+            let mut affinity = 0u32;
+            GetWindowDisplayAffinity(hwnd, &mut affinity);
+            (style, affinity)
+        };
+        let has = |flag: u32| style & flag == flag;
+        Some(WindowFlags {
+            no_activate: has(WS_EX_NOACTIVATE),
+            click_through: has(WS_EX_TRANSPARENT | WS_EX_LAYERED),
+            topmost: has(WS_EX_TOPMOST),
+            hidden_from_capture: affinity == WDA_EXCLUDEFROMCAPTURE,
+        })
+    }
+
+    fn dpi_awareness(&self) -> &'static str {
+        // SAFETY: plain reads of this thread's DPI context; no pointers are dereferenced.
+        unsafe {
+            let ctx = GetThreadDpiAwarenessContext();
+            let known = [
+                (DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, "per-monitor-v2"),
+                (DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE, "per-monitor"),
+                (DPI_AWARENESS_CONTEXT_SYSTEM_AWARE, "system"),
+                (
+                    DPI_AWARENESS_CONTEXT_UNAWARE_GDISCALED,
+                    "unaware-gdi-scaled",
+                ),
+                (DPI_AWARENESS_CONTEXT_UNAWARE, "unaware"),
+            ];
+            known
+                .iter()
+                .find(|(k, _)| AreDpiAwarenessContextsEqual(ctx, *k) != 0)
+                .map_or("unknown", |(_, name)| *name)
+        }
     }
 }
