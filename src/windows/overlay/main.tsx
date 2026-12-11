@@ -9,7 +9,14 @@ import {
   type FrameState,
   type Point,
 } from "./flight";
-import { initI18n, textDirection, currentLanguage } from "../../i18n";
+import {
+  i18n,
+  initI18n,
+  isLanguage,
+  textDirection,
+  currentLanguage,
+} from "../../i18n";
+import { noteLines } from "./note";
 import { bubbleLayout } from "../../i18n/bubble";
 import { loadFonts } from "../../i18n/fonts";
 import { directionOf } from "../../lib/app";
@@ -21,6 +28,11 @@ loadFonts();
 
 // Cursor overlay window (one per monitor). Owned by WP1.
 // Transparent and click-through: it only draws. It never clicks or types.
+// Safety (WP5): if anything here throws, the window draws nothing at all; it never
+// shows an error page over the user's screen.
+
+/** How long an answer stays beside the pointer before both fade away. */
+const ANSWER_MS = 60_000;
 
 const POINTER_W = 24;
 const POINTER_H = 30;
@@ -79,6 +91,20 @@ function OverlayWindow() {
     };
   }, []);
 
+  // Hide a landed answer after a while, unless a newer flight replaced it.
+  const landed = view.frame.kind === "landed" ? view.event?.id : undefined;
+  useEffect(() => {
+    if (landed === undefined) return;
+    const timer = setTimeout(() => {
+      setView((v) =>
+        v.event?.id === landed
+          ? { frame: { kind: "hidden", done: true }, event: null }
+          : v,
+      );
+    }, ANSWER_MS);
+    return () => clearTimeout(timer);
+  }, [landed]);
+
   const { frame, event } = view;
   if (!event) return null;
   const monitor = event.monitor;
@@ -92,8 +118,11 @@ function OverlayWindow() {
     <>
       {target && <Target at={target} />}
       {at && <Pointer at={at} />}
-      {at && frame.kind === "landed" && event.label && (
+      {at && frame.kind === "landed" && event.label && !event.note && (
         <Label at={at} text={event.label} />
+      )}
+      {at && frame.kind === "landed" && event.note && (
+        <NoteBubble at={at} event={event} />
       )}
     </>
   );
@@ -159,6 +188,58 @@ function Label({ at, text }: { at: Point; text: string }) {
   );
 }
 
+/**
+ * The answer beside the pointer: the model's words (or "Click here."), any
+ * delete/send/pay warning, and how sure it is. Fixed wording follows the
+ * question's language so the bubble reads as one language.
+ */
+function NoteBubble({ at, event }: { at: Point; event: FlightEvent }) {
+  const note = event.note;
+  if (!note) return null;
+  const lang = isLanguage(note.language) ? note.language : currentLanguage();
+  const t = i18n.getFixedT(lang);
+  const lines = noteLines(note);
+  const dir = lang === "ar" ? "rtl" : "ltr";
+  const b = bubbleLayout(
+    at,
+    { width: window.innerWidth, height: window.innerHeight },
+    dir,
+  );
+  return (
+    <div
+      className="bubble answer"
+      lang={lang}
+      dir={dir}
+      data-dir={dir}
+      data-side={b.side}
+      data-vertical={b.vertical}
+      style={{
+        transform: `translate3d(${b.x}px, ${b.y}px, 0) translate(${b.shift})`,
+      }}
+    >
+      {lines.map((l, i) => (
+        <div key={i} className={`line ${l.kind}`} dir="auto">
+          {"text" in l ? l.text : t(l.key)}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Draws nothing if the overlay page ever fails, so it can never cover the screen. */
+class Safe extends React.Component<
+  { children: React.ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
 /** Test helper: a crosshair centred on the target point. */
 function Target({ at }: { at: Point }) {
   const r = 14;
@@ -200,6 +281,8 @@ function Target({ at }: { at: Point }) {
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <React.StrictMode>
-    <OverlayWindow />
+    <Safe>
+      <OverlayWindow />
+    </Safe>
   </React.StrictMode>,
 );

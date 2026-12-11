@@ -40,6 +40,20 @@ export interface FlightEvent {
   legs: FlightLeg[];
   label: string | null;
   target: Point | null;
+  /** The answer to show when the pointer lands. Mirrors Rust `PointNote`. */
+  note?: PointNote | null;
+}
+
+/** What the bubble says beside the pointer for an answer (WP5). */
+export interface PointNote {
+  /** Language of the question; the bubble's fixed wording follows it. */
+  language: string;
+  explanation: string;
+  risk: string[];
+  bestGuess: boolean;
+  lessSure: boolean;
+  oneModelOnly: boolean;
+  disabled: boolean;
 }
 
 /**

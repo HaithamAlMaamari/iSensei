@@ -1,0 +1,618 @@
+[
+  {
+    "name": "point_en",
+    "question": "How do I make text bold?",
+    "replies": {
+      "picker": [
+        "{\"box\": 2, \"answer\": \"Click Bold on the toolbar.\", \"risk\": [], \"confidence\": \"high\", \"unmarked_visible\": false}"
+      ],
+      "checker": [
+        "{\"box\": 2, \"answer\": \"Use the Bold button.\", \"risk\": [], \"confidence\": \"high\", \"unmarked_visible\": false}"
+      ]
+    },
+    "decision": {
+      "action": "point",
+      "language": "en",
+      "reason": "agreed",
+      "target": {
+        "id": 2,
+        "name": "Bold",
+        "control_type": "Button",
+        "rect": {
+          "left": 124,
+          "top": 104,
+          "right": 140,
+          "bottom": 120
+        },
+        "enabled": true
+      },
+      "explanation": "Click Bold on the toolbar.",
+      "risk": {
+        "risky": false,
+        "kinds": []
+      },
+      "alternatives": [],
+      "less_sure": false,
+      "best_guess": true,
+      "rounds": [
+        {
+          "kind": "full",
+          "picks": [
+            {
+              "role": "picker",
+              "model": "replay-picker",
+              "box": 2,
+              "confidence": "high",
+              "risk": [],
+              "unmarked_visible": false,
+              "error": null,
+              "latency_ms": 100,
+              "usage": {
+                "input_tokens": 1000,
+                "output_tokens": 50
+              }
+            },
+            {
+              "role": "checker",
+              "model": "replay-checker",
+              "box": 2,
+              "confidence": "high",
+              "risk": [],
+              "unmarked_visible": false,
+              "error": null,
+              "latency_ms": 100,
+              "usage": {
+                "input_tokens": 1000,
+                "output_tokens": 50
+              }
+            }
+          ],
+          "candidates_shown": 3
+        }
+      ],
+      "latency_ms": 100,
+      "usage": {
+        "input_tokens": 2000,
+        "output_tokens": 100
+      }
+    },
+    "expect": {
+      "kind": "point",
+      "reason": "agreed",
+      "language": "en"
+    }
+  },
+  {
+    "name": "point_ar",
+    "question": "كيف أجعل النص غامقًا؟",
+    "replies": {
+      "picker": [
+        "{\"box\": 2, \"answer\": \"اضغط زر الخط العريض في شريط الأدوات.\", \"risk\": [], \"confidence\": \"high\", \"unmarked_visible\": false}"
+      ],
+      "checker": [
+        "{\"box\": 2, \"answer\": \"استخدم زر الخط العريض.\", \"risk\": [], \"confidence\": \"high\", \"unmarked_visible\": false}"
+      ]
+    },
+    "decision": {
+      "action": "point",
+      "language": "ar",
+      "reason": "agreed",
+      "target": {
+        "id": 2,
+        "name": "Bold",
+        "control_type": "Button",
+        "rect": {
+          "left": 124,
+          "top": 104,
+          "right": 140,
+          "bottom": 120
+        },
+        "enabled": true
+      },
+      "explanation": "اضغط زر الخط العريض في شريط الأدوات.",
+      "risk": {
+        "risky": false,
+        "kinds": []
+      },
+      "alternatives": [],
+      "less_sure": false,
+      "best_guess": true,
+      "rounds": [
+        {
+          "kind": "full",
+          "picks": [
+            {
+              "role": "picker",
+              "model": "replay-picker",
+              "box": 2,
+              "confidence": "high",
+              "risk": [],
+              "unmarked_visible": false,
+              "error": null,
+              "latency_ms": 100,
+              "usage": {
+                "input_tokens": 1000,
+                "output_tokens": 50
+              }
+            },
+            {
+              "role": "checker",
+              "model": "replay-checker",
+              "box": 2,
+              "confidence": "high",
+              "risk": [],
+              "unmarked_visible": false,
+              "error": null,
+              "latency_ms": 100,
+              "usage": {
+                "input_tokens": 1000,
+                "output_tokens": 50
+              }
+            }
+          ],
+          "candidates_shown": 3
+        }
+      ],
+      "latency_ms": 100,
+      "usage": {
+        "input_tokens": 2000,
+        "output_tokens": 100
+      }
+    },
+    "expect": {
+      "kind": "point",
+      "reason": "agreed",
+      "language": "ar"
+    }
+  },
+  {
+    "name": "point_risky",
+    "question": "How do I delete the font name?",
+    "replies": {
+      "picker": [
+        "{\"box\": 3, \"answer\": \"Select the font name box, then delete the text.\", \"risk\": [\"delete\"], \"confidence\": \"high\", \"unmarked_visible\": false}"
+      ],
+      "checker": [
+        "{\"box\": 3, \"answer\": \"It is the Font Name box.\", \"risk\": [], \"confidence\": \"high\", \"unmarked_visible\": false}"
+      ]
+    },
+    "decision": {
+      "action": "point",
+      "language": "en",
+      "reason": "agreed",
+      "target": {
+        "id": 3,
+        "name": "Font Name",
+        "control_type": "ComboBox",
+        "rect": {
+          "left": 144,
+          "top": 104,
+          "right": 184,
+          "bottom": 120
+        },
+        "enabled": true
+      },
+      "explanation": "Select the font name box, then delete the text.",
+      "risk": {
+        "risky": true,
+        "kinds": [
+          "delete"
+        ]
+      },
+      "alternatives": [],
+      "less_sure": false,
+      "best_guess": true,
+      "rounds": [
+        {
+          "kind": "full",
+          "picks": [
+            {
+              "role": "picker",
+              "model": "replay-picker",
+              "box": 3,
+              "confidence": "high",
+              "risk": [
+                "delete"
+              ],
+              "unmarked_visible": false,
+              "error": null,
+              "latency_ms": 100,
+              "usage": {
+                "input_tokens": 1000,
+                "output_tokens": 50
+              }
+            },
+            {
+              "role": "checker",
+              "model": "replay-checker",
+              "box": 3,
+              "confidence": "high",
+              "risk": [],
+              "unmarked_visible": false,
+              "error": null,
+              "latency_ms": 100,
+              "usage": {
+                "input_tokens": 1000,
+                "output_tokens": 50
+              }
+            }
+          ],
+          "candidates_shown": 3
+        }
+      ],
+      "latency_ms": 100,
+      "usage": {
+        "input_tokens": 2000,
+        "output_tokens": 100
+      }
+    },
+    "expect": {
+      "kind": "point",
+      "reason": "agreed",
+      "language": "en"
+    }
+  },
+  {
+    "name": "not_sure",
+    "question": "How do I make text bold?",
+    "replies": {
+      "picker": [
+        "{\"box\": 1, \"answer\": \"Sum.\", \"risk\": [], \"confidence\": \"high\", \"unmarked_visible\": false}",
+        "{\"box\": 1, \"answer\": \"Sum.\", \"risk\": [], \"confidence\": \"high\", \"unmarked_visible\": false}"
+      ],
+      "checker": [
+        "{\"box\": 2, \"answer\": \"Bold.\", \"risk\": [], \"confidence\": \"high\", \"unmarked_visible\": false}",
+        "{\"box\": 2, \"answer\": \"Bold.\", \"risk\": [], \"confidence\": \"high\", \"unmarked_visible\": false}"
+      ]
+    },
+    "decision": {
+      "action": "not_sure",
+      "language": "en",
+      "reason": "disagree",
+      "target": null,
+      "explanation": "",
+      "risk": {
+        "risky": false,
+        "kinds": []
+      },
+      "alternatives": [
+        {
+          "id": 1,
+          "name": "Sum",
+          "control_type": "Button"
+        },
+        {
+          "id": 2,
+          "name": "Bold",
+          "control_type": "Button"
+        }
+      ],
+      "less_sure": false,
+      "best_guess": true,
+      "rounds": [
+        {
+          "kind": "full",
+          "picks": [
+            {
+              "role": "picker",
+              "model": "replay-picker",
+              "box": 1,
+              "confidence": "high",
+              "risk": [],
+              "unmarked_visible": false,
+              "error": null,
+              "latency_ms": 100,
+              "usage": {
+                "input_tokens": 1000,
+                "output_tokens": 50
+              }
+            },
+            {
+              "role": "checker",
+              "model": "replay-checker",
+              "box": 2,
+              "confidence": "high",
+              "risk": [],
+              "unmarked_visible": false,
+              "error": null,
+              "latency_ms": 100,
+              "usage": {
+                "input_tokens": 1000,
+                "output_tokens": 50
+              }
+            }
+          ],
+          "candidates_shown": 3
+        },
+        {
+          "kind": "zoom",
+          "picks": [
+            {
+              "role": "picker",
+              "model": "replay-picker",
+              "box": 1,
+              "confidence": "high",
+              "risk": [],
+              "unmarked_visible": false,
+              "error": null,
+              "latency_ms": 100,
+              "usage": {
+                "input_tokens": 1000,
+                "output_tokens": 50
+              }
+            },
+            {
+              "role": "checker",
+              "model": "replay-checker",
+              "box": 2,
+              "confidence": "high",
+              "risk": [],
+              "unmarked_visible": false,
+              "error": null,
+              "latency_ms": 100,
+              "usage": {
+                "input_tokens": 1000,
+                "output_tokens": 50
+              }
+            }
+          ],
+          "candidates_shown": 3
+        }
+      ],
+      "latency_ms": 200,
+      "usage": {
+        "input_tokens": 4000,
+        "output_tokens": 200
+      }
+    },
+    "expect": {
+      "kind": "not_sure",
+      "reason": "disagree"
+    }
+  },
+  {
+    "name": "none_en",
+    "question": "How do I insert a chart?",
+    "replies": {
+      "picker": [
+        "{\"box\": null, \"answer\": \"There is no chart button in this part of the window. Use the Insert menu.\", \"risk\": [], \"confidence\": \"high\", \"unmarked_visible\": false}"
+      ],
+      "checker": [
+        "{\"box\": null, \"answer\": \"Not visible here.\", \"risk\": [], \"confidence\": \"high\", \"unmarked_visible\": false}"
+      ]
+    },
+    "decision": {
+      "action": "none",
+      "language": "en",
+      "reason": "both_none",
+      "target": null,
+      "explanation": "There is no chart button in this part of the window. Use the Insert menu.",
+      "risk": {
+        "risky": false,
+        "kinds": []
+      },
+      "alternatives": [],
+      "less_sure": false,
+      "best_guess": true,
+      "rounds": [
+        {
+          "kind": "full",
+          "picks": [
+            {
+              "role": "picker",
+              "model": "replay-picker",
+              "box": null,
+              "confidence": "high",
+              "risk": [],
+              "unmarked_visible": false,
+              "error": null,
+              "latency_ms": 100,
+              "usage": {
+                "input_tokens": 1000,
+                "output_tokens": 50
+              }
+            },
+            {
+              "role": "checker",
+              "model": "replay-checker",
+              "box": null,
+              "confidence": "high",
+              "risk": [],
+              "unmarked_visible": false,
+              "error": null,
+              "latency_ms": 100,
+              "usage": {
+                "input_tokens": 1000,
+                "output_tokens": 50
+              }
+            }
+          ],
+          "candidates_shown": 3
+        }
+      ],
+      "latency_ms": 100,
+      "usage": {
+        "input_tokens": 2000,
+        "output_tokens": 100
+      }
+    },
+    "expect": {
+      "kind": "answer",
+      "reason": "both_none"
+    }
+  },
+  {
+    "name": "no_key",
+    "question": "How do I make text bold?",
+    "replies": {
+      "picker": [
+        "!no_key"
+      ],
+      "checker": [
+        "{\"box\": 2, \"answer\": \"Bold.\", \"risk\": [], \"confidence\": \"high\", \"unmarked_visible\": false}"
+      ]
+    },
+    "decision": {
+      "action": "error",
+      "language": "en",
+      "reason": "picker_no_key",
+      "target": null,
+      "explanation": "",
+      "risk": {
+        "risky": false,
+        "kinds": []
+      },
+      "alternatives": [],
+      "less_sure": false,
+      "best_guess": true,
+      "rounds": [
+        {
+          "kind": "full",
+          "picks": [
+            {
+              "role": "picker",
+              "model": "",
+              "box": null,
+              "confidence": "low",
+              "risk": [],
+              "unmarked_visible": false,
+              "error": "no_key",
+              "latency_ms": 0,
+              "usage": {
+                "input_tokens": null,
+                "output_tokens": null
+              }
+            },
+            {
+              "role": "checker",
+              "model": "replay-checker",
+              "box": 2,
+              "confidence": "high",
+              "risk": [],
+              "unmarked_visible": false,
+              "error": null,
+              "latency_ms": 100,
+              "usage": {
+                "input_tokens": 1000,
+                "output_tokens": 50
+              }
+            }
+          ],
+          "candidates_shown": 3
+        }
+      ],
+      "latency_ms": 100,
+      "usage": {
+        "input_tokens": 1000,
+        "output_tokens": 50
+      }
+    },
+    "expect": {
+      "kind": "error",
+      "reason": "no_key"
+    }
+  },
+  {
+    "name": "checker_no_key",
+    "question": "How do I make text bold?",
+    "replies": {
+      "picker": [
+        "{\"box\": 2, \"answer\": \"Click Bold.\", \"risk\": [], \"confidence\": \"high\", \"unmarked_visible\": false}",
+        "{\"box\": 2, \"answer\": \"Click Bold.\", \"risk\": [], \"confidence\": \"high\", \"unmarked_visible\": false}"
+      ],
+      "checker": [
+        "!no_key"
+      ]
+    },
+    "decision": {
+      "action": "point",
+      "language": "en",
+      "reason": "checker_failed_confirmed",
+      "target": {
+        "id": 2,
+        "name": "Bold",
+        "control_type": "Button",
+        "rect": {
+          "left": 124,
+          "top": 104,
+          "right": 140,
+          "bottom": 120
+        },
+        "enabled": true
+      },
+      "explanation": "Click Bold.",
+      "risk": {
+        "risky": false,
+        "kinds": []
+      },
+      "alternatives": [],
+      "less_sure": false,
+      "best_guess": true,
+      "rounds": [
+        {
+          "kind": "full",
+          "picks": [
+            {
+              "role": "picker",
+              "model": "replay-picker",
+              "box": 2,
+              "confidence": "high",
+              "risk": [],
+              "unmarked_visible": false,
+              "error": null,
+              "latency_ms": 100,
+              "usage": {
+                "input_tokens": 1000,
+                "output_tokens": 50
+              }
+            },
+            {
+              "role": "checker",
+              "model": "",
+              "box": null,
+              "confidence": "low",
+              "risk": [],
+              "unmarked_visible": false,
+              "error": "no_key",
+              "latency_ms": 0,
+              "usage": {
+                "input_tokens": null,
+                "output_tokens": null
+              }
+            }
+          ],
+          "candidates_shown": 3
+        },
+        {
+          "kind": "zoom",
+          "picks": [
+            {
+              "role": "picker",
+              "model": "replay-picker",
+              "box": 2,
+              "confidence": "high",
+              "risk": [],
+              "unmarked_visible": false,
+              "error": null,
+              "latency_ms": 100,
+              "usage": {
+                "input_tokens": 1000,
+                "output_tokens": 50
+              }
+            }
+          ],
+          "candidates_shown": 3
+        }
+      ],
+      "latency_ms": 200,
+      "usage": {
+        "input_tokens": 2000,
+        "output_tokens": 100
+      }
+    },
+    "expect": {
+      "kind": "point",
+      "reason": "checker_failed_confirmed"
+    }
+  }
+]

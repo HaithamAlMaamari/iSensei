@@ -41,15 +41,27 @@ pub fn read_monitors(app: &AppHandle) -> tauri::Result<Vec<MonitorRect>> {
         .collect())
 }
 
-/// Make sure there is exactly one overlay window per monitor, each covering its monitor.
-pub fn sync_overlays(app: &AppHandle, monitors: &[MonitorRect]) -> tauri::Result<()> {
+/// Make sure there is exactly one overlay window per monitor. A window covers its
+/// monitor only once its page has loaded and said so (`ready`); until then it is one
+/// pixel. If the page fails to load (an error page, a dead dev server), nothing
+/// opaque can ever cover the user's screen.
+pub fn sync_overlays(
+    app: &AppHandle,
+    monitors: &[MonitorRect],
+    ready: &dyn Fn(&str) -> bool,
+) -> tauri::Result<()> {
     for m in monitors {
         let label = overlay_label(m.index);
         let window = match app.get_webview_window(&label) {
             Some(w) => w,
             None => build_overlay(app, &label)?,
         };
-        place(&window, m)?;
+        if ready(&label) {
+            place(&window, m)?;
+        } else {
+            window.set_position(PhysicalPosition::new(m.x, m.y))?;
+            window.set_size(PhysicalSize::new(1, 1))?;
+        }
     }
     // Close windows for monitors that went away.
     for (label, window) in app.webview_windows() {
@@ -69,6 +81,8 @@ fn build_overlay(app: &AppHandle, label: &str) -> tauri::Result<WebviewWindow> {
         .always_on_top(true)
         .skip_taskbar(true)
         .resizable(false)
+        // One pixel until the page reports it loaded (see `sync_overlays`).
+        .inner_size(1.0, 1.0)
         // Never take focus: not on creation, not when clicked (WS_EX_NOACTIVATE on Windows).
         .focusable(false)
         .focused(false)
@@ -91,7 +105,7 @@ fn place(window: &WebviewWindow, m: &MonitorRect) -> tauri::Result<()> {
 pub fn build_question_box(app: &AppHandle) -> tauri::Result<WebviewWindow> {
     WebviewWindowBuilder::new(app, QUESTION_LABEL, WebviewUrl::App("question.html".into()))
         .title("iSensei")
-        .inner_size(560.0, 168.0)
+        .inner_size(560.0, 220.0)
         .decorations(false)
         .always_on_top(true)
         .skip_taskbar(true)

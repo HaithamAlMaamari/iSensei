@@ -52,24 +52,20 @@ pub async fn hide_question_box(app: AppHandle) -> Result<(), String> {
     windows::hide_question_box(&app).map_err(err)
 }
 
-/// v0.1 spike: hide the box (focus goes back to the user's app) and fly to a fixed point,
-/// the centre of the primary monitor, showing the question. WP5 replaces this with the
-/// real loop (capture, candidates, brain, point or refuse).
+/// Called by each overlay page on load and resize. The first report is what lets the
+/// window grow to cover its monitor (WP5 safety: a page that never loads stays one pixel).
 #[tauri::command]
-pub async fn submit_question(app: AppHandle, text: String) -> Result<(), String> {
-    windows::hide_question_box(&app).map_err(err)?;
-    let monitors = super::refresh_monitors(&app).map_err(err)?;
-    let Some(primary) = monitors.iter().find(|m| m.primary).or(monitors.first()) else {
-        return Ok(());
-    };
-    let label: String = text.trim().chars().take(140).collect();
-    super::point_at(&app, primary.center(), Some(label), false).map_err(err)
-}
-
-/// Called by each overlay page on load and resize.
-#[tauri::command]
-pub fn overlay_page_report(app: AppHandle, window: WebviewWindow, report: PageReport) {
+pub async fn overlay_page_report(
+    app: AppHandle,
+    window: WebviewWindow,
+    report: PageReport,
+) -> Result<(), String> {
+    let first = super::page_report(&app, window.label()).is_none();
     super::record_page(&app, window.label(), report);
+    if first {
+        super::refresh_monitors(&app).map_err(err)?;
+    }
+    Ok(())
 }
 
 #[derive(Debug, Serialize)]

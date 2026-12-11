@@ -1,14 +1,25 @@
 import React, { useEffect, useRef, useState } from "react";
 import ReactDOM from "react-dom/client";
 import { invoke } from "@tauri-apps/api/core";
+import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
 import { initI18n, useLanguage } from "../../i18n";
 import { loadFonts } from "../../i18n/fonts";
+import {
+  describeOutcome,
+  phaseKey,
+  type Line,
+  type Outcome,
+  type Phase,
+  type ProgressEvent,
+  type View,
+} from "./outcome";
 import "./question.css";
 
 initI18n();
 loadFonts();
 
-// Typed-question box (small, focusable window). Owned by WP1; strings by WP6.
+// Typed-question box (small, focusable window). Owned by WP1; strings by WP6;
+// the ask loop (Enter → read the window → brain → point or say why not) by WP5.
 // Typed questions only in v1; voice comes later.
 
 interface TestPoint {
@@ -29,7 +40,36 @@ function QuestionWindow() {
   const [text, setText] = useState("");
   const [showTests, setShowTests] = useState(false);
   const [status, setStatus] = useState("");
+  const [busy, setBusy] = useState<Phase | null>(null);
+  const [view, setView] = useState<View | null>(null);
   const input = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const un = getCurrentWebviewWindow().listen<ProgressEvent>(
+      "isensei://ask-progress",
+      ({ payload }) => setBusy((b) => (b ? payload.phase : b)),
+    );
+    return () => {
+      un.then((f) => f());
+    };
+  }, []);
+
+  const ask = (question: string) => {
+    setView(null);
+    setStatus("");
+    setBusy("reading");
+    invoke<Outcome>("ask_question", { text: question })
+      .then((o) => {
+        if (o.kind === "cancelled") return;
+        setBusy(null);
+        if (o.kind === "point") setText("");
+        setView(describeOutcome(o, lang));
+      })
+      .catch(() => {
+        setBusy(null);
+        setView({ tone: "error", lines: [{ key: "answer.failed" }] });
+      });
+  };
 
   useEffect(() => {
     const focus = () => input.current?.focus();
@@ -42,11 +82,19 @@ function QuestionWindow() {
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Escape") {
+      if (busy) {
+        invoke("cancel_question").catch(report);
+        setBusy(null);
+      }
+      setView(null);
       invoke("hide_question_box").catch(report);
-    } else if (e.key === "Enter" && text.trim() && !e.nativeEvent.isComposing) {
-      invoke("submit_question", { text })
-        .then(() => setText(""))
-        .catch(report);
+    } else if (
+      e.key === "Enter" &&
+      !busy &&
+      text.trim() &&
+      !e.nativeEvent.isComposing
+    ) {
+      ask(text);
     }
   };
 
@@ -100,7 +148,24 @@ function QuestionWindow() {
         aria-label={t("question.placeholder")}
         onChange={(e) => setText(e.target.value)}
         onKeyDown={onKeyDown}
+        aria-busy={busy !== null}
       />
+      {busy && (
+        <div className="answer working" role="status">
+          <span className="spinner" aria-hidden="true" />
+          {t(phaseKey(busy))}
+          <span className="key">
+            <kbd dir="ltr">Esc</kbd> {t("answer.stop")}
+          </span>
+        </div>
+      )}
+      {!busy && view && (
+        <div className="answer" data-tone={view.tone} role="status">
+          {view.lines.map((line, i) => (
+            <AnswerLine key={i} line={line} />
+          ))}
+        </div>
+      )}
       <div className="row">
         <span className="grow hint">
           <Key k="Enter" action={t("question.hintAsk")} />
@@ -138,6 +203,19 @@ function QuestionWindow() {
       )}
     </main>
   );
+}
+
+/** One line of an answer: our own wording, or the model's words in their own language. */
+function AnswerLine({ line }: { line: Line }) {
+  const { t } = useLanguage();
+  if ("text" in line) {
+    return (
+      <p dir="auto" lang={line.lang ?? undefined}>
+        {line.text}
+      </p>
+    );
+  }
+  return <p>{t(line.key, line.options ?? {})}</p>;
 }
 
 /** A key name (always Latin, left-to-right) and what it does. */

@@ -33,3 +33,23 @@ body,
   inset-inline-start: 0;
   direction: ltr;
 }
+
+/* WP5: the answer bubble's lines. */
+.bubble.answer .line + .line {
+  margin-block-start: 0.2rem;
+}
+
+.bubble.answer .line.warn {
+  color: #ffd479;
+  font-weight: 600;
+}
+
+.bubble.answer .line.small {
+  font-size: 12.5px;
+  color: #b9c0d4;
+}
+
+/* Safety: a dev-server error overlay must never cover the user's screen. */
+vite-error-overlay {
+  display: none !important;
+}
