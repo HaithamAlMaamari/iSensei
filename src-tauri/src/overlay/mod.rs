@@ -2,12 +2,190 @@
 //!
 //! One transparent, click-through, non-activating window per monitor, plus a
 //! small focusable question box. The overlay only draws; it never sends input.
+//!
+//! Flow: something asks to point at a screen point (physical pixels) → [`geometry`]
+//! plans one leg per monitor crossed → each overlay window gets its legs as an event
+//! and animates the pointer (bezier, 60 fps) in `src/windows/overlay/`.
 
+pub mod commands;
+pub mod geometry;
 pub mod platform;
+pub mod windows;
 
-use tauri::App;
+use geometry::{MonitorRect, Point};
+use serde::Serialize;
+use std::sync::Mutex;
+use tauri::{App, AppHandle, Emitter, Manager};
+use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Modifiers, Shortcut, ShortcutState};
+
+/// Event sent to each overlay window with the legs it must draw.
+pub const FLIGHT_EVENT: &str = "isensei://flight";
+/// Event sent to every overlay window to hide the pointer.
+pub const HIDE_EVENT: &str = "isensei://hide";
+
+/// Placeholder hotkey for the question box: Ctrl+Shift+Space. WP5 owns the final choice.
+pub fn question_shortcut() -> Shortcut {
+    Shortcut::new(Some(Modifiers::CONTROL | Modifiers::SHIFT), Code::Space)
+}
+
+/// What one overlay window's web page reports about itself, to check DPI and size on a real PC.
+#[derive(Debug, Clone, Serialize, serde::Deserialize, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct PageReport {
+    pub inner_width: f64,
+    pub inner_height: f64,
+    pub device_pixel_ratio: f64,
+}
+
+#[derive(Default)]
+pub struct OverlayState {
+    inner: Mutex<Inner>,
+}
+
+#[derive(Default)]
+struct Inner {
+    monitors: Vec<MonitorRect>,
+    /// Where the pointer is now, or `None` when hidden.
+    pointer: Option<Point>,
+    flight_id: u64,
+    pages: std::collections::HashMap<String, PageReport>,
+}
+
+/// Payload of [`FLIGHT_EVENT`] for one overlay window.
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct FlightEvent {
+    pub id: u64,
+    /// The monitor this window covers, so the page can turn physical pixels into CSS pixels.
+    pub monitor: MonitorRect,
+    /// Legs on this monitor only; empty means the pointer is elsewhere, so hide it.
+    pub legs: Vec<geometry::FlightLeg>,
+    /// Short text shown beside the pointer when it lands.
+    pub label: Option<String>,
+    /// Test helper: also draw a crosshair at this point.
+    pub target: Option<Point>,
+}
 
 /// Called once at startup from [`crate::run`].
-pub fn setup(_app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
+pub fn setup(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
+    app.manage(OverlayState::default());
+    let handle = app.handle().clone();
+    refresh_monitors(&handle)?;
+    windows::build_question_box(&handle)?;
+
+    handle.plugin(
+        tauri_plugin_global_shortcut::Builder::new()
+            .with_handler(|app, shortcut, event| {
+                if event.state() == ShortcutState::Pressed && *shortcut == question_shortcut() {
+                    toggle_question_box(app);
+                }
+            })
+            .build(),
+    )?;
+    if let Err(e) = handle.global_shortcut().register(question_shortcut()) {
+        // Another app may own the hotkey; the box still opens at startup.
+        eprintln!("iSensei: could not register Ctrl+Shift+Space: {e}");
+    }
+
+    // v0.1 spike: open the question box at startup so there is something to try.
+    let monitors = monitors(&handle);
+    windows::show_question_box(&handle, monitors.iter().find(|m| m.primary))?;
     Ok(())
+}
+
+fn toggle_question_box(app: &AppHandle) {
+    let result = if windows::question_box_visible(app) {
+        windows::hide_question_box(app)
+    } else {
+        let monitors = monitors(app);
+        let mouse = app.cursor_position().ok().map(|p| Point::new(p.x, p.y));
+        let on = mouse.and_then(|p| geometry::monitor_for(p, &monitors));
+        windows::show_question_box(app, on)
+    };
+    if let Err(e) = result {
+        eprintln!("iSensei: question box: {e}");
+    }
+}
+
+/// Re-read the monitors and make the overlay windows match them.
+pub fn refresh_monitors(app: &AppHandle) -> tauri::Result<Vec<MonitorRect>> {
+    let monitors = windows::read_monitors(app)?;
+    windows::sync_overlays(app, &monitors)?;
+    let state = app.state::<OverlayState>();
+    let mut inner = state.inner.lock().unwrap_or_else(|e| e.into_inner());
+    inner.monitors.clone_from(&monitors);
+    Ok(monitors)
+}
+
+fn monitors(app: &AppHandle) -> Vec<MonitorRect> {
+    let state = app.state::<OverlayState>();
+    let inner = state.inner.lock().unwrap_or_else(|e| e.into_inner());
+    inner.monitors.clone()
+}
+
+/// Fly the pointer to `to` (global physical pixels). Starts from where the pointer is,
+/// or from the user's mouse when the pointer is hidden.
+pub fn point_at(
+    app: &AppHandle,
+    to: Point,
+    label: Option<String>,
+    show_target: bool,
+) -> tauri::Result<()> {
+    let monitors = refresh_monitors(app)?;
+    let mouse = app.cursor_position().ok().map(|p| Point::new(p.x, p.y));
+
+    let state = app.state::<OverlayState>();
+    let (id, legs) = {
+        let mut inner = state.inner.lock().unwrap_or_else(|e| e.into_inner());
+        let from = inner.pointer.or(mouse).unwrap_or(to);
+        let legs = geometry::plan_flight(from, to, &monitors);
+        inner.pointer = legs.last().map(|l| l.to);
+        inner.flight_id += 1;
+        (inner.flight_id, legs)
+    };
+
+    for m in &monitors {
+        let event = FlightEvent {
+            id,
+            monitor: m.clone(),
+            legs: legs
+                .iter()
+                .filter(|l| l.monitor == m.index)
+                .cloned()
+                .collect(),
+            label: label.clone(),
+            target: show_target.then_some(to),
+        };
+        app.emit_to(windows::overlay_label(m.index), FLIGHT_EVENT, event)?;
+    }
+    Ok(())
+}
+
+pub fn hide_pointer(app: &AppHandle) -> tauri::Result<()> {
+    let state = app.state::<OverlayState>();
+    state
+        .inner
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .pointer = None;
+    for label in app
+        .webview_windows()
+        .into_keys()
+        .filter(|l| windows::is_overlay_label(l))
+    {
+        app.emit_to(label, HIDE_EVENT, ())?;
+    }
+    Ok(())
+}
+
+fn record_page(app: &AppHandle, label: &str, report: PageReport) {
+    let state = app.state::<OverlayState>();
+    let mut inner = state.inner.lock().unwrap_or_else(|e| e.into_inner());
+    inner.pages.insert(label.to_owned(), report);
+}
+
+fn page_report(app: &AppHandle, label: &str) -> Option<PageReport> {
+    let state = app.state::<OverlayState>();
+    let inner = state.inner.lock().unwrap_or_else(|e| e.into_inner());
+    inner.pages.get(label).cloned()
 }
