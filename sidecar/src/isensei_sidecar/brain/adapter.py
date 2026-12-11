@@ -19,6 +19,7 @@ from isensei_sidecar.brain.config import ModelsConfig
 from isensei_sidecar.brain.providers import make_provider
 from isensei_sidecar.brain.types import AdapterError, ChatRequest, ChatResult
 from isensei_sidecar.keys import KeyStore, KeyStoreError
+from isensei_sidecar.privacy import scrub_request
 from isensei_sidecar.redact import redact
 
 log = logging.getLogger(__name__)
@@ -61,6 +62,15 @@ class Brain:
 
     async def ask(self, role_name: str, request: ChatRequest) -> ChatResult:
         role, provider_cfg = self.config.role(role_name)
+        # WP7 privacy gate: the one place every model call passes through.
+        if self.config.local_only and not provider_cfg.is_local:
+            raise AdapterError(
+                "local_only",
+                f"local-only mode is on, so '{provider_cfg.id}' (a cloud model) is not called",
+            )
+        request, hidden = scrub_request(request)
+        if hidden:
+            log.info("privacy: hid secrets in %d text part(s)", hidden)
         api_key: str | None = None
         if provider_cfg.key is not None:
             try:

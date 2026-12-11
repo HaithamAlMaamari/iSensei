@@ -2,6 +2,9 @@
 
 A plain TOML file. Unknown fields are rejected, so an API key pasted into the
 file by mistake fails loudly instead of being read from disk.
+
+``[privacy] local_only = true`` (or ``ISENSEI_LOCAL_ONLY=1``) lets only models on
+this machine be called. The environment variable can turn it on, never off.
 """
 
 from __future__ import annotations
@@ -16,13 +19,16 @@ from typing import Any, Literal
 
 from isensei_sidecar.brain.types import AdapterError
 from isensei_sidecar.keys import KeyStoreError, check_name
+from isensei_sidecar.privacy import is_local_url
 
 ProviderKind = Literal["openai", "anthropic", "gemini"]
 Effort = Literal["low", "medium", "high", "xhigh", "max"]
 
 CONFIG_ENV = "ISENSEI_MODELS_CONFIG"
+LOCAL_ONLY_ENV = "ISENSEI_LOCAL_ONLY"
 
 _PROVIDER_FIELDS = {"kind", "base_url", "key", "timeout_s"}
+_PRIVACY_FIELDS = {"local_only"}
 _ROLE_FIELDS = {"provider", "model", "max_tokens", "temperature", "effort", "timeout_s"}
 
 
@@ -36,9 +42,8 @@ class ProviderConfig:
 
     @property
     def is_local(self) -> bool:
-        return self.base_url is not None and self.base_url.startswith(
-            ("http://localhost", "http://127.0.0.1", "http://[::1]")
-        )
+        """A server on this machine. Hosts are parsed, not prefix-matched."""
+        return is_local_url(self.base_url)
 
 
 @dataclass(frozen=True)
@@ -57,6 +62,7 @@ class ModelsConfig:
     providers: dict[str, ProviderConfig]
     roles: dict[str, RoleConfig]
     source: str
+    local_only: bool = False  # only models on this machine may be called
 
     def role(self, name: str) -> tuple[RoleConfig, ProviderConfig]:
         role = self.roles.get(name)
@@ -68,6 +74,7 @@ class ModelsConfig:
         """What the app may show: no secrets here, only key names."""
         return {
             "source": self.source,
+            "local_only": self.local_only,
             "providers": {
                 p.id: {"kind": p.kind, "base_url": p.base_url, "key": p.key, "local": p.is_local}
                 for p in self.providers.values()
@@ -102,7 +109,14 @@ def _positive_float(source: str, where: str, value: Any) -> float:
 
 
 def parse_config(data: dict[str, Any], source: str) -> ModelsConfig:
-    _check_fields(source, "top level", data, {"providers", "roles"})
+    _check_fields(source, "top level", data, {"providers", "roles", "privacy"})
+    privacy = data.get("privacy") or {}
+    if not isinstance(privacy, dict):
+        raise _fail(source, "privacy must be a table")
+    _check_fields(source, "privacy", privacy, _PRIVACY_FIELDS)
+    local_only = privacy.get("local_only", False)
+    if not isinstance(local_only, bool):
+        raise _fail(source, "privacy.local_only must be true or false")
     providers: dict[str, ProviderConfig] = {}
     for pid, table in (data.get("providers") or {}).items():
         where = f"providers.{pid}"
@@ -171,7 +185,14 @@ def parse_config(data: dict[str, Any], source: str) -> ModelsConfig:
             effort=effort,
             timeout_s=role_timeout,
         )
-    return ModelsConfig(providers=providers, roles=roles, source=source)
+    return ModelsConfig(
+        providers=providers, roles=roles, source=source, local_only=local_only or env_local_only()
+    )
+
+
+def env_local_only() -> bool:
+    """``ISENSEI_LOCAL_ONLY`` set to 1/true/yes/on forces local-only mode."""
+    return os.environ.get(LOCAL_ONLY_ENV, "").strip().lower() in ("1", "true", "yes", "on")
 
 
 def default_config_path() -> Path:

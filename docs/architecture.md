@@ -14,8 +14,9 @@ How a question becomes a pointer:
 1. Hotkey opens the question box; the user types in Arabic or English.
 2. Core captures only the foreground app window, reads its UI Automation tree, runs OCR.
 3. Core builds numbered candidate boxes ("set of marks"); password fields are masked.
-4. Sidecar asks the model to answer and pick one box number, or "none".
-5. Overlay points and explains, or says it is not sure and does not point. Risky steps get a warning.
+4. Privacy gate (WP7, `docs/privacy.md`): private apps are not read; secrets are hidden in text and painted over in the image.
+5. Sidecar scrubs the text once more (and refuses cloud models in local-only mode), then asks the model to answer and pick one box number, or "none".
+6. Overlay points and explains, or says it is not sure and does not point. Risky steps get a warning.
 
 Locator order: UI Automation, then on-screen text, then vision. Answer order: recorded lesson, then docs, then model knowledge labelled as a best guess.
 
@@ -29,6 +30,7 @@ Each work package edits its own folders. Shared files take one-line additions on
 | WP2 see     | `src-tauri/src/see/`                                                                               | `Cargo.toml` (`cfg(windows)` deps), `lib.rs` command list                                  |
 | WP3 sidecar | `sidecar/`, `src-tauri/src/sidecar/`                                                               | `Cargo.toml`, `lib.rs` command list, `tauri.conf.json` `bundle.externalBin`                |
 | WP6 i18n    | `src/i18n/`                                                                                        | window components (string lookups)                                                         |
+| WP7 privacy | `src-tauri/src/privacy/`, `sidecar/src/isensei_sidecar/privacy.py`, `docs/privacy.md`              | one hook each in `see::read_window` and `Brain.ask`                                        |
 | WP8 bench   | `bench/`                                                                                           | CI workflow (new job)                                                                      |
 
 Shared: `src/lib/`, `src-tauri/src/lib.rs`, `package.json`, `.github/`. Keep changes there small and rebase often.
