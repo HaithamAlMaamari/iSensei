@@ -61,10 +61,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # Only drafts are replaced. A published release of this version stops the run.
+          # Only unpublished drafts are replaced. A published release or an existing
+          # tag for this version stops the run; neither is ever deleted.
           $all = gh api "repos/$env:GITHUB_REPOSITORY/releases?per_page=100" | ConvertFrom-Json
           $same = @($all | Where-Object { $_.tag_name -eq "v$env:VERSION" })
           if ($same | Where-Object { -not $_.draft }) { throw "v$env:VERSION is already published" }
+          # Drafts have no tag yet. An existing tag means this version was released.
+          gh api "repos/$env:GITHUB_REPOSITORY/git/ref/tags/v$env:VERSION" --silent 2>$null
+          if ($LASTEXITCODE -eq 0) { throw "Tag v$env:VERSION already exists" }
           foreach ($r in $same) {
             gh api -X DELETE "repos/$env:GITHUB_REPOSITORY/releases/$($r.id)"
             if ($LASTEXITCODE -ne 0) { throw "Could not delete draft $($r.id)" }
