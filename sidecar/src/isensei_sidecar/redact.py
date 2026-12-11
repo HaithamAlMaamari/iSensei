@@ -24,6 +24,14 @@ _PATTERNS = [
     ),
 ]
 
+# Image data (base64) is never logged: it may be a screenshot.
+_IMAGE_DATA = re.compile(r"[A-Za-z0-9+/=_\-]{200,}")
+IMAGE_MASK = "[image data]"
+
+# Model SDKs log whole request bodies (screenshots, questions) at DEBUG. Keep them
+# quiet. httpx2 only logs method, URL and status, which the key tests rely on.
+QUIET_LOGGERS = ("anthropic", "openai", "google_genai", "google.genai")
+
 _lock = threading.Lock()
 _secrets: set[str] = set()
 
@@ -70,7 +78,7 @@ class RedactingFilter(logging.Filter):
         if record.stack_info:
             message += "\n" + record.stack_info
             record.stack_info = None
-        record.msg = redact(message)
+        record.msg = _IMAGE_DATA.sub(IMAGE_MASK, redact(message))
         record.args = None
         return True
 
@@ -85,3 +93,5 @@ def setup_logging(level: int = logging.INFO) -> None:
         root.removeHandler(old)
     root.addHandler(handler)
     root.setLevel(level)
+    for name in QUIET_LOGGERS:
+        logging.getLogger(name).setLevel(max(level, logging.WARNING))

@@ -18,6 +18,7 @@ ErrorCode = Literal[
     "unavailable",  # network error, 5xx, local server not running
     "refused",  # the model declined to answer
     "bad_response",  # the provider answered with something we cannot read
+    "local_only",  # local-only mode is on and this role uses a cloud model
 ]
 
 IMAGE_TYPES = ("image/png", "image/jpeg", "image/webp")
