@@ -55,7 +55,9 @@ def build_dump(ts: TestSet, app: str, state: str, ui: str) -> dict[str, Any]:
     cols = WIDTH // CELL_W
     cands: list[dict[str, Any]] = []
 
-    def add(ctype: str, name: str, automation_id: str = "") -> None:
+    def add(
+        ctype: str, name: str, automation_id: str = "", containers: tuple[str, ...] = ()
+    ) -> None:
         i = len(cands)
         x, y = (i % cols) * CELL_W, 40 + (i // cols) * (CELL_H + 6)
         c: dict[str, Any] = {
@@ -71,12 +73,23 @@ def build_dump(ts: TestSet, app: str, state: str, ui: str) -> dict[str, Any]:
         }
         if automation_id:
             c["automation_id"] = automation_id
+        if containers:
+            c["containers"] = list(containers)
         cands.append(c)
 
     for tid in used:
         target = ts.targets[(app, tid)]
         names = target.names.get(ui) or target.names.get("en") or ("",)
-        add(_first_type(target.types), names[0].rstrip("*"), target.automation_id)
+        within = target.containers.get(ui) or target.containers.get("en") or ()
+        section = target.section.get(ui) or target.section.get("en") or ()
+        if section:  # a panel header just before it, as on the real sidebar
+            add("CheckBox", section[0].rstrip("*"))
+        add(
+            _first_type(target.types),
+            names[0].rstrip("*"),
+            target.automation_id,
+            tuple(w.rstrip("*") for w in within[:1]),
+        )
     for d in DISTRACTORS:
         add("Text", d)
     return {

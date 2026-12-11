@@ -50,7 +50,7 @@ kind = "task"
 [[items]]
 id = "paint.main.ar.008"
 q = "ارسم مستطيل"
-targets = ["shapes"]
+targets = ["shape_rect"]
 kind = "task"
 
 [[items]]

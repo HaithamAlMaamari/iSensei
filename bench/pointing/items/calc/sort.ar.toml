@@ -38,14 +38,14 @@ kind = "task"
 [[items]]
 id = "calc.sort.ar.006"
 q = "أول صف فيه عناوين، لا ترتبه"
-targets = ["so_tab_options"]
-kind = "first_step"
+targets = ["so_headers"]
+kind = "task"
 
 [[items]]
 id = "calc.sort.ar.007"
 q = "رتّب من اليسار لليمين بدل من فوق لتحت"
-targets = ["so_tab_options"]
-kind = "first_step"
+targets = ["so_left_right"]
+kind = "task"
 
 [[items]]
 id = "calc.sort.ar.008"

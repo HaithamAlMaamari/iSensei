@@ -44,8 +44,8 @@ kind = "task"
 [[items]]
 id = "calc.fc_alignment.ar.007"
 q = "أزح النص 10 نقاط"
-targets = ["fca_indent"]
-kind = "task"
+targets = ["fca_horizontal", "fca_indent"]
+kind = "first_step"
 
 [[items]]
 id = "calc.fc_alignment.ar.008"
@@ -74,8 +74,8 @@ kind = "task"
 [[items]]
 id = "calc.fc_alignment.ar.012"
 q = "فعّل الواصلة بين المقاطع"
-targets = ["fca_hyphen"]
-kind = "task"
+targets = ["fca_wrap", "fca_hyphen"]
+kind = "first_step"
 
 [[items]]
 id = "calc.fc_alignment.ar.013"

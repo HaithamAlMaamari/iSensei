@@ -1,0 +1,60 @@
+# Answer key changes
+
+Changes to targets and items after they were checked against real captures. Item
+ids never change; only what an item accepts does. Results are scored against the
+key as it is now, so older results can be re-scored with `isensei-bench report`.
+
+## 2026-12-11: review of the first scored run (LibreOffice Calc 26.8)
+
+The first run (75 questions per language) had 5 wrong points. All 5 were errors in
+the key, not in the pointing. The rest of the key was then checked against the
+captures from PR 23 for the same kinds of error.
+
+### The 5 wrong points
+
+| Item                                     | Change                                                                                                                   | Why                                                                                                                                                                                                |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `calc.sort.{en,ar}.006` headers          | `so_tab_options` -> new `so_headers` (Range contains column labels)                                                      | In 26.8 the box is on the Sort Criteria page, under Sort Options. The Options tab no longer has it.                                                                                                |
+| `calc.sort.{en,ar}.007` left to right    | `so_tab_options` -> new `so_left_right` (Left to right (sort columns))                                                   | Same move: Direction is on the Sort Criteria page in 26.8. Untranslated in the Arabic UI.                                                                                                          |
+| `calc.fc_alignment.{en,ar}.012` hyphen   | `fca_hyphen` -> `fca_wrap`, `fca_hyphen`; kind `first_step`                                                              | Hyphenation is greyed out until Wrap text automatically is on, so wrap is the right first step. The hyphenation box stays accepted because the accessibility tree reports it as enabled.           |
+| `calc.fc_borders.{en,ar}.011` shadow     | `fcb_shadow` now accepts only the two downward positions (Cast Shadow to Bottom Right / Left; الظل أسفل اليمين / اليسار) | The Arabic names accepted only "No Shadow" (بلا ظل), the opposite of the question. "A shadow under the cells" means a downward cast shadow; top positions and No Shadow are now wrong in both UIs. |
+| `calc.main.{en,ar}.102` sidebar settings | `sb_settings` also accepts the unnamed menu button in the Properties deck                                                | 26.8 gives that button no accessible name, so the item could not be scored at all.                                                                                                                 |
+
+### Same kinds of error found elsewhere
+
+| Target or item                         | Change                                                                                       | Why                                                                                                                        |
+| -------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `so_key1`, `so_key2`                   | Edit/ComboBox named Column (عمود) inside the Sort Key 1 / Sort Key 2 group                   | The old names ("Sort Key 1") belong to the group's label text, not the box.                                                |
+| `so_asc`, `so_desc`                    | Only inside Sort Key 1                                                                       | Each key has its own Ascending and Descending; "biggest first" means the first key.                                        |
+| `fcb_presets`                          | Split into `fcb_box` (Outer Border presets) and `fcb_no_borders` (No Borders, Remove border) | One target accepted both "box around" and "no borders", so pointing at No Borders for "put a box around" scored right.     |
+| `fcb_color`                            | The line colour picker (shows "Black" / "أسود") inside Line                                  | The picker is named after the current colour; the old names matched only its label.                                        |
+| `sb_close`                             | Dropped bare "Close" / "إغلاق" / "أغلق"                                                      | They matched the window's own close button, which closes Calc, not the sidebar deck.                                       |
+| `sbp_grow`, `sbp_shrink`               | Increase / Decrease (زِد / قلل) in the Character panel only                                   | 26.8 names them just Increase / Decrease; the Alignment panel has another pair for indent.                                 |
+| `sbp_more_number`                      | More Options in the Number Format panel only                                                 | Every panel has a More Options button; only this one opens number formats. The panel header itself does not open anything. |
+| `sbp_cell_border`                      | Arabic UI also accepts "Borders"                                                             | The sidebar border button is untranslated in the Arabic UI.                                                                |
+| `name_box`                             | The unnamed box in the Formula Tool Bar                                                      | 26.8 gives the Name Box no accessible name.                                                                                |
+| `calc.fc_alignment.{en,ar}.007` indent | `fca_indent` -> `fca_horizontal`, `fca_indent`; kind `first_step`                            | Indent is greyed out until a horizontal alignment is set.                                                                  |
+| `calc.main.{en,ar}.024` dotted borders | Also accepts `borders`                                                                       | Border Style is greyed out until the cells have borders.                                                                   |
+| `calc.main.{en,ar}.078` delete rows    | Also accepts new `row_menu` (Row button, Standard toolbar)                                   | The Row button holds Delete Rows; it is the shortest path.                                                                 |
+| `paint.main.{en,ar}.008` rectangle     | `shapes` -> new `shape_rect` (Rectangle in the Shapes gallery)                               | `shapes` matched Shape outline and Shape fill, which do not draw a rectangle.                                              |
+| `paint` `layers`                       | The button inside the Layers group, any name                                                 | Its accessible name comes through garbled.                                                                                 |
+| `paint` `size`                         | Also the Size slider                                                                         | The toolbar Size button is greyed out with no shape selected; the slider sets brush size.                                  |
+
+### Matcher changes
+
+- `"*"` matches any name, `""` matches only an unnamed control. Both are meant
+  for use with a container or section, never alone.
+- Text read by OCR counts only for a control with no name of its own. OCR
+  sometimes attaches a neighbour's words to a named button (Find All read as
+  Replace All).
+- New `section_en` / `section_ar`: the control must sit under that panel header,
+  for panels the accessibility tree does not group (sidebar Character, Number
+  Format).
+
+### Known limits, not changed
+
+- The input line, the Justified toolbar button and the zoom slider are not
+  exposed as candidates on these captures. Items that name them also accept
+  another route, so they still score.
+- The accessibility tree reports some greyed controls as enabled (Hyphenation,
+  Merge cells). The key does not rely on the enabled flag.

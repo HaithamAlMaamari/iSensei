@@ -1,6 +1,8 @@
 # Controls of LibreOffice Calc, by type and name in each UI language. Never coordinates.
 # Names are matched after normalising case, accelerators, shortcuts like "(Ctrl+B)",
-# trailing "...", direction marks and Arabic diacritics; "Name*" matches by prefix.
+# trailing "...", direction marks and Arabic diacritics; "Name*" matches by prefix,
+# "*" any name and "" an unnamed control (use those only with in_* or section_*).
+# section_* = the sidebar panel header the control must sit under. See ../CHANGES.md.
 # `types` lists accepted UI Automation control types ("Text" = read by OCR only).
 # Arabic names marked by `isensei-bench resolve` as MISSING after a capture must be
 # corrected from the real screen (they were written before any Arabic capture).
@@ -425,8 +427,11 @@ ar = ["شرطي", "التنسيق الشرطي*"]
 [targets.name_box]
 where = "Formula bar"
 types = ["ComboBox", "Edit"]
-en = ["Name Box"]
-ar = ["صندوق الاسم", "مربع الاسم"]
+en = ["Name Box", ""]
+ar = ["صندوق الاسم", "مربع الاسم", ""]
+in_en = ["Formula Tool Bar"]
+in_ar = ["شريط أدوات المعادلة", "Formula Tool Bar"]
+note = "26.8 leaves the Name Box unnamed; it is the unnamed box in the Formula Tool Bar"
 
 [targets.function_wizard]
 where = "Formula bar"
@@ -504,9 +509,12 @@ ar = ["دالات", "الدالات", "الدوال"]
 
 [targets.sb_settings]
 where = "Sidebar tab bar"
-types = ["Button", "TabItem", "RadioButton", "CheckBox"]
-en = ["Sidebar Settings", "More Options"]
-ar = ["إعدادات الشريط الجانبي", "خيارات أخرى"]
+types = ["Button", "TabItem", "RadioButton", "CheckBox", "MenuItem"]
+en = ["Sidebar Settings", "More Options", ""]
+ar = ["إعدادات الشريط الجانبي", "خيارات أخرى", ""]
+in_en = ["Properties"]
+in_ar = ["الخصائص", "Properties"]
+note = "26.8 leaves the settings menu button above the tab bar unnamed"
 
 [targets.sbp_strike]
 where = "Sidebar, Properties deck"
@@ -521,16 +529,22 @@ en = ["Shadow"]
 ar = ["ظل"]
 
 [targets.sbp_grow]
-where = "Sidebar, Properties deck"
+where = "Sidebar, Properties deck, Character panel"
 types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
-en = ["Increase Font Size"]
-ar = ["تكبير حجم الخط", "زيادة حجم الخط", "تكبير الخط"]
+en = ["Increase Font Size", "Increase"]
+ar = ["تكبير حجم الخط", "زيادة حجم الخط", "تكبير الخط", "زِد"]
+section_en = ["Character"]
+section_ar = ["المحرف", "Character"]
+note = "26.8 names it just Increase; the Alignment panel has another Increase (indent)"
 
 [targets.sbp_shrink]
-where = "Sidebar, Properties deck"
+where = "Sidebar, Properties deck, Character panel"
 types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
-en = ["Decrease Font Size"]
-ar = ["تصغير حجم الخط", "إنقاص حجم الخط", "تصغير الخط"]
+en = ["Decrease Font Size", "Decrease"]
+ar = ["تصغير حجم الخط", "إنقاص حجم الخط", "تصغير الخط", "قلل"]
+section_en = ["Character"]
+section_ar = ["المحرف", "Character"]
+note = "26.8 names it just Decrease; the Alignment panel has another Decrease (indent)"
 
 [targets.sbp_category]
 where = "Sidebar, Properties deck"
@@ -590,14 +604,16 @@ ar = ["خلفية الخلية*", "لون الخلفية"]
 where = "Sidebar, Properties deck"
 types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
 en = ["Cell Border*", "Borders*"]
-ar = ["حد الخلية*", "حدود الخلية*", "حدود*", "الحدود (Shift لاستبدالها)"]
+ar = ["حد الخلية*", "حدود الخلية*", "حدود*", "الحدود (Shift لاستبدالها)", "Borders*"]
 
 [targets.sbp_more_number]
-where = "Sidebar, Properties deck"
+where = "Sidebar, Properties deck, Number Format panel"
 types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
-en = ["More Options", "Number Format*"]
-ar = ["خيارات أخرى", "مزيد من الخيارات", "تنسيق الأرقام*"]
-note = "panel title button opens Format Cells, Numbers"
+en = ["More Options"]
+ar = ["خيارات أكثر", "خيارات أخرى", "مزيد من الخيارات"]
+section_en = ["Number Format"]
+section_ar = ["تنسيق الأرقام", "Number Format"]
+note = "More Options button in the Number Format panel title opens Format Cells, Numbers"
 
 [targets.fc_tab_numbers]
 where = "Format Cells dialog"
@@ -804,13 +820,6 @@ types = ["ComboBox", "Edit"]
 en = ["Text direction*"]
 ar = ["اتجاه النص*"]
 
-[targets.fcb_presets]
-where = "Format Cells, Borders tab"
-types = ["Button", "ListItem", "RadioButton"]
-en = ["No Borders", "Box", "Outer Border*", "Remove Borders", "Set Outer Border*", "Set No Borders"]
-ar = ["بلا حدود", "إزالة الحدود", "حد خارجي*", "الحد الخارجي*", "تعيين الحد الخارجي*"]
-note = "line arrangement presets"
-
 [targets.fcb_style]
 where = "Format Cells, Borders tab"
 types = ["ComboBox", "Button", "List", "MenuItem"]
@@ -818,10 +827,13 @@ en = ["Style*"]
 ar = ["النمط*", "نمط*"]
 
 [targets.fcb_color]
-where = "Format Cells, Borders tab"
-types = ["ComboBox", "Button"]
-en = ["Color*"]
-ar = ["اللون*", "لون*"]
+where = "Format Cells, Borders tab, Line"
+types = ["ComboBox", "Button", "MenuItem"]
+en = ["Color*", "Black"]
+ar = ["اللون*", "لون*", "أسود"]
+in_en = ["Line"]
+in_ar = ["الخط", "Line"]
+note = "the line colour picker shows the current colour's name (Black)"
 
 [targets.fcb_width]
 where = "Format Cells, Borders tab"
@@ -836,10 +848,11 @@ en = ["Synchronize"]
 ar = ["مزامنة", "تزامن", "زامِن"]
 
 [targets.fcb_shadow]
-where = "Format Cells, Borders tab"
+where = "Format Cells, Borders tab, Shadow Style"
 types = ["Button", "ListItem", "RadioButton"]
-en = ["Cast Shadow*", "No Shadow", "Shadow*"]
-ar = ["ظل*", "إلقاء ظل*", "بدون ظل", "بلا ظل"]
+en = ["Cast Shadow to Bottom*"]
+ar = ["الظل أسفل*", "إلقاء ظل للأسفل*"]
+note = "a shadow under the cells: only the two downward positions"
 
 [targets.fr_find]
 where = "Find & Replace dialog"
@@ -920,29 +933,36 @@ en = ["Options"]
 ar = ["خيارات", "الخيارات", "Options"]
 
 [targets.so_key1]
-where = "Sort dialog"
-types = ["ComboBox"]
-en = ["Sort Key 1*"]
-ar = ["مفتاح الفرز 1*", "مفتاح الترتيب 1*"]
+where = "Sort dialog, Sort Key 1"
+types = ["ComboBox", "Edit"]
+en = ["Column", "Sort Key 1*"]
+ar = ["عمود", "Column", "مفتاح الفرز 1*"]
+in_en = ["Sort Key 1"]
+in_ar = ["Sort Key 1", "مفتاح الفرز 1"]
 
 [targets.so_key2]
-where = "Sort dialog"
-types = ["ComboBox"]
-en = ["Sort Key 2*"]
-ar = ["مفتاح الفرز 2*", "مفتاح الترتيب 2*"]
+where = "Sort dialog, Sort Key 2"
+types = ["ComboBox", "Edit"]
+en = ["Column", "Sort Key 2*"]
+ar = ["عمود", "Column", "مفتاح الفرز 2*"]
+in_en = ["Sort Key 2"]
+in_ar = ["Sort Key 2", "مفتاح الفرز 2"]
 
 [targets.so_asc]
-where = "Sort dialog"
+where = "Sort dialog, Sort Key 1"
 types = ["RadioButton"]
 en = ["Ascending"]
 ar = ["تصاعدي", "تصاعديًا"]
-note = "first one is Sort Key 1"
+in_en = ["Sort Key 1"]
+in_ar = ["Sort Key 1", "مفتاح الفرز 1"]
 
 [targets.so_desc]
-where = "Sort dialog"
+where = "Sort dialog, Sort Key 1"
 types = ["RadioButton"]
 en = ["Descending"]
 ar = ["تنازلي", "تنازليًا"]
+in_en = ["Sort Key 1"]
+in_ar = ["Sort Key 1", "مفتاح الفرز 1"]
 
 [targets.ds_yes]
 where = "Delete sheet confirmation"
@@ -959,5 +979,40 @@ ar = ["لا"]
 [targets.sb_close]
 where = "Sidebar deck title bar"
 types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
-en = ["Close Sidebar Deck", "Close Sidebar*", "Close"]
-ar = ["إغلاق لوحة الشريط الجانبي", "إغلاق الشريط الجانبي*", "إغلاق", "أغلق", "أغلق كدس الشريط الجانبي"]
+en = ["Close Sidebar Deck", "Close Sidebar*"]
+ar = ["أغلق كدس الشريط الجانبي", "إغلاق لوحة الشريط الجانبي", "إغلاق الشريط الجانبي*"]
+note = "not bare Close: that is the window's close button"
+
+[targets.fcb_box]
+where = "Format Cells, Borders tab, Presets"
+types = ["Button", "ListItem", "RadioButton"]
+en = ["Outer Border*", "Box", "Set Outer Border*"]
+ar = ["الحد الخارجي*", "حد خارجي*", "تعيين الحد الخارجي*"]
+
+[targets.fcb_no_borders]
+where = "Format Cells, Borders tab, Presets"
+types = ["Button", "ListItem", "RadioButton", "CheckBox"]
+en = ["No Borders", "Remove Borders", "Set No Borders", "Remove border"]
+ar = ["لا حدود", "بلا حدود", "إزالة الحدود", "أزل الحد"]
+note = "the No Borders preset, or the Remove border box under it"
+
+[targets.so_headers]
+where = "Sort dialog, Sort Options"
+types = ["CheckBox"]
+en = ["Range contains column labels"]
+ar = ["يتضمن النطاق تسميات الأعمدة", "Range contains column labels"]
+note = "on the Sort Criteria page in 26.8, not the Options tab"
+
+[targets.so_left_right]
+where = "Sort dialog, Sort Options"
+types = ["RadioButton"]
+en = ["Left to right (sort columns)"]
+ar = ["Left to right (sort columns)", "من اليسار إلى اليمين*"]
+note = "on the Sort Criteria page in 26.8; untranslated in the Arabic UI"
+
+[targets.row_menu]
+where = "Standard toolbar"
+types = ["SplitButton", "Button"]
+en = ["Row"]
+ar = ["صف", "Row"]
+note = "Row menu button; Delete Rows is inside"
