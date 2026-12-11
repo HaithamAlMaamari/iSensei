@@ -18,4 +18,8 @@ impl OverlayPlatform for Backend {
     fn dpi_awareness(&self) -> &'static str {
         "unknown"
     }
+
+    fn activate_window(&self, _handle: u64) -> bool {
+        false
+    }
 }

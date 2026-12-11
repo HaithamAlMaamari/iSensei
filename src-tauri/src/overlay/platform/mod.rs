@@ -45,6 +45,11 @@ pub trait OverlayPlatform {
 
     /// This process's DPI awareness, e.g. "per-monitor-v2". All geometry assumes per-monitor-v2.
     fn dpi_awareness(&self) -> &'static str;
+
+    /// Give keyboard focus back to the user's app window (an opaque handle from `see`)
+    /// while iSensei still has focus. Moves focus only; never sends input. `false` if
+    /// the OS refused or the window is gone.
+    fn activate_window(&self, handle: u64) -> bool;
 }
 
 /// The backend for the OS this build targets.

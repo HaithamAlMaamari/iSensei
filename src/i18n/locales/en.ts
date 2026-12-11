@@ -21,6 +21,8 @@ export const en = {
     monitors_one: "{{count, n}} monitor",
     monitors_other: "{{count, n}} monitors",
     overlaysExact: "{{ok, n}} of {{total, n}} overlays fit exactly",
+    timings:
+      "Last answer {{total}} s: window {{read}} s, models {{models}} s in {{rounds}} round(s), re-check {{check}} s",
   },
   answer: {
     thinking: "Looking at your screen…",

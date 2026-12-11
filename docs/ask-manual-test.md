@@ -54,6 +54,16 @@ Each question: click into Calc first, press `Ctrl+Shift+Space`, type the questio
 | 20  | During all of the above, keep clicking and typing in Calc.                                     | The overlay never blocks a click, never takes focus, never turns opaque.                               |
 | 21  | Stop the dev server (Ctrl+C in the terminal running `npm run dev`) while the app is open.      | No window turns white or covers the screen. Restart afterwards.                                        |
 
+## D. Speed and focus
+
+| #   | Do this                                                                                         | Pass if                                                                                                  |
+| --- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| 22  | Open **Tests** in the box, ask questions 1-5 again, and copy the "Last answer" line after each. | `window` is near 0 s (the window was read while you typed). Note `models` and the number of rounds.      |
+| 23  | Right after starting the app, click into Calc and press `Ctrl+Shift+Space` once.                | The box comes to the front with the cursor in it. Nothing is typed into Calc.                            |
+| 24  | Ask a question that points, and one that does not; press Esc on the second.                     | Calc is the active window afterwards both times. The iSensei main window never jumps in front by itself. |
+
+The terminal running the app prints one `[ask]` line per question with the same timings (no question text).
+
 ## Report
 
 Per language: pointed right / pointed wrong / did not point, out of the pointing questions, and median seconds to land. Any wrong point or any safety fail (20, 21) blocks release.

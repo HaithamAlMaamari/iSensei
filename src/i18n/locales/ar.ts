@@ -30,6 +30,8 @@ export const ar = {
     monitors_many: "{{count, n}} شاشة",
     monitors_other: "{{count, n}} شاشة",
     overlaysExact: "تطابق الطبقات: {{ok, n}} من {{total, n}}",
+    timings:
+      "آخر إجابة {{total}} ث: النافذة {{read}} ث، النماذج {{models}} ث في {{rounds}} جولة، التحقق {{check}} ث",
   },
   answer: {
     thinking: "جارٍ قراءة الشاشة…",
