@@ -73,7 +73,7 @@ kind = "task"
 
 [[items]]
 id = "calc.sort.ar.012"
-q = "ساعدني في الترتيب"
+q = "افتح صفحة التعليمات الخاصة بنافذة الترتيب"
 targets = ["dlg_help"]
 kind = "task"
 
