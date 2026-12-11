@@ -1,0 +1,124 @@
+import { describe, expect, it } from "vitest";
+import { en } from "../../i18n/locales/en";
+import { ar } from "../../i18n/locales/ar";
+import {
+  ALL_KEYS,
+  describeOutcome,
+  phaseKey,
+  type Line,
+  type Outcome,
+} from "./outcome";
+
+function outcome(o: Partial<Outcome>): Outcome {
+  return {
+    kind: "point",
+    reason: "agreed",
+    language: "en",
+    explanation: "",
+    risk: [],
+    bestGuess: true,
+    lessSure: false,
+    oneModelOnly: false,
+    keyMissing: false,
+    target: null,
+    point: null,
+    alternatives: [],
+    ...o,
+  };
+}
+
+const keys = (lines: Line[] | undefined) =>
+  (lines ?? []).map((l) => ("key" in l ? l.key : `text:${l.text}`));
+
+function lookup(table: object, key: string): unknown {
+  return key
+    .split(".")
+    .reduce<unknown>((t, k) => (t as Record<string, unknown>)?.[k], table);
+}
+
+describe("question box states", () => {
+  it("every key it can show exists in English and Arabic", () => {
+    for (const k of ALL_KEYS) {
+      expect(typeof lookup(en, k), k).toBe("string");
+      expect(typeof lookup(ar, k), k).toBe("string");
+    }
+  });
+
+  it("names each working phase", () => {
+    expect(phaseKey("reading")).toBe("answer.thinking");
+    expect(phaseKey("thinking")).toBe("answer.finding");
+    expect(phaseKey("checking")).toBe("answer.checking");
+  });
+
+  it("shows nothing when the pointer flew or the question was dropped", () => {
+    expect(describeOutcome(outcome({ kind: "point" }), "en")).toBeNull();
+    expect(describeOutcome(outcome({ kind: "cancelled" }), "en")).toBeNull();
+  });
+
+  it("not sure says so and never points", () => {
+    const v = describeOutcome(
+      outcome({ kind: "not_sure", alternatives: ["Sum", "Bold"] }),
+      "en",
+    );
+    expect(v?.tone).toBe("warn");
+    expect(keys(v?.lines)).toEqual(["answer.notSure", "answer.maybeOneOf"]);
+    expect(v?.lines[1]).toEqual({
+      key: "answer.maybeOneOf",
+      options: { names: "Sum, Bold" },
+    });
+    const ar = describeOutcome(
+      outcome({ kind: "not_sure", alternatives: ["جمع", "غامق"] }),
+      "ar",
+    );
+    expect(ar?.lines[1]).toMatchObject({ options: { names: "جمع، غامق" } });
+  });
+
+  it("an answer with nothing to point at shows the model's words and the best-guess label", () => {
+    const v = describeOutcome(
+      outcome({
+        kind: "answer",
+        explanation: "Use the Insert menu.",
+        language: "en",
+      }),
+      "ar",
+    );
+    expect(v?.lines[0]).toEqual({ text: "Use the Insert menu.", lang: "en" });
+    expect(keys(v?.lines)).toContain("answer.sourceGuess");
+    const empty = describeOutcome(outcome({ kind: "answer" }), "en");
+    expect(keys(empty?.lines)[0]).toBe("answer.notFound");
+  });
+
+  it("missing keys, bad keys and other errors each have plain words", () => {
+    const err = (reason: string) =>
+      keys(describeOutcome(outcome({ kind: "error", reason }), "en")?.lines)[0];
+    expect(err("no_key")).toBe("answer.noKey");
+    expect(err("auth")).toBe("answer.badKey");
+    expect(err("timeout")).toBe("answer.timeout");
+    expect(err("sidecar")).toBe("answer.sidecarDown");
+    expect(err("local_only")).toBe("answer.localOnly");
+    expect(err("something_new")).toBe("answer.failed");
+    expect(
+      describeOutcome(outcome({ kind: "error", reason: "no_key" }), "en")?.tone,
+    ).toBe("error");
+  });
+
+  it("windows it cannot or may not read", () => {
+    const see = (reason: string) =>
+      keys(
+        describeOutcome(outcome({ kind: "cannot_see", reason }), "en")?.lines,
+      )[0];
+    expect(see("window_elevated")).toBe("answer.cantSee");
+    expect(see("window_private")).toBe("answer.privateWindow");
+    expect(see("window_no_app_window")).toBe("answer.noWindow");
+    expect(see("window_unreadable")).toBe("answer.unreadable");
+  });
+
+  it("a window that changed while thinking is refused", () => {
+    const ch = (reason: string) =>
+      keys(
+        describeOutcome(outcome({ kind: "changed", reason }), "en")?.lines,
+      )[0];
+    expect(ch("control_gone")).toBe("answer.moved");
+    expect(ch("not_in_front")).toBe("answer.notInFront");
+  });
+});

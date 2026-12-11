@@ -70,3 +70,61 @@ body {
 .key {
   white-space: nowrap;
 }
+
+/* WP5: working line and the answer when the pointer does not fly. */
+.answer {
+  max-block-size: 5.5rem;
+  overflow-y: auto;
+  font-size: 14px;
+  color: #dfe4f0;
+}
+
+.answer p {
+  margin: 0 0 0.25rem;
+}
+
+.answer p + p {
+  font-size: 12.5px;
+  color: #aab2c8;
+}
+
+.answer[data-tone="warn"] {
+  color: #ffd479;
+}
+
+.answer[data-tone="error"] {
+  color: #ff9a8f;
+}
+
+.answer.working {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #aab2c8;
+}
+
+.answer.working .key {
+  margin-inline-start: auto;
+  font-size: 12px;
+}
+
+.spinner {
+  inline-size: 12px;
+  block-size: 12px;
+  border: 2px solid #39405a;
+  border-block-start-color: #2f7bff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}

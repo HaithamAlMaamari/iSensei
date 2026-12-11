@@ -4,6 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>iSensei</title>
+    <!-- Inline so it holds even if the scripts fail to load: this window covers the
+         whole monitor, so it must stay see-through and never show an error page. -->
+    <style>
+      html,
+      body {
+        background: transparent !important;
+        pointer-events: none;
+      }
+      vite-error-overlay {
+        display: none !important;
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>

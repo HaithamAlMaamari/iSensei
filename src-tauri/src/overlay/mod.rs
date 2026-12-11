@@ -64,6 +64,26 @@ pub struct FlightEvent {
     pub label: Option<String>,
     /// Test helper: also draw a crosshair at this point.
     pub target: Option<Point>,
+    /// The answer to show beside the pointer when it lands (WP5).
+    pub note: Option<PointNote>,
+}
+
+/// What the bubble says when the pointer lands on an answer. The overlay words the
+/// fixed parts (best guess, warnings) in `language`, so they match the explanation.
+#[derive(Debug, Clone, Default, Serialize, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct PointNote {
+    /// Language of the question: `ar` or `en`.
+    pub language: String,
+    /// The model's words; empty means use the overlay's own wording.
+    pub explanation: String,
+    /// `delete`, `send`, `pay`.
+    pub risk: Vec<String>,
+    pub best_guess: bool,
+    pub less_sure: bool,
+    pub one_model_only: bool,
+    /// The control is greyed out right now.
+    pub disabled: bool,
 }
 
 /// Called once at startup from [`crate::run`].
@@ -77,6 +97,11 @@ pub fn setup(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
         tauri_plugin_global_shortcut::Builder::new()
             .with_handler(|app, shortcut, event| {
                 if event.state() == ShortcutState::Pressed && *shortcut == question_shortcut() {
+                    // WP5: remember the app the user is asking about before our box takes focus.
+                    if !windows::question_box_visible(app) {
+                        crate::ask::remember_foreground(app);
+                        hide_pointer(app).ok();
+                    }
                     toggle_question_box(app);
                 }
             })
@@ -110,10 +135,20 @@ fn toggle_question_box(app: &AppHandle) {
 /// Re-read the monitors and make the overlay windows match them.
 pub fn refresh_monitors(app: &AppHandle) -> tauri::Result<Vec<MonitorRect>> {
     let monitors = windows::read_monitors(app)?;
-    windows::sync_overlays(app, &monitors)?;
     let state = app.state::<OverlayState>();
+    let ready: Vec<String> = {
+        let inner = state.inner.lock().unwrap_or_else(|e| e.into_inner());
+        inner.pages.keys().cloned().collect()
+    };
+    windows::sync_overlays(app, &monitors, &|label| ready.iter().any(|l| l == label))?;
     let mut inner = state.inner.lock().unwrap_or_else(|e| e.into_inner());
     inner.monitors.clone_from(&monitors);
+    // A window for a monitor that went away was closed; its replacement must load again.
+    inner.pages.retain(|label, _| {
+        monitors
+            .iter()
+            .any(|m| windows::overlay_label(m.index) == *label)
+    });
     Ok(monitors)
 }
 
@@ -129,6 +164,21 @@ pub fn point_at(
     app: &AppHandle,
     to: Point,
     label: Option<String>,
+    show_target: bool,
+) -> tauri::Result<()> {
+    fly(app, to, label, None, show_target)
+}
+
+/// Fly the pointer to `to` and show an answer beside it when it lands (WP5).
+pub fn point_at_with_note(app: &AppHandle, to: Point, note: PointNote) -> tauri::Result<()> {
+    fly(app, to, None, Some(note), false)
+}
+
+fn fly(
+    app: &AppHandle,
+    to: Point,
+    label: Option<String>,
+    note: Option<PointNote>,
     show_target: bool,
 ) -> tauri::Result<()> {
     let monitors = refresh_monitors(app)?;
@@ -155,6 +205,7 @@ pub fn point_at(
                 .collect(),
             label: label.clone(),
             target: show_target.then_some(to),
+            note: note.clone(),
         };
         app.emit_to(windows::overlay_label(m.index), FLIGHT_EVENT, event)?;
     }
