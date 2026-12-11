@@ -72,6 +72,7 @@ uv run python -m isensei_sidecar keys status
 | `models.config` | none                                 | providers and roles (key names only)         |
 | `models.reload` | none                                 | re-reads the config file                     |
 | `models.ask`    | `{"roles": [...], "request": {...}}` | `{"results": {role: {"ok": true, "result"}   \| {"ok": false, "error": {"code", "message"}}}}` |
+| `point.ask`     | `{"question", "snapshot", "language"?, "settings"?}` | the pointing decision (see below) |
 | `keys.status`   | none                                 | `{key_name: bool}`                           |
 | `keys.set`      | `{"name", "value"}`                  | `{}` (value never echoed or logged)          |
 | `keys.delete`   | `{"name"}`                           | `{}`                                         |
@@ -82,6 +83,58 @@ A request is `{"system"?, "max_tokens"?, "json_schema"?, "messages": [{"role":
 up to 5 images of 15 MB each. Roles are asked concurrently; one failing role never
 hides the others. Error codes: `bad_request`, `config`, `no_key`, `auth`,
 `rate_limit`, `timeout`, `unavailable`, `refused`, `bad_response`.
+
+## Pointing (`point.ask`, WP4)
+
+`isensei_sidecar.point` decides which numbered box to point at, or none. Accuracy
+first: a wrong point is far worse than "not sure".
+
+1. Picker and checker (different model families) each pick a box on the marked
+   screenshot plus a text list of the boxes, at the same time.
+2. Same box: point. Both none: don't point.
+3. Different boxes: zoom in around them (enlarged crop, only nearby boxes drawn)
+   and ask both again. Same box now: point. Otherwise "not sure", naming the boxes.
+4. No checker (not set, or it failed): the picker alone must say `high`
+   confidence and pick the same box again on the zoomed view.
+5. No usable boxes, or a model saw the control without a box: the grounder gives a
+   raw point. It counts only if it lands on a real control (a box, or a
+   `controls` entry from UI Automation or OCR smaller than a quarter of the
+   window), and the picker and checker both confirm it on a zoomed view with only
+   that control marked. Such points carry `less_sure: true`.
+6. A picker failure is an error, never the checker's answer alone.
+
+Request: `question`; `snapshot` = `{status, window: {rect, rtl_layout},
+candidates: [WP2 Candidate JSON], controls?: [{name, control_type, rect}],
+image: {width, height, bgra: base64} | {png: base64}}`; optional `language`
+(`ar`/`en`, detected from the question otherwise) and `settings` (`picker`,
+`checker`, `grounder` role names, `null` to turn one off; `zoom`). Rects are
+physical screen pixels; the image is the window at `window.rect`.
+
+Result: `action` (`point`, `none`, `not_sure`, `cannot_see`, `error`), `target`
+(`id`, `name`, `control_type`, `rect`, `enabled`; `id` 0 for a control that had no
+mark), `explanation` (the model's words, only if in the question's language, else
+empty so the UI uses its own wording), `risk` (`{risky, kinds}` from the models and
+from delete/send/pay words in the question and target name, English and Arabic),
+`alternatives` (boxes the models picked when not sure), `less_sure`, `best_guess`
+(always true in v0.1: no lessons or docs yet), `reason`, `rounds` (each role's
+pick per round, for the test bench), `latency_ms`, `usage`.
+
+`reason` codes for the UI's wording: `agreed`, `agreed_after_zoom`, `both_none`,
+`disagree`, `single_confirmed` / `checker_failed_confirmed`, `single_none` /
+`checker_failed_none`, `..._low_confidence`, `..._not_confirmed`, `..._no_zoom`,
+`no_candidates`, `unmarked` / `no_candidates` + `_ground_confirmed`,
+`_ground_none`, `_ground_off_target`, `_ground_not_confirmed`,
+`window_<status>` (`cannot_see`), `no_picker`, `picker_<error code>`.
+
+Images stay in memory; marks are drawn in pure Python (no Pillow). Neither the
+question nor any pixels are logged.
+
+Quick offline check of the logic (the official score is the test bench's):
+
+```powershell
+uv run python -m isensei_sidecar.point.eval path\to\cases          # recorded replies
+uv run python -m isensei_sidecar.point.eval path\to\cases --live   # real models, costs cents
+```
 
 ## Live smoke test (your own keys)
 
