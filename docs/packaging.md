@@ -6,7 +6,7 @@ How the Windows installer is built and tested, and what signing will need.
 
 | File in the install folder | From                                                                    |
 | -------------------------- | ----------------------------------------------------------------------- |
-| the app (`iSensei.exe`)    | the Tauri app, release build                                            |
+| the app (`isensei.exe`)    | the Tauri app, release build                                            |
 | `isensei-sidecar.exe`      | the Python sidecar, PyInstaller one-folder build (`bundle.externalBin`) |
 | `sidecar-runtime\`         | the sidecar's Python runtime and packages (`bundle.resources`)          |
 | `uninstall.exe`            | NSIS                                                                    |
