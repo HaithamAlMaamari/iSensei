@@ -139,9 +139,13 @@ first: a wrong point is far worse than "not sure".
 
 1. Picker and checker (different model families) each pick a box on the marked
    screenshot plus a text list of the boxes, at the same time.
-2. Same box: point. Both none: don't point.
-3. Different boxes: zoom in around them (enlarged crop, only nearby boxes drawn)
-   and ask both again. Same box now: point. Otherwise "not sure", naming the boxes.
+2. Same control: point. A combo box and the text box inside it (same name, one
+   inside the other) count as one control. Both none: don't point.
+3. Different boxes: a runoff. Both models see only the proposed boxes, close up,
+   are told what was proposed, and pick again on their own. They must agree, both
+   with `high` confidence, on a box first proposed with `high` confidence (the
+   picker's medium-confidence picks were wrong about half the time on the first
+   PC run). Otherwise "not sure", naming the boxes.
 4. No checker (not set, or it failed): the picker alone must say `high`
    confidence and pick the same box again on the zoomed view.
 5. No usable boxes, or a model saw the control without a box: the grounder gives a
@@ -167,7 +171,7 @@ from delete/send/pay words in the question and target name, English and Arabic),
 (always true in v0.1: no lessons or docs yet), `reason`, `rounds` (each role's
 pick per round, for the test bench), `latency_ms`, `usage`.
 
-`reason` codes for the UI's wording: `agreed`, `agreed_after_zoom`, `both_none`,
+`reason` codes for the UI's wording: `agreed`, `agreed_same_control`, `agreed_after_runoff`, `both_none`,
 `disagree`, `single_confirmed` / `checker_failed_confirmed`, `single_none` /
 `checker_failed_none`, `..._low_confidence`, `..._not_confirmed`, `..._no_zoom`,
 `no_candidates`, `unmarked` / `no_candidates` + `_ground_confirmed`,

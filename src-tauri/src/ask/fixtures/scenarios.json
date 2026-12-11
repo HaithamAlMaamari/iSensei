@@ -325,7 +325,7 @@
           "candidates_shown": 3
         },
         {
-          "kind": "zoom",
+          "kind": "runoff",
           "picks": [
             {
               "role": "picker",
@@ -356,7 +356,7 @@
               }
             }
           ],
-          "candidates_shown": 3
+          "candidates_shown": 2
         }
       ],
       "latency_ms": 200,

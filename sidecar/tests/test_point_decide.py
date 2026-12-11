@@ -60,36 +60,125 @@ def test_both_none_does_not_point() -> None:
     assert d.explanation == "There is no chart here."
 
 
-def test_disagree_then_agree_after_zoom() -> None:
+def test_disagree_then_agree_in_the_runoff() -> None:
     d, brain = run(
         {
             "picker": [reply(7), reply(7, "Use the Bold button.")],
             "checker": [reply(8), reply(7)],
         }
     )
-    assert d.action == "point" and d.reason == "agreed_after_zoom"
+    assert d.action == "point" and d.reason == "agreed_after_runoff"
     assert d.target is not None and d.target.id == 7
-    assert [r.kind for r in d.rounds] == ["full", "zoom"]
+    assert [r.kind for r in d.rounds] == ["full", "runoff"]
     assert d.explanation == "Use the Bold button."
-    # The zoom view is enlarged and shows only the nearby boxes.
+    # The runoff shows only the two proposed boxes, close up, and says so.
+    assert d.rounds[1].candidate_ids == (7, 8)
+    assert brain.requests[1][0] == ("picker", "checker")
+    text = text_of(brain, 1)
+    assert "proposed for this question: 7 and 8" in text
+    assert '"box": 9' not in text
     zw, zh = image_of(brain, 1)
-    zoomed_ids = d.rounds[1].candidate_ids
-    assert 7 in zoomed_ids and 8 in zoomed_ids and len(zoomed_ids) < 12
-    assert "zoomed-in" in text_of(brain, 1)
-    assert zw > 0 and zh > 0
+    assert zw > 300 and zh > 300  # enlarged crop of a small region
+
+
+def test_runoff_needs_high_confidence_from_both() -> None:
+    d, _ = run(
+        {"picker": [reply(7), reply(7)], "checker": [reply(8), reply(7, confidence="medium")]}
+    )
+    assert d.action == "not_sure" and d.reason == "disagree"
+
+
+def test_runoff_cannot_settle_on_a_shaky_first_proposal() -> None:
+    # The picker proposed 7 with medium confidence; the checker then agrees to it.
+    d, _ = run(
+        {"picker": [reply(7, confidence="medium"), reply(7)], "checker": [reply(8), reply(7)]}
+    )
+    assert d.action == "not_sure" and d.reason == "disagree"
+    # The checker's confident proposal can win if the picker comes round to it.
+    d, _ = run(
+        {"picker": [reply(7, confidence="medium"), reply(8)], "checker": [reply(8), reply(8)]}
+    )
+    assert d.action == "point" and d.target is not None and d.target.id == 8
+
+
+def test_runoff_answer_outside_the_proposals_is_unusable() -> None:
+    d, _ = run({"picker": [reply(7), reply(9)], "checker": [reply(8), reply(9)]})
+    assert d.action == "not_sure"
+    assert d.rounds[1].picks[0].error == "bad_reply"
 
 
 def test_disagree_twice_says_not_sure_and_names_both() -> None:
-    d, _ = run({"picker": [reply(7), reply(7)], "checker": [reply(8), reply(9)]})
+    d, _ = run({"picker": [reply(7), reply(7)], "checker": [reply(8), reply(8)]})
     assert d.action == "not_sure" and d.target is None and d.reason == "disagree"
-    names = [a["name"] for a in d.alternatives]
-    assert names[:2] == ["Bold", "Underline"] or set(names) >= {"Bold", "Italic", "Underline"}
+    assert [a["name"] for a in d.alternatives] == ["Bold", "Italic"]
 
 
-def test_one_none_one_box_zooms_then_refuses_if_still_split() -> None:
-    d, _ = run({"picker": [reply(None), reply(None)], "checker": [reply(11), reply(11)]})
+def _with_size_edit() -> dict[str, Any]:
+    snap = snapshot()
+    combo = snap["candidates"][5]  # 6: Font Size combo box
+    r = combo["rect"]
+    edit = dict(
+        combo,
+        id=13,
+        control_type="Edit",
+        rect={
+            "left": r["left"] + 2,
+            "top": r["top"] + 2,
+            "right": r["right"] - 14,
+            "bottom": r["bottom"] - 2,
+        },
+    )
+    snap["candidates"].append(edit)
+    return snap
+
+
+def test_combo_box_and_its_edit_count_as_one_control() -> None:
+    d, brain = run(
+        {"picker": [reply(6)], "checker": [reply(13)]},
+        question="How do I make the text bigger?",
+        snap=_with_size_edit(),
+    )
+    assert d.action == "point" and d.reason == "agreed_same_control"
+    assert d.target is not None and d.target.id == 6  # the picker's mark
+    assert len(brain.requests) == 1
+
+
+def test_different_controls_with_one_name_or_a_container_are_not_merged() -> None:
+    snap = snapshot()
+    # A toolbar named like the button inside it is still not the same control.
+    snap["candidates"].append(
+        {
+            "id": 20,
+            "control_type": "ToolBar",
+            "name": "Bold",
+            "rect": {"left": 350, "top": 80, "right": 520, "bottom": 108},
+        }
+    )
+    d, _ = run({"picker": [reply(7), reply(7)], "checker": [reply(20), reply(20)]}, snap=snap)
+    assert d.action == "not_sure"
+    # Same name side by side (not nested) is not merged either.
+    snap = snapshot()
+    snap["candidates"][7]["name"] = "Bold"  # 8 sits next to 7
+    d, _ = run({"picker": [reply(7), reply(7)], "checker": [reply(8), reply(8)]}, snap=snap)
+    assert d.action == "not_sure"
+
+
+def test_one_none_one_box_goes_to_a_single_proposal_runoff() -> None:
+    d, brain = run({"picker": [reply(None), reply(None)], "checker": [reply(11), reply(11)]})
     assert d.action == "not_sure"
     assert [a["id"] for a in d.alternatives] == [11]
+    assert "Box 11 was proposed" in text_of(brain, 1)
+    d, _ = run({"picker": [reply(None), reply(11)], "checker": [reply(11), reply(11)]})
+    assert d.action == "point" and d.reason == "agreed_after_runoff"
+    d, _ = run(
+        {"picker": [reply(None), reply(11)], "checker": [reply(11, confidence="medium"), reply(11)]}
+    )
+    assert d.action == "not_sure"
+
+
+def test_zoom_off_refuses_on_disagreement_without_a_second_round() -> None:
+    d, brain = run({"picker": [reply(7)], "checker": [reply(8)]}, settings={"zoom": False})
+    assert d.action == "not_sure" and len(brain.requests) == 1
 
 
 def test_picker_failure_is_an_error_never_the_checker_alone() -> None:
