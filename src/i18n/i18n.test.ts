@@ -43,6 +43,14 @@ describe("strings", () => {
     }
   });
 
+  it("Arabic strings use Western digits only", () => {
+    for (const v of Object.values(ar)) {
+      for (const [k, s] of Object.entries(v as Record<string, string>)) {
+        expect(s, k).not.toMatch(/[\u0660-\u0669\u06F0-\u06F9]/);
+      }
+    }
+  });
+
   it("placeholders match between languages", () => {
     const vars = (s: string) =>
       [...s.matchAll(/{{\s*(\w+)/g)].map((m) => m[1]).sort();
@@ -68,21 +76,22 @@ describe("strings", () => {
 describe("i18next", () => {
   initI18n("en");
 
-  it("uses Arabic plural rules and Arabic-Indic digits", async () => {
+  it("uses Arabic plural rules and Western digits", async () => {
     await i18n.changeLanguage("ar");
     expect(i18n.t("question.monitors", { count: 0 })).toBe("لا توجد شاشات");
     expect(i18n.t("question.monitors", { count: 1 })).toBe("شاشة واحدة");
     expect(i18n.t("question.monitors", { count: 2 })).toBe("شاشتان");
-    expect(i18n.t("question.monitors", { count: 3 })).toBe("٣ شاشات");
-    expect(i18n.t("question.monitors", { count: 11 })).toBe("١١ شاشة");
+    expect(i18n.t("question.monitors", { count: 3 })).toBe("3 شاشات");
+    expect(i18n.t("question.monitors", { count: 11 })).toBe("11 شاشة");
     await i18n.changeLanguage("en");
     expect(i18n.t("question.monitors", { count: 1 })).toBe("1 monitor");
     expect(i18n.t("question.monitors", { count: 2 })).toBe("2 monitors");
   });
 
-  it("formats numbers per language", () => {
+  it("formats numbers with Western digits in both languages", () => {
+    expect(formatNumber(1234, "ar")).toBe("1,234");
     expect(formatNumber(1234, "en")).toBe("1,234");
-    expect(formatNumber(3, "ar")).toBe("٣");
+    expect(formatNumber(3, "ar")).toBe("3");
   });
 
   it("picks Arabic or English from the OS language list", () => {
