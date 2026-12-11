@@ -264,6 +264,8 @@ pub enum Status {
     NoAppWindow,
     /// Nothing readable came back (blank capture and no accessibility tree).
     Unreadable,
+    /// A private app (password manager, sign-in prompt, private browsing): not read at all.
+    Private,
 }
 
 impl Status {

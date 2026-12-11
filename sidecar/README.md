@@ -51,6 +51,28 @@ temperature = 0        # ignored by Claude, which rejects it
 # timeout_s = 60
 ```
 
+## Privacy
+
+- **Local-only mode.** Add this to `models.toml`, or set `ISENSEI_LOCAL_ONLY=1`
+  (the variable can turn it on, never off). Any role whose provider is not on
+  this machine (a loopback address or `localhost`) then fails with
+  `local_only` and no request is made. `models.config` reports `local_only`.
+
+  ```toml
+  [privacy]
+  local_only = true
+  ```
+
+- **Secrets in text.** Before every model call, the system prompt and every text
+  part are scrubbed: card numbers (Luhn), IBANs (mod-97), Emirates ID and US SSN
+  numbers, emails, API keys and tokens, and values after "password:" or "PIN:"
+  become `[hidden card number]` and so on. The Rust core already did this, and
+  painted over the pixels, before the screenshot left it; this is the second
+  line. Both use the same cases (`src-tauri/src/privacy/vectors.json`).
+- **No files.** The sidecar never writes screenshots or anything else to disk. A
+  test scans the code for file writes and runs a request with an image in empty
+  folders to check nothing appears.
+
 ## API keys
 
 Keys live in the OS keychain (Windows Credential Manager in v0.1, via `keyring`,

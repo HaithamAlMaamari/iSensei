@@ -123,6 +123,12 @@ pub fn read_window<R: WindowReader>(
         snap.status = Status::Elevated;
         return Ok(snap);
     }
+    if let Some(why) = crate::privacy::blocked_window(&window) {
+        // WP7: password managers, credential prompts, private browsing: never read.
+        snap.status = Status::Private;
+        snap.warnings.push(why.into());
+        return Ok(snap);
+    }
 
     // Capture.
     let t = Instant::now();
@@ -226,6 +232,8 @@ pub fn read_window<R: WindowReader>(
         image::mask(img, (window.rect.left, window.rect.top), &masked);
     }
     snap.image = if opts.keep_image { image } else { None };
+    // WP7: hide secret-looking text and secret fields in text and image.
+    crate::privacy::scrub_snapshot(&mut snap);
     timings.total = ms(start);
     snap.timings = timings;
     Ok(snap)

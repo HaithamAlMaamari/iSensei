@@ -3,11 +3,13 @@
 //! Each work package owns one module, so parallel work does not collide:
 //! - [`overlay`]: cursor overlay and question box windows (WP1)
 //! - [`see`]: capture one app window, read its UI Automation tree, run OCR (WP2)
+//! - [`privacy`]: hide secrets before anything leaves the machine (WP7)
 //! - [`sidecar`]: start the Python sidecar and talk to it over stdio JSON-RPC (WP3)
 //!
 //! Rule for every module: iSensei points and explains. It never clicks or types for the user.
 
 pub mod overlay;
+pub mod privacy;
 pub mod see;
 pub mod sidecar;
 

@@ -1,0 +1,476 @@
+use std::path::{Path, PathBuf};
+
+use super::*;
+use crate::see::ocr::RawLine;
+use crate::see::platform::{Captured, SeeError, Target, WalkLimits, WindowReader};
+use crate::see::types::{Image, OcrLine, OcrWord, Status, Timings, UiNode};
+use crate::see::{ReadOptions, read_window};
+
+const GREY: [u8; 4] = [128, 128, 128, 255];
+
+fn win(process: &str, title: &str) -> WindowInfo {
+    WindowInfo {
+        handle: 1,
+        process_id: 2,
+        process_name: process.into(),
+        title: title.into(),
+        class_name: "X".into(),
+        rect: Rect::from_xywh(100, 100, 400, 300),
+        scale: 1.0,
+        rtl_layout: false,
+        minimized: false,
+        elevated_above_us: Some(false),
+    }
+}
+
+fn white() -> Image {
+    Image::filled(400, 300, [255, 255, 255, 255])
+}
+
+/// Pixel at screen (x, y) for a window at (100, 100).
+fn px(img: &Image, x: i32, y: i32) -> [u8; 4] {
+    let i = ((y - 100) as usize * img.width as usize + (x - 100) as usize) * 4;
+    img.bgra[i..i + 4].try_into().unwrap()
+}
+
+fn line(words: &[(&str, Rect)]) -> OcrLine {
+    let words: Vec<OcrWord> = words
+        .iter()
+        .map(|(t, r)| OcrWord {
+            text: (*t).into(),
+            rect: *r,
+        })
+        .collect();
+    OcrLine {
+        text: words
+            .iter()
+            .map(|w| w.text.as_str())
+            .collect::<Vec<_>>()
+            .join(" "),
+        rect: words.iter().fold(Rect::default(), |a, w| a.union(&w.rect)),
+        words,
+        engine: "en-US".into(),
+        rtl: false,
+    }
+}
+
+fn cand(source: Source, control_type: &str, name: &str, rect: Rect) -> Candidate {
+    Candidate {
+        id: 0,
+        source,
+        control_type: control_type.into(),
+        name: name.into(),
+        nearby_text: Vec::new(),
+        containers: Vec::new(),
+        ocr_text: None,
+        value: None,
+        automation_id: String::new(),
+        rect,
+        enabled: true,
+        actionable: true,
+        masked: false,
+        script: "latin".into(),
+    }
+}
+
+fn snap(candidates: Vec<Candidate>, ocr_lines: Vec<OcrLine>) -> Snapshot {
+    Snapshot {
+        platform: "test",
+        status: Status::Ok,
+        window: Some(win("scalc.exe", "Budget.ods - LibreOffice Calc")),
+        image: Some(white()),
+        nodes: Vec::new(),
+        ocr_lines,
+        candidates,
+        warnings: Vec::new(),
+        ocr_languages: Vec::new(),
+        timings: Timings::default(),
+    }
+}
+
+#[test]
+fn card_number_on_screen_is_hidden_in_text_and_pixels() {
+    let words = [
+        ("Card", Rect::from_xywh(110, 200, 40, 20)),
+        ("4111", Rect::from_xywh(160, 200, 40, 20)),
+        ("1111", Rect::from_xywh(210, 200, 40, 20)),
+        ("1111", Rect::from_xywh(260, 200, 40, 20)),
+        ("1111", Rect::from_xywh(310, 200, 40, 20)),
+    ];
+    let l = line(&words);
+    let mut c = cand(Source::Ocr, "Text", &l.text, l.rect);
+    c.ocr_text = Some(l.text.clone());
+    let mut neighbour = cand(
+        Source::Uia,
+        "Button",
+        "Pay",
+        Rect::from_xywh(400, 200, 40, 20),
+    );
+    neighbour.nearby_text = vec![l.text.clone()];
+    let mut s = snap(vec![c, neighbour], vec![l]);
+    let report = scrub_snapshot(&mut s);
+
+    assert_eq!(s.ocr_lines[0].text, "Card [hidden card number]");
+    assert_eq!(s.candidates[0].name, "Card [hidden card number]");
+    assert!(s.candidates[0].masked);
+    assert_eq!(
+        s.candidates[1].nearby_text,
+        vec!["Card [hidden card number]"]
+    );
+    let img = s.image.as_ref().unwrap();
+    for x in [165, 215, 265, 345] {
+        assert_eq!(px(img, x, 210), GREY, "digit word at x={x}");
+    }
+    assert_eq!(px(img, 120, 210), [255; 4], "the label stays visible");
+    assert!(report.kinds.contains(&Kind::Card));
+    assert!(s.warnings.iter().any(|w| w.starts_with("privacy_hidden")));
+    // Nothing anywhere still holds the digits.
+    let all = format!("{:?} {:?}", s.candidates, s.ocr_lines);
+    assert!(!all.contains("4111"), "{all}");
+}
+
+#[test]
+fn secret_labelled_field_loses_value_and_pixels() {
+    let mut cvv = cand(
+        Source::Uia,
+        "Edit",
+        "CVV",
+        Rect::from_xywh(110, 110, 60, 20),
+    );
+    cvv.value = Some("123".into());
+    let mut code = cand(Source::Uia, "Edit", "", Rect::from_xywh(110, 140, 60, 20));
+    code.nearby_text = vec!["رمز التحقق".into()];
+    code.value = Some("845201".into());
+    let inner_ocr = line(&[("845201", Rect::from_xywh(112, 142, 50, 16))]);
+    let ocr_cand = cand(Source::Ocr, "Text", "845201", inner_ocr.rect);
+    let mut s = snap(vec![cvv, code, ocr_cand], vec![inner_ocr]);
+    scrub_snapshot(&mut s);
+
+    assert_eq!(
+        s.candidates.len(),
+        2,
+        "OCR text inside the field is dropped"
+    );
+    assert!(s.candidates.iter().all(|c| c.masked && c.value.is_none()));
+    assert_eq!(s.candidates[0].name, "CVV", "the label stays, to point at");
+    assert!(s.ocr_lines.is_empty());
+    let img = s.image.as_ref().unwrap();
+    assert_eq!(px(img, 120, 120), GREY);
+    assert_eq!(px(img, 120, 150), GREY);
+    let ids: Vec<u32> = s.candidates.iter().map(|c| c.id).collect();
+    assert_eq!(ids, vec![1, 2], "marks renumbered");
+}
+
+#[test]
+fn card_in_a_field_value_is_hidden_even_if_ocr_missed_it() {
+    let mut e = cand(
+        Source::Uia,
+        "Edit",
+        "Notes",
+        Rect::from_xywh(110, 110, 200, 20),
+    );
+    e.value = Some("customer card 5555555555554444".into());
+    let mut s = snap(vec![e], vec![]);
+    scrub_snapshot(&mut s);
+    assert_eq!(s.candidates[0].value, None);
+    assert_eq!(px(s.image.as_ref().unwrap(), 150, 120), GREY);
+}
+
+#[test]
+fn big_pane_with_email_keeps_its_pixels_but_not_the_text() {
+    let pane = cand(
+        Source::Uia,
+        "Pane",
+        "Inbox - sara.k@example.com",
+        Rect::from_xywh(100, 100, 400, 300),
+    );
+    let mut s = snap(vec![pane], vec![]);
+    s.window.as_mut().unwrap().title = "Inbox - sara.k@example.com - Mail".into();
+    scrub_snapshot(&mut s);
+    assert_eq!(s.candidates[0].name, "Inbox - [hidden email]");
+    assert_eq!(
+        s.window.as_ref().unwrap().title,
+        "Inbox - [hidden email] - Mail"
+    );
+    assert_eq!(px(s.image.as_ref().unwrap(), 300, 300), [255; 4]);
+}
+
+#[test]
+fn accessibility_nodes_are_scrubbed_too() {
+    let mut s = snap(vec![], vec![]);
+    s.nodes = vec![
+        UiNode {
+            control_type: "Edit".into(),
+            name: "PIN".into(),
+            value: Some("4821".into()),
+            ..Default::default()
+        },
+        UiNode {
+            control_type: "DataItem".into(),
+            name: "B2".into(),
+            value: Some("AE07 0331 2345 6789 0123 456".into()),
+            ..Default::default()
+        },
+    ];
+    scrub_snapshot(&mut s);
+    assert_eq!(s.nodes[0].value, None);
+    assert_eq!(s.nodes[1].value.as_deref(), Some("[hidden bank account]"));
+}
+
+#[test]
+fn ordinary_office_screen_is_untouched() {
+    let l = line(&[
+        ("Total", Rect::from_xywh(110, 200, 40, 20)),
+        ("1,234.50", Rect::from_xywh(160, 200, 60, 20)),
+    ]);
+    let mut b = cand(
+        Source::Uia,
+        "Button",
+        "Sum",
+        Rect::from_xywh(110, 110, 30, 30),
+    );
+    b.id = 1;
+    let mut s = snap(vec![b.clone()], vec![l.clone()]);
+    let report = scrub_snapshot(&mut s);
+    assert_eq!(report, Report::default());
+    assert_eq!(s.candidates, vec![b]);
+    assert_eq!(s.ocr_lines, vec![l]);
+    assert_eq!(s.image, Some(white()));
+    assert!(s.warnings.is_empty());
+}
+
+#[test]
+fn private_apps_and_private_browsing_are_blocked() {
+    assert_eq!(
+        blocked_window(&win("KeePassXC.exe", "Passwords.kdbx")),
+        Some("private_app")
+    );
+    assert_eq!(
+        blocked_window(&win("credentialuibroker.exe", "Windows Security")),
+        Some("private_app")
+    );
+    assert_eq!(
+        blocked_window(&win("msedge.exe", "New tab - [InPrivate] - Microsoft Edge")),
+        Some("private_browsing")
+    );
+    assert_eq!(
+        blocked_window(&win("firefox.exe", "Mozilla Firefox Private Browsing")),
+        Some("private_browsing")
+    );
+    assert_eq!(blocked_window(&win("scalc.exe", "Untitled 1")), None);
+}
+
+#[test]
+fn shared_cases_match_the_sidecar() {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("src/privacy/vectors.json");
+    let data: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+    let cases = data["cases"].as_array().unwrap();
+    assert!(cases.len() >= 30);
+    for case in cases {
+        let text = case["text"].as_str().unwrap();
+        let want = case["scrubbed"].as_str().unwrap();
+        assert_eq!(detect::scrub(text).0, want, "input: {text}");
+    }
+}
+
+// ---- The gate is wired into window reading. ----
+
+/// A fake OS: one window showing a card number in OCR. Capture can be forbidden.
+struct Fake {
+    window: WindowInfo,
+    allow_capture: bool,
+}
+
+impl WindowReader for Fake {
+    fn platform(&self) -> &'static str {
+        "fake"
+    }
+    fn find_window(&self, _t: Target) -> Result<Option<WindowInfo>, SeeError> {
+        Ok(Some(self.window.clone()))
+    }
+    fn capture(&self, _w: &WindowInfo) -> Result<Captured, SeeError> {
+        assert!(
+            self.allow_capture,
+            "a private window must never be captured"
+        );
+        let mut image = white();
+        for i in 0..2000 {
+            image.bgra[i * 4] = 0; // not blank
+        }
+        Ok(Captured {
+            image,
+            from_screen: false,
+        })
+    }
+    fn accessibility_tree(
+        &self,
+        _w: &WindowInfo,
+        _l: &WalkLimits,
+    ) -> Result<Vec<UiNode>, SeeError> {
+        assert!(self.allow_capture, "a private window must never be read");
+        let node = |t: &str, n: &str, r: Rect, d: u32, p: Option<usize>| UiNode {
+            control_type: t.into(),
+            name: n.into(),
+            rect: r,
+            enabled: true,
+            depth: d,
+            parent: p,
+            ..Default::default()
+        };
+        Ok(vec![
+            node(
+                "Window",
+                "Shop",
+                Rect::from_xywh(100, 100, 400, 300),
+                0,
+                None,
+            ),
+            node(
+                "Button",
+                "Pay",
+                Rect::from_xywh(110, 110, 40, 20),
+                1,
+                Some(0),
+            ),
+            node(
+                "Button",
+                "Cancel",
+                Rect::from_xywh(160, 110, 40, 20),
+                1,
+                Some(0),
+            ),
+        ])
+    }
+    fn ocr_languages(&self) -> Vec<String> {
+        vec!["en-US".into()]
+    }
+    fn ocr_max_dimension(&self) -> u32 {
+        10_000
+    }
+    fn ocr(&self, _img: &Image, _lang: &str) -> Result<Vec<RawLine>, SeeError> {
+        // Image pixels are 2x; screen (210 + 50k, 300) for each group.
+        let words = ["4111", "1111", "1111", "1111"]
+            .iter()
+            .enumerate()
+            .map(|(k, t)| OcrWord {
+                text: (*t).into(),
+                rect: Rect::from_xywh(220 + 100 * k as i32, 400, 80, 30),
+            })
+            .collect();
+        Ok(vec![RawLine { words }])
+    }
+}
+
+#[test]
+fn read_window_hides_card_numbers_before_returning() {
+    let fake = Fake {
+        window: win("shop.exe", "Checkout"),
+        allow_capture: true,
+    };
+    let s = read_window(&fake, Target::Handle(1), &ReadOptions::default()).unwrap();
+    assert!(s.status.can_point(), "{:?}", s.status);
+    let all = format!("{:?} {:?}", s.candidates, s.ocr_lines);
+    assert!(!all.contains("4111"), "{all}");
+    assert!(all.contains("[hidden card number]"));
+    // Image (220/2, 400/2) = screen (210, 300): painted over.
+    assert_eq!(px(s.image.as_ref().unwrap(), 215, 305), GREY);
+}
+
+#[test]
+fn read_window_never_captures_a_private_app() {
+    let fake = Fake {
+        window: win("1Password.exe", "1Password"),
+        allow_capture: false,
+    };
+    let s = read_window(&fake, Target::Handle(1), &ReadOptions::default()).unwrap();
+    assert_eq!(s.status, Status::Private);
+    assert!(!s.status.can_point());
+    assert!(s.image.is_none() && s.candidates.is_empty());
+}
+
+// ---- Screenshots never touch disk, and the core never calls the network. ----
+
+fn rust_files(dir: &Path, out: &mut Vec<PathBuf>) {
+    for entry in std::fs::read_dir(dir).unwrap() {
+        let p = entry.unwrap().path();
+        if p.is_dir() {
+            rust_files(&p, out);
+        } else if p.extension().is_some_and(|e| e == "rs") {
+            out.push(p);
+        }
+    }
+}
+
+/// Product code (everything under `src/`) must have no way to write files. The
+/// opt-in debug dumper lives in `examples/`, which is not shipped.
+#[test]
+fn product_code_never_writes_files() {
+    // Built from pieces so this file does not match itself.
+    let banned: Vec<String> = [
+        ["fs::", "write"],
+        ["File::", "create"],
+        ["Open", "Options"],
+        ["fs::", "copy"],
+        ["fs::", "rename"],
+        ["png::", "Encoder"],
+        ["Bitmap", "Encoder"],
+        ["Storage", "File"],
+        ["Create", "FileW"],
+        ["Write", "File("],
+        ["tempfile", "::"],
+        [".save", "("],
+        ["Clip", "board"],
+    ]
+    .iter()
+    .map(|p| p.concat())
+    .collect();
+    let src = Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+    let mut files = Vec::new();
+    rust_files(&src, &mut files);
+    assert!(files.len() > 10, "walked {}", src.display());
+    let mut hits = Vec::new();
+    for f in files {
+        let text = std::fs::read_to_string(&f).unwrap();
+        for (n, l) in text.lines().enumerate() {
+            let code = l.split("//").next().unwrap_or("");
+            for b in &banned {
+                if code.contains(b.as_str()) {
+                    hits.push(format!("{}:{}: {}", f.display(), n + 1, l.trim()));
+                }
+            }
+        }
+    }
+    assert!(
+        hits.is_empty(),
+        "product code must not write files or use the clipboard (screenshots stay in memory). \
+         If this is truly needed, it must be opt-in and reviewed for privacy:\n{}",
+        hits.join("\n")
+    );
+}
+
+/// Only the sidecar talks to models. The core has no HTTP client and no image encoder.
+#[test]
+fn core_has_no_network_or_image_file_crates() {
+    let toml =
+        std::fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("Cargo.toml")).unwrap();
+    let deps = toml
+        .split("[dev-dependencies]")
+        .next()
+        .unwrap()
+        .split("[profile")
+        .next()
+        .unwrap();
+    for name in [
+        "reqwest", "ureq", "hyper", "isahc", "curl", "png", "image", "jpeg", "tempfile",
+    ] {
+        let present = deps.lines().any(|l| {
+            l.trim_start().starts_with(&format!("{name} "))
+                || l.trim_start().starts_with(&format!("{name}="))
+        });
+        assert!(
+            !present,
+            "`{name}` in the core's dependencies: review privacy first"
+        );
+    }
+}
