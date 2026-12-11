@@ -1,15 +1,532 @@
 //! See one app window. Owned by WP2.
 //!
 //! Capture only the foreground app window (never the overlay, never the whole
-//! screen), read its UI Automation tree, and run Windows OCR. Results describe
-//! targets by name, type and nearby text; rectangles are for this moment only and
-//! are never stored in lessons.
+//! screen), read its UI Automation tree, and run OCR in English and Arabic. The
+//! result is a numbered candidate list the pointing step picks from. Targets are
+//! described by name, type and nearby text; rectangles are for this moment only
+//! and are never stored in lessons.
+//!
+//! Everything OS-specific is in [`platform`]. The rest is plain Rust and is
+//! tested on every OS.
 
+pub mod candidates;
+pub mod dump;
+pub mod image;
+pub mod ocr;
 pub mod platform;
+pub mod text;
+pub mod types;
+
+use std::sync::mpsc;
+use std::time::{Duration, Instant};
 
 use tauri::App;
+
+use self::platform::{SeeError, Target, WalkLimits, WindowReader};
+use self::types::{Snapshot, Status, Timings};
 
 /// Called once at startup from [`crate::run`].
 pub fn setup(_app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
+}
+
+/// How to read a window.
+#[derive(Debug, Clone)]
+pub struct ReadOptions {
+    pub walk: WalkLimits,
+    pub candidates: candidates::Options,
+    /// OCR languages to try, by prefix, in order. Missing ones give a warning.
+    pub ocr_languages: Vec<String>,
+    /// Skip OCR (faster; accessibility tree only).
+    pub skip_ocr: bool,
+    /// Keep the image in the snapshot (for the brain's numbered screenshot).
+    pub keep_image: bool,
+}
+
+impl Default for ReadOptions {
+    fn default() -> Self {
+        Self {
+            walk: WalkLimits::default(),
+            candidates: candidates::Options::default(),
+            ocr_languages: vec!["en".into(), "ar".into()],
+            skip_ocr: false,
+            keep_image: true,
+        }
+    }
+}
+
+fn ms(since: Instant) -> u64 {
+    since.elapsed().as_millis() as u64
+}
+
+fn empty(platform: &'static str, status: Status) -> Snapshot {
+    Snapshot {
+        platform,
+        status,
+        window: None,
+        image: None,
+        nodes: Vec::new(),
+        ocr_lines: Vec::new(),
+        candidates: Vec::new(),
+        warnings: Vec::new(),
+        ocr_languages: Vec::new(),
+        timings: Timings::default(),
+    }
+}
+
+/// Picks the installed tag for each wanted language prefix (`en` → `en-US`).
+pub fn pick_languages(installed: &[String], wanted: &[String]) -> (Vec<String>, Vec<String>) {
+    let mut found = Vec::new();
+    let mut missing = Vec::new();
+    for want in wanted {
+        let w = want.to_ascii_lowercase();
+        let hit = installed.iter().find(|tag| {
+            let t = tag.to_ascii_lowercase();
+            t == w || t.starts_with(&format!("{w}-"))
+        });
+        match hit {
+            Some(tag) => found.push(tag.clone()),
+            None => missing.push(want.clone()),
+        }
+    }
+    (found, missing)
+}
+
+/// Reads one window with the given backend. Blocking; run it off the UI thread
+/// (see [`read_window_blocking`] for a version with a timeout).
+pub fn read_window<R: WindowReader>(
+    reader: &R,
+    target: Target,
+    opts: &ReadOptions,
+) -> Result<Snapshot, SeeError> {
+    let start = Instant::now();
+    let platform = reader.platform();
+    let t = Instant::now();
+    let found = reader.find_window(target)?;
+    let mut timings = Timings {
+        find_window: ms(t),
+        ..Timings::default()
+    };
+    let Some(window) = found else {
+        let mut s = empty(platform, Status::NoAppWindow);
+        s.timings = timings;
+        return Ok(s);
+    };
+    let mut snap = empty(platform, Status::Ok);
+    snap.window = Some(window.clone());
+    if window.minimized {
+        snap.status = Status::Minimized;
+        return Ok(snap);
+    }
+    if window.elevated_above_us == Some(true) {
+        // The OS blocks reading it, and we must not pretend we can see it.
+        snap.status = Status::Elevated;
+        return Ok(snap);
+    }
+
+    // Capture.
+    let t = Instant::now();
+    let image = match reader.capture(&window) {
+        Ok(c) => {
+            if c.from_screen {
+                snap.warnings.push("capture_fallback_screen".into());
+            }
+            Some(c.image)
+        }
+        Err(SeeError::WindowGone) => return Err(SeeError::WindowGone),
+        Err(e) => {
+            snap.warnings.push(format!("capture_failed: {e}"));
+            None
+        }
+    };
+    timings.capture = ms(t);
+    let image_blank = image.as_ref().is_none_or(image::is_blank);
+    if image_blank && image.is_some() {
+        snap.warnings.push("capture_blank".into());
+    }
+
+    // Accessibility tree.
+    let t = Instant::now();
+    let nodes = match reader.accessibility_tree(&window, &opts.walk) {
+        Ok(n) => n,
+        Err(SeeError::WindowGone) => return Err(SeeError::WindowGone),
+        Err(e) => {
+            snap.warnings.push(format!("accessibility_failed: {e}"));
+            Vec::new()
+        }
+    };
+    timings.accessibility = ms(t);
+    if nodes.len() >= opts.walk.max_nodes {
+        snap.warnings.push("accessibility_node_cap_reached".into());
+    }
+    if nodes.len() <= 1 && window.elevated_above_us.is_none() {
+        snap.warnings.push("maybe_elevated".into());
+    }
+
+    // OCR in each language, merged.
+    let t = Instant::now();
+    let installed = reader.ocr_languages();
+    snap.ocr_languages = installed.clone();
+    if !opts.skip_ocr
+        && let Some(img) = image.as_ref().filter(|_| !image_blank)
+    {
+        let (langs, missing) = pick_languages(&installed, &opts.ocr_languages);
+        for m in missing {
+            snap.warnings.push(format!("ocr_language_missing: {m}"));
+        }
+        let max_dim = reader.ocr_max_dimension().max(1);
+        let factor = image::ocr_scale(img.width, img.height, max_dim);
+        let big = image::upscale(img, factor);
+        let mut per_engine = Vec::new();
+        for lang in langs {
+            match reader.ocr(&big, &lang) {
+                Ok(raw) => per_engine.push(ocr::finish_lines(
+                    raw,
+                    f64::from(factor),
+                    (window.rect.left, window.rect.top),
+                    &lang,
+                )),
+                Err(e) => snap.warnings.push(format!("ocr_failed {lang}: {e}")),
+            }
+        }
+        snap.ocr_lines = ocr::merge(per_engine);
+    }
+    timings.ocr = ms(t);
+
+    // Candidates.
+    let t = Instant::now();
+    let built = candidates::build(&window, &nodes, &snap.ocr_lines, &opts.candidates);
+    timings.candidates = ms(t);
+    if built.dropped_by_cap > 0 {
+        snap.warnings.push(format!(
+            "candidates_dropped_by_cap: {}",
+            built.dropped_by_cap
+        ));
+    }
+    snap.status = if nodes.len() <= 1 && image_blank {
+        Status::Unreadable
+    } else if built.thin_tree {
+        Status::TextOnly
+    } else {
+        Status::Ok
+    };
+    snap.candidates = built.candidates;
+    snap.nodes = nodes;
+    // Password fields are painted over before the image can go anywhere.
+    let masked: Vec<_> = snap
+        .candidates
+        .iter()
+        .filter(|c| c.masked)
+        .map(|c| c.rect)
+        .collect();
+    snap.ocr_lines
+        .retain(|l| !masked.iter().any(|m| l.rect.fraction_inside(m) > 0.3));
+    let mut image = image;
+    if let Some(img) = image.as_mut() {
+        image::mask(img, (window.rect.left, window.rect.top), &masked);
+    }
+    snap.image = if opts.keep_image { image } else { None };
+    timings.total = ms(start);
+    snap.timings = timings;
+    Ok(snap)
+}
+
+/// Reads one window on a fresh thread and gives up after `timeout`. A hung app
+/// can strand that one thread, never the caller.
+pub fn read_window_blocking(
+    target: Target,
+    opts: ReadOptions,
+    timeout: Duration,
+) -> Result<Snapshot, SeeError> {
+    let (tx, rx) = mpsc::channel();
+    std::thread::Builder::new()
+        .name("isensei-see".into())
+        .spawn(move || {
+            let reader = platform::backend();
+            let _ = tx.send(read_window(&reader, target, &opts));
+        })
+        .map_err(|e| SeeError::Os(format!("could not start reader thread: {e}")))?;
+    rx.recv_timeout(timeout)
+        .map_err(|_| SeeError::Os("reading the window timed out".into()))?
+}
+
+/// Debug command: reads the app window in front and returns the dump (no image).
+#[tauri::command]
+pub async fn see_snapshot() -> Result<dump::DebugDump, String> {
+    let target = Target::Foreground {
+        skip_process: std::process::id(),
+    };
+    let opts = ReadOptions {
+        keep_image: false,
+        ..ReadOptions::default()
+    };
+    tauri::async_runtime::spawn_blocking(move || {
+        read_window_blocking(target, opts, Duration::from_secs(15))
+            .map(|s| dump::DebugDump::from_snapshot(&s))
+            .map_err(|e| e.to_string())
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+#[cfg(test)]
+mod tests {
+    use super::ocr::RawLine;
+    use super::platform::Captured;
+    use super::types::{Image, OcrWord, Rect, UiNode, WindowInfo};
+    use super::*;
+
+    /// A fake OS for testing the pipeline anywhere.
+    struct Fake {
+        window: Option<WindowInfo>,
+        nodes: Vec<UiNode>,
+        image: Image,
+        langs: Vec<String>,
+    }
+
+    fn win() -> WindowInfo {
+        WindowInfo {
+            handle: 7,
+            process_id: 1,
+            process_name: "scalc.exe".into(),
+            title: "Untitled 1 - LibreOffice Calc".into(),
+            class_name: "SALFRAME".into(),
+            rect: Rect::from_xywh(100, 100, 400, 300),
+            scale: 1.0,
+            rtl_layout: false,
+            minimized: false,
+            elevated_above_us: Some(false),
+        }
+    }
+
+    fn textured() -> Image {
+        let mut img = Image::filled(400, 300, [255, 255, 255, 255]);
+        for i in 0..2000 {
+            img.bgra[i * 4] = 0;
+        }
+        img
+    }
+
+    impl WindowReader for Fake {
+        fn platform(&self) -> &'static str {
+            "fake"
+        }
+        fn find_window(&self, _t: Target) -> Result<Option<WindowInfo>, SeeError> {
+            Ok(self.window.clone())
+        }
+        fn capture(&self, _w: &WindowInfo) -> Result<Captured, SeeError> {
+            Ok(Captured {
+                image: self.image.clone(),
+                from_screen: false,
+            })
+        }
+        fn accessibility_tree(
+            &self,
+            _w: &WindowInfo,
+            _l: &WalkLimits,
+        ) -> Result<Vec<UiNode>, SeeError> {
+            Ok(self.nodes.clone())
+        }
+        fn ocr_languages(&self) -> Vec<String> {
+            self.langs.clone()
+        }
+        fn ocr_max_dimension(&self) -> u32 {
+            10_000
+        }
+        fn ocr(&self, img: &Image, lang: &str) -> Result<Vec<RawLine>, SeeError> {
+            // Image is upscaled 2x; report one word per engine at image pixels.
+            assert_eq!(img.width, 800);
+            let text = if lang.starts_with("ar") {
+                "ورقة"
+            } else {
+                "Sheet"
+            };
+            let left = if lang.starts_with("ar") { 600 } else { 20 };
+            Ok(vec![RawLine {
+                words: vec![OcrWord {
+                    text: text.into(),
+                    rect: Rect::from_xywh(left, 560, 60, 24),
+                }],
+            }])
+        }
+    }
+
+    fn nodes() -> Vec<UiNode> {
+        let mk = |t: &str, n: &str, r: Rect, d: u32, p: Option<usize>| UiNode {
+            control_type: t.into(),
+            name: n.into(),
+            rect: r,
+            enabled: true,
+            depth: d,
+            parent: p,
+            ..Default::default()
+        };
+        vec![
+            mk(
+                "Window",
+                "Calc",
+                Rect::from_xywh(100, 100, 400, 300),
+                0,
+                None,
+            ),
+            mk(
+                "Button",
+                "Sum",
+                Rect::from_xywh(110, 110, 30, 30),
+                1,
+                Some(0),
+            ),
+            mk(
+                "Button",
+                "Bold",
+                Rect::from_xywh(150, 110, 30, 30),
+                1,
+                Some(0),
+            ),
+            mk(
+                "ComboBox",
+                "Font Name",
+                Rect::from_xywh(190, 110, 100, 30),
+                1,
+                Some(0),
+            ),
+        ]
+    }
+
+    #[test]
+    fn pipeline_reads_window_with_both_ocr_languages() {
+        let fake = Fake {
+            window: Some(win()),
+            nodes: nodes(),
+            image: textured(),
+            langs: vec!["en-US".into(), "ar-SA".into()],
+        };
+        let snap = read_window(&fake, Target::Handle(7), &ReadOptions::default()).unwrap();
+        assert_eq!(snap.status, Status::Ok);
+        assert!(snap.warnings.is_empty(), "{:?}", snap.warnings);
+        let names: Vec<_> = snap.candidates.iter().map(|c| c.name.as_str()).collect();
+        assert_eq!(names, vec!["Sum", "Bold", "Font Name", "Sheet", "ورقة"]);
+        // OCR boxes map back to screen pixels: 20/2 + 100 = 110, 560/2 + 100 = 380.
+        let sheet = snap.candidates.iter().find(|c| c.name == "Sheet").unwrap();
+        assert_eq!(sheet.rect, Rect::from_xywh(110, 380, 30, 12));
+        assert!(snap.image.is_some());
+    }
+
+    #[test]
+    fn missing_arabic_ocr_is_reported() {
+        let fake = Fake {
+            window: Some(win()),
+            nodes: nodes(),
+            image: textured(),
+            langs: vec!["en-US".into()],
+        };
+        let snap = read_window(&fake, Target::Handle(7), &ReadOptions::default()).unwrap();
+        assert!(
+            snap.warnings
+                .contains(&"ocr_language_missing: ar".to_string())
+        );
+    }
+
+    #[test]
+    fn elevated_window_is_not_read() {
+        let mut w = win();
+        w.elevated_above_us = Some(true);
+        let fake = Fake {
+            window: Some(w),
+            nodes: nodes(),
+            image: textured(),
+            langs: vec![],
+        };
+        let snap = read_window(&fake, Target::Handle(7), &ReadOptions::default()).unwrap();
+        assert_eq!(snap.status, Status::Elevated);
+        assert!(!snap.status.can_point());
+        assert!(snap.candidates.is_empty() && snap.image.is_none());
+    }
+
+    #[test]
+    fn no_window_and_minimized() {
+        let fake = Fake {
+            window: None,
+            nodes: vec![],
+            image: textured(),
+            langs: vec![],
+        };
+        let s = read_window(&fake, Target::Handle(1), &ReadOptions::default()).unwrap();
+        assert_eq!(s.status, Status::NoAppWindow);
+        let mut w = win();
+        w.minimized = true;
+        let fake = Fake {
+            window: Some(w),
+            nodes: vec![],
+            image: textured(),
+            langs: vec![],
+        };
+        let s = read_window(&fake, Target::Handle(1), &ReadOptions::default()).unwrap();
+        assert_eq!(s.status, Status::Minimized);
+    }
+
+    #[test]
+    fn blank_capture_and_no_tree_is_unreadable() {
+        let fake = Fake {
+            window: Some(win()),
+            nodes: nodes()[..1].to_vec(),
+            image: Image::filled(400, 300, [0, 0, 0, 255]),
+            langs: vec!["en-US".into()],
+        };
+        let s = read_window(&fake, Target::Handle(1), &ReadOptions::default()).unwrap();
+        assert_eq!(s.status, Status::Unreadable);
+        assert!(s.warnings.contains(&"capture_blank".to_string()));
+    }
+
+    #[test]
+    fn password_pixels_and_text_are_masked() {
+        let mut n = nodes();
+        // The fake OCR reads "Sheet" at screen (110, 380); put a password box there.
+        n.push(UiNode {
+            control_type: "Edit".into(),
+            name: "Password".into(),
+            rect: Rect::from_xywh(105, 375, 60, 25),
+            enabled: true,
+            is_password: true,
+            depth: 1,
+            parent: Some(0),
+            ..Default::default()
+        });
+        let fake = Fake {
+            window: Some(win()),
+            nodes: n,
+            image: textured(),
+            langs: vec!["en-US".into()],
+        };
+        let s = read_window(&fake, Target::Handle(7), &ReadOptions::default()).unwrap();
+        assert!(s.ocr_lines.iter().all(|l| l.text != "Sheet"));
+        assert!(s.candidates.iter().all(|c| c.name != "Sheet"));
+        let img = s.image.unwrap();
+        // Screen (110, 380) is image (10, 280).
+        let i = (280 * img.width as usize + 10) * 4;
+        assert_eq!(&img.bgra[i..i + 4], &[128, 128, 128, 255]);
+    }
+
+    #[test]
+    fn picks_installed_language_tags() {
+        let installed = vec![
+            "en-US".to_string(),
+            "ar-SA".to_string(),
+            "fr-FR".to_string(),
+        ];
+        let (found, missing) = pick_languages(&installed, &["ar".into(), "en".into(), "de".into()]);
+        assert_eq!(found, vec!["ar-SA", "en-US"]);
+        assert_eq!(missing, vec!["de"]);
+    }
+
+    #[cfg(not(windows))]
+    #[test]
+    fn unsupported_os_says_so() {
+        let r = read_window_blocking(
+            Target::Foreground { skip_process: 0 },
+            ReadOptions::default(),
+            Duration::from_secs(5),
+        );
+        assert_eq!(r.unwrap_err(), SeeError::NotSupported);
+    }
 }

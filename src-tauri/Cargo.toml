@@ -26,6 +26,31 @@ tauri-plugin-global-shortcut = "2"
 # used only inside `see/platform/` and `overlay/platform/`. See docs/architecture.md.
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_UI_HiDpi", "Win32_UI_WindowsAndMessaging"] }
+# WP2 see: same `windows` version Tauri already pulls in, so nothing is built twice.
+windows = { version = "0.62", features = [
+    "Foundation",
+    "Foundation_Collections",
+    "Globalization",
+    "Graphics_Imaging",
+    "Media_Ocr",
+    "Storage_Streams",
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_Storage_Xps",
+    "Win32_System_Com",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Threading",
+    "Win32_System_Variant",
+    "Win32_UI_Accessibility",
+    "Win32_UI_HiDpi",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+# WP2 see: the `see_dump` debug example writes an opt-in PNG of public demo apps.
+png = "0.18"
 
 [profile.release]
 codegen-units = 1
