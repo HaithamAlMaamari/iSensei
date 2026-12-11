@@ -39,6 +39,10 @@ Installs silently (`/S`), checks the files and the Installed apps entry, smoke-t
 
 A clean-install check on a fresh Windows 11 (VM or Windows Sandbox) is still done by hand before a release: see the steps in the WP9 pull request.
 
+## Release
+
+Write the notes in `docs/releases/v<version>.md`, make sure `tauri.conf.json` has that version, then run the **Release** workflow (Actions > Release > Run workflow, version e.g. `0.1.0`). It builds and tests the installer like CI does and creates a draft release `v<version>` with the installer and a `.sha256` file attached. Check the draft, then publish it by hand; publishing creates the tag.
+
 ## Signing (deferred)
 
 v0.1 builds are unsigned. Before binaries are published:
