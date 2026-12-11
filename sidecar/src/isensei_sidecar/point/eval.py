@@ -8,6 +8,7 @@ One JSON file per case:
      "snapshot": {"status": "ok", "window": {"rect": {...}}, "candidates": [...],
                   "image": {"png_file": "calc-bold-en.png"}},
      "expected": {"name": "Bold", "control_type": "Button"} | {"id": 7} | null,
+     "expected_any": [ ...more acceptable controls, optional... ],
      "replies": {"picker": ["{...}", ...], "checker": [...]}}
 
 ``expected: null`` means the right answer is not on screen, so any point is wrong.
@@ -41,12 +42,23 @@ def _norm(text: str) -> str:
     return " ".join(text.replace("&", "").replace("…", "").split()).casefold()
 
 
-def outcome(decision: Decision, expected: dict[str, Any] | None) -> str:
-    """right, wrong or refused."""
+def outcome(
+    decision: Decision, expected: dict[str, Any] | None, expected_any: list[Any] | None = None
+) -> str:
+    """right, wrong or refused. ``expected_any`` lists every acceptable control."""
+    accepted = [e for e in (expected_any or []) if isinstance(e, dict)]
+    if expected is not None and expected not in accepted:
+        accepted.insert(0, expected)
     if decision.action != "point" or decision.target is None:
-        return "right" if expected is None else "refused"
-    if expected is None:
+        return "right" if not accepted else "refused"
+    if not accepted:
         return "wrong"
+    results = [_match(decision, e) for e in accepted]
+    return "right" if "right" in results else "wrong"
+
+
+def _match(decision: Decision, expected: dict[str, Any]) -> str:
+    assert decision.target is not None  # noqa: S101 - caller checks
     t = decision.target
     if "id" in expected:
         return "right" if t.id == expected["id"] else "wrong"
@@ -78,7 +90,7 @@ async def run(cases: list[dict[str, Any]], live: Asker | None, settings: dict[st
         )
         brain: Asker = live if live is not None else ReplayBrain(case.get("replies", {}))
         d = await decide(brain, req)
-        result = outcome(d, case.get("expected"))
+        result = outcome(d, case.get("expected"), case.get("expected_any"))
         lang = case.get("language") or d.language
         tally[lang][result] += 1
         tally[lang]["n"] += 1
