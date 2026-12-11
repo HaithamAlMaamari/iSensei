@@ -58,3 +58,23 @@ captures from PR 23 for the same kinds of error.
   another route, so they still score.
 - The accessibility tree reports some greyed controls as enabled (Hyphenation,
   Merge cells). The key does not rely on the enabled flag.
+
+## 2026-12-11: questions with two right readings
+
+The Arabic rerun pointed at New for "كيف أفتح جدول بيانات ثاني؟". In everyday Gulf
+Arabic "افتح ... ثاني" often means start a new one, so the question had two right
+answers. Rather than accept both, these questions were reworded so each has one
+right answer. Ids stay; results recorded with the old wording are scored with the
+key they were recorded with.
+
+| Item                     | Old question                                    | New question                                                                | Why                                   |
+| ------------------------ | ----------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------- |
+| `calc.main.ar.034`       | كيف أفتح جدول بيانات ثاني؟                      | كيف أفتح ملف جدول بيانات محفوظ عندي من قبل؟                                 | Open an existing file, or create one  |
+| `calc.main.en.034`       | How do I open another spreadsheet?              | How do I open a spreadsheet I saved earlier?                                | Same ambiguity in English             |
+| `calc.main.ar.007`       | الكتابة صغيرة جدًا، كيف أكبّرها؟                  | حجم الخط في هذه الخلايا صغير، كيف أكبّره؟                                    | Font size, or zoom the view           |
+| `calc.main.en.007`       | The text is too small, how do I make it bigger? | The font in these cells is too small, how do I make it bigger?              | Same                                  |
+| `calc.main.ar.070`       | كبّر العرض، كل شي صغير                           | كبّر الزوم، كل شي يبان صغير على الشاشة                                       | العرض also means width (column width) |
+| `paint.main.{en,ar}.012` | Make the image smaller / صغّر الصورة             | Make the picture itself smaller, not just the view / صغّر أبعاد الصورة نفسها | Resize the image, or zoom out         |
+
+Checked all other Arabic questions for the same kind of double reading (open vs
+new, view vs content, width vs view); none found.

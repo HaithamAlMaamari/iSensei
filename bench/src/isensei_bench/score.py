@@ -44,9 +44,12 @@ def _screen_of(ts: TestSet, rec: dict[str, Any]) -> Screen | None:
 
 def targets_of(ts: TestSet, rec: dict[str, Any]) -> tuple[str, ...]:
     """The item's accepted targets as the key has them now, so a corrected key
-    re-scores old results; the ones stored with the result if the item is gone."""
+    re-scores old results; the ones stored with the result if the item is gone or
+    its question was reworded since (the old answer was to a different question)."""
     it = ts.item(str(rec.get("item", "")))
-    return it.targets if it is not None else tuple(rec["targets"])
+    if it is None or it.question != rec.get("question", it.question):
+        return tuple(rec["targets"])
+    return it.targets
 
 
 def picked_is_target(

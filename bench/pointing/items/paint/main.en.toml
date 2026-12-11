@@ -73,7 +73,7 @@ kind = "task"
 
 [[items]]
 id = "paint.main.en.012"
-q = "Make the image smaller"
+q = "Make the picture itself smaller, not just the view"
 targets = ["resize"]
 kind = "task"
 
