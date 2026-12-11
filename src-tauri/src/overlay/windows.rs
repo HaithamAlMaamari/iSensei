@@ -133,9 +133,19 @@ pub fn show_question_box(app: &AppHandle, on: Option<&MonitorRect>) -> tauri::Re
 
 pub fn hide_question_box(app: &AppHandle) -> tauri::Result<()> {
     if let Some(window) = app.get_webview_window(QUESTION_LABEL) {
+        if window.is_focused().unwrap_or(false) {
+            // WP5: focus goes back to the user's app, not to iSensei's main window.
+            crate::ask::give_back_focus(app);
+        }
         window.hide()?;
     }
     Ok(())
+}
+
+/// The question box is shown and has keyboard focus.
+pub fn question_box_focused(app: &AppHandle) -> bool {
+    app.get_webview_window(QUESTION_LABEL)
+        .is_some_and(|w| w.is_visible().unwrap_or(false) && w.is_focused().unwrap_or(false))
 }
 
 pub fn question_box_visible(app: &AppHandle) -> bool {

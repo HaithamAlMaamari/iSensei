@@ -7,6 +7,7 @@ import { loadFonts } from "../../i18n/fonts";
 import {
   describeOutcome,
   phaseKey,
+  seconds,
   type Line,
   type Outcome,
   type Phase,
@@ -42,6 +43,7 @@ function QuestionWindow() {
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState<Phase | null>(null);
   const [view, setView] = useState<View | null>(null);
+  const [last, setLast] = useState<Outcome["timings"]>(undefined);
   const input = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -62,6 +64,7 @@ function QuestionWindow() {
       .then((o) => {
         if (o.kind === "cancelled") return;
         setBusy(null);
+        setLast(o.timings);
         if (o.kind === "point") setText("");
         setView(describeOutcome(o, lang));
       })
@@ -82,10 +85,9 @@ function QuestionWindow() {
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Escape") {
-      if (busy) {
-        invoke("cancel_question").catch(report);
-        setBusy(null);
-      }
+      // Also drops the window read that started when the box opened.
+      invoke("cancel_question").catch(report);
+      setBusy(null);
       setView(null);
       invoke("hide_question_box").catch(report);
     } else if (
@@ -194,6 +196,17 @@ function QuestionWindow() {
           <button type="button" onClick={() => diagnostics().catch(report)}>
             {t("question.diagnostics")}
           </button>
+        </div>
+      )}
+      {showTests && last && (
+        <div className="row">
+          {t("question.timings", {
+            total: seconds(last.total),
+            read: seconds(last.read),
+            models: seconds(last.models),
+            rounds: last.rounds,
+            check: seconds(last.recheck),
+          })}
         </div>
       )}
       {status && (

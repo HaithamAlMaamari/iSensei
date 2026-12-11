@@ -26,6 +26,21 @@ export interface Outcome {
   target: { name: string; controlType: string; enabled: boolean } | null;
   point: { x: number; y: number } | null;
   alternatives: string[];
+  /** Milliseconds per step. Mirrors Rust `AskTimings`. */
+  timings?: {
+    read: number;
+    prefetched: boolean;
+    brain: number;
+    models: number;
+    rounds: number;
+    recheck: number;
+    total: number;
+  };
+}
+
+/** Seconds with one decimal, for the timings line in Tests. */
+export function seconds(ms: number): string {
+  return (Math.round(ms / 100) / 10).toFixed(1);
 }
 
 export interface ProgressEvent {

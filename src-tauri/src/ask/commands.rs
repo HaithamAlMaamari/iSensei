@@ -6,15 +6,12 @@ use serde_json::Value;
 use tauri::{AppHandle, Emitter, Manager};
 
 use super::flow::{self, Brain, Eyes, Kind, Outcome, Phase, Question};
-use super::{AskState, PROGRESS_EVENT, ProgressEvent, other_app_in_front};
+use super::{AskState, PROGRESS_EVENT, ProgressEvent, READ_TIMEOUT, other_app_in_front};
 use crate::overlay::{self, PointNote, geometry::Point, windows::QUESTION_LABEL};
 use crate::see::platform::{SeeError, Target};
 use crate::see::types::Snapshot;
 use crate::see::{ReadOptions, read_window_blocking};
 use crate::sidecar::{ASK_TIMEOUT, SidecarError, SidecarState};
-
-/// Longest a window read may take before we say we can't see it.
-const READ_TIMEOUT: Duration = Duration::from_secs(15);
 
 struct OsEyes;
 
@@ -45,21 +42,46 @@ impl Brain for SidecarBrain<'_> {
 pub async fn ask_question(app: AppHandle, text: String) -> Result<Outcome, String> {
     let state = app.state::<AskState>();
     let id = state.begin();
-    let q = Question {
-        text,
-        target: state.target(),
-    };
+    let target = state.target();
+    let prefetch = state.take_prefetch(target);
     overlay::hide_pointer(&app).ok();
 
     let worker = app.clone();
     let outcome = tauri::async_runtime::spawn_blocking(move || {
+        // The window read started when the hotkey opened the box; wait for it here.
+        let waited = std::time::Instant::now();
+        let prefetched = prefetch
+            .and_then(|rx| rx.recv_timeout(READ_TIMEOUT).ok())
+            .and_then(Result::ok);
+        let q = Question {
+            text,
+            target,
+            prefetched,
+        };
         let sidecar = worker.state::<SidecarState>();
         let mut progress = |phase: Phase| {
             if worker.state::<AskState>().is_current(id) {
                 let _ = worker.emit_to(QUESTION_LABEL, PROGRESS_EVENT, ProgressEvent { id, phase });
             }
         };
-        flow::run(&OsEyes, &SidecarBrain(&sidecar), &q, &mut progress)
+        let wait = u64::try_from(waited.elapsed().as_millis()).unwrap_or(0);
+        let mut out = flow::run(&OsEyes, &SidecarBrain(&sidecar), &q, &mut progress);
+        out.timings.read += wait;
+        out.timings.total += wait;
+        let t = &out.timings;
+        // Timings only: never the question, the answer or any pixels.
+        eprintln!(
+            "[ask] {:?} in {} ms: read {} ms{}, brain {} ms (models {} ms, {} round(s)), recheck {} ms",
+            out.kind,
+            t.total,
+            t.read,
+            if t.prefetched { " (read while typing)" } else { "" },
+            t.brain,
+            t.models,
+            t.rounds,
+            t.recheck,
+        );
+        out
     })
     .await
     .unwrap_or_else(|_| Outcome::new(Kind::Error, "failed"));

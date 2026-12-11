@@ -182,6 +182,7 @@ fn question(text: &str) -> Question {
     Question {
         text: text.into(),
         target: Target::Handle(7),
+        prefetched: None,
     }
 }
 
@@ -485,4 +486,26 @@ fn private_window_is_refused_before_any_model_call() {
         (Kind::CannotSee, "window_private")
     );
     assert!(brain.seen.borrow().is_none());
+}
+
+#[test]
+fn a_window_read_while_typing_is_used_instead_of_a_new_read() {
+    let os = FakeOs {
+        window: Some(window()),
+        nodes: nodes(),
+    };
+    let pre = read_window(&os, Target::Handle(7), &ReadOptions::default()).unwrap();
+    // Only the recheck may read now.
+    let eyes = FakeEyes {
+        reads: RefCell::new(VecDeque::from([os])),
+        foreground: Some(7),
+    };
+    let brain = Replay::ok(scenario("point_en")["decision"].clone());
+    let mut q = question("How do I make text bold?");
+    q.prefetched = Some(pre);
+    let out = flow::run(&eyes, &brain, &q, &mut |_| {});
+    assert_eq!(out.kind, Kind::Point);
+    assert!(out.timings.prefetched);
+    assert_eq!(out.timings.rounds, 1);
+    assert!(eyes.reads.borrow().is_empty());
 }
