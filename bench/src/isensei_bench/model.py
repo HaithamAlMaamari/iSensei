@@ -41,6 +41,8 @@ class Target:
     names: dict[str, tuple[str, ...]]  # UI language -> accepted names ("Sort*" = prefix)
     containers: dict[str, tuple[str, ...]] = field(default_factory=dict)  # optional filter
     automation_id: str = ""  # language-neutral id; matched first, names are the fallback
+    # UI language -> names of the panel header it must sit under (see match.in_section)
+    section: dict[str, tuple[str, ...]] = field(default_factory=dict)
     where: str = ""  # human hint: "Formatting toolbar"
     note: str = ""
 

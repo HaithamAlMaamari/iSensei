@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import asyncio
 import datetime as dt
-import hashlib
 import json
 import subprocess
 from collections.abc import Callable, Iterable
@@ -17,8 +16,8 @@ from pathlib import Path
 from typing import Any
 
 from isensei_bench.load import TestSet
-from isensei_bench.match import candidate_at, resolve
-from isensei_bench.model import Case, Decision, Item, Screen
+from isensei_bench.match import candidate_at, resolve, screen_digest
+from isensei_bench.model import Case, Decision, Item
 from isensei_bench.pointers.base import Pointer
 
 RESULTS_DIR = Path(__file__).resolve().parents[2] / "results"
@@ -70,11 +69,6 @@ def candidate_snapshot(c: dict[str, Any] | None) -> dict[str, Any] | None:
     if c is None:
         return None
     return {k: c[k] for k in _CANDIDATE_KEYS if k in c}
-
-
-def screen_digest(screen: Screen) -> str:
-    h = hashlib.sha256(json.dumps(screen.candidates, sort_keys=True).encode("utf-8"))
-    return h.hexdigest()[:12]
 
 
 def is_broken(ts: TestSet, case: Case) -> bool:

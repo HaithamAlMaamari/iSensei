@@ -32,13 +32,13 @@ kind = "first_step"
 [[items]]
 id = "calc.fc_borders.ar.005"
 q = "حط إطار حول الخلايا"
-targets = ["fcb_presets"]
+targets = ["fcb_box"]
 kind = "task"
 
 [[items]]
 id = "calc.fc_borders.ar.006"
 q = "شيل كل الحدود"
-targets = ["fcb_presets"]
+targets = ["fcb_no_borders"]
 kind = "task"
 
 [[items]]

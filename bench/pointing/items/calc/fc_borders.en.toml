@@ -32,13 +32,13 @@ kind = "first_step"
 [[items]]
 id = "calc.fc_borders.en.005"
 q = "Put a box around the cells"
-targets = ["fcb_presets"]
+targets = ["fcb_box"]
 kind = "task"
 
 [[items]]
 id = "calc.fc_borders.en.006"
 q = "Remove all borders"
-targets = ["fcb_presets"]
+targets = ["fcb_no_borders"]
 kind = "task"
 
 [[items]]

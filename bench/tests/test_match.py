@@ -88,3 +88,54 @@ def test_candidate_at_picks_smallest_box() -> None:
     assert (candidate_at(screen, 15, 15) or {})["id"] == 2
     assert (candidate_at(screen, 50, 50) or {})["id"] == 1
     assert candidate_at(screen, 200, 200) is None
+
+
+def test_any_name_and_unnamed_patterns() -> None:
+    assert name_matches("*", "")
+    assert name_matches("*", "Layers")
+    assert name_matches("", "")
+    assert not name_matches("", "Name Box")
+    assert not name_matches("Name Box", "")
+
+
+def test_unnamed_target_needs_its_container() -> None:
+    target = t(
+        types=("ComboBox",),
+        names={"en": ("Name Box", "")},
+        containers={"en": ("Formula Tool Bar",)},
+    )
+    box = {"id": 1, "control_type": "ComboBox", "name": "", "containers": ["Formula Tool Bar"]}
+    other = {"id": 2, "control_type": "ComboBox", "name": "", "containers": ["Formatting"]}
+    assert target_matches(target, box, "en")
+    assert not target_matches(target, other, "en")
+
+
+def test_ocr_text_counts_only_for_unnamed_controls() -> None:
+    target = t(names={"en": ("Replace All",)})
+    named = {"id": 1, "control_type": "Button", "name": "Find All", "ocr_text": "Replace All"}
+    unnamed = {"id": 2, "control_type": "Button", "name": "", "ocr_text": "Replace All"}
+    assert not target_matches(target, named, "en")
+    assert target_matches(target, unnamed, "en")
+
+
+def test_section_limits_a_target_to_one_panel() -> None:
+    cands = [
+        {"id": 1, "control_type": "CheckBox", "name": "Character"},
+        {"id": 2, "control_type": "Button", "name": "Increase"},
+        {"id": 3, "control_type": "CheckBox", "name": "Alignment"},
+        {"id": 4, "control_type": "Button", "name": "Increase"},
+    ]
+    screen = Screen(
+        app="calc",
+        state="s",
+        ui="en",
+        path=Path("."),
+        meta={},
+        dump={"candidates": cands},
+        image_png=None,
+    )
+    target = t(names={"en": ("Increase",)}, section={"en": ("Character",)})
+    assert target_matches(target, cands[1], "en", screen)
+    assert not target_matches(target, cands[3], "en", screen)
+    # without the screen (an old result on a changed capture) the section is not checked
+    assert target_matches(target, cands[3], "en")

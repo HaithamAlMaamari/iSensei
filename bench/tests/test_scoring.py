@@ -89,10 +89,13 @@ def test_broken_items_are_skipped_not_scored(synth_dir: Path, synth: TestSet) ->
     ts = load_testset(screens_root=synth_dir)
     key = ("calc", "sort", "en")
     s = ts.screens[key]
-    s.dump["candidates"] = [c for c in s.dump["candidates"] if c["name"] != "Sort Key 1"]
+    s.dump["candidates"] = [
+        c for c in s.dump["candidates"] if "Sort Key 1" not in c.get("containers", [])
+    ]
     recs = run(ts, OraclePointer(ts), Selection(states=("sort",), uis=("en",)))
     broken = [r for r in recs if r["broken"]]
-    assert broken and all("so_key1" in r["targets"] for r in broken)
+    key1 = {"so_key1", "so_asc", "so_desc"}  # the Sort Key 1 group
+    assert broken and all(key1 & set(r["targets"]) for r in broken)
     assert all(outcome_of(ts, r) == "broken" for r in broken)
 
 

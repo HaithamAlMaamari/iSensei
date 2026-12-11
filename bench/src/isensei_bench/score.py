@@ -22,8 +22,8 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from isensei_bench.load import TestSet
-from isensei_bench.match import target_matches
-from isensei_bench.model import REFUSALS
+from isensei_bench.match import screen_digest, target_matches
+from isensei_bench.model import REFUSALS, Screen
 
 PASS_RIGHT = 0.90
 PASS_WRONG = 0.02
@@ -32,14 +32,36 @@ Outcome = str  # "right" | "wrong" | "refused" | "error" | "broken"
 OUTCOMES = ("right", "wrong", "refused", "error")
 
 
+def _screen_of(ts: TestSet, rec: dict[str, Any]) -> Screen | None:
+    """The screen a result was recorded on, if it is still the same capture."""
+    app, _, rest = str(rec.get("screen", "")).partition("/")
+    state, _, ui = rest.rpartition(".")
+    screen = ts.screens.get((app, state, ui))
+    if screen is None or screen_digest(screen) != rec.get("screen_digest"):
+        return None
+    return screen
+
+
+def targets_of(ts: TestSet, rec: dict[str, Any]) -> tuple[str, ...]:
+    """The item's accepted targets as the key has them now, so a corrected key
+    re-scores old results; the ones stored with the result if the item is gone."""
+    it = ts.item(str(rec.get("item", "")))
+    return it.targets if it is not None else tuple(rec["targets"])
+
+
 def picked_is_target(
-    ts: TestSet, app: str, ui: str, targets: Iterable[str], picked: dict[str, Any] | None
+    ts: TestSet,
+    app: str,
+    ui: str,
+    targets: Iterable[str],
+    picked: dict[str, Any] | None,
+    screen: Screen | None = None,
 ) -> bool:
     if picked is None:
         return False
     for tid in targets:
         t = ts.targets.get((app, tid))
-        if t is not None and target_matches(t, picked, ui):
+        if t is not None and target_matches(t, picked, ui, screen):
             return True
     return False
 
@@ -50,23 +72,29 @@ def outcome_of(ts: TestSet, rec: dict[str, Any]) -> Outcome:
     action = rec["decision"]["action"]
     if action == "error":
         return "error"
-    expects_none = not rec["targets"]
+    targets = targets_of(ts, rec)
+    expects_none = not targets
     if action in REFUSALS:
         return "right" if expects_none else "refused"
     if expects_none:
         return "wrong"
-    ok = picked_is_target(ts, rec["app"], rec["ui"], rec["targets"], rec.get("picked"))
+    ok = picked_is_target(
+        ts, rec["app"], rec["ui"], targets, rec.get("picked"), _screen_of(ts, rec)
+    )
     return "right" if ok else "wrong"
 
 
 def solo_outcome(ts: TestSet, rec: dict[str, Any], step: dict[str, Any]) -> Outcome:
     """What one model's own pick (from the trace) would have scored, had it decided alone."""
-    expects_none = not rec["targets"]
+    targets = targets_of(ts, rec)
+    expects_none = not targets
     if step.get("pick") is None:
         return "right" if expects_none else "refused"
     if expects_none:
         return "wrong"
-    ok = picked_is_target(ts, rec["app"], rec["ui"], rec["targets"], step.get("pick_candidate"))
+    ok = picked_is_target(
+        ts, rec["app"], rec["ui"], targets, step.get("pick_candidate"), _screen_of(ts, rec)
+    )
     return "right" if ok else "wrong"
 
 

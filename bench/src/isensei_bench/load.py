@@ -48,6 +48,12 @@ class TestSet:
     screens: dict[tuple[str, str, str], Screen] = field(default_factory=dict)  # (app, state, ui)
     apps: dict[str, str] = field(default_factory=dict)  # app id -> display name
     demo_apps: set[str] = field(default_factory=set)  # apps the pass bar applies to
+    _by_id: dict[str, Item] = field(default_factory=dict, repr=False, compare=False)
+
+    def item(self, iid: str) -> Item | None:
+        if len(self._by_id) != len(self.items):
+            self._by_id = {it.id: it for it in self.items}
+        return self._by_id.get(iid)
 
     def screen_for(self, item: Item, ui: str) -> Screen | None:
         return self.screens.get((item.app, item.state, ui))
@@ -93,7 +99,18 @@ def load_targets(path: Path) -> tuple[str, str, bool, dict[str, Target]]:
             raise DataError(f"{where} must be a table")
         _check_fields(
             t,
-            {"types", "en", "ar", "in_en", "in_ar", "automation_id", "where", "note"},
+            {
+                "types",
+                "en",
+                "ar",
+                "in_en",
+                "in_ar",
+                "section_en",
+                "section_ar",
+                "automation_id",
+                "where",
+                "note",
+            },
             where,
         )
         names: dict[str, tuple[str, ...]] = {
@@ -106,6 +123,11 @@ def load_targets(path: Path) -> tuple[str, str, bool, dict[str, Target]]:
             for lang in LANGS
             if t.get(f"in_{lang}")
         }
+        section: dict[str, tuple[str, ...]] = {
+            lang: _str_tuple(t.get(f"section_{lang}"), f"{where}.section_{lang}")
+            for lang in LANGS
+            if t.get(f"section_{lang}")
+        }
         out[tid] = Target(
             app=app,
             id=tid,
@@ -113,6 +135,7 @@ def load_targets(path: Path) -> tuple[str, str, bool, dict[str, Target]]:
             names=names,
             containers=containers,
             automation_id=str(t.get("automation_id") or ""),
+            section=section,
             where=str(t.get("where") or ""),
             note=str(t.get("note") or ""),
         )
