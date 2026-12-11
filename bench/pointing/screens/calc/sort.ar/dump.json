@@ -1,0 +1,1242 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "soffice.bin",
+  "title": "فرز",
+  "class_name": "SALSUBFRAME",
+  "rect": {
+   "left": 707,
+   "top": 262,
+   "right": 1212,
+   "bottom": 762
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "image_size": [
+  505,
+  500
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 3 mirrored 10",
+  "geometry_mirrored_fixed"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 5,
+  "accessibility": 85,
+  "ocr": 287,
+  "candidates": 0,
+  "total": 471
+ },
+ "counts": {
+  "accessibility_nodes": 55,
+  "ocr_lines": 17,
+  "candidates": 30,
+  "from_accessibility": 30,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimise",
+   "rect": {
+    "left": 1072,
+    "top": 263,
+    "right": 1119,
+    "bottom": 293
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Maximise",
+   "rect": {
+    "left": 1119,
+    "top": 263,
+    "right": 1165,
+    "bottom": 293
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "rect": {
+    "left": 1165,
+    "top": 263,
+    "right": 1212,
+    "bottom": 293
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Sort Key 1",
+   "containers": [
+    "Sort Key 1",
+    "فرز"
+   ],
+   "ocr_text": "Scyt K\" I",
+   "rect": {
+    "left": 991,
+    "top": 307,
+    "right": 1049,
+    "bottom": 323
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "تصاعدي",
+   "containers": [
+    "Sort Key 1",
+    "فرز"
+   ],
+   "rect": {
+    "left": 724,
+    "top": 329,
+    "right": 785,
+    "bottom": 345
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "عمود",
+   "containers": [
+    "Sort Key 1",
+    "فرز"
+   ],
+   "value": "الشهر",
+   "rect": {
+    "left": 933,
+    "top": 336,
+    "right": 1125,
+    "bottom": 359
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "عمود",
+   "containers": [
+    "Sort Key 1",
+    "فرز"
+   ],
+   "rect": {
+    "left": 1001,
+    "top": 329,
+    "right": 1037,
+    "bottom": 367
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Sort Criteria",
+   "containers": [
+    "فرز"
+   ],
+   "rect": {
+    "left": 1061,
+    "top": 305,
+    "right": 1201,
+    "bottom": 375
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "تنازلي",
+   "containers": [
+    "Sort Key 1",
+    "فرز"
+   ],
+   "rect": {
+    "left": 724,
+    "top": 351,
+    "right": 785,
+    "bottom": 367
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Sort Key 2",
+   "containers": [
+    "Sort Key 2",
+    "فرز"
+   ],
+   "ocr_text": "Scyt K\" 2",
+   "rect": {
+    "left": 991,
+    "top": 379,
+    "right": 1049,
+    "bottom": 395
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "تصاعدي",
+   "containers": [
+    "Sort Key 2",
+    "فرز"
+   ],
+   "rect": {
+    "left": 724,
+    "top": 401,
+    "right": 785,
+    "bottom": 417
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "عمود",
+   "containers": [
+    "Sort Key 2",
+    "فرز"
+   ],
+   "value": "- غير مُعرّف -",
+   "rect": {
+    "left": 797,
+    "top": 408,
+    "right": 989,
+    "bottom": 431
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "عمود",
+   "containers": [
+    "Sort Key 2",
+    "فرز"
+   ],
+   "rect": {
+    "left": 1001,
+    "top": 401,
+    "right": 1037,
+    "bottom": 439
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Options",
+   "containers": [
+    "فرز"
+   ],
+   "rect": {
+    "left": 1061,
+    "top": 375,
+    "right": 1201,
+    "bottom": 445
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "تنازلي",
+   "containers": [
+    "Sort Key 2",
+    "فرز"
+   ],
+   "rect": {
+    "left": 724,
+    "top": 423,
+    "right": 785,
+    "bottom": 439
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Sort Key 3",
+   "containers": [
+    "Sort Key 3",
+    "فرز"
+   ],
+   "rect": {
+    "left": 991,
+    "top": 451,
+    "right": 1049,
+    "bottom": 467
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "تصاعدي",
+   "containers": [
+    "Sort Key 3",
+    "فرز"
+   ],
+   "rect": {
+    "left": 724,
+    "top": 473,
+    "right": 785,
+    "bottom": 489
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "عمود",
+   "containers": [
+    "Sort Key 3",
+    "فرز"
+   ],
+   "value": "- غير مُعرّف -",
+   "rect": {
+    "left": 797,
+    "top": 480,
+    "right": 989,
+    "bottom": 503
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "عمود",
+   "containers": [
+    "Sort Key 3",
+    "فرز"
+   ],
+   "rect": {
+    "left": 1001,
+    "top": 473,
+    "right": 1037,
+    "bottom": 511
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "تنازلي",
+   "containers": [
+    "Sort Key 3",
+    "فرز"
+   ],
+   "rect": {
+    "left": 724,
+    "top": 495,
+    "right": 785,
+    "bottom": 511
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Sort Options",
+   "containers": [
+    "Sort Options",
+    "فرز"
+   ],
+   "ocr_text": "SMt (h*iot'b",
+   "rect": {
+    "left": 978,
+    "top": 622,
+    "right": 1049,
+    "bottom": 638
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "يتضمن النطاق تسميات الأعمدة",
+   "containers": [
+    "Sort Options",
+    "فرز"
+   ],
+   "rect": {
+    "left": 816,
+    "top": 641,
+    "right": 988,
+    "bottom": 657
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Headers:",
+   "containers": [
+    "Sort Options",
+    "فرز"
+   ],
+   "rect": {
+    "left": 991,
+    "top": 641,
+    "right": 1043,
+    "bottom": 657
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Top to bottom (sort rows)",
+   "containers": [
+    "Sort Options",
+    "فرز"
+   ],
+   "rect": {
+    "left": 816,
+    "top": 660,
+    "right": 988,
+    "bottom": 676
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Direction:",
+   "containers": [
+    "Sort Options",
+    "فرز"
+   ],
+   "rect": {
+    "left": 991,
+    "top": 660,
+    "right": 1043,
+    "bottom": 676
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Left to right (sort columns)",
+   "containers": [
+    "Sort Options",
+    "فرز"
+   ],
+   "ocr_text": "o | Left to (sort colurnns)",
+   "rect": {
+    "left": 816,
+    "top": 679,
+    "right": 988,
+    "bottom": 695
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "ألغ",
+   "containers": [
+    "فرز"
+   ],
+   "rect": {
+    "left": 723,
+    "top": 718,
+    "right": 808,
+    "bottom": 748
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "حسنا",
+   "containers": [
+    "فرز"
+   ],
+   "rect": {
+    "left": 814,
+    "top": 718,
+    "right": 899,
+    "bottom": 748
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "صفّر",
+   "containers": [
+    "فرز"
+   ],
+   "rect": {
+    "left": 905,
+    "top": 718,
+    "right": 990,
+    "bottom": 748
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "مساعدة",
+   "containers": [
+    "فرز"
+   ],
+   "rect": {
+    "left": 1115,
+    "top": 718,
+    "right": 1200,
+    "bottom": 748
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "Scyt K\" I",
+   "rect": {
+    "left": 990,
+    "top": 311,
+    "right": 1046,
+    "bottom": 323
+   },
+   "words": [
+    {
+     "text": "Scyt",
+     "rect": {
+      "left": 990,
+      "top": 311,
+      "right": 1014,
+      "bottom": 321
+     }
+    },
+    {
+     "text": "K\"",
+     "rect": {
+      "left": 1017,
+      "top": 311,
+      "right": 1038,
+      "bottom": 323
+     }
+    },
+    {
+     "text": "I",
+     "rect": {
+      "left": 1041,
+      "top": 311,
+      "right": 1046,
+      "bottom": 321
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "تصاعدي",
+   "rect": {
+    "left": 725,
+    "top": 330,
+    "right": 783,
+    "bottom": 346
+   },
+   "words": [
+    {
+     "text": "تصاعدي",
+     "rect": {
+      "left": 725,
+      "top": 330,
+      "right": 783,
+      "bottom": 346
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الشهر",
+   "rect": {
+    "left": 956,
+    "top": 343,
+    "right": 985,
+    "bottom": 356
+   },
+   "words": [
+    {
+     "text": "الشهر",
+     "rect": {
+      "left": 956,
+      "top": 343,
+      "right": 985,
+      "bottom": 356
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Sort Criteria",
+   "rect": {
+    "left": 1097,
+    "top": 346,
+    "right": 1158,
+    "bottom": 356
+   },
+   "words": [
+    {
+     "text": "Sort",
+     "rect": {
+      "left": 1097,
+      "top": 346,
+      "right": 1119,
+      "bottom": 356
+     }
+    },
+    {
+     "text": "Criteria",
+     "rect": {
+      "left": 1121,
+      "top": 346,
+      "right": 1158,
+      "bottom": 355
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "عمود",
+   "rect": {
+    "left": 999,
+    "top": 347,
+    "right": 1025,
+    "bottom": 357
+   },
+   "words": [
+    {
+     "text": "عمود",
+     "rect": {
+      "left": 999,
+      "top": 347,
+      "right": 1025,
+      "bottom": 357
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "تنازلى",
+   "rect": {
+    "left": 737,
+    "top": 352,
+    "right": 784,
+    "bottom": 367
+   },
+   "words": [
+    {
+     "text": "تنازلى",
+     "rect": {
+      "left": 737,
+      "top": 352,
+      "right": 784,
+      "bottom": 367
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Scyt K\" 2",
+   "rect": {
+    "left": 990,
+    "top": 383,
+    "right": 1047,
+    "bottom": 395
+   },
+   "words": [
+    {
+     "text": "Scyt",
+     "rect": {
+      "left": 990,
+      "top": 383,
+      "right": 1014,
+      "bottom": 393
+     }
+    },
+    {
+     "text": "K\"",
+     "rect": {
+      "left": 1017,
+      "top": 383,
+      "right": 1038,
+      "bottom": 395
+     }
+    },
+    {
+     "text": "2",
+     "rect": {
+      "left": 1040,
+      "top": 383,
+      "right": 1047,
+      "bottom": 393
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "تصاعدي",
+   "rect": {
+    "left": 725,
+    "top": 402,
+    "right": 783,
+    "bottom": 418
+   },
+   "words": [
+    {
+     "text": "تصاعدي",
+     "rect": {
+      "left": 725,
+      "top": 402,
+      "right": 783,
+      "bottom": 418
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "تنازلى",
+   "rect": {
+    "left": 737,
+    "top": 424,
+    "right": 784,
+    "bottom": 439
+   },
+   "words": [
+    {
+     "text": "تنازلى",
+     "rect": {
+      "left": 737,
+      "top": 424,
+      "right": 784,
+      "bottom": 439
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Sort Key 3",
+   "rect": {
+    "left": 990,
+    "top": 455,
+    "right": 1046,
+    "bottom": 467
+   },
+   "words": [
+    {
+     "text": "Sort",
+     "rect": {
+      "left": 990,
+      "top": 455,
+      "right": 1014,
+      "bottom": 464
+     }
+    },
+    {
+     "text": "Key",
+     "rect": {
+      "left": 1018,
+      "top": 455,
+      "right": 1038,
+      "bottom": 467
+     }
+    },
+    {
+     "text": "3",
+     "rect": {
+      "left": 1041,
+      "top": 455,
+      "right": 1046,
+      "bottom": 464
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "تصاعدي",
+   "rect": {
+    "left": 726,
+    "top": 474,
+    "right": 783,
+    "bottom": 489
+   },
+   "words": [
+    {
+     "text": "تصاعدي",
+     "rect": {
+      "left": 726,
+      "top": 474,
+      "right": 783,
+      "bottom": 489
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "عمود - غير معرف -",
+   "rect": {
+    "left": 921,
+    "top": 487,
+    "right": 1025,
+    "bottom": 500
+   },
+   "words": [
+    {
+     "text": "عمود",
+     "rect": {
+      "left": 1000,
+      "top": 491,
+      "right": 1025,
+      "bottom": 500
+     }
+    },
+    {
+     "text": "-",
+     "rect": {
+      "left": 981,
+      "top": 492,
+      "right": 985,
+      "bottom": 493
+     }
+    },
+    {
+     "text": "غير",
+     "rect": {
+      "left": 961,
+      "top": 489,
+      "right": 977,
+      "bottom": 499
+     }
+    },
+    {
+     "text": "معرف",
+     "rect": {
+      "left": 929,
+      "top": 487,
+      "right": 957,
+      "bottom": 499
+     }
+    },
+    {
+     "text": "-",
+     "rect": {
+      "left": 921,
+      "top": 492,
+      "right": 925,
+      "bottom": 493
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "SMt (h*iot'b",
+   "rect": {
+    "left": 977,
+    "top": 626,
+    "right": 1048,
+    "bottom": 638
+   },
+   "words": [
+    {
+     "text": "SMt",
+     "rect": {
+      "left": 977,
+      "top": 626,
+      "right": 1001,
+      "bottom": 636
+     }
+    },
+    {
+     "text": "(h*iot'b",
+     "rect": {
+      "left": 1004,
+      "top": 626,
+      "right": 1048,
+      "bottom": 638
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Headers:• يتضمن النطاق تسميات الأعمدة",
+   "rect": {
+    "left": 817,
+    "top": 642,
+    "right": 1036,
+    "bottom": 658
+   },
+   "words": [
+    {
+     "text": "Headers:•",
+     "rect": {
+      "left": 973,
+      "top": 642,
+      "right": 1036,
+      "bottom": 655
+     }
+    },
+    {
+     "text": "يتضمن",
+     "rect": {
+      "left": 934,
+      "top": 647,
+      "right": 969,
+      "bottom": 658
+     }
+    },
+    {
+     "text": "النطاق",
+     "rect": {
+      "left": 899,
+      "top": 646,
+      "right": 932,
+      "bottom": 658
+     }
+    },
+    {
+     "text": "تسميات",
+     "rect": {
+      "left": 856,
+      "top": 646,
+      "right": 895,
+      "bottom": 657
+     }
+    },
+    {
+     "text": "الأعمدة",
+     "rect": {
+      "left": 817,
+      "top": 642,
+      "right": 853,
+      "bottom": 655
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Top to bottom (sort rows) O :Drection",
+   "rect": {
+    "left": 835,
+    "top": 661,
+    "right": 1040,
+    "bottom": 676
+   },
+   "words": [
+    {
+     "text": "Top",
+     "rect": {
+      "left": 835,
+      "top": 664,
+      "right": 854,
+      "bottom": 676
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 857,
+      "top": 665,
+      "right": 868,
+      "bottom": 674
+     }
+    },
+    {
+     "text": "bottom",
+     "rect": {
+      "left": 871,
+      "top": 664,
+      "right": 910,
+      "bottom": 674
+     }
+    },
+    {
+     "text": "(sort",
+     "rect": {
+      "left": 913,
+      "top": 664,
+      "right": 938,
+      "bottom": 675
+     }
+    },
+    {
+     "text": "rows)",
+     "rect": {
+      "left": 940,
+      "top": 664,
+      "right": 969,
+      "bottom": 676
+     }
+    },
+    {
+     "text": "O",
+     "rect": {
+      "left": 973,
+      "top": 661,
+      "right": 986,
+      "bottom": 674
+     }
+    },
+    {
+     "text": ":Drection",
+     "rect": {
+      "left": 989,
+      "top": 664,
+      "right": 1040,
+      "bottom": 674
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "o",
+   "rect": {
+    "left": 973,
+    "top": 680,
+    "right": 987,
+    "bottom": 694
+   },
+   "words": [
+    {
+     "text": "o",
+     "rect": {
+      "left": 973,
+      "top": 680,
+      "right": 987,
+      "bottom": 694
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Left to (sort colurnns)",
+   "rect": {
+    "left": 828,
+    "top": 683,
+    "right": 969,
+    "bottom": 695
+   },
+   "words": [
+    {
+     "text": "Left",
+     "rect": {
+      "left": 828,
+      "top": 683,
+      "right": 849,
+      "bottom": 693
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 851,
+      "top": 684,
+      "right": 862,
+      "bottom": 693
+     }
+    },
+    {
+     "text": "(sort",
+     "rect": {
+      "left": 893,
+      "top": 683,
+      "right": 918,
+      "bottom": 694
+     }
+    },
+    {
+     "text": "colurnns)",
+     "rect": {
+      "left": 920,
+      "top": 683,
+      "right": 969,
+      "bottom": 695
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}
