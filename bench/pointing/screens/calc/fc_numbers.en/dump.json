@@ -1,0 +1,1988 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "soffice.bin",
+  "title": "Format Cells",
+  "class_name": "SALSUBFRAME",
+  "rect": {
+   "left": 582,
+   "top": 234,
+   "right": 1337,
+   "bottom": 791
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "image_size": [
+  755,
+  557
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 9,
+  "accessibility": 117,
+  "ocr": 519,
+  "candidates": 1,
+  "total": 650
+ },
+ "counts": {
+  "accessibility_nodes": 84,
+  "ocr_lines": 31,
+  "candidates": 55,
+  "from_accessibility": 55,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimise",
+   "rect": {
+    "left": 1197,
+    "top": 235,
+    "right": 1244,
+    "bottom": 265
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Maximise",
+   "rect": {
+    "left": 1244,
+    "top": 235,
+    "right": 1290,
+    "bottom": 265
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "rect": {
+    "left": 1290,
+    "top": 235,
+    "right": 1337,
+    "bottom": 265
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Numbers",
+   "containers": [
+    "Format Cells"
+   ],
+   "ocr_text": "Nunbes",
+   "rect": {
+    "left": 595,
+    "top": 277,
+    "right": 730,
+    "bottom": 309
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Category",
+   "containers": [
+    "Category",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 740,
+    "top": 279,
+    "right": 790,
+    "bottom": 295
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Format",
+   "containers": [
+    "Format",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 884,
+    "top": 279,
+    "right": 925,
+    "bottom": 295
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Locale",
+   "containers": [
+    "Locale",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 1145,
+    "top": 279,
+    "right": 1180,
+    "bottom": 295
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "All",
+   "containers": [
+    "Category",
+    "Category",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 740,
+    "top": 295,
+    "right": 870,
+    "bottom": 314
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "General",
+   "containers": [
+    "Format",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 884,
+    "top": 301,
+    "right": 1131,
+    "bottom": 320
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Locale",
+   "containers": [
+    "Locale",
+    "Format Cells"
+   ],
+   "ocr_text": "[Hault - (IJIO",
+   "value": "Default - English (UK)",
+   "rect": {
+    "left": 1145,
+    "top": 301,
+    "right": 1322,
+    "bottom": 324
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Font",
+   "containers": [
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 595,
+    "top": 309,
+    "right": 730,
+    "bottom": 341
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "User-defined",
+   "containers": [
+    "Category",
+    "Category",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 740,
+    "top": 314,
+    "right": 870,
+    "bottom": 333
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "-1235",
+   "containers": [
+    "Format",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 884,
+    "top": 320,
+    "right": 1131,
+    "bottom": 339
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Font Effects",
+   "containers": [
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 595,
+    "top": 341,
+    "right": 730,
+    "bottom": 373
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Number",
+   "containers": [
+    "Category",
+    "Category",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 740,
+    "top": 333,
+    "right": 870,
+    "bottom": 352
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "-1234.57",
+   "containers": [
+    "Format",
+    "Format Cells"
+   ],
+   "ocr_text": "-12%57",
+   "rect": {
+    "left": 884,
+    "top": 339,
+    "right": 1131,
+    "bottom": 358
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Percent",
+   "containers": [
+    "Category",
+    "Category",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 740,
+    "top": 352,
+    "right": 870,
+    "bottom": 371
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "-1,235",
+   "containers": [
+    "Format",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 884,
+    "top": 358,
+    "right": 1131,
+    "bottom": 377
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Alignment",
+   "containers": [
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 595,
+    "top": 373,
+    "right": 730,
+    "bottom": 405
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Currency",
+   "containers": [
+    "Category",
+    "Category",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 740,
+    "top": 371,
+    "right": 870,
+    "bottom": 390
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "-1,234.57",
+   "containers": [
+    "Format",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 884,
+    "top": 377,
+    "right": 1131,
+    "bottom": 396
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Date",
+   "containers": [
+    "Category",
+    "Category",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 740,
+    "top": 390,
+    "right": 870,
+    "bottom": 409
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "-1,234.57",
+   "containers": [
+    "Format",
+    "Format Cells"
+   ],
+   "ocr_text": "-1.2457",
+   "rect": {
+    "left": 884,
+    "top": 396,
+    "right": 1131,
+    "bottom": 415
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Asian Typography",
+   "containers": [
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 595,
+    "top": 405,
+    "right": 730,
+    "bottom": 437
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Time",
+   "containers": [
+    "Category",
+    "Category",
+    "Format Cells"
+   ],
+   "ocr_text": "Tme",
+   "rect": {
+    "left": 740,
+    "top": 409,
+    "right": 870,
+    "bottom": 428
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "List",
+   "name": "Category",
+   "containers": [
+    "Category",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 740,
+    "top": 295,
+    "right": 872,
+    "bottom": 568
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "(1,235)",
+   "containers": [
+    "Format",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 884,
+    "top": 415,
+    "right": 1131,
+    "bottom": 434
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Border",
+   "containers": [
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 595,
+    "top": 437,
+    "right": 730,
+    "bottom": 469
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Scientific",
+   "containers": [
+    "Category",
+    "Category",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 740,
+    "top": 428,
+    "right": 870,
+    "bottom": 447
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "(1,234.57)",
+   "containers": [
+    "Format",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 884,
+    "top": 434,
+    "right": 1131,
+    "bottom": 453
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 31,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Fraction",
+   "containers": [
+    "Category",
+    "Category",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 740,
+    "top": 447,
+    "right": 870,
+    "bottom": 466
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 32,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "one hundred",
+   "containers": [
+    "Format",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 884,
+    "top": 453,
+    "right": 1131,
+    "bottom": 472
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 33,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Background",
+   "containers": [
+    "Format Cells"
+   ],
+   "ocr_text": "«a",
+   "rect": {
+    "left": 595,
+    "top": 469,
+    "right": 730,
+    "bottom": 501
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 34,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Boolean Value",
+   "containers": [
+    "Category",
+    "Category",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 740,
+    "top": 466,
+    "right": 870,
+    "bottom": 485
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 35,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "One hundred",
+   "containers": [
+    "Format",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 884,
+    "top": 472,
+    "right": 1131,
+    "bottom": 491
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 36,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Text",
+   "containers": [
+    "Category",
+    "Category",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 740,
+    "top": 485,
+    "right": 870,
+    "bottom": 504
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 37,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "One Hundred",
+   "containers": [
+    "Format",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 884,
+    "top": 491,
+    "right": 1131,
+    "bottom": 510
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 38,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Cell Protection",
+   "containers": [
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 595,
+    "top": 501,
+    "right": 730,
+    "bottom": 533
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 39,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "ONE HUNDRED",
+   "containers": [
+    "Format",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 884,
+    "top": 510,
+    "right": 1131,
+    "bottom": 529
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 40,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Options",
+   "containers": [
+    "Options",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 740,
+    "top": 574,
+    "right": 784,
+    "bottom": 590
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 41,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Decimal places:",
+   "containers": [
+    "Options",
+    "Format Cells"
+   ],
+   "ocr_text": "Ckcirnal place",
+   "rect": {
+    "left": 752,
+    "top": 599,
+    "right": 834,
+    "bottom": 615
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 42,
+   "source": "uia",
+   "control_type": "Spinner",
+   "name": "Decimal places:",
+   "containers": [
+    "Options",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 846,
+    "top": 596,
+    "right": 908,
+    "bottom": 618
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 43,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Negative numbers red",
+   "containers": [
+    "Options",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 920,
+    "top": 596,
+    "right": 1056,
+    "bottom": 618
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 44,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Leading zeroes:",
+   "containers": [
+    "Options",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 752,
+    "top": 624,
+    "right": 834,
+    "bottom": 646
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 45,
+   "source": "uia",
+   "control_type": "Spinner",
+   "name": "Leading zeroes:",
+   "containers": [
+    "Options",
+    "Format Cells"
+   ],
+   "ocr_text": "1",
+   "rect": {
+    "left": 846,
+    "top": 624,
+    "right": 908,
+    "bottom": 646
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 46,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Thousands separator",
+   "containers": [
+    "Options",
+    "Format Cells"
+   ],
+   "ocr_text": "O separator",
+   "rect": {
+    "left": 920,
+    "top": 624,
+    "right": 1056,
+    "bottom": 640
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 47,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Format Code",
+   "containers": [
+    "Format Code",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 740,
+    "top": 652,
+    "right": 811,
+    "bottom": 668
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 48,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Format Code",
+   "containers": [
+    "Format Code",
+    "Format Cells"
+   ],
+   "value": "General",
+   "rect": {
+    "left": 752,
+    "top": 677,
+    "right": 1184,
+    "bottom": 699
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 49,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Add",
+   "containers": [
+    "Format Code",
+    "Format Cells"
+   ],
+   "ocr_text": "ل",
+   "rect": {
+    "left": 1190,
+    "top": 674,
+    "right": 1230,
+    "bottom": 702
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 50,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Edit Comment",
+   "containers": [
+    "Format Code",
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 1236,
+    "top": 674,
+    "right": 1276,
+    "bottom": 702
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 51,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Remove",
+   "containers": [
+    "Format Code",
+    "Format Cells"
+   ],
+   "ocr_text": "x",
+   "rect": {
+    "left": 1282,
+    "top": 674,
+    "right": 1322,
+    "bottom": 702
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 52,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Help",
+   "containers": [
+    "Format Cells"
+   ],
+   "ocr_text": "H up",
+   "rect": {
+    "left": 596,
+    "top": 747,
+    "right": 681,
+    "bottom": 777
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 53,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Reset",
+   "containers": [
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 1056,
+    "top": 747,
+    "right": 1141,
+    "bottom": 777
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 54,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "OK",
+   "containers": [
+    "Format Cells"
+   ],
+   "rect": {
+    "left": 1147,
+    "top": 747,
+    "right": 1232,
+    "bottom": 777
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 55,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Cancel",
+   "containers": [
+    "Format Cells"
+   ],
+   "ocr_text": "Cmcd",
+   "rect": {
+    "left": 1238,
+    "top": 747,
+    "right": 1323,
+    "bottom": 777
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "Format Cells",
+   "rect": {
+    "left": 584,
+    "top": 254,
+    "right": 649,
+    "bottom": 265
+   },
+   "words": [
+    {
+     "text": "Format",
+     "rect": {
+      "left": 584,
+      "top": 256,
+      "right": 621,
+      "bottom": 265
+     }
+    },
+    {
+     "text": "Cells",
+     "rect": {
+      "left": 624,
+      "top": 254,
+      "right": 649,
+      "bottom": 264
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Nunbes",
+   "rect": {
+    "left": 625,
+    "top": 299,
+    "right": 673,
+    "bottom": 309
+   },
+   "words": [
+    {
+     "text": "Nunbes",
+     "rect": {
+      "left": 625,
+      "top": 299,
+      "right": 673,
+      "bottom": 309
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "[Hault - (IJIO",
+   "rect": {
+    "left": 1141,
+    "top": 299,
+    "right": 1254,
+    "bottom": 312
+   },
+   "words": [
+    {
+     "text": "[Hault",
+     "rect": {
+      "left": 1141,
+      "top": 302,
+      "right": 1180,
+      "bottom": 312
+     }
+    },
+    {
+     "text": "-",
+     "rect": {
+      "left": 1182,
+      "top": 306,
+      "right": 1187,
+      "bottom": 308
+     }
+    },
+    {
+     "text": "(IJIO",
+     "rect": {
+      "left": 1231,
+      "top": 299,
+      "right": 1254,
+      "bottom": 311
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "User-defined",
+   "rect": {
+    "left": 738,
+    "top": 325,
+    "right": 806,
+    "bottom": 336
+   },
+   "words": [
+    {
+     "text": "User-defined",
+     "rect": {
+      "left": 738,
+      "top": 325,
+      "right": 806,
+      "bottom": 336
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "-1235",
+   "rect": {
+    "left": 882,
+    "top": 327,
+    "right": 911,
+    "bottom": 338
+   },
+   "words": [
+    {
+     "text": "-1235",
+     "rect": {
+      "left": 882,
+      "top": 327,
+      "right": 911,
+      "bottom": 338
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "-12%57",
+   "rect": {
+    "left": 882,
+    "top": 346,
+    "right": 927,
+    "bottom": 357
+   },
+   "words": [
+    {
+     "text": "-12%57",
+     "rect": {
+      "left": 882,
+      "top": 346,
+      "right": 927,
+      "bottom": 357
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "A Font Effects",
+   "rect": {
+    "left": 601,
+    "top": 359,
+    "right": 689,
+    "bottom": 374
+   },
+   "words": [
+    {
+     "text": "A",
+     "rect": {
+      "left": 601,
+      "top": 359,
+      "right": 613,
+      "bottom": 374
+     }
+    },
+    {
+     "text": "Font",
+     "rect": {
+      "left": 627,
+      "top": 364,
+      "right": 651,
+      "bottom": 373
+     }
+    },
+    {
+     "text": "Effects",
+     "rect": {
+      "left": 654,
+      "top": 363,
+      "right": 689,
+      "bottom": 373
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "-1.235",
+   "rect": {
+    "left": 883,
+    "top": 365,
+    "right": 915,
+    "bottom": 377
+   },
+   "words": [
+    {
+     "text": "-1.235",
+     "rect": {
+      "left": 883,
+      "top": 365,
+      "right": 915,
+      "bottom": 377
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "-1.23457",
+   "rect": {
+    "left": 883,
+    "top": 384,
+    "right": 931,
+    "bottom": 396
+   },
+   "words": [
+    {
+     "text": "-1.23457",
+     "rect": {
+      "left": 883,
+      "top": 384,
+      "right": 931,
+      "bottom": 396
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "-1.2457",
+   "rect": {
+    "left": 884,
+    "top": 403,
+    "right": 932,
+    "bottom": 415
+   },
+   "words": [
+    {
+     "text": "-1.2457",
+     "rect": {
+      "left": 884,
+      "top": 403,
+      "right": 932,
+      "bottom": 415
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Tme",
+   "rect": {
+    "left": 740,
+    "top": 421,
+    "right": 766,
+    "bottom": 431
+   },
+   "words": [
+    {
+     "text": "Tme",
+     "rect": {
+      "left": 740,
+      "top": 421,
+      "right": 766,
+      "bottom": 431
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "(1.235)",
+   "rect": {
+    "left": 885,
+    "top": 422,
+    "right": 919,
+    "bottom": 435
+   },
+   "words": [
+    {
+     "text": "(1.235)",
+     "rect": {
+      "left": 885,
+      "top": 422,
+      "right": 919,
+      "bottom": 435
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "A Asian Typography",
+   "rect": {
+    "left": 602,
+    "top": 425,
+    "right": 724,
+    "bottom": 440
+   },
+   "words": [
+    {
+     "text": "A",
+     "rect": {
+      "left": 602,
+      "top": 425,
+      "right": 615,
+      "bottom": 440
+     }
+    },
+    {
+     "text": "Asian",
+     "rect": {
+      "left": 629,
+      "top": 427,
+      "right": 658,
+      "bottom": 437
+     }
+    },
+    {
+     "text": "Typography",
+     "rect": {
+      "left": 660,
+      "top": 425,
+      "right": 724,
+      "bottom": 439
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "(1.23457)",
+   "rect": {
+    "left": 885,
+    "top": 441,
+    "right": 935,
+    "bottom": 454
+   },
+   "words": [
+    {
+     "text": "(1.23457)",
+     "rect": {
+      "left": 885,
+      "top": 441,
+      "right": 935,
+      "bottom": 454
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "one hun&ed",
+   "rect": {
+    "left": 886,
+    "top": 459,
+    "right": 954,
+    "bottom": 471
+   },
+   "words": [
+    {
+     "text": "one",
+     "rect": {
+      "left": 886,
+      "top": 464,
+      "right": 906,
+      "bottom": 471
+     }
+    },
+    {
+     "text": "hun&ed",
+     "rect": {
+      "left": 909,
+      "top": 459,
+      "right": 954,
+      "bottom": 470
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Boolean Value",
+   "rect": {
+    "left": 742,
+    "top": 477,
+    "right": 818,
+    "bottom": 488
+   },
+   "words": [
+    {
+     "text": "Boolean",
+     "rect": {
+      "left": 742,
+      "top": 478,
+      "right": 785,
+      "bottom": 488
+     }
+    },
+    {
+     "text": "Value",
+     "rect": {
+      "left": 788,
+      "top": 477,
+      "right": 818,
+      "bottom": 486
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "One hun&ed",
+   "rect": {
+    "left": 886,
+    "top": 478,
+    "right": 957,
+    "bottom": 490
+   },
+   "words": [
+    {
+     "text": "One",
+     "rect": {
+      "left": 886,
+      "top": 480,
+      "right": 909,
+      "bottom": 490
+     }
+    },
+    {
+     "text": "hun&ed",
+     "rect": {
+      "left": 911,
+      "top": 478,
+      "right": 957,
+      "bottom": 489
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "«a",
+   "rect": {
+    "left": 631,
+    "top": 490,
+    "right": 695,
+    "bottom": 503
+   },
+   "words": [
+    {
+     "text": "«a",
+     "rect": {
+      "left": 631,
+      "top": 490,
+      "right": 695,
+      "bottom": 503
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "Text",
+   "rect": {
+    "left": 742,
+    "top": 497,
+    "right": 765,
+    "bottom": 507
+   },
+   "words": [
+    {
+     "text": "Text",
+     "rect": {
+      "left": 742,
+      "top": 497,
+      "right": 765,
+      "bottom": 507
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "One Hun&ed",
+   "rect": {
+    "left": 887,
+    "top": 497,
+    "right": 959,
+    "bottom": 509
+   },
+   "words": [
+    {
+     "text": "One",
+     "rect": {
+      "left": 887,
+      "top": 499,
+      "right": 910,
+      "bottom": 509
+     }
+    },
+    {
+     "text": "Hun&ed",
+     "rect": {
+      "left": 912,
+      "top": 497,
+      "right": 959,
+      "bottom": 508
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "ONE HINDRED",
+   "rect": {
+    "left": 887,
+    "top": 516,
+    "right": 970,
+    "bottom": 528
+   },
+   "words": [
+    {
+     "text": "ONE",
+     "rect": {
+      "left": 887,
+      "top": 518,
+      "right": 912,
+      "bottom": 528
+     }
+    },
+    {
+     "text": "HINDRED",
+     "rect": {
+      "left": 915,
+      "top": 516,
+      "right": 970,
+      "bottom": 527
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Protection",
+   "rect": {
+    "left": 654,
+    "top": 522,
+    "right": 709,
+    "bottom": 533
+   },
+   "words": [
+    {
+     "text": "Protection",
+     "rect": {
+      "left": 654,
+      "top": 522,
+      "right": 709,
+      "bottom": 533
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Negative nun%ers red",
+   "rect": {
+    "left": 940,
+    "top": 600,
+    "right": 1056,
+    "bottom": 616
+   },
+   "words": [
+    {
+     "text": "Negative",
+     "rect": {
+      "left": 940,
+      "top": 603,
+      "right": 988,
+      "bottom": 616
+     }
+    },
+    {
+     "text": "nun%ers",
+     "rect": {
+      "left": 990,
+      "top": 601,
+      "right": 1036,
+      "bottom": 612
+     }
+    },
+    {
+     "text": "red",
+     "rect": {
+      "left": 1039,
+      "top": 600,
+      "right": 1056,
+      "bottom": 610
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Ckcirnal place",
+   "rect": {
+    "left": 756,
+    "top": 608,
+    "right": 837,
+    "bottom": 620
+   },
+   "words": [
+    {
+     "text": "Ckcirnal",
+     "rect": {
+      "left": 756,
+      "top": 608,
+      "right": 798,
+      "bottom": 619
+     }
+    },
+    {
+     "text": "place",
+     "rect": {
+      "left": 801,
+      "top": 608,
+      "right": 837,
+      "bottom": 620
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "O separator",
+   "rect": {
+    "left": 923,
+    "top": 626,
+    "right": 1051,
+    "bottom": 640
+   },
+   "words": [
+    {
+     "text": "O",
+     "rect": {
+      "left": 923,
+      "top": 626,
+      "right": 937,
+      "bottom": 640
+     }
+    },
+    {
+     "text": "separator",
+     "rect": {
+      "left": 1001,
+      "top": 627,
+      "right": 1051,
+      "bottom": 639
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "1",
+   "rect": {
+    "left": 854,
+    "top": 634,
+    "right": 858,
+    "bottom": 644
+   },
+   "words": [
+    {
+     "text": "1",
+     "rect": {
+      "left": 854,
+      "top": 634,
+      "right": 858,
+      "bottom": 644
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Code",
+   "rect": {
+    "left": 788,
+    "top": 661,
+    "right": 816,
+    "bottom": 671
+   },
+   "words": [
+    {
+     "text": "Code",
+     "rect": {
+      "left": 788,
+      "top": 661,
+      "right": 816,
+      "bottom": 671
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "x",
+   "rect": {
+    "left": 1300,
+    "top": 671,
+    "right": 1315,
+    "bottom": 685
+   },
+   "words": [
+    {
+     "text": "x",
+     "rect": {
+      "left": 1300,
+      "top": 671,
+      "right": 1315,
+      "bottom": 685
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "ل",
+   "rect": {
+    "left": 1208,
+    "top": 674,
+    "right": 1223,
+    "bottom": 687
+   },
+   "words": [
+    {
+     "text": "ل",
+     "rect": {
+      "left": 1208,
+      "top": 674,
+      "right": 1223,
+      "bottom": 687
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Cmcd",
+   "rect": {
+    "left": 1270,
+    "top": 748,
+    "right": 1306,
+    "bottom": 758
+   },
+   "words": [
+    {
+     "text": "Cmcd",
+     "rect": {
+      "left": 1270,
+      "top": 748,
+      "right": 1306,
+      "bottom": 758
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "H up",
+   "rect": {
+    "left": 634,
+    "top": 767,
+    "right": 659,
+    "bottom": 780
+   },
+   "words": [
+    {
+     "text": "H",
+     "rect": {
+      "left": 634,
+      "top": 768,
+      "right": 642,
+      "bottom": 777
+     }
+    },
+    {
+     "text": "up",
+     "rect": {
+      "left": 643,
+      "top": 767,
+      "right": 659,
+      "bottom": 780
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}

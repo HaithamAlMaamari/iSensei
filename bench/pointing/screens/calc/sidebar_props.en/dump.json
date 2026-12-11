@@ -1,0 +1,5445 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "soffice.bin",
+  "title": "budget-en.fods — LibreOffice Calc",
+  "class_name": "SALFRAME",
+  "rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "image_size": [
+  1920,
+  1032
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 19,
+  "accessibility": 431,
+  "ocr": 1961,
+  "candidates": 4,
+  "total": 2419
+ },
+ "counts": {
+  "accessibility_nodes": 343,
+  "ocr_lines": 77,
+  "candidates": 182,
+  "from_accessibility": 174,
+  "from_ocr": 8,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "System",
+   "containers": [
+    "System"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 0,
+    "right": 22,
+    "bottom": 22
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimise",
+   "rect": {
+    "left": 1779,
+    "top": 0,
+    "right": 1826,
+    "bottom": 22
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Restore",
+   "rect": {
+    "left": 1826,
+    "top": 0,
+    "right": 1872,
+    "bottom": 22
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "rect": {
+    "left": 1872,
+    "top": 0,
+    "right": 1920,
+    "bottom": 22
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "File",
+   "rect": {
+    "left": 0,
+    "top": 23,
+    "right": 34,
+    "bottom": 43
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "Edit",
+   "rect": {
+    "left": 34,
+    "top": 23,
+    "right": 70,
+    "bottom": 43
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "View",
+   "rect": {
+    "left": 70,
+    "top": 23,
+    "right": 111,
+    "bottom": 43
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "Insert",
+   "rect": {
+    "left": 111,
+    "top": 23,
+    "right": 156,
+    "bottom": 43
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "Format",
+   "rect": {
+    "left": 156,
+    "top": 23,
+    "right": 209,
+    "bottom": 43
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "Styles",
+   "rect": {
+    "left": 209,
+    "top": 23,
+    "right": 255,
+    "bottom": 43
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "Sheet",
+   "rect": {
+    "left": 255,
+    "top": 23,
+    "right": 300,
+    "bottom": 43
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "Data",
+   "rect": {
+    "left": 300,
+    "top": 23,
+    "right": 340,
+    "bottom": 43
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "Tools",
+   "rect": {
+    "left": 340,
+    "top": 23,
+    "right": 383,
+    "bottom": 43
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "Window",
+   "rect": {
+    "left": 383,
+    "top": 23,
+    "right": 443,
+    "bottom": 43
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "Help",
+   "rect": {
+    "left": 443,
+    "top": 23,
+    "right": 484,
+    "bottom": 43
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "ToolBar",
+   "name": "Standard",
+   "ocr_text": "mC؟والا",
+   "rect": {
+    "left": 0,
+    "top": 46,
+    "right": 1262,
+    "bottom": 85
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "New Document",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 4,
+    "top": 48,
+    "right": 48,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "Open",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 48,
+    "top": 48,
+    "right": 92,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "Save",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 92,
+    "top": 48,
+    "right": 136,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Export Directly as PDF",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 144,
+    "top": 48,
+    "right": 177,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Print",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 177,
+    "top": 48,
+    "right": 210,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Print Preview",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 210,
+    "top": 48,
+    "right": 243,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Cut",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 251,
+    "top": 48,
+    "right": 284,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Copy",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 284,
+    "top": 48,
+    "right": 317,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "Paste",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 317,
+    "top": 48,
+    "right": 361,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Clone Formatting",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 369,
+    "top": 48,
+    "right": 402,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Clear",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 402,
+    "top": 48,
+    "right": 435,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "Undo",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 443,
+    "top": 48,
+    "right": 487,
+    "bottom": 83
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "Redo",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 487,
+    "top": 48,
+    "right": 531,
+    "bottom": 83
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Find and Replace",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 539,
+    "top": 48,
+    "right": 572,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 31,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Spelling",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 572,
+    "top": 48,
+    "right": 605,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 32,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "Row",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 613,
+    "top": 48,
+    "right": 657,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 33,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "Column",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 657,
+    "top": 48,
+    "right": 701,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 34,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Sort",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 709,
+    "top": 48,
+    "right": 742,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 35,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Sort Ascending",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 742,
+    "top": 48,
+    "right": 775,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 36,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Sort Descending",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 775,
+    "top": 48,
+    "right": 808,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 37,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "AutoFilter",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 808,
+    "top": 48,
+    "right": 841,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 38,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Image",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 849,
+    "top": 48,
+    "right": 882,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 39,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Chart",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 882,
+    "top": 48,
+    "right": 915,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 40,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Pivot Table",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 915,
+    "top": 48,
+    "right": 948,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 41,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "Symbol",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 956,
+    "top": 48,
+    "right": 1000,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 42,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Hyperlink",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 1000,
+    "top": 48,
+    "right": 1033,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 43,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Comment",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 1033,
+    "top": 48,
+    "right": 1066,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 44,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Headers and Footers",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 1066,
+    "top": 48,
+    "right": 1099,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 45,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Print Area",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 1107,
+    "top": 48,
+    "right": 1140,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 46,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "Freeze Panes",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 1140,
+    "top": 48,
+    "right": 1184,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 47,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Split Window",
+   "containers": [
+    "Standard"
+   ],
+   "rect": {
+    "left": 1184,
+    "top": 48,
+    "right": 1217,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 48,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Draw Functions",
+   "containers": [
+    "Standard"
+   ],
+   "ocr_text": "ف",
+   "rect": {
+    "left": 1225,
+    "top": 48,
+    "right": 1258,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 49,
+   "source": "uia",
+   "control_type": "ToolBar",
+   "name": "Formatting",
+   "ocr_text": ".00 I",
+   "rect": {
+    "left": 0,
+    "top": 85,
+    "right": 1474,
+    "bottom": 124
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 50,
+   "source": "uia",
+   "control_type": "ComboBox",
+   "name": "Font Name",
+   "containers": [
+    "Font Name",
+    "Formatting"
+   ],
+   "rect": {
+    "left": 4,
+    "top": 92,
+    "right": 188,
+    "bottom": 116
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 51,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Font Name",
+   "containers": [
+    "Font Name",
+    "Formatting"
+   ],
+   "value": "Liberation Sans",
+   "rect": {
+    "left": 5,
+    "top": 93,
+    "right": 170,
+    "bottom": 115
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 52,
+   "source": "uia",
+   "control_type": "ComboBox",
+   "name": "Font Size",
+   "containers": [
+    "Font Size",
+    "Formatting"
+   ],
+   "rect": {
+    "left": 196,
+    "top": 92,
+    "right": 255,
+    "bottom": 116
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 53,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Font Size",
+   "containers": [
+    "Font Size",
+    "Formatting"
+   ],
+   "value": "10 pt",
+   "rect": {
+    "left": 197,
+    "top": 93,
+    "right": 237,
+    "bottom": 115
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 54,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Bold",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 263,
+    "top": 87,
+    "right": 296,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 55,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Italic",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 296,
+    "top": 87,
+    "right": 329,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 56,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "Underline",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 329,
+    "top": 87,
+    "right": 373,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 57,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "Font Color",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 381,
+    "top": 87,
+    "right": 425,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 58,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "Background Color",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 425,
+    "top": 87,
+    "right": 469,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 59,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Align Left",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 477,
+    "top": 87,
+    "right": 510,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 60,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Align Center",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 510,
+    "top": 87,
+    "right": 543,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 61,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Align Right",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 543,
+    "top": 87,
+    "right": 576,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 62,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Align Top",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 584,
+    "top": 87,
+    "right": 617,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 63,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Center Vertically",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 617,
+    "top": 87,
+    "right": 650,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 64,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Align Bottom",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 650,
+    "top": 87,
+    "right": 683,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 65,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Wrap Text",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 691,
+    "top": 87,
+    "right": 724,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 66,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Merge and Center Cells",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 732,
+    "top": 87,
+    "right": 765,
+    "bottom": 122
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 67,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Merge Cells",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 765,
+    "top": 87,
+    "right": 798,
+    "bottom": 122
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 68,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Unmerge Cells",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 798,
+    "top": 87,
+    "right": 831,
+    "bottom": 122
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 69,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "Currency",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 839,
+    "top": 87,
+    "right": 883,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 70,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Percent",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 883,
+    "top": 87,
+    "right": 916,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 71,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Number",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 916,
+    "top": 87,
+    "right": 949,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 72,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Date",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 949,
+    "top": 87,
+    "right": 982,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 73,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Add Decimal Place",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 990,
+    "top": 87,
+    "right": 1023,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 74,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Delete Decimal Place",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 1023,
+    "top": 87,
+    "right": 1056,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 75,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Increase",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 1064,
+    "top": 87,
+    "right": 1097,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 76,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Decrease",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 1097,
+    "top": 87,
+    "right": 1130,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 77,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "Borders (Shift to overwrite)",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 1138,
+    "top": 87,
+    "right": 1182,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 78,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "Border Style",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 1182,
+    "top": 87,
+    "right": 1226,
+    "bottom": 122
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 79,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "Border Color",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 1226,
+    "top": 87,
+    "right": 1270,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 80,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "Conditional",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 1278,
+    "top": 87,
+    "right": 1322,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 81,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Left-To-Right",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 1330,
+    "top": 87,
+    "right": 1363,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 82,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Right-To-Left",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 1363,
+    "top": 87,
+    "right": 1396,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 83,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Text direction from left to right",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 1404,
+    "top": 87,
+    "right": 1437,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 84,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Text direction from top to bottom",
+   "containers": [
+    "Formatting"
+   ],
+   "rect": {
+    "left": 1437,
+    "top": 87,
+    "right": 1470,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 85,
+   "source": "uia",
+   "control_type": "ToolBar",
+   "name": "Formula Tool Bar",
+   "ocr_text": "٠",
+   "rect": {
+    "left": 0,
+    "top": 124,
+    "right": 1610,
+    "bottom": 159
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 86,
+   "source": "uia",
+   "control_type": "ComboBox",
+   "name": "",
+   "containers": [
+    "Formula Tool Bar"
+   ],
+   "value": "B2",
+   "rect": {
+    "left": 4,
+    "top": 127,
+    "right": 148,
+    "bottom": 151
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 87,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "",
+   "containers": [
+    "Formula Tool Bar"
+   ],
+   "value": "B2",
+   "rect": {
+    "left": 5,
+    "top": 128,
+    "right": 130,
+    "bottom": 150
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 88,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Function Wizard",
+   "containers": [
+    "Formula Tool Bar"
+   ],
+   "rect": {
+    "left": 156,
+    "top": 126,
+    "right": 181,
+    "bottom": 153
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 89,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "Select Function",
+   "containers": [
+    "Formula Tool Bar"
+   ],
+   "rect": {
+    "left": 181,
+    "top": 126,
+    "right": 217,
+    "bottom": 153
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 90,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Formula",
+   "containers": [
+    "Formula Tool Bar"
+   ],
+   "rect": {
+    "left": 217,
+    "top": 126,
+    "right": 242,
+    "bottom": 153
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 91,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Expand Formula Bar",
+   "containers": [
+    "Formula Tool Bar"
+   ],
+   "rect": {
+    "left": 1579,
+    "top": 128,
+    "right": 1605,
+    "bottom": 151
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 92,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Properties",
+   "containers": [
+    "Properties"
+   ],
+   "ocr_text": "Propatiß",
+   "rect": {
+    "left": 1629,
+    "top": 131,
+    "right": 1842,
+    "bottom": 147
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 93,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Sidebar Deck Help",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1848,
+    "top": 126,
+    "right": 1864,
+    "bottom": 153
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 94,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close Sidebar Deck",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1864,
+    "top": 130,
+    "right": 1881,
+    "bottom": 149
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 95,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "Properties",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1889,
+    "top": 128,
+    "right": 1909,
+    "bottom": 147
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 96,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Style",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1619,
+    "top": 157,
+    "right": 1665,
+    "bottom": 173
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 97,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "More Options",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1852,
+    "top": 154,
+    "right": 1872,
+    "bottom": 176
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 98,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Properties",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1883,
+    "top": 152,
+    "right": 1916,
+    "bottom": 187
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 99,
+   "source": "uia",
+   "control_type": "ComboBox",
+   "name": "Paragraph style",
+   "nearby_text": [
+    "Properties"
+   ],
+   "containers": [
+    "Apply Style",
+    "Properties"
+   ],
+   "ocr_text": "ة",
+   "rect": {
+    "left": 1625,
+    "top": 184,
+    "right": 1791,
+    "bottom": 208
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 100,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Paragraph style",
+   "nearby_text": [
+    "Apply Style",
+    "Properties"
+   ],
+   "containers": [
+    "Apply Style",
+    "Properties"
+   ],
+   "value": "Default",
+   "rect": {
+    "left": 1626,
+    "top": 185,
+    "right": 1773,
+    "bottom": 207
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 101,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Clone Formatting",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1800,
+    "top": 183,
+    "right": 1825,
+    "bottom": 210
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 102,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Update",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1825,
+    "top": 183,
+    "right": 1850,
+    "bottom": 210
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 103,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "New Style from Selection",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1850,
+    "top": 183,
+    "right": 1875,
+    "bottom": 210
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 104,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Styles",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1883,
+    "top": 187,
+    "right": 1916,
+    "bottom": 222
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 105,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Character",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1619,
+    "top": 220,
+    "right": 1692,
+    "bottom": 236
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 106,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "More Options",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1852,
+    "top": 217,
+    "right": 1872,
+    "bottom": 239
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 107,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Gallery",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1883,
+    "top": 222,
+    "right": 1916,
+    "bottom": 257
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 108,
+   "source": "uia",
+   "control_type": "ComboBox",
+   "name": "Font",
+   "containers": [
+    "Font Name",
+    "Properties"
+   ],
+   "rect": {
+    "left": 1625,
+    "top": 247,
+    "right": 1788,
+    "bottom": 271
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 109,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Font",
+   "nearby_text": [
+    "Font Name"
+   ],
+   "containers": [
+    "Font Name",
+    "Properties"
+   ],
+   "value": "Liberation Sans",
+   "rect": {
+    "left": 1626,
+    "top": 248,
+    "right": 1770,
+    "bottom": 270
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 110,
+   "source": "uia",
+   "control_type": "ComboBox",
+   "name": "Font size",
+   "containers": [
+    "Font Size",
+    "Properties"
+   ],
+   "rect": {
+    "left": 1814,
+    "top": 247,
+    "right": 1875,
+    "bottom": 271
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 111,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Font size",
+   "containers": [
+    "Font Size",
+    "Properties"
+   ],
+   "value": "10 pt",
+   "rect": {
+    "left": 1815,
+    "top": 248,
+    "right": 1857,
+    "bottom": 270
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 112,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Navigator",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1883,
+    "top": 257,
+    "right": 1916,
+    "bottom": 292
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 113,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Bold",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1625,
+    "top": 276,
+    "right": 1650,
+    "bottom": 303
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 114,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "S ٠5لاI B",
+   "rect": {
+    "left": 1633,
+    "top": 282,
+    "right": 1755,
+    "bottom": 297
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 115,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Italic",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1650,
+    "top": 276,
+    "right": 1675,
+    "bottom": 303
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 116,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "Underline",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1675,
+    "top": 276,
+    "right": 1711,
+    "bottom": 303
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 117,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Strikethrough",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1711,
+    "top": 276,
+    "right": 1736,
+    "bottom": 303
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 118,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Shadow",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1736,
+    "top": 276,
+    "right": 1761,
+    "bottom": 303
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 119,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Clear",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1794,
+    "top": 276,
+    "right": 1819,
+    "bottom": 303
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 120,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Increase",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1825,
+    "top": 276,
+    "right": 1850,
+    "bottom": 303
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 121,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Decrease",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1850,
+    "top": 276,
+    "right": 1875,
+    "bottom": 303
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 122,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "Font Color",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1625,
+    "top": 306,
+    "right": 1661,
+    "bottom": 333
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 123,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "Character Spacing",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1667,
+    "top": 306,
+    "right": 1703,
+    "bottom": 333
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 124,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Superscript",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1825,
+    "top": 306,
+    "right": 1850,
+    "bottom": 333
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 125,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Subscript",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1850,
+    "top": 306,
+    "right": 1875,
+    "bottom": 333
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 126,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Functions",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1883,
+    "top": 292,
+    "right": 1916,
+    "bottom": 327
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 127,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Number Format",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1619,
+    "top": 343,
+    "right": 1727,
+    "bottom": 359
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 128,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "More Options",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1852,
+    "top": 340,
+    "right": 1872,
+    "bottom": 362
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 129,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Category",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1625,
+    "top": 369,
+    "right": 1875,
+    "bottom": 385
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 130,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Category",
+   "containers": [
+    "Properties"
+   ],
+   "value": "General",
+   "rect": {
+    "left": 1625,
+    "top": 390,
+    "right": 1753,
+    "bottom": 413
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 131,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Number",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1759,
+    "top": 388,
+    "right": 1784,
+    "bottom": 415
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 132,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Percent",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1784,
+    "top": 388,
+    "right": 1809,
+    "bottom": 415
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 133,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "Currency",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1809,
+    "top": 388,
+    "right": 1845,
+    "bottom": 415
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 134,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Decimal places:",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1625,
+    "top": 421,
+    "right": 1753,
+    "bottom": 437
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 135,
+   "source": "uia",
+   "control_type": "Spinner",
+   "name": "Decimal Places",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1759,
+    "top": 418,
+    "right": 1875,
+    "bottom": 440
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 136,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Leading zeroes:",
+   "containers": [
+    "Properties"
+   ],
+   "ocr_text": "Leadng",
+   "rect": {
+    "left": 1625,
+    "top": 443,
+    "right": 1753,
+    "bottom": 465
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 137,
+   "source": "uia",
+   "control_type": "Spinner",
+   "name": "Leading Zeroes",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1759,
+    "top": 443,
+    "right": 1875,
+    "bottom": 465
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 138,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Negative numbers in red",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1625,
+    "top": 468,
+    "right": 1774,
+    "bottom": 484
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 139,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Thousands separator",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1625,
+    "top": 487,
+    "right": 1754,
+    "bottom": 503
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 140,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Alignment",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1619,
+    "top": 513,
+    "right": 1696,
+    "bottom": 529
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 141,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "More Options",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1852,
+    "top": 510,
+    "right": 1872,
+    "bottom": 532
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 142,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Align Left",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1625,
+    "top": 539,
+    "right": 1650,
+    "bottom": 566
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 143,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Align Center",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1650,
+    "top": 539,
+    "right": 1675,
+    "bottom": 566
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 144,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Align Right",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1675,
+    "top": 539,
+    "right": 1700,
+    "bottom": 566
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 145,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Justified",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1700,
+    "top": 539,
+    "right": 1725,
+    "bottom": 566
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 146,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Left-To-Right",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1746,
+    "top": 539,
+    "right": 1771,
+    "bottom": 566
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 147,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Right-To-Left",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1771,
+    "top": 539,
+    "right": 1796,
+    "bottom": 566
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 148,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Align Top",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1799,
+    "top": 539,
+    "right": 1824,
+    "bottom": 566
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 149,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Center Vertically",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1824,
+    "top": 539,
+    "right": 1849,
+    "bottom": 566
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 150,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Align Bottom",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1849,
+    "top": 539,
+    "right": 1874,
+    "bottom": 566
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 151,
+   "source": "uia",
+   "control_type": "Document",
+   "name": "file:///…/bench/pointing/sample/budget-en.fods - LibreOffice Spreadsheets",
+   "ocr_text": "Month | Income | Rent | Transport Savings | Jan | 4200' | Feb | Mar | May | Jun",
+   "rect": {
+    "left": 36,
+    "top": 178,
+    "right": 1593,
+    "bottom": 971
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 152,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Increase",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1625,
+    "top": 569,
+    "right": 1650,
+    "bottom": 596
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 153,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Decrease",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1650,
+    "top": 569,
+    "right": 1675,
+    "bottom": 596
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 154,
+   "source": "uia",
+   "control_type": "Spinner",
+   "name": "Indent:",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1745,
+    "top": 569,
+    "right": 1874,
+    "bottom": 596
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 155,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Text orientation:",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1625,
+    "top": 599,
+    "right": 1739,
+    "bottom": 621
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 156,
+   "source": "uia",
+   "control_type": "Spinner",
+   "name": "Text orientation:",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1745,
+    "top": 599,
+    "right": 1874,
+    "bottom": 621
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 157,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Vertically stacked",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1625,
+    "top": 624,
+    "right": 1736,
+    "bottom": 652
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 158,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Text Extension From Lower Cell Border",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1748,
+    "top": 624,
+    "right": 1788,
+    "bottom": 652
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 159,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Text Extension From Upper Cell Border",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1791,
+    "top": 624,
+    "right": 1831,
+    "bottom": 652
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 160,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Text Extension Inside Cell",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1834,
+    "top": 624,
+    "right": 1874,
+    "bottom": 652
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 161,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Wrap text",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1625,
+    "top": 655,
+    "right": 1696,
+    "bottom": 671
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 162,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Merge cells",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1625,
+    "top": 674,
+    "right": 1705,
+    "bottom": 690
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 163,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Cell Appearance",
+   "containers": [
+    "Properties"
+   ],
+   "ocr_text": "CA",
+   "rect": {
+    "left": 1619,
+    "top": 700,
+    "right": 1725,
+    "bottom": 716
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 164,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "More Options",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1852,
+    "top": 697,
+    "right": 1872,
+    "bottom": 719
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 165,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Background:",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1625,
+    "top": 726,
+    "right": 1693,
+    "bottom": 753
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 166,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "Background Color",
+   "containers": [
+    "Properties"
+   ],
+   "rect": {
+    "left": 1775,
+    "top": 726,
+    "right": 1875,
+    "bottom": 753
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 167,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "Borders",
+   "nearby_text": [
+    "Border Style"
+   ],
+   "containers": [
+    "Border Style",
+    "Properties"
+   ],
+   "rect": {
+    "left": 1625,
+    "top": 756,
+    "right": 1688,
+    "bottom": 810
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 168,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "Select the line style of the borders.",
+   "nearby_text": [
+    "Border Line Style"
+   ],
+   "containers": [
+    "Border Line Style",
+    "Properties"
+   ],
+   "rect": {
+    "left": 1779,
+    "top": 756,
+    "right": 1875,
+    "bottom": 779
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 169,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "Border Color",
+   "nearby_text": [
+    "Border Line Color"
+   ],
+   "containers": [
+    "Border Line Color",
+    "Properties"
+   ],
+   "rect": {
+    "left": 1775,
+    "top": 784,
+    "right": 1875,
+    "bottom": 811
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 170,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Move To Home",
+   "rect": {
+    "left": 6,
+    "top": 988,
+    "right": 28,
+    "bottom": 1010
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 171,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Move Left",
+   "rect": {
+    "left": 28,
+    "top": 988,
+    "right": 50,
+    "bottom": 1010
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 172,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Move Right",
+   "rect": {
+    "left": 50,
+    "top": 988,
+    "right": 72,
+    "bottom": 1010
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 173,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Move To End",
+   "rect": {
+    "left": 72,
+    "top": 988,
+    "right": 94,
+    "bottom": 1010
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 174,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Add",
+   "rect": {
+    "left": 100,
+    "top": 988,
+    "right": 122,
+    "bottom": 1010
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 175,
+   "source": "uia",
+   "control_type": "TabItem",
+   "name": "Budget",
+   "ocr_text": "Bucw",
+   "rect": {
+    "left": 128,
+    "top": 988,
+    "right": 193,
+    "bottom": 1010
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 176,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "Sheet I of I",
+   "rect": {
+    "left": 41,
+    "top": 1018,
+    "right": 102,
+    "bottom": 1028
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 177,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "Default",
+   "rect": {
+    "left": 629,
+    "top": 1018,
+    "right": 667,
+    "bottom": 1028
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 178,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "English (I-JK)",
+   "rect": {
+    "left": 1010,
+    "top": 1018,
+    "right": 1073,
+    "bottom": 1030
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 179,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "c:jl",
+   "rect": {
+    "left": 1268,
+    "top": 1014,
+    "right": 1296,
+    "bottom": 1031
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 180,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "Average 4200 Sum: 4200",
+   "rect": {
+    "left": 1482,
+    "top": 1018,
+    "right": 1615,
+    "bottom": 1030
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 181,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "الاس",
+   "rect": {
+    "left": 1754,
+    "top": 1017,
+    "right": 1868,
+    "bottom": 1027
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 182,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "10096",
+   "rect": {
+    "left": 1883,
+    "top": 1018,
+    "right": 1910,
+    "bottom": 1028
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "other"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "budget-en.fods — LibreOffice Calc",
+   "rect": {
+    "left": 25,
+    "top": 7,
+    "right": 207,
+    "bottom": 19
+   },
+   "words": [
+    {
+     "text": "budget-en.fods",
+     "rect": {
+      "left": 25,
+      "top": 7,
+      "right": 106,
+      "bottom": 19
+     }
+    },
+    {
+     "text": "—",
+     "rect": {
+      "left": 109,
+      "top": 12,
+      "right": 121,
+      "bottom": 14
+     }
+    },
+    {
+     "text": "LibreOffice",
+     "rect": {
+      "left": 125,
+      "top": 7,
+      "right": 182,
+      "bottom": 17
+     }
+    },
+    {
+     "text": "Calc",
+     "rect": {
+      "left": 185,
+      "top": 7,
+      "right": 207,
+      "bottom": 17
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "File Edit Insert Format Styles Sheet Data Tools Window Help",
+   "rect": {
+    "left": 9,
+    "top": 30,
+    "right": 477,
+    "bottom": 43
+   },
+   "words": [
+    {
+     "text": "File",
+     "rect": {
+      "left": 9,
+      "top": 30,
+      "right": 27,
+      "bottom": 40
+     }
+    },
+    {
+     "text": "Edit",
+     "rect": {
+      "left": 43,
+      "top": 30,
+      "right": 63,
+      "bottom": 40
+     }
+    },
+    {
+     "text": "Insert",
+     "rect": {
+      "left": 120,
+      "top": 30,
+      "right": 149,
+      "bottom": 40
+     }
+    },
+    {
+     "text": "Format",
+     "rect": {
+      "left": 165,
+      "top": 30,
+      "right": 202,
+      "bottom": 40
+     }
+    },
+    {
+     "text": "Styles",
+     "rect": {
+      "left": 217,
+      "top": 30,
+      "right": 248,
+      "bottom": 43
+     }
+    },
+    {
+     "text": "Sheet",
+     "rect": {
+      "left": 263,
+      "top": 30,
+      "right": 293,
+      "bottom": 40
+     }
+    },
+    {
+     "text": "Data",
+     "rect": {
+      "left": 309,
+      "top": 30,
+      "right": 332,
+      "bottom": 40
+     }
+    },
+    {
+     "text": "Tools",
+     "rect": {
+      "left": 348,
+      "top": 30,
+      "right": 376,
+      "bottom": 40
+     }
+    },
+    {
+     "text": "Window",
+     "rect": {
+      "left": 391,
+      "top": 30,
+      "right": 436,
+      "bottom": 40
+     }
+    },
+    {
+     "text": "Help",
+     "rect": {
+      "left": 452,
+      "top": 30,
+      "right": 477,
+      "bottom": 43
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "mC؟والا",
+   "rect": {
+    "left": 578,
+    "top": 53,
+    "right": 1092,
+    "bottom": 76
+   },
+   "words": [
+    {
+     "text": "mC؟والا",
+     "rect": {
+      "left": 578,
+      "top": 53,
+      "right": 1092,
+      "bottom": 76
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "ف",
+   "rect": {
+    "left": 1232,
+    "top": 55,
+    "right": 1253,
+    "bottom": 76
+   },
+   "words": [
+    {
+     "text": "ف",
+     "rect": {
+      "left": 1232,
+      "top": 55,
+      "right": 1253,
+      "bottom": 76
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": ".00 I",
+   "rect": {
+    "left": 995,
+    "top": 96,
+    "right": 1134,
+    "bottom": 114
+   },
+   "words": [
+    {
+     "text": ".00",
+     "rect": {
+      "left": 995,
+      "top": 96,
+      "right": 1019,
+      "bottom": 114
+     }
+    },
+    {
+     "text": "I",
+     "rect": {
+      "left": 1133,
+      "top": 96,
+      "right": 1134,
+      "bottom": 113
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "٠",
+   "rect": {
+    "left": 4,
+    "top": 127,
+    "right": 276,
+    "bottom": 151
+   },
+   "words": [
+    {
+     "text": "٠",
+     "rect": {
+      "left": 4,
+      "top": 127,
+      "right": 276,
+      "bottom": 151
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "Propatiß",
+   "rect": {
+    "left": 1629,
+    "top": 135,
+    "right": 1686,
+    "bottom": 148
+   },
+   "words": [
+    {
+     "text": "Propatiß",
+     "rect": {
+      "left": 1629,
+      "top": 135,
+      "right": 1686,
+      "bottom": 148
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Month",
+   "rect": {
+    "left": 38,
+    "top": 181,
+    "right": 73,
+    "bottom": 192
+   },
+   "words": [
+    {
+     "text": "Month",
+     "rect": {
+      "left": 38,
+      "top": 181,
+      "right": 73,
+      "bottom": 192
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Income",
+   "rect": {
+    "left": 120,
+    "top": 181,
+    "right": 162,
+    "bottom": 192
+   },
+   "words": [
+    {
+     "text": "Income",
+     "rect": {
+      "left": 120,
+      "top": 181,
+      "right": 162,
+      "bottom": 192
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Rent",
+   "rect": {
+    "left": 202,
+    "top": 181,
+    "right": 229,
+    "bottom": 192
+   },
+   "words": [
+    {
+     "text": "Rent",
+     "rect": {
+      "left": 202,
+      "top": 181,
+      "right": 229,
+      "bottom": 192
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Transport Savings",
+   "rect": {
+    "left": 366,
+    "top": 181,
+    "right": 494,
+    "bottom": 195
+   },
+   "words": [
+    {
+     "text": "Transport",
+     "rect": {
+      "left": 366,
+      "top": 181,
+      "right": 421,
+      "bottom": 195
+     }
+    },
+    {
+     "text": "Savings",
+     "rect": {
+      "left": 448,
+      "top": 181,
+      "right": 494,
+      "bottom": 195
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "ة",
+   "rect": {
+    "left": 1625,
+    "top": 184,
+    "right": 1872,
+    "bottom": 209
+   },
+   "words": [
+    {
+     "text": "ة",
+     "rect": {
+      "left": 1625,
+      "top": 184,
+      "right": 1872,
+      "bottom": 209
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Jan",
+   "rect": {
+    "left": 38,
+    "top": 198,
+    "right": 58,
+    "bottom": 209
+   },
+   "words": [
+    {
+     "text": "Jan",
+     "rect": {
+      "left": 38,
+      "top": 198,
+      "right": 58,
+      "bottom": 209
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "4200",
+   "rect": {
+    "left": 169,
+    "top": 198,
+    "right": 198,
+    "bottom": 208
+   },
+   "words": [
+    {
+     "text": "4200",
+     "rect": {
+      "left": 169,
+      "top": 198,
+      "right": 198,
+      "bottom": 208
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "1500",
+   "rect": {
+    "left": 252,
+    "top": 198,
+    "right": 280,
+    "bottom": 209
+   },
+   "words": [
+    {
+     "text": "1500",
+     "rect": {
+      "left": 252,
+      "top": 198,
+      "right": 280,
+      "bottom": 209
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "620",
+   "rect": {
+    "left": 341,
+    "top": 198,
+    "right": 362,
+    "bottom": 209
+   },
+   "words": [
+    {
+     "text": "620",
+     "rect": {
+      "left": 341,
+      "top": 198,
+      "right": 362,
+      "bottom": 209
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "210",
+   "rect": {
+    "left": 423,
+    "top": 198,
+    "right": 444,
+    "bottom": 209
+   },
+   "words": [
+    {
+     "text": "210",
+     "rect": {
+      "left": 423,
+      "top": 198,
+      "right": 444,
+      "bottom": 209
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "800",
+   "rect": {
+    "left": 505,
+    "top": 198,
+    "right": 526,
+    "bottom": 209
+   },
+   "words": [
+    {
+     "text": "800",
+     "rect": {
+      "left": 505,
+      "top": 198,
+      "right": 526,
+      "bottom": 209
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "4200'",
+   "rect": {
+    "left": 169,
+    "top": 209,
+    "right": 202,
+    "bottom": 226
+   },
+   "words": [
+    {
+     "text": "4200'",
+     "rect": {
+      "left": 169,
+      "top": 209,
+      "right": 202,
+      "bottom": 226
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Feb",
+   "rect": {
+    "left": 38,
+    "top": 215,
+    "right": 60,
+    "bottom": 226
+   },
+   "words": [
+    {
+     "text": "Feb",
+     "rect": {
+      "left": 38,
+      "top": 215,
+      "right": 60,
+      "bottom": 226
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "1500",
+   "rect": {
+    "left": 252,
+    "top": 215,
+    "right": 280,
+    "bottom": 226
+   },
+   "words": [
+    {
+     "text": "1500",
+     "rect": {
+      "left": 252,
+      "top": 215,
+      "right": 280,
+      "bottom": 226
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "580",
+   "rect": {
+    "left": 341,
+    "top": 215,
+    "right": 362,
+    "bottom": 226
+   },
+   "words": [
+    {
+     "text": "580",
+     "rect": {
+      "left": 341,
+      "top": 215,
+      "right": 362,
+      "bottom": 226
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "190",
+   "rect": {
+    "left": 423,
+    "top": 215,
+    "right": 444,
+    "bottom": 226
+   },
+   "words": [
+    {
+     "text": "190",
+     "rect": {
+      "left": 423,
+      "top": 215,
+      "right": 444,
+      "bottom": 226
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "900",
+   "rect": {
+    "left": 505,
+    "top": 215,
+    "right": 526,
+    "bottom": 226
+   },
+   "words": [
+    {
+     "text": "900",
+     "rect": {
+      "left": 505,
+      "top": 215,
+      "right": 526,
+      "bottom": 226
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Mar",
+   "rect": {
+    "left": 38,
+    "top": 232,
+    "right": 60,
+    "bottom": 243
+   },
+   "words": [
+    {
+     "text": "Mar",
+     "rect": {
+      "left": 38,
+      "top": 232,
+      "right": 60,
+      "bottom": 243
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "4350",
+   "rect": {
+    "left": 169,
+    "top": 232,
+    "right": 198,
+    "bottom": 243
+   },
+   "words": [
+    {
+     "text": "4350",
+     "rect": {
+      "left": 169,
+      "top": 232,
+      "right": 198,
+      "bottom": 243
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "1500",
+   "rect": {
+    "left": 252,
+    "top": 232,
+    "right": 280,
+    "bottom": 243
+   },
+   "words": [
+    {
+     "text": "1500",
+     "rect": {
+      "left": 252,
+      "top": 232,
+      "right": 280,
+      "bottom": 243
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "230",
+   "rect": {
+    "left": 423,
+    "top": 232,
+    "right": 444,
+    "bottom": 243
+   },
+   "words": [
+    {
+     "text": "230",
+     "rect": {
+      "left": 423,
+      "top": 232,
+      "right": 444,
+      "bottom": 243
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "850",
+   "rect": {
+    "left": 505,
+    "top": 232,
+    "right": 526,
+    "bottom": 243
+   },
+   "words": [
+    {
+     "text": "850",
+     "rect": {
+      "left": 505,
+      "top": 232,
+      "right": 526,
+      "bottom": 243
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "4350",
+   "rect": {
+    "left": 169,
+    "top": 249,
+    "right": 198,
+    "bottom": 260
+   },
+   "words": [
+    {
+     "text": "4350",
+     "rect": {
+      "left": 169,
+      "top": 249,
+      "right": 198,
+      "bottom": 260
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "1500",
+   "rect": {
+    "left": 252,
+    "top": 249,
+    "right": 280,
+    "bottom": 260
+   },
+   "words": [
+    {
+     "text": "1500",
+     "rect": {
+      "left": 252,
+      "top": 249,
+      "right": 280,
+      "bottom": 260
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "600",
+   "rect": {
+    "left": 341,
+    "top": 249,
+    "right": 362,
+    "bottom": 260
+   },
+   "words": [
+    {
+     "text": "600",
+     "rect": {
+      "left": 341,
+      "top": 249,
+      "right": 362,
+      "bottom": 260
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "200",
+   "rect": {
+    "left": 423,
+    "top": 249,
+    "right": 444,
+    "bottom": 260
+   },
+   "words": [
+    {
+     "text": "200",
+     "rect": {
+      "left": 423,
+      "top": 249,
+      "right": 444,
+      "bottom": 260
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "950",
+   "rect": {
+    "left": 505,
+    "top": 249,
+    "right": 526,
+    "bottom": 260
+   },
+   "words": [
+    {
+     "text": "950",
+     "rect": {
+      "left": 505,
+      "top": 249,
+      "right": 526,
+      "bottom": 260
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Sans",
+   "rect": {
+    "left": 1684,
+    "top": 255,
+    "right": 1709,
+    "bottom": 265
+   },
+   "words": [
+    {
+     "text": "Sans",
+     "rect": {
+      "left": 1684,
+      "top": 255,
+      "right": 1709,
+      "bottom": 265
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "IO pt",
+   "rect": {
+    "left": 1818,
+    "top": 255,
+    "right": 1844,
+    "bottom": 267
+   },
+   "words": [
+    {
+     "text": "IO",
+     "rect": {
+      "left": 1818,
+      "top": 255,
+      "right": 1830,
+      "bottom": 265
+     }
+    },
+    {
+     "text": "pt",
+     "rect": {
+      "left": 1832,
+      "top": 256,
+      "right": 1844,
+      "bottom": 267
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "May",
+   "rect": {
+    "left": 38,
+    "top": 266,
+    "right": 62,
+    "bottom": 280
+   },
+   "words": [
+    {
+     "text": "May",
+     "rect": {
+      "left": 38,
+      "top": 266,
+      "right": 62,
+      "bottom": 280
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "4500",
+   "rect": {
+    "left": 169,
+    "top": 266,
+    "right": 198,
+    "bottom": 277
+   },
+   "words": [
+    {
+     "text": "4500",
+     "rect": {
+      "left": 169,
+      "top": 266,
+      "right": 198,
+      "bottom": 277
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "1550",
+   "rect": {
+    "left": 252,
+    "top": 266,
+    "right": 280,
+    "bottom": 277
+   },
+   "words": [
+    {
+     "text": "1550",
+     "rect": {
+      "left": 252,
+      "top": 266,
+      "right": 280,
+      "bottom": 277
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "700",
+   "rect": {
+    "left": 341,
+    "top": 266,
+    "right": 362,
+    "bottom": 277
+   },
+   "words": [
+    {
+     "text": "700",
+     "rect": {
+      "left": 341,
+      "top": 266,
+      "right": 362,
+      "bottom": 277
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "260",
+   "rect": {
+    "left": 423,
+    "top": 266,
+    "right": 444,
+    "bottom": 277
+   },
+   "words": [
+    {
+     "text": "260",
+     "rect": {
+      "left": 423,
+      "top": 266,
+      "right": 444,
+      "bottom": 277
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "900",
+   "rect": {
+    "left": 505,
+    "top": 266,
+    "right": 526,
+    "bottom": 277
+   },
+   "words": [
+    {
+     "text": "900",
+     "rect": {
+      "left": 505,
+      "top": 266,
+      "right": 526,
+      "bottom": 277
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "S ٠5لاI B",
+   "rect": {
+    "left": 1633,
+    "top": 282,
+    "right": 1755,
+    "bottom": 297
+   },
+   "words": [
+    {
+     "text": "S",
+     "rect": {
+      "left": 1745,
+      "top": 282,
+      "right": 1755,
+      "bottom": 297
+     }
+    },
+    {
+     "text": "٠5لاI",
+     "rect": {
+      "left": 1647,
+      "top": 282,
+      "right": 1732,
+      "bottom": 297
+     }
+    },
+    {
+     "text": "B",
+     "rect": {
+      "left": 1633,
+      "top": 282,
+      "right": 1644,
+      "bottom": 297
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Jun",
+   "rect": {
+    "left": 38,
+    "top": 283,
+    "right": 58,
+    "bottom": 294
+   },
+   "words": [
+    {
+     "text": "Jun",
+     "rect": {
+      "left": 38,
+      "top": 283,
+      "right": 58,
+      "bottom": 294
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "4500",
+   "rect": {
+    "left": 169,
+    "top": 283,
+    "right": 198,
+    "bottom": 294
+   },
+   "words": [
+    {
+     "text": "4500",
+     "rect": {
+      "left": 169,
+      "top": 283,
+      "right": 198,
+      "bottom": 294
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "1550",
+   "rect": {
+    "left": 252,
+    "top": 283,
+    "right": 280,
+    "bottom": 294
+   },
+   "words": [
+    {
+     "text": "1550",
+     "rect": {
+      "left": 252,
+      "top": 283,
+      "right": 280,
+      "bottom": 294
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "660",
+   "rect": {
+    "left": 341,
+    "top": 283,
+    "right": 362,
+    "bottom": 294
+   },
+   "words": [
+    {
+     "text": "660",
+     "rect": {
+      "left": 341,
+      "top": 283,
+      "right": 362,
+      "bottom": 294
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "240",
+   "rect": {
+    "left": 423,
+    "top": 283,
+    "right": 444,
+    "bottom": 294
+   },
+   "words": [
+    {
+     "text": "240",
+     "rect": {
+      "left": 423,
+      "top": 283,
+      "right": 444,
+      "bottom": 294
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "1000",
+   "rect": {
+    "left": 498,
+    "top": 283,
+    "right": 526,
+    "bottom": 294
+   },
+   "words": [
+    {
+     "text": "1000",
+     "rect": {
+      "left": 498,
+      "top": 283,
+      "right": 526,
+      "bottom": 294
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "10",
+   "rect": {
+    "left": 13,
+    "top": 335,
+    "right": 25,
+    "bottom": 344
+   },
+   "words": [
+    {
+     "text": "10",
+     "rect": {
+      "left": 13,
+      "top": 335,
+      "right": 25,
+      "bottom": 344
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "11",
+   "rect": {
+    "left": 13,
+    "top": 352,
+    "right": 23,
+    "bottom": 361
+   },
+   "words": [
+    {
+     "text": "11",
+     "rect": {
+      "left": 13,
+      "top": 352,
+      "right": 23,
+      "bottom": 361
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "12",
+   "rect": {
+    "left": 13,
+    "top": 369,
+    "right": 25,
+    "bottom": 379
+   },
+   "words": [
+    {
+     "text": "12",
+     "rect": {
+      "left": 13,
+      "top": 369,
+      "right": 25,
+      "bottom": 379
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "13",
+   "rect": {
+    "left": 13,
+    "top": 386,
+    "right": 24,
+    "bottom": 396
+   },
+   "words": [
+    {
+     "text": "13",
+     "rect": {
+      "left": 13,
+      "top": 386,
+      "right": 24,
+      "bottom": 396
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "15",
+   "rect": {
+    "left": 13,
+    "top": 420,
+    "right": 25,
+    "bottom": 430
+   },
+   "words": [
+    {
+     "text": "15",
+     "rect": {
+      "left": 13,
+      "top": 420,
+      "right": 25,
+      "bottom": 430
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "places:",
+   "rect": {
+    "left": 1670,
+    "top": 425,
+    "right": 1706,
+    "bottom": 437
+   },
+   "words": [
+    {
+     "text": "places:",
+     "rect": {
+      "left": 1670,
+      "top": 425,
+      "right": 1706,
+      "bottom": 437
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "16",
+   "rect": {
+    "left": 13,
+    "top": 437,
+    "right": 25,
+    "bottom": 446
+   },
+   "words": [
+    {
+     "text": "16",
+     "rect": {
+      "left": 13,
+      "top": 437,
+      "right": 25,
+      "bottom": 446
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Leadng",
+   "rect": {
+    "left": 1625,
+    "top": 450,
+    "right": 1667,
+    "bottom": 463
+   },
+   "words": [
+    {
+     "text": "Leadng",
+     "rect": {
+      "left": 1625,
+      "top": 450,
+      "right": 1667,
+      "bottom": 463
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "17",
+   "rect": {
+    "left": 13,
+    "top": 454,
+    "right": 25,
+    "bottom": 463
+   },
+   "words": [
+    {
+     "text": "17",
+     "rect": {
+      "left": 13,
+      "top": 454,
+      "right": 25,
+      "bottom": 463
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "18",
+   "rect": {
+    "left": 13,
+    "top": 471,
+    "right": 25,
+    "bottom": 480
+   },
+   "words": [
+    {
+     "text": "18",
+     "rect": {
+      "left": 13,
+      "top": 471,
+      "right": 25,
+      "bottom": 480
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Negative nurnbers in red",
+   "rect": {
+    "left": 1643,
+    "top": 472,
+    "right": 1771,
+    "bottom": 485
+   },
+   "words": [
+    {
+     "text": "Negative",
+     "rect": {
+      "left": 1643,
+      "top": 472,
+      "right": 1690,
+      "bottom": 485
+     }
+    },
+    {
+     "text": "nurnbers",
+     "rect": {
+      "left": 1692,
+      "top": 472,
+      "right": 1738,
+      "bottom": 482
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 1741,
+      "top": 472,
+      "right": 1751,
+      "bottom": 481
+     }
+    },
+    {
+     "text": "red",
+     "rect": {
+      "left": 1754,
+      "top": 472,
+      "right": 1771,
+      "bottom": 482
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "19",
+   "rect": {
+    "left": 13,
+    "top": 488,
+    "right": 25,
+    "bottom": 497
+   },
+   "words": [
+    {
+     "text": "19",
+     "rect": {
+      "left": 13,
+      "top": 488,
+      "right": 25,
+      "bottom": 497
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Thousands sqarator",
+   "rect": {
+    "left": 1642,
+    "top": 491,
+    "right": 1752,
+    "bottom": 503
+   },
+   "words": [
+    {
+     "text": "Thousands",
+     "rect": {
+      "left": 1642,
+      "top": 491,
+      "right": 1699,
+      "bottom": 501
+     }
+    },
+    {
+     "text": "sqarator",
+     "rect": {
+      "left": 1702,
+      "top": 492,
+      "right": 1752,
+      "bottom": 503
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "24",
+   "rect": {
+    "left": 12,
+    "top": 573,
+    "right": 25,
+    "bottom": 583
+   },
+   "words": [
+    {
+     "text": "24",
+     "rect": {
+      "left": 12,
+      "top": 573,
+      "right": 25,
+      "bottom": 583
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Text orientation:",
+   "rect": {
+    "left": 1625,
+    "top": 606,
+    "right": 1710,
+    "bottom": 616
+   },
+   "words": [
+    {
+     "text": "Text",
+     "rect": {
+      "left": 1625,
+      "top": 606,
+      "right": 1647,
+      "bottom": 616
+     }
+    },
+    {
+     "text": "orientation:",
+     "rect": {
+      "left": 1649,
+      "top": 606,
+      "right": 1710,
+      "bottom": 616
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "OVerticany stacked",
+   "rect": {
+    "left": 1625,
+    "top": 631,
+    "right": 1733,
+    "bottom": 647
+   },
+   "words": [
+    {
+     "text": "OVerticany",
+     "rect": {
+      "left": 1625,
+      "top": 631,
+      "right": 1690,
+      "bottom": 647
+     }
+    },
+    {
+     "text": "stacked",
+     "rect": {
+      "left": 1693,
+      "top": 634,
+      "right": 1733,
+      "bottom": 644
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "Wrap text",
+   "rect": {
+    "left": 1642,
+    "top": 659,
+    "right": 1694,
+    "bottom": 672
+   },
+   "words": [
+    {
+     "text": "Wrap",
+     "rect": {
+      "left": 1642,
+      "top": 659,
+      "right": 1670,
+      "bottom": 672
+     }
+    },
+    {
+     "text": "text",
+     "rect": {
+      "left": 1673,
+      "top": 660,
+      "right": 1694,
+      "bottom": 669
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Merge cells",
+   "rect": {
+    "left": 1643,
+    "top": 678,
+    "right": 1702,
+    "bottom": 690
+   },
+   "words": [
+    {
+     "text": "Merge",
+     "rect": {
+      "left": 1643,
+      "top": 678,
+      "right": 1676,
+      "bottom": 690
+     }
+    },
+    {
+     "text": "cells",
+     "rect": {
+      "left": 1679,
+      "top": 678,
+      "right": 1702,
+      "bottom": 687
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "31",
+   "rect": {
+    "left": 12,
+    "top": 692,
+    "right": 23,
+    "bottom": 702
+   },
+   "words": [
+    {
+     "text": "31",
+     "rect": {
+      "left": 12,
+      "top": 692,
+      "right": 23,
+      "bottom": 702
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "CA",
+   "rect": {
+    "left": 1636,
+    "top": 703,
+    "right": 1655,
+    "bottom": 713
+   },
+   "words": [
+    {
+     "text": "CA",
+     "rect": {
+      "left": 1636,
+      "top": 703,
+      "right": 1655,
+      "bottom": 713
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Bucw",
+   "rect": {
+    "left": 140,
+    "top": 994,
+    "right": 180,
+    "bottom": 1006
+   },
+   "words": [
+    {
+     "text": "Bucw",
+     "rect": {
+      "left": 140,
+      "top": 994,
+      "right": 180,
+      "bottom": 1006
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "c:jl",
+   "rect": {
+    "left": 1268,
+    "top": 1014,
+    "right": 1296,
+    "bottom": 1031
+   },
+   "words": [
+    {
+     "text": "c:jl",
+     "rect": {
+      "left": 1268,
+      "top": 1014,
+      "right": 1296,
+      "bottom": 1031
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "الاس",
+   "rect": {
+    "left": 1754,
+    "top": 1017,
+    "right": 1868,
+    "bottom": 1027
+   },
+   "words": [
+    {
+     "text": "الاس",
+     "rect": {
+      "left": 1754,
+      "top": 1017,
+      "right": 1868,
+      "bottom": 1027
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Sheet I of I",
+   "rect": {
+    "left": 41,
+    "top": 1018,
+    "right": 102,
+    "bottom": 1028
+   },
+   "words": [
+    {
+     "text": "Sheet",
+     "rect": {
+      "left": 41,
+      "top": 1018,
+      "right": 71,
+      "bottom": 1028
+     }
+    },
+    {
+     "text": "I",
+     "rect": {
+      "left": 74,
+      "top": 1018,
+      "right": 78,
+      "bottom": 1028
+     }
+    },
+    {
+     "text": "of",
+     "rect": {
+      "left": 82,
+      "top": 1018,
+      "right": 94,
+      "bottom": 1028
+     }
+    },
+    {
+     "text": "I",
+     "rect": {
+      "left": 97,
+      "top": 1018,
+      "right": 102,
+      "bottom": 1028
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Default",
+   "rect": {
+    "left": 629,
+    "top": 1018,
+    "right": 667,
+    "bottom": 1028
+   },
+   "words": [
+    {
+     "text": "Default",
+     "rect": {
+      "left": 629,
+      "top": 1018,
+      "right": 667,
+      "bottom": 1028
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "English (I-JK)",
+   "rect": {
+    "left": 1010,
+    "top": 1018,
+    "right": 1073,
+    "bottom": 1030
+   },
+   "words": [
+    {
+     "text": "English",
+     "rect": {
+      "left": 1010,
+      "top": 1018,
+      "right": 1047,
+      "bottom": 1030
+     }
+    },
+    {
+     "text": "(I-JK)",
+     "rect": {
+      "left": 1050,
+      "top": 1018,
+      "right": 1073,
+      "bottom": 1030
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Average 4200 Sum: 4200",
+   "rect": {
+    "left": 1482,
+    "top": 1018,
+    "right": 1615,
+    "bottom": 1030
+   },
+   "words": [
+    {
+     "text": "Average",
+     "rect": {
+      "left": 1482,
+      "top": 1018,
+      "right": 1528,
+      "bottom": 1030
+     }
+    },
+    {
+     "text": "4200",
+     "rect": {
+      "left": 1531,
+      "top": 1018,
+      "right": 1558,
+      "bottom": 1029
+     }
+    },
+    {
+     "text": "Sum:",
+     "rect": {
+      "left": 1561,
+      "top": 1018,
+      "right": 1587,
+      "bottom": 1028
+     }
+    },
+    {
+     "text": "4200",
+     "rect": {
+      "left": 1590,
+      "top": 1018,
+      "right": 1615,
+      "bottom": 1028
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "10096",
+   "rect": {
+    "left": 1883,
+    "top": 1018,
+    "right": 1910,
+    "bottom": 1028
+   },
+   "words": [
+    {
+     "text": "10096",
+     "rect": {
+      "left": 1883,
+      "top": 1018,
+      "right": 1910,
+      "bottom": 1028
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}

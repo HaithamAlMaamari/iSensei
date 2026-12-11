@@ -1,0 +1,12 @@
+app = "calc"
+state = "find_replace"
+ui = "en"
+captured = "2026-12-11"
+process = "soffice.bin"
+title = "Find and Replace"
+image_size = [566, 305]
+scale = 1.0
+rtl_layout = false
+candidates = 19
+os = "Windows-11-10.0.26300-SP0"
+app_version = "LibreOffice 26.8.3.1"

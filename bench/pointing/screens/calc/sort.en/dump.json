@@ -1,0 +1,1451 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "soffice.bin",
+  "title": "Sort",
+  "class_name": "SALSUBFRAME",
+  "rect": {
+   "left": 707,
+   "top": 262,
+   "right": 1212,
+   "bottom": 762
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "image_size": [
+  505,
+  500
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 7,
+  "accessibility": 84,
+  "ocr": 316,
+  "candidates": 0,
+  "total": 410
+ },
+ "counts": {
+  "accessibility_nodes": 55,
+  "ocr_lines": 24,
+  "candidates": 30,
+  "from_accessibility": 30,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimise",
+   "rect": {
+    "left": 1072,
+    "top": 263,
+    "right": 1119,
+    "bottom": 293
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Maximise",
+   "rect": {
+    "left": 1119,
+    "top": 263,
+    "right": 1165,
+    "bottom": 293
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "rect": {
+    "left": 1165,
+    "top": 263,
+    "right": 1212,
+    "bottom": 293
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Sort Key 1",
+   "containers": [
+    "Sort Key 1",
+    "Sort"
+   ],
+   "rect": {
+    "left": 872,
+    "top": 307,
+    "right": 930,
+    "bottom": 323
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Sort Criteria",
+   "containers": [
+    "Sort"
+   ],
+   "rect": {
+    "left": 720,
+    "top": 305,
+    "right": 860,
+    "bottom": 375
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Column",
+   "containers": [
+    "Sort Key 1",
+    "Sort"
+   ],
+   "ocr_text": "n إن",
+   "rect": {
+    "left": 884,
+    "top": 329,
+    "right": 932,
+    "bottom": 367
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Column",
+   "containers": [
+    "Sort Key 1",
+    "Sort"
+   ],
+   "value": "Month",
+   "rect": {
+    "left": 944,
+    "top": 336,
+    "right": 1103,
+    "bottom": 359
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Ascending",
+   "containers": [
+    "Sort Key 1",
+    "Sort"
+   ],
+   "ocr_text": "O Ascendng",
+   "rect": {
+    "left": 1115,
+    "top": 329,
+    "right": 1197,
+    "bottom": 345
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Descending",
+   "containers": [
+    "Sort Key 1",
+    "Sort"
+   ],
+   "ocr_text": "o",
+   "rect": {
+    "left": 1115,
+    "top": 351,
+    "right": 1197,
+    "bottom": 367
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Sort Key 2",
+   "containers": [
+    "Sort Key 2",
+    "Sort"
+   ],
+   "rect": {
+    "left": 872,
+    "top": 379,
+    "right": 930,
+    "bottom": 395
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Options",
+   "containers": [
+    "Sort"
+   ],
+   "rect": {
+    "left": 720,
+    "top": 375,
+    "right": 860,
+    "bottom": 445
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Column",
+   "containers": [
+    "Sort Key 2",
+    "Sort"
+   ],
+   "ocr_text": "n إن",
+   "rect": {
+    "left": 884,
+    "top": 401,
+    "right": 932,
+    "bottom": 439
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Column",
+   "containers": [
+    "Sort Key 2",
+    "Sort"
+   ],
+   "value": "- undefined -",
+   "rect": {
+    "left": 944,
+    "top": 408,
+    "right": 1103,
+    "bottom": 431
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Ascending",
+   "containers": [
+    "Sort Key 2",
+    "Sort"
+   ],
+   "ocr_text": "O Ascendng",
+   "rect": {
+    "left": 1115,
+    "top": 401,
+    "right": 1197,
+    "bottom": 417
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Descending",
+   "containers": [
+    "Sort Key 2",
+    "Sort"
+   ],
+   "ocr_text": "o",
+   "rect": {
+    "left": 1115,
+    "top": 423,
+    "right": 1197,
+    "bottom": 439
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Sort Key 3",
+   "containers": [
+    "Sort Key 3",
+    "Sort"
+   ],
+   "rect": {
+    "left": 872,
+    "top": 451,
+    "right": 930,
+    "bottom": 467
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Column",
+   "containers": [
+    "Sort Key 3",
+    "Sort"
+   ],
+   "rect": {
+    "left": 884,
+    "top": 473,
+    "right": 932,
+    "bottom": 511
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Column",
+   "containers": [
+    "Sort Key 3",
+    "Sort"
+   ],
+   "value": "- undefined -",
+   "rect": {
+    "left": 944,
+    "top": 480,
+    "right": 1103,
+    "bottom": 503
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Ascending",
+   "containers": [
+    "Sort Key 3",
+    "Sort"
+   ],
+   "rect": {
+    "left": 1115,
+    "top": 473,
+    "right": 1197,
+    "bottom": 489
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Descending",
+   "containers": [
+    "Sort Key 3",
+    "Sort"
+   ],
+   "rect": {
+    "left": 1115,
+    "top": 495,
+    "right": 1197,
+    "bottom": 511
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Sort Options",
+   "containers": [
+    "Sort Options",
+    "Sort"
+   ],
+   "ocr_text": "Sort (h*i01'b",
+   "rect": {
+    "left": 872,
+    "top": 622,
+    "right": 943,
+    "bottom": 638
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Headers:",
+   "containers": [
+    "Sort Options",
+    "Sort"
+   ],
+   "rect": {
+    "left": 878,
+    "top": 641,
+    "right": 930,
+    "bottom": 657
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Range contains column labels",
+   "containers": [
+    "Sort Options",
+    "Sort"
+   ],
+   "rect": {
+    "left": 933,
+    "top": 641,
+    "right": 1110,
+    "bottom": 657
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Direction:",
+   "containers": [
+    "Sort Options",
+    "Sort"
+   ],
+   "rect": {
+    "left": 878,
+    "top": 660,
+    "right": 930,
+    "bottom": 676
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Top to bottom (sort rows)",
+   "containers": [
+    "Sort Options",
+    "Sort"
+   ],
+   "rect": {
+    "left": 933,
+    "top": 660,
+    "right": 1110,
+    "bottom": 676
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Left to right (sort columns)",
+   "containers": [
+    "Sort Options",
+    "Sort"
+   ],
+   "ocr_text": "o | Left to (sort colurnns)",
+   "rect": {
+    "left": 933,
+    "top": 679,
+    "right": 1110,
+    "bottom": 695
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Help",
+   "containers": [
+    "Sort"
+   ],
+   "rect": {
+    "left": 721,
+    "top": 718,
+    "right": 806,
+    "bottom": 748
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Reset",
+   "containers": [
+    "Sort"
+   ],
+   "rect": {
+    "left": 931,
+    "top": 718,
+    "right": 1016,
+    "bottom": 748
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "OK",
+   "containers": [
+    "Sort"
+   ],
+   "rect": {
+    "left": 1022,
+    "top": 718,
+    "right": 1107,
+    "bottom": 748
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Cancel",
+   "containers": [
+    "Sort"
+   ],
+   "rect": {
+    "left": 1113,
+    "top": 718,
+    "right": 1198,
+    "bottom": 748
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "Sort",
+   "rect": {
+    "left": 717,
+    "top": 273,
+    "right": 739,
+    "bottom": 283
+   },
+   "words": [
+    {
+     "text": "Sort",
+     "rect": {
+      "left": 717,
+      "top": 273,
+      "right": 739,
+      "bottom": 283
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Sort K\" I",
+   "rect": {
+    "left": 872,
+    "top": 311,
+    "right": 928,
+    "bottom": 323
+   },
+   "words": [
+    {
+     "text": "Sort",
+     "rect": {
+      "left": 872,
+      "top": 311,
+      "right": 896,
+      "bottom": 321
+     }
+    },
+    {
+     "text": "K\"",
+     "rect": {
+      "left": 899,
+      "top": 311,
+      "right": 920,
+      "bottom": 323
+     }
+    },
+    {
+     "text": "I",
+     "rect": {
+      "left": 923,
+      "top": 311,
+      "right": 928,
+      "bottom": 321
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "O Ascendng",
+   "rect": {
+    "left": 1115,
+    "top": 330,
+    "right": 1188,
+    "bottom": 346
+   },
+   "words": [
+    {
+     "text": "O",
+     "rect": {
+      "left": 1115,
+      "top": 330,
+      "right": 1128,
+      "bottom": 343
+     }
+    },
+    {
+     "text": "Ascendng",
+     "rect": {
+      "left": 1132,
+      "top": 333,
+      "right": 1188,
+      "bottom": 346
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Month",
+   "rect": {
+    "left": 947,
+    "top": 343,
+    "right": 982,
+    "bottom": 352
+   },
+   "words": [
+    {
+     "text": "Month",
+     "rect": {
+      "left": 947,
+      "top": 343,
+      "right": 982,
+      "bottom": 352
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "n إن",
+   "rect": {
+    "left": 891,
+    "top": 344,
+    "right": 932,
+    "bottom": 354
+   },
+   "words": [
+    {
+     "text": "n",
+     "rect": {
+      "left": 927,
+      "top": 347,
+      "right": 932,
+      "bottom": 354
+     }
+    },
+    {
+     "text": "إن",
+     "rect": {
+      "left": 891,
+      "top": 344,
+      "right": 915,
+      "bottom": 354
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Sort Criteria",
+   "rect": {
+    "left": 761,
+    "top": 346,
+    "right": 822,
+    "bottom": 356
+   },
+   "words": [
+    {
+     "text": "Sort",
+     "rect": {
+      "left": 761,
+      "top": 346,
+      "right": 783,
+      "bottom": 356
+     }
+    },
+    {
+     "text": "Criteria",
+     "rect": {
+      "left": 785,
+      "top": 346,
+      "right": 822,
+      "bottom": 355
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "o",
+   "rect": {
+    "left": 1115,
+    "top": 352,
+    "right": 1128,
+    "bottom": 366
+   },
+   "words": [
+    {
+     "text": "o",
+     "rect": {
+      "left": 1115,
+      "top": 352,
+      "right": 1128,
+      "bottom": 366
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Sort K\" 2",
+   "rect": {
+    "left": 872,
+    "top": 383,
+    "right": 929,
+    "bottom": 395
+   },
+   "words": [
+    {
+     "text": "Sort",
+     "rect": {
+      "left": 872,
+      "top": 383,
+      "right": 896,
+      "bottom": 393
+     }
+    },
+    {
+     "text": "K\"",
+     "rect": {
+      "left": 899,
+      "top": 383,
+      "right": 920,
+      "bottom": 395
+     }
+    },
+    {
+     "text": "2",
+     "rect": {
+      "left": 922,
+      "top": 383,
+      "right": 929,
+      "bottom": 393
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "O Ascendng",
+   "rect": {
+    "left": 1115,
+    "top": 402,
+    "right": 1188,
+    "bottom": 418
+   },
+   "words": [
+    {
+     "text": "O",
+     "rect": {
+      "left": 1115,
+      "top": 402,
+      "right": 1128,
+      "bottom": 415
+     }
+    },
+    {
+     "text": "Ascendng",
+     "rect": {
+      "left": 1132,
+      "top": 405,
+      "right": 1188,
+      "bottom": 418
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "- undefined -",
+   "rect": {
+    "left": 946,
+    "top": 415,
+    "right": 1016,
+    "bottom": 425
+   },
+   "words": [
+    {
+     "text": "-",
+     "rect": {
+      "left": 946,
+      "top": 420,
+      "right": 951,
+      "bottom": 422
+     }
+    },
+    {
+     "text": "undefined",
+     "rect": {
+      "left": 954,
+      "top": 415,
+      "right": 1008,
+      "bottom": 425
+     }
+    },
+    {
+     "text": "-",
+     "rect": {
+      "left": 1011,
+      "top": 420,
+      "right": 1016,
+      "bottom": 422
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "n إن",
+   "rect": {
+    "left": 891,
+    "top": 416,
+    "right": 932,
+    "bottom": 426
+   },
+   "words": [
+    {
+     "text": "n",
+     "rect": {
+      "left": 927,
+      "top": 419,
+      "right": 932,
+      "bottom": 426
+     }
+    },
+    {
+     "text": "إن",
+     "rect": {
+      "left": 891,
+      "top": 416,
+      "right": 915,
+      "bottom": 426
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "o",
+   "rect": {
+    "left": 1115,
+    "top": 424,
+    "right": 1128,
+    "bottom": 438
+   },
+   "words": [
+    {
+     "text": "o",
+     "rect": {
+      "left": 1115,
+      "top": 424,
+      "right": 1128,
+      "bottom": 438
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Sort Key 3",
+   "rect": {
+    "left": 872,
+    "top": 455,
+    "right": 929,
+    "bottom": 467
+   },
+   "words": [
+    {
+     "text": "Sort",
+     "rect": {
+      "left": 872,
+      "top": 455,
+      "right": 896,
+      "bottom": 464
+     }
+    },
+    {
+     "text": "Key",
+     "rect": {
+      "left": 900,
+      "top": 455,
+      "right": 920,
+      "bottom": 467
+     }
+    },
+    {
+     "text": "3",
+     "rect": {
+      "left": 923,
+      "top": 455,
+      "right": 929,
+      "bottom": 464
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "O Ascending",
+   "rect": {
+    "left": 1115,
+    "top": 474,
+    "right": 1188,
+    "bottom": 489
+   },
+   "words": [
+    {
+     "text": "O",
+     "rect": {
+      "left": 1115,
+      "top": 474,
+      "right": 1128,
+      "bottom": 487
+     }
+    },
+    {
+     "text": "Ascending",
+     "rect": {
+      "left": 1132,
+      "top": 477,
+      "right": 1188,
+      "bottom": 489
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "- undefined -",
+   "rect": {
+    "left": 947,
+    "top": 487,
+    "right": 1016,
+    "bottom": 496
+   },
+   "words": [
+    {
+     "text": "-",
+     "rect": {
+      "left": 947,
+      "top": 492,
+      "right": 950,
+      "bottom": 493
+     }
+    },
+    {
+     "text": "undefined",
+     "rect": {
+      "left": 955,
+      "top": 487,
+      "right": 1008,
+      "bottom": 496
+     }
+    },
+    {
+     "text": "-",
+     "rect": {
+      "left": 1012,
+      "top": 492,
+      "right": 1016,
+      "bottom": 493
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Column",
+   "rect": {
+    "left": 891,
+    "top": 488,
+    "right": 932,
+    "bottom": 497
+   },
+   "words": [
+    {
+     "text": "Column",
+     "rect": {
+      "left": 891,
+      "top": 488,
+      "right": 932,
+      "bottom": 497
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "CD Descending",
+   "rect": {
+    "left": 1115,
+    "top": 496,
+    "right": 1194,
+    "bottom": 511
+   },
+   "words": [
+    {
+     "text": "CD",
+     "rect": {
+      "left": 1115,
+      "top": 496,
+      "right": 1128,
+      "bottom": 509
+     }
+    },
+    {
+     "text": "Descending",
+     "rect": {
+      "left": 1133,
+      "top": 499,
+      "right": 1194,
+      "bottom": 511
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Sort (h*i01'b",
+   "rect": {
+    "left": 872,
+    "top": 626,
+    "right": 943,
+    "bottom": 638
+   },
+   "words": [
+    {
+     "text": "Sort",
+     "rect": {
+      "left": 872,
+      "top": 626,
+      "right": 896,
+      "bottom": 636
+     }
+    },
+    {
+     "text": "(h*i01'b",
+     "rect": {
+      "left": 899,
+      "top": 626,
+      "right": 943,
+      "bottom": 638
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Headers: Range contains colurnn labels",
+   "rect": {
+    "left": 885,
+    "top": 645,
+    "right": 1108,
+    "bottom": 658
+   },
+   "words": [
+    {
+     "text": "Headers:",
+     "rect": {
+      "left": 885,
+      "top": 645,
+      "right": 930,
+      "bottom": 655
+     }
+    },
+    {
+     "text": "Range",
+     "rect": {
+      "left": 951,
+      "top": 645,
+      "right": 984,
+      "bottom": 658
+     }
+    },
+    {
+     "text": "contains",
+     "rect": {
+      "left": 986,
+      "top": 645,
+      "right": 1031,
+      "bottom": 655
+     }
+    },
+    {
+     "text": "colurnn",
+     "rect": {
+      "left": 1034,
+      "top": 645,
+      "right": 1074,
+      "bottom": 655
+     }
+    },
+    {
+     "text": "labels",
+     "rect": {
+      "left": 1077,
+      "top": 645,
+      "right": 1108,
+      "bottom": 655
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Drection: O Top to bottom (sort rows)",
+   "rect": {
+    "left": 879,
+    "top": 661,
+    "right": 1084,
+    "bottom": 676
+   },
+   "words": [
+    {
+     "text": "Drection:",
+     "rect": {
+      "left": 879,
+      "top": 664,
+      "right": 930,
+      "bottom": 674
+     }
+    },
+    {
+     "text": "O",
+     "rect": {
+      "left": 933,
+      "top": 661,
+      "right": 946,
+      "bottom": 674
+     }
+    },
+    {
+     "text": "Top",
+     "rect": {
+      "left": 950,
+      "top": 664,
+      "right": 969,
+      "bottom": 676
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 972,
+      "top": 665,
+      "right": 983,
+      "bottom": 674
+     }
+    },
+    {
+     "text": "bottom",
+     "rect": {
+      "left": 986,
+      "top": 664,
+      "right": 1025,
+      "bottom": 674
+     }
+    },
+    {
+     "text": "(sort",
+     "rect": {
+      "left": 1028,
+      "top": 664,
+      "right": 1053,
+      "bottom": 675
+     }
+    },
+    {
+     "text": "rows)",
+     "rect": {
+      "left": 1055,
+      "top": 664,
+      "right": 1084,
+      "bottom": 676
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "o",
+   "rect": {
+    "left": 933,
+    "top": 680,
+    "right": 946,
+    "bottom": 694
+   },
+   "words": [
+    {
+     "text": "o",
+     "rect": {
+      "left": 933,
+      "top": 680,
+      "right": 946,
+      "bottom": 694
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Left to (sort colurnns)",
+   "rect": {
+    "left": 950,
+    "top": 683,
+    "right": 1091,
+    "bottom": 695
+   },
+   "words": [
+    {
+     "text": "Left",
+     "rect": {
+      "left": 950,
+      "top": 683,
+      "right": 971,
+      "bottom": 693
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 973,
+      "top": 684,
+      "right": 984,
+      "bottom": 693
+     }
+    },
+    {
+     "text": "(sort",
+     "rect": {
+      "left": 1015,
+      "top": 683,
+      "right": 1040,
+      "bottom": 694
+     }
+    },
+    {
+     "text": "colurnns)",
+     "rect": {
+      "left": 1042,
+      "top": 683,
+      "right": 1091,
+      "bottom": 695
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Help",
+   "rect": {
+    "left": 751,
+    "top": 729,
+    "right": 776,
+    "bottom": 742
+   },
+   "words": [
+    {
+     "text": "Help",
+     "rect": {
+      "left": 751,
+      "top": 729,
+      "right": 776,
+      "bottom": 742
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Cancel",
+   "rect": {
+    "left": 1138,
+    "top": 729,
+    "right": 1173,
+    "bottom": 739
+   },
+   "words": [
+    {
+     "text": "Cancel",
+     "rect": {
+      "left": 1138,
+      "top": 729,
+      "right": 1173,
+      "bottom": 739
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}
