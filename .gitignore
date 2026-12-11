@@ -1,0 +1,37 @@
+# Node / Vite
+node_modules/
+dist/
+dist-ssr/
+*.local
+*.log
+
+# Rust / Tauri
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Python sidecar
+sidecar/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+sidecar/build/
+sidecar/dist/
+
+# Secrets: API keys live in Windows Credential Manager, never in files
+.env
+.env.*
+*.key
+
+# Screenshots captured while debugging must never be committed
+*.capture.png
+debug-captures/
+
+# Editors and OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.sw?
