@@ -1,0 +1,50 @@
+# Packaging (WP9)
+
+How the Windows installer is built and tested, and what signing will need.
+
+## What the installer holds
+
+| File in the install folder | From                                                                    |
+| -------------------------- | ----------------------------------------------------------------------- |
+| the app (`iSensei.exe`)    | the Tauri app, release build                                            |
+| `isensei-sidecar.exe`      | the Python sidecar, PyInstaller one-folder build (`bundle.externalBin`) |
+| `sidecar-runtime\`         | the sidecar's Python runtime and packages (`bundle.resources`)          |
+| `uninstall.exe`            | NSIS                                                                    |
+
+The installer is NSIS (`bundle.targets = ["nsis"]`), per user (`installMode = currentUser`, no admin), English and Arabic, and embeds the WebView2 bootstrapper (`webviewInstallMode = embedBootstrapper`), which runs only if WebView2 is missing.
+
+The sidecar is one-folder, not one-file: it starts faster, never unpacks itself into `%TEMP%`, and antivirus tools flag it less. The exe finds `sidecar-runtime\` next to itself (PyInstaller `contents_directory`).
+
+`bundle.externalBin` and `bundle.resources` live in `src-tauri/tauri.installer.conf.json`, merged in only for installer builds. Dev builds and CI's other jobs need no packaged sidecar; in a debug build the app runs the sidecar with `uv` from `sidecar/` instead (`src-tauri/src/sidecar/process.rs`).
+
+`src-tauri/windows/installer-hooks.nsh` stops a running sidecar before install and uninstall, deletes `sidecar-runtime\` before copying the new one so a reinstall or upgrade never mixes old and new files, and removes `%APPDATA%\iSensei` (the models file) when the user asks to delete app data. API keys stay in Credential Manager.
+
+## Build
+
+On Windows with Node 22+, Rust stable (MSVC) and uv:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\build-installer.ps1
+```
+
+It builds the sidecar, smoke-tests it (no real API calls: every provider points at a closed local port), copies it into `src-tauri\binaries\` (ignored by git) under Tauri's target-triple name, and runs `tauri build` with the installer config. Output: `src-tauri\target\release\bundle\nsis\iSensei_<version>_x64-setup.exe`.
+
+## Test
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\test-installer.ps1
+```
+
+Installs silently (`/S`), checks the files and the Installed apps entry, smoke-tests the installed sidecar, plants a stray file in `sidecar-runtime\` and reinstalls to prove the folder is replaced whole, then uninstalls silently and checks nothing is left. CI runs both scripts in the `installer` job on every pull request and uploads the installer as a build artifact (kept 14 days).
+
+A clean-install check on a fresh Windows 11 (VM or Windows Sandbox) is still done by hand before a release: see the steps in the WP9 pull request.
+
+## Signing (deferred)
+
+v0.1 builds are unsigned. Before binaries are published:
+
+- **Get a certificate.** Options: Azure Artifact Signing (formerly Trusted Signing; low monthly cost, identity validation, only open to some countries and entity types, so check eligibility first), an OV code-signing certificate from a CA (the key must live on a hardware token or cloud HSM), or SignPath Foundation's free signing for open-source projects (signs in their CI from a public build). EV certificates no longer skip SmartScreen's reputation building, so OV or Artifact Signing is enough.
+- **Sign every executable**, not just the installer: the app, `isensei-sidecar.exe`, the uninstaller and the installer. Tauri does this with `bundle.windows.signCommand` (or `certificateThumbprint` for a local certificate) and always add a timestamp server so signatures outlive the certificate.
+- **Sign the sidecar's own files** in `sidecar-runtime\` (`.pyd` and `.dll` files without a signature) in `build-installer.ps1`, before `tauri build` packs them. Smart App Control on Windows 11 checks DLLs as well as the exe.
+- **Keep secrets out of the repo.** Signing runs in CI from repository secrets (or the signing service's own CI), never from a key file in the tree.
+- Expect SmartScreen warnings to fade only as signed downloads build reputation.

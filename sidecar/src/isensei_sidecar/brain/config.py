@@ -9,7 +9,9 @@ this machine be called. The environment variable can turn it on, never off.
 
 from __future__ import annotations
 
+import json
 import os
+import re
 import sys
 import tomllib
 from dataclasses import dataclass
@@ -227,3 +229,86 @@ def load_config(path: Path | None = None) -> ModelsConfig:
     except tomllib.TOMLDecodeError as exc:
         raise AdapterError("config", f"{path}: not valid TOML ({exc})") from None
     return parse_config(data, str(path))
+
+
+def config_path_for_saving() -> Path:
+    """Where the settings screen writes: the file named by ``ISENSEI_MODELS_CONFIG``
+    if set, else the user's models config path."""
+    if os.environ.get(CONFIG_ENV):
+        return Path(os.environ[CONFIG_ENV])
+    return default_config_path()
+
+
+_BARE_KEY = re.compile(r"^[A-Za-z0-9_-]+$")
+
+
+def _toml_key(key: str) -> str:
+    return key if _BARE_KEY.fullmatch(key) else json.dumps(key)
+
+
+def _toml_value(value: str | int | float | bool) -> str:
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, int | float):
+        return repr(value)
+    # JSON strings with ASCII escapes are valid TOML basic strings.
+    return json.dumps(value)
+
+
+def to_toml(config: ModelsConfig) -> str:
+    """Write a config back out as TOML. ``parse_config`` reads it back unchanged."""
+    lines = [
+        "# iSensei models config, written by the settings screen.",
+        "# API keys are never stored here: `key` is the NAME of a key in the OS keychain.",
+        "",
+        "[privacy]",
+        f"local_only = {_toml_value(config.local_only)}",
+    ]
+    for p in config.providers.values():
+        lines += ["", f"[providers.{_toml_key(p.id)}]", f"kind = {_toml_value(p.kind)}"]
+        if p.base_url is not None:
+            lines.append(f"base_url = {_toml_value(p.base_url)}")
+        if p.key is not None:
+            lines.append(f"key = {_toml_value(p.key)}")
+        lines.append(f"timeout_s = {_toml_value(p.timeout_s)}")
+    for r in config.roles.values():
+        lines += [
+            "",
+            f"[roles.{_toml_key(r.name)}]",
+            f"provider = {_toml_value(r.provider)}",
+            f"model = {_toml_value(r.model)}",
+            f"max_tokens = {_toml_value(r.max_tokens)}",
+        ]
+        if r.temperature is not None:
+            lines.append(f"temperature = {_toml_value(r.temperature)}")
+        if r.effort is not None:
+            lines.append(f"effort = {_toml_value(r.effort)}")
+        if r.timeout_s is not None:
+            lines.append(f"timeout_s = {_toml_value(r.timeout_s)}")
+    return "\n".join(lines) + "\n"
+
+
+def with_changes(
+    config: ModelsConfig, roles: dict[str, Any], local_only: bool | None
+) -> ModelsConfig:
+    """A copy of ``config`` with some roles changed (provider, model, effort) and,
+    optionally, local-only mode set. Other role settings are kept. The result is
+    validated the same way a file is."""
+    data = tomllib.loads(to_toml(config))
+    if local_only is not None:
+        data["privacy"]["local_only"] = local_only
+    table = data.setdefault("roles", {})
+    for name, change in roles.items():
+        if not isinstance(change, dict):
+            raise _fail("settings", f"roles.{name} must be a table")
+        _check_fields("settings", f"roles.{name}", change, {"provider", "model", "effort"})
+        role = table.setdefault(name, {})
+        for field in ("provider", "model"):
+            if field in change:
+                role[field] = change[field].strip() if isinstance(change[field], str) else None
+        if "effort" in change:
+            if change["effort"] in (None, ""):
+                role.pop("effort", None)
+            else:
+                role["effort"] = change["effort"]
+    return parse_config(data, "settings")

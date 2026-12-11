@@ -164,6 +164,18 @@ function QuestionWindow() {
           {view.lines.map((line, i) => (
             <AnswerLine key={i} line={line} />
           ))}
+          {view.settings && (
+            <button
+              type="button"
+              onClick={() =>
+                invoke("open_settings", { section: view.settings }).catch(
+                  report,
+                )
+              }
+            >
+              {t("answer.openSettings")}
+            </button>
+          )}
         </div>
       )}
       <div className="row">

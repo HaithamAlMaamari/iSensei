@@ -64,11 +64,92 @@ export const en = {
     keyMissingNote: "One model has no API key, so only one model checked this.",
     lessSure: "Less sure: I found it from the picture only.",
     disabled: "This control is greyed out right now.",
+    noCredit:
+      "The model's account is out of credit. Add credit with the provider, or choose another model in Settings.",
+    openSettings: "Open Settings",
   },
   main: {
     tagline:
       "An on-screen teacher. It points and explains; you do the clicking.",
-    skeleton: "Early build. Settings arrive in a later version.",
+    version: "Version {{version}}",
+    quit: "Quit iSensei",
+    closeHint:
+      "Closing this window keeps iSensei running. Use Quit to stop it.",
+  },
+  setup: {
+    title: "Before you start",
+    hotkey: "To ask about any app, press these keys together:",
+    ocrOk: "Arabic text reading is installed.",
+    ocrMissing:
+      "Arabic text reading isn't installed yet, so iSensei can't read Arabic on screen. Installing it needs administrator rights.",
+    ocrStep1:
+      "Open Windows Settings, go to Language & region, and add Arabic. Keep its optional features turned on.",
+    ocrStep2: "Or run this command in PowerShell as administrator:",
+    ocrOpen: "Open language settings",
+    ocrCopy: "Copy command",
+    copied: "Copied.",
+    checkAgain: "Check again",
+    ocrRestart:
+      "After installing, restart iSensei if it still shows as missing.",
+    englishMissing:
+      "English text reading isn't installed. Add English in Language & region.",
+    keysOk: "API keys are saved for the main models.",
+    keysMissing:
+      "Add API keys for the models below. iSensei needs at least the Picker's key.",
+    notWindows: "Reading other apps works on Windows only in this version.",
+  },
+  settings: {
+    keysTitle: "API keys",
+    keysIntro:
+      "Keys are kept in Windows Credential Manager on this computer, never in files or logs. You pay the provider directly.",
+    keyStored: "Saved",
+    keyMissing: "Not set",
+    keyPlaceholder: "Paste your key",
+    save: "Save",
+    remove: "Remove",
+    usedBy: "Used by: {{roles}}",
+    notUsed: "Not used by any model right now",
+    keySaved: "Key saved.",
+    keyRemoved: "Key removed.",
+    modelsTitle: "Models",
+    modelsIntro:
+      "iSensei points only when two models from different companies agree. The Picker chooses, the Checker confirms, and the Fallback reads the picture alone when needed.",
+    rolePicker: "Picker",
+    roleChecker: "Checker",
+    roleGrounder: "Fallback",
+    provider: "Provider",
+    model: "Model",
+    effort: "Thinking effort",
+    effortDefault: "Default",
+    effortLow: "Low",
+    effortMedium: "Medium",
+    effortHigh: "High",
+    effortXhigh: "Very high",
+    effortMax: "Maximum",
+    onThisComputer: "on this computer",
+    test: "Test",
+    testing: "Testing…",
+    testOk: "Works.",
+    localOnly: "Local models only (nothing leaves this computer)",
+    localOnlyForced: "Turned on by the ISENSEI_LOCAL_ONLY setting.",
+    saveModels: "Save models",
+    saved: "Saved.",
+    unsaved: "You have unsaved changes.",
+    file: "Settings file: {{path}}",
+    builtIn: "Using the built-in defaults.",
+    sidecarDown:
+      "iSensei's helper isn't running, so settings can't load. Restart iSensei.",
+    errNoKey: "No API key is saved for this model.",
+    errAuth: "The provider didn't accept the key.",
+    errNoCredit:
+      "The provider account is out of credit. Add credit or billing with the provider.",
+    errRateLimit: "The provider is busy. Try again in a moment.",
+    errTimeout: "The provider took too long. Try again.",
+    errUnavailable: "Couldn't reach the provider.",
+    errConfig: "The model settings need fixing.",
+    errLocalOnly: "Local-only mode is on, so cloud models are off.",
+    errBadRequest: "The provider refused the request. Check the model name.",
+    errFailed: "Something went wrong.",
   },
 };
 

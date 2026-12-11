@@ -15,8 +15,10 @@
         "label": "main",
         "title": "iSensei",
         "url": "index.html",
-        "width": 800,
-        "height": 600
+        "width": 820,
+        "height": 760,
+        "minWidth": 560,
+        "minHeight": 480
       }
     ],
     "security": {
@@ -39,8 +41,24 @@
     ],
     "windows": {
       "webviewInstallMode": {
-        "type": "downloadBootstrapper"
+        "type": "embedBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "English",
+          "Arabic"
+        ],
+        "displayLanguageSelector": true,
+        "installerIcon": "icons/icon.ico",
+        "installerHooks": "windows/installer-hooks.nsh"
       }
-    }
+    },
+    "publisher": "iSensei contributors",
+    "homepage": "https://github.com/HaithamAlMaamari/iSensei",
+    "copyright": "Copyright 2026 iSensei contributors. Apache-2.0.",
+    "category": "Education",
+    "shortDescription": "On-screen teacher: points and explains, you do the clicking."
   }
 }

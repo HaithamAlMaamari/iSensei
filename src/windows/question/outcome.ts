@@ -43,7 +43,11 @@ export type Tone = "info" | "warn" | "error";
 export interface View {
   tone: Tone;
   lines: Line[];
+  /** Settings section that can fix this, for an "Open Settings" button. */
+  settings?: SettingsSection;
 }
+
+export type SettingsSection = "keys" | "models";
 
 export function phaseKey(p: Phase): string {
   switch (p) {
@@ -59,6 +63,7 @@ export function phaseKey(p: Phase): string {
 const ERROR_KEYS: Record<string, string> = {
   no_key: "answer.noKey",
   auth: "answer.badKey",
+  no_credit: "answer.noCredit",
   rate_limit: "answer.rateLimit",
   timeout: "answer.timeout",
   unavailable: "answer.unreachable",
@@ -67,6 +72,15 @@ const ERROR_KEYS: Record<string, string> = {
   local_only: "answer.localOnly",
   sidecar: "answer.sidecarDown",
   not_supported: "answer.notSupported",
+};
+
+/** Errors the settings screen can fix, and where. */
+const SETTINGS_FOR: Record<string, SettingsSection> = {
+  no_key: "keys",
+  auth: "keys",
+  no_credit: "keys",
+  config: "models",
+  local_only: "models",
 };
 
 const CANNOT_SEE_KEYS: Record<string, string> = {
@@ -103,7 +117,10 @@ export function describeOutcome(o: Outcome, uiLang: "ar" | "en"): View | null {
       const words: Line = o.explanation
         ? { text: o.explanation, lang: o.language }
         : { key: "answer.notFound" };
-      return { tone: "info", lines: [words, ...notes(o)] };
+      const settings: SettingsSection | undefined = o.keyMissing
+        ? "keys"
+        : undefined;
+      return { tone: "info", lines: [words, ...notes(o)], settings };
     }
     case "not_sure": {
       const lines: Line[] = [{ key: "answer.notSure" }];
@@ -116,7 +133,11 @@ export function describeOutcome(o: Outcome, uiLang: "ar" | "en"): View | null {
         });
       }
       if (o.keyMissing) lines.push({ key: "answer.keyMissingNote" });
-      return { tone: "warn", lines };
+      return {
+        tone: "warn",
+        lines,
+        settings: o.keyMissing ? "keys" : undefined,
+      };
     }
     case "cannot_see":
       return {
@@ -132,6 +153,7 @@ export function describeOutcome(o: Outcome, uiLang: "ar" | "en"): View | null {
       return {
         tone: "error",
         lines: [{ key: ERROR_KEYS[o.reason] ?? "answer.failed" }],
+        settings: SETTINGS_FOR[o.reason],
       };
   }
 }

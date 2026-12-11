@@ -81,6 +81,8 @@ to files or logs: every key read is registered for redaction, all log lines and
 JSON-RPC replies pass through the redactor, and key-shaped strings are masked even
 if unknown. A test fails if a key appears in either.
 
+In the installed app, add keys in the main window's settings. From a terminal:
+
 ```powershell
 uv run python -m isensei_sidecar keys set anthropic   # prompts, input hidden
 uv run python -m isensei_sidecar keys status
@@ -93,6 +95,7 @@ uv run python -m isensei_sidecar keys status
 | `system.ping`   | none                                 | `{"version"}`                                |
 | `models.config` | none                                 | providers and roles (key names only)         |
 | `models.reload` | none                                 | re-reads the config file                     |
+| `models.save`   | `{"roles": {role: {"provider"?, "model"?, "effort"?}}, "local_only"?}` | writes the models file, then returns the new config |
 | `models.ask`    | `{"roles": [...], "request": {...}}` | `{"results": {role: {"ok": true, "result"}   \| {"ok": false, "error": {"code", "message"}}}}` |
 | `point.ask`     | `{"question", "snapshot", "language"?, "settings"?}` | the pointing decision (see below) |
 | `keys.status`   | none                                 | `{key_name: bool}`                           |
@@ -106,6 +109,28 @@ up to 5 images of 15 MB each. Roles are asked concurrently; one failing role nev
 hides the others. Error codes: `bad_request`, `config`, `no_key`, `auth`,
 `rate_limit`, `no_credit` (account out of credit, over its spend limit or without
 billing), `timeout`, `unavailable`, `refused`, `bad_response`.
+
+`models.save` is how the settings screen changes roles. It writes the file named
+by `ISENSEI_MODELS_CONFIG`, or else `%APPDATA%\iSensei\models.toml`, keeping
+every other setting, and refuses anything `models.toml` would refuse. It is the
+only place the sidecar writes a file (`brain/save.py`; a test holds every other
+module to no writes).
+
+## Packaged build
+
+Installed copies run a one-folder PyInstaller build, not `uv`:
+
+```powershell
+uv sync --locked --group build
+uv run pyinstaller packaging/isensei-sidecar.spec --noconfirm --clean
+uv run python packaging/smoke_test.py dist/isensei-sidecar/isensei-sidecar.exe
+```
+
+`dist/isensei-sidecar/` holds `isensei-sidecar.exe` and its `sidecar-runtime/`
+folder. The smoke test starts it, pings it and asks every provider kind against a
+closed local port, so it proves the SDKs load without calling any real API.
+`scripts/build-installer.ps1` does all of this and then builds the installer
+(see `docs/packaging.md`).
 
 ## Pointing (`point.ask`, WP4)
 

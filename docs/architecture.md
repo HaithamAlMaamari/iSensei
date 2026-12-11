@@ -24,16 +24,17 @@ Locator order: UI Automation, then on-screen text, then vision. Answer order: re
 
 Each work package edits its own folders. Shared files take one-line additions only.
 
-| Owner       | Owns                                                                                               | May add a line to                                                                          |
-| ----------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| WP1 overlay | `src/windows/overlay/`, `src/windows/question/`, `src-tauri/src/overlay/` (OS code in `platform/`) | `vite.config.ts` inputs, `tauri.conf.json` windows, `capabilities/`, `lib.rs` command list |
-| WP2 see     | `src-tauri/src/see/`                                                                               | `Cargo.toml` (`cfg(windows)` deps), `lib.rs` command list                                  |
-| WP3 sidecar | `sidecar/`, `src-tauri/src/sidecar/`                                                               | `Cargo.toml`, `lib.rs` command list, `tauri.conf.json` `bundle.externalBin`                |
-| WP4 point   | `sidecar/src/isensei_sidecar/point/`                                                               | `sidecar/.../methods.py` method list                                                       |
-| WP5 ask     | `src-tauri/src/ask/`, `src/windows/question/outcome.ts`, `src/windows/overlay/note.ts`             | `lib.rs` command list, hotkey handler, overlay `FlightEvent.note`                          |
-| WP6 i18n    | `src/i18n/`                                                                                        | window components (string lookups)                                                         |
-| WP7 privacy | `src-tauri/src/privacy/`, `sidecar/src/isensei_sidecar/privacy.py`, `docs/privacy.md`              | one hook each in `see::read_window` and `Brain.ask`                                        |
-| WP8 bench   | `bench/`                                                                                           | CI workflow (new job)                                                                      |
+| Owner       | Owns                                                                                                                                                           | May add a line to                                                                          |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| WP1 overlay | `src/windows/overlay/`, `src/windows/question/`, `src-tauri/src/overlay/` (OS code in `platform/`)                                                             | `vite.config.ts` inputs, `tauri.conf.json` windows, `capabilities/`, `lib.rs` command list |
+| WP2 see     | `src-tauri/src/see/`                                                                                                                                           | `Cargo.toml` (`cfg(windows)` deps), `lib.rs` command list                                  |
+| WP3 sidecar | `sidecar/`, `src-tauri/src/sidecar/`                                                                                                                           | `Cargo.toml`, `lib.rs` command list, `tauri.conf.json` `bundle.externalBin`                |
+| WP4 point   | `sidecar/src/isensei_sidecar/point/`                                                                                                                           | `sidecar/.../methods.py` method list                                                       |
+| WP5 ask     | `src-tauri/src/ask/`, `src/windows/question/outcome.ts`, `src/windows/overlay/note.ts`                                                                         | `lib.rs` command list, hotkey handler, overlay `FlightEvent.note`                          |
+| WP6 i18n    | `src/i18n/`                                                                                                                                                    | window components (string lookups)                                                         |
+| WP7 privacy | `src-tauri/src/privacy/`, `sidecar/src/isensei_sidecar/privacy.py`, `docs/privacy.md`                                                                          | one hook each in `see::read_window` and `Brain.ask`                                        |
+| WP8 bench   | `bench/`                                                                                                                                                       | CI workflow (new job)                                                                      |
+| WP9 package | `src/windows/main/`, `src-tauri/src/settings/` (OS code in `platform.rs`), `scripts/`, `src-tauri/windows/`, `sidecar/packaging/`, `tauri.installer.conf.json` | `tauri.conf.json` bundle, CI workflow (new job), sidecar `models.save`                     |
 
 Shared: `src/lib/`, `src-tauri/src/lib.rs`, `package.json`, `.github/`. Keep changes there small and rebase often.
 
@@ -41,7 +42,7 @@ Shared: `src/lib/`, `src-tauri/src/lib.rs`, `package.json`, `.github/`. Keep cha
 
 v0.1 ships on Windows only, but the code is laid out so other OSes are an addition, not a rebuild.
 
-- **OS-specific code lives only in `platform/` folders**: `src-tauri/src/see/platform/` and `src-tauri/src/overlay/platform/`. Each has one file per OS (`win.rs` now; `mac.rs`, `linux.rs` later) behind a trait (`WindowReader`, `OverlayPlatform`). `unsupported.rs` keeps other OSes compiling.
+- **OS-specific code lives only in `platform/` folders** (and `src-tauri/src/settings/platform.rs`, which opens the OS language settings): `src-tauri/src/see/platform/` and `src-tauri/src/overlay/platform/`. Each has one file per OS (`win.rs` now; `mac.rs`, `linux.rs` later) behind a trait (`WindowReader`, `OverlayPlatform`). `unsupported.rs` keeps other OSes compiling.
 - **Above the boundary, use plain types only**: candidates (name, control type, nearby text, rectangle in physical pixels), monitors, images. No `windows` crate types, HWNDs or UIA objects leak out of `platform/`.
 - **Windows-only crates** go under `[target.'cfg(windows)'.dependencies]` in `Cargo.toml`.
 - **Cross-platform by default**: the React UI, the Python sidecar, the brain, the lesson format and the test set must not assume Windows. For API keys use the OS keychain through a cross-platform library (Credential Manager on Windows, Keychain on macOS, Secret Service on Linux).
