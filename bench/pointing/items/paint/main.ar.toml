@@ -73,7 +73,7 @@ kind = "task"
 
 [[items]]
 id = "paint.main.ar.012"
-q = "صغّر الصورة"
+q = "صغّر أبعاد الصورة نفسها"
 targets = ["resize"]
 kind = "task"
 

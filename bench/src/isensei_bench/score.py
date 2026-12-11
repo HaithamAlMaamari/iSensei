@@ -42,11 +42,17 @@ def _screen_of(ts: TestSet, rec: dict[str, Any]) -> Screen | None:
     return screen
 
 
-def targets_of(ts: TestSet, rec: dict[str, Any]) -> tuple[str, ...]:
+def targets_of(ts: TestSet, rec: dict[str, Any]) -> tuple[str, ...] | None:
     """The item's accepted targets as the key has them now, so a corrected key
-    re-scores old results; the ones stored with the result if the item is gone."""
+    re-scores old results; the ones stored with the result if the item is gone.
+    None if the question was reworded since: that result answered a different
+    question and is left out, like a broken item."""
     it = ts.item(str(rec.get("item", "")))
-    return it.targets if it is not None else tuple(rec["targets"])
+    if it is None:
+        return tuple(rec["targets"])
+    if it.question != rec.get("question", it.question):
+        return None
+    return it.targets
 
 
 def picked_is_target(
@@ -73,6 +79,8 @@ def outcome_of(ts: TestSet, rec: dict[str, Any]) -> Outcome:
     if action == "error":
         return "error"
     targets = targets_of(ts, rec)
+    if targets is None:
+        return "broken"
     expects_none = not targets
     if action in REFUSALS:
         return "right" if expects_none else "refused"
@@ -87,6 +95,8 @@ def outcome_of(ts: TestSet, rec: dict[str, Any]) -> Outcome:
 def solo_outcome(ts: TestSet, rec: dict[str, Any], step: dict[str, Any]) -> Outcome:
     """What one model's own pick (from the trace) would have scored, had it decided alone."""
     targets = targets_of(ts, rec)
+    if targets is None:
+        return "broken"
     expects_none = not targets
     if step.get("pick") is None:
         return "right" if expects_none else "refused"
@@ -172,7 +182,7 @@ def checker_stats(
 ) -> CheckerStats:
     st = CheckerStats()
     for rec in records:
-        if rec.get("broken") or rec["decision"]["action"] == "error":
+        if outcome_of(ts, rec) in ("broken", "error"):
             continue
         steps = [s for s in rec["decision"].get("trace") or [] if s.get("round", 1) == 1]
         mine = [s for s in steps if s.get("role") == first]
@@ -196,7 +206,7 @@ def solo_tallies(ts: TestSet, records: Iterable[dict[str, Any]]) -> dict[tuple[s
     """Per (role, question language): each model's score had it decided alone (round 1)."""
     out: dict[tuple[str, str], Tally] = defaultdict(Tally)
     for rec in records:
-        if rec.get("broken") or rec["decision"]["action"] == "error":
+        if outcome_of(ts, rec) in ("broken", "error"):
             continue
         seen: set[str] = set()
         for step in rec["decision"].get("trace") or []:

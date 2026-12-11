@@ -13,7 +13,14 @@ from isensei_bench.load import TestSet
 from isensei_bench.model import Case, Decision
 from isensei_bench.pointers.fake import FirstMarkPointer, OraclePointer, RefusePointer
 from isensei_bench.run import Selection, build_cases, read_results, run_cases, write_results
-from isensei_bench.score import checker_stats, outcome_of, solo_tallies, tally_by, wilson
+from isensei_bench.score import (
+    checker_stats,
+    outcome_of,
+    solo_tallies,
+    tally_by,
+    targets_of,
+    wilson,
+)
 
 
 def run(ts: TestSet, pointer: Any, sel: Selection | None = None) -> list[dict[str, Any]]:
@@ -157,3 +164,13 @@ def test_export_for_wp4(tmp_path: Path, synth: TestSet) -> None:
     assert obj["snapshot"]["image"]["png_file"].endswith(".png")
     assert (tmp_path / obj["snapshot"]["image"]["png_file"]).is_file()
     assert obj["language"] in ("en", "ar")
+
+
+def test_reworded_items_are_left_out(synth: TestSet) -> None:
+    it = synth.items[0]
+    rec = {"item": it.id, "question": it.question, "targets": ["old_target"]}
+    assert targets_of(synth, rec) == it.targets
+    rec["question"] = "an older wording"
+    assert targets_of(synth, rec) is None
+    rec["item"] = "gone.item"
+    assert targets_of(synth, rec) == ("old_target",)

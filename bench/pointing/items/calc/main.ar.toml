@@ -43,7 +43,7 @@ kind = "task"
 
 [[items]]
 id = "calc.main.ar.007"
-q = "الكتابة صغيرة جدًا، كيف أكبّرها؟"
+q = "حجم الخط في هذه الخلايا صغير، كيف أكبّره؟"
 targets = ["font_size", "menu_format"]
 kind = "task"
 
@@ -205,7 +205,7 @@ kind = "direct"
 
 [[items]]
 id = "calc.main.ar.034"
-q = "كيف أفتح جدول بيانات ثاني؟"
+q = "كيف أفتح ملف جدول بيانات محفوظ عندي من قبل؟"
 targets = ["open", "menu_file"]
 kind = "task"
 
@@ -421,7 +421,7 @@ kind = "first_step"
 
 [[items]]
 id = "calc.main.ar.070"
-q = "كبّر العرض، كل شي صغير"
+q = "كبّر الزوم، كل شي يبان صغير على الشاشة"
 targets = ["zoom", "menu_view"]
 kind = "task"
 

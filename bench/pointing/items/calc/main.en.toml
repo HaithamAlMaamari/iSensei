@@ -43,7 +43,7 @@ kind = "task"
 
 [[items]]
 id = "calc.main.en.007"
-q = "The text is too small, how do I make it bigger?"
+q = "The font in these cells is too small, how do I make it bigger?"
 targets = ["font_size", "menu_format"]
 kind = "task"
 
@@ -205,7 +205,7 @@ kind = "direct"
 
 [[items]]
 id = "calc.main.en.034"
-q = "How do I open another spreadsheet?"
+q = "How do I open a spreadsheet I saved earlier?"
 targets = ["open", "menu_file"]
 kind = "task"
 

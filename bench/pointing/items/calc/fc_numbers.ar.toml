@@ -80,7 +80,7 @@ kind = "task"
 [[items]]
 id = "calc.fc_numbers.ar.013"
 q = "خلّ عدد المنازل العشرية 2"
-targets = ["fcn_decimals"]
+targets = ["fcn_two_decimals", "fcn_decimals"]
 kind = "task"
 
 [[items]]
