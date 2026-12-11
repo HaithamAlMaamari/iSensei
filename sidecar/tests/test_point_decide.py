@@ -106,6 +106,48 @@ def test_runoff_cannot_settle_on_a_shaky_first_proposal() -> None:
     assert d.action == "point" and d.target is not None and d.target.id == 8
 
 
+def test_same_action_twins_point_when_both_endorse_the_box() -> None:
+    # Each keeps its own box in the runoff, but both say the other also works.
+    d, _ = run(
+        {
+            "picker": [reply(7, confidence="medium"), reply(7, also_ok=[8])],
+            "checker": [reply(8), reply(8, also_ok=[7])],
+        }
+    )
+    # 7 was only proposed with medium confidence, so the checker's 8 is the one.
+    assert d.action == "point" and d.reason == "agreed_same_action"
+    assert d.target is not None and d.target.id == 8
+    d, _ = run(
+        {"picker": [reply(7), reply(7, also_ok=[8])], "checker": [reply(8), reply(8, also_ok=[7])]}
+    )
+    assert d.target is not None and d.target.id == 7  # the picker's box first
+
+
+def test_same_action_needs_both_to_endorse_a_confident_proposal() -> None:
+    # The picker says the checker's box also works: both now back 8.
+    d, _ = run({"picker": [reply(7), reply(7, also_ok=[8])], "checker": [reply(8), reply(8)]})
+    assert d.action == "point" and d.target is not None and d.target.id == 8
+    # Neither backs the other's box.
+    d, _ = run({"picker": [reply(7), reply(7)], "checker": [reply(8), reply(8)]})
+    assert d.action == "not_sure"
+    # Both endorse 7, but 7 came only from a medium-confidence first pick.
+    d, _ = run(
+        {
+            "picker": [reply(7, confidence="medium"), reply(7)],
+            "checker": [reply(8, confidence="medium"), reply(8, also_ok=[7])],
+        }
+    )
+    assert d.action == "not_sure"
+
+
+def test_also_ok_is_cleaned() -> None:
+    from isensei_sidecar.point.prompt import parse_reply
+
+    r = parse_reply('{"box": 7, "also_ok": [7, 8, 8, 99, true, "9"]}', {7, 8, 9})
+    assert r["also_ok"] == (8,)
+    assert parse_reply('{"box": 7}', {7})["also_ok"] == ()
+
+
 def test_runoff_answer_outside_the_proposals_is_unusable() -> None:
     d, _ = run({"picker": [reply(7), reply(9)], "checker": [reply(8), reply(9)]})
     assert d.action == "not_sure"
@@ -395,3 +437,37 @@ def test_question_text_is_not_logged(caplog: pytest.LogCaptureFixture) -> None:
     run({"picker": [reply(7)], "checker": [reply(7)]}, question="secret plan for Q3 bold")
     assert "secret plan" not in caplog.text
     assert "action=point" in caplog.text
+
+
+def _with_document(box: int) -> dict[str, Any]:
+    snap = snapshot()
+    for c in snap["candidates"]:
+        if c["id"] == box:
+            c["control_type"] = "Document"
+    return snap
+
+
+def test_agreement_on_a_container_needs_a_sure_picker() -> None:
+    # Both settling on the sheet itself usually means neither found the control.
+    d, _ = run(
+        {"picker": [reply(7, confidence="medium")], "checker": [reply(7)]},
+        snap=_with_document(7),
+    )
+    assert d.action == "not_sure" and d.reason == "container_unsure"
+
+    d, _ = run({"picker": [reply(7)], "checker": [reply(7)]}, snap=_with_document(7))
+    assert d.action == "point" and d.target is not None and d.target.id == 7
+
+
+def test_a_low_confidence_picker_never_agrees() -> None:
+    # The picker first says none, then gives way to the checker in the runoff.
+    d, _ = run(
+        {
+            "picker": [reply(None, confidence="medium"), reply(7, confidence="low")],
+            "checker": [reply(7), reply(7)],
+        }
+    )
+    assert d.action == "not_sure" and d.reason == "picker_unsure"
+
+    d, _ = run({"picker": [reply(7, confidence="low")], "checker": [reply(7)]})
+    assert d.action == "not_sure" and d.reason == "picker_unsure"
