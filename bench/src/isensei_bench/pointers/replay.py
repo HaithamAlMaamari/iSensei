@@ -38,6 +38,7 @@ def _reply(step: dict[str, Any]) -> str:
             "risk": [],
             "confidence": step.get("confidence") or "low",
             "unmarked_visible": False,
+            "also_ok": step.get("also_ok") or [],
         }
     )
 

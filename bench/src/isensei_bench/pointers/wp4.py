@@ -83,6 +83,7 @@ def to_decision(result: Any) -> Decision:
                     "model": str(_get(pick, "model", "?")),
                     "pick": box if isinstance(box, int) and box > 0 else None,
                     "confidence": _get(pick, "confidence"),
+                    "also_ok": list(_get(pick, "also_ok") or []),
                     "error": _get(pick, "error"),
                 }
             )

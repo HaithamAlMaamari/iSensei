@@ -284,6 +284,7 @@ def test_prompt_guides_both_models_the_same_way() -> None:
     assert "most direct one" in text
     assert "combo box and the text box inside it" in text
     assert "English names even in an Arabic interface" in text
+    assert "greyed out" in text and "first step" in text
 
 
 def test_toolbar_ocr_noise_is_not_sent() -> None:

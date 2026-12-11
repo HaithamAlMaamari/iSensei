@@ -10,8 +10,9 @@ Accuracy first (a wrong point is far worse than "not sure"):
    raw-vision grounder (step 6).
 4. They disagree: show both models only the boxes that were proposed, close up,
    and ask each again on its own. Both pick the same one, and it was first proposed
-   with high confidence: point. Otherwise say "not sure" and
-   name the boxes, without pointing.
+   with high confidence: point. If each keeps its own box but both say the other's
+   box also works (same action), point at that box under the same condition.
+   Otherwise say "not sure" and name the boxes, without pointing.
 5. No checker (not configured, or it failed): the picker alone must be highly
    confident, and pick the same box again on the zoomed view.
 6. No usable boxes, or a control the boxes missed: the grounder gives a raw point.
@@ -231,6 +232,16 @@ class _Run:
         proposed = tuple(b for b in (p.box, c.box) if b is not None)
         view = marks.proposal_view(self.snap, tuple(self.by_id[b] for b in proposed))
         second = await self.ask("runoff", roles, view, zoomed=True, proposed=proposed)
+
+        def confident(box: int) -> bool:
+            # The box they settle on must have been first proposed with high
+            # confidence: the picker's medium-confidence picks were wrong about half
+            # the time on the first PC run, so they must not win by persuasion.
+            return any(
+                q.box is not None and q.confidence == "high" and self.same_control(q.box, box)
+                for q in (p, c)
+            )
+
         p2, c2 = second[self.picker], second[c.role]
         if (
             p2.ok
@@ -238,16 +249,21 @@ class _Run:
             and p2.box is not None
             and c2.box is not None
             and self.same_control(p2.box, c2.box)
-            and any(
-                q.box is not None and q.confidence == "high" and self.same_control(q.box, p2.box)
-                for q in (p, c)
-            )
+            and confident(p2.box)
         ):
-            # The box they settle on must also have been proposed with high confidence
-            # in the first round: on the PC run, the picker's medium-confidence picks
-            # were wrong about half the time, so they must not win by persuasion.
             return self.point(self.by_id[p2.box], [p2, c2], "agreed_after_runoff")
+        # Same action, different boxes: each model picked its own, but both say the
+        # other one works too (a toolbar button and the menu that leads to it).
+        if p2.ok and c2.ok and p2.box is not None and c2.box is not None:
+            for x in (p2.box, c2.box):  # the picker's choice first
+                if self.endorses(p2, x) and self.endorses(c2, x) and confident(x):
+                    return self.point(self.by_id[x], [p2, c2], "agreed_same_action")
         return self.not_sure("disagree")
+
+    def endorses(self, pick: Pick, box: int) -> bool:
+        if pick.box is not None and self.same_control(pick.box, box):
+            return True
+        return any(self.same_control(b, box) for b in pick.also_ok)
 
     def same_control(self, a: int, b: int) -> bool:
         """Two marks for one control, e.g. a combo box and the text box inside it:

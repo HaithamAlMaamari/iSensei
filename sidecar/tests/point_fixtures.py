@@ -86,6 +86,7 @@ def reply(
     confidence: str = "high",
     risk: list[str] | None = None,
     unmarked: bool = False,
+    also_ok: list[int] | None = None,
 ) -> str:
     return json.dumps(
         {
@@ -94,6 +95,7 @@ def reply(
             "risk": risk or [],
             "confidence": confidence,
             "unmarked_visible": unmarked,
+            "also_ok": also_ok or [],
         },
         ensure_ascii=False,
     )
