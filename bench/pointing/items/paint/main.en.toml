@@ -1,0 +1,126 @@
+# paint / main, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "paint"
+state = "main"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "paint.main.en.001"
+q = "Where's the pencil?"
+targets = ["pencil"]
+kind = "direct"
+
+[[items]]
+id = "paint.main.en.002"
+q = "Fill this area with red"
+targets = ["fill"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.003"
+q = "Type some words on the picture"
+targets = ["text"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.004"
+q = "Erase this mistake"
+targets = ["eraser"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.005"
+q = "Pick a colour from the picture"
+targets = ["picker"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.006"
+q = "Zoom into a small part"
+targets = ["magnifier"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.007"
+q = "Draw with a watercolour brush"
+targets = ["brushes"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.008"
+q = "Draw a rectangle"
+targets = ["shapes"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.009"
+q = "Make the line thicker"
+targets = ["size"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.010"
+q = "Mix my own colour"
+targets = ["edit_colors"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.011"
+q = "Cut off the edges of the picture"
+targets = ["crop", "selection"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.012"
+q = "Make the image smaller"
+targets = ["resize"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.013"
+q = "Turn the picture upside down"
+targets = ["rotate"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.014"
+q = "Undo the last stroke"
+targets = ["undo"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.015"
+q = "Save the picture"
+targets = ["menu_file"]
+kind = "first_step"
+
+[[items]]
+id = "paint.main.en.016"
+q = "Remove the background behind the person"
+targets = ["remove_bg"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.017"
+q = "Add a formula to sum these numbers"
+none = true
+kind = "none"
+
+[[items]]
+id = "paint.main.en.018"
+q = "Record a voice note"
+none = true
+kind = "none"
+
+[[items]]
+id = "paint.main.en.019"
+q = "Redo what I just undid"
+targets = ["redo"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.020"
+q = "Draw on a separate layer"
+targets = ["layers"]
+kind = "task"

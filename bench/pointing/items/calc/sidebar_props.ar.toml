@@ -1,0 +1,138 @@
+# calc / sidebar_props, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "calc"
+state = "sidebar_props"
+lang = "ar"
+ui = ["ar", "en"]
+
+[[items]]
+id = "calc.sidebar_props.ar.001"
+q = "خلّ النص عريض"
+targets = ["bold"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.ar.002"
+q = "أبي خط يتوسط النص كأنه مشطوب"
+targets = ["sbp_strike"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.ar.003"
+q = "أضف ظلًا للنص"
+targets = ["sbp_shadow"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.ar.004"
+q = "كبّر الخط درجة"
+targets = ["sbp_grow", "font_size"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.ar.005"
+q = "صغّر الخط شوي"
+targets = ["sbp_shrink", "font_size"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.ar.006"
+q = "من وين أختار نوع الرقم، عملة أو تاريخ؟"
+targets = ["sbp_category"]
+kind = "direct"
+
+[[items]]
+id = "calc.sidebar_props.ar.007"
+q = "اعرض ثلاث منازل عشرية"
+targets = ["sbp_decimals", "add_decimal"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.ar.008"
+q = "أبي فاصلة الآلاف تظهر في الأرقام الكبيرة"
+targets = ["sbp_thousands"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.ar.009"
+q = "خلّ الأرقام السالبة تطلع بالأحمر"
+targets = ["sbp_neg_red"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.ar.010"
+q = "أضف أصفارًا قبل الأرقام"
+targets = ["sbp_leading_zeroes"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.ar.011"
+q = "لف النص داخل الخلية"
+targets = ["sbp_wrap", "wrap_text"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.ar.012"
+q = "ادمج الخلايا المحددة"
+targets = ["sbp_merge", "merge_center"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.ar.013"
+q = "دوّر النص 90 درجة"
+targets = ["sbp_rotation"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.ar.014"
+q = "غيّر لون خلفية الخلية"
+targets = ["sbp_cell_bg", "bg_color"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.ar.015"
+q = "حط حدود حول الخلية"
+targets = ["sbp_cell_border", "borders"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.ar.016"
+q = "افتح كل خيارات تنسيق الأرقام"
+targets = ["sbp_more_number", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.ar.017"
+q = "سكّر لوحة الشريط الجانبي"
+targets = ["sb_properties", "sb_close"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.ar.018"
+q = "حوّل الشريط الجانبي لقائمة الدوال"
+targets = ["sb_functions"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.ar.019"
+q = "اعرض معرض الأشكال والصور"
+targets = ["sb_gallery"]
+kind = "task"
+
+[[items]]
+id = "calc.sidebar_props.ar.020"
+q = "وين مساعد الكتابة الذكي في هذه اللوحة؟"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.sidebar_props.ar.021"
+q = "ترجم هذه الخلية لليابانية"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.sidebar_props.ar.022"
+q = "وين زر المشاركة على فيسبوك؟"
+none = true
+kind = "none"

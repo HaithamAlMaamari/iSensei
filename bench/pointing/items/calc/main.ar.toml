@@ -1,0 +1,621 @@
+# calc / main, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "calc"
+state = "main"
+lang = "ar"
+ui = ["ar", "en"]
+
+[[items]]
+id = "calc.main.ar.001"
+q = "وين زر الخط العريض؟"
+targets = ["bold"]
+kind = "direct"
+
+[[items]]
+id = "calc.main.ar.002"
+q = "كيف أخلي النص المحدد عريض؟"
+targets = ["bold", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.003"
+q = "أبي عناوين الأعمدة تكون بخط أوضح وأثقل"
+targets = ["bold", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.004"
+q = "أريد أن أجعل الكتابة مائلة"
+targets = ["italic", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.005"
+q = "كيف أضع خطًا تحت النص؟"
+targets = ["underline", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.006"
+q = "أبغى أغير نوع الخط"
+targets = ["font_name", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.007"
+q = "الكتابة صغيرة جدًا، كيف أكبّرها؟"
+targets = ["font_size", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.008"
+q = "من وين أختار حجم الخط؟"
+targets = ["font_size"]
+kind = "direct"
+
+[[items]]
+id = "calc.main.ar.009"
+q = "كيف أغيّر لون النص إلى الأحمر؟"
+targets = ["font_color", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.010"
+q = "أريد تظليل هذه الخلية باللون الأصفر"
+targets = ["bg_color", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.011"
+q = "كيف ألوّن خلفية الخلية؟"
+targets = ["bg_color", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.012"
+q = "أبي النص يكون في وسط الخلية"
+targets = ["align_center", "merge_center", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.013"
+q = "كيف أحاذي الأرقام لليمين؟"
+targets = ["align_right", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.014"
+q = "خلّ النص على اليسار"
+targets = ["align_left", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.015"
+q = "النص طويل ويطلع برا الخلية، كيف ألفّه داخلها؟"
+targets = ["wrap_text", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.016"
+q = "كيف أدمج هذه الخلايا في خلية واحدة؟"
+targets = ["merge_center", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.017"
+q = "أبي الأرقام تظهر كمبالغ بالعملة"
+targets = ["fmt_currency", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.018"
+q = "كيف أحوّل 0.25 إلى 25%؟"
+targets = ["fmt_percent", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.019"
+q = "اعرض هذه القيمة كتاريخ"
+targets = ["fmt_date", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.020"
+q = "أحتاج منزلتين عشريتين بعد الفاصلة"
+targets = ["add_decimal", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.021"
+q = "فيه أرقام عشرية كثيرة، أبي أنقصها"
+targets = ["del_decimal", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.022"
+q = "كيف أضيف حدودًا حول الجدول؟"
+targets = ["borders", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.023"
+q = "وين أغيّر لون الحدود؟"
+targets = ["border_color"]
+kind = "direct"
+
+[[items]]
+id = "calc.main.ar.024"
+q = "أبي الحدود تكون خطوط منقطة"
+targets = ["border_style", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.025"
+q = "أزيح النص شوي لجوّا"
+targets = ["indent_more", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.026"
+q = "قلّل المسافة البادئة"
+targets = ["indent_less", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.027"
+q = "أبي النص فوق في أعلى الخلية"
+targets = ["align_top", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.028"
+q = "كيف أوسّط النص عموديًا داخل الخلية؟"
+targets = ["center_vertical", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.029"
+q = "أبي الخلايا تتلون تلقائيًا إذا القيمة أكبر من 1000"
+targets = ["conditional", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.030"
+q = "امسح كل التنسيقات اللي حطيتها على هذه الخلايا"
+targets = ["clear_formatting", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.031"
+q = "أبي أنسخ تنسيق هذه الخلية وأطبقه على خلية ثانية"
+targets = ["clone_formatting"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.032"
+q = "احفظ الملف"
+targets = ["save", "menu_file"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.033"
+q = "وين زر الحفظ؟"
+targets = ["save"]
+kind = "direct"
+
+[[items]]
+id = "calc.main.ar.034"
+q = "كيف أفتح جدول بيانات ثاني؟"
+targets = ["open", "menu_file"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.035"
+q = "أبي أبدأ جدول جديد فاضي"
+targets = ["new", "menu_file"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.036"
+q = "أبي أحول الملف إلى PDF عشان أرسله"
+targets = ["export_pdf", "menu_file"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.037"
+q = "كيف أطبع هذه الصفحة؟"
+targets = ["print", "menu_file"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.038"
+q = "أبي أشوف شكل الصفحة قبل الطباعة"
+targets = ["print_preview", "menu_file"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.039"
+q = "أريد طباعة الجدول فقط وليس الورقة كلها"
+targets = ["print_area", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.040"
+q = "مسحت شي بالغلط، رجّعه"
+targets = ["undo", "menu_edit"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.041"
+q = "أعد الخطوة التي تراجعت عنها"
+targets = ["redo", "menu_edit"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.042"
+q = "قص هذه الخلية"
+targets = ["cut", "menu_edit"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.043"
+q = "انسخ هذه الخلايا"
+targets = ["copy", "menu_edit"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.044"
+q = "الصق اللي نسخته"
+targets = ["paste", "menu_edit"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.045"
+q = "ابحث عن كلمة الإيجار في الورقة"
+targets = ["find_replace", "menu_edit"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.046"
+q = "أبي أستبدل كل 'يناير' بـ 'كانون الثاني'"
+targets = ["find_replace", "menu_edit"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.047"
+q = "دقق الأخطاء الإملائية"
+targets = ["spelling", "menu_tools"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.048"
+q = "رتّب الصفوف من الأصغر للأكبر"
+targets = ["sort_asc", "sort", "menu_data"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.049"
+q = "رتب البيانات تنازليًا"
+targets = ["sort_desc", "sort", "menu_data"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.050"
+q = "أبي أرتب حسب عمودين"
+targets = ["sort", "menu_data"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.051"
+q = "أضف قوائم التصفية لصف العناوين"
+targets = ["autofilter", "menu_data"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.052"
+q = "أبي أعرض بس الشهور اللي مصروف الطعام فيها فوق 500"
+targets = ["autofilter", "menu_data"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.053"
+q = "سوّ رسم بياني من هذه البيانات"
+targets = ["insert_chart", "menu_insert"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.054"
+q = "وين زر المخطط البياني؟"
+targets = ["insert_chart"]
+kind = "direct"
+
+[[items]]
+id = "calc.main.ar.055"
+q = "أدرج صورة في الورقة"
+targets = ["insert_image", "menu_insert"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.056"
+q = "لخّص البيانات في جدول محوري"
+targets = ["pivot_table", "menu_insert", "menu_data"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.057"
+q = "أحتاج أكتب رمز اليورو"
+targets = ["special_char", "menu_insert"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.058"
+q = "أضف رابط لموقع إلكتروني"
+targets = ["hyperlink", "menu_insert"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.059"
+q = "أبي أترك ملاحظة على هذه الخلية لزميلي"
+targets = ["comment", "menu_insert"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.060"
+q = "أضف رقم الصفحة أسفل كل صفحة مطبوعة"
+targets = ["headers_footers", "menu_insert"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.061"
+q = "أبي صف العناوين يبقى ظاهر لما أنزل تحت"
+targets = ["freeze", "menu_view"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.062"
+q = "قسّم النافذة عشان أشوف جزأين من الورقة"
+targets = ["split_window", "menu_view"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.063"
+q = "وين أدوات الرسم؟"
+targets = ["draw_functions"]
+kind = "direct"
+
+[[items]]
+id = "calc.main.ar.064"
+q = "وين أكتب المعادلة؟"
+targets = ["input_line", "formula"]
+kind = "direct"
+
+[[items]]
+id = "calc.main.ar.065"
+q = "اجمع هذا العمود"
+targets = ["select_function", "function_wizard"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.066"
+q = "ساعدني ألقى الدالة المناسبة مثل المتوسط"
+targets = ["function_wizard", "sb_functions", "menu_insert"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.067"
+q = "أبي أروح للخلية D20 بسرعة"
+targets = ["name_box"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.068"
+q = "أضف ورقة جديدة"
+targets = ["add_sheet", "menu_sheet"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.069"
+q = "غيّر اسم ورقة الميزانية"
+targets = ["sheet_tab", "menu_sheet"]
+kind = "first_step"
+
+[[items]]
+id = "calc.main.ar.070"
+q = "كبّر العرض، كل شي صغير"
+targets = ["zoom", "menu_view"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.071"
+q = "افتح خصائص الشريط الجانبي"
+targets = ["sb_properties"]
+kind = "direct"
+
+[[items]]
+id = "calc.main.ar.072"
+q = "وين ألقى كل أنماط الخلايا؟"
+targets = ["sb_styles", "menu_styles"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.073"
+q = "اعرض المتصفح"
+targets = ["sb_navigator", "menu_view"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.074"
+q = "كيف أحمي هذه الورقة بكلمة مرور؟"
+targets = ["menu_tools"]
+kind = "first_step"
+
+[[items]]
+id = "calc.main.ar.075"
+q = "وين وحدات الماكرو؟"
+targets = ["menu_tools"]
+kind = "first_step"
+
+[[items]]
+id = "calc.main.ar.076"
+q = "كيف أدرج فاصل صفحة؟"
+targets = ["menu_sheet"]
+kind = "first_step"
+
+[[items]]
+id = "calc.main.ar.077"
+q = "أخفِ هذا العمود"
+targets = ["menu_format"]
+kind = "first_step"
+
+[[items]]
+id = "calc.main.ar.078"
+q = "احذف الصفوف المحددة"
+targets = ["menu_sheet"]
+kind = "first_step"
+risk = "delete"
+
+[[items]]
+id = "calc.main.ar.079"
+q = "احذف هذه الورقة"
+targets = ["sheet_tab", "menu_sheet"]
+kind = "first_step"
+risk = "delete"
+
+[[items]]
+id = "calc.main.ar.080"
+q = "أرسل الجدول بالبريد الإلكتروني لشخص"
+targets = ["menu_file"]
+kind = "first_step"
+risk = "send"
+
+[[items]]
+id = "calc.main.ar.081"
+q = "أبي الصفحة تكون بالعرض"
+targets = ["menu_format"]
+kind = "first_step"
+
+[[items]]
+id = "calc.main.ar.082"
+q = "أبي أضيف قائمة منسدلة في الخلية عشان يختارون من قيم محددة"
+targets = ["menu_data"]
+kind = "first_step"
+
+[[items]]
+id = "calc.main.ar.083"
+q = "وين إعدادات البرنامج؟"
+targets = ["menu_tools"]
+kind = "first_step"
+
+[[items]]
+id = "calc.main.ar.084"
+q = "أبي أفصل الأسماء الكاملة في العمود A إلى اسم أول واسم أخير"
+targets = ["menu_data"]
+kind = "first_step"
+
+[[items]]
+id = "calc.main.ar.085"
+q = "اعرض التعليمات"
+targets = ["menu_help"]
+kind = "first_step"
+
+[[items]]
+id = "calc.main.ar.086"
+q = "وين المساعد الذكي؟"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.main.ar.087"
+q = "كيف أبدأ مكالمة فيديو مع فريقي من هنا؟"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.main.ar.088"
+q = "وين زر المشاركة على واتساب؟"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.main.ar.089"
+q = "غيّر خلفية سطح المكتب"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.main.ar.090"
+q = "كيف أدفع فاتورة الكهرباء؟"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.main.ar.091"
+q = "وين زر Copilot؟"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.main.ar.092"
+q = "افتح حسابي في إنستغرام"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.main.ar.093"
+q = "وين زر تسجيل الشاشة فيديو؟"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.main.ar.094"
+q = "شغّل الكاميرا"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.main.ar.095"
+q = "وين متجر التطبيقات؟"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.main.ar.096"
+q = "كم درجة الحرارة اليوم؟"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.main.ar.097"
+q = "كيف أطلب تاكسي؟"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.main.ar.098"
+q = "خلّ النص تحت في أسفل الخلية"
+targets = ["align_bottom", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.099"
+q = "اعرض القيمة كرقم عادي بمنزلتين عشريتين"
+targets = ["fmt_number", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.100"
+q = "أبي النص يتوزع بالتساوي من الطرفين"
+targets = ["justified", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "calc.main.ar.101"
+q = "انتقل لملف ثاني مفتوح عندي"
+targets = ["menu_window"]
+kind = "first_step"
+
+[[items]]
+id = "calc.main.ar.102"
+q = "وين إعدادات الشريط الجانبي؟"
+targets = ["sb_settings"]
+kind = "direct"

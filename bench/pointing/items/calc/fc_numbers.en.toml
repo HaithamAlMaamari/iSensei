@@ -1,0 +1,144 @@
+# calc / fc_numbers, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "calc"
+state = "fc_numbers"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "calc.fc_numbers.en.001"
+q = "Apply these settings and close"
+targets = ["dlg_ok"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.en.002"
+q = "Never mind, close this without changing anything"
+targets = ["dlg_cancel"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.en.003"
+q = "Go back to how it was when I opened this window"
+targets = ["dlg_reset"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.en.004"
+q = "I need help with this window"
+targets = ["dlg_help"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.en.005"
+q = "Show the number as currency"
+targets = ["fcn_currency"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.en.006"
+q = "Make it a percentage"
+targets = ["fcn_percent"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.en.007"
+q = "I want this to be a date"
+targets = ["fcn_date"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.en.008"
+q = "Show it as time, hours and minutes"
+targets = ["fcn_time"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.en.009"
+q = "Show 0.5 as 1/2"
+targets = ["fcn_fraction"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.en.010"
+q = "Treat this number as plain text"
+targets = ["fcn_text"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.en.011"
+q = "Show big numbers like 1.2E+06"
+targets = ["fcn_scientific"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.en.012"
+q = "Change the number language to Arabic (Oman)"
+targets = ["fcn_language"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.en.013"
+q = "Set the decimal places to 2"
+targets = ["fcn_decimals"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.en.014"
+q = "Show leading zeroes, like 007"
+targets = ["fcn_leading_zeroes"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.en.015"
+q = "Negative numbers should be red"
+targets = ["fcn_neg_red"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.en.016"
+q = "Use a comma between thousands"
+targets = ["fcn_thousands"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.en.017"
+q = "Where do I type my own format code?"
+targets = ["fcn_format_code"]
+kind = "direct"
+
+[[items]]
+id = "calc.fc_numbers.en.018"
+q = "Go to the Alignment settings"
+targets = ["fc_tab_alignment"]
+kind = "first_step"
+
+[[items]]
+id = "calc.fc_numbers.en.019"
+q = "Add borders"
+targets = ["fc_tab_borders"]
+kind = "first_step"
+
+[[items]]
+id = "calc.fc_numbers.en.020"
+q = "Show the number in Bitcoin with a live exchange rate"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.fc_numbers.en.021"
+q = "Where's the camera button?"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.fc_numbers.en.022"
+q = "Send this window to my phone"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.fc_numbers.en.023"
+q = "Where's the list of number categories?"
+targets = ["fcn_category"]
+kind = "direct"

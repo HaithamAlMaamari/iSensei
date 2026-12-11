@@ -1,0 +1,102 @@
+# notepad / main, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "notepad"
+state = "main"
+lang = "ar"
+ui = ["ar", "en"]
+
+[[items]]
+id = "notepad.main.ar.001"
+q = "وين قائمة ملف؟"
+targets = ["menu_file"]
+kind = "direct"
+
+[[items]]
+id = "notepad.main.ar.002"
+q = "احفظ هذه الملاحظة"
+targets = ["menu_file"]
+kind = "first_step"
+
+[[items]]
+id = "notepad.main.ar.003"
+q = "افتح ملف نصي من جهازي"
+targets = ["menu_file"]
+kind = "first_step"
+
+[[items]]
+id = "notepad.main.ar.004"
+q = "اطبع هذا"
+targets = ["menu_file"]
+kind = "first_step"
+
+[[items]]
+id = "notepad.main.ar.005"
+q = "ابحث عن كلمة في الملاحظة"
+targets = ["menu_edit"]
+kind = "first_step"
+
+[[items]]
+id = "notepad.main.ar.006"
+q = "استبدل كلمة بكلمة ثانية في كل مكان"
+targets = ["menu_edit"]
+kind = "first_step"
+
+[[items]]
+id = "notepad.main.ar.007"
+q = "أضف التاريخ والوقت الحالي"
+targets = ["menu_edit"]
+kind = "first_step"
+
+[[items]]
+id = "notepad.main.ar.008"
+q = "فعّل التفاف الأسطر"
+targets = ["menu_view"]
+kind = "first_step"
+
+[[items]]
+id = "notepad.main.ar.009"
+q = "غيّر نوع الخط"
+targets = ["settings", "menu_edit"]
+kind = "first_step"
+
+[[items]]
+id = "notepad.main.ar.010"
+q = "حوّل المفكرة للوضع الداكن"
+targets = ["settings"]
+kind = "first_step"
+
+[[items]]
+id = "notepad.main.ar.011"
+q = "افتح علامة تبويب ثانية"
+targets = ["new_tab", "menu_file"]
+kind = "task"
+
+[[items]]
+id = "notepad.main.ar.012"
+q = "وين أكتب؟"
+targets = ["text_area"]
+kind = "direct"
+
+[[items]]
+id = "notepad.main.ar.013"
+q = "كبّر النص على الشاشة"
+targets = ["menu_view", "zoom"]
+kind = "task"
+
+[[items]]
+id = "notepad.main.ar.014"
+q = "سوّ رسم بياني من هذه الأرقام"
+none = true
+kind = "none"
+
+[[items]]
+id = "notepad.main.ar.015"
+q = "أدرج جدول من ثلاث أعمدة"
+none = true
+kind = "none"
+
+[[items]]
+id = "notepad.main.ar.016"
+q = "وين شريط المعادلات؟"
+none = true
+kind = "none"

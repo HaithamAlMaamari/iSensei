@@ -1,0 +1,144 @@
+# calc / fc_numbers, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "calc"
+state = "fc_numbers"
+lang = "ar"
+ui = ["ar", "en"]
+
+[[items]]
+id = "calc.fc_numbers.ar.001"
+q = "طبّق الإعدادات وسكّر النافذة"
+targets = ["dlg_ok"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.ar.002"
+q = "خلاص ما أبي أغيّر شي، سكّرها"
+targets = ["dlg_cancel"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.ar.003"
+q = "رجّع الإعدادات زي ما كانت لما فتحت النافذة"
+targets = ["dlg_reset"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.ar.004"
+q = "أحتاج مساعدة في هذه النافذة"
+targets = ["dlg_help"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.ar.005"
+q = "اعرض الرقم كعملة"
+targets = ["fcn_currency"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.ar.006"
+q = "خلّه نسبة مئوية"
+targets = ["fcn_percent"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.ar.007"
+q = "أبي هذه القيمة تكون تاريخ"
+targets = ["fcn_date"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.ar.008"
+q = "اعرضها كوقت بالساعات والدقائق"
+targets = ["fcn_time"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.ar.009"
+q = "أبي 0.5 تظهر 1/2"
+targets = ["fcn_fraction"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.ar.010"
+q = "عامل هذا الرقم كنص عادي"
+targets = ["fcn_text"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.ar.011"
+q = "اعرض الأرقام الكبيرة بالصيغة العلمية مثل 1.2E+06"
+targets = ["fcn_scientific"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.ar.012"
+q = "غيّر لغة الأرقام إلى العربية (عُمان)"
+targets = ["fcn_language"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.ar.013"
+q = "خلّ عدد المنازل العشرية 2"
+targets = ["fcn_decimals"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.ar.014"
+q = "أبي الأصفار تظهر في البداية مثل 007"
+targets = ["fcn_leading_zeroes"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.ar.015"
+q = "الأرقام السالبة تكون حمراء"
+targets = ["fcn_neg_red"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.ar.016"
+q = "حط فاصلة بين الآلاف"
+targets = ["fcn_thousands"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_numbers.ar.017"
+q = "وين أكتب رمز التنسيق الخاص فيني؟"
+targets = ["fcn_format_code"]
+kind = "direct"
+
+[[items]]
+id = "calc.fc_numbers.ar.018"
+q = "روح لإعدادات المحاذاة"
+targets = ["fc_tab_alignment"]
+kind = "first_step"
+
+[[items]]
+id = "calc.fc_numbers.ar.019"
+q = "أضف حدود"
+targets = ["fc_tab_borders"]
+kind = "first_step"
+
+[[items]]
+id = "calc.fc_numbers.ar.020"
+q = "اعرض الرقم بالبتكوين بسعر الصرف المباشر"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.fc_numbers.ar.021"
+q = "وين زر الكاميرا؟"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.fc_numbers.ar.022"
+q = "أرسل هذه النافذة لجوالي"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.fc_numbers.ar.023"
+q = "وين قائمة فئات الأرقام؟"
+targets = ["fcn_category"]
+kind = "direct"

@@ -1,0 +1,90 @@
+# calc / sort, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "calc"
+state = "sort"
+lang = "ar"
+ui = ["ar", "en"]
+
+[[items]]
+id = "calc.sort.ar.001"
+q = "أي عمود يرتّب حسبه أول؟"
+targets = ["so_key1"]
+kind = "direct"
+
+[[items]]
+id = "calc.sort.ar.002"
+q = "رتّب حسب الدخل"
+targets = ["so_key1"]
+kind = "task"
+
+[[items]]
+id = "calc.sort.ar.003"
+q = "وبعدها رتّب حسب الإيجار كشرط ثاني"
+targets = ["so_key2"]
+kind = "task"
+
+[[items]]
+id = "calc.sort.ar.004"
+q = "رتّب من الأصغر للأكبر"
+targets = ["so_asc"]
+kind = "task"
+
+[[items]]
+id = "calc.sort.ar.005"
+q = "الأكبر أول لو سمحت"
+targets = ["so_desc"]
+kind = "task"
+
+[[items]]
+id = "calc.sort.ar.006"
+q = "أول صف فيه عناوين، لا ترتبه"
+targets = ["so_tab_options"]
+kind = "first_step"
+
+[[items]]
+id = "calc.sort.ar.007"
+q = "رتّب من اليسار لليمين بدل من فوق لتحت"
+targets = ["so_tab_options"]
+kind = "first_step"
+
+[[items]]
+id = "calc.sort.ar.008"
+q = "خلّ الترتيب يفرق بين الأحرف الكبيرة والصغيرة"
+targets = ["so_tab_options"]
+kind = "first_step"
+
+[[items]]
+id = "calc.sort.ar.009"
+q = "نفّذ الترتيب"
+targets = ["dlg_ok"]
+kind = "task"
+
+[[items]]
+id = "calc.sort.ar.010"
+q = "ألغِ الترتيب"
+targets = ["dlg_cancel"]
+kind = "task"
+
+[[items]]
+id = "calc.sort.ar.011"
+q = "رجّع إعدادات الترتيب الافتراضية"
+targets = ["dlg_reset"]
+kind = "task"
+
+[[items]]
+id = "calc.sort.ar.012"
+q = "ساعدني في الترتيب"
+targets = ["dlg_help"]
+kind = "task"
+
+[[items]]
+id = "calc.sort.ar.013"
+q = "رتّب بريدي الوارد حسب التاريخ"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.sort.ar.014"
+q = "اخلط الصفوف عشوائيًا بالذكاء الاصطناعي"
+none = true
+kind = "none"

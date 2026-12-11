@@ -1,0 +1,10 @@
+# Windows 11 Notepad. Display language = the screen's UI language (Windows display language).
+app = "notepad"
+processes = ["notepad.exe"]
+
+[states.main]
+title = "Notepad with one tab of sample text"
+setup = [
+  "Open Notepad, maximise it, paste the first paragraph of bench/pointing/sample/note-en.txt (note-ar.txt for Arabic).",
+  "Leave the cursor in the text.",
+]

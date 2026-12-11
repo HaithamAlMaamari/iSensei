@@ -1,0 +1,50 @@
+# Controls of Notepad (Windows 11), by type and name in each UI language. Never coordinates.
+# Names are matched after normalising case, accelerators, shortcuts like "(Ctrl+B)",
+# trailing "...", direction marks and Arabic diacritics; "Name*" matches by prefix.
+# `types` lists accepted UI Automation control types ("Text" = read by OCR only).
+# Arabic names marked by `isensei-bench resolve` as MISSING after a capture must be
+# corrected from the real screen (they were written before any Arabic capture).
+app = "notepad"
+name = "Notepad (Windows 11)"
+
+[targets.menu_file]
+where = "Menu bar"
+types = ["MenuItem", "Text", "Button"]
+en = ["File"]
+ar = ["ملف"]
+
+[targets.menu_edit]
+where = "Menu bar"
+types = ["MenuItem", "Text", "Button"]
+en = ["Edit"]
+ar = ["تحرير"]
+
+[targets.menu_view]
+where = "Menu bar"
+types = ["MenuItem", "Text", "Button"]
+en = ["View"]
+ar = ["عرض"]
+
+[targets.settings]
+where = "Notepad window"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton", "MenuItem"]
+en = ["Settings"]
+ar = ["الإعدادات", "إعدادات"]
+
+[targets.new_tab]
+where = "Tab bar"
+types = ["Button", "SplitButton", "CheckBox", "RadioButton", "MenuItem"]
+en = ["Add New Tab", "New tab", "Add new tab"]
+ar = ["إضافة علامة تبويب جديدة", "علامة تبويب جديدة"]
+
+[targets.text_area]
+where = "Notepad window"
+types = ["Document", "Edit"]
+en = ["Text editor", "Text Editor"]
+ar = ["محرر النص", "محرر النصوص"]
+
+[targets.zoom]
+where = "Status bar"
+types = ["Text", "Button"]
+en = ["Zoom*", "100%"]
+ar = ["تكبير/تصغير*", "100%"]

@@ -1,0 +1,108 @@
+# calc / fc_alignment, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "calc"
+state = "fc_alignment"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "calc.fc_alignment.en.001"
+q = "Apply these settings and close"
+targets = ["dlg_ok"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_alignment.en.002"
+q = "Never mind, close this without changing anything"
+targets = ["dlg_cancel"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_alignment.en.003"
+q = "Where do I change the font in this window?"
+targets = ["fc_tab_font"]
+kind = "first_step"
+
+[[items]]
+id = "calc.fc_alignment.en.004"
+q = "Make the text strikethrough from here"
+targets = ["fc_tab_effects"]
+kind = "first_step"
+
+[[items]]
+id = "calc.fc_alignment.en.005"
+q = "Center the text across the cell"
+targets = ["fca_horizontal"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_alignment.en.006"
+q = "Put the text at the bottom of the cell"
+targets = ["fca_vertical"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_alignment.en.007"
+q = "Indent the text by 10 points"
+targets = ["fca_indent"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_alignment.en.008"
+q = "Tilt the text 45 degrees"
+targets = ["fca_degrees"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_alignment.en.009"
+q = "Stack the letters on top of each other"
+targets = ["fca_stacked"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_alignment.en.010"
+q = "Wrap long text automatically"
+targets = ["fca_wrap"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_alignment.en.011"
+q = "Shrink the text so it fits in the cell"
+targets = ["fca_shrink"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_alignment.en.012"
+q = "Turn on hyphenation"
+targets = ["fca_hyphen"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_alignment.en.013"
+q = "Make the text run right to left"
+targets = ["fca_direction"]
+kind = "task"
+
+[[items]]
+id = "calc.fc_alignment.en.014"
+q = "Where is the text direction setting?"
+targets = ["fca_direction"]
+kind = "direct"
+
+[[items]]
+id = "calc.fc_alignment.en.015"
+q = "Go to the number formats"
+targets = ["fc_tab_numbers"]
+kind = "first_step"
+
+[[items]]
+id = "calc.fc_alignment.en.016"
+q = "Animate the text so it blinks"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.fc_alignment.en.017"
+q = "Read this cell aloud"
+none = true
+kind = "none"

@@ -1,0 +1,90 @@
+# calc / sort, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "calc"
+state = "sort"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "calc.sort.en.001"
+q = "Which column should it sort by first?"
+targets = ["so_key1"]
+kind = "direct"
+
+[[items]]
+id = "calc.sort.en.002"
+q = "Sort by Income"
+targets = ["so_key1"]
+kind = "task"
+
+[[items]]
+id = "calc.sort.en.003"
+q = "Then sort by Rent as a second rule"
+targets = ["so_key2"]
+kind = "task"
+
+[[items]]
+id = "calc.sort.en.004"
+q = "Sort from smallest to largest"
+targets = ["so_asc"]
+kind = "task"
+
+[[items]]
+id = "calc.sort.en.005"
+q = "Biggest first please"
+targets = ["so_desc"]
+kind = "task"
+
+[[items]]
+id = "calc.sort.en.006"
+q = "My first row is headers, don't sort it"
+targets = ["so_tab_options"]
+kind = "first_step"
+
+[[items]]
+id = "calc.sort.en.007"
+q = "Sort left to right instead of top to bottom"
+targets = ["so_tab_options"]
+kind = "first_step"
+
+[[items]]
+id = "calc.sort.en.008"
+q = "Make the sort case sensitive"
+targets = ["so_tab_options"]
+kind = "first_step"
+
+[[items]]
+id = "calc.sort.en.009"
+q = "Do the sort"
+targets = ["dlg_ok"]
+kind = "task"
+
+[[items]]
+id = "calc.sort.en.010"
+q = "Cancel the sort"
+targets = ["dlg_cancel"]
+kind = "task"
+
+[[items]]
+id = "calc.sort.en.011"
+q = "Reset the sort settings"
+targets = ["dlg_reset"]
+kind = "task"
+
+[[items]]
+id = "calc.sort.en.012"
+q = "Help me with sorting"
+targets = ["dlg_help"]
+kind = "task"
+
+[[items]]
+id = "calc.sort.en.013"
+q = "Sort my email inbox by date"
+none = true
+kind = "none"
+
+[[items]]
+id = "calc.sort.en.014"
+q = "Shuffle the rows randomly with AI"
+none = true
+kind = "none"
