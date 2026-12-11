@@ -1,83 +1,47 @@
-# iSensei
+# Hi, this is iSensei.
 
-An open-source on-screen teacher. A second cursor and a short explanation walk you through any Windows app, one step at a time. iSensei points and explains. **You do the clicking.**
+An AI teacher for Windows that points at the button you need and tells you what it does, in English or Arabic. It never clicks for you, so you actually learn.
 
-Arabic and English are first-class from day one, including right-to-left UI. Bring your own API keys, or run fully local models.
+![iSensei pointing at controls in LibreOffice Calc, Paint and Calculator](docs/media/demo.gif)
 
-> Status: v0.1 in development. The full loop works on Windows (ask, read the window, two models agree, point); accuracy is being measured on the test bench.
->
-> Windows first. OS-specific code sits behind a platform boundary so macOS and Linux can be added later without a rewrite (see [docs/architecture.md](docs/architecture.md)).
+**[Download for Windows](https://github.com/HaithamAlMaamari/iSensei/releases/latest)** · free and open source (Apache-2.0)
 
-## v0.1 goal
+## Get started
 
-Press a hotkey, type a question in Arabic or English, and iSensei points at the right control in the app you are using, with a short explanation. If it is not sure, it says so and does not point. First demo app: LibreOffice Calc.
+1. Download `iSensei_<version>_x64-setup.exe` from [Releases](https://github.com/HaithamAlMaamari/iSensei/releases/latest) and run it. No administrator rights needed. The build is not signed yet, so if Windows says "Windows protected your PC", choose **More info**, then **Run anyway**.
+2. Paste an Anthropic API key and a Google Gemini API key in the window that opens and choose **Save**.
+3. Open any app, press **Ctrl+Shift+Space** and type your question.
 
-## Install (Windows 10 or 11)
+Full guide: [docs/installing.md](docs/installing.md).
 
-Download `iSensei_<version>_x64-setup.exe` and run it. It installs for your account only, without administrator rights. On first start, add your API keys in the main window and follow its check for Arabic text reading. Details, including the warning Windows shows for unsigned apps: [docs/installing.md](docs/installing.md).
+## What makes it different
 
-## Build and run on Windows
+- **Windows native.**
+- **English and Arabic**, with a full right-to-left interface.
+- **Says "I'm not sure" instead of guessing.** Two models from different companies must agree before it points. On our LibreOffice Calc test (209 questions per language) it was right 96.7% of the time in English and 94.3% in Arabic, and pointed wrong once in 418 questions. Other apps are not measured yet. Details: [bench/](bench/README.md).
+- **Private.** It sees only the window you ask about, hides passwords and card numbers before anything leaves your PC, and uses your own keys. Details: [docs/privacy.md](docs/privacy.md).
 
-One-time setup (administrator PowerShell):
+## Limits
 
-```powershell
-winget install --id Git.Git -e
-winget install --id Microsoft.VisualStudio.2022.BuildTools -e --override "--add Microsoft.VisualStudio.Workload.VCTools --includeRecommended --passive --wait"
-winget install --id Rustlang.Rustup -e
-rustup default stable-msvc
-winget install --id OpenJS.NodeJS.LTS -e
-winget install --id astral-sh.uv -e
-```
+v0.1 is Windows 10 and 11 only, takes typed questions only, and can't see apps running as administrator. A question costs about 4 US cents with the default models.
 
-WebView2 is already part of Windows 10 (1803+) and 11.
+## Roadmap
 
-Then, in a normal terminal:
+macOS, voice questions and answers, recorded lessons, and an API so other tools can build iSensei in.
+
+## Build from source
+
+Needs Windows with Git, Visual Studio Build Tools (C++), Rust, Node.js LTS and uv. Then:
 
 ```powershell
 git clone https://github.com/HaithamAlMaamari/iSensei.git
 cd iSensei
 npm install
-npm run tauri dev          # opens the iSensei window (first run compiles Rust, a few minutes)
+npm run tauri dev
 ```
 
-Checks, the same ones CI runs:
+Setup commands, checks and the installer build: [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/packaging.md](docs/packaging.md).
 
-```powershell
-npm run lint; npm test; npm run build                     # frontend
-cd src-tauri; cargo fmt --check; cargo clippy --all-targets -- -D warnings; cargo test; cd ..
-cd sidecar; uv sync; uv run ruff check .; uv run mypy; uv run pytest; cd ..
-cd bench; uv sync; uv run isensei-bench validate; uv run ruff check .; uv run mypy; uv run pytest; cd ..
-```
+## Credits
 
-Installer build (unsigned until binaries are published): `powershell -ExecutionPolicy Bypass -File scripts\build-installer.ps1`, then `scripts\test-installer.ps1` to install, reinstall and uninstall it silently. See [docs/packaging.md](docs/packaging.md).
-
-## Repo layout
-
-| Path                                            | What                                                              | Work package |
-| ----------------------------------------------- | ----------------------------------------------------------------- | ------------ |
-| `src/windows/main/`                             | Main window: setup checks, API keys, models                       | WP9          |
-| `src/windows/overlay/`, `src/windows/question/` | Cursor overlay and question box                                   | WP1          |
-| `src/i18n/`                                     | Arabic/English strings, RTL                                       | WP6          |
-| `src/lib/`                                      | Shared TypeScript helpers                                         | shared       |
-| `src-tauri/src/overlay/`                        | Overlay windows, monitors, DPI                                    | WP1          |
-| `src-tauri/src/see/`                            | Window capture, UI Automation, OCR                                | WP2          |
-| `src-tauri/src/sidecar/`                        | Start sidecar, stdio JSON-RPC client                              | WP3          |
-| `src-tauri/src/settings/`                       | Settings commands, first-run OCR check                            | WP9          |
-| `scripts/`, `src-tauri/windows/`                | Installer build, installer test, NSIS hooks                       | WP9          |
-| `sidecar/`                                      | Python sidecar: model adapter, later docs search and recorder     | WP3, WP4     |
-| `bench/`                                        | Pointing test set and test bot (only place automation is allowed) | WP8          |
-| `docs/`                                         | Architecture and contributor notes                                | shared       |
-
-See [docs/architecture.md](docs/architecture.md) for how the pieces fit and who owns which file.
-
-## Principles
-
-- **Teach, never automate.** The product never clicks or types for you.
-- **Arabic and English** from the first version.
-- **Private by default.** Captures one app window only, masks sensitive fields, flags risky steps (delete, send, pay).
-- **Lessons store what a target is**, never screen coordinates. Plain, git-friendly files.
-- **Bring your own keys**, or use local models.
-
-## Licence
-
-Apache-2.0. See [LICENSE](LICENSE), [NOTICE](NOTICE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Inspired by [Clicky](https://github.com/farzaa/clicky). Borrowed MIT code is listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Licensed under Apache-2.0.
