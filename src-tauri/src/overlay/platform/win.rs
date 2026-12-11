@@ -13,8 +13,9 @@ use windows_sys::Win32::UI::HiDpi::{
     GetThreadDpiAwarenessContext,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    GWL_EXSTYLE, GetWindowDisplayAffinity, GetWindowLongPtrW, WDA_EXCLUDEFROMCAPTURE,
-    WS_EX_LAYERED, WS_EX_NOACTIVATE, WS_EX_TOPMOST, WS_EX_TRANSPARENT,
+    GWL_EXSTYLE, GetWindowDisplayAffinity, GetWindowLongPtrW, IsIconic, IsWindow,
+    SetForegroundWindow, WDA_EXCLUDEFROMCAPTURE, WS_EX_LAYERED, WS_EX_NOACTIVATE, WS_EX_TOPMOST,
+    WS_EX_TRANSPARENT,
 };
 
 pub struct Backend;
@@ -40,6 +41,13 @@ impl OverlayPlatform for Backend {
             topmost: has(WS_EX_TOPMOST),
             hidden_from_capture: affinity == WDA_EXCLUDEFROMCAPTURE,
         })
+    }
+
+    fn activate_window(&self, handle: u64) -> bool {
+        let hwnd = handle as usize as windows_sys::Win32::Foundation::HWND;
+        // SAFETY: `IsWindow` checks the handle first; the others only change which
+        // window is active. No input is sent.
+        unsafe { IsWindow(hwnd) != 0 && IsIconic(hwnd) == 0 && SetForegroundWindow(hwnd) != 0 }
     }
 
     fn dpi_awareness(&self) -> &'static str {

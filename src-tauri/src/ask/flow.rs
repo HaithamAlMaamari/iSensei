@@ -4,6 +4,8 @@
 //! read the window → (privacy gate runs inside `see`) → ask the brain →
 //! re-check the chosen control → point, or say plainly why not.
 
+use std::time::Instant;
+
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
@@ -94,6 +96,26 @@ pub struct Outcome {
     pub point: Option<ScreenPoint>,
     /// Names of the controls the models were split between.
     pub alternatives: Vec<String>,
+    /// Where the time went, for tuning. Never holds content.
+    pub timings: AskTimings,
+}
+
+/// Milliseconds per step of one question.
+#[derive(Debug, Clone, Default, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AskTimings {
+    /// Waiting for the window read after Enter (near 0 when it was read while typing).
+    pub read: u64,
+    /// The read was done in the background while the user typed.
+    pub prefetched: bool,
+    /// The whole `point.ask` call, sidecar included.
+    pub brain: u64,
+    /// Model time as the sidecar counts it (slowest role per round, rounds added).
+    pub models: u64,
+    /// Model rounds: 1 when both agree at once, more for zoom or grounding.
+    pub rounds: u32,
+    pub recheck: u64,
+    pub total: u64,
 }
 
 impl Outcome {
@@ -111,6 +133,7 @@ impl Outcome {
             target: None,
             point: None,
             alternatives: Vec::new(),
+            timings: AskTimings::default(),
         }
     }
 }
@@ -121,6 +144,8 @@ pub struct Question {
     pub text: String,
     /// The app window that was in front when the question box opened.
     pub target: Target,
+    /// That window, already read while the user typed. Used instead of a new read.
+    pub prefetched: Option<Snapshot>,
 }
 
 /// Longest question the sidecar accepts.
@@ -149,10 +174,37 @@ pub fn run(
     q: &Question,
     progress: &mut dyn FnMut(Phase),
 ) -> Outcome {
+    let start = Instant::now();
+    let mut t = AskTimings::default();
+    let mut out = run_timed(eyes, brain, q, progress, &mut t);
+    t.total = ms(start);
+    out.timings = t;
+    out
+}
+
+fn ms(since: Instant) -> u64 {
+    u64::try_from(since.elapsed().as_millis()).unwrap_or(u64::MAX)
+}
+
+fn run_timed(
+    eyes: &dyn Eyes,
+    brain: &dyn Brain,
+    q: &Question,
+    progress: &mut dyn FnMut(Phase),
+    t: &mut AskTimings,
+) -> Outcome {
     // 1. Read the window. The privacy gate runs inside `see`, so what comes back
     //    is already masked (or refused with a status), before any model sees it.
+    //    Usually it was already read while the user typed.
     progress(Phase::Reading);
-    let snap = match eyes.read(q.target, &ReadOptions::default()) {
+    let step = Instant::now();
+    t.prefetched = q.prefetched.is_some();
+    let read = match q.prefetched.clone() {
+        Some(s) => Ok(s),
+        None => eyes.read(q.target, &ReadOptions::default()),
+    };
+    t.read = ms(step);
+    let snap = match read {
         Ok(s) => s,
         Err(SeeError::NotSupported) => return Outcome::new(Kind::Error, "not_supported"),
         Err(SeeError::WindowGone) => return Outcome::new(Kind::CannotSee, "window_gone"),
@@ -170,7 +222,10 @@ pub fn run(
 
     // 2. Ask the brain (two models must agree; see sidecar `point`).
     progress(Phase::Thinking);
-    let reply = match brain.point_ask(request(q, &snap)) {
+    let step = Instant::now();
+    let reply = brain.point_ask(request(q, &snap));
+    t.brain = ms(step);
+    let reply = match reply {
         Ok(v) => v,
         Err(e) => return Outcome::new(Kind::Error, error_code(&e)),
     };
@@ -178,6 +233,8 @@ pub fn run(
         return Outcome::new(Kind::Error, "bad_response");
     };
     let mut out = d.outcome_base();
+    t.models = d.latency_ms;
+    t.rounds = u32::try_from(d.rounds.len()).unwrap_or(u32::MAX);
 
     match d.action.as_str() {
         "point" => {}
@@ -200,7 +257,7 @@ pub fn run(
             return out;
         }
     }
-    let Some(t) = d.target.as_ref() else {
+    let Some(picked) = d.target.as_ref() else {
         out.kind = Kind::Error;
         out.reason = "bad_response".into();
         return out;
@@ -208,15 +265,16 @@ pub fn run(
 
     // 3. Is it still there? Re-read the same window and look for the control again.
     progress(Phase::Checking);
+    let step = Instant::now();
     let chosen = snap
         .candidates
         .iter()
-        .find(|c| t.id > 0 && c.id == t.id)
+        .find(|c| picked.id > 0 && c.id == picked.id)
         .map(Chosen::from_candidate)
         .unwrap_or_else(|| Chosen {
-            name: t.name.clone(),
-            control_type: t.control_type.clone(),
-            rect: t.rect,
+            name: picked.name.clone(),
+            control_type: picked.control_type.clone(),
+            rect: picked.rect,
             source: None,
         });
     let after = match eyes.read(Target::Handle(window.handle), &recheck_options()) {
@@ -227,7 +285,9 @@ pub fn run(
             return out;
         }
     };
-    match recheck(&window, &chosen, &after, eyes.foreground()) {
+    let verdict = recheck(&window, &chosen, &after, eyes.foreground());
+    t.recheck = ms(step);
+    match verdict {
         Recheck::Here(r) => {
             let (x, y) = r.center();
             out.kind = Kind::Point;
@@ -353,6 +413,8 @@ struct Decision {
     best_guess: bool,
     #[serde(default)]
     rounds: Vec<RoundJson>,
+    #[serde(default)]
+    latency_ms: u64,
 }
 
 fn yes() -> bool {

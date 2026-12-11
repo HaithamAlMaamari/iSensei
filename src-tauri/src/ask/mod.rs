@@ -14,11 +14,21 @@ pub mod recheck;
 
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicU64, Ordering};
-use std::time::Duration;
+use std::sync::mpsc::{self, Receiver};
+use std::time::{Duration, Instant};
 
 use tauri::{App, AppHandle, Manager};
 
-use crate::see::platform::{Target, WindowReader};
+use crate::overlay::platform::OverlayPlatform;
+use crate::see::platform::{SeeError, Target, WindowReader};
+use crate::see::types::Snapshot;
+use crate::see::{ReadOptions, read_window_blocking};
+
+/// Longest a window read may take before we say we can't see it.
+pub const READ_TIMEOUT: Duration = Duration::from_secs(15);
+/// A window read while the user typed is used only if it is at most this old.
+/// The re-check before pointing still catches anything that moved since.
+pub const PREFETCH_MAX_AGE: Duration = Duration::from_secs(45);
 
 /// Event sent to the question box as each phase starts. Payload: [`ProgressEvent`].
 pub const PROGRESS_EVENT: &str = "isensei://ask-progress";
@@ -35,6 +45,14 @@ pub struct AskState {
     generation: AtomicU64,
     /// The app window that was in front when the question box opened.
     remembered: Mutex<Option<u64>>,
+    /// That window, read in the background while the user types (in memory only).
+    prefetch: Mutex<Option<Prefetch>>,
+}
+
+struct Prefetch {
+    handle: u64,
+    started: Instant,
+    rx: Receiver<Result<Snapshot, SeeError>>,
 }
 
 impl AskState {
@@ -44,6 +62,52 @@ impl AskState {
 
     pub fn cancel(&self) {
         self.generation.fetch_add(1, Ordering::SeqCst);
+        self.drop_prefetch();
+    }
+
+    /// Start reading `handle` now, so the answer does not wait for it after Enter.
+    fn start_prefetch(&self, handle: u64) {
+        let (tx, rx) = mpsc::channel();
+        let spawned = std::thread::Builder::new()
+            .name("isensei-prefetch".into())
+            .spawn(move || {
+                let read = read_window_blocking(
+                    Target::Handle(handle),
+                    ReadOptions::default(),
+                    READ_TIMEOUT,
+                );
+                let _ = tx.send(read);
+            });
+        let mut slot = self.prefetch.lock().unwrap_or_else(|e| e.into_inner());
+        *slot = spawned.ok().map(|_| Prefetch {
+            handle,
+            started: Instant::now(),
+            rx,
+        });
+    }
+
+    /// The background read of `target`, if there is a fresh one. Taken once.
+    pub fn take_prefetch(&self, target: Target) -> Option<Receiver<Result<Snapshot, SeeError>>> {
+        let p = self
+            .prefetch
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .take()?;
+        let fresh = p.started.elapsed() <= PREFETCH_MAX_AGE;
+        (fresh && target == Target::Handle(p.handle)).then_some(p.rx)
+    }
+
+    /// Forget any background read (the image goes with it).
+    pub fn drop_prefetch(&self) {
+        self.prefetch
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .take();
+    }
+
+    /// The remembered app window, if any.
+    pub fn remembered(&self) -> Option<u64> {
+        *self.remembered.lock().unwrap_or_else(|e| e.into_inner())
     }
 
     pub fn is_current(&self, id: u64) -> bool {
@@ -92,13 +156,51 @@ pub fn foreground_handle(timeout: Duration) -> Option<u64> {
     rx.recv_timeout(timeout).ok().flatten()
 }
 
+/// The app window in front now, or `None` when iSensei's own question box is in
+/// front (or it could not be told). Used by the re-check before pointing: while
+/// the box has focus the user has not switched apps, so there is nothing to compare,
+/// and guessing the window below the box picks up any always-on-top window.
+pub fn other_app_in_front(timeout: Duration) -> Option<u64> {
+    let (tx, rx) = std::sync::mpsc::channel();
+    std::thread::Builder::new()
+        .name("isensei-in-front".into())
+        .spawn(move || {
+            let found = crate::see::platform::backend()
+                .find_window(Target::Foreground {
+                    skip_process: u32::MAX,
+                })
+                .ok()
+                .flatten()
+                .filter(|w| w.process_id != std::process::id())
+                .map(|w| w.handle);
+            let _ = tx.send(found);
+        })
+        .ok()?;
+    rx.recv_timeout(timeout).ok().flatten()
+}
+
 /// Called by the hotkey just before the question box opens: remember which app
-/// the user is asking about, before our box takes focus.
+/// the user is asking about, before our box takes focus, and start reading it
+/// while the user types.
 pub fn remember_foreground(app: &AppHandle) {
     let handle = foreground_handle(Duration::from_millis(400));
     if let Some(state) = app.try_state::<AskState>() {
         state.set_remembered(handle);
+        match handle {
+            Some(h) => state.start_prefetch(h),
+            None => state.drop_prefetch(),
+        }
     }
+}
+
+/// Hand keyboard focus back to the app the user asked about, before the question
+/// box hides. Otherwise Windows activates iSensei's next window (the main window),
+/// which then pops up over the user's app. This only moves focus; no input is sent.
+pub fn give_back_focus(app: &AppHandle) {
+    let Some(handle) = app.try_state::<AskState>().and_then(|s| s.remembered()) else {
+        return;
+    };
+    crate::overlay::platform::backend().activate_window(handle);
 }
 
 #[cfg(test)]

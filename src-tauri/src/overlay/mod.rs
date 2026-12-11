@@ -98,7 +98,7 @@ pub fn setup(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
             .with_handler(|app, shortcut, event| {
                 if event.state() == ShortcutState::Pressed && *shortcut == question_shortcut() {
                     // WP5: remember the app the user is asking about before our box takes focus.
-                    if !windows::question_box_visible(app) {
+                    if !windows::question_box_focused(app) {
                         crate::ask::remember_foreground(app);
                         hide_pointer(app).ok();
                     }
@@ -118,8 +118,11 @@ pub fn setup(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 
+/// Hotkey: hide the box only when it has focus. A box that is open but behind the
+/// user's app (e.g. the one shown at startup) comes to the front instead, so the
+/// typed question never lands in the app underneath.
 fn toggle_question_box(app: &AppHandle) {
-    let result = if windows::question_box_visible(app) {
+    let result = if windows::question_box_focused(app) {
         windows::hide_question_box(app)
     } else {
         let monitors = monitors(app);
