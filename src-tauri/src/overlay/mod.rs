@@ -13,6 +13,7 @@ pub mod platform;
 pub mod windows;
 
 use geometry::{MonitorRect, Point};
+use platform::OverlayPlatform;
 use serde::Serialize;
 use std::sync::Mutex;
 use tauri::{App, AppHandle, Emitter, Manager};
@@ -197,7 +198,11 @@ fn fly(
         (inner.flight_id, legs)
     };
 
+    let os = platform::backend();
     for m in &monitors {
+        if let Some(window) = app.get_webview_window(&windows::overlay_label(m.index)) {
+            os.raise_window(&window);
+        }
         let event = FlightEvent {
             id,
             monitor: m.clone(),

@@ -22,4 +22,8 @@ impl OverlayPlatform for Backend {
     fn activate_window(&self, _handle: u64) -> bool {
         false
     }
+
+    fn raise_window(&self, _window: &tauri::WebviewWindow) -> bool {
+        false
+    }
 }

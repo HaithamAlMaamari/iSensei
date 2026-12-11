@@ -1,5 +1,6 @@
 //! Windows backend: reads back WS_EX_NOACTIVATE / WS_EX_TRANSPARENT / WS_EX_TOPMOST,
-//! display affinity and per-monitor-v2 DPI awareness. Read-only: it never sends input.
+//! display affinity and per-monitor-v2 DPI awareness, and re-raises the overlay above
+//! other always-on-top windows. It never sends input.
 //!
 //! Tauri (tao) sets the flags itself from `focusable(false)` and
 //! `set_ignore_cursor_events(true)`, and rewrites the extended style whenever its own
@@ -13,9 +14,9 @@ use windows_sys::Win32::UI::HiDpi::{
     GetThreadDpiAwarenessContext,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    GWL_EXSTYLE, GetWindowDisplayAffinity, GetWindowLongPtrW, IsIconic, IsWindow,
-    SetForegroundWindow, WDA_EXCLUDEFROMCAPTURE, WS_EX_LAYERED, WS_EX_NOACTIVATE, WS_EX_TOPMOST,
-    WS_EX_TRANSPARENT,
+    GWL_EXSTYLE, GetWindowDisplayAffinity, GetWindowLongPtrW, HWND_TOPMOST, IsIconic, IsWindow,
+    SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOOWNERZORDER, SWP_NOSIZE, SetForegroundWindow, SetWindowPos,
+    WDA_EXCLUDEFROMCAPTURE, WS_EX_LAYERED, WS_EX_NOACTIVATE, WS_EX_TOPMOST, WS_EX_TRANSPARENT,
 };
 
 pub struct Backend;
@@ -48,6 +49,26 @@ impl OverlayPlatform for Backend {
         // SAFETY: `IsWindow` checks the handle first; the others only change which
         // window is active. No input is sent.
         unsafe { IsWindow(hwnd) != 0 && IsIconic(hwnd) == 0 && SetForegroundWindow(hwnd) != 0 }
+    }
+
+    fn raise_window(&self, window: &tauri::WebviewWindow) -> bool {
+        let Ok(hwnd) = window.hwnd() else {
+            return false;
+        };
+        let hwnd = hwnd.0 as windows_sys::Win32::Foundation::HWND;
+        // SAFETY: `hwnd` is a live window owned by this process. Only its z-order changes:
+        // no move, no resize, no activation.
+        unsafe {
+            SetWindowPos(
+                hwnd,
+                HWND_TOPMOST,
+                0,
+                0,
+                0,
+                0,
+                SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_NOOWNERZORDER,
+            ) != 0
+        }
     }
 
     fn dpi_awareness(&self) -> &'static str {

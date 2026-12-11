@@ -50,6 +50,11 @@ pub trait OverlayPlatform {
     /// while iSensei still has focus. Moves focus only; never sends input. `false` if
     /// the OS refused or the window is gone.
     fn activate_window(&self, handle: u64) -> bool;
+
+    /// Put `window` back at the top of the always-on-top windows, without focusing it.
+    /// Some apps (Paint on Windows 11) can end up above an always-on-top overlay, so the
+    /// overlay re-raises itself before each flight. `false` where the OS refused.
+    fn raise_window(&self, window: &tauri::WebviewWindow) -> bool;
 }
 
 /// The backend for the OS this build targets.
