@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "overlay",
+  "description": "Overlay windows (one per monitor) and the question box: listen to events and call iSensei commands only.",
+  "windows": ["overlay-*", "question"],
+  "permissions": ["core:event:default"]
+}

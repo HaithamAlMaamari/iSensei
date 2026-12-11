@@ -1,0 +1,131 @@
+//! Create and place the overlay windows (one per monitor) and the question box.
+//! Uses Tauri's cross-platform builder; OS flags are read back through `platform`.
+//!
+//! Window setup pattern after ClickyX `window_manager.rs` (unn-Known1/clickyX, MIT,
+//! Copyright (c) 2026 ClickyX Contributors). See THIRD_PARTY_NOTICES.md.
+
+use super::geometry::MonitorRect;
+use tauri::{
+    AppHandle, Manager, PhysicalPosition, PhysicalSize, WebviewUrl, WebviewWindow,
+    WebviewWindowBuilder,
+};
+
+pub const QUESTION_LABEL: &str = "question";
+const OVERLAY_PREFIX: &str = "overlay-";
+
+pub fn overlay_label(monitor_index: usize) -> String {
+    format!("{OVERLAY_PREFIX}{monitor_index}")
+}
+
+pub fn is_overlay_label(label: &str) -> bool {
+    label.starts_with(OVERLAY_PREFIX)
+}
+
+/// The monitors as the OS reports them now, in physical pixels.
+pub fn read_monitors(app: &AppHandle) -> tauri::Result<Vec<MonitorRect>> {
+    let primary = app.primary_monitor()?.map(|m| *m.position());
+    Ok(app
+        .available_monitors()?
+        .iter()
+        .enumerate()
+        .map(|(index, m)| MonitorRect {
+            index,
+            name: m.name().cloned().unwrap_or_default(),
+            x: m.position().x,
+            y: m.position().y,
+            width: m.size().width,
+            height: m.size().height,
+            scale: m.scale_factor(),
+            primary: primary == Some(*m.position()),
+        })
+        .collect())
+}
+
+/// Make sure there is exactly one overlay window per monitor, each covering its monitor.
+pub fn sync_overlays(app: &AppHandle, monitors: &[MonitorRect]) -> tauri::Result<()> {
+    for m in monitors {
+        let label = overlay_label(m.index);
+        let window = match app.get_webview_window(&label) {
+            Some(w) => w,
+            None => build_overlay(app, &label)?,
+        };
+        place(&window, m)?;
+    }
+    // Close windows for monitors that went away.
+    for (label, window) in app.webview_windows() {
+        if is_overlay_label(&label) && !monitors.iter().any(|m| overlay_label(m.index) == label) {
+            window.close()?;
+        }
+    }
+    Ok(())
+}
+
+fn build_overlay(app: &AppHandle, label: &str) -> tauri::Result<WebviewWindow> {
+    let window = WebviewWindowBuilder::new(app, label, WebviewUrl::App("overlay.html".into()))
+        .title("iSensei pointer")
+        .decorations(false)
+        .transparent(true)
+        .shadow(false)
+        .always_on_top(true)
+        .skip_taskbar(true)
+        .resizable(false)
+        // Never take focus: not on creation, not when clicked (WS_EX_NOACTIVATE on Windows).
+        .focusable(false)
+        .focused(false)
+        .visible(true)
+        .build()?;
+    // Clicks and the mouse wheel pass straight through to the app underneath.
+    window.set_ignore_cursor_events(true)?;
+    Ok(window)
+}
+
+/// Cover `m` exactly. Position first, then size: moving onto a monitor with a different
+/// scale makes Windows resize the window, and the second call puts the size right.
+fn place(window: &WebviewWindow, m: &MonitorRect) -> tauri::Result<()> {
+    window.set_position(PhysicalPosition::new(m.x, m.y))?;
+    window.set_size(PhysicalSize::new(m.width, m.height))?;
+    Ok(())
+}
+
+/// The small, focusable window where the user types a question. Starts hidden.
+pub fn build_question_box(app: &AppHandle) -> tauri::Result<WebviewWindow> {
+    WebviewWindowBuilder::new(app, QUESTION_LABEL, WebviewUrl::App("question.html".into()))
+        .title("iSensei")
+        .inner_size(560.0, 168.0)
+        .decorations(false)
+        .always_on_top(true)
+        .skip_taskbar(true)
+        .resizable(false)
+        .visible(false)
+        .build()
+}
+
+/// Show the question box near the top of the monitor the user's mouse is on, and focus it.
+pub fn show_question_box(app: &AppHandle, on: Option<&MonitorRect>) -> tauri::Result<()> {
+    let Some(window) = app.get_webview_window(QUESTION_LABEL) else {
+        return Ok(());
+    };
+    if let Some(m) = on {
+        let size = window.outer_size()?;
+        let x = f64::from(m.x) + (f64::from(m.width) - f64::from(size.width)) / 2.0;
+        let y = f64::from(m.y) + f64::from(m.height) * 0.12;
+        // Rounding to whole pixels is intended.
+        window.set_position(PhysicalPosition::new(x.round() as i32, y.round() as i32))?;
+    }
+    window.show()?;
+    window.set_focus()?;
+    Ok(())
+}
+
+pub fn hide_question_box(app: &AppHandle) -> tauri::Result<()> {
+    if let Some(window) = app.get_webview_window(QUESTION_LABEL) {
+        window.hide()?;
+    }
+    Ok(())
+}
+
+pub fn question_box_visible(app: &AppHandle) -> bool {
+    app.get_webview_window(QUESTION_LABEL)
+        .and_then(|w| w.is_visible().ok())
+        .unwrap_or(false)
+}

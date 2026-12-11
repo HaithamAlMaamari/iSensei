@@ -44,6 +44,14 @@ pub fn run() {
         // Register module commands here (e.g. `see::commands::dump_candidates`).
         .invoke_handler(tauri::generate_handler![
             get_app_info,
+            overlay::commands::point_at,
+            overlay::commands::point_at_mouse,
+            overlay::commands::hide_pointer,
+            overlay::commands::overlay_test_points,
+            overlay::commands::hide_question_box,
+            overlay::commands::submit_question,
+            overlay::commands::overlay_page_report,
+            overlay::commands::overlay_diagnostics,
             sidecar::commands::sidecar_ping,
         ])
         .run(tauri::generate_context!())
