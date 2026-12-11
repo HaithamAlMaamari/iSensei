@@ -53,6 +53,7 @@ pub fn run() {
             overlay::commands::overlay_page_report,
             overlay::commands::overlay_diagnostics,
             sidecar::commands::sidecar_ping,
+            see::see_snapshot,
         ])
         .run(tauri::generate_context!())
         .expect("error while running iSensei");
