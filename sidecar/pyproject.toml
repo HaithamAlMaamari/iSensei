@@ -5,7 +5,13 @@ description = "iSensei sidecar: the brain (model adapter), and later docs search
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "anthropic>=2.20.0",
+    "google-genai>=3.9.0",
+    "httpx2>=2.18.1",
+    "keyring>=25.7.0",
+    "openai>=3.66.0",
+]
 
 [project.scripts]
 isensei-sidecar = "isensei_sidecar.__main__:main"
@@ -44,3 +50,4 @@ files = ["src", "tests"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]

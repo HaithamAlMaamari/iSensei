@@ -1,0 +1,15 @@
+{
+  "status": 200,
+  "body": {
+    "candidates": [
+      {
+        "content": {"parts": [{"text": "{\"answer\": \"Click Bold\", \"box\": 7, \"risk\": false}"}], "role": "model"},
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {"promptTokenCount": 1301, "candidatesTokenCount": 19, "totalTokenCount": 1320},
+    "modelVersion": "gemini-3.6-flash",
+    "responseId": "TESTRECORDED"
+  }
+}
