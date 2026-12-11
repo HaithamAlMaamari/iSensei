@@ -8,11 +8,7 @@ body,
 body {
   background: #141826;
   color: #f2f4f8;
-  font:
-    15px/1.4 "Segoe UI",
-    "IBM Plex Sans Arabic",
-    system-ui,
-    sans-serif;
+  font: 15px/1.4 var(--isensei-font);
 }
 
 .box {
@@ -63,4 +59,14 @@ body {
   color: inherit;
   font: inherit;
   cursor: pointer;
+}
+
+.hint {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.8rem;
+}
+
+.key {
+  white-space: nowrap;
 }

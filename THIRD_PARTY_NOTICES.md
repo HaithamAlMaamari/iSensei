@@ -24,6 +24,8 @@ Planned sources (from the v0.1 build plan): prasanthsasikumar/openclicky (`windo
 
 npm, Cargo and Python dependencies keep their own licences, recorded in `package-lock.json`, `src-tauri/Cargo.lock` and `sidecar/uv.lock`.
 
+The Arabic UI font is IBM Plex Sans Arabic (Copyright 2019 IBM Corp., SIL Open Font License 1.1), bundled from the `@fontsource/ibm-plex-sans-arabic` npm package, which carries the full licence text.
+
 The default app icons in `src-tauri/icons/` are the Tauri project's placeholder icons (MIT/Apache-2.0) and will be replaced.
 
 ## Licence texts

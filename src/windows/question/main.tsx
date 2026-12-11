@@ -1,9 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import ReactDOM from "react-dom/client";
 import { invoke } from "@tauri-apps/api/core";
-import { directionOf, type Language } from "../../lib/app";
-import { STRINGS } from "./strings";
+import { initI18n, useLanguage } from "../../i18n";
+import { loadFonts } from "../../i18n/fonts";
 import "./question.css";
+
+initI18n();
+loadFonts();
 
 // Typed-question box (small, focusable window). Owned by WP1; strings by WP6.
 // Typed questions only in v1; voice comes later.
@@ -22,14 +25,11 @@ interface Diagnostics {
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 function QuestionWindow() {
-  const [lang, setLang] = useState<Language>(
-    navigator.language.toLowerCase().startsWith("ar") ? "ar" : "en",
-  );
+  const { t, lang, dir, setLanguage } = useLanguage();
   const [text, setText] = useState("");
   const [showTests, setShowTests] = useState(false);
   const [status, setStatus] = useState("");
   const input = useRef<HTMLInputElement>(null);
-  const t = STRINGS[lang];
 
   useEffect(() => {
     const focus = () => input.current?.focus();
@@ -52,7 +52,7 @@ function QuestionWindow() {
 
   const flyToMouse = async () => {
     for (let n = 3; n > 0; n--) {
-      setStatus(t.countdown(n));
+      setStatus(t("question.countdown", { n }));
       await sleep(1000);
     }
     const p = await invoke<TestPoint>("point_at_mouse");
@@ -78,47 +78,56 @@ function QuestionWindow() {
     const d = await invoke<Diagnostics>("overlay_diagnostics");
     const ok = d.overlays.filter((o) => o.coversMonitor).length;
     setStatus(
-      `DPI ${d.dpiAwareness} · ${d.monitors.length} monitor(s) · ${ok}/${d.overlays.length} overlays exact`,
+      [
+        `DPI ${d.dpiAwareness}`,
+        t("question.monitors", { count: d.monitors.length }),
+        t("question.overlaysExact", { ok, total: d.overlays.length }),
+      ].join(" · "),
     );
     await navigator.clipboard.writeText(JSON.stringify(d, null, 2)).then(
-      () => setStatus((s) => `${s} · ${t.copied}`),
+      () => setStatus((s) => `${s} · ${t("question.copied")}`),
       () => {},
     );
   };
 
   return (
-    <main className="box" lang={lang} dir={directionOf(lang)}>
+    <main className="box" lang={lang} dir={dir}>
       <input
         ref={input}
         dir="auto"
         value={text}
-        placeholder={t.placeholder}
-        aria-label={t.placeholder}
+        placeholder={t("question.placeholder")}
+        aria-label={t("question.placeholder")}
         onChange={(e) => setText(e.target.value)}
         onKeyDown={onKeyDown}
       />
       <div className="row">
-        <span className="grow">{t.hint}</span>
+        <span className="grow hint">
+          <Key k="Enter" action={t("question.hintAsk")} />
+          <Key k="Esc" action={t("question.hintClose")} />
+          <Key k="Ctrl+Shift+Space" action={t("question.hintOpen")} />
+        </span>
         <button
           type="button"
-          onClick={() => setLang(lang === "ar" ? "en" : "ar")}
+          lang={lang === "ar" ? "en" : "ar"}
+          onClick={() => setLanguage(lang === "ar" ? "en" : "ar")}
         >
-          {t.language}
+          {t("language.switchTo")}
         </button>
         <button type="button" onClick={() => setShowTests(!showTests)}>
-          {t.tests}
+          {t("question.tests")}
         </button>
       </div>
       {showTests && (
         <div className="row">
           <button type="button" onClick={() => flyToMouse().catch(report)}>
-            {t.flyToMouse}
+            {t("question.flyToMouse")}
           </button>
           <button type="button" onClick={() => tour().catch(report)}>
-            {t.tour}
+            {t("question.tour")}
           </button>
           <button type="button" onClick={() => diagnostics().catch(report)}>
-            {t.diagnostics}
+            {t("question.diagnostics")}
           </button>
         </div>
       )}
@@ -128,6 +137,15 @@ function QuestionWindow() {
         </div>
       )}
     </main>
+  );
+}
+
+/** A key name (always Latin, left-to-right) and what it does. */
+function Key({ k, action }: { k: string; action: string }) {
+  return (
+    <span className="key">
+      <kbd dir="ltr">{k}</kbd> {action}
+    </span>
   );
 }
 
