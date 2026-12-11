@@ -243,6 +243,7 @@ class Pick:
     risk: tuple[RiskKind, ...] = ()
     confidence: str = "low"
     unmarked_visible: bool = False
+    also_ok: tuple[int, ...] = ()  # runoff: other proposed boxes it says would also work
     error: str | None = None  # adapter error code, or "bad_reply"
     model: str = ""
     latency_ms: int = 0
@@ -261,6 +262,7 @@ class Pick:
             "confidence": self.confidence,
             "risk": list(self.risk),
             "unmarked_visible": self.unmarked_visible,
+            "also_ok": list(self.also_ok),
             "error": self.error,
             "latency_ms": self.latency_ms,
             "usage": {"input_tokens": self.input_tokens, "output_tokens": self.output_tokens},
