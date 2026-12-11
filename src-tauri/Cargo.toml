@@ -21,6 +21,8 @@ tauri = { version = "2", features = [] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tauri-plugin-global-shortcut = "2"
+# WP5: the window image goes to the sidecar as base64 over stdio (already in the tree via Tauri).
+base64 = "0.23"
 
 # Windows-only crates (UI Automation, capture, OCR, window flags) go here and are
 # used only inside `see/platform/` and `overlay/platform/`. See docs/architecture.md.

@@ -1,0 +1,424 @@
+//! The question-to-pointer loop, as plain Rust over two small traits so it can be
+//! tested anywhere with a fake window and recorded brain replies.
+//!
+//! read the window → (privacy gate runs inside `see`) → ask the brain →
+//! re-check the chosen control → point, or say plainly why not.
+
+use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
+
+use super::recheck::{Chosen, Recheck, recheck};
+use crate::see::ReadOptions;
+use crate::see::platform::{SeeError, Target, WalkLimits};
+use crate::see::types::{Image, Rect, Snapshot, Status};
+use crate::sidecar::SidecarError;
+
+/// Reads app windows. The real one wraps `see`; tests use a fake.
+pub trait Eyes {
+    fn read(&self, target: Target, opts: &ReadOptions) -> Result<Snapshot, SeeError>;
+    /// Handle of the app window in front now (iSensei's own windows skipped), if known.
+    fn foreground(&self) -> Option<u64>;
+}
+
+/// Asks the sidecar's `point.ask`. The real one wraps the sidecar; tests replay.
+pub trait Brain {
+    fn point_ask(&self, params: Value) -> Result<Value, SidecarError>;
+}
+
+/// Where the loop is, for the question box's "working" line.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Phase {
+    Reading,
+    Thinking,
+    Checking,
+}
+
+/// How the loop ended. Mirrored in `src/windows/question/outcome.ts`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Kind {
+    /// Point at `point`, with the explanation.
+    Point,
+    /// The brain answered but there is nothing on screen to point at.
+    Answer,
+    /// The models did not agree: say so, do not point.
+    NotSure,
+    /// The window cannot or may not be read.
+    CannotSee,
+    /// The window changed while the models were thinking.
+    Changed,
+    /// Something failed (keys, network, sidecar). `reason` says what.
+    Error,
+    /// The user cancelled or asked again; show nothing.
+    Cancelled,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct TargetView {
+    pub name: String,
+    pub control_type: String,
+    pub enabled: bool,
+}
+
+/// Physical screen pixels.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize)]
+pub struct ScreenPoint {
+    pub x: f64,
+    pub y: f64,
+}
+
+/// What the question box and the overlay need to show. Never holds pixels.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Outcome {
+    pub kind: Kind,
+    /// Machine code for the wording: the brain's `reason`, `window_<status>`,
+    /// a recheck code, or an error code (`no_key`, `auth`, `timeout`, `sidecar`, ...).
+    pub reason: String,
+    /// Language of the question (`ar`/`en`), when the brain told us.
+    pub language: Option<String>,
+    /// The model's words, already in the question's language, or empty.
+    pub explanation: String,
+    /// `delete`, `send`, `pay`.
+    pub risk: Vec<String>,
+    pub best_guess: bool,
+    /// Found by raw vision, not by a numbered mark.
+    pub less_sure: bool,
+    /// Only one model checked it (the second failed or has no key).
+    pub one_model_only: bool,
+    /// A configured model has no key stored.
+    pub key_missing: bool,
+    pub target: Option<TargetView>,
+    pub point: Option<ScreenPoint>,
+    /// Names of the controls the models were split between.
+    pub alternatives: Vec<String>,
+}
+
+impl Outcome {
+    pub fn new(kind: Kind, reason: impl Into<String>) -> Self {
+        Self {
+            kind,
+            reason: reason.into(),
+            language: None,
+            explanation: String::new(),
+            risk: Vec::new(),
+            best_guess: true,
+            less_sure: false,
+            one_model_only: false,
+            key_missing: false,
+            target: None,
+            point: None,
+            alternatives: Vec::new(),
+        }
+    }
+}
+
+/// One question.
+#[derive(Debug, Clone)]
+pub struct Question {
+    pub text: String,
+    /// The app window that was in front when the question box opened.
+    pub target: Target,
+}
+
+/// Longest question the sidecar accepts.
+pub const MAX_QUESTION_CHARS: usize = 2000;
+/// Caps that match the sidecar's request limits.
+const MAX_CANDIDATES: usize = 600;
+const MAX_CONTROLS: usize = 2000;
+
+/// Light read for the recheck: tree only, short budget, no OCR, no image.
+pub fn recheck_options() -> ReadOptions {
+    ReadOptions {
+        walk: WalkLimits {
+            budget_ms: 1500,
+            ..WalkLimits::default()
+        },
+        skip_ocr: true,
+        keep_image: false,
+        ..ReadOptions::default()
+    }
+}
+
+/// Runs the loop once. `progress` is told each phase as it starts.
+pub fn run(
+    eyes: &dyn Eyes,
+    brain: &dyn Brain,
+    q: &Question,
+    progress: &mut dyn FnMut(Phase),
+) -> Outcome {
+    // 1. Read the window. The privacy gate runs inside `see`, so what comes back
+    //    is already masked (or refused with a status), before any model sees it.
+    progress(Phase::Reading);
+    let snap = match eyes.read(q.target, &ReadOptions::default()) {
+        Ok(s) => s,
+        Err(SeeError::NotSupported) => return Outcome::new(Kind::Error, "not_supported"),
+        Err(SeeError::WindowGone) => return Outcome::new(Kind::CannotSee, "window_gone"),
+        Err(SeeError::Os(_)) => return Outcome::new(Kind::CannotSee, "read_failed"),
+    };
+    let Some(window) = snap.window.clone() else {
+        return Outcome::new(Kind::CannotSee, status_reason(snap.status));
+    };
+    if !snap.status.can_point() {
+        return Outcome::new(Kind::CannotSee, status_reason(snap.status));
+    }
+    if snap.candidates.is_empty() && snap.image.is_none() {
+        return Outcome::new(Kind::CannotSee, "window_unreadable");
+    }
+
+    // 2. Ask the brain (two models must agree; see sidecar `point`).
+    progress(Phase::Thinking);
+    let reply = match brain.point_ask(request(q, &snap)) {
+        Ok(v) => v,
+        Err(e) => return Outcome::new(Kind::Error, error_code(&e)),
+    };
+    let Ok(d) = serde_json::from_value::<Decision>(reply) else {
+        return Outcome::new(Kind::Error, "bad_response");
+    };
+    let mut out = d.outcome_base();
+
+    match d.action.as_str() {
+        "point" => {}
+        "none" => {
+            out.kind = Kind::Answer;
+            return out;
+        }
+        "not_sure" => {
+            out.kind = Kind::NotSure;
+            out.alternatives = d.alternative_names();
+            return out;
+        }
+        "cannot_see" => {
+            out.kind = Kind::CannotSee;
+            return out;
+        }
+        _ => {
+            out.kind = Kind::Error;
+            out.reason = brain_error_code(&d.reason);
+            return out;
+        }
+    }
+    let Some(t) = d.target.as_ref() else {
+        out.kind = Kind::Error;
+        out.reason = "bad_response".into();
+        return out;
+    };
+
+    // 3. Is it still there? Re-read the same window and look for the control again.
+    progress(Phase::Checking);
+    let chosen = snap
+        .candidates
+        .iter()
+        .find(|c| t.id > 0 && c.id == t.id)
+        .map(Chosen::from_candidate)
+        .unwrap_or_else(|| Chosen {
+            name: t.name.clone(),
+            control_type: t.control_type.clone(),
+            rect: t.rect,
+            source: None,
+        });
+    let after = match eyes.read(Target::Handle(window.handle), &recheck_options()) {
+        Ok(s) => s,
+        Err(_) => {
+            out.kind = Kind::Changed;
+            out.reason = "window_gone".into();
+            return out;
+        }
+    };
+    match recheck(&window, &chosen, &after, eyes.foreground()) {
+        Recheck::Here(r) => {
+            let (x, y) = r.center();
+            out.kind = Kind::Point;
+            out.point = Some(ScreenPoint { x, y });
+        }
+        Recheck::Changed(code) => {
+            out.kind = Kind::Changed;
+            out.reason = code.into();
+        }
+    }
+    out
+}
+
+fn status_reason(s: Status) -> String {
+    let name = serde_json::to_value(s)
+        .ok()
+        .and_then(|v| v.as_str().map(str::to_owned))
+        .unwrap_or_else(|| "unknown".into());
+    format!("window_{name}")
+}
+
+/// The `point.ask` request. The image goes over the sidecar's stdio pipe only.
+pub fn request(q: &Question, snap: &Snapshot) -> Value {
+    let text: String = q.text.trim().chars().take(MAX_QUESTION_CHARS).collect();
+    let window = snap.window.as_ref();
+    let wrect = window.map(|w| w.rect).unwrap_or_default();
+    let candidates: Vec<_> = snap.candidates.iter().take(MAX_CANDIDATES).collect();
+    let mut snapshot = json!({
+        "status": snap.status,
+        "window": {
+            "rect": wrect,
+            "rtl_layout": window.is_some_and(|w| w.rtl_layout),
+        },
+        "candidates": candidates,
+        "controls": controls(snap, &wrect),
+    });
+    if let Some(img) = snap.image.as_ref() {
+        snapshot["image"] = image_json(img);
+    }
+    json!({ "question": text, "snapshot": snapshot })
+}
+
+/// Everything the grounder's raw point may land on: accessibility elements and OCR lines.
+fn controls(snap: &Snapshot, window: &Rect) -> Vec<Value> {
+    let tree = snap
+        .nodes
+        .iter()
+        .skip(1)
+        .filter(|n| !n.offscreen && !n.is_password)
+        .map(|n| (n.name.as_str(), n.control_type.as_str(), n.rect));
+    let text = snap
+        .ocr_lines
+        .iter()
+        .map(|l| (l.text.as_str(), "Text", l.rect));
+    tree.chain(text)
+        .filter_map(|(name, control_type, r)| {
+            let r = r.intersection(window);
+            (!r.is_empty()).then(|| json!({"name": name, "control_type": control_type, "rect": r}))
+        })
+        .take(MAX_CONTROLS)
+        .collect()
+}
+
+fn image_json(img: &Image) -> Value {
+    use base64::Engine as _;
+    json!({
+        "width": img.width,
+        "height": img.height,
+        "bgra": base64::engine::general_purpose::STANDARD.encode(&img.bgra),
+    })
+}
+
+/// Error code for the UI from a failed sidecar call.
+pub fn error_code(e: &SidecarError) -> String {
+    match e {
+        SidecarError::Timeout => "timeout".into(),
+        SidecarError::NotStarted { .. } | SidecarError::Disconnected | SidecarError::Io { .. } => {
+            "sidecar".into()
+        }
+        SidecarError::Rpc { code, data, .. } => data
+            .as_ref()
+            .and_then(|d| d.get("code"))
+            .and_then(Value::as_str)
+            .map(str::to_owned)
+            .unwrap_or_else(|| {
+                if *code == -32602 {
+                    "bad_request".into()
+                } else {
+                    "failed".into()
+                }
+            }),
+    }
+}
+
+/// `picker_no_key` → `no_key`; `no_picker` → `config`.
+fn brain_error_code(reason: &str) -> String {
+    if reason == "no_picker" {
+        return "config".into();
+    }
+    reason.strip_prefix("picker_").unwrap_or(reason).to_owned()
+}
+
+// ----------------------------------------------------------------- reply
+
+#[derive(Debug, Deserialize)]
+struct Decision {
+    action: String,
+    #[serde(default)]
+    reason: String,
+    #[serde(default)]
+    language: Option<String>,
+    #[serde(default)]
+    target: Option<DecisionTarget>,
+    #[serde(default)]
+    explanation: String,
+    #[serde(default)]
+    risk: Risk,
+    #[serde(default)]
+    alternatives: Vec<Value>,
+    #[serde(default)]
+    less_sure: bool,
+    #[serde(default = "yes")]
+    best_guess: bool,
+    #[serde(default)]
+    rounds: Vec<RoundJson>,
+}
+
+fn yes() -> bool {
+    true
+}
+
+#[derive(Debug, Deserialize)]
+struct DecisionTarget {
+    id: u32,
+    #[serde(default)]
+    name: String,
+    #[serde(default)]
+    control_type: String,
+    rect: Rect,
+    #[serde(default = "yes")]
+    enabled: bool,
+}
+
+#[derive(Debug, Default, Deserialize)]
+struct Risk {
+    #[serde(default)]
+    kinds: Vec<String>,
+}
+
+#[derive(Debug, Deserialize)]
+struct RoundJson {
+    #[serde(default)]
+    picks: Vec<PickJson>,
+}
+
+#[derive(Debug, Deserialize)]
+struct PickJson {
+    #[serde(default)]
+    error: Option<String>,
+}
+
+impl Decision {
+    fn outcome_base(&self) -> Outcome {
+        let mut o = Outcome::new(Kind::Error, self.reason.clone());
+        o.language = self.language.clone();
+        o.explanation = self.explanation.trim().to_owned();
+        o.risk = self.risk.kinds.clone();
+        o.best_guess = self.best_guess;
+        o.less_sure = self.less_sure;
+        o.one_model_only =
+            self.reason.starts_with("checker_failed") || self.reason.starts_with("single_");
+        o.key_missing = self
+            .rounds
+            .iter()
+            .flat_map(|r| &r.picks)
+            .any(|p| p.error.as_deref() == Some("no_key"));
+        o.target = self.target.as_ref().map(|t| TargetView {
+            name: t.name.clone(),
+            control_type: t.control_type.clone(),
+            enabled: t.enabled,
+        });
+        o
+    }
+
+    fn alternative_names(&self) -> Vec<String> {
+        self.alternatives
+            .iter()
+            .filter_map(|a| a.get("name").and_then(Value::as_str))
+            .filter(|n| !n.trim().is_empty())
+            .map(str::to_owned)
+            .take(3)
+            .collect()
+    }
+}

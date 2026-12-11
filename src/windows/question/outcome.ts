@@ -1,0 +1,156 @@
+// What the question box says while the loop runs and when it ends without pointing.
+// Mirrors Rust `ask::flow::Outcome`. Pure functions, tested in outcome.test.ts.
+
+/** Phase of the loop, sent as `isensei://ask-progress`. */
+export type Phase = "reading" | "thinking" | "checking";
+
+export type OutcomeKind =
+  | "point"
+  | "answer"
+  | "not_sure"
+  | "cannot_see"
+  | "changed"
+  | "error"
+  | "cancelled";
+
+export interface Outcome {
+  kind: OutcomeKind;
+  reason: string;
+  language: "ar" | "en" | null;
+  explanation: string;
+  risk: string[];
+  bestGuess: boolean;
+  lessSure: boolean;
+  oneModelOnly: boolean;
+  keyMissing: boolean;
+  target: { name: string; controlType: string; enabled: boolean } | null;
+  point: { x: number; y: number } | null;
+  alternatives: string[];
+}
+
+export interface ProgressEvent {
+  id: number;
+  phase: Phase;
+}
+
+/** One line to show: a string key (with options) or the model's own words. */
+export type Line =
+  | { key: string; options?: Record<string, unknown> }
+  | { text: string; lang: string | null };
+
+export type Tone = "info" | "warn" | "error";
+
+export interface View {
+  tone: Tone;
+  lines: Line[];
+}
+
+export function phaseKey(p: Phase): string {
+  switch (p) {
+    case "reading":
+      return "answer.thinking"; // "Looking at your screen…"
+    case "thinking":
+      return "answer.finding";
+    case "checking":
+      return "answer.checking";
+  }
+}
+
+const ERROR_KEYS: Record<string, string> = {
+  no_key: "answer.noKey",
+  auth: "answer.badKey",
+  rate_limit: "answer.rateLimit",
+  timeout: "answer.timeout",
+  unavailable: "answer.unreachable",
+  refused: "answer.refused",
+  config: "answer.configError",
+  local_only: "answer.localOnly",
+  sidecar: "answer.sidecarDown",
+  not_supported: "answer.notSupported",
+};
+
+const CANNOT_SEE_KEYS: Record<string, string> = {
+  window_elevated: "answer.cantSee",
+  window_private: "answer.privateWindow",
+  window_minimized: "answer.minimized",
+  window_no_app_window: "answer.noWindow",
+};
+
+const CHANGED_KEYS: Record<string, string> = {
+  not_in_front: "answer.notInFront",
+  minimized: "answer.minimized",
+};
+
+/** Notes that qualify an answer: how sure, and how it was found. */
+function notes(o: Outcome): Line[] {
+  const out: Line[] = [];
+  if (o.keyMissing) out.push({ key: "answer.keyMissingNote" });
+  else if (o.oneModelOnly) out.push({ key: "answer.oneModel" });
+  if (o.bestGuess) out.push({ key: "answer.sourceGuess" });
+  return out;
+}
+
+/**
+ * What the box shows for an outcome, or `null` when it shows nothing
+ * (the pointer flew, or the question was cancelled).
+ */
+export function describeOutcome(o: Outcome, uiLang: "ar" | "en"): View | null {
+  switch (o.kind) {
+    case "point":
+    case "cancelled":
+      return null;
+    case "answer": {
+      const words: Line = o.explanation
+        ? { text: o.explanation, lang: o.language }
+        : { key: "answer.notFound" };
+      return { tone: "info", lines: [words, ...notes(o)] };
+    }
+    case "not_sure": {
+      const lines: Line[] = [{ key: "answer.notSure" }];
+      if (o.alternatives.length > 0) {
+        lines.push({
+          key: "answer.maybeOneOf",
+          options: {
+            names: o.alternatives.join(uiLang === "ar" ? "، " : ", "),
+          },
+        });
+      }
+      if (o.keyMissing) lines.push({ key: "answer.keyMissingNote" });
+      return { tone: "warn", lines };
+    }
+    case "cannot_see":
+      return {
+        tone: "warn",
+        lines: [{ key: CANNOT_SEE_KEYS[o.reason] ?? "answer.unreadable" }],
+      };
+    case "changed":
+      return {
+        tone: "warn",
+        lines: [{ key: CHANGED_KEYS[o.reason] ?? "answer.moved" }],
+      };
+    case "error":
+      return {
+        tone: "error",
+        lines: [{ key: ERROR_KEYS[o.reason] ?? "answer.failed" }],
+      };
+  }
+}
+
+/** Every string key this file can produce, for the test that checks they exist. */
+export const ALL_KEYS: string[] = [
+  "answer.thinking",
+  "answer.finding",
+  "answer.checking",
+  "answer.notFound",
+  "answer.notSure",
+  "answer.maybeOneOf",
+  "answer.keyMissingNote",
+  "answer.oneModel",
+  "answer.sourceGuess",
+  "answer.unreadable",
+  "answer.moved",
+  "answer.failed",
+  ...Object.values(ERROR_KEYS),
+  ...Object.values(CANNOT_SEE_KEYS),
+  ...Object.values(CHANGED_KEYS),
+];

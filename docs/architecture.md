@@ -30,6 +30,7 @@ Each work package edits its own folders. Shared files take one-line additions on
 | WP2 see     | `src-tauri/src/see/`                                                                               | `Cargo.toml` (`cfg(windows)` deps), `lib.rs` command list                                  |
 | WP3 sidecar | `sidecar/`, `src-tauri/src/sidecar/`                                                               | `Cargo.toml`, `lib.rs` command list, `tauri.conf.json` `bundle.externalBin`                |
 | WP4 point   | `sidecar/src/isensei_sidecar/point/`                                                               | `sidecar/.../methods.py` method list                                                       |
+| WP5 ask     | `src-tauri/src/ask/`, `src/windows/question/outcome.ts`, `src/windows/overlay/note.ts`             | `lib.rs` command list, hotkey handler, overlay `FlightEvent.note`                          |
 | WP6 i18n    | `src/i18n/`                                                                                        | window components (string lookups)                                                         |
 | WP7 privacy | `src-tauri/src/privacy/`, `sidecar/src/isensei_sidecar/privacy.py`, `docs/privacy.md`              | one hook each in `see::read_window` and `Brain.ask`                                        |
 | WP8 bench   | `bench/`                                                                                           | CI workflow (new job)                                                                      |
