@@ -170,6 +170,11 @@ class _Run:
     def point(
         self, c: Candidate, picks: Sequence[Pick], reason: str, less_sure: bool = False
     ) -> Decision:
+        if any(q.role == self.picker and q.confidence == "low" for q in picks):
+            # Agreement needs the picker to mean it: in a runoff, a picker that first
+            # said "none" can give way to the checker's proposal with low confidence
+            # ("translate this cell to Japanese" -> Tools). Low is not agreement.
+            return self.not_sure("picker_unsure")
         if c.control_type in CONTAINER_TYPES and not any(
             q.role == self.picker
             and q.box is not None

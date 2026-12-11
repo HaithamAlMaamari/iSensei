@@ -457,3 +457,17 @@ def test_agreement_on_a_container_needs_a_sure_picker() -> None:
 
     d, _ = run({"picker": [reply(7)], "checker": [reply(7)]}, snap=_with_document(7))
     assert d.action == "point" and d.target is not None and d.target.id == 7
+
+
+def test_a_low_confidence_picker_never_agrees() -> None:
+    # The picker first says none, then gives way to the checker in the runoff.
+    d, _ = run(
+        {
+            "picker": [reply(None, confidence="medium"), reply(7, confidence="low")],
+            "checker": [reply(7), reply(7)],
+        }
+    )
+    assert d.action == "not_sure" and d.reason == "picker_unsure"
+
+    d, _ = run({"picker": [reply(7, confidence="low")], "checker": [reply(7)]})
+    assert d.action == "not_sure" and d.reason == "picker_unsure"
