@@ -20,6 +20,23 @@ How a question becomes a pointer:
 
 Locator order: UI Automation, then on-screen text, then vision. Answer order: recorded lesson, then docs, then model knowledge labelled as a best guess.
 
+## Repo layout
+
+| Path                                            | What                                                              | Work package |
+| ----------------------------------------------- | ----------------------------------------------------------------- | ------------ |
+| `src/windows/main/`                             | Main window: setup checks, API keys, models                       | WP9          |
+| `src/windows/overlay/`, `src/windows/question/` | Cursor overlay and question box                                   | WP1          |
+| `src/i18n/`                                     | Arabic/English strings, RTL                                       | WP6          |
+| `src/lib/`                                      | Shared TypeScript helpers                                         | shared       |
+| `src-tauri/src/overlay/`                        | Overlay windows, monitors, DPI                                    | WP1          |
+| `src-tauri/src/see/`                            | Window capture, UI Automation, OCR                                | WP2          |
+| `src-tauri/src/sidecar/`                        | Start sidecar, stdio JSON-RPC client                              | WP3          |
+| `src-tauri/src/settings/`                       | Settings commands, first-run OCR check                            | WP9          |
+| `scripts/`, `src-tauri/windows/`                | Installer build, installer test, NSIS hooks                       | WP9          |
+| `sidecar/`                                      | Python sidecar: model adapter, later docs search and recorder     | WP3, WP4     |
+| `bench/`                                        | Pointing test set and test bot (only place automation is allowed) | WP8          |
+| `docs/`                                         | Architecture and contributor notes                                | shared       |
+
 ## Ownership, to keep parallel work from colliding
 
 Each work package edits its own folders. Shared files take one-line additions only.
