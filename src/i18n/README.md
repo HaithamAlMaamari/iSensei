@@ -2,9 +2,9 @@
 
 Arabic and English strings, the bundled Arabic font and right-to-left helpers. Owned by WP6.
 
-- `locales/en.ts`, `locales/ar.ts`: every UI string. Add a key to both; `i18n.test.ts` fails if Arabic is missing one, a placeholder differs, or an Arabic plural lacks any of its six forms (`_zero`, `_one`, `_two`, `_few`, `_many`, `_other`).
+- `locales/en.ts`, `locales/ar.ts`: every UI string. Write Arabic as a modern Arabic app would say it, not a word-for-word translation. Add a key to both; `i18n.test.ts` fails if Arabic is missing one, a placeholder differs, or an Arabic plural lacks any of its six forms (`_zero`, `_one`, `_two`, `_few`, `_many`, `_other`).
 - `index.ts`: `initI18n()` once per window, then `useLanguage()` in components for `t`, `lang`, `dir` and `setLanguage`. The choice is saved in localStorage and reaches every open window. First run follows the Windows language list (Arabic if listed, else English).
-- Numbers: `{{count, n}}` in a string formats with the language's digits. Arabic uses Arabic-Indic digits (٣); change `NUMBER_LOCALE` to switch.
+- Numbers: `{{count, n}}` in a string formats with the language's digits. Both languages use Western digits (1, 2, 3), set in `NUMBER_LOCALE`.
 - `fonts.ts`: IBM Plex Sans Arabic (SIL OFL 1.1), bundled, Arabic letters only. Latin text stays in Segoe UI. Use `var(--isensei-font)`.
 - `bubble.ts`, `bubble.css`: the explanation bubble opens on the reading side of its text (right for English, left for Arabic) and flips near monitor edges. The pointer and all screen coordinates never mirror.
 - `direction.ts`: `textDirection()` for text we did not write.

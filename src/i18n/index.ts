@@ -13,13 +13,10 @@ export { textDirection } from "./direction";
 
 export const STORAGE_KEY = "isensei.language";
 
-/**
- * Locale used for numbers. Arabic uses Arabic-Indic digits (٠١٢٣) as in Gulf
- * Arabic UIs; switch to "ar" for Western digits.
- */
+/** Locale used for numbers. Arabic uses Western digits (1, 2, 3) by choice. */
 export const NUMBER_LOCALE: Record<Language, string> = {
   en: "en",
-  ar: "ar-u-nu-arab",
+  ar: "ar-u-nu-latn",
 };
 
 export function isLanguage(v: unknown): v is Language {
