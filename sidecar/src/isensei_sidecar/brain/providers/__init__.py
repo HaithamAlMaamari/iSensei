@@ -3,7 +3,8 @@ that provider's SDK call and the reply back into a :class:`ChatResult`."""
 
 from __future__ import annotations
 
-from typing import Protocol
+import json
+from typing import Any, Protocol
 
 import httpx2
 
@@ -34,8 +35,54 @@ def make_provider(
     return OpenAICompatProvider(config, api_key, http_client)
 
 
-def error_from_status(status: int | None, detail: str) -> AdapterError:
-    """Map an HTTP status from any provider to one of our error codes."""
+# Words providers use when the account, not the request, is the problem. Checked
+# against the error message and body, lowercased.
+#   Anthropic: 402 billing_error; 400 "credit balance is too low";
+#              429 error_code enforced_spend_limit_reached
+#   OpenAI:    429 code insufficient_quota ("check your plan and billing details")
+#   Gemini:    402 "prepayment credits are depleted"; 403 "requires billing to be enabled"
+#   Gateways:  402 "insufficient credits"
+_BILLING_MARKERS = (
+    "insufficient_quota",
+    "credit balance",
+    "credits are depleted",
+    "insufficient credit",
+    "insufficient_credit",
+    "out of credit",
+    "prepayment",
+    "payment required",
+    "spend_limit",
+    "spend limit",
+)
+# Gemini's ordinary per-minute 429 also says "check your plan and billing details",
+# so a bare "billing" only counts when the status is not 429.
+_WEAK_BILLING_MARKERS = ("billing",)
+
+
+def _is_billing(status: int | None, detail: str, body: Any) -> bool:
+    if status == 402:
+        return True
+    if status not in (400, 403, 429):
+        return False
+    try:
+        body_text = json.dumps(body, ensure_ascii=False) if body is not None else ""
+    except (TypeError, ValueError):
+        body_text = str(body)
+    text = f"{detail} {body_text}".lower()
+    if any(marker in text for marker in _BILLING_MARKERS):
+        return True
+    return status != 429 and any(marker in text for marker in _WEAK_BILLING_MARKERS)
+
+
+def error_from_status(status: int | None, detail: str, body: Any = None) -> AdapterError:
+    """Map an HTTP error from any provider to one of our error codes.
+
+    ``body`` is the parsed error body, when the SDK has one; it carries the
+    provider's own error type, which tells billing apart from bad requests.
+    """
+    if _is_billing(status, detail, body):
+        detail = redact(detail)[:_MAX_ERROR_CHARS]
+        return AdapterError("no_credit", f"the provider account has no credit ({status}): {detail}")
     detail = redact(detail)[:_MAX_ERROR_CHARS]
     if status in (401, 403):
         return AdapterError("auth", f"the provider rejected the key ({status}): {detail}")

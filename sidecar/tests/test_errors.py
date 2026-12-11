@@ -81,3 +81,90 @@ def test_role_list_is_checked(brain: Brain) -> None:
     for roles in ([], ["picker", "picker"], ["a", "b", "c", "d", "e"]):
         with pytest.raises(AdapterError):
             asyncio.run(brain.ask_roles(roles, question()))
+
+
+# Billing failures, as each provider words them. They must not read as bad requests
+# or rate limits, so the app can tell the user to top up their account.
+_GEMINI_402 = {
+    "error": {
+        "code": 402,
+        "message": "Your prepayment credits are depleted. Please go to AI Studio to add credits.",
+        "status": "FAILED_PRECONDITION",
+    }
+}
+_GEMINI_403_BILLING = {
+    "error": {
+        "code": 403,
+        "message": "This API method requires billing to be enabled.",
+        "status": "PERMISSION_DENIED",
+    }
+}
+_GEMINI_429_RATE = {
+    "error": {
+        "code": 429,
+        "message": "You exceeded your current quota, please check your plan and billing details.",
+        "status": "RESOURCE_EXHAUSTED",
+    }
+}
+_ANTHROPIC_LOW_CREDIT = {
+    "type": "error",
+    "error": {
+        "type": "invalid_request_error",
+        "message": "Your credit balance is too low to access the Anthropic API.",
+    },
+}
+_ANTHROPIC_402 = {
+    "type": "error",
+    "error": {"type": "billing_error", "message": "There's an issue with your billing."},
+}
+_ANTHROPIC_SPEND_LIMIT = {
+    "type": "error",
+    "error": {
+        "type": "rate_limit_error",
+        "message": "You have reached your API usage limits.",
+        "error_code": "enforced_spend_limit_reached",
+    },
+}
+_OPENAI_QUOTA = {
+    "error": {
+        "message": "You exceeded your current quota, please check your plan and billing details.",
+        "type": "insufficient_quota",
+        "param": None,
+        "code": "insufficient_quota",
+    }
+}
+_OPENAI_RATE = {
+    "error": {
+        "message": "Rate limit reached for requests per min.",
+        "type": "requests",
+        "param": None,
+        "code": "rate_limit_exceeded",
+    }
+}
+
+
+@pytest.mark.parametrize(
+    ("host", "role", "status", "body", "expected"),
+    [
+        (GEMINI, "checker", 402, _GEMINI_402, "no_credit"),
+        (GEMINI, "checker", 403, _GEMINI_403_BILLING, "no_credit"),
+        (GEMINI, "checker", 429, _GEMINI_429_RATE, "rate_limit"),
+        (ANTHROPIC, "picker", 400, _ANTHROPIC_LOW_CREDIT, "no_credit"),
+        (ANTHROPIC, "picker", 402, _ANTHROPIC_402, "no_credit"),
+        (ANTHROPIC, "picker", 429, _ANTHROPIC_SPEND_LIMIT, "no_credit"),
+        ("api.hcompany.ai", "grounder", 429, _OPENAI_QUOTA, "no_credit"),
+        ("api.hcompany.ai", "grounder", 429, _OPENAI_RATE, "rate_limit"),
+        (
+            "api.hcompany.ai",
+            "grounder",
+            402,
+            {"error": {"message": "Payment Required"}},
+            "no_credit",
+        ),
+    ],
+)
+def test_billing_errors_have_their_own_code(
+    brain: Brain, server: FakeServer, host: str, role: str, status: int, body: object, expected: str
+) -> None:
+    server.routes[host] = lambda _r: httpx2.Response(status, json=body)
+    assert _code(brain, role) == expected
