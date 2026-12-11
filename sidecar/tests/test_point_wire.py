@@ -263,3 +263,15 @@ def test_png_fixture_image_round_trips(tmp_path: Path) -> None:
     )
     assert req.snapshot.image is not None and req.snapshot.image.rgba == img.rgba
     assert req.snapshot.window == Rect(0, 0, img.width, img.height)
+
+
+def test_eval_accepts_any_listed_target() -> None:
+    from isensei_sidecar.point.eval import outcome
+    from isensei_sidecar.point.types import Decision, Target
+
+    d = Decision("point", "en", "agreed", target=Target(3, "Format", "MenuItem", Rect(0, 0, 5, 5)))
+    bold = {"name": "Bold", "control_type": "Button"}
+    menu = {"name": "Format", "control_type": "MenuItem"}
+    assert outcome(d, bold) == "wrong"
+    assert outcome(d, bold, [bold, menu]) == "right"
+    assert outcome(Decision("not_sure", "en", "disagree"), None, [menu]) == "refused"
