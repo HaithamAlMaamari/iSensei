@@ -121,3 +121,35 @@ categories, styles). Every pair is already accepted, including "all cell styles"
 (sidebar Styles and the Styles menu): the remaining refusal there is the models',
 not the key's. Sidebar controls behind an open dialog are not counted: the dialog
 blocks them.
+
+## 2026-12-11: after the full run (209 per language)
+
+**Find and Replace buttons greyed.** With the Find box empty, Find All, Find
+Previous, Find Next, Replace and Replace All are all greyed (the accessibility tree
+reports them enabled). By the greyed-control rule, the Find box is the control to
+set first, so it is right too; the button itself stays right. The Replace box is not
+needed to enable them and stays wrong for these.
+
+| Item                                  | Now accepts             |
+| ------------------------------------- | ----------------------- |
+| `calc.find_replace.*.006` find all    | Find box, Find All      |
+| `calc.find_replace.*.007` next match  | Find box, Find Next     |
+| `calc.find_replace.*.008` previous    | Find box, Find Previous |
+| `calc.find_replace.*.009` replace one | Find box, Replace       |
+| `calc.find_replace.*.010` replace all | Find box, Replace All   |
+
+Hyphenation already accepts Wrap text automatically (set first); no change.
+
+**Help questions with two readings.** "ساعدني في الترتيب" (help me with sorting)
+reads naturally as "help me do the sort", for which OK or the sort settings are
+fair answers, not only the Help button. The Find and Replace one ("أبي مساعدة في
+البحث والاستبدال") has the same double reading, and Opus kept pointing at the
+search box. Both reworded, in both languages, to ask for the help page.
+
+| Item                      | New question                                                                           |
+| ------------------------- | -------------------------------------------------------------------------------------- |
+| `calc.sort.*.012`         | Open the help page for the Sort dialog / افتح صفحة التعليمات الخاصة بنافذة الترتيب     |
+| `calc.find_replace.*.014` | Open the help page for Find and Replace / افتح صفحة التعليمات الخاصة بالبحث والاستبدال |
+
+"أحتاج مساعدة في هذه النافذة" (I need help with this window, `fc_numbers.*.004`)
+asks about the window itself, so the Help button is its one answer; unchanged.
