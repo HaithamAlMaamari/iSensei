@@ -1,0 +1,49 @@
+/* Explanation bubble beside the pointer. The tail points back at the pointer,
+   so it sits on the bubble's corner nearest the pointer tip. */
+.bubble {
+  /* Placed in screen coordinates, which never mirror, whatever the text direction. */
+  position: fixed;
+  top: 0;
+  left: 0; /* screen */
+  max-inline-size: 22rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.6rem;
+  background: rgb(20 24 38);
+  color: #fff;
+  font: 15px/1.45 var(--isensei-font);
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 35%);
+}
+
+.bubble:lang(ar),
+.bubble[data-dir="rtl"] {
+  line-height: 1.6;
+}
+
+/* Tail: a small rotated square on the corner nearest the pointer. Placed with
+   physical sides on purpose, because it follows the screen, not the text. */
+.bubble::before {
+  content: "";
+  position: absolute;
+  inline-size: 10px;
+  block-size: 10px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+
+.bubble[data-side="right"]::before {
+  left: -4px; /* screen */
+}
+
+.bubble[data-side="left"]::before {
+  right: -4px; /* screen */
+}
+
+.bubble[data-vertical="below"]::before {
+  top: 8px;
+}
+
+.bubble[data-vertical="above"]::before {
+  bottom: 8px;
+}
