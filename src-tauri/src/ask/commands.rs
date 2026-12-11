@@ -6,7 +6,7 @@ use serde_json::Value;
 use tauri::{AppHandle, Emitter, Manager};
 
 use super::flow::{self, Brain, Eyes, Kind, Outcome, Phase, Question};
-use super::{AskState, PROGRESS_EVENT, ProgressEvent, foreground_handle};
+use super::{AskState, PROGRESS_EVENT, ProgressEvent, other_app_in_front};
 use crate::overlay::{self, PointNote, geometry::Point, windows::QUESTION_LABEL};
 use crate::see::platform::{SeeError, Target};
 use crate::see::types::Snapshot;
@@ -24,7 +24,7 @@ impl Eyes for OsEyes {
     }
 
     fn foreground(&self) -> Option<u64> {
-        foreground_handle(Duration::from_secs(2))
+        other_app_in_front(Duration::from_secs(2))
     }
 }
 

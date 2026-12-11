@@ -92,6 +92,29 @@ pub fn foreground_handle(timeout: Duration) -> Option<u64> {
     rx.recv_timeout(timeout).ok().flatten()
 }
 
+/// The app window in front now, or `None` when iSensei's own question box is in
+/// front (or it could not be told). Used by the re-check before pointing: while
+/// the box has focus the user has not switched apps, so there is nothing to compare,
+/// and guessing the window below the box picks up any always-on-top window.
+pub fn other_app_in_front(timeout: Duration) -> Option<u64> {
+    let (tx, rx) = std::sync::mpsc::channel();
+    std::thread::Builder::new()
+        .name("isensei-in-front".into())
+        .spawn(move || {
+            let found = crate::see::platform::backend()
+                .find_window(Target::Foreground {
+                    skip_process: u32::MAX,
+                })
+                .ok()
+                .flatten()
+                .filter(|w| w.process_id != std::process::id())
+                .map(|w| w.handle);
+            let _ = tx.send(found);
+        })
+        .ok()?;
+    rx.recv_timeout(timeout).ok().flatten()
+}
+
 /// Called by the hotkey just before the question box opens: remember which app
 /// the user is asking about, before our box takes focus.
 pub fn remember_foreground(app: &AppHandle) {
