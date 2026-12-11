@@ -533,6 +533,8 @@ fn cache_request(a: &IUIAutomation) -> Result<IUIAutomationCacheRequest, SeeErro
     for p in props {
         unsafe { c.AddProperty(p) }.map_err(|e| os("AddProperty", e))?;
     }
+    // Windows 10 1703 and later only; older systems just go without it.
+    let _ = unsafe { c.AddProperty(UIA_FullDescriptionPropertyId) };
     Ok(c)
 }
 
@@ -563,6 +565,12 @@ fn node_of(el: &IUIAutomationElement, depth: u32, parent: Option<usize>) -> UiNo
             automation_id: bstr(el.CachedAutomationId()),
             class_name: bstr(el.CachedClassName()),
             help_text: bstr(el.CachedHelpText()),
+            description: el
+                .GetCachedPropertyValue(UIA_FullDescriptionPropertyId)
+                .ok()
+                .and_then(|v| BSTR::try_from(&v).ok())
+                .map(|b| b.to_string())
+                .unwrap_or_default(),
             value,
             rect: el
                 .CachedBoundingRectangle()

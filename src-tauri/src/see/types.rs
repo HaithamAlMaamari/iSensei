@@ -162,6 +162,9 @@ pub struct UiNode {
     pub class_name: String,
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub help_text: String,
+    /// Longer description (UIA FullDescription); some apps put the tooltip here.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub description: String,
     /// Current value (edit text, combo selection). Never read for password fields.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
