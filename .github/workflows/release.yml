@@ -74,6 +74,7 @@ jobs:
             if ($LASTEXITCODE -ne 0) { throw "Could not delete draft $($r.id)" }
             Write-Host "Deleted older draft $($r.id)"
           }
+          exit 0 # the tag lookup above leaves a non-zero exit code when no tag exists
       - name: Create the draft release
         shell: pwsh
         env:
