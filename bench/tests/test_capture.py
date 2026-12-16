@@ -89,7 +89,7 @@ def test_redact_hides_personal_text_and_paints_it_over() -> None:
     dump = {
         "window": {"title": "Settings", "rect": {"left": 0, "top": 0, "right": 100, "bottom": 50}},
         "candidates": [
-            {"id": 1, "name": "Sam Example", "rect": box(10, 10)},
+            {"id": 1, "name": "Sam", "nearby_text": "Sam Example", "rect": box(10, 10)},
             {"id": 2, "name": "Display", "rect": box(40, 10)},
             {"id": 3, "name": "", "rect": box(70, 30)},
         ],
@@ -101,6 +101,7 @@ def test_redact_hides_personal_text_and_paints_it_over() -> None:
     assert n == 3
     names = [c["name"] for c in out["candidates"]]
     assert names == [HIDDEN, "Display", ""]
+    assert "Sam" not in json.dumps(out)
     assert out["ocr_lines"][0]["text"] == HIDDEN
     shot = Image.open(io.BytesIO(png)).convert("RGB")
     assert shot.getpixel((20, 15)) == (128, 128, 128)
