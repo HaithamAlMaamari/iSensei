@@ -29,5 +29,6 @@ export function noteLines(note: PointNote): NoteLine[] {
   if (note.oneModelOnly) out.push({ kind: "small", key: "answer.oneModel" });
   if (note.bestGuess) out.push({ kind: "small", key: "answer.sourceGuess" });
   out.push({ kind: "small", key: "answer.youClick" });
+  if (note.voiceMissing) out.push({ kind: "small", key: "answer.noVoice" });
   return out;
 }

@@ -26,6 +26,7 @@ from isensei_sidecar.keys import KeyringStore, KeyStoreError
 from isensei_sidecar.methods import build_methods
 from isensei_sidecar.redact import setup_logging
 from isensei_sidecar.rpc import Server
+from isensei_sidecar.voice import Speaker, VoiceConfig, load_voice_config
 
 log = logging.getLogger("isensei_sidecar")
 
@@ -41,10 +42,20 @@ def _load(path: Path | None) -> ModelsConfig:
         return ModelsConfig(providers={}, roles={}, source=f"invalid: {exc.message}")
 
 
+def _load_voice() -> VoiceConfig:
+    try:
+        return load_voice_config()
+    except AdapterError as exc:
+        # Answers still show; voice stays off until the file is fixed.
+        log.error("voice config: %s", exc.message)
+        return VoiceConfig(enabled=False, source=f"invalid: {exc.message}")
+
+
 def _serve(config_path: Path | None) -> int:
     keys = KeyringStore()
     brain = Brain(_load(config_path), keys)
-    methods = build_methods(brain, keys, reload=lambda: load_config(config_path))
+    speaker = Speaker(_load_voice(), keys, lambda: brain.config.local_only)
+    methods = build_methods(brain, keys, reload=lambda: load_config(config_path), speaker=speaker)
     log.info("isensei-sidecar %s ready (stdio)", __version__)
     asyncio.run(Server(methods).serve(sys.stdin.buffer, sys.stdout.buffer))
     return 0

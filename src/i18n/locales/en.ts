@@ -65,6 +65,8 @@ export const en = {
     notSupported: "Reading windows isn't supported on this system yet.",
     failed: "Something went wrong. Ask again.",
     oneModel: "Checked by one model only.",
+    noVoice:
+      "This answer can't be read aloud: this computer has no voice for its language. Add one under Voice in iSensei's settings.",
     keyMissingNote:
       "One model has no API key, so the answer couldn't be double-checked. Add the key in setup.",
     checkerDown:
@@ -173,6 +175,58 @@ export const en = {
     errFailed:
       "Something went wrong. Try again, and restart iSensei if it keeps happening.",
   },
+  voice: {
+    title: "Voice",
+    intro:
+      "iSensei can read each answer aloud as it points: the same words you see on screen. The computer's own voice works with no key. For a more natural voice, add an Azure key (optional).",
+    enabled: "Read answers aloud",
+    engine: "Voice",
+    engineAuto:
+      "Automatic (Azure if its key is saved, else this computer's voice)",
+    engineBuiltin: "This computer's voice (free, works offline)",
+    engineAzureNote: "natural, needs a key",
+    engineElevenNote: "optional, needs a key",
+    usingBuiltin: "Answers will be read with this computer's own voice.",
+    usingBuiltinLocal:
+      "Local models only is on, so answers are read with this computer's own voice and nothing is sent out.",
+    usingCloud:
+      "Answers will be read with {{provider}}. The answer text is sent to {{provider}} to make the audio.",
+    noArabicVoice:
+      "This computer has no Arabic voice yet, so Arabic answers can't be read with it. In Language & region, add Arabic with its speech feature, or add an Azure key below.",
+    builtinTitle: "This computer's voice",
+    builtinIntro: "Pick a voice for each language, or keep the default.",
+    voiceEnglish: "English voice",
+    voiceArabic: "Arabic voice",
+    systemDefault: "Default",
+    azureIntro:
+      "Azure's neural voices sound natural in Arabic and English. Its free tier covers 500,000 characters a month (about 2,500 answers); after that you pay Microsoft directly. Enter the region your Speech resource is in.",
+    region: "Region",
+    elevenIntro:
+      "ElevenLabs voices are optional. Paste a voice ID for each language from its voice library; its multilingual model reads Arabic and English. Until you add an Arabic voice, Arabic answers use this computer's voice. You pay ElevenLabs directly.",
+    voiceIdEnglish: "English voice ID",
+    voiceIdArabic: "Arabic voice ID",
+    pasteVoiceId: "Paste a voice ID",
+    azureGet:
+      "In the Azure portal, create a Speech resource, then copy Key 1 and its region from Keys and Endpoint.",
+    elevenGet: "In ElevenLabs, create an API key with text to speech allowed.",
+    testEnglish: "Test English",
+    testArabic: "Test Arabic",
+    save: "Save voice settings",
+    speaking: "Speaking…",
+    played: "You should hear {{provider}} now.",
+    playedBuiltin: "You should hear this computer's voice now.",
+    theComputer: "This computer",
+    sample: "Hello! Click the Bold button, then type 25 in the first cell.",
+    errNoVoice:
+      "This computer has no voice for that language. Add the language with its speech feature in Language & region, or use Azure.",
+    errNotSupported: "Reading aloud isn't supported on this system yet.",
+    errConfig:
+      "The voice settings need fixing. Check the region and voice names.",
+    errBadRequest:
+      "{{provider}} refused the request. Check the region and the voice names.",
+    errLocalOnly:
+      "Local models only is on, so iSensei won't send answers to {{provider}}. Turn it off under Models to use it.",
+  },
   wizard: {
     title: "Setup",
     stepOf: "Step {{n, n}} of {{total, n}}",
@@ -222,6 +276,10 @@ export const en = {
       "Click the app you want help with, press this keyboard shortcut, and type your question:",
     doneOcr:
       "Arabic text reading isn't installed yet. See Before you start below to add it.",
+    doneVoice:
+      "iSensei also reads each answer aloud with this computer's voice. For a more natural voice, add an Azure key under Voice. It's optional.",
+    doneVoiceNoArabic:
+      "English answers are also read aloud with this computer's voice. Arabic answers can't be read aloud yet: this computer has no Arabic voice. Add Arabic with its speech feature in Language & region, or add an Azure key under Voice.",
     finish: "Finish",
     runAgain: "Run setup again",
   },

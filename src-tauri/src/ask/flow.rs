@@ -92,6 +92,9 @@ pub struct Outcome {
     pub one_model_only: bool,
     /// A configured model has no key stored.
     pub key_missing: bool,
+    /// Voice is on but nothing on this computer can read the answer's language
+    /// aloud (set once per run, so the user is told once).
+    pub voice_missing: bool,
     pub target: Option<TargetView>,
     pub point: Option<ScreenPoint>,
     /// Names of the controls the models were split between.
@@ -130,6 +133,7 @@ impl Outcome {
             less_sure: false,
             one_model_only: false,
             key_missing: false,
+            voice_missing: false,
             target: None,
             point: None,
             alternatives: Vec::new(),

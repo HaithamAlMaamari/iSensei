@@ -2,6 +2,16 @@
 
 All notable changes to iSensei. Versions follow [Semantic Versioning](https://semver.org/). Each release is on the [releases page](https://github.com/HaithamAlMaamari/iSensei/releases) with its installer.
 
+## [Unreleased]
+
+### Added
+
+- Spoken explanations: when iSensei points, it reads the answer aloud in the question's language, with the same words the bubble shows (and any delete, send or pay warning, and "less sure"). Plain answers are read too. It only speaks; it still never clicks or types.
+- The computer's own voice works with no key and nothing leaves the computer. Azure neural voices are the default cloud voice and ElevenLabs is optional, both with your own key, kept in Windows Credential Manager. If a cloud voice fails (wrong key, no credit, offline), the answer is read with the computer's voice instead.
+- **Voice** settings in the main window: turn reading aloud on or off, choose the voice for each language, add or test a cloud key, and test English and Arabic. Setup mentions the voice and that a key is optional.
+- Local models only also keeps answers away from cloud voices.
+- If an answer can't be read aloud (for example Arabic with no Arabic voice on the computer and no cloud key), iSensei says so once, with how to fix it.
+
 ## [0.1.2] - 2026-12-16
 
 Easier to set up, measured on more apps, and cheaper per question. Version 0.1.1 was never released; its changes are in this release.
