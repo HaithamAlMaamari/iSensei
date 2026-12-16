@@ -188,6 +188,12 @@ class _Run:
             # both models settling on one usually means neither found the real
             # control. Only point at one when the picker was sure of it.
             return self.not_sure("container_unsure")
+        if self.crosses_another_field(c):
+            # Some apps report a text box where another one is drawn (LibreOffice's
+            # Arabic Page dialog puts the margin boxes on top of Page layout). Two
+            # fields never overlap on screen, so the pointer could land on the
+            # wrong one: say so rather than point.
+            return self.not_sure("unclear_position")
         target = Target(c.id, c.name, c.control_type, c.rect, c.enabled)
         return self.decision(
             "point",
@@ -197,6 +203,22 @@ class _Run:
             risk=self.risk(picks, c.name),
             less_sure=less_sure,
         )
+
+    def crosses_another_field(self, c: Candidate) -> bool:
+        """True if `c` is a field whose box partly covers another field's box."""
+        if c.control_type not in FIELD_TYPES:
+            return False
+        for d in self.by_id.values():
+            if d.id == c.id or d.control_type not in FIELD_TYPES or not d.actionable:
+                continue
+            if self.same_control(c.id, d.id):
+                continue
+            small = min(c.rect.area, d.rect.area)
+            shared = c.rect.intersection(d.rect).area
+            nested = max(c.rect.fraction_inside(d.rect), d.rect.fraction_inside(c.rect))
+            if small and shared / small >= 0.2 and nested < 0.9:
+                return True
+        return False
 
     def alternatives(self, boxes: Sequence[int | None]) -> tuple[dict[str, Any], ...]:
         seen: list[int] = []
@@ -398,6 +420,10 @@ class _Run:
                 if best is None or r.area < best.rect.area:
                     best = Candidate(id=0, control_type=ctl.control_type, name=ctl.name, rect=r)
         return best
+
+
+# Controls a person types into or picks a value in. On screen they never overlap.
+FIELD_TYPES = frozenset({"Edit", "Spinner", "ComboBox"})
 
 
 def _norm(name: str) -> str:

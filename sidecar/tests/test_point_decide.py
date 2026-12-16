@@ -480,3 +480,25 @@ def test_a_low_confidence_picker_never_agrees() -> None:
 
     d, _ = run({"picker": [reply(7, confidence="low")], "checker": [reply(7)]})
     assert d.action == "not_sure" and d.reason == "picker_unsure"
+
+
+def _shift(snap: dict[str, Any], box: int, dx: int) -> dict[str, Any]:
+    for c in snap["candidates"]:
+        if c["id"] == box:
+            c["rect"]["left"] += dx
+            c["rect"]["right"] += dx
+    return snap
+
+
+def test_a_field_reported_on_top_of_another_field_is_not_pointed_at() -> None:
+    # LibreOffice's Arabic Page dialog reports the margin boxes on top of the
+    # Page layout box. The pointer would land on the wrong field.
+    snap = _shift(snapshot("ar"), 6, -30)  # Font Size now half over Font Name
+    d, _ = run({"picker": [reply(6)], "checker": [reply(6)]}, snap=snap)
+    assert d.action == "not_sure" and d.reason == "unclear_position" and d.target is None
+
+    # Fields that sit apart, and other controls, still get pointed at.
+    d, _ = run({"picker": [reply(6)], "checker": [reply(6)]})
+    assert d.action == "point" and d.target is not None and d.target.id == 6
+    d, _ = run({"picker": [reply(7)], "checker": [reply(7)]}, snap=_shift(snapshot(), 7, -10))
+    assert d.action == "point"
