@@ -66,7 +66,9 @@ export const en = {
     failed: "Something went wrong. Ask again.",
     oneModel: "Checked by one model only.",
     keyMissingNote:
-      "One model has no API key, so only one model checked this. Add the key in setup.",
+      "One model has no API key, so the answer couldn't be double-checked. Add the key in setup.",
+    checkerDown:
+      "The second model couldn't check this (key, credit or connection), so I won't point. Check it in setup.",
     lessSure: "Less sure: I found it from the picture only.",
     disabled: "This control is greyed out right now.",
     noCredit:

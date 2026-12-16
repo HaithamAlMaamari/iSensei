@@ -233,15 +233,24 @@ def test_picker_failure_is_an_error_never_the_checker_alone() -> None:
     assert d.action == "error" and d.reason == "picker_timeout" and d.target is None
 
 
-def test_checker_failure_falls_back_to_the_strict_single_rule() -> None:
-    d, brain = run({"picker": [reply(7), reply(7)], "checker": ["!no_key"]})
-    assert d.action == "point" and d.reason == "checker_failed_confirmed"
-    assert brain.requests[1][0] == ("picker",)
+def test_checker_failure_never_points_on_the_picker_alone() -> None:
+    # Two models must agree before it points: a checker with no key, no credit or
+    # no network means "not sure", even when the picker is sure.
+    for err in ("no_key", "no_credit", "timeout", "unreachable"):
+        d, brain = run({"picker": [reply(7), reply(7)], "checker": [f"!{err}"]})
+        assert d.action == "not_sure" and d.reason == "checker_failed", err
+        assert d.target is None
+        assert len(brain.requests) == 1
+
+
+def test_checker_failure_with_picker_none_is_none() -> None:
+    d, _ = run({"picker": [reply(None)], "checker": ["!no_credit"]})
+    assert d.action == "none" and d.reason == "checker_failed_none"
 
 
 def test_single_rule_refuses_without_high_confidence() -> None:
-    d, brain = run({"picker": [reply(7, confidence="medium")], "checker": ["!timeout"]})
-    assert d.action == "not_sure" and d.reason == "checker_failed_low_confidence"
+    d, brain = run({"picker": [reply(7, confidence="medium")]}, settings={"checker": None})
+    assert d.action == "not_sure" and d.reason == "single_low_confidence"
     assert len(brain.requests) == 1
 
 

@@ -303,12 +303,15 @@ fn missing_picker_key_is_its_own_error() {
 }
 
 #[test]
-fn missing_checker_key_points_but_says_one_model() {
+fn missing_checker_key_never_points_on_one_model() {
+    // Two models must agree before it points: no checker answer means not sure.
     let eyes = FakeEyes::same();
     let brain = Replay::ok(scenario("checker_no_key")["decision"].clone());
     let (out, _) = run(&eyes, &brain, "How do I make text bold?");
-    assert_eq!(out.kind, Kind::Point);
-    assert!(out.one_model_only && out.key_missing);
+    assert_eq!(out.kind, Kind::NotSure);
+    assert_eq!(out.reason, "checker_failed");
+    assert!(out.key_missing);
+    assert!(out.target.is_none());
 }
 
 #[test]
