@@ -42,6 +42,10 @@ npm run tauri dev
 
 Setup commands, checks and the installer build: [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/packaging.md](docs/packaging.md).
 
+## Code signing policy
+
+Windows releases are to be signed through SignPath Foundation: free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). Who builds, reviews and approves signed releases: [docs/code-signing-policy.md](docs/code-signing-policy.md).
+
 ## Credits
 
 Inspired by [Clicky](https://github.com/farzaa/clicky). Borrowed MIT code is listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Licensed under Apache-2.0.
