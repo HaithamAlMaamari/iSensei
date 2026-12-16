@@ -133,6 +133,10 @@ async def run_cases(
     concurrency: int = 4,
     progress: Callable[[int, int, dict[str, Any]], None] | None = None,
 ) -> list[dict[str, Any]]:
+    """Runs the cases one screen at a time. On each screen the first case runs alone
+    and the rest follow, so they read the screenshot and box list from the prompt
+    cache that the first one wrote (a cache entry is readable only once the reply
+    that wrote it has started). Records come back in the order given."""
     cases = list(cases)
     sem = asyncio.Semaphore(max(1, concurrency))
     done = 0
@@ -154,7 +158,13 @@ async def run_cases(
         if progress:
             progress(done, len(cases), rec)
 
-    await asyncio.gather(*(one(i, c) for i, c in enumerate(cases)))
+    by_screen: dict[str, list[int]] = {}
+    for i, c in enumerate(cases):
+        by_screen.setdefault(c.screen.key, []).append(i)
+    for indexes in by_screen.values():
+        first, rest = indexes[0], indexes[1:]
+        await one(first, cases[first])
+        await asyncio.gather(*(one(i, cases[i]) for i in rest))
     return [r for r in out if r is not None]
 
 

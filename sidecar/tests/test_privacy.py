@@ -66,6 +66,10 @@ def test_scrub_request_keeps_images_and_hides_text() -> None:
     assert text == TextPart("My card is [hidden card number], where?")
     plain = ChatRequest(messages=(Message("user", (TextPart("Where is Bold?"),)),))
     assert scrub_request(plain) == (plain, 0)
+    marked = ChatRequest(
+        messages=(Message("user", (TextPart("card 4111-1111-1111-1111", cache=True),)),)
+    )
+    assert scrub_request(marked)[0].messages[0].parts[0].cache  # cache points survive the scrub
 
 
 def test_card_number_never_sent_to_a_provider(brain: Brain, server: FakeServer) -> None:

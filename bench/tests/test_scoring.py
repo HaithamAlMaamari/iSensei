@@ -174,3 +174,34 @@ def test_reworded_items_are_left_out(synth: TestSet) -> None:
     assert targets_of(synth, rec) is None
     rec["item"] = "gone.item"
     assert targets_of(synth, rec) == ("old_target",)
+
+
+def test_runner_warms_each_screen_before_the_rest(synth: TestSet) -> None:
+    # The first case on a screen must finish (and so write the prompt cache) before
+    # the other cases on that screen start; records keep the original order.
+    cases, _ = build_cases(synth, Selection())
+    events: list[tuple[str, str, str]] = []
+
+    class Logger:
+        name = "logger"
+
+        def describe(self) -> dict[str, Any]:
+            return {"pointer": self.name}
+
+        async def decide(self, case: Case) -> Decision:
+            events.append(("start", case.screen.key, case.id))
+            await asyncio.sleep(0)
+            events.append(("end", case.screen.key, case.id))
+            return Decision("not_sure")
+
+    recs = asyncio.run(run_cases(synth, Logger(), cases))
+    assert [r["case"] for r in recs] == [c.id for c in cases]
+    seen: set[str] = set()
+    for i, (kind, screen, case_id) in enumerate(events):
+        if kind == "start" and screen not in seen:
+            seen.add(screen)
+            assert events[i + 1] == ("end", screen, case_id)  # ran alone
+    assert len(seen) > 1
+    starts = [s for k, s, _ in events if k == "start"]
+    runs = [s for i, s in enumerate(starts) if i == 0 or s != starts[i - 1]]
+    assert len(runs) == len(set(runs))  # one screen at a time, never interleaved

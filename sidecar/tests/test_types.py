@@ -56,6 +56,8 @@ def test_string_content_is_one_text_part() -> None:
         {"messages": [{"role": "user", "content": "hi"}], "max_tokens": 0},
         {"messages": [{"role": "user", "content": "hi"}], "max_tokens": True},
         {"messages": [{"role": "user", "content": "hi"}], "json_schema": "x"},
+        {"messages": [{"role": "user", "content": "hi"}], "cache_system": "yes"},
+        {"messages": [{"role": "user", "content": [{"type": "text", "text": "hi", "cache": 1}]}]},
     ],
 )
 def test_bad_requests(bad: object) -> None:
@@ -71,3 +73,23 @@ def test_too_many_or_too_big_images() -> None:
     big = base64.b64encode(b"\0" * (MAX_IMAGE_BYTES + 1)).decode()
     with pytest.raises(AdapterError):
         parse_request({"messages": [{"role": "user", "content": [{"type": "image", "data": big}]}]})
+
+
+def test_cache_points_parse() -> None:
+    request = parse_request(
+        {
+            "system": "s",
+            "cache_system": True,
+            "messages": [
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "image", "data": PNG_1PX, "cache": True},
+                        {"type": "text", "text": "q"},
+                    ],
+                }
+            ],
+        }
+    )
+    assert request.cache_system
+    assert request.messages[0].parts == (ImagePart(PNG_1PX, cache=True), TextPart("q"))

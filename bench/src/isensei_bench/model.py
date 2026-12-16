@@ -128,8 +128,10 @@ class Decision:
     risk: str | None = None
     explanation: str = ""
     latency_ms: int = 0
-    input_tokens: int = 0
+    input_tokens: int = 0  # all input, cached or not
     output_tokens: int = 0
+    cache_read_tokens: int = 0  # input read from the prompt cache (billed at a fraction)
+    cache_write_tokens: int = 0  # input written to the prompt cache (billed a little extra)
     # Each model's own pick per round: {"round": 1, "role": "picker", "model": ..., "pick": 7}
     # where pick is a mark number or None for "none" / no answer.
     trace: list[dict[str, Any]] = field(default_factory=list)
@@ -145,6 +147,8 @@ class Decision:
             "latency_ms": self.latency_ms,
             "input_tokens": self.input_tokens,
             "output_tokens": self.output_tokens,
+            "cache_read_tokens": self.cache_read_tokens,
+            "cache_write_tokens": self.cache_write_tokens,
             "trace": self.trace,
             "error": self.error[:400],
         }
@@ -161,6 +165,8 @@ class Decision:
             latency_ms=int(obj.get("latency_ms") or 0),
             input_tokens=int(obj.get("input_tokens") or 0),
             output_tokens=int(obj.get("output_tokens") or 0),
+            cache_read_tokens=int(obj.get("cache_read_tokens") or 0),
+            cache_write_tokens=int(obj.get("cache_write_tokens") or 0),
             trace=list(obj.get("trace") or []),
             error=obj.get("error") or "",
         )

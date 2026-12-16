@@ -40,6 +40,8 @@ class AdapterError(Exception):
 @dataclass(frozen=True)
 class TextPart:
     text: str
+    # True marks the end of a prefix that repeats across requests (see ChatRequest).
+    cache: bool = False
 
 
 @dataclass(frozen=True)
@@ -48,6 +50,7 @@ class ImagePart:
 
     data: str
     media_type: str = "image/png"
+    cache: bool = False
 
     def raw(self) -> bytes:
         return base64.b64decode(self.data, validate=True)
@@ -72,12 +75,21 @@ class ChatRequest:
     max_tokens: int | None = None  # None: use the role's setting
     # Ask for JSON matching this schema. Providers that cannot enforce it get it as an instruction.
     json_schema: dict[str, Any] | None = None
+    # Prompt caching. ``cache_system`` says the system prompt repeats across requests,
+    # and a part with ``cache=True`` ends a prefix that repeats (for example the
+    # screenshot and box list, asked about several times). Providers with explicit
+    # caching (Anthropic) mark those points; the others cache matching prefixes on
+    # their own. Neither changes what the model reads.
+    cache_system: bool = False
 
 
 @dataclass(frozen=True)
 class Usage:
+    # All input tokens, cached or not, so totals compare across providers.
     input_tokens: int | None = None
     output_tokens: int | None = None
+    cache_read_tokens: int | None = None  # input tokens served from the cache
+    cache_write_tokens: int | None = None  # input tokens written to the cache
 
 
 @dataclass(frozen=True)
@@ -98,6 +110,8 @@ class ChatResult:
             "usage": {
                 "input_tokens": self.usage.input_tokens,
                 "output_tokens": self.usage.output_tokens,
+                "cache_read_tokens": self.usage.cache_read_tokens,
+                "cache_write_tokens": self.usage.cache_write_tokens,
             },
             "latency_ms": self.latency_ms,
         }
@@ -111,16 +125,19 @@ def _parse_part(obj: Any) -> Part:
     if not isinstance(obj, dict):
         raise _bad("each part must be an object")
     kind = obj.get("type")
+    cache = obj.get("cache", False)
+    if not isinstance(cache, bool):
+        raise _bad("'cache' must be true or false")
     if kind == "text":
         text = obj.get("text")
         if not isinstance(text, str):
             raise _bad("text part needs a 'text' string")
-        return TextPart(text)
+        return TextPart(text, cache=cache)
     if kind == "image":
         data, media_type = obj.get("data"), obj.get("media_type", "image/png")
         if not isinstance(data, str) or media_type not in IMAGE_TYPES:
             raise _bad(f"image part needs base64 'data' and a media_type in {IMAGE_TYPES}")
-        part = ImagePart(data=data, media_type=media_type)
+        part = ImagePart(data=data, media_type=media_type, cache=cache)
         try:
             size = len(part.raw())
         except (binascii.Error, ValueError):
@@ -167,6 +184,13 @@ def parse_request(obj: Any) -> ChatRequest:
     schema = obj.get("json_schema")
     if schema is not None and not isinstance(schema, dict):
         raise _bad("'json_schema' must be an object")
+    cache_system = obj.get("cache_system", False)
+    if not isinstance(cache_system, bool):
+        raise _bad("'cache_system' must be true or false")
     return ChatRequest(
-        messages=tuple(messages), system=system, max_tokens=max_tokens, json_schema=schema
+        messages=tuple(messages),
+        system=system,
+        max_tokens=max_tokens,
+        json_schema=schema,
+        cache_system=cache_system,
     )

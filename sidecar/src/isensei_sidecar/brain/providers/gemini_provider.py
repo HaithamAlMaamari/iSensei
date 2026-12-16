@@ -101,5 +101,8 @@ class GeminiProvider:
             usage=Usage(
                 input_tokens=usage.prompt_token_count if usage else None,
                 output_tokens=usage.candidates_token_count if usage else None,
+                # Gemini caches repeated prefixes on its own (implicit caching);
+                # prompt_token_count already includes these.
+                cache_read_tokens=(usage.cached_content_token_count or 0) if usage else None,
             ),
         )

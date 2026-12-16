@@ -95,6 +95,8 @@ class OpenAICompatProvider:
         if refusal:
             raise AdapterError("refused", "the model declined to answer")
         usage = response.usage
+        details = getattr(usage, "prompt_tokens_details", None) if usage else None
+        cached = getattr(details, "cached_tokens", None) if details else None
         return ChatResult(
             text=choice.message.content or "",
             provider=self._config.id,
@@ -103,5 +105,6 @@ class OpenAICompatProvider:
             usage=Usage(
                 input_tokens=usage.prompt_tokens if usage else None,
                 output_tokens=usage.completion_tokens if usage else None,
+                cache_read_tokens=cached,  # automatic prefix caching, where the server has it
             ),
         )

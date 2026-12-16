@@ -11,6 +11,11 @@ Accuracy measured on more apps.
 - Pointing test on Paint, Calculator, Windows Settings and LibreOffice Writer: 24 new screens and about 300 questions per language. Scores are published once a run passes the bar in both languages.
 - The test bench can grey out personal text (account name, email) in screenshots before they are saved.
 
+### Changed
+
+- Cheaper questions: requests to the models now put what stays the same for a screen (instructions, screenshot, list of boxes) before the question, and mark it for Claude's prompt cache. Asking again about the same screen reads most of the prompt from the cache at a fraction of the price. Answers are unaffected; only the order of the prompt parts changed.
+- The test bench asks one screen at a time so its questions share the cache, and records cached tokens.
+
 ### Fixed
 
 - If the Checker (Gemini) fails, for example because it is out of credit, iSensei now says it isn't sure and points to setup, instead of pointing on one model's answer.
@@ -38,6 +43,7 @@ Easier to set up.
 
 ### Fixed
 
+- iSensei no longer points when only one model checked the answer (the Checker failed, has no key or is out of credit). It says it isn't sure and offers setup instead.
 - A wrong Google Gemini key now says the key wasn't accepted, instead of asking to check the model name.
 - The pointer hides as soon as the window it points into is minimised or closed.
 
