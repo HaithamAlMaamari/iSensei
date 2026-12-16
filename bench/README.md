@@ -27,12 +27,15 @@ pointing/
   states/<app>.toml           screen states and how to set each up by hand
   items/<app>/<state>.<lang>.toml   questions (append only; ids never change)
   screens/<app>/<state>.<ui>/ screen.toml, dump.json (WP2 see_dump), image.png
+  lessons/<app>/<id>/lesson.toml   recorded lessons, checked on the captured screens
   configs/bakeoff.toml        models config for the bake-off (names only, no keys)
   sample/                     public sample files to open while capturing
 results/                      run outputs (git-ignored)
 ```
 
 Today: 213 English and 213 Arabic questions on Calc (about 13% "none"), and 309 per language on Paint, Calculator, Settings and Writer. Arabic questions run on English Windows for the Windows apps, and on both UIs for Calc and Writer.
+
+Recorded lessons (`tests/test_lessons.py`) are checked without models: on each captured screen, which step the person is on and whether its control is found exactly once. A lesson recorded in one UI language must not match the other language's screen on its own. Format: [docs/lessons.md](../docs/lessons.md).
 
 Latest result on the four new apps, with method and caveats: [pointing/CHANGES.md](pointing/CHANGES.md).
 
