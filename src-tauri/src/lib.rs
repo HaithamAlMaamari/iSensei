@@ -18,6 +18,7 @@ pub mod settings;
 pub mod sidecar;
 
 use serde::Serialize;
+use tauri::Manager;
 
 /// Basic facts about this build, for the about box and bug reports.
 #[derive(Debug, Clone, Serialize, PartialEq, Eq)]
@@ -84,23 +85,42 @@ pub fn run() {
             settings::commands::open_settings,
             settings::commands::quit_app,
         ])
-        // Closing the main window hides it; the hotkey and question box keep
-        // working, and "Quit" in the main window ends the app.
+        // Closing the main window or the question box (for example with
+        // Alt+F4) hides it instead, so the hotkey can show it again. "Quit"
+        // in the main window ends the app.
         .on_window_event(|window, event| {
-            if window.label() == settings::MAIN_LABEL
-                && let tauri::WindowEvent::CloseRequested { api, .. } = event
+            if let tauri::WindowEvent::CloseRequested { api, .. } = event
+                && hides_on_close(window.label())
             {
                 api.prevent_close();
-                window.hide().ok();
+                if window.label() == overlay::windows::QUESTION_LABEL {
+                    overlay::windows::hide_question_box(window.app_handle()).ok();
+                } else {
+                    window.hide().ok();
+                }
             }
         })
         .run(tauri::generate_context!())
         .expect("error while running iSensei");
 }
 
+/// Windows that are hidden rather than destroyed when the user closes them.
+/// The app has no way to rebuild them later, so closing one for real would
+/// leave the hotkey or the main window doing nothing until a restart.
+fn hides_on_close(label: &str) -> bool {
+    label == settings::MAIN_LABEL || label == overlay::windows::QUESTION_LABEL
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn closing_main_or_question_box_hides_it() {
+        assert!(hides_on_close(settings::MAIN_LABEL));
+        assert!(hides_on_close(overlay::windows::QUESTION_LABEL));
+        assert!(!hides_on_close("overlay-0"));
+    }
 
     #[test]
     fn app_info_matches_package() {

@@ -33,6 +33,7 @@ Easier to set up, measured on more apps, and cheaper per question. Version 0.1.1
 - A wrong Google Gemini key now says the key wasn't accepted, instead of asking to check the model name.
 - The pointer hides as soon as the window it points into is minimised or closed.
 - Opening iSensei while it is already running brings its window back, instead of starting a second copy.
+- Closing the question box (for example with Alt+F4) now only hides it, so Ctrl+Shift+Space still opens it. Before, the shortcut stopped working until iSensei was restarted.
 - The "API keys are saved" note now needs both the Picker's and the Checker's keys.
 
 ## [0.1.0] - 2026-12-12
