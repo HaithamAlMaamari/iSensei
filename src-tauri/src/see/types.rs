@@ -179,8 +179,16 @@ impl WindowInfo {
         } else {
             &self.owner_title
         };
+        // LibreOffice puts the product name last ("budget.ods — LibreOffice Calc");
+        // a document whose name holds a product name ("LibreOffice Calc notes.odt —
+        // LibreOffice Writer") must not count.
+        let clean: String = title
+            .chars()
+            .filter(|c| !matches!(c, '\u{200e}' | '\u{200f}' | '\u{202a}'..='\u{202e}'))
+            .collect();
+        let clean = clean.trim_end();
         apps.iter()
-            .find(|(name, _)| title.contains(name))
+            .find(|(name, _)| clean == *name || clean.ends_with(&format!(" {name}")))
             .map(|&(name, module)| (name, module))
     }
 }
@@ -417,7 +425,7 @@ mod tests {
         );
         // A dialog: its owner says which app.
         w.title = "Sort".into();
-        w.owner_title = "letter.odt - LibreOffice Writer".into();
+        w.owner_title = "LibreOffice Calc notes.odt - LibreOffice Writer".into();
         assert_eq!(w.app_module(), "writer");
         // Other programs: the program name, never the title.
         w.process_name = "mspaint.exe".into();

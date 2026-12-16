@@ -228,6 +228,8 @@ def cmd_lessons(args: argparse.Namespace) -> int:
     ts = _ts(args)
     lessons = lb.load_lessons()
     cases = lb.load_cases()
+    if args.stage:
+        cases = [c for c in cases if c.kind in lb.STAGES[args.stage]]
     if args.kind:
         cases = [c for c in cases if c.kind in args.kind.split(",")]
     if args.limit:
@@ -258,7 +260,9 @@ def cmd_lessons(args: argparse.Namespace) -> int:
         if done % 10 == 0 or done == total:
             print(f"  {done}/{total}", flush=True)
 
-    outcomes = lb.run_live(brain, ts, lessons, cases, progress)
+    outcomes = lb.run_live(brain, ts, lessons, cases, progress, max_wrong=args.max_wrong)
+    if len(outcomes) < len(cases):
+        print(f"stopped after {len(outcomes)} cases: more than {args.max_wrong} wrong")
     md = lb.report("Product path: recorded lessons with both models (shortcut off)", outcomes)
     print(md)
     if args.out:
@@ -377,7 +381,15 @@ def parser() -> argparse.ArgumentParser:
     )
     les.add_argument("--live", action="store_true", help="use both models (costs money)")
     les.add_argument("--yes", action="store_true", help="confirm the live cost")
+    les.add_argument(
+        "--stage",
+        choices=["risky", "normal"],
+        help="risky: wrong state, stale, other UI language, follow-ups; normal: right state",
+    )
     les.add_argument("--kind", help="only these case kinds, comma separated")
+    les.add_argument(
+        "--max-wrong", type=int, default=None, help="live: stop once more points are wrong"
+    )
     les.add_argument("--limit", type=int, default=0)
     les.add_argument("--config", type=Path, help="models config (live)")
     les.add_argument("--out", type=Path, help="write the live report here")

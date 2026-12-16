@@ -176,3 +176,31 @@ def test_live_path_runs_on_recorded_replies(
     assert out.pointed == 42 and out.verdict == "right" and out.step == 3
     first = brain.requests[0][1].messages[0].parts[0]
     assert "App in front: LibreOffice Calc" in getattr(first, "text", "")
+
+
+def test_live_run_stops_once_too_many_points_are_wrong(
+    real: TestSet, lessons: dict[str, Lesson], cases: list[lb.LessonCase]
+) -> None:
+    picked = [
+        c
+        for c in cases
+        if c.lesson == "paint-bold-text" and c.screen == "paint/resize.en" and not c.after
+    ]
+    if len(picked) < 2:
+        pytest.skip("paint/resize.en is not captured")
+    pick = json.dumps({"lesson": "paint-bold-text", "confidence": "high"})
+    point = json.dumps(
+        {
+            "box": 19,
+            "answer": "Click Text.",
+            "risk": [],
+            "confidence": "high",
+            "unmarked_visible": False,
+            "also_ok": [],
+        }
+    )
+    replies = [pick, point] * len(picked)
+    brain = ReplayBrain({"picker": replies, "checker": replies})
+    out = lb.run_live(brain, real, lessons, picked, max_wrong=0)
+    assert len(out) == 1 and out[0].verdict == "wrong"
+    assert set(lb.STAGES["risky"]) | set(lb.STAGES["normal"]) == set(lb.KINDS) - {"wrong_app"}

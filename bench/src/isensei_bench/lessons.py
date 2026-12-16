@@ -38,6 +38,12 @@ KINDS = (
     "wrong_app",
     "stale",
 )
+# Paid live runs go in two stages: the risky cases first (stop if more than one is
+# wrong), then the normal ones. wrong_app cases never reach the models.
+STAGES = {
+    "risky": ("wrong_state", "stale", "other_language", "after_pointing"),
+    "normal": ("right_state",),
+}
 # Processes that run several apps; there the module is the bench app id (calc, writer).
 SHARED_PROCESSES = {"soffice.bin"}
 # Rough ceiling per live case: two short lesson picks plus one pointing round on a new
@@ -339,13 +345,22 @@ def run_live(
     lessons: dict[str, Lesson],
     cases: list[LessonCase],
     progress: Callable[[int, int], None] | None = None,
+    max_wrong: int | None = None,
 ) -> list[Outcome]:
+    """Ask every case in turn. With ``max_wrong``, stop as soon as more points than that
+    are wrong, so a bad run costs little."""
+
     async def go() -> list[Outcome]:
         out: list[Outcome] = []
+        wrong = 0
         for i, c in enumerate(cases, 1):
-            out.append(await live_outcome(brain, ts, lessons, c))
+            o = await live_outcome(brain, ts, lessons, c)
+            out.append(o)
             if progress:
                 progress(i, len(cases))
+            wrong += o.verdict == "wrong"
+            if max_wrong is not None and wrong > max_wrong:
+                break
         return out
 
     return asyncio.run(go())
