@@ -1,0 +1,60 @@
+# writer / insert_table, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "writer"
+state = "insert_table"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "writer.insert_table.en.001"
+q = "I want 5 columns"
+targets = ["it_columns"]
+kind = "task"
+
+[[items]]
+id = "writer.insert_table.en.002"
+q = "Make it 10 rows"
+targets = ["it_rows"]
+kind = "task"
+
+[[items]]
+id = "writer.insert_table.en.003"
+q = "No header row please"
+targets = ["it_heading"]
+kind = "task"
+
+[[items]]
+id = "writer.insert_table.en.004"
+q = "Repeat the header row on every page"
+targets = ["it_repeat"]
+kind = "task"
+
+[[items]]
+id = "writer.insert_table.en.005"
+q = "Give the table a name"
+targets = ["it_name"]
+kind = "task"
+
+[[items]]
+id = "writer.insert_table.en.006"
+q = "Pick a ready-made look for the table"
+targets = ["it_styles"]
+kind = "task"
+
+[[items]]
+id = "writer.insert_table.en.007"
+q = "Create the table"
+targets = ["it_insert"]
+kind = "task"
+
+[[items]]
+id = "writer.insert_table.en.008"
+q = "Don't let the table break across pages"
+targets = ["it_nosplit"]
+kind = "task"
+
+[[items]]
+id = "writer.insert_table.en.009"
+q = "Merge these two cells"
+none = true
+kind = "none"

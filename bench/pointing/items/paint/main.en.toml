@@ -124,3 +124,99 @@ id = "paint.main.en.020"
 q = "Draw on a separate layer"
 targets = ["layers"]
 kind = "task"
+
+[[items]]
+id = "paint.main.en.021"
+q = "Zoom in on the canvas"
+targets = ["zoom_in"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.022"
+q = "Switch Paint to dark mode"
+targets = ["app_settings"]
+kind = "first_step"
+
+[[items]]
+id = "paint.main.en.023"
+q = "Make a picture with AI from a description"
+targets = ["copilot"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.024"
+q = "Draw a circle"
+targets = ["shape_ellipse"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.025"
+q = "Draw a straight line"
+targets = ["shape_line"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.026"
+q = "Flip the picture like a mirror"
+targets = ["flip", "rotate"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.027"
+q = "Select the whole picture"
+targets = ["selection"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.028"
+q = "Show gridlines on the canvas"
+targets = ["menu_view"]
+kind = "first_step"
+
+[[items]]
+id = "paint.main.en.029"
+q = "Print this picture"
+targets = ["menu_file"]
+kind = "first_step"
+
+[[items]]
+id = "paint.main.en.030"
+q = "Spray paint like an airbrush"
+targets = ["brushes"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.031"
+q = "Where's the purple colour?"
+targets = ["color_purple"]
+kind = "direct"
+
+[[items]]
+id = "paint.main.en.032"
+q = "Set this picture as my desktop background"
+targets = ["menu_file"]
+kind = "first_step"
+
+[[items]]
+id = "paint.main.en.033"
+q = "Draw a triangle"
+targets = ["shape_triangle"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.034"
+q = "Draw with a marker pen"
+targets = ["brushes"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.035"
+q = "Translate the text in this picture to French"
+none = true
+kind = "none"
+
+[[items]]
+id = "paint.main.en.036"
+q = "Play some background music"
+none = true
+kind = "none"

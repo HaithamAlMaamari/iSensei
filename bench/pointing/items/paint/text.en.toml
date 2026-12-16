@@ -1,0 +1,78 @@
+# paint / text, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "paint"
+state = "text"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "paint.text.en.001"
+q = "Make the text bold"
+targets = ["tx_bold"]
+kind = "task"
+
+[[items]]
+id = "paint.text.en.002"
+q = "Make the text italic"
+targets = ["tx_italic"]
+kind = "task"
+
+[[items]]
+id = "paint.text.en.003"
+q = "Underline the text"
+targets = ["tx_underline"]
+kind = "task"
+
+[[items]]
+id = "paint.text.en.004"
+q = "Cross out the text"
+targets = ["tx_strike"]
+kind = "task"
+
+[[items]]
+id = "paint.text.en.005"
+q = "Make the letters bigger"
+targets = ["tx_size"]
+kind = "task"
+
+[[items]]
+id = "paint.text.en.006"
+q = "Change the font to Arial"
+targets = ["tx_font"]
+kind = "task"
+
+[[items]]
+id = "paint.text.en.007"
+q = "Put a solid background behind the text"
+targets = ["tx_fill"]
+kind = "task"
+
+[[items]]
+id = "paint.text.en.008"
+q = "Make the text red"
+targets = ["color_red"]
+kind = "task"
+
+[[items]]
+id = "paint.text.en.009"
+q = "Centre the text in its box"
+targets = ["tx_center"]
+kind = "task"
+
+[[items]]
+id = "paint.text.en.010"
+q = "Align the text to the right"
+targets = ["tx_right"]
+kind = "task"
+
+[[items]]
+id = "paint.text.en.011"
+q = "Where do I pick the font?"
+targets = ["tx_font"]
+kind = "direct"
+
+[[items]]
+id = "paint.text.en.012"
+q = "Check the spelling"
+none = true
+kind = "none"

@@ -124,3 +124,99 @@ id = "paint.main.ar.020"
 q = "أبي أرسم على طبقة منفصلة"
 targets = ["layers"]
 kind = "task"
+
+[[items]]
+id = "paint.main.ar.021"
+q = "كبّر عرض اللوحة"
+targets = ["zoom_in"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.022"
+q = "حوّل الرسام للوضع الداكن"
+targets = ["app_settings"]
+kind = "first_step"
+
+[[items]]
+id = "paint.main.ar.023"
+q = "أبي أسوي صورة بالذكاء الاصطناعي من وصف"
+targets = ["copilot"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.024"
+q = "ارسم دائرة"
+targets = ["shape_ellipse"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.025"
+q = "ارسم خط مستقيم"
+targets = ["shape_line"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.026"
+q = "اعكس الصورة مثل المراية"
+targets = ["flip", "rotate"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.027"
+q = "حدد الصورة كلها"
+targets = ["selection"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.028"
+q = "أظهر خطوط الشبكة على اللوحة"
+targets = ["menu_view"]
+kind = "first_step"
+
+[[items]]
+id = "paint.main.ar.029"
+q = "اطبع هذه الصورة"
+targets = ["menu_file"]
+kind = "first_step"
+
+[[items]]
+id = "paint.main.ar.030"
+q = "أبي أرش ألوان مثل البخاخ"
+targets = ["brushes"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.031"
+q = "وين اللون البنفسجي؟"
+targets = ["color_purple"]
+kind = "direct"
+
+[[items]]
+id = "paint.main.ar.032"
+q = "خلّ هذه الصورة خلفية سطح المكتب"
+targets = ["menu_file"]
+kind = "first_step"
+
+[[items]]
+id = "paint.main.ar.033"
+q = "ارسم مثلث"
+targets = ["shape_triangle"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.034"
+q = "أبي أرسم بقلم ماركر"
+targets = ["brushes"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.035"
+q = "ترجم الكلام اللي في الصورة للفرنسي"
+none = true
+kind = "none"
+
+[[items]]
+id = "paint.main.ar.036"
+q = "شغّل موسيقى في الخلفية"
+none = true
+kind = "none"

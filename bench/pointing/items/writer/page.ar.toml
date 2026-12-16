@@ -1,0 +1,78 @@
+# writer / page, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "writer"
+state = "page"
+lang = "ar"
+ui = ["ar", "en"]
+
+[[items]]
+id = "writer.page.ar.001"
+q = "خلّ الصفحة بالعرض"
+targets = ["pg_landscape"]
+kind = "task"
+
+[[items]]
+id = "writer.page.ar.002"
+q = "استخدم ورق بمقاس Letter"
+targets = ["pg_format"]
+kind = "task"
+
+[[items]]
+id = "writer.page.ar.003"
+q = "غيّر الهامش العلوي"
+targets = ["pg_top"]
+kind = "task"
+
+[[items]]
+id = "writer.page.ar.004"
+q = "وسّع الهامش اليسار"
+targets = ["pg_left"]
+kind = "task"
+
+[[items]]
+id = "writer.page.ar.005"
+q = "غيّر الهامش السفلي"
+targets = ["pg_bottom"]
+kind = "task"
+
+[[items]]
+id = "writer.page.ar.006"
+q = "أضف رأس صفحة"
+targets = ["pg_tab_header"]
+kind = "first_step"
+
+[[items]]
+id = "writer.page.ar.007"
+q = "أضف تذييل صفحة"
+targets = ["pg_tab_footer"]
+kind = "first_step"
+
+[[items]]
+id = "writer.page.ar.008"
+q = "قسّم الصفحة لعمودين"
+targets = ["pg_tab_columns"]
+kind = "first_step"
+
+[[items]]
+id = "writer.page.ar.009"
+q = "حط لون خلفية للصفحة"
+targets = ["pg_tab_area"]
+kind = "first_step"
+
+[[items]]
+id = "writer.page.ar.010"
+q = "حط إطار حول الصفحة"
+targets = ["pg_tab_borders"]
+kind = "first_step"
+
+[[items]]
+id = "writer.page.ar.011"
+q = "رقّم الصفحات بالأرقام الرومانية"
+targets = ["pg_numbers"]
+kind = "task"
+
+[[items]]
+id = "writer.page.ar.012"
+q = "حط فاصل صفحة هنا"
+none = true
+kind = "none"

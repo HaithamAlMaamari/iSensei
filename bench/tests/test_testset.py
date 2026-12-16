@@ -42,8 +42,11 @@ def test_sanity_apps_present(real: TestSet) -> None:
 
 
 def test_arabic_questions_also_run_on_english_ui(real: TestSet) -> None:
+    # Arabic questions always run on the English UI too (many Arabic speakers use
+    # English software). Windows apps tested on English Windows only have that UI.
     ar = [i for i in real.items if i.lang == "ar"]
-    assert all(set(i.ui) == {"ar", "en"} for i in ar)
+    assert all("en" in i.ui and set(i.ui) <= {"ar", "en"} for i in ar)
+    assert all(set(i.ui) == {"ar", "en"} for i in ar if i.app in ("calc", "writer"))
     assert all(i.ui == ("en",) for i in real.items if i.lang == "en")
 
 

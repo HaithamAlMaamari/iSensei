@@ -1,0 +1,55 @@
+# settings / sound, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "settings"
+state = "sound"
+lang = "ar"
+# Arabic questions on the English UI: Windows apps follow the Windows display language.
+ui = ["en"]
+
+[[items]]
+id = "settings.sound.ar.001"
+q = "علّ الصوت"
+targets = ["snd_volume"]
+kind = "task"
+
+[[items]]
+id = "settings.sound.ar.002"
+q = "اكتم الصوت"
+targets = ["snd_mute"]
+kind = "task"
+
+[[items]]
+id = "settings.sound.ar.003"
+q = "خلّ نفس الصوت يطلع في الأذنين"
+targets = ["snd_mono"]
+kind = "task"
+
+[[items]]
+id = "settings.sound.ar.004"
+q = "اختار أي سماعات يطلع منها الصوت"
+targets = ["snd_output"]
+kind = "task"
+
+[[items]]
+id = "settings.sound.ar.005"
+q = "وصّل سماعات بلوتوث جديدة"
+targets = ["snd_add_device"]
+kind = "task"
+
+[[items]]
+id = "settings.sound.ar.006"
+q = "غيّر سرعة الماوس"
+targets = ["nav_bluetooth"]
+kind = "first_step"
+
+[[items]]
+id = "settings.sound.ar.007"
+q = "سجّل الشاشة"
+none = true
+kind = "none"
+
+[[items]]
+id = "settings.sound.ar.008"
+q = "شغّل لي أغنية"
+none = true
+kind = "none"

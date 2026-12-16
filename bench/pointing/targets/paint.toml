@@ -125,3 +125,243 @@ en = ["Rectangle"]
 ar = ["مستطيل", "المستطيل"]
 in_en = ["Shapes"]
 in_ar = ["الأشكال", "أشكال", "Shapes"]
+
+# Added for v0.1.2 (more Paint screens). Checked against Windows 11 Paint captures, English UI.
+# Paint's dialogs are drawn inside the main window; the toolbar behind them does not count.
+
+[targets.zoom_in]
+where = "Status bar"
+types = ["Button", "Slider", "ComboBox"]
+en = ["Zoom in", "Zoom"]
+ar = ["تكبير", "تكبير/تصغير"]
+
+[targets.app_settings]
+where = "Title bar, top right"
+types = ["Button"]
+en = ["Open settings"]
+ar = ["فتح الإعدادات"]
+automation_id = "SettingsButton"
+
+[targets.copilot]
+where = "Toolbar"
+types = ["Button", "SplitButton"]
+en = ["Copilot*", "Cocreator*", "Image Creator*"]
+ar = ["Copilot*"]
+automation_id = "CopilotDropDownButton"
+
+[targets.shape_ellipse]
+where = "Shapes gallery"
+types = ["ListItem", "Button"]
+en = ["Oval"]
+ar = ["شكل بيضاوي", "بيضاوي"]
+
+[targets.shape_line]
+where = "Shapes gallery"
+types = ["ListItem", "Button"]
+en = ["Line"]
+ar = ["خط"]
+in_en = ["Shapes"]
+in_ar = ["أشكال", "الأشكال"]
+
+[targets.shape_triangle]
+where = "Shapes gallery"
+types = ["ListItem", "Button"]
+en = ["Triangle"]
+ar = ["مثلث"]
+
+[targets.flip]
+where = "Image group"
+types = ["Button", "SplitButton"]
+en = ["Flip"]
+ar = ["قلب", "انعكاس"]
+automation_id = "Flip"
+
+[targets.menu_view]
+where = "Menu bar"
+types = ["MenuItem", "Button"]
+en = ["View"]
+ar = ["عرض"]
+
+[targets.color_purple]
+where = "Colours palette"
+types = ["ListItem"]
+en = ["Purple"]
+ar = ["أرجواني", "بنفسجي"]
+
+[targets.color_red]
+where = "Colours palette"
+types = ["ListItem"]
+en = ["Red"]
+ar = ["أحمر"]
+
+[targets.rs_percent]
+where = "Resize and Skew dialog"
+types = ["RadioButton"]
+en = ["Percentage"]
+ar = ["النسبة المئوية"]
+
+[targets.rs_pixels]
+where = "Resize and Skew dialog"
+types = ["RadioButton"]
+en = ["Pixels"]
+ar = ["البكسل", "بكسل"]
+
+[targets.rs_width]
+where = "Resize and Skew dialog, Resize"
+types = ["Edit"]
+automation_id = "HorizontalResizeTextBox"
+
+[targets.rs_height]
+where = "Resize and Skew dialog, Resize"
+types = ["Edit"]
+automation_id = "VerticalResizeTextBox"
+
+[targets.rs_keep_ratio]
+where = "Resize and Skew dialog"
+types = ["Button", "CheckBox"]
+en = ["Maintain aspect ratio"]
+ar = ["الحفاظ على نسبة العرض إلى الارتفاع"]
+automation_id = "MaintainAspectRatioButton"
+
+[targets.rs_skew_h]
+where = "Resize and Skew dialog, Skew"
+types = ["Spinner", "Edit"]
+en = ["Horizontal Minimum*"]
+ar = ["أفقي*"]
+automation_id = "HorizontalSkewNumberBox"
+
+[targets.rs_skew_v]
+where = "Resize and Skew dialog, Skew"
+types = ["Spinner", "Edit"]
+en = ["Vertical Minimum*"]
+ar = ["عمودي*"]
+automation_id = "VerticalSkewNumberBox"
+
+[targets.rs_ok]
+where = "Resize and Skew dialog"
+types = ["Button"]
+en = ["OK"]
+ar = ["موافق"]
+in_en = ["Resize and Skew"]
+in_ar = ["تغيير الحجم والانحراف"]
+
+[targets.rs_cancel]
+where = "Resize and Skew dialog"
+types = ["Button"]
+en = ["Cancel"]
+ar = ["إلغاء"]
+in_en = ["Resize and Skew"]
+in_ar = ["تغيير الحجم والانحراف"]
+
+[targets.ip_inches]
+where = "Image Properties dialog, Units"
+types = ["RadioButton"]
+en = ["Inches"]
+ar = ["بوصة", "إنش"]
+
+[targets.ip_cm]
+where = "Image Properties dialog, Units"
+types = ["RadioButton"]
+en = ["Centimetres", "Centimeters"]
+ar = ["سنتيمتر"]
+
+[targets.ip_pixels]
+where = "Image Properties dialog, Units"
+types = ["RadioButton"]
+en = ["Pixels"]
+ar = ["بكسل"]
+in_en = ["Units"]
+in_ar = ["الوحدات"]
+
+[targets.ip_width]
+where = "Image Properties dialog, Image size"
+types = ["Spinner", "Edit"]
+en = ["Width:*"]
+ar = ["العرض*"]
+automation_id = "WidthNumberBox"
+
+[targets.ip_height]
+where = "Image Properties dialog, Image size"
+types = ["Spinner", "Edit"]
+en = ["Height:*"]
+ar = ["الارتفاع*"]
+automation_id = "HeightNumberBox"
+
+[targets.ip_default]
+where = "Image Properties dialog"
+types = ["Button"]
+en = ["Default"]
+ar = ["افتراضي"]
+
+[targets.ip_ok]
+where = "Image Properties dialog"
+types = ["Button"]
+en = ["OK"]
+ar = ["موافق"]
+in_en = ["Image Properties"]
+in_ar = ["خصائص الصورة"]
+
+[targets.ip_cancel]
+where = "Image Properties dialog"
+types = ["Button"]
+en = ["Cancel"]
+ar = ["إلغاء"]
+in_en = ["Image Properties"]
+in_ar = ["خصائص الصورة"]
+
+# Text tool bar: names guessed before capture; fix from the text screen.
+
+[targets.tx_font]
+where = "Text toolbar"
+types = ["ComboBox"]
+en = ["Font*"]
+ar = ["الخط*"]
+
+[targets.tx_size]
+where = "Text toolbar"
+types = ["ComboBox"]
+en = ["Font size", "Size"]
+ar = ["حجم الخط"]
+in_en = ["Text"]
+
+[targets.tx_bold]
+where = "Text toolbar"
+types = ["Button", "CheckBox"]
+en = ["Bold"]
+ar = ["غامق", "عريض"]
+
+[targets.tx_italic]
+where = "Text toolbar"
+types = ["Button", "CheckBox"]
+en = ["Italic"]
+ar = ["مائل"]
+
+[targets.tx_underline]
+where = "Text toolbar"
+types = ["Button", "CheckBox"]
+en = ["Underline"]
+ar = ["تسطير"]
+
+[targets.tx_strike]
+where = "Text toolbar"
+types = ["Button", "CheckBox"]
+en = ["Strikethrough"]
+ar = ["يتوسطه خط"]
+
+[targets.tx_center]
+where = "Text toolbar"
+types = ["Button", "RadioButton", "CheckBox"]
+en = ["Align centre", "Align center", "Centre", "Center"]
+ar = ["توسيط"]
+
+[targets.tx_right]
+where = "Text toolbar"
+types = ["Button", "RadioButton", "CheckBox"]
+en = ["Align right"]
+ar = ["محاذاة لليمين"]
+
+[targets.tx_fill]
+where = "Text toolbar"
+types = ["Button", "CheckBox", "ComboBox", "SplitButton"]
+en = ["Fill background*", "Background*"]
+ar = ["تعبئة الخلفية*", "الخلفية*"]

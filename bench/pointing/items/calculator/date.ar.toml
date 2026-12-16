@@ -1,0 +1,43 @@
+# calculator / date, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "calculator"
+state = "date"
+lang = "ar"
+# Arabic questions on the English UI: Windows apps follow the Windows display language.
+ui = ["en"]
+
+[[items]]
+id = "calculator.date.ar.001"
+q = "غيّر تاريخ البداية"
+targets = ["date_from"]
+kind = "task"
+
+[[items]]
+id = "calculator.date.ar.002"
+q = "غيّر تاريخ النهاية"
+targets = ["date_to"]
+kind = "task"
+
+[[items]]
+id = "calculator.date.ar.003"
+q = "أضف 30 يوم على تاريخ"
+targets = ["date_mode"]
+kind = "first_step"
+
+[[items]]
+id = "calculator.date.ar.004"
+q = "كم باقي يوم على عيد ميلادي؟"
+targets = ["date_to"]
+kind = "task"
+
+[[items]]
+id = "calculator.date.ar.005"
+q = "رجّعني للحاسبة العادية"
+targets = ["nav"]
+kind = "first_step"
+
+[[items]]
+id = "calculator.date.ar.006"
+q = "حط لي تذكير في هذا التاريخ"
+none = true
+kind = "none"

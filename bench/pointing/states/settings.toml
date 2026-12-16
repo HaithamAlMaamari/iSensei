@@ -26,3 +26,7 @@ setup = ["Open Settings, choose Personalization, then Colors. Scroll to the top.
 [states.language]
 title = "Time & language > Language & region"
 setup = ["Open Settings, choose Time & language, then Language & region. Scroll to the top."]
+
+[states.sound_more]
+title = "System > Sound, scrolled to the bottom"
+setup = ["Open Settings, choose System, then Sound. Scroll to the bottom (Input and Advanced sections)."]

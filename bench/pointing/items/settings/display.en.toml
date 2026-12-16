@@ -1,0 +1,108 @@
+# settings / display, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "settings"
+state = "display"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "settings.display.en.001"
+q = "Make the screen dimmer"
+none = true
+kind = "none"
+
+[[items]]
+id = "settings.display.en.002"
+q = "Cut the blue light at night"
+targets = ["disp_night_light"]
+kind = "task"
+
+[[items]]
+id = "settings.display.en.003"
+q = "Make everything on screen bigger"
+targets = ["disp_scale"]
+kind = "task"
+
+[[items]]
+id = "settings.display.en.004"
+q = "Change the screen resolution"
+targets = ["disp_resolution"]
+kind = "task"
+
+[[items]]
+id = "settings.display.en.005"
+q = "Turn the screen to portrait"
+targets = ["disp_orientation"]
+kind = "task"
+
+[[items]]
+id = "settings.display.en.006"
+q = "Set up a second monitor"
+targets = ["disp_multiple"]
+kind = "task"
+
+[[items]]
+id = "settings.display.en.007"
+q = "Which of my screens is number 1?"
+targets = ["disp_identify"]
+kind = "task"
+
+[[items]]
+id = "settings.display.en.008"
+q = "Turn on HDR"
+targets = ["disp_hdr"]
+kind = "task"
+
+[[items]]
+id = "settings.display.en.009"
+q = "Use a colour profile for my monitor"
+targets = ["disp_colour_profile"]
+kind = "task"
+
+[[items]]
+id = "settings.display.en.010"
+q = "Change my wallpaper"
+targets = ["nav_personalization"]
+kind = "first_step"
+
+[[items]]
+id = "settings.display.en.011"
+q = "Connect my Bluetooth headphones"
+targets = ["nav_bluetooth"]
+kind = "first_step"
+
+[[items]]
+id = "settings.display.en.012"
+q = "Install Windows updates"
+targets = ["nav_update"]
+kind = "task"
+
+[[items]]
+id = "settings.display.en.013"
+q = "Where can I search for a setting?"
+targets = ["search"]
+kind = "direct"
+
+[[items]]
+id = "settings.display.en.014"
+q = "Uninstall an app"
+targets = ["nav_apps"]
+kind = "first_step"
+
+[[items]]
+id = "settings.display.en.015"
+q = "Change my time zone"
+targets = ["nav_time_language"]
+kind = "first_step"
+
+[[items]]
+id = "settings.display.en.016"
+q = "Make only the text bigger, not the icons"
+targets = ["nav_accessibility"]
+kind = "first_step"
+
+[[items]]
+id = "settings.display.en.017"
+q = "Change the font in my Word document"
+none = true
+kind = "none"

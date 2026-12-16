@@ -1,0 +1,48 @@
+# calculator / length, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "calculator"
+state = "length"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "calculator.length.en.001"
+q = "Convert from inches instead"
+targets = ["len_from"]
+kind = "task"
+
+[[items]]
+id = "calculator.length.en.002"
+q = "Show the answer in metres"
+targets = ["len_to"]
+kind = "task"
+
+[[items]]
+id = "calculator.length.en.003"
+q = "Clear the number I typed"
+targets = ["len_ce"]
+kind = "task"
+
+[[items]]
+id = "calculator.length.en.004"
+q = "Delete the last digit"
+targets = ["len_backspace"]
+kind = "task"
+
+[[items]]
+id = "calculator.length.en.005"
+q = "Type a decimal point"
+targets = ["len_decimal"]
+kind = "task"
+
+[[items]]
+id = "calculator.length.en.006"
+q = "Convert to dollars instead"
+targets = ["nav"]
+kind = "first_step"
+
+[[items]]
+id = "calculator.length.en.007"
+q = "Show the conversion as a chart"
+none = true
+kind = "none"

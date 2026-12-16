@@ -1,0 +1,96 @@
+# writer / font_effects, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "writer"
+state = "font_effects"
+lang = "ar"
+ui = ["ar", "en"]
+
+[[items]]
+id = "writer.font_effects.ar.001"
+q = "غيّر لون الكتابة"
+targets = ["fe_font_color"]
+kind = "task"
+
+[[items]]
+id = "writer.font_effects.ar.002"
+q = "حط خط تحتها"
+targets = ["fe_underline"]
+kind = "task"
+
+[[items]]
+id = "writer.font_effects.ar.003"
+q = "شطّبها بخطين"
+targets = ["fe_strike"]
+kind = "task"
+
+[[items]]
+id = "writer.font_effects.ar.004"
+q = "حط خط فوق الكتابة"
+targets = ["fe_overline"]
+kind = "task"
+
+[[items]]
+id = "writer.font_effects.ar.005"
+q = "خلّ الحروف كلها كبيرة"
+targets = ["fe_case"]
+kind = "task"
+
+[[items]]
+id = "writer.font_effects.ar.006"
+q = "استخدم الحروف الكبيرة الصغيرة"
+targets = ["fe_case"]
+kind = "task"
+
+[[items]]
+id = "writer.font_effects.ar.007"
+q = "حط ظل للكتابة"
+targets = ["fe_shadow"]
+kind = "task"
+
+[[items]]
+id = "writer.font_effects.ar.008"
+q = "أظهر حدود الحروف بس"
+targets = ["fe_outline"]
+kind = "task"
+
+[[items]]
+id = "writer.font_effects.ar.009"
+q = "أخفِ هذا الكلام"
+targets = ["fe_hidden"]
+kind = "task"
+
+[[items]]
+id = "writer.font_effects.ar.010"
+q = "خلّها بارزة"
+targets = ["fe_relief"]
+kind = "task"
+
+[[items]]
+id = "writer.font_effects.ar.011"
+q = "حط خط تحت الكلمات بس بدون المسافات"
+targets = ["fe_individual"]
+kind = "task"
+
+[[items]]
+id = "writer.font_effects.ar.012"
+q = "خلّها مرتفعة فوق السطر"
+targets = ["fe_tab_position"]
+kind = "first_step"
+
+[[items]]
+id = "writer.font_effects.ar.013"
+q = "ظلّل الكتابة"
+targets = ["fe_tab_highlighting"]
+kind = "first_step"
+
+[[items]]
+id = "writer.font_effects.ar.014"
+q = "غيّر حجم الخط"
+targets = ["fe_tab_font"]
+kind = "first_step"
+
+[[items]]
+id = "writer.font_effects.ar.015"
+q = "عدّ الكلمات"
+none = true
+kind = "none"

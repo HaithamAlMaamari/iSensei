@@ -1,0 +1,96 @@
+# writer / paragraph, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "writer"
+state = "paragraph"
+lang = "ar"
+ui = ["ar", "en"]
+
+[[items]]
+id = "writer.paragraph.ar.001"
+q = "أزِح أول سطر للداخل"
+targets = ["pa_first_line"]
+kind = "task"
+
+[[items]]
+id = "writer.paragraph.ar.002"
+q = "أضف مسافة بعد الفقرة"
+targets = ["pa_below"]
+kind = "task"
+
+[[items]]
+id = "writer.paragraph.ar.003"
+q = "أضف مسافة قبل الفقرة"
+targets = ["pa_above"]
+kind = "task"
+
+[[items]]
+id = "writer.paragraph.ar.004"
+q = "خلّ التباعد مزدوج"
+targets = ["pa_line_spacing"]
+kind = "task"
+
+[[items]]
+id = "writer.paragraph.ar.005"
+q = "أزِح الفقرة كلها"
+targets = ["pa_before_text"]
+kind = "task"
+
+[[items]]
+id = "writer.paragraph.ar.006"
+q = "أزِحها من الطرف الثاني بعد"
+targets = ["pa_after_text"]
+kind = "task"
+
+[[items]]
+id = "writer.paragraph.ar.007"
+q = "أبي أول حرف يكون كبير"
+targets = ["pa_tab_dropcaps"]
+kind = "first_step"
+
+[[items]]
+id = "writer.paragraph.ar.008"
+q = "اضبط الفقرة من الجهتين"
+targets = ["pa_tab_alignment"]
+kind = "first_step"
+
+[[items]]
+id = "writer.paragraph.ar.009"
+q = "حط إطار حول الفقرة"
+targets = ["pa_tab_borders"]
+kind = "first_step"
+
+[[items]]
+id = "writer.paragraph.ar.010"
+q = "حط لون خلفية للفقرة"
+targets = ["pa_tab_area"]
+kind = "first_step"
+
+[[items]]
+id = "writer.paragraph.ar.011"
+q = "لا تخلّ الفقرة تنقسم بين صفحتين"
+targets = ["pa_tab_textflow"]
+kind = "first_step"
+
+[[items]]
+id = "writer.paragraph.ar.012"
+q = "حدد مواضع الجدولة"
+targets = ["pa_tab_tabs"]
+kind = "first_step"
+
+[[items]]
+id = "writer.paragraph.ar.013"
+q = "ألغِ اللي غيرته في هذه النافذة"
+targets = ["pa_reset"]
+kind = "task"
+
+[[items]]
+id = "writer.paragraph.ar.014"
+q = "طبّقها"
+targets = ["pa_ok"]
+kind = "task"
+
+[[items]]
+id = "writer.paragraph.ar.015"
+q = "غيّر الخط"
+none = true
+kind = "none"

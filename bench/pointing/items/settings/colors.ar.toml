@@ -1,0 +1,85 @@
+# settings / colors, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "settings"
+state = "colors"
+lang = "ar"
+# Arabic questions on the English UI: Windows apps follow the Windows display language.
+ui = ["en"]
+
+[[items]]
+id = "settings.colors.ar.001"
+q = "شغّل الوضع الداكن"
+targets = ["col_mode"]
+kind = "task"
+
+[[items]]
+id = "settings.colors.ar.002"
+q = "طفّي تأثيرات الشفافية"
+targets = ["col_transparency"]
+kind = "task"
+
+[[items]]
+id = "settings.colors.ar.003"
+q = "غيّر لون التمييز للأخضر"
+targets = ["col_greens", "col_recent_green"]
+kind = "task"
+
+[[items]]
+id = "settings.colors.ar.004"
+q = "خلّه ياخذ لون التمييز من الخلفية تلقائيًا"
+targets = ["col_accent"]
+kind = "task"
+
+[[items]]
+id = "settings.colors.ar.005"
+q = "أبي لون التمييز يطلع على شريط المهام"
+targets = ["col_taskbar"]
+kind = "task"
+
+[[items]]
+id = "settings.colors.ar.006"
+q = "رجّع اللون الأخضر الغامق اللي استخدمته قبل"
+targets = ["col_recent_green"]
+kind = "task"
+
+[[items]]
+id = "settings.colors.ar.007"
+q = "أبي أسوي لون خاص فيني"
+targets = ["col_custom"]
+kind = "task"
+
+[[items]]
+id = "settings.colors.ar.008"
+q = "استخدم سمة التباين العالي"
+targets = ["nav_accessibility"]
+kind = "first_step"
+
+[[items]]
+id = "settings.colors.ar.009"
+q = "الوضع الداكن للبرامج بس، مو لويندوز"
+targets = ["col_mode"]
+kind = "task"
+
+[[items]]
+id = "settings.colors.ar.010"
+q = "غيّر خلفية الشاشة"
+targets = ["nav_personalization"]
+kind = "first_step"
+
+[[items]]
+id = "settings.colors.ar.011"
+q = "ثبّت سمة جديدة"
+targets = ["nav_personalization"]
+kind = "first_step"
+
+[[items]]
+id = "settings.colors.ar.012"
+q = "غيّر لون خلايا الإكسل"
+none = true
+kind = "none"
+
+[[items]]
+id = "settings.colors.ar.013"
+q = "خلّ صوري أبيض وأسود"
+none = true
+kind = "none"

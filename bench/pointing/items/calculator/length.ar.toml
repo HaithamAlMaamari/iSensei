@@ -1,0 +1,49 @@
+# calculator / length, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "calculator"
+state = "length"
+lang = "ar"
+# Arabic questions on the English UI: Windows apps follow the Windows display language.
+ui = ["en"]
+
+[[items]]
+id = "calculator.length.ar.001"
+q = "خلّ التحويل من الإنش"
+targets = ["len_from"]
+kind = "task"
+
+[[items]]
+id = "calculator.length.ar.002"
+q = "اعرض الجواب بالمتر"
+targets = ["len_to"]
+kind = "task"
+
+[[items]]
+id = "calculator.length.ar.003"
+q = "امسح الرقم اللي كتبته"
+targets = ["len_ce"]
+kind = "task"
+
+[[items]]
+id = "calculator.length.ar.004"
+q = "احذف آخر خانة"
+targets = ["len_backspace"]
+kind = "task"
+
+[[items]]
+id = "calculator.length.ar.005"
+q = "اكتب فاصلة عشرية"
+targets = ["len_decimal"]
+kind = "task"
+
+[[items]]
+id = "calculator.length.ar.006"
+q = "أبي أحوّل لدولار بدالها"
+targets = ["nav"]
+kind = "first_step"
+
+[[items]]
+id = "calculator.length.ar.007"
+q = "اعرض التحويل كرسم بياني"
+none = true
+kind = "none"

@@ -4,3 +4,345 @@ app = "settings"
 name = "Settings (Windows 11)"
 
 [targets]
+
+[targets.nav_bluetooth]
+where = "Navigation pane"
+types = ["ListItem"]
+en = ["Bluetooth & devices"]
+ar = ["البلوتوث والأجهزة"]
+
+[targets.nav_personalization]
+where = "Navigation pane"
+types = ["ListItem"]
+en = ["Personalisation", "Personalization"]
+ar = ["التخصيص"]
+
+[targets.nav_apps]
+where = "Navigation pane"
+types = ["ListItem"]
+en = ["Apps"]
+ar = ["التطبيقات"]
+
+[targets.nav_time_language]
+where = "Navigation pane"
+types = ["ListItem"]
+en = ["Time & language"]
+ar = ["الوقت واللغة"]
+
+[targets.nav_accessibility]
+where = "Navigation pane"
+types = ["ListItem"]
+en = ["Accessibility"]
+ar = ["إمكانية الوصول"]
+
+[targets.nav_update]
+where = "Navigation pane"
+types = ["ListItem"]
+en = ["Windows Update"]
+ar = ["Windows Update"]
+
+[targets.breadcrumb_time_language]
+where = "Page title breadcrumb"
+types = ["Button"]
+en = ["Time & language"]
+ar = ["الوقت واللغة"]
+
+[targets.search]
+where = "Top of the navigation pane"
+types = ["Edit"]
+en = ["Search box*"]
+ar = ["مربع البحث*"]
+automation_id = "CommandSearchTextBox"
+
+[targets.disp_night_light]
+where = "Brightness & colour"
+types = ["Button", "ListItem"]
+en = ["Night light"]
+ar = ["الإضاءة الليلية"]
+# automation_id = "SystemSettings_Display_BlueLight_AutomaticOnScheduleWithTime_ToggleSwitch"
+note = "The toggle and the row that opens its settings both count."
+
+[targets.disp_scale]
+where = "Scale & layout"
+types = ["ComboBox"]
+en = ["Scale"]
+ar = ["المقياس"]
+automation_id = "SystemSettings_Display_Scaling_ItemSizeOverride_ComboBox"
+
+[targets.disp_resolution]
+where = "Scale & layout"
+types = ["ComboBox"]
+en = ["Display resolution"]
+ar = ["دقة الشاشة"]
+automation_id = "SystemSettings_Display_Resolution_ComboBox"
+
+[targets.disp_orientation]
+where = "Scale & layout"
+types = ["ComboBox"]
+en = ["Display orientation"]
+ar = ["اتجاه الشاشة"]
+automation_id = "SystemSettings_Display_Orientation_ComboBox"
+
+[targets.disp_multiple]
+where = "Monitor layout"
+types = ["ComboBox", "Button"]
+en = ["Multiple displays"]
+ar = ["شاشات متعددة"]
+in_en = ["Settings", "Multiple displays"]
+
+[targets.disp_identify]
+where = "Monitor layout"
+types = ["Button"]
+en = ["Identify"]
+ar = ["تعريف"]
+automation_id = "SystemSettings_Display_MonitorActions_Identify_Button"
+
+[targets.disp_hdr]
+where = "Brightness & colour"
+types = ["Button"]
+en = ["Use HDR", "HDR"]
+ar = ["استخدام HDR", "HDR"]
+
+[targets.disp_colour_profile]
+where = "Brightness & colour"
+types = ["Button", "ListItem"]
+en = ["Colour profile", "Color profile"]
+ar = ["ملف تعريف الألوان"]
+
+[targets.snd_volume]
+where = "Output"
+types = ["Slider"]
+en = ["Adjust the output volume"]
+ar = ["ضبط مستوى صوت الإخراج"]
+automation_id = "SystemSettings_Audio_Output_VolumeValue_Slider"
+
+[targets.snd_mute]
+where = "Output"
+types = ["Button"]
+en = ["Mute volume"]
+ar = ["كتم الصوت"]
+
+[targets.snd_mono]
+where = "Output"
+types = ["Button"]
+en = ["Mono audio"]
+ar = ["صوت أحادي"]
+automation_id = "SystemSettings_Audio_MonoMixState_ToggleSwitch"
+
+[targets.snd_output]
+where = "Output, Choose where to play sound"
+types = ["RadioButton", "Button"]
+en = ["System", "Sample", "Chat", "Game", "Music", "Digital Audio*", "Speakers*", "Headphones*", "[hidden]"]
+in_en = ["Choose where to play sound*"]
+note = "Any output device row. Device names are this PC's; personal ones were hidden at capture."
+
+[targets.snd_add_device]
+where = "Output"
+types = ["Button"]
+en = ["Add device"]
+ar = ["إضافة جهاز"]
+automation_id = "SystemSettings_Audio_BluetoothLauncher_Output_Button"
+
+[targets.snd_input_volume]
+where = "Input"
+types = ["Slider"]
+en = ["Adjust the input volume*", "Input volume*"]
+ar = ["ضبط مستوى صوت الإدخال*"]
+
+[targets.snd_input]
+where = "Input"
+types = ["RadioButton"]
+en = ["*"]
+in_en = ["Choose a device for speaking or recording*"]
+
+[targets.snd_troubleshoot]
+where = "Advanced"
+types = ["Button", "ListItem"]
+en = ["Troubleshoot common sound problems*", "Output devices", "Input devices"]
+ar = ["استكشاف*"]
+
+[targets.snd_mixer]
+where = "Advanced"
+types = ["Button", "ListItem"]
+en = ["Volume mixer"]
+ar = ["خالط مستوى الصوت"]
+
+[targets.snd_all_devices]
+where = "Advanced"
+types = ["Button", "ListItem"]
+en = ["All sound devices"]
+ar = ["كل أجهزة الصوت"]
+
+[targets.snd_more]
+where = "Advanced"
+types = ["Button", "ListItem", "Hyperlink"]
+en = ["More sound settings"]
+ar = ["مزيد من إعدادات الصوت"]
+
+[targets.ms_primary]
+where = "Mouse"
+types = ["ComboBox"]
+en = ["Primary mouse button"]
+ar = ["زر الماوس الأساسي"]
+automation_id = "SystemSettings_Input_Mouse_SetButtonConfiguration_ComboBox"
+
+[targets.ms_speed]
+where = "Mouse"
+types = ["Slider"]
+en = ["Mouse pointer speed"]
+ar = ["سرعة مؤشر الماوس"]
+automation_id = "SystemSettings_Input_Mouse_SetCursorSpeed_Slider"
+
+[targets.ms_precision]
+where = "Mouse"
+types = ["Button"]
+en = ["Enhance pointer precision"]
+ar = ["تحسين دقة المؤشر"]
+automation_id = "SystemSettings_Input_Mouse_Acceleration_ToggleSwitch"
+
+[targets.ms_wheel]
+where = "Scrolling"
+types = ["ComboBox"]
+en = ["Roll the mouse wheel to scroll"]
+ar = ["تدوير عجلة الماوس للتمرير"]
+automation_id = "SystemSettings_Input_Mouse_SetScrollPage_ComboBox"
+
+[targets.ms_lines]
+where = "Scrolling"
+types = ["Slider"]
+en = ["Lines to scroll at a time"]
+ar = ["عدد الأسطر"]
+automation_id = "SystemSettings_Input_Mouse_SetScrollLines_Slider"
+
+[targets.ms_inactive]
+where = "Scrolling"
+types = ["Button"]
+en = ["Scroll inactive windows*"]
+ar = ["تمرير النوافذ غير النشطة*"]
+automation_id = "SystemSettings_Input_Mouse_WheelRouting_ToggleSwitch"
+
+[targets.ms_scroll_dir]
+where = "Scrolling"
+types = ["ComboBox"]
+en = ["Scrolling direction"]
+ar = ["اتجاه التمرير"]
+automation_id = "SystemSettings_Input_Mouse_ReverseWheelDirection_ComboBox"
+
+[targets.ms_pointer]
+where = "Related settings"
+types = ["Button", "ListItem"]
+en = ["Mouse pointer and touch"]
+ar = ["مؤشر الماوس واللمس"]
+
+[targets.ms_access]
+where = "Related settings"
+types = ["Button", "ListItem"]
+en = ["Accessibility mouse settings"]
+ar = ["إعدادات الماوس لإمكانية الوصول"]
+
+[targets.ms_additional]
+where = "Related settings"
+types = ["Button", "ListItem"]
+en = ["Additional mouse settings"]
+ar = ["إعدادات الماوس الإضافية"]
+
+[targets.col_mode]
+where = "Colours"
+types = ["ComboBox"]
+en = ["Choose your mode"]
+ar = ["اختيار الوضع"]
+automation_id = "SystemSettings_Personalize_Color_ColorMode_ComboBox"
+
+[targets.col_transparency]
+where = "Colours"
+types = ["Button"]
+en = ["Transparency effects"]
+ar = ["تأثيرات الشفافية"]
+automation_id = "SystemSettings_Personalize_Color_EnableTransparency_ToggleSwitch"
+
+[targets.col_accent]
+where = "Accent colour"
+types = ["ComboBox"]
+en = ["Accent colour", "Accent color"]
+ar = ["لون التمييز"]
+automation_id = "SystemSettings_Personalize_Color_AccentColorMode_ComboBox"
+
+[targets.col_greens]
+where = "Accent colour, Windows colours"
+types = ["ListItem"]
+en = ["Green", "Turf green", "Sport green", "Meadow green", "Mint light", "Mint dark", "Liddy green", "Moss", "Pale moss", "Seafoam*"]
+in_en = ["Windows colours", "Windows colors"]
+
+[targets.col_recent_green]
+where = "Accent colour, Recent colours"
+types = ["ListItem"]
+en = ["Dark green"]
+in_en = ["Recent colours", "Recent colors"]
+
+[targets.col_custom]
+where = "Accent colour"
+types = ["Button"]
+en = ["View colours", "View colors"]
+ar = ["عرض الألوان"]
+automation_id = "SystemSettings_Personalize_Color_CustomColors_Button"
+
+[targets.col_taskbar]
+where = "Accent colour"
+types = ["Button"]
+en = ["Show accent colour on Start and taskbar"]
+ar = ["إظهار لون التمييز في البدء وشريط المهام"]
+automation_id = "SystemSettings_Personalize_Color_ColorPrevalence_ToggleSwitch"
+
+[targets.lang_display]
+where = "Language"
+types = ["ComboBox"]
+en = ["Windows display language"]
+ar = ["لغة عرض Windows"]
+automation_id = "SystemSettings_Language_Display_Language_Dropdown2_ComboBox"
+
+[targets.lang_add]
+where = "Preferred languages"
+types = ["Button"]
+en = ["Add a language"]
+ar = ["إضافة لغة"]
+automation_id = "SystemSettings_Language_Add_Profile_Language_Dialog_Button"
+
+[targets.lang_more_en]
+where = "Preferred languages"
+types = ["Button"]
+en = ["More options"]
+ar = ["مزيد من الخيارات"]
+in_en = ["English*"]
+
+[targets.lang_country]
+where = "Region"
+types = ["ComboBox"]
+en = ["Country or region"]
+ar = ["البلد أو المنطقة"]
+automation_id = "SystemSettings_Region_CountryRegion_ComboBox"
+
+[targets.lang_format]
+where = "Region"
+types = ["ComboBox", "Button"]
+en = ["Regional format"]
+ar = ["التنسيق الإقليمي"]
+in_en = ["Regional format"]
+
+[targets.lang_copy_welcome]
+where = "Additional settings"
+types = ["Button"]
+en = ["Copy"]
+ar = ["نسخ"]
+automation_id = "SystemSettings_Region_User_And_Welcome_Screen_Toggle_Button"
+
+[targets.lang_date_time]
+where = "Related settings"
+types = ["Button", "ListItem"]
+en = ["Date & time"]
+ar = ["التاريخ والوقت"]
+
+[targets.lang_typing]
+where = "Related settings"
+types = ["Button", "ListItem"]
+en = ["Typing"]
+ar = ["الكتابة"]

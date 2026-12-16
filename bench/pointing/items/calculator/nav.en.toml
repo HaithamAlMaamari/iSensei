@@ -1,0 +1,84 @@
+# calculator / nav, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "calculator"
+state = "nav"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "calculator.nav.en.001"
+q = "Convert US dollars to dirhams"
+targets = ["nav_currency"]
+kind = "task"
+
+[[items]]
+id = "calculator.nav.en.002"
+q = "Show this number in binary"
+targets = ["nav_programmer"]
+kind = "task"
+
+[[items]]
+id = "calculator.nav.en.003"
+q = "How many days are there between two dates?"
+targets = ["nav_date"]
+kind = "task"
+
+[[items]]
+id = "calculator.nav.en.004"
+q = "Convert kilograms to pounds"
+targets = ["nav_weight"]
+kind = "task"
+
+[[items]]
+id = "calculator.nav.en.005"
+q = "Convert Celsius to Fahrenheit"
+targets = ["nav_temperature"]
+kind = "task"
+
+[[items]]
+id = "calculator.nav.en.006"
+q = "Convert km/h to miles per hour"
+targets = ["nav_speed"]
+kind = "task"
+
+[[items]]
+id = "calculator.nav.en.007"
+q = "Plot a graph of an equation"
+targets = ["nav_graphing"]
+kind = "task"
+
+[[items]]
+id = "calculator.nav.en.008"
+q = "Convert square metres to square feet"
+targets = ["nav_area"]
+kind = "task"
+
+[[items]]
+id = "calculator.nav.en.009"
+q = "Change the calculator's theme"
+targets = ["nav_settings"]
+kind = "first_step"
+
+[[items]]
+id = "calculator.nav.en.010"
+q = "Convert litres to gallons"
+targets = ["nav_volume"]
+kind = "task"
+
+[[items]]
+id = "calculator.nav.en.011"
+q = "How many megabytes are in 5 gigabytes?"
+targets = ["nav_data"]
+kind = "task"
+
+[[items]]
+id = "calculator.nav.en.012"
+q = "Convert hours to minutes"
+targets = ["nav_time"]
+kind = "task"
+
+[[items]]
+id = "calculator.nav.en.013"
+q = "Track my monthly spending"
+none = true
+kind = "none"

@@ -1,0 +1,42 @@
+# calculator / date, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "calculator"
+state = "date"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "calculator.date.en.001"
+q = "Change the start date"
+targets = ["date_from"]
+kind = "task"
+
+[[items]]
+id = "calculator.date.en.002"
+q = "Change the end date"
+targets = ["date_to"]
+kind = "task"
+
+[[items]]
+id = "calculator.date.en.003"
+q = "Add 30 days to a date"
+targets = ["date_mode"]
+kind = "first_step"
+
+[[items]]
+id = "calculator.date.en.004"
+q = "How many days until my birthday?"
+targets = ["date_to"]
+kind = "task"
+
+[[items]]
+id = "calculator.date.en.005"
+q = "Go back to the normal calculator"
+targets = ["nav"]
+kind = "first_step"
+
+[[items]]
+id = "calculator.date.en.006"
+q = "Set a reminder for this date"
+none = true
+kind = "none"

@@ -1,0 +1,55 @@
+# settings / sound_more, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "settings"
+state = "sound_more"
+lang = "ar"
+# Arabic questions on the English UI: Windows apps follow the Windows display language.
+ui = ["en"]
+
+[[items]]
+id = "settings.sound_more.ar.001"
+q = "علّ صوت المايك"
+targets = ["snd_input_volume"]
+kind = "task"
+
+[[items]]
+id = "settings.sound_more.ar.002"
+q = "الصوت ما يشتغل، صلّحه"
+targets = ["snd_troubleshoot"]
+kind = "task"
+
+[[items]]
+id = "settings.sound_more.ar.003"
+q = "غيّر الصوت لبرنامج واحد بس"
+targets = ["snd_mixer"]
+kind = "task"
+
+[[items]]
+id = "settings.sound_more.ar.004"
+q = "افتح لوحة التحكم القديمة للصوت"
+targets = ["snd_more"]
+kind = "task"
+
+[[items]]
+id = "settings.sound_more.ar.005"
+q = "اعرض كل أجهزة الصوت"
+targets = ["snd_all_devices"]
+kind = "task"
+
+[[items]]
+id = "settings.sound_more.ar.006"
+q = "أبي أجرب المايك"
+targets = ["snd_input"]
+kind = "first_step"
+
+[[items]]
+id = "settings.sound_more.ar.007"
+q = "غيّر أصوات تنبيهات ويندوز"
+targets = ["snd_more"]
+kind = "first_step"
+
+[[items]]
+id = "settings.sound_more.ar.008"
+q = "شغّل الكاميرا"
+none = true
+kind = "none"

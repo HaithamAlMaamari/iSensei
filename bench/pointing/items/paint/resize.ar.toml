@@ -1,0 +1,91 @@
+# paint / resize, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "paint"
+state = "resize"
+lang = "ar"
+# Arabic questions on the English UI: Windows apps follow the Windows display language.
+ui = ["en"]
+
+[[items]]
+id = "paint.resize.ar.001"
+q = "خلّ عرضها 800 بكسل بالضبط"
+targets = ["rs_pixels", "rs_width"]
+kind = "first_step"
+
+[[items]]
+id = "paint.resize.ar.002"
+q = "صغّر الصورة للنص"
+targets = ["rs_width", "rs_height"]
+kind = "task"
+
+[[items]]
+id = "paint.resize.ar.003"
+q = "غيّر العرض بس بدون ما يتغير الطول"
+targets = ["rs_keep_ratio"]
+kind = "first_step"
+
+[[items]]
+id = "paint.resize.ar.004"
+q = "وين أثبّت تناسب الأبعاد؟"
+targets = ["rs_keep_ratio"]
+kind = "direct"
+
+[[items]]
+id = "paint.resize.ar.005"
+q = "خلّ الارتفاع 600 بكسل"
+targets = ["rs_pixels", "rs_height"]
+kind = "first_step"
+
+[[items]]
+id = "paint.resize.ar.006"
+q = "أبي أميّل الصورة للجنب"
+targets = ["rs_skew_h"]
+kind = "task"
+
+[[items]]
+id = "paint.resize.ar.007"
+q = "ميّلها عموديًا 10 درجات"
+targets = ["rs_skew_v"]
+kind = "task"
+
+[[items]]
+id = "paint.resize.ar.008"
+q = "طبّق التغييرات"
+targets = ["rs_ok"]
+kind = "task"
+
+[[items]]
+id = "paint.resize.ar.009"
+q = "سكّر هذا بدون ما تغيّر شي"
+targets = ["rs_cancel"]
+kind = "task"
+
+[[items]]
+id = "paint.resize.ar.010"
+q = "وين أختار تغيير الحجم بالنسبة المئوية؟"
+targets = ["rs_percent"]
+kind = "direct"
+
+[[items]]
+id = "paint.resize.ar.011"
+q = "كبّرها الضعف"
+targets = ["rs_width", "rs_height"]
+kind = "task"
+
+[[items]]
+id = "paint.resize.ar.012"
+q = "استخدم البكسل بدل النسبة المئوية"
+targets = ["rs_pixels"]
+kind = "task"
+
+[[items]]
+id = "paint.resize.ar.013"
+q = "دوّر الصورة 90 درجة"
+none = true
+kind = "none"
+
+[[items]]
+id = "paint.resize.ar.014"
+q = "خلّ الصورة أبيض وأسود"
+none = true
+kind = "none"

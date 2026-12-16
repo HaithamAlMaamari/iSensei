@@ -146,3 +146,293 @@ types = ["Button"]
 en = ["Keep on top"]
 ar = ["الإبقاء في المقدمة", "إبقاء في الأعلى"]
 automation_id = "NormalAlwaysOnTopButton"
+
+# Added for v0.1.2 (Scientific, navigation menu, Length and Date screens).
+# Scientific keypad automation ids follow the open-source Calculator; check after capture.
+
+[targets.mem_clear]
+where = "Memory row"
+types = ["Button"]
+en = ["Clear all memory"]
+ar = ["مسح كل الذاكرة"]
+automation_id = "ClearMemoryButton"
+
+[targets.mem_add]
+where = "Memory row"
+types = ["Button"]
+en = ["Memory add"]
+ar = ["إضافة إلى الذاكرة"]
+automation_id = "MemPlus"
+
+[targets.mem_sub]
+where = "Memory row"
+types = ["Button"]
+en = ["Memory subtract"]
+ar = ["طرح من الذاكرة"]
+automation_id = "MemMinus"
+
+[targets.mem_list]
+where = "Memory row"
+types = ["Button"]
+en = ["Open memory flyout"]
+ar = ["فتح قائمة الذاكرة"]
+automation_id = "MemoryButton"
+
+[targets.trig]
+where = "Scientific keypad"
+types = ["Button", "ToggleButton", "CheckBox", "SplitButton"]
+en = ["Trigonometry*"]
+ar = ["حساب المثلثات*"]
+automation_id = "trigButton"
+
+[targets.function]
+where = "Scientific keypad"
+types = ["Button", "ToggleButton", "CheckBox", "SplitButton"]
+en = ["Function*"]
+ar = ["دالة*"]
+automation_id = "funcButton"
+
+[targets.log]
+where = "Scientific keypad"
+types = ["Button", "ToggleButton", "CheckBox", "SplitButton"]
+en = ["Log*"]
+ar = ["لوغاريتم*"]
+automation_id = "logBase10Button"
+
+[targets.ln]
+where = "Scientific keypad"
+types = ["Button", "ToggleButton", "CheckBox", "SplitButton"]
+en = ["Natural log*"]
+ar = ["لوغاريتم طبيعي*"]
+automation_id = "logBaseEButton"
+
+[targets.pi]
+where = "Scientific keypad"
+types = ["Button", "ToggleButton", "CheckBox", "SplitButton"]
+en = ["Pi*"]
+ar = ["باي*"]
+automation_id = "piButton"
+
+[targets.factorial]
+where = "Scientific keypad"
+types = ["Button", "ToggleButton", "CheckBox", "SplitButton"]
+en = ["Factorial*"]
+ar = ["مضروب*"]
+automation_id = "factorialButton"
+
+[targets.xpowy]
+where = "Scientific keypad"
+types = ["Button", "ToggleButton", "CheckBox", "SplitButton"]
+en = ["'X' to the exponent*"]
+ar = ["س أس*"]
+automation_id = "powerButton"
+
+[targets.tenpow]
+where = "Scientific keypad"
+types = ["Button", "ToggleButton", "CheckBox", "SplitButton"]
+en = ["Ten to the exponent*"]
+ar = ["عشرة أس*"]
+automation_id = "powerOf10Button"
+
+[targets.open_paren]
+where = "Scientific keypad"
+types = ["Button", "ToggleButton", "CheckBox", "SplitButton"]
+en = ["Left parenthesis*"]
+ar = ["قوس أيسر*"]
+automation_id = "openParenthesisButton"
+
+[targets.abs]
+where = "Scientific keypad"
+types = ["Button", "ToggleButton", "CheckBox", "SplitButton"]
+en = ["Absolute value*"]
+ar = ["القيمة المطلقة*"]
+automation_id = "absButton"
+
+[targets.mod]
+where = "Scientific keypad"
+types = ["Button", "ToggleButton", "CheckBox", "SplitButton"]
+en = ["Modulo*"]
+ar = ["باقي القسمة*"]
+automation_id = "modButton"
+
+[targets.angle]
+where = "Scientific keypad"
+types = ["Button", "ToggleButton", "CheckBox", "SplitButton"]
+en = ["Degrees toggle*"]
+ar = ["تبديل الدرجات*"]
+automation_id = "degreesButton"
+
+[targets.fe]
+where = "Scientific keypad"
+types = ["Button", "ToggleButton", "CheckBox", "SplitButton"]
+en = ["Scientific notation*"]
+ar = ["الترميز العلمي*"]
+automation_id = "ftoeButton"
+
+[targets.second]
+where = "Scientific keypad"
+types = ["Button", "ToggleButton", "CheckBox", "SplitButton"]
+en = ["Inverse function*"]
+ar = ["دالة عكسية*"]
+automation_id = "shiftButton"
+
+[targets.euler]
+where = "Scientific keypad"
+types = ["Button", "ToggleButton", "CheckBox", "SplitButton"]
+en = ["Euler's number*"]
+ar = ["عدد أويلر*"]
+automation_id = "eulerButton"
+
+[targets.exp]
+where = "Scientific keypad"
+types = ["Button", "ToggleButton", "CheckBox", "SplitButton"]
+en = ["Exponential*"]
+ar = ["أسي*"]
+automation_id = "expButton"
+
+[targets.sci_square]
+where = "Scientific keypad"
+types = ["Button", "ToggleButton", "CheckBox", "SplitButton"]
+en = ["Square*"]
+ar = ["مربع*"]
+automation_id = "xpower2Button"
+
+[targets.nav_currency]
+where = "Navigation menu"
+types = ["ListItem"]
+en = ["Currency Converter"]
+ar = ["محول العملات*"]
+automation_id = "Currency"
+
+[targets.nav_programmer]
+where = "Navigation menu"
+types = ["ListItem"]
+en = ["Programmer Calculator"]
+ar = ["الآلة الحاسبة للمبرمجين*"]
+automation_id = "Programmer"
+
+[targets.nav_date]
+where = "Navigation menu"
+types = ["ListItem"]
+en = ["Date calculation Calculator"]
+ar = ["حساب التاريخ*"]
+automation_id = "Date"
+
+[targets.nav_weight]
+where = "Navigation menu"
+types = ["ListItem"]
+en = ["Weight and mass Converter"]
+ar = ["الوزن والكتلة*"]
+automation_id = "Weight"
+
+[targets.nav_temperature]
+where = "Navigation menu"
+types = ["ListItem"]
+en = ["Temperature Converter"]
+ar = ["درجة الحرارة*"]
+automation_id = "Temperature"
+
+[targets.nav_speed]
+where = "Navigation menu"
+types = ["ListItem"]
+en = ["Speed Converter"]
+ar = ["السرعة*"]
+automation_id = "Speed"
+
+[targets.nav_graphing]
+where = "Navigation menu"
+types = ["ListItem"]
+en = ["Graphing Calculator"]
+ar = ["الرسم البياني*"]
+automation_id = "Graphing"
+
+[targets.nav_area]
+where = "Navigation menu"
+types = ["ListItem"]
+en = ["Area Converter"]
+ar = ["المساحة*"]
+automation_id = "Area"
+
+[targets.nav_settings]
+where = "Navigation menu"
+types = ["ListItem"]
+en = ["Settings"]
+ar = ["الإعدادات*"]
+automation_id = "SettingsItem"
+
+[targets.nav_volume]
+where = "Navigation menu"
+types = ["ListItem"]
+en = ["Volume Converter"]
+ar = ["الحجم*"]
+automation_id = "Volume"
+
+[targets.nav_data]
+where = "Navigation menu"
+types = ["ListItem"]
+en = ["Data Converter"]
+ar = ["البيانات*"]
+automation_id = "Data"
+
+[targets.nav_time]
+where = "Navigation menu"
+types = ["ListItem"]
+en = ["Time Converter"]
+ar = ["الوقت*"]
+automation_id = "Time"
+
+[targets.len_from]
+where = "Length converter"
+types = ["ComboBox"]
+en = ["Input unit"]
+ar = ["وحدة الإدخال"]
+automation_id = "Units1"
+
+[targets.len_to]
+where = "Length converter"
+types = ["ComboBox"]
+en = ["Output unit"]
+ar = ["وحدة الإخراج"]
+automation_id = "Units2"
+
+[targets.len_ce]
+where = "Length converter"
+types = ["Button"]
+en = ["Clear entry"]
+ar = ["مسح الإدخال"]
+automation_id = "ClearEntryButtonPos0"
+
+[targets.len_backspace]
+where = "Length converter"
+types = ["Button"]
+en = ["Backspace"]
+ar = ["مسافة للخلف"]
+automation_id = "BackSpaceButtonSmall"
+
+[targets.len_decimal]
+where = "Length converter"
+types = ["Button"]
+en = ["Decimal separator"]
+ar = ["فاصل عشري"]
+automation_id = "decimalSeparatorButton"
+
+[targets.date_mode]
+where = "Date calculation"
+types = ["ComboBox"]
+en = ["Calculation mode"]
+ar = ["وضع الحساب"]
+automation_id = "DateCalculationOption"
+
+[targets.date_from]
+where = "Date calculation"
+types = ["Button", "ComboBox"]
+en = ["From"]
+ar = ["من"]
+automation_id = "DateDiff_FromDate"
+
+[targets.date_to]
+where = "Date calculation"
+types = ["Button", "ComboBox"]
+en = ["To"]
+ar = ["إلى"]
+automation_id = "DateDiff_ToDate"

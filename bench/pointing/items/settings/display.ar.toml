@@ -1,0 +1,109 @@
+# settings / display, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "settings"
+state = "display"
+lang = "ar"
+# Arabic questions on the English UI: Windows apps follow the Windows display language.
+ui = ["en"]
+
+[[items]]
+id = "settings.display.ar.001"
+q = "خفّف سطوع الشاشة"
+none = true
+kind = "none"
+
+[[items]]
+id = "settings.display.ar.002"
+q = "قلّل الضوء الأزرق بالليل"
+targets = ["disp_night_light"]
+kind = "task"
+
+[[items]]
+id = "settings.display.ar.003"
+q = "كبّر كل شي على الشاشة"
+targets = ["disp_scale"]
+kind = "task"
+
+[[items]]
+id = "settings.display.ar.004"
+q = "غيّر دقة الشاشة"
+targets = ["disp_resolution"]
+kind = "task"
+
+[[items]]
+id = "settings.display.ar.005"
+q = "حوّل الشاشة للوضع العمودي"
+targets = ["disp_orientation"]
+kind = "task"
+
+[[items]]
+id = "settings.display.ar.006"
+q = "أبي أجهّز شاشة ثانية"
+targets = ["disp_multiple"]
+kind = "task"
+
+[[items]]
+id = "settings.display.ar.007"
+q = "أي شاشة من شاشاتي رقم 1؟"
+targets = ["disp_identify"]
+kind = "task"
+
+[[items]]
+id = "settings.display.ar.008"
+q = "شغّل HDR"
+targets = ["disp_hdr"]
+kind = "task"
+
+[[items]]
+id = "settings.display.ar.009"
+q = "استخدم ملف تعريف ألوان لشاشتي"
+targets = ["disp_colour_profile"]
+kind = "task"
+
+[[items]]
+id = "settings.display.ar.010"
+q = "غيّر خلفية الشاشة"
+targets = ["nav_personalization"]
+kind = "first_step"
+
+[[items]]
+id = "settings.display.ar.011"
+q = "وصّل سماعاتي البلوتوث"
+targets = ["nav_bluetooth"]
+kind = "first_step"
+
+[[items]]
+id = "settings.display.ar.012"
+q = "ثبّت تحديثات ويندوز"
+targets = ["nav_update"]
+kind = "task"
+
+[[items]]
+id = "settings.display.ar.013"
+q = "وين أبحث عن إعداد؟"
+targets = ["search"]
+kind = "direct"
+
+[[items]]
+id = "settings.display.ar.014"
+q = "أبي أحذف برنامج"
+targets = ["nav_apps"]
+kind = "first_step"
+
+[[items]]
+id = "settings.display.ar.015"
+q = "غيّر المنطقة الزمنية"
+targets = ["nav_time_language"]
+kind = "first_step"
+
+[[items]]
+id = "settings.display.ar.016"
+q = "كبّر الخط بس، مو الأيقونات"
+targets = ["nav_accessibility"]
+kind = "first_step"
+
+[[items]]
+id = "settings.display.ar.017"
+q = "غيّر الخط في ملف الوورد"
+none = true
+kind = "none"

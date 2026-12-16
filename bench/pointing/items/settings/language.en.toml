@@ -1,0 +1,84 @@
+# settings / language, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "settings"
+state = "language"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "settings.language.en.001"
+q = "Change the Windows language to Arabic"
+targets = ["lang_display"]
+kind = "task"
+
+[[items]]
+id = "settings.language.en.002"
+q = "Add French"
+targets = ["lang_add"]
+kind = "task"
+
+[[items]]
+id = "settings.language.en.003"
+q = "Change my country"
+targets = ["lang_country"]
+kind = "task"
+
+[[items]]
+id = "settings.language.en.004"
+q = "Change how dates are written"
+targets = ["lang_format"]
+kind = "task"
+
+[[items]]
+id = "settings.language.en.005"
+q = "Turn off autocorrect when typing"
+targets = ["lang_typing"]
+kind = "task"
+
+[[items]]
+id = "settings.language.en.006"
+q = "Add an Arabic keyboard layout"
+targets = ["lang_add"]
+kind = "first_step"
+
+[[items]]
+id = "settings.language.en.007"
+q = "Change my time zone"
+targets = ["lang_date_time", "nav_time_language", "breadcrumb_time_language"]
+kind = "first_step"
+
+[[items]]
+id = "settings.language.en.008"
+q = "Use my language settings on the sign-in screen too"
+targets = ["lang_copy_welcome"]
+kind = "task"
+
+[[items]]
+id = "settings.language.en.009"
+q = "Change the keyboard settings for English"
+targets = ["lang_more_en"]
+kind = "task"
+
+[[items]]
+id = "settings.language.en.010"
+q = "Make the week start on Sunday"
+targets = ["lang_format"]
+kind = "task"
+
+[[items]]
+id = "settings.language.en.011"
+q = "Change the speech recognition language"
+targets = ["nav_time_language", "breadcrumb_time_language"]
+kind = "first_step"
+
+[[items]]
+id = "settings.language.en.012"
+q = "Translate this page"
+none = true
+kind = "none"
+
+[[items]]
+id = "settings.language.en.013"
+q = "Teach me Arabic grammar"
+none = true
+kind = "none"
