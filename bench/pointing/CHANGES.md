@@ -4,6 +4,21 @@ Changes to targets and items after they were checked against real captures. Item
 ids never change; only what an item accepts does. Results are scored against the
 key as it is now, so older results can be re-scored with `isensei-bench report`.
 
+## 2026-12-16: Calc result under the current rules
+
+The Calc run of 2026-12-11 (`calc-{en,ar}-full2`) replayed through the current
+decision rules, no new model calls. 4 answers changed, all from a point to "not
+sure": `calc.sort.en.008` was pointed on the picker alone when the checker was
+unavailable (now refused, PR 43), and `calc.fc_alignment.ar.005` and `.007` pick
+Horizontal or Indent, whose boxes the Arabic Alignment tab reports on top of each
+other (now refused, PR 44). `calc.main.en.064` stays refused. Scored with the current
+key (209 questions per language; 4 reworded ones left out):
+
+| Questions in | Right       | Wrong    | Not sure |
+| ------------ | ----------- | -------- | -------: |
+| English      | 96.2% (201) | 0        |     3.8% |
+| Arabic       | 93.3% (195) | 0.5% (1) |     6.2% |
+
 ## 2026-12-16: result on Paint, Calculator, Settings and Writer
 
 After the review below, 107 cases were asked again on the current version
