@@ -11,6 +11,10 @@
 | `keys.status`   | none                                 | `{key_name: bool}` for configured keys  |
 | `keys.set`      | `{"name": str, "value": str}`        | `{}`, the value is never echoed/logged  |
 | `keys.delete`   | `{"name": str}`                      | `{}`                                    |
+| `voice.config`  | none                                 | voice settings, which keys are stored   |
+| `voice.save`    | `{"changes": {...}}`                 | same as `voice.config`, after saving    |
+| `voice.speak`   | `{"text": str, "language": str}`     | audio (MP3, base64) or "use built-in"   |
+| `voice.test`    | engine, text, language, changes, value | like `voice.speak`, raises on errors |
 
 App errors use code -32000 with `data.code` set to one of the adapter error codes.
 """
@@ -29,6 +33,10 @@ from isensei_sidecar.brain.types import parse_request
 from isensei_sidecar.keys import KeyStore, KeyStoreError, TrialStore
 from isensei_sidecar.point import PointRequest, RequestError, decide
 from isensei_sidecar.rpc import APP_ERROR, INVALID_PARAMS, Handler, RpcError
+from isensei_sidecar.voice import Speaker, VoiceConfig
+from isensei_sidecar.voice.config import voice_config_path
+from isensei_sidecar.voice.config import with_changes as voice_with_changes
+from isensei_sidecar.voice.save import save_voice_config
 
 
 def _app_error(exc: AdapterError) -> RpcError:
@@ -40,7 +48,11 @@ def build_methods(
     keys: KeyStore,
     reload: Callable[[], ModelsConfig] = load_config,
     save_path: Callable[[], Path] = config_path_for_saving,
+    speaker: Speaker | None = None,
+    voice_save_path: Callable[[], Path] = voice_config_path,
 ) -> dict[str, Handler]:
+    voice = speaker or Speaker(VoiceConfig(), keys, lambda: brain.config.local_only)
+
     async def ping(_: dict[str, Any]) -> dict[str, Any]:
         return {"version": __version__}
 
@@ -143,6 +155,52 @@ def build_methods(
             raise RpcError(INVALID_PARAMS, str(exc)) from None
         return {}
 
+    async def voice_config(_: dict[str, Any]) -> dict[str, Any]:
+        return {
+            **voice.config.summary(),
+            "stored": voice.stored_keys(),
+            "local_only": brain.config.local_only,
+        }
+
+    async def voice_save(params: dict[str, Any]) -> dict[str, Any]:
+        if voice.config.source.startswith("invalid"):
+            raise _app_error(
+                AdapterError(
+                    "config", f"fix or remove the voice file first ({voice.config.source})"
+                )
+            )
+        try:
+            changed = voice_with_changes(voice.config, params.get("changes", {}))
+            voice.config = save_voice_config(changed, voice_save_path())
+        except AdapterError as exc:
+            raise _app_error(exc) from None
+        return await voice_config({})
+
+    def _text(params: dict[str, Any]) -> tuple[str, str | None]:
+        text, language = params.get("text"), params.get("language")
+        if not isinstance(text, str):
+            raise RpcError(INVALID_PARAMS, "'text' must be a string")
+        if language is not None and not isinstance(language, str):
+            raise RpcError(INVALID_PARAMS, "'language' must be a string")
+        return text, language
+
+    async def voice_speak(params: dict[str, Any]) -> dict[str, Any]:
+        return await voice.speak(*_text(params))
+
+    async def voice_test(params: dict[str, Any]) -> dict[str, Any]:
+        text, language = _text(params)
+        engine, value, changes = params.get("engine"), params.get("value"), params.get("changes")
+        if not isinstance(engine, str):
+            raise RpcError(INVALID_PARAMS, "'engine' must be a string")
+        if value is not None and not isinstance(value, str):
+            raise RpcError(INVALID_PARAMS, "'value' must be a string")
+        if changes is not None and not isinstance(changes, dict):
+            raise RpcError(INVALID_PARAMS, "'changes' must be an object")
+        try:
+            return await voice.test(engine, text, language, changes, value)
+        except AdapterError as exc:
+            raise _app_error(exc) from None
+
     return {
         "system.ping": ping,
         "models.config": models_config,
@@ -154,4 +212,8 @@ def build_methods(
         "keys.set": keys_set,
         "keys.test": keys_test,
         "keys.delete": keys_delete,
+        "voice.config": voice_config,
+        "voice.save": voice_save,
+        "voice.speak": voice_speak,
+        "voice.test": voice_test,
     }

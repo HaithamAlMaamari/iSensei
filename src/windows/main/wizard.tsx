@@ -253,6 +253,7 @@ export function SetupWizard({
               {t("wizard.doneOcr")}
             </p>
           )}
+          <p className="muted">{t("wizard.doneVoice")}</p>
           <div className="row">
             <button
               type="button"

@@ -7,6 +7,7 @@
 //! - [`sidecar`]: start the Python sidecar and talk to it over stdio JSON-RPC (WP3)
 //! - [`ask`]: the question-to-pointer loop that ties them together (WP5)
 //! - [`settings`]: API keys, model roles and the first-run checks (WP9)
+//! - [`voice`]: say the shown answer aloud (v0.1.3)
 //!
 //! Rule for every module: iSensei points and explains. It never clicks or types for the user.
 
@@ -16,6 +17,7 @@ pub mod privacy;
 pub mod see;
 pub mod settings;
 pub mod sidecar;
+pub mod voice;
 
 use serde::Serialize;
 
@@ -49,6 +51,7 @@ pub fn run() {
             see::setup(app)?;
             sidecar::setup(app)?;
             ask::setup(app)?;
+            voice::setup(app)?;
             Ok(())
         })
         // Register module commands here (e.g. `see::commands::dump_candidates`).
@@ -77,6 +80,11 @@ pub fn run() {
             settings::commands::open_key_page,
             settings::commands::open_settings,
             settings::commands::quit_app,
+            voice::commands::voice_say,
+            voice::commands::voice_stop,
+            voice::commands::voice_settings,
+            voice::commands::voice_save,
+            voice::commands::voice_test,
         ])
         // Closing the main window hides it; the hotkey and question box keep
         // working, and "Quit" in the main window ends the app.

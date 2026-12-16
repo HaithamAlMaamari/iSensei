@@ -59,6 +59,11 @@ pub fn key_page_url(provider: &str) -> Option<&'static str> {
         "anthropic" => Some("https://platform.claude.com/keys/api-keys"),
         "gemini" => Some("https://aistudio.google.com/apikey"),
         "openai" => Some("https://platform.openai.com/api-keys"),
+        // Voices (optional): Azure creates a Speech resource with its key and region.
+        "azure-speech" => {
+            Some("https://portal.azure.com/#create/Microsoft.CognitiveServicesSpeechServices")
+        }
+        "elevenlabs" => Some("https://elevenlabs.io/app/settings/api-keys"),
         _ => None,
     }
 }
@@ -95,7 +100,13 @@ mod tests {
 
     #[test]
     fn key_pages_are_https_and_known_only() {
-        for p in ["anthropic", "gemini", "openai"] {
+        for p in [
+            "anthropic",
+            "gemini",
+            "openai",
+            "azure-speech",
+            "elevenlabs",
+        ] {
             assert!(key_page_url(p).unwrap().starts_with("https://"));
         }
         assert!(key_page_url("https://example.com").is_none());

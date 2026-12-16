@@ -232,8 +232,9 @@ _WRITES = [
     )
 ]
 # Allowed writers, each reviewed: the keychain (via `keyring`) stores keys, not files.
-# The models config writer (settings screen) holds model names only, never keys or images.
-_ALLOWED: set[str] = {"brain/save.py"}
+# The models and voice settings writers (settings screen) hold names only, never keys,
+# images or audio.
+_ALLOWED: set[str] = {"brain/save.py", "voice/save.py"}
 
 
 def test_sidecar_code_never_writes_files() -> None:

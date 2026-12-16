@@ -34,7 +34,7 @@
     RMDir /r "$INSTDIR\sidecar-runtime"
     RMDir "$INSTDIR"
   ${EndIf}
-  ; "Delete app data" also removes the models file the settings screen wrote and
+  ; "Delete app data" also removes the models and voice files the settings screen wrote and
   ; the API keys in Windows Credential Manager. The sidecar stores keys with the
   ; keyring library: the first under target "iSensei", the rest as "<name>@iSensei".
   ; A plain uninstall (or an upgrade) keeps both, so a reinstall finds them.
@@ -47,5 +47,7 @@
     !insertmacro ISENSEI_DELETE_KEY "gemini@iSensei"
     !insertmacro ISENSEI_DELETE_KEY "openai@iSensei"
     !insertmacro ISENSEI_DELETE_KEY "hcompany@iSensei"
+    !insertmacro ISENSEI_DELETE_KEY "azure-speech@iSensei"
+    !insertmacro ISENSEI_DELETE_KEY "elevenlabs@iSensei"
   ${EndIf}
 !macroend

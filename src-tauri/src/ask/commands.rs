@@ -45,6 +45,7 @@ pub async fn ask_question(app: AppHandle, text: String) -> Result<Outcome, Strin
     let target = state.target();
     let prefetch = state.take_prefetch(target);
     overlay::hide_pointer(&app).ok();
+    crate::voice::stop(&app);
 
     let worker = app.clone();
     let outcome = tauri::async_runtime::spawn_blocking(move || {
@@ -137,6 +138,7 @@ fn watch_pointed_window(app: AppHandle, window: u64) {
             };
             if gone {
                 overlay::hide_pointer(&app).ok();
+                crate::voice::stop(&app);
                 return;
             }
         }
@@ -147,4 +149,5 @@ fn watch_pointed_window(app: AppHandle, window: u64) {
 #[tauri::command]
 pub fn cancel_question(app: AppHandle) {
     app.state::<AskState>().cancel();
+    crate::voice::stop(&app);
 }

@@ -25,7 +25,7 @@ tauri-plugin-global-shortcut = "2"
 base64 = "0.23"
 
 # Windows-only crates (UI Automation, capture, OCR, window flags) go here and are
-# used only inside `see/platform/` and `overlay/platform/`. See docs/architecture.md.
+# used only inside `see/platform/`, `overlay/platform/` and `voice/platform/`. See docs/architecture.md.
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_UI_HiDpi", "Win32_UI_WindowsAndMessaging"] }
 # WP2 see: same `windows` version Tauri already pulls in, so nothing is built twice.
@@ -34,7 +34,10 @@ windows = { version = "0.62", features = [
     "Foundation_Collections",
     "Globalization",
     "Graphics_Imaging",
+    "Media_Core",
     "Media_Ocr",
+    "Media_Playback",
+    "Media_SpeechSynthesis",
     "Storage_Streams",
     "Win32_Foundation",
     "Win32_Graphics_Dwm",

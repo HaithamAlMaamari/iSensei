@@ -32,13 +32,15 @@ import {
   shouldOpenSetup,
 } from "./setup";
 import { SetupWizard, tryAndSaveKey } from "./wizard";
+import type { VoiceInfo } from "./voice";
+import { VoiceSection } from "./voicesection";
 import "./main.css";
 
 initI18n();
 loadFonts();
 
 // Main window (WP9): language, first-run setup and checks, and settings (API
-// keys, models). Shown at start; closing it only hides it. Setup opens on its
+// keys, models, voice). Shown at start; closing it only hides it. Setup opens on its
 // own until it is finished once (and again whenever a required key is missing).
 // The question box opens setup, or the keys or models section, when a key is
 // missing or a model refuses.
@@ -90,26 +92,26 @@ function MainWindow() {
   const [check, setCheck] = useState<SystemCheck | null>(null);
   const [models, setModels] = useState<ModelsInfo | null>(null);
   const [keys, setKeys] = useState<KeysStatus | null>(null);
+  const [voice, setVoice] = useState<VoiceInfo | null>(null);
   const [down, setDown] = useState(false);
   // null until settings load; then whether the setup walk-through is open.
   const [wizard, setWizard] = useState<boolean | null>(null);
 
-  const loadSettings = useCallback(
-    () =>
-      Promise.all([
-        invoke<ModelsInfo>("settings_models"),
-        invoke<KeysStatus>("settings_keys"),
-      ]).then(
-        ([m, k]) => {
-          setModels(m);
-          setKeys(k);
-          setDown(false);
-          setWizard((w) => w ?? shouldOpenSetup(m, k, setupFinishedBefore()));
-        },
-        () => setDown(true),
-      ),
-    [],
-  );
+  const loadSettings = useCallback(() => {
+    invoke<VoiceInfo>("voice_settings").then(setVoice, () => setVoice(null));
+    return Promise.all([
+      invoke<ModelsInfo>("settings_models"),
+      invoke<KeysStatus>("settings_keys"),
+    ]).then(
+      ([m, k]) => {
+        setModels(m);
+        setKeys(k);
+        setDown(false);
+        setWizard((w) => w ?? shouldOpenSetup(m, k, setupFinishedBefore()));
+      },
+      () => setDown(true),
+    );
+  }, []);
 
   const openSetup = useCallback(() => {
     setWizard(true);
@@ -209,6 +211,14 @@ function MainWindow() {
             onSaved={setModels}
           />
         </>
+      )}
+      {voice && (
+        <VoiceSection
+          key={JSON.stringify(voice)}
+          voice={voice}
+          canOpenLanguageSettings={check?.canOpenLanguageSettings ?? false}
+          onSaved={setVoice}
+        />
       )}
 
       <footer className="row muted">
