@@ -314,7 +314,7 @@ in_ar = ["خصائص الصورة"]
 [targets.tx_font]
 where = "Text toolbar"
 types = ["ComboBox"]
-en = ["Font*"]
+en = ["Font family", "Font"]
 ar = ["الخط*"]
 
 [targets.tx_size]
@@ -322,7 +322,6 @@ where = "Text toolbar"
 types = ["ComboBox"]
 en = ["Font size", "Size"]
 ar = ["حجم الخط"]
-in_en = ["Text"]
 
 [targets.tx_bold]
 where = "Text toolbar"
@@ -351,13 +350,13 @@ ar = ["يتوسطه خط"]
 [targets.tx_center]
 where = "Text toolbar"
 types = ["Button", "RadioButton", "CheckBox"]
-en = ["Align centre", "Align center", "Centre", "Center"]
+en = ["Align centre", "Align center", "Centre", "Center", "Centre align", "Center align"]
 ar = ["توسيط"]
 
 [targets.tx_right]
 where = "Text toolbar"
 types = ["Button", "RadioButton", "CheckBox"]
-en = ["Align right"]
+en = ["Align right", "Right align"]
 ar = ["محاذاة لليمين"]
 
 [targets.tx_fill]

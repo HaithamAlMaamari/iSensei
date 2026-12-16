@@ -69,8 +69,8 @@ ar = ["حجم الخط", "Font Size"]
 [targets.w_grow]
 where = "Formatting toolbar"
 types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
-en = ["Increase Font Size", "Increase"]
-ar = ["تكبير حجم الخط", "زيادة حجم الخط", "تكبير الخط", "زِد"]
+en = ["Increase Font Size"]
+ar = ["تكبير حجم الخط", "زيادة حجم الخط", "تكبير الخط"]
 
 [targets.w_font_color]
 where = "Formatting toolbar"
@@ -82,19 +82,19 @@ ar = ["لون الخط"]
 where = "Formatting toolbar"
 types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
 en = ["Character Highlighting Color", "Highlighting Color", "Highlight*"]
-ar = ["لون تمييز الحروف", "لون التمييز", "تمييز*", "تظليل*"]
+ar = ["لون تمييز الحروف", "لون التمييز", "تمييز*", "تظليل*", "لون تمييز المحارف"]
 
 [targets.w_center]
 where = "Formatting toolbar"
 types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
-en = ["Align Center", "Align Center Horizontally", "Center Horizontally", "Align Center", "Centered"]
-ar = ["توسيط", "توسيط أفقي", "محاذاة للوسط", "توسيط أفقيًا", "حاذِ إلى الوسط", "توسيط"]
+en = ["Align Center", "Align Center Horizontally", "Center Horizontally", "Align Center", "Centered", "Center"]
+ar = ["توسيط", "توسيط أفقي", "محاذاة للوسط", "توسيط أفقيًا", "حاذِ إلى الوسط", "توسيط", "وسط"]
 
 [targets.w_justify]
 where = "Formatting toolbar"
 types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
 en = ["Justified", "Justified"]
-ar = ["ضبط", "مضبوط", "محاذاة للجانبين"]
+ar = ["ضبط", "مضبوط", "محاذاة للجانبين", "مساوً"]
 
 [targets.w_bullets]
 where = "Formatting toolbar"
@@ -112,7 +112,7 @@ ar = ["تبديل القائمة المرتبة", "قائمة مرتبة", "تر
 where = "Formatting toolbar"
 types = ["ComboBox", "Edit"]
 en = ["Paragraph Style"]
-ar = ["نمط الفقرة", "طراز الفقرة"]
+ar = ["نمط الفقرة", "طراز الفقرة", "Paragraph style"]
 
 [targets.w_sb_styles]
 where = "Sidebar tab bar"
@@ -171,8 +171,8 @@ ar = ["تدقيق إملائي", "الإملاء", "التدقيق الإملا�
 [targets.w_word_count]
 where = "Status bar"
 types = ["Text", "Button", "Custom", "Edit", "StatusBar"]
-en = ["*words*", "Word and character count*"]
-ar = ["*كلمة*", "عدد الكلمات*"]
+en = ["Selected*", "Word and character count*"]
+ar = ["المحدد*", "المحذد*", "عدد الكلمات*"]
 
 [targets.w_find_replace]
 where = "Standard toolbar"
@@ -189,20 +189,20 @@ ar = ["إدراج تعليق", "تعليق"]
 [targets.w_track_changes]
 where = "Standard toolbar"
 types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
-en = ["Track Changes", "Record*"]
-ar = ["تتبع التغييرات", "تسجيل*"]
+en = ["Track Changes", "Record*", "Change-Tracking Functions"]
+ar = ["تتبع التغييرات", "تسجيل*", "Change-Tracking Functions"]
 
 [targets.w_page_break]
 where = "Standard toolbar"
 types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
 en = ["Insert Page Break", "Page Break"]
-ar = ["إدراج فاصل صفحة", "فاصل صفحة"]
+ar = ["إدراج فاصل صفحة", "فاصل صفحة", "فاصل صفحات"]
 
 [targets.w_footnote]
 where = "Standard toolbar"
 types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
 en = ["Insert Footnote", "Footnote"]
-ar = ["إدراج حاشية سفلية", "حاشية سفلية"]
+ar = ["إدراج حاشية سفلية", "حاشية سفلية", "حاشية"]
 
 [targets.w_hyperlink]
 where = "Standard toolbar"
@@ -239,6 +239,8 @@ where = "Formatting toolbar"
 types = ["Button", "SplitButton", "CheckBox", "RadioButton"]
 en = ["Increase Indent", "Increase"]
 ar = ["زيادة المسافة البادئة", "زيادة الإزاحة", "زِد"]
+section_en = ["Outline Format"]
+section_ar = ["Outline Format"]
 
 [targets.pa_before_text]
 where = "Paragraph, Indent"
@@ -272,45 +274,45 @@ ar = ["تحت الفقرة*", "أسفل الفقرة*"]
 
 [targets.pa_line_spacing]
 where = "Paragraph, Line Spacing"
-types = ["ComboBox", "List"]
+types = ["ComboBox", "List", "Edit"]
 en = ["Line spacing*", "Line Spacing*"]
-ar = ["تباعد الأسطر*"]
+ar = ["تباعد الأسطر*", "Line Spacing Type"]
 
 [targets.pa_tab_alignment]
 where = "Paragraph dialog tabs"
 types = ["TabItem", "ListItem"]
 en = ["Alignment"]
-ar = ["محاذاة", "المحاذاة"]
+ar = ["محاذاة", "المحاذاة", "Alignment"]
 
 [targets.pa_tab_textflow]
 where = "Paragraph dialog tabs"
 types = ["TabItem", "ListItem"]
 en = ["Text Flow"]
-ar = ["انسياب النص", "تدفق النص"]
+ar = ["انسياب النص", "تدفق النص", "Text Flow"]
 
 [targets.pa_tab_tabs]
 where = "Paragraph dialog tabs"
 types = ["TabItem", "ListItem"]
 en = ["Tabs"]
-ar = ["جدولة", "علامات الجدولة"]
+ar = ["جدولة", "علامات الجدولة", "Tabs"]
 
 [targets.pa_tab_dropcaps]
 where = "Paragraph dialog tabs"
 types = ["TabItem", "ListItem"]
 en = ["Drop Caps"]
-ar = ["الأحرف الاستهلالية", "حرف استهلالي*"]
+ar = ["الأحرف الاستهلالية", "حرف استهلالي*", "Drop Caps"]
 
 [targets.pa_tab_borders]
 where = "Paragraph dialog tabs"
 types = ["TabItem", "ListItem"]
-en = ["Borders"]
-ar = ["حدود", "الحدود"]
+en = ["Borders", "Border"]
+ar = ["حدود", "الحدود", "Border"]
 
 [targets.pa_tab_area]
 where = "Paragraph dialog tabs"
 types = ["TabItem", "ListItem"]
 en = ["Area"]
-ar = ["مساحة", "المساحة", "منطقة"]
+ar = ["مساحة", "المساحة", "منطقة", "Area"]
 
 [targets.pa_ok]
 where = "Paragraph dialog"
@@ -326,25 +328,27 @@ ar = ["إعادة تعيين", "صفّر", "استعادة"]
 
 [targets.fe_font_color]
 where = "Font Effects, Font color"
-types = ["Button", "SplitButton", "ComboBox", "MenuButton"]
+types = ["Button", "SplitButton", "ComboBox", "MenuButton", "MenuItem"]
 en = ["Font color*", "Font Color*", "Automatic", "Select Color*"]
 ar = ["لون الخط*", "تلقائي", "اختر لونًا*"]
+in_en = ["Font Color"]
+in_ar = ["لون الخط"]
 
 [targets.fe_underline]
 where = "Font Effects, Text Decoration"
-types = ["ComboBox", "List"]
+types = ["ComboBox", "List", "Edit"]
 en = ["Underlining*"]
-ar = ["تسطير*", "التسطير*"]
+ar = ["تسطير*", "التسطير*", "خط سفلي*"]
 
 [targets.fe_strike]
 where = "Font Effects, Text Decoration"
-types = ["ComboBox", "List"]
+types = ["ComboBox", "List", "Edit"]
 en = ["Strikethrough*"]
 ar = ["يتوسطه خط*", "شطب*"]
 
 [targets.fe_overline]
 where = "Font Effects, Text Decoration"
-types = ["ComboBox", "List"]
+types = ["ComboBox", "List", "Edit"]
 en = ["Overlining*"]
 ar = ["خط علوي*", "خط فوقي*"]
 
@@ -352,25 +356,25 @@ ar = ["خط علوي*", "خط فوقي*"]
 where = "Font Effects, Text Decoration"
 types = ["CheckBox"]
 en = ["Individual words"]
-ar = ["كلمات منفردة", "كل كلمة على حدة"]
+ar = ["كلمات منفردة", "كل كلمة على حدة", "Individual words"]
 
 [targets.fe_case]
 where = "Font Effects, Effects"
-types = ["ComboBox", "List"]
+types = ["ComboBox", "List", "Edit"]
 en = ["Case*"]
-ar = ["حالة الأحرف*", "الحالة*"]
+ar = ["حالة الأحرف*", "الحالة*", "حالة الحروف*"]
 
 [targets.fe_relief]
 where = "Font Effects, Effects"
-types = ["ComboBox", "List"]
+types = ["ComboBox", "List", "Edit"]
 en = ["Relief*"]
-ar = ["بروز*", "نقش*"]
+ar = ["بروز*", "نقش*", "الأخدود*"]
 
 [targets.fe_outline]
 where = "Font Effects, Effects"
 types = ["CheckBox"]
 en = ["Outline"]
-ar = ["مخطط تفصيلي", "حدود", "إطار"]
+ar = ["مخطط تفصيلي", "حدود", "إطار", "محيطي"]
 
 [targets.fe_shadow]
 where = "Font Effects, Effects"
@@ -388,31 +392,31 @@ ar = ["مخفي"]
 where = "Character dialog tabs"
 types = ["TabItem", "ListItem"]
 en = ["Font"]
-ar = ["الخط", "خط"]
+ar = ["الخط", "خط", "Font"]
 
 [targets.fe_tab_position]
 where = "Character dialog tabs"
 types = ["TabItem", "ListItem"]
 en = ["Position"]
-ar = ["الموضع", "موضع"]
+ar = ["الموضع", "موضع", "Position"]
 
 [targets.fe_tab_highlighting]
 where = "Character dialog tabs"
 types = ["TabItem", "ListItem"]
-en = ["Highlighting"]
-ar = ["التمييز", "تمييز", "التظليل"]
+en = ["Highlighting", "Background"]
+ar = ["التمييز", "تمييز", "التظليل", "Background"]
 
 [targets.pg_format]
 where = "Page, Paper Format"
-types = ["ComboBox", "List"]
+types = ["ComboBox", "List", "Edit"]
 en = ["Format*"]
-ar = ["التنسيق*", "تنسيق*", "المقاس*"]
+ar = ["التنسيق*", "تنسيق*", "المقاس*", "النسق*"]
 
 [targets.pg_landscape]
 where = "Page, Paper Format"
 types = ["RadioButton"]
 en = ["Landscape"]
-ar = ["أفقي", "بالعرض"]
+ar = ["أفقي", "بالعرض", "عرضي"]
 
 [targets.pg_left]
 where = "Page, Margins"
@@ -434,7 +438,7 @@ ar = ["أسفل*", "الأسفل*"]
 
 [targets.pg_numbers]
 where = "Page, Layout Settings"
-types = ["ComboBox", "List"]
+types = ["ComboBox", "List", "Edit"]
 en = ["Page numbers*"]
 ar = ["أرقام الصفحات*", "ترقيم الصفحات*"]
 
@@ -442,31 +446,31 @@ ar = ["أرقام الصفحات*", "ترقيم الصفحات*"]
 where = "Page Style dialog tabs"
 types = ["TabItem", "ListItem"]
 en = ["Header"]
-ar = ["الرأس", "رأس الصفحة", "ترويسة"]
+ar = ["الرأس", "رأس الصفحة", "ترويسة", "Header"]
 
 [targets.pg_tab_footer]
 where = "Page Style dialog tabs"
 types = ["TabItem", "ListItem"]
 en = ["Footer"]
-ar = ["التذييل", "تذييل", "تذييل الصفحة"]
+ar = ["التذييل", "تذييل", "تذييل الصفحة", "Footer"]
 
 [targets.pg_tab_columns]
 where = "Page Style dialog tabs"
 types = ["TabItem", "ListItem"]
 en = ["Columns"]
-ar = ["أعمدة", "الأعمدة"]
+ar = ["أعمدة", "الأعمدة", "Columns"]
 
 [targets.pg_tab_area]
 where = "Page Style dialog tabs"
 types = ["TabItem", "ListItem"]
 en = ["Area"]
-ar = ["مساحة", "المساحة", "منطقة"]
+ar = ["مساحة", "المساحة", "منطقة", "Area"]
 
 [targets.pg_tab_borders]
 where = "Page Style dialog tabs"
 types = ["TabItem", "ListItem"]
-en = ["Borders"]
-ar = ["حدود", "الحدود"]
+en = ["Borders", "Border"]
+ar = ["حدود", "الحدود", "Border"]
 
 [targets.it_name]
 where = "Insert Table"
@@ -489,19 +493,19 @@ ar = ["صفوف*", "الصفوف*"]
 [targets.it_heading]
 where = "Insert Table, Options"
 types = ["CheckBox"]
-en = ["Heading"]
-ar = ["ترويسة", "العنوان", "عنوان"]
+en = ["Heading", "Header"]
+ar = ["ترويسة", "العنوان", "عنوان", "Header"]
 
 [targets.it_repeat]
 where = "Insert Table, Options"
 types = ["CheckBox"]
-en = ["Repeat heading rows on new pages", "Repeat heading*"]
-ar = ["تكرار*"]
+en = ["Repeat heading rows on new pages", "Repeat heading*", "Repeat header*"]
+ar = ["تكرار*", "Repeat header*"]
 
 [targets.it_nosplit]
 where = "Insert Table, Options"
 types = ["CheckBox"]
-en = ["Don't split table over pages", "Don't split*"]
+en = ["Don't split table over pages", "Don't split*", "Don’t split*"]
 ar = ["عدم تقسيم*", "لا تقسم*"]
 
 [targets.it_styles]

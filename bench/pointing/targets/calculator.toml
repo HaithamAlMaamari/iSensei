@@ -293,7 +293,7 @@ automation_id = "expButton"
 [targets.sci_square]
 where = "Scientific keypad"
 types = ["Button", "ToggleButton", "CheckBox", "SplitButton"]
-en = ["Square*"]
+en = ["Square"]
 ar = ["مربع*"]
 automation_id = "xpower2Button"
 

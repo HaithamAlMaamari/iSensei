@@ -1,0 +1,12 @@
+app = "writer"
+state = "font_effects"
+ui = "en"
+captured = "2026-12-16"
+process = "soffice.bin"
+title = "Character"
+image_size = [728, 557]
+scale = 1.0
+rtl_layout = false
+candidates = 39
+os = "Windows-11-10.0.26300-SP0"
+app_version = "LibreOffice 26.8.3.1"

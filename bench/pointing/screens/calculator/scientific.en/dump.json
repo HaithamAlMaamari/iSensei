@@ -1,0 +1,1775 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "calculatorapp.exe",
+  "title": "Calculator",
+  "class_name": "ApplicationFrameWindow",
+  "rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "image_size": [
+  1920,
+  1032
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 17 mirrored 4"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 24,
+  "accessibility": 76,
+  "ocr": 1604,
+  "candidates": 0,
+  "total": 1733
+ },
+ "counts": {
+  "accessibility_nodes": 77,
+  "ocr_lines": 17,
+  "candidates": 62,
+  "from_accessibility": 62,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Calculator",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "AppName",
+   "rect": {
+    "left": 48,
+    "top": 8,
+    "right": 103,
+    "bottom": 24
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimise Calculator",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "Minimize",
+   "rect": {
+    "left": 1782,
+    "top": 0,
+    "right": 1828,
+    "bottom": 32
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Restore Calculator",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "Maximize",
+   "rect": {
+    "left": 1828,
+    "top": 0,
+    "right": 1874,
+    "bottom": 32
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close Calculator",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "Close",
+   "rect": {
+    "left": 1874,
+    "top": 0,
+    "right": 1920,
+    "bottom": 32
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Open Navigation",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "TogglePaneButton",
+   "rect": {
+    "left": 4,
+    "top": 38,
+    "right": 44,
+    "bottom": 74
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Scientific Calculator mode",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "Header",
+   "rect": {
+    "left": 48,
+    "top": 41,
+    "right": 131,
+    "bottom": 68
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "TabItem",
+   "name": "There’s no history yet. History",
+   "containers": [
+    "History and Memory lists",
+    "Calculator"
+   ],
+   "automation_id": "HistoryLabel",
+   "rect": {
+    "left": 1600,
+    "top": 29,
+    "right": 1668,
+    "bottom": 77
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "TabItem",
+   "name": "There’s nothing saved in memory. Memory",
+   "containers": [
+    "History and Memory lists",
+    "Calculator"
+   ],
+   "ocr_text": "History Memory",
+   "automation_id": "MemoryLabel",
+   "rect": {
+    "left": 1668,
+    "top": 29,
+    "right": 1744,
+    "bottom": 77
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Display is 1,250",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "CalculatorResults",
+   "rect": {
+    "left": 0,
+    "top": 128,
+    "right": 1600,
+    "bottom": 286
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Angle operators",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "ScientificAngleOperators",
+   "rect": {
+    "left": 4,
+    "top": 287,
+    "right": 162,
+    "bottom": 355
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Degrees toggle",
+   "containers": [
+    "Angle operators",
+    "Calculator"
+   ],
+   "automation_id": "degButton",
+   "rect": {
+    "left": 4,
+    "top": 287,
+    "right": 82,
+    "bottom": 355
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Scientific notation",
+   "containers": [
+    "Angle operators",
+    "Calculator"
+   ],
+   "automation_id": "ftoeButton",
+   "rect": {
+    "left": 84,
+    "top": 287,
+    "right": 162,
+    "bottom": 355
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Memory controls",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "MemoryPanel",
+   "rect": {
+    "left": 4,
+    "top": 357,
+    "right": 402,
+    "bottom": 426
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Clear all memory",
+   "containers": [
+    "Memory controls",
+    "Calculator"
+   ],
+   "automation_id": "ClearMemoryButton",
+   "rect": {
+    "left": 4,
+    "top": 357,
+    "right": 82,
+    "bottom": 426
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Memory recall",
+   "containers": [
+    "Memory controls",
+    "Calculator"
+   ],
+   "ocr_text": "MR",
+   "automation_id": "MemRecall",
+   "rect": {
+    "left": 84,
+    "top": 357,
+    "right": 162,
+    "bottom": 426
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Memory add",
+   "containers": [
+    "Memory controls",
+    "Calculator"
+   ],
+   "automation_id": "MemPlus",
+   "rect": {
+    "left": 164,
+    "top": 357,
+    "right": 242,
+    "bottom": 426
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Memory subtract",
+   "containers": [
+    "Memory controls",
+    "Calculator"
+   ],
+   "automation_id": "MemMinus",
+   "rect": {
+    "left": 244,
+    "top": 357,
+    "right": 322,
+    "bottom": 426
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Memory store",
+   "containers": [
+    "Memory controls",
+    "Calculator"
+   ],
+   "ocr_text": "MS",
+   "automation_id": "memButton",
+   "rect": {
+    "left": 324,
+    "top": 357,
+    "right": 402,
+    "bottom": 426
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "List",
+   "name": "Scientific operator panels",
+   "containers": [
+    "Calculator"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 431,
+    "right": 1600,
+    "bottom": 497
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Trigonometry",
+   "containers": [
+    "Scientific operator panels",
+    "Calculator"
+   ],
+   "automation_id": "trigButton",
+   "rect": {
+    "left": 4,
+    "top": 434,
+    "right": 161,
+    "bottom": 496
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Functions",
+   "nearby_text": [
+    "Function"
+   ],
+   "containers": [
+    "Scientific operator panels",
+    "Calculator"
+   ],
+   "ocr_text": "f Function v",
+   "automation_id": "funcButton",
+   "rect": {
+    "left": 163,
+    "top": 434,
+    "right": 287,
+    "bottom": 496
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Inverse function",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "shiftButton",
+   "rect": {
+    "left": 4,
+    "top": 498,
+    "right": 321,
+    "bottom": 572
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Pi",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "piButton",
+   "rect": {
+    "left": 323,
+    "top": 498,
+    "right": 640,
+    "bottom": 572
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Euler's number",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "eulerButton",
+   "rect": {
+    "left": 642,
+    "top": 498,
+    "right": 959,
+    "bottom": 572
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Display controls",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "DisplayControls",
+   "rect": {
+    "left": 961,
+    "top": 498,
+    "right": 1596,
+    "bottom": 572
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Clear entry",
+   "containers": [
+    "Display controls",
+    "Calculator"
+   ],
+   "ocr_text": "CE",
+   "automation_id": "clearEntryButton",
+   "rect": {
+    "left": 961,
+    "top": 498,
+    "right": 1278,
+    "bottom": 572
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Backspace",
+   "containers": [
+    "Display controls",
+    "Calculator"
+   ],
+   "automation_id": "backSpaceButton",
+   "rect": {
+    "left": 1280,
+    "top": 498,
+    "right": 1596,
+    "bottom": 572
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "History and Memory lists",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "DockPanel",
+   "rect": {
+    "left": 1600,
+    "top": 29,
+    "right": 1920,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "There’s no history yet.",
+   "containers": [
+    "History and Memory lists",
+    "Calculator"
+   ],
+   "automation_id": "HistoryEmpty",
+   "rect": {
+    "left": 1612,
+    "top": 95,
+    "right": 1896,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Square",
+   "containers": [
+    "Scientific functions",
+    "Calculator"
+   ],
+   "automation_id": "xpower2Button",
+   "rect": {
+    "left": 4,
+    "top": 574,
+    "right": 321,
+    "bottom": 648
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 31,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Reciprocal",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "invertButton",
+   "rect": {
+    "left": 323,
+    "top": 574,
+    "right": 640,
+    "bottom": 648
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 32,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Absolute value",
+   "containers": [
+    "Calculator"
+   ],
+   "ocr_text": "IXI",
+   "automation_id": "absButton",
+   "rect": {
+    "left": 642,
+    "top": 574,
+    "right": 959,
+    "bottom": 648
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 33,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Exponential",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "expButton",
+   "rect": {
+    "left": 961,
+    "top": 574,
+    "right": 1278,
+    "bottom": 648
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 34,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Modulo",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "modButton",
+   "rect": {
+    "left": 1280,
+    "top": 574,
+    "right": 1596,
+    "bottom": 648
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 35,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Square root",
+   "containers": [
+    "Scientific functions",
+    "Calculator"
+   ],
+   "automation_id": "squareRootButton",
+   "rect": {
+    "left": 4,
+    "top": 650,
+    "right": 321,
+    "bottom": 724
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 36,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Left parenthesis",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "openParenthesisButton",
+   "rect": {
+    "left": 323,
+    "top": 650,
+    "right": 640,
+    "bottom": 724
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 37,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Right parenthesis",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "closeParenthesisButton",
+   "rect": {
+    "left": 642,
+    "top": 650,
+    "right": 959,
+    "bottom": 724
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 38,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Factorial",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "factorialButton",
+   "rect": {
+    "left": 961,
+    "top": 650,
+    "right": 1278,
+    "bottom": 724
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 39,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Divide by",
+   "containers": [
+    "Standard operators",
+    "Calculator"
+   ],
+   "automation_id": "divideButton",
+   "rect": {
+    "left": 1280,
+    "top": 650,
+    "right": 1596,
+    "bottom": 724
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 40,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "'X' to the exponent",
+   "containers": [
+    "Scientific functions",
+    "Calculator"
+   ],
+   "automation_id": "powerButton",
+   "rect": {
+    "left": 4,
+    "top": 726,
+    "right": 321,
+    "bottom": 800
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 41,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Seven",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "automation_id": "num7Button",
+   "rect": {
+    "left": 323,
+    "top": 726,
+    "right": 640,
+    "bottom": 800
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 42,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Eight",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "automation_id": "num8Button",
+   "rect": {
+    "left": 642,
+    "top": 726,
+    "right": 959,
+    "bottom": 800
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 43,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Nine",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "automation_id": "num9Button",
+   "rect": {
+    "left": 961,
+    "top": 726,
+    "right": 1278,
+    "bottom": 800
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 44,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Multiply by",
+   "containers": [
+    "Standard operators",
+    "Calculator"
+   ],
+   "automation_id": "multiplyButton",
+   "rect": {
+    "left": 1280,
+    "top": 726,
+    "right": 1596,
+    "bottom": 800
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 45,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Scientific functions",
+   "containers": [
+    "Calculator"
+   ],
+   "rect": {
+    "left": 4,
+    "top": 574,
+    "right": 321,
+    "bottom": 1028
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 46,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Ten to the exponent",
+   "containers": [
+    "Scientific functions",
+    "Calculator"
+   ],
+   "ocr_text": "IOX",
+   "automation_id": "powerOf10Button",
+   "rect": {
+    "left": 4,
+    "top": 802,
+    "right": 321,
+    "bottom": 876
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 47,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Four",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "automation_id": "num4Button",
+   "rect": {
+    "left": 323,
+    "top": 802,
+    "right": 640,
+    "bottom": 876
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 48,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Five",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "automation_id": "num5Button",
+   "rect": {
+    "left": 642,
+    "top": 802,
+    "right": 959,
+    "bottom": 876
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 49,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Six",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "automation_id": "num6Button",
+   "rect": {
+    "left": 961,
+    "top": 802,
+    "right": 1278,
+    "bottom": 876
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 50,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Standard operators",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "StandardOperators",
+   "rect": {
+    "left": 1280,
+    "top": 650,
+    "right": 1596,
+    "bottom": 1028
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 51,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minus",
+   "containers": [
+    "Standard operators",
+    "Calculator"
+   ],
+   "automation_id": "minusButton",
+   "rect": {
+    "left": 1280,
+    "top": 802,
+    "right": 1596,
+    "bottom": 876
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 52,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Number pad",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "NumberPad",
+   "rect": {
+    "left": 323,
+    "top": 726,
+    "right": 1278,
+    "bottom": 1028
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 53,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Log",
+   "containers": [
+    "Scientific functions",
+    "Calculator"
+   ],
+   "automation_id": "logBase10Button",
+   "rect": {
+    "left": 4,
+    "top": 878,
+    "right": 321,
+    "bottom": 952
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 54,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "One",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "automation_id": "num1Button",
+   "rect": {
+    "left": 323,
+    "top": 878,
+    "right": 640,
+    "bottom": 952
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 55,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Two",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "automation_id": "num2Button",
+   "rect": {
+    "left": 642,
+    "top": 878,
+    "right": 959,
+    "bottom": 952
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 56,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Three",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "automation_id": "num3Button",
+   "rect": {
+    "left": 961,
+    "top": 878,
+    "right": 1278,
+    "bottom": 952
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 57,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Plus",
+   "containers": [
+    "Standard operators",
+    "Calculator"
+   ],
+   "automation_id": "plusButton",
+   "rect": {
+    "left": 1280,
+    "top": 878,
+    "right": 1596,
+    "bottom": 952
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 58,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Natural log",
+   "containers": [
+    "Scientific functions",
+    "Calculator"
+   ],
+   "ocr_text": "In",
+   "automation_id": "logBaseEButton",
+   "rect": {
+    "left": 4,
+    "top": 954,
+    "right": 321,
+    "bottom": 1028
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 59,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Positive negative",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "negateButton",
+   "rect": {
+    "left": 323,
+    "top": 954,
+    "right": 640,
+    "bottom": 1028
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 60,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Zero",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "automation_id": "num0Button",
+   "rect": {
+    "left": 642,
+    "top": 954,
+    "right": 959,
+    "bottom": 1028
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 61,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Decimal separator",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "automation_id": "decimalSeparatorButton",
+   "rect": {
+    "left": 961,
+    "top": 954,
+    "right": 1278,
+    "bottom": 1028
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 62,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Equals",
+   "containers": [
+    "Standard operators",
+    "Calculator"
+   ],
+   "automation_id": "equalButton",
+   "rect": {
+    "left": 1280,
+    "top": 954,
+    "right": 1596,
+    "bottom": 1028
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "F Calculator",
+   "rect": {
+    "left": 21,
+    "top": 9,
+    "right": 103,
+    "bottom": 23
+   },
+   "words": [
+    {
+     "text": "F",
+     "rect": {
+      "left": 21,
+      "top": 9,
+      "right": 31,
+      "bottom": 23
+     }
+    },
+    {
+     "text": "Calculator",
+     "rect": {
+      "left": 48,
+      "top": 12,
+      "right": 103,
+      "bottom": 22
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Scientific",
+   "rect": {
+    "left": 48,
+    "top": 48,
+    "right": 130,
+    "bottom": 64
+   },
+   "words": [
+    {
+     "text": "Scientific",
+     "rect": {
+      "left": 48,
+      "top": 48,
+      "right": 130,
+      "bottom": 64
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "History Memory",
+   "rect": {
+    "left": 1613,
+    "top": 48,
+    "right": 1732,
+    "bottom": 63
+   },
+   "words": [
+    {
+     "text": "History",
+     "rect": {
+      "left": 1613,
+      "top": 48,
+      "right": 1656,
+      "bottom": 63
+     }
+    },
+    {
+     "text": "Memory",
+     "rect": {
+      "left": 1681,
+      "top": 49,
+      "right": 1732,
+      "bottom": 63
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "There's no history yet.",
+   "rect": {
+    "left": 1612,
+    "top": 99,
+    "right": 1747,
+    "bottom": 114
+   },
+   "words": [
+    {
+     "text": "There's",
+     "rect": {
+      "left": 1612,
+      "top": 100,
+      "right": 1656,
+      "bottom": 111
+     }
+    },
+    {
+     "text": "no",
+     "rect": {
+      "left": 1661,
+      "top": 103,
+      "right": 1676,
+      "bottom": 111
+     }
+    },
+    {
+     "text": "history",
+     "rect": {
+      "left": 1681,
+      "top": 99,
+      "right": 1722,
+      "bottom": 114
+     }
+    },
+    {
+     "text": "yet.",
+     "rect": {
+      "left": 1726,
+      "top": 101,
+      "right": 1747,
+      "bottom": 114
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "1,250",
+   "rect": {
+    "left": 1423,
+    "top": 154,
+    "right": 1585,
+    "bottom": 216
+   },
+   "words": [
+    {
+     "text": "1,250",
+     "rect": {
+      "left": 1423,
+      "top": 154,
+      "right": 1585,
+      "bottom": 216
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "DEG",
+   "rect": {
+    "left": 32,
+    "top": 318,
+    "right": 56,
+    "bottom": 328
+   },
+   "words": [
+    {
+     "text": "DEG",
+     "rect": {
+      "left": 32,
+      "top": 318,
+      "right": 56,
+      "bottom": 328
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "MR",
+   "rect": {
+    "left": 114,
+    "top": 387,
+    "right": 132,
+    "bottom": 396
+   },
+   "words": [
+    {
+     "text": "MR",
+     "rect": {
+      "left": 114,
+      "top": 387,
+      "right": 132,
+      "bottom": 396
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "MS",
+   "rect": {
+    "left": 354,
+    "top": 387,
+    "right": 372,
+    "bottom": 397
+   },
+   "words": [
+    {
+     "text": "MS",
+     "rect": {
+      "left": 354,
+      "top": 387,
+      "right": 372,
+      "bottom": 397
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "f Function v",
+   "rect": {
+    "left": 174,
+    "top": 456,
+    "right": 279,
+    "bottom": 477
+   },
+   "words": [
+    {
+     "text": "f",
+     "rect": {
+      "left": 174,
+      "top": 456,
+      "right": 189,
+      "bottom": 477
+     }
+    },
+    {
+     "text": "Function",
+     "rect": {
+      "left": 200,
+      "top": 460,
+      "right": 260,
+      "bottom": 473
+     }
+    },
+    {
+     "text": "v",
+     "rect": {
+      "left": 270,
+      "top": 465,
+      "right": 279,
+      "bottom": 470
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Trigonometry",
+   "rect": {
+    "left": 40,
+    "top": 460,
+    "right": 135,
+    "bottom": 477
+   },
+   "words": [
+    {
+     "text": "Trigonometry",
+     "rect": {
+      "left": 40,
+      "top": 460,
+      "right": 135,
+      "bottom": 477
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "CE",
+   "rect": {
+    "left": 1109,
+    "top": 530,
+    "right": 1131,
+    "bottom": 545
+   },
+   "words": [
+    {
+     "text": "CE",
+     "rect": {
+      "left": 1109,
+      "top": 530,
+      "right": 1131,
+      "bottom": 545
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "IXI",
+   "rect": {
+    "left": 791,
+    "top": 602,
+    "right": 812,
+    "bottom": 621
+   },
+   "words": [
+    {
+     "text": "IXI",
+     "rect": {
+      "left": 791,
+      "top": 602,
+      "right": 812,
+      "bottom": 621
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "mod",
+   "rect": {
+    "left": 1419,
+    "top": 605,
+    "right": 1458,
+    "bottom": 621
+   },
+   "words": [
+    {
+     "text": "mod",
+     "rect": {
+      "left": 1419,
+      "top": 605,
+      "right": 1458,
+      "bottom": 621
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "exp",
+   "rect": {
+    "left": 1105,
+    "top": 610,
+    "right": 1135,
+    "bottom": 626
+   },
+   "words": [
+    {
+     "text": "exp",
+     "rect": {
+      "left": 1105,
+      "top": 610,
+      "right": 1135,
+      "bottom": 626
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "IOX",
+   "rect": {
+    "left": 150,
+    "top": 831,
+    "right": 175,
+    "bottom": 847
+   },
+   "words": [
+    {
+     "text": "IOX",
+     "rect": {
+      "left": 150,
+      "top": 831,
+      "right": 175,
+      "bottom": 847
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "log",
+   "rect": {
+    "left": 149,
+    "top": 909,
+    "right": 176,
+    "bottom": 930
+   },
+   "words": [
+    {
+     "text": "log",
+     "rect": {
+      "left": 149,
+      "top": 909,
+      "right": 176,
+      "bottom": 930
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "In",
+   "rect": {
+    "left": 155,
+    "top": 985,
+    "right": 170,
+    "bottom": 1001
+   },
+   "words": [
+    {
+     "text": "In",
+     "rect": {
+      "left": 155,
+      "top": 985,
+      "right": 170,
+      "bottom": 1001
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}
