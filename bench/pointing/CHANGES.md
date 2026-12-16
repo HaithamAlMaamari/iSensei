@@ -7,8 +7,8 @@ key as it is now, so older results can be re-scored with `isensei-bench report`.
 ## 2026-12-16: review of the first run on Paint, Calculator, Settings and Writer
 
 First run: 309 questions per language. 26 wrong points. Each was checked against
-its screen. 20 were errors in the key, 2 came from questions that can be read two
-ways, and 4 are real wrong points that stay wrong.
+its screen. 21 were errors in the key, 2 came from Arabic questions that can be
+read two ways, and 3 are real wrong points that stay wrong.
 
 ### Key changes
 
