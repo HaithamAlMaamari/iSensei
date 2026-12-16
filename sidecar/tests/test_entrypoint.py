@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -59,3 +60,8 @@ def test_stdio_session(tmp_path: Path) -> None:
     assert replies[4]["error"]["code"] == -32601
     # stdout is protocol only; logs go to stderr.
     assert b"ready (stdio)" in proc.stderr
+
+
+def test_version_matches_pyproject() -> None:
+    pyproject = Path(__file__).resolve().parents[1] / "pyproject.toml"
+    assert tomllib.loads(pyproject.read_text(encoding="utf-8"))["project"]["version"] == __version__
