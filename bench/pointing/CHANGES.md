@@ -6,18 +6,19 @@ key as it is now, so older results can be re-scored with `isensei-bench report`.
 
 ## 2026-12-16: Calc result under the current rules
 
-The Calc run of 2026-12-11 (`calc-{en,ar}-full2`) replayed through the current
-decision rules, no new model calls. 4 answers changed, all from a point to "not
-sure": `calc.sort.en.008` was pointed on the picker alone when the checker was
-unavailable (now refused, PR 43), and `calc.fc_alignment.ar.005` and `.007` pick
-Horizontal or Indent, whose boxes the Arabic Alignment tab reports on top of each
-other (now refused, PR 44). `calc.main.en.064` stays refused. Scored with the current
-key (209 questions per language; 4 reworded ones left out):
+The Calc runs of 2026-12-11 replayed through the current decision rules, no new
+model calls: `calc-{en,ar}-full2` (209 questions per language) and the later run of
+the 4 Delete Sheet questions per language, whose screens were added after full2. 3
+answers changed, all from a point to "not sure": `calc.sort.en.008` was pointed on
+the picker alone when the checker was unavailable (PR 43), and
+`calc.fc_alignment.ar.005` and `.007` pick Horizontal or Indent, whose boxes the
+Arabic Alignment tab reports on top of each other (PR 44). The Delete Sheet answers
+did not change. Scored with the current key:
 
-| Questions in | Right       | Wrong    | Not sure |
-| ------------ | ----------- | -------- | -------: |
-| English      | 96.2% (201) | 0        |     3.8% |
-| Arabic       | 93.3% (195) | 0.5% (1) |     6.2% |
+| Questions in | Cases | Right       | Wrong    | Not sure |
+| ------------ | ----: | ----------- | -------- | -------: |
+| English      |   213 | 96.2% (205) | 0        |     3.8% |
+| Arabic       |   213 | 93.0% (198) | 0.5% (1) |     6.6% |
 
 ## 2026-12-16: result on Paint, Calculator, Settings and Writer
 
