@@ -98,6 +98,11 @@ uv run python -m isensei_sidecar keys status
 | `models.save`   | `{"roles": {role: {"provider"?, "model"?, "effort"?}}, "local_only"?}` | writes the models file, then returns the new config |
 | `models.ask`    | `{"roles": [...], "request": {...}}` | `{"results": {role: {"ok": true, "result"}   \| {"ok": false, "error": {"code", "message"}}}}` |
 | `point.ask`     | `{"question", "snapshot", "language"?, "settings"?}` | the pointing decision (see below) |
+| `lessons.list`  | `{"process"?}`                       | `{"lessons", "errors", "folder"}`            |
+| `lessons.record.start` | `{"title", "language", "app": {"name", "process"}, "ui_language"?, "candidates"?}` | `{"recording": true}` |
+| `lessons.record.step` | `{"action", "target"?, "keys"?, "image"?, "window_rect"?, "target_rect"?, "hide"?}` | `{"steps"}` |
+| `lessons.record.finish` | `{"draft"?}`                     | `{"id", "folder", "steps", "drafted"}`       |
+| `lessons.record.cancel` | none                             | `{"recording": false}`                       |
 | `keys.status`   | none                                 | `{key_name: bool}`                           |
 | `keys.set`      | `{"name", "value"}`                  | `{}` (value never echoed or logged)          |
 | `keys.delete`   | `{"name"}`                           | `{}`                                         |
@@ -112,9 +117,10 @@ billing), `timeout`, `unavailable`, `refused`, `bad_response`.
 
 `models.save` is how the settings screen changes roles. It writes the file named
 by `ISENSEI_MODELS_CONFIG`, or else `%APPDATA%\iSensei\models.toml`, keeping
-every other setting, and refuses anything `models.toml` would refuse. It is the
-only place the sidecar writes a file (`brain/save.py`; a test holds every other
-module to no writes).
+every other setting, and refuses anything `models.toml` would refuse. Apart from a
+lesson the person chooses to record (`lessons/record.py`, see `docs/lessons.md`),
+it is the only place the sidecar writes a file (`brain/save.py`; a test holds every
+other module to no writes).
 
 ## Packaged build
 
@@ -171,8 +177,16 @@ mark), `explanation` (the model's words, only if in the question's language, els
 empty so the UI uses its own wording), `risk` (`{risky, kinds}` from the models and
 from delete/send/pay words in the question and target name, English and Arabic),
 `alternatives` (boxes the models picked when not sure), `less_sure`, `best_guess`
-(always true in v0.1: no lessons or docs yet), `reason`, `rounds` (each role's
-pick per round, for the test bench), `latency_ms`, `usage`.
+(false when the answer came from a recorded lesson), `source` (`lesson` or `model`),
+`lesson` (`{id, title, step, steps}` when from a lesson, else null), `reason`,
+`rounds` (each role's pick per round, for the test bench), `latency_ms`, `usage`.
+
+A recorded lesson for the app in front answers first (`docs/lessons.md`). Send the
+app's process name as `snapshot.window.process`. Its reasons: `lesson_exact` (the
+recorded control was found exactly, no pointing round), `lesson_` + any pointing
+reason when the models found it, `lesson_not_on_screen`, `lesson_say` (a shortcut
+step). The explanation is the lesson's own words. A `lesson` round comes first in
+`rounds`.
 
 `reason` codes for the UI's wording: `agreed`, `agreed_same_control`, `agreed_after_runoff`, `both_none`,
 `disagree`, `checker_failed`, `single_confirmed`, `single_none` /

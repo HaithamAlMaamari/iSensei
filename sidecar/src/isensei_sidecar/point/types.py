@@ -116,6 +116,7 @@ class Snapshot:
     image: Bitmap | None
     rtl_layout: bool = False
     controls: tuple[Control, ...] = ()
+    process: str = ""  # the app's process name, e.g. "soffice.bin" (picks its lessons)
 
     def to_image(self, r: Rect) -> Rect:
         """Screen rect -> image pixels."""
@@ -162,6 +163,7 @@ class Snapshot:
             image=image,
             rtl_layout=window.get("rtl_layout") is True,
             controls=controls,
+            process=_str(window, "process")[:260],
         )
 
 
@@ -212,6 +214,9 @@ class PointRequest:
     snapshot: Snapshot
     language: Language | None = None  # None: detect from the question
     settings: PointSettings = field(default_factory=PointSettings)
+    # A recorded lesson's small picture of the control being looked for. Set only when
+    # a lesson step asks the models to find its control; never read from JSON.
+    reference: Bitmap | None = None
 
     @classmethod
     def from_json(cls, obj: Any) -> PointRequest:
@@ -278,7 +283,7 @@ class Pick:
 
 @dataclass(frozen=True)
 class Round:
-    kind: Literal["full", "zoom", "runoff", "ground", "verify"]
+    kind: Literal["lesson", "full", "zoom", "runoff", "ground", "verify"]
     picks: tuple[Pick, ...]
     candidate_ids: tuple[int, ...] = ()
     point: tuple[int, int] | None = None  # grounder only, screen pixels
@@ -316,6 +321,19 @@ class Target:
 
 
 @dataclass(frozen=True)
+class LessonStep:
+    """Which recorded lesson an answer came from, and which of its steps."""
+
+    id: str
+    title: str  # in the question's language
+    step: int  # 1-based
+    steps: int
+
+    def to_json(self) -> dict[str, Any]:
+        return {"id": self.id, "title": self.title, "step": self.step, "steps": self.steps}
+
+
+@dataclass(frozen=True)
 class Decision:
     action: Action
     language: Language
@@ -325,8 +343,10 @@ class Decision:
     risk: tuple[RiskKind, ...] = ()
     alternatives: tuple[dict[str, Any], ...] = ()
     less_sure: bool = False  # raw-vision fallback was used
-    best_guess: bool = True  # v0.1 has no lessons or docs: model knowledge only
+    best_guess: bool = True  # model knowledge only (no lesson or docs behind it)
     rounds: tuple[Round, ...] = ()
+    source: Literal["model", "lesson"] = "model"
+    lesson: LessonStep | None = None
 
     def to_json(self) -> dict[str, Any]:
         picks = [p for r in self.rounds for p in r.picks]
@@ -340,6 +360,8 @@ class Decision:
             "alternatives": list(self.alternatives),
             "less_sure": self.less_sure,
             "best_guess": self.best_guess,
+            "source": self.source,
+            "lesson": self.lesson.to_json() if self.lesson else None,
             "rounds": [r.to_json() for r in self.rounds],
             # Roles in one round run at once, so a round takes as long as its slowest role.
             "latency_ms": sum(max((p.latency_ms for p in r.picks), default=0) for r in self.rounds),
