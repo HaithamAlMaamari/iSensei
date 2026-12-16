@@ -61,6 +61,28 @@ def _hit(text: str, needles: list[str]) -> bool:
     return bool(_EMAIL.search(text)) or any(n.casefold() in low for n in needles if n)
 
 
+def _strings(value: Any) -> list[str]:
+    """Every string inside a candidate field (names, nearby text, OCR text, containers)."""
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, dict):
+        return [s for v in value.values() for s in _strings(v)]
+    if isinstance(value, list):
+        return [s for v in value for s in _strings(v)]
+    return []
+
+
+def _blank(value: Any) -> Any:
+    """Replace every non-empty string inside a field, keep numbers and flags."""
+    if isinstance(value, str):
+        return HIDDEN if value else ""
+    if isinstance(value, dict):
+        return {k: _blank(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_blank(v) for v in value]
+    return value
+
+
 def redact(
     dump: dict[str, Any], png: bytes, texts: list[str], marks: list[int]
 ) -> tuple[dict[str, Any], bytes, int]:
@@ -73,11 +95,11 @@ def redact(
     dump = json.loads(json.dumps(dump))
     boxes: list[dict[str, Any]] = []
     for c in dump.get("candidates") or []:
-        texts_here = [str(c.get("name") or "")] + [str(x) for x in c.get("containers") or []]
-        if int(c.get("id", -1)) in marks or any(_hit(t, texts) for t in texts_here):
-            c["name"] = HIDDEN if c.get("name") else ""
-            boxes_in = c.get("containers") or []
-            c["containers"] = [HIDDEN if _hit(str(x), texts) else x for x in boxes_in]
+        hit = int(c.get("id", -1)) in marks or any(_hit(t, texts) for t in _strings(c))
+        if hit:
+            for key, value in list(c.items()):
+                if key not in ("id", "rect", "control_type", "source", "script"):
+                    c[key] = _blank(value)
             c["masked"] = True
             if c.get("rect"):
                 boxes.append(c["rect"])
