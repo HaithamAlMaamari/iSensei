@@ -29,10 +29,10 @@ read two ways, and 3 are real wrong points that stay wrong.
 
 ### Reworded (old results left out)
 
-| Item                         | Now                                | Why                                                      |
-| ---------------------------- | ---------------------------------- | -------------------------------------------------------- |
+| Item                         | Now                               | Why                                                     |
+| ---------------------------- | --------------------------------- | ------------------------------------------------------- |
 | `paint.main.ar.021`          | قرّب على الصورة عشان أشوف التفاصيل | "كبّر عرض اللوحة" also reads as "make the canvas wider". |
-| `writer.font_effects.ar.013` | حط لون تمييز ورا الكتابة           | "ظلّل" also reads as "give it a shadow".                 |
+| `writer.font_effects.ar.013` | حط لون تمييز ورا الكتابة          | "ظلّل" also reads as "give it a shadow".                 |
 
 ### Still wrong (not changed)
 
@@ -77,7 +77,7 @@ captures from PR 23 for the same kinds of error.
 | `fcb_presets`                          | Split into `fcb_box` (Outer Border presets) and `fcb_no_borders` (No Borders, Remove border) | One target accepted both "box around" and "no borders", so pointing at No Borders for "put a box around" scored right.     |
 | `fcb_color`                            | The line colour picker (shows "Black" / "أسود") inside Line                                  | The picker is named after the current colour; the old names matched only its label.                                        |
 | `sb_close`                             | Dropped bare "Close" / "إغلاق" / "أغلق"                                                      | They matched the window's own close button, which closes Calc, not the sidebar deck.                                       |
-| `sbp_grow`, `sbp_shrink`               | Increase / Decrease (زِد / قلل) in the Character panel only                                  | 26.8 names them just Increase / Decrease; the Alignment panel has another pair for indent.                                 |
+| `sbp_grow`, `sbp_shrink`               | Increase / Decrease (زِد / قلل) in the Character panel only                                   | 26.8 names them just Increase / Decrease; the Alignment panel has another pair for indent.                                 |
 | `sbp_more_number`                      | More Options in the Number Format panel only                                                 | Every panel has a More Options button; only this one opens number formats. The panel header itself does not open anything. |
 | `sbp_cell_border`                      | Arabic UI also accepts "Borders"                                                             | The sidebar border button is untranslated in the Arabic UI.                                                                |
 | `name_box`                             | The unnamed box in the Formula Tool Bar                                                      | 26.8 gives the Name Box no accessible name.                                                                                |
@@ -115,14 +115,14 @@ answers. Rather than accept both, these questions were reworded so each has one
 right answer. Ids stay; results recorded with the old wording are scored with the
 key they were recorded with.
 
-| Item                     | Old question                                    | New question                                                                 | Why                                   |
-| ------------------------ | ----------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------- |
-| `calc.main.ar.034`       | كيف أفتح جدول بيانات ثاني؟                      | كيف أفتح ملف جدول بيانات محفوظ عندي من قبل؟                                  | Open an existing file, or create one  |
-| `calc.main.en.034`       | How do I open another spreadsheet?              | How do I open a spreadsheet I saved earlier?                                 | Same ambiguity in English             |
-| `calc.main.ar.007`       | الكتابة صغيرة جدًا، كيف أكبّرها؟                | حجم الخط في هذه الخلايا صغير، كيف أكبّره؟                                    | Font size, or zoom the view           |
-| `calc.main.en.007`       | The text is too small, how do I make it bigger? | The font in these cells is too small, how do I make it bigger?               | Same                                  |
-| `calc.main.ar.070`       | كبّر العرض، كل شي صغير                          | كبّر الزوم، كل شي يبان صغير على الشاشة                                       | العرض also means width (column width) |
-| `paint.main.{en,ar}.012` | Make the image smaller / صغّر الصورة            | Make the picture itself smaller, not just the view / صغّر أبعاد الصورة نفسها | Resize the image, or zoom out         |
+| Item                     | Old question                                    | New question                                                                | Why                                   |
+| ------------------------ | ----------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------- |
+| `calc.main.ar.034`       | كيف أفتح جدول بيانات ثاني؟                      | كيف أفتح ملف جدول بيانات محفوظ عندي من قبل؟                                 | Open an existing file, or create one  |
+| `calc.main.en.034`       | How do I open another spreadsheet?              | How do I open a spreadsheet I saved earlier?                                | Same ambiguity in English             |
+| `calc.main.ar.007`       | الكتابة صغيرة جدًا، كيف أكبّرها؟                  | حجم الخط في هذه الخلايا صغير، كيف أكبّره؟                                    | Font size, or zoom the view           |
+| `calc.main.en.007`       | The text is too small, how do I make it bigger? | The font in these cells is too small, how do I make it bigger?              | Same                                  |
+| `calc.main.ar.070`       | كبّر العرض، كل شي صغير                           | كبّر الزوم، كل شي يبان صغير على الشاشة                                       | العرض also means width (column width) |
+| `paint.main.{en,ar}.012` | Make the image smaller / صغّر الصورة             | Make the picture itself smaller, not just the view / صغّر أبعاد الصورة نفسها | Resize the image, or zoom out         |
 
 Checked all other Arabic questions for the same kind of double reading (open vs
 new, view vs content, width vs view); none found.
