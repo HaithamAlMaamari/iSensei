@@ -24,6 +24,7 @@ Easier to set up.
 
 ### Fixed
 
+- iSensei no longer points when only one model checked the answer (the Checker failed, has no key or is out of credit). It says it isn't sure and offers setup instead.
 - A wrong Google Gemini key now says the key wasn't accepted, instead of asking to check the model name.
 - The pointer hides as soon as the window it points into is minimised or closed.
 
