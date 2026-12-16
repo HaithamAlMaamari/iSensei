@@ -13,6 +13,7 @@ Easier to set up.
 - Keys saved under API keys are tested straight away.
 - Checks on a pasted key before it is saved: empty, spaces inside, too short, or a key from another company pasted in the wrong box.
 - This changelog.
+- Code signing policy for signing Windows releases through SignPath Foundation (applied for; releases stay unsigned until accepted).
 
 ### Changed
 
