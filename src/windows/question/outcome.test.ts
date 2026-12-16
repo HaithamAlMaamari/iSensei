@@ -122,6 +122,23 @@ describe("question box states", () => {
     expect(settings({ kind: "not_sure", reason: "disagree" })).toBeUndefined();
   });
 
+  it("a checker that failed means not sure, with a way to fix it", () => {
+    const v = describeOutcome(
+      outcome({ kind: "not_sure", reason: "checker_failed" }),
+      "en",
+    );
+    expect(keys(v?.lines)).toEqual(["answer.notSure", "answer.checkerDown"]);
+    expect(v?.settings).toBe("setup");
+    const noKey = describeOutcome(
+      outcome({ kind: "not_sure", reason: "checker_failed", keyMissing: true }),
+      "en",
+    );
+    expect(keys(noKey?.lines)).toEqual([
+      "answer.notSure",
+      "answer.keyMissingNote",
+    ]);
+  });
+
   it("windows it cannot or may not read", () => {
     const see = (reason: string) =>
       keys(
