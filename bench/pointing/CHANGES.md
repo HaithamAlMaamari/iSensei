@@ -12,27 +12,27 @@ read two ways, and 3 are real wrong points that stay wrong.
 
 ### Key changes
 
-| Item | Change | Why |
-| --- | --- | --- |
-| `paint.main.{en,ar}.015` save | Also `save_btn` (Save, title bar) | Paint now has a Save button next to the menus. One step, same result. |
-| `calculator.main.{en,ar}.010` 15 percent | Also `multiply`; kind `first_step` | In Calculator, 15% of a number is "× 15 %": Multiply by is the first press. |
-| `calculator.scientific.{en,ar}.015` 3 × 10^8 | Also `three`; kind `first_step` | The question asks to type the number; 3 comes before Exp. |
-| `settings.language.{en,ar}.004`, `.010` date format, week start | Also `lang_format_more` (the row's Show more settings) | That arrow opens Change formats, where both are set. |
-| `settings.language.{en,ar}.001` Windows in Arabic | Also `lang_add`; kind `first_step` | Arabic is not installed on this PC, so the display language list cannot offer it yet. |
-| `settings.colors.{en,ar}.010`, `.011` wallpaper, theme | Also `breadcrumb_personalization` | The page heading's Personalisation link is a second one-step route. |
-| `settings.sound.{en,ar}.007` record my screen | Was "none"; now `nav_gaming`, `first_step` | Windows records the screen from Gaming > Captures. |
-| `settings.sound_more.{en,ar}.008` webcam | Was "none"; now `nav_bluetooth`, `first_step` | Cameras are under Bluetooth & devices. |
-| `writer.font_effects.{en,ar}.011` underline words only | Also `fe_underline`; kind `first_step` | Individual words is greyed out until an underline is chosen. |
-| `writer.paragraph.{en,ar}.013` undo changes in this window | Also `pa_cancel` | Cancel also throws away the dialog's changes. |
-| `snd_troubleshoot` | Also the Hyperlink inside the row | The link and its row are one control to a person. |
-| `snd_input` | Also each input device row's button | Same as the radio button in that row. |
+| Item                                                            | Change                                                 | Why                                                                                   |
+| --------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| `paint.main.{en,ar}.015` save                                   | Also `save_btn` (Save, title bar)                      | Paint now has a Save button next to the menus. One step, same result.                 |
+| `calculator.main.{en,ar}.010` 15 percent                        | Also `multiply`; kind `first_step`                     | In Calculator, 15% of a number is "× 15 %": Multiply by is the first press.           |
+| `calculator.scientific.{en,ar}.015` 3 × 10^8                    | Also `three`; kind `first_step`                        | The question asks to type the number; 3 comes before Exp.                             |
+| `settings.language.{en,ar}.004`, `.010` date format, week start | Also `lang_format_more` (the row's Show more settings) | That arrow opens Change formats, where both are set.                                  |
+| `settings.language.{en,ar}.001` Windows in Arabic               | Also `lang_add`; kind `first_step`                     | Arabic is not installed on this PC, so the display language list cannot offer it yet. |
+| `settings.colors.{en,ar}.010`, `.011` wallpaper, theme          | Also `breadcrumb_personalization`                      | The page heading's Personalisation link is a second one-step route.                   |
+| `settings.sound.{en,ar}.007` record my screen                   | Was "none"; now `nav_gaming`, `first_step`             | Windows records the screen from Gaming > Captures.                                    |
+| `settings.sound_more.{en,ar}.008` webcam                        | Was "none"; now `nav_bluetooth`, `first_step`          | Cameras are under Bluetooth & devices.                                                |
+| `writer.font_effects.{en,ar}.011` underline words only          | Also `fe_underline`; kind `first_step`                 | Individual words is greyed out until an underline is chosen.                          |
+| `writer.paragraph.{en,ar}.013` undo changes in this window      | Also `pa_cancel`                                       | Cancel also throws away the dialog's changes.                                         |
+| `snd_troubleshoot`                                              | Also the Hyperlink inside the row                      | The link and its row are one control to a person.                                     |
+| `snd_input`                                                     | Also each input device row's button                    | Same as the radio button in that row.                                                 |
 
 ### Reworded (old results left out)
 
-| Item | Now | Why |
-| --- | --- | --- |
-| `paint.main.ar.021` | قرّب على الصورة عشان أشوف التفاصيل | "كبّر عرض اللوحة" also reads as "make the canvas wider". |
-| `writer.font_effects.ar.013` | حط لون تمييز ورا الكتابة | "ظلّل" also reads as "give it a shadow". |
+| Item                         | Now                                | Why                                                      |
+| ---------------------------- | ---------------------------------- | -------------------------------------------------------- |
+| `paint.main.ar.021`          | قرّب على الصورة عشان أشوف التفاصيل | "كبّر عرض اللوحة" also reads as "make the canvas wider". |
+| `writer.font_effects.ar.013` | حط لون تمييز ورا الكتابة           | "ظلّل" also reads as "give it a shadow".                 |
 
 ### Still wrong (not changed)
 
@@ -43,7 +43,8 @@ read two ways, and 3 are real wrong points that stay wrong.
 
 42 new questions per language (ids after the existing ones in each file), written
 and keyed against the captures before any run, to check the fixed key is not
-flattering. `lang_copy_welcome` now matches only its own Copy button (both Copy
+flattering. Not run yet (Haitham chose to skip the paid check for v0.1.2); the
+first run's scores above are with the key corrected after that run. `lang_copy_welcome` now matches only its own Copy button (both Copy
 buttons on the page share the name).
 
 ### Known limits
@@ -76,7 +77,7 @@ captures from PR 23 for the same kinds of error.
 | `fcb_presets`                          | Split into `fcb_box` (Outer Border presets) and `fcb_no_borders` (No Borders, Remove border) | One target accepted both "box around" and "no borders", so pointing at No Borders for "put a box around" scored right.     |
 | `fcb_color`                            | The line colour picker (shows "Black" / "أسود") inside Line                                  | The picker is named after the current colour; the old names matched only its label.                                        |
 | `sb_close`                             | Dropped bare "Close" / "إغلاق" / "أغلق"                                                      | They matched the window's own close button, which closes Calc, not the sidebar deck.                                       |
-| `sbp_grow`, `sbp_shrink`               | Increase / Decrease (زِد / قلل) in the Character panel only                                   | 26.8 names them just Increase / Decrease; the Alignment panel has another pair for indent.                                 |
+| `sbp_grow`, `sbp_shrink`               | Increase / Decrease (زِد / قلل) in the Character panel only                                  | 26.8 names them just Increase / Decrease; the Alignment panel has another pair for indent.                                 |
 | `sbp_more_number`                      | More Options in the Number Format panel only                                                 | Every panel has a More Options button; only this one opens number formats. The panel header itself does not open anything. |
 | `sbp_cell_border`                      | Arabic UI also accepts "Borders"                                                             | The sidebar border button is untranslated in the Arabic UI.                                                                |
 | `name_box`                             | The unnamed box in the Formula Tool Bar                                                      | 26.8 gives the Name Box no accessible name.                                                                                |
@@ -114,14 +115,14 @@ answers. Rather than accept both, these questions were reworded so each has one
 right answer. Ids stay; results recorded with the old wording are scored with the
 key they were recorded with.
 
-| Item                     | Old question                                    | New question                                                                | Why                                   |
-| ------------------------ | ----------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------- |
-| `calc.main.ar.034`       | كيف أفتح جدول بيانات ثاني؟                      | كيف أفتح ملف جدول بيانات محفوظ عندي من قبل؟                                 | Open an existing file, or create one  |
-| `calc.main.en.034`       | How do I open another spreadsheet?              | How do I open a spreadsheet I saved earlier?                                | Same ambiguity in English             |
-| `calc.main.ar.007`       | الكتابة صغيرة جدًا، كيف أكبّرها؟                  | حجم الخط في هذه الخلايا صغير، كيف أكبّره؟                                    | Font size, or zoom the view           |
-| `calc.main.en.007`       | The text is too small, how do I make it bigger? | The font in these cells is too small, how do I make it bigger?              | Same                                  |
-| `calc.main.ar.070`       | كبّر العرض، كل شي صغير                           | كبّر الزوم، كل شي يبان صغير على الشاشة                                       | العرض also means width (column width) |
-| `paint.main.{en,ar}.012` | Make the image smaller / صغّر الصورة             | Make the picture itself smaller, not just the view / صغّر أبعاد الصورة نفسها | Resize the image, or zoom out         |
+| Item                     | Old question                                    | New question                                                                 | Why                                   |
+| ------------------------ | ----------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------- |
+| `calc.main.ar.034`       | كيف أفتح جدول بيانات ثاني؟                      | كيف أفتح ملف جدول بيانات محفوظ عندي من قبل؟                                  | Open an existing file, or create one  |
+| `calc.main.en.034`       | How do I open another spreadsheet?              | How do I open a spreadsheet I saved earlier?                                 | Same ambiguity in English             |
+| `calc.main.ar.007`       | الكتابة صغيرة جدًا، كيف أكبّرها؟                | حجم الخط في هذه الخلايا صغير، كيف أكبّره؟                                    | Font size, or zoom the view           |
+| `calc.main.en.007`       | The text is too small, how do I make it bigger? | The font in these cells is too small, how do I make it bigger?               | Same                                  |
+| `calc.main.ar.070`       | كبّر العرض، كل شي صغير                          | كبّر الزوم، كل شي يبان صغير على الشاشة                                       | العرض also means width (column width) |
+| `paint.main.{en,ar}.012` | Make the image smaller / صغّر الصورة            | Make the picture itself smaller, not just the view / صغّر أبعاد الصورة نفسها | Resize the image, or zoom out         |
 
 Checked all other Arabic questions for the same kind of double reading (open vs
 new, view vs content, width vs view); none found.

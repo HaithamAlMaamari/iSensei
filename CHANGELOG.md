@@ -2,6 +2,15 @@
 
 All notable changes to iSensei. Versions follow [Semantic Versioning](https://semver.org/). Each release is on the [releases page](https://github.com/HaithamAlMaamari/iSensei/releases) with its installer.
 
+## [0.1.2] - Unreleased
+
+Accuracy measured on more apps.
+
+### Added
+
+- Pointing test on Paint, Calculator, Windows Settings and LibreOffice Writer: 24 new screens and about 300 questions per language. Right 97.7% in English and 95.1% in Arabic, 3 wrong points in 616. Arabic on the Windows apps was asked with Windows in English.
+- The test bench can grey out personal text (account name, email) in screenshots before they are saved.
+
 ## [0.1.1] - Unreleased
 
 Easier to set up.
