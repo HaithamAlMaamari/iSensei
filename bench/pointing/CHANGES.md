@@ -4,6 +4,52 @@ Changes to targets and items after they were checked against real captures. Item
 ids never change; only what an item accepts does. Results are scored against the
 key as it is now, so older results can be re-scored with `isensei-bench report`.
 
+## 2026-12-16: result on Paint, Calculator, Settings and Writer
+
+After the review below, 107 cases were asked again on the current version
+(prompt caching, PRs 43 and 44): the 84 fresh questions, the 6 reworded ones and the
+17 Arabic Writer cases the checker never saw (Gemini was out of credit). All other
+answers are the first run's recorded replies, replayed through the current decision
+rules (`--pointer replay`). Where a case ran twice, the newer answer counts. The
+result was re-scored independently from the result files before publishing.
+
+| Questions in | Cases | Right       | Wrong    | Not sure |
+| ------------ | ----: | ----------- | -------- | -------: |
+| English      |   351 | 97.2% (341) | 0.6% (2) |     2.3% |
+| Arabic       |   351 | 95.4% (335) | 1.1% (4) |     3.4% |
+
+The fresh questions alone (keyed before any run of them): English 95.2% right, 1
+wrong in 42; Arabic 97.6% right, 1 wrong in 42. 42 cases are too few to test the 2%
+bar on their own.
+
+### Caveats
+
+- 309 of the 351 questions per language were scored with a key corrected after
+  their first run (below). The fresh questions are the check that the key was not
+  fitted to the answers, but they are easier than the main set (fewer "none" and
+  first-step questions).
+- 595 of the 702 answers were recorded with the earlier prompt layout. Prompt
+  caching moved the box list before the question with the same wording; of the 17
+  old questions asked again, the picker chose the same box in 16.
+- Arabic questions on Paint, Calculator and Settings were asked on English Windows.
+  Writer was tested with Arabic questions on the Arabic interface.
+- "Under 2% wrong" is the measured rate. With 351 cases the 95% upper bound is 2.1%
+  for English and 2.9% for Arabic.
+- One PC, one run, one screen size and theme.
+
+### Wrong points
+
+| Item                                                 | Pointed at      | Expected            |
+| ---------------------------------------------------- | --------------- | ------------------- |
+| `calculator.length.{en,ar}.009` monthly loan payment | Open Navigation | none (no loan mode) |
+| `paint.main.ar.013` upside down                      | Flip            | Rotate              |
+| `paint.resize.ar.014` black and white                | File            | none                |
+| `settings.colors.ar.013` black and white             | Accessibility   | none                |
+| `settings.sound.en.007` record my screen             | Gaming          | none                |
+
+Known issue: asked for something an app can't do, iSensei sometimes points at the
+app's main menu ("look in here") instead of saying it isn't on this screen.
+
 ## 2026-12-16: review of the first run on Paint, Calculator, Settings and Writer
 
 First run: 309 questions per language. 26 wrong points. Each was checked against

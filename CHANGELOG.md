@@ -2,19 +2,19 @@
 
 All notable changes to iSensei. Versions follow [Semantic Versioning](https://semver.org/). Each release is on the [releases page](https://github.com/HaithamAlMaamari/iSensei/releases) with its installer.
 
-## [0.1.2] - Unreleased
+## [0.1.2] - 2026-12-16
 
 Accuracy measured on more apps.
 
 ### Added
 
-- Pointing test on Paint, Calculator, Windows Settings and LibreOffice Writer: 24 new screens and about 300 questions per language. Scores are published once a run passes the bar in both languages.
+- Pointing test on Paint, Calculator, Windows Settings and LibreOffice Writer: 24 new screens and 351 questions per language. Right 97.2% in English and 95.4% in Arabic, wrong 0.6% and 1.1%. Method and caveats: [bench/pointing/CHANGES.md](bench/pointing/CHANGES.md).
 - The test bench can grey out personal text (account name, email) in screenshots before they are saved.
 
 ### Changed
 
-- Cheaper questions: requests to the models now put what stays the same for a screen (instructions, screenshot, list of boxes) before the question, and mark it for Claude's prompt cache. Asking again about the same screen reads most of the prompt from the cache at a fraction of the price. Answers are unaffected; only the order of the prompt parts changed.
-- The test bench asks one screen at a time so its questions share the cache, and records cached tokens.
+- Cheaper questions: requests to the models now put what stays the same for a screen (instructions, screenshot, list of boxes) before the question, and mark it for Claude's prompt cache. Asking again about the same screen reads most of the prompt from the cache at a fraction of the price. Only the order of the prompt parts changed, not their wording; on 17 questions asked again, the Picker chose the same control 16 times.
+- The test bench asks one screen at a time so its questions share the cache, and records cached tokens. Its last run cost about half as much on the Anthropic side.
 
 ### Fixed
 

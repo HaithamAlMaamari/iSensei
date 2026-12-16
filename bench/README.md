@@ -34,6 +34,8 @@ results/                      run outputs (git-ignored)
 
 Today: 213 English and 213 Arabic questions on Calc (about 13% "none"), and 309 per language on Paint, Calculator, Settings and Writer. Arabic questions run on English Windows for the Windows apps, and on both UIs for Calc and Writer.
 
+Latest result on the four new apps, with method and caveats: [pointing/CHANGES.md](pointing/CHANGES.md).
+
 ## Commands
 
 ```powershell
