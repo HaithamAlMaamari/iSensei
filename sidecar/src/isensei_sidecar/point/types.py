@@ -117,6 +117,7 @@ class Snapshot:
     rtl_layout: bool = False
     controls: tuple[Control, ...] = ()
     process: str = ""  # the app's process name, e.g. "soffice.bin" (picks its lessons)
+    app: str = ""  # the app's name from its title, e.g. "LibreOffice Calc"; may be empty
 
     def to_image(self, r: Rect) -> Rect:
         """Screen rect -> image pixels."""
@@ -164,6 +165,7 @@ class Snapshot:
             rtl_layout=window.get("rtl_layout") is True,
             controls=controls,
             process=_str(window, "process")[:260],
+            app=_str(window, "app")[:100],
         )
 
 
@@ -175,6 +177,10 @@ class PointSettings:
     checker: str | None = "checker"  # None: single-model mode (stricter)
     grounder: str | None = "grounder"  # None: no raw-vision fallback
     zoom: bool = True
+    # Point at a recorded lesson's control without asking the models when exactly one
+    # control on screen fits its description. Off: both models must agree on every
+    # point, lessons included. Kept as a switch so the bench can measure it.
+    lesson_exact: bool = False
 
     @classmethod
     def from_json(cls, obj: Any) -> PointSettings:
@@ -182,7 +188,7 @@ class PointSettings:
             return cls()
         if not isinstance(obj, dict):
             raise RequestError("settings must be an object")
-        unknown = set(obj) - {"picker", "checker", "grounder", "zoom"}
+        unknown = set(obj) - {"picker", "checker", "grounder", "zoom", "lesson_exact"}
         if unknown:
             raise RequestError(f"unknown settings {sorted(unknown)}")
         d = cls()
@@ -200,11 +206,15 @@ class PointSettings:
         zoom = obj.get("zoom", d.zoom)
         if not isinstance(zoom, bool):
             raise RequestError("settings.zoom must be true or false")
+        lesson_exact = obj.get("lesson_exact", d.lesson_exact)
+        if not isinstance(lesson_exact, bool):
+            raise RequestError("settings.lesson_exact must be true or false")
         return cls(
             picker=picker,
             checker=role("checker", d.checker, optional=True),
             grounder=role("grounder", d.grounder, optional=True),
             zoom=zoom,
+            lesson_exact=lesson_exact,
         )
 
 

@@ -90,6 +90,7 @@
     },
     "status": "ok",
     "window": {
+      "app": "LibreOffice Calc",
       "process": "scalc.exe",
       "rect": {
         "bottom": 148,

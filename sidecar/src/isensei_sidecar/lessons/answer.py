@@ -1,14 +1,16 @@
 """Answering from a recorded lesson, before the models answer on their own.
 
-1. Only lessons for the app in front are considered.
+1. Only lessons for the app in front are considered (same process and app name).
 2. Both models must pick the same lesson from a short list (text only). With no
-   checker configured, the picker must be highly confident. A checker that fails
-   means no lesson answer: iSensei never relies on one model.
-3. The current step is the latest one whose control is on screen
+   checker configured there is no lesson answer, and a checker that fails means
+   "not sure": iSensei never relies on one model.
+3. The current step is proposed locally
    (:func:`~isensei_sidecar.lessons.match.current_step`).
-4. A control found by an exact, unique match on what the app reports is pointed at
-   directly. Anything less goes through the normal two-model pointing rule, with the
-   lesson's small picture of the control attached.
+4. Both models must then agree on the step's control under the normal pointing rule,
+   with the lesson's small picture attached, and they are asked to answer "none" when
+   the step does not fit the question on this screen (wrong tab, wrong dialog, an
+   earlier step not done). Pointing at an exact, unique match without the models is a
+   setting (``lesson_exact``), off by default, kept so the bench can measure it.
 
 Returns ``None`` when no lesson applies, so the caller asks the models as before.
 """
@@ -60,22 +62,23 @@ class Lessons:
 
     library: Library = field(default_factory=Library)
     clock: Callable[[], float] = time.monotonic
-    _progress: dict[str, tuple[int, float]] = field(default_factory=dict)
+    # (lesson id, app name) -> (step pointed at, when)
+    _progress: dict[tuple[str, str], tuple[int, float]] = field(default_factory=dict)
 
-    def last_step(self, lesson_id: str) -> int | None:
-        entry = self._progress.get(lesson_id)
+    def last_step(self, lesson_id: str, app: str = "") -> int | None:
+        entry = self._progress.get((lesson_id, app.casefold()))
         if entry is None or self.clock() - entry[1] > PROGRESS_TTL_S:
             return None
         return entry[0]
 
-    def remember(self, lesson_id: str, step: int) -> None:
-        self._progress[lesson_id] = (step, self.clock())
+    def remember(self, lesson_id: str, step: int, app: str = "") -> None:
+        self._progress[(lesson_id, app.casefold())] = (step, self.clock())
 
     async def answer(self, brain: Asker, req: PointRequest) -> Decision | None:
         snap = req.snapshot
         if snap.status not in READABLE:
             return None
-        lessons = self.library.for_app(snap.process)
+        lessons = self.library.for_app(snap.process, snap.app)
         if not lessons:
             return None
         short = shortlist(req.question, lessons)
@@ -86,10 +89,13 @@ class Lessons:
         if picker not in roles:
             return None
         checker = req.settings.checker if req.settings.checker in roles else None
+        if checker is None:
+            return None  # one model is never enough; the normal path says so
         language = req.language or detect_language(req.question)
 
-        asked = [picker] + ([checker] if checker else [])
-        outcomes = await brain.ask_roles(asked, lesson_request(req.question, short))
+        outcomes = await brain.ask_roles(
+            [picker, checker], lesson_request(req.question, short, snap.app)
+        )
         ids = {x.id for x in short}
         picks: dict[str, LessonPick] = {}
         meta: list[Pick] = []
@@ -121,22 +127,19 @@ class Lessons:
             return None  # an unreadable reply picks no lesson
         if not p.ok:
             return Decision("error", language, f"picker_{p.error}", rounds=(first,))
-        c = picks.get(checker) if checker else None
-        if c is not None and not c.ok:
+        c = picks[checker]
+        if not c.ok:
             if p.lesson is None:
                 return None  # no lesson either way; the normal path reports the checker
             return Decision("not_sure", language, "checker_failed", rounds=(first,))
-        if c is None:
-            agreed = p.lesson if p.confidence == "high" else None
-        else:
-            agreed = (
-                p.lesson
-                if p.lesson is not None
-                and p.lesson == c.lesson
-                and p.confidence != "low"
-                and c.confidence != "low"
-                else None
-            )
+        agreed = (
+            p.lesson
+            if p.lesson is not None
+            and p.lesson == c.lesson
+            and p.confidence != "low"
+            and c.confidence != "low"
+            else None
+        )
         if agreed is None:
             log.info(
                 "lessons: no agreed lesson (%s)",
@@ -149,8 +152,9 @@ class Lessons:
     async def _step(
         self, brain: Asker, req: PointRequest, lesson: Lesson, language: Language, first: Round
     ) -> Decision:
+        app = req.snapshot.app
         cands = tuple(c for c in req.snapshot.candidates if marks.visible(req.snapshot, c))
-        idx, found = current_step(lesson, cands, self.last_step(lesson.id))
+        idx, found = current_step(lesson, cands, self.last_step(lesson.id, app))
         step = lesson.steps[idx]
         ref = LessonStep(lesson.id, lesson.title_in(language), idx + 1, len(lesson.steps))
         words = step.text(language)
@@ -158,7 +162,7 @@ class Lessons:
 
         if step.target is None:
             # A shortcut key: nothing to point at, the words are the answer.
-            self.remember(lesson.id, idx)
+            self.remember(lesson.id, idx, app)
             return Decision(
                 "none",
                 language,
@@ -170,9 +174,9 @@ class Lessons:
             )
 
         match = found[idx]
-        if match.found == "exact" and match.candidate is not None:
+        if req.settings.lesson_exact and match.found == "exact" and match.candidate is not None:
             c = match.candidate
-            self.remember(lesson.id, idx)
+            self.remember(lesson.id, idx, app)
             log.info("lessons: %s step %d exact match", lesson.id, idx + 1)
             return Decision(
                 "point",
@@ -185,9 +189,10 @@ class Lessons:
                 **common,  # type: ignore[arg-type]
             )
 
-        # Not an exact match: the models find it, under the usual agreement rule.
+        # Both models find the control and judge whether the step fits, under the usual
+        # agreement rule.
         sub = PointRequest(
-            question=step_question(step, language),
+            question=step_question(lesson, idx, req.question, language),
             snapshot=req.snapshot,
             language=language,
             settings=req.settings,
@@ -196,7 +201,7 @@ class Lessons:
         d = await decide(brain, sub)
         rounds = (first, *d.rounds)
         if d.action == "point" and d.target is not None:
-            self.remember(lesson.id, idx)
+            self.remember(lesson.id, idx, app)
             return Decision(
                 "point",
                 language,

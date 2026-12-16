@@ -234,7 +234,7 @@ export const en = {
     titlePlaceholder: "What it teaches, e.g. Freeze the top row",
     record: "Record",
     waiting:
-      "Now click the app you want to record. Recording starts from your next click there.",
+      "First click once on an empty spot in the app you want to record. That click only picks the app and is not a step. Then do the steps.",
     recording_one: "Recording: {{count, n}} step so far.",
     recording_other: "Recording: {{count, n}} steps so far.",
     skipped_one: "{{count, n}} click couldn't be recorded.",

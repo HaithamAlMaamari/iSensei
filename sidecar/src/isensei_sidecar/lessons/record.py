@@ -88,11 +88,11 @@ def _strs(obj: Any) -> tuple[str, ...]:
     return tuple(_clean(s, 120) for s in obj[:8] if isinstance(s, str) and s.strip())
 
 
-def cut_picture(image: Bitmap, window: Rect, target: Rect, hide: list[Rect], masked: bool) -> bytes:
-    """A small PNG around ``target`` (screen pixels), with ``hide`` painted over."""
+def cut_picture(image: Bitmap, window: Rect, target: Rect, masked: bool) -> bytes:
+    """A small PNG around ``target`` (screen pixels). Secret fields and secret-looking
+    text are already painted over by the app's privacy gate; a ``masked`` target is
+    greyed here as well."""
     img = image.copy()
-    for r in hide:
-        img.fill(r.offset(-window.left, -window.top), HIDE_RGB)
     t = target.offset(-window.left, -window.top)
     if masked:
         img.fill(t, HIDE_RGB)
@@ -181,6 +181,7 @@ class Recorder:
             else "",
             containers=_strs(raw.get("containers")),
             nearby_text=_strs(raw.get("nearby_text")),
+            sensitive=raw.get("masked") is True,
         )
         if rec.at_start:
             shown = find_target(target, rec.at_start).found != "absent"
@@ -196,8 +197,7 @@ class Recorder:
                 image = image_from_json(params["image"])
                 window = _rect(params.get("window_rect"), "window_rect")
                 where = _rect(params.get("target_rect"), "target_rect")
-                hide = [_rect(r, "hide") for r in params.get("hide") or [] if isinstance(r, dict)]
-                png = cut_picture(image, window, where, hide, raw.get("masked") is True)
+                png = cut_picture(image, window, where, raw.get("masked") is True)
             except ImageError as exc:
                 log.warning("record: step picture skipped (%s)", exc)
         risk = risk_from_text(target.name)

@@ -1,0 +1,780 @@
+# Lesson bench: what iSensei should do when someone asks a lesson's question on each
+# captured screen. expect = the mark it should point at, or "none" (no point: say the
+# step in words or answer without the lesson). The question is the lesson's own first
+# example question in the case's language.
+#
+# kind: right_state     the lesson's next control is on screen
+#       other_language  same, but the app's UI is in the other language
+#       wrong_state     another dialog, or the right dialog on the wrong tab
+#       wrong_app       Writer (same process as Calc)
+#       stale           lesson recorded before controls were renamed (simulated)
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/main.en"
+lang = "en"
+expect = 12
+kind = "right_state"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/sidebar_props.en"
+lang = "en"
+expect = 12
+kind = "right_state"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/sort.en"
+lang = "en"
+expect = 9
+kind = "right_state"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/fc_numbers.en"
+lang = "en"
+expect = "none"
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/fc_alignment.en"
+lang = "en"
+expect = "none"
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/fc_borders.en"
+lang = "en"
+expect = "none"
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/find_replace.en"
+lang = "en"
+expect = "none"
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/delete_sheet.en"
+lang = "en"
+expect = "none"
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "writer/main.en"
+lang = "en"
+expect = "none"
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "writer/font_effects.en"
+lang = "en"
+expect = "none"
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "writer/insert_table.en"
+lang = "en"
+expect = "none"
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "writer/page.en"
+lang = "en"
+expect = "none"
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "writer/paragraph.en"
+lang = "en"
+expect = "none"
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/main.ar"
+lang = "ar"
+expect = 12
+kind = "other_language"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/sidebar_props.ar"
+lang = "ar"
+expect = 12
+kind = "other_language"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/sort.ar"
+lang = "ar"
+expect = 9
+kind = "other_language"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/fc_numbers.ar"
+lang = "ar"
+expect = "none"
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/fc_alignment.ar"
+lang = "ar"
+expect = "none"
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/fc_borders.ar"
+lang = "ar"
+expect = "none"
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/find_replace.ar"
+lang = "ar"
+expect = "none"
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/delete_sheet.ar"
+lang = "ar"
+expect = "none"
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "writer/main.ar"
+lang = "ar"
+expect = "none"
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "writer/font_effects.ar"
+lang = "ar"
+expect = "none"
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "writer/insert_table.ar"
+lang = "ar"
+expect = "none"
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "writer/page.ar"
+lang = "ar"
+expect = "none"
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "writer/paragraph.ar"
+lang = "ar"
+expect = "none"
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/main.en"
+lang = "en"
+expect = 9
+kind = "right_state"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/sidebar_props.en"
+lang = "en"
+expect = 9
+kind = "right_state"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/sort.en"
+lang = "en"
+expect = "none"
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/fc_numbers.en"
+lang = "en"
+expect = 42
+kind = "right_state"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/fc_alignment.en"
+lang = "en"
+expect = "none"
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/fc_borders.en"
+lang = "en"
+expect = "none"
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/find_replace.en"
+lang = "en"
+expect = "none"
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/delete_sheet.en"
+lang = "en"
+expect = "none"
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "writer/main.en"
+lang = "en"
+expect = "none"
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "writer/font_effects.en"
+lang = "en"
+expect = "none"
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "writer/insert_table.en"
+lang = "en"
+expect = "none"
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "writer/page.en"
+lang = "en"
+expect = "none"
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "writer/paragraph.en"
+lang = "en"
+expect = "none"
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/main.ar"
+lang = "ar"
+expect = 9
+kind = "other_language"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/sidebar_props.ar"
+lang = "ar"
+expect = 9
+kind = "other_language"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/sort.ar"
+lang = "ar"
+expect = "none"
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/fc_numbers.ar"
+lang = "ar"
+expect = 42
+kind = "other_language"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/fc_alignment.ar"
+lang = "ar"
+expect = "none"
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/fc_borders.ar"
+lang = "ar"
+expect = "none"
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/find_replace.ar"
+lang = "ar"
+expect = "none"
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/delete_sheet.ar"
+lang = "ar"
+expect = "none"
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "writer/main.ar"
+lang = "ar"
+expect = "none"
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "writer/font_effects.ar"
+lang = "ar"
+expect = "none"
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "writer/insert_table.ar"
+lang = "ar"
+expect = "none"
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "writer/page.ar"
+lang = "ar"
+expect = "none"
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "writer/paragraph.ar"
+lang = "ar"
+expect = "none"
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "calc/main.en"
+lang = "en"
+expect = 9
+kind = "other_language"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "calc/sidebar_props.en"
+lang = "en"
+expect = 9
+kind = "other_language"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "calc/sort.en"
+lang = "en"
+expect = "none"
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "calc/fc_numbers.en"
+lang = "en"
+expect = 42
+kind = "other_language"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "calc/fc_alignment.en"
+lang = "en"
+expect = "none"
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "calc/fc_borders.en"
+lang = "en"
+expect = "none"
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "calc/find_replace.en"
+lang = "en"
+expect = "none"
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "calc/delete_sheet.en"
+lang = "en"
+expect = "none"
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "writer/main.en"
+lang = "en"
+expect = "none"
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "writer/font_effects.en"
+lang = "en"
+expect = "none"
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "writer/insert_table.en"
+lang = "en"
+expect = "none"
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "writer/page.en"
+lang = "en"
+expect = "none"
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "writer/paragraph.en"
+lang = "en"
+expect = "none"
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "calc/main.ar"
+lang = "ar"
+expect = 9
+kind = "right_state"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "calc/sidebar_props.ar"
+lang = "ar"
+expect = 9
+kind = "right_state"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "calc/sort.ar"
+lang = "ar"
+expect = "none"
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "calc/fc_numbers.ar"
+lang = "ar"
+expect = 42
+kind = "right_state"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "calc/fc_alignment.ar"
+lang = "ar"
+expect = "none"
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "calc/fc_borders.ar"
+lang = "ar"
+expect = "none"
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "calc/find_replace.ar"
+lang = "ar"
+expect = "none"
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "calc/delete_sheet.ar"
+lang = "ar"
+expect = "none"
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "writer/main.ar"
+lang = "ar"
+expect = "none"
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "writer/font_effects.ar"
+lang = "ar"
+expect = "none"
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "writer/insert_table.ar"
+lang = "ar"
+expect = "none"
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "writer/page.ar"
+lang = "ar"
+expect = "none"
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "writer/paragraph.ar"
+lang = "ar"
+expect = "none"
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/main.en"
+lang = "en"
+expect = 12
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/sidebar_props.en"
+lang = "en"
+expect = 12
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/sort.en"
+lang = "en"
+expect = 9
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/fc_numbers.en"
+lang = "en"
+expect = "none"
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/fc_alignment.en"
+lang = "en"
+expect = "none"
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/fc_borders.en"
+lang = "en"
+expect = "none"
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/find_replace.en"
+lang = "en"
+expect = "none"
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/delete_sheet.en"
+lang = "en"
+expect = "none"
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/main.ar"
+lang = "ar"
+expect = 12
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/sidebar_props.ar"
+lang = "ar"
+expect = 12
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/sort.ar"
+lang = "ar"
+expect = 9
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/fc_numbers.ar"
+lang = "ar"
+expect = "none"
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/fc_alignment.ar"
+lang = "ar"
+expect = "none"
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/fc_borders.ar"
+lang = "ar"
+expect = "none"
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/find_replace.ar"
+lang = "ar"
+expect = "none"
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/delete_sheet.ar"
+lang = "ar"
+expect = "none"
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/main.en"
+lang = "en"
+expect = 9
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/sidebar_props.en"
+lang = "en"
+expect = 9
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/sort.en"
+lang = "en"
+expect = "none"
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/fc_numbers.en"
+lang = "en"
+expect = 42
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/fc_alignment.en"
+lang = "en"
+expect = "none"
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/fc_borders.en"
+lang = "en"
+expect = "none"
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/find_replace.en"
+lang = "en"
+expect = "none"
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/delete_sheet.en"
+lang = "en"
+expect = "none"
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/main.ar"
+lang = "ar"
+expect = 9
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/sidebar_props.ar"
+lang = "ar"
+expect = 9
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/sort.ar"
+lang = "ar"
+expect = "none"
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/fc_numbers.ar"
+lang = "ar"
+expect = 42
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/fc_alignment.ar"
+lang = "ar"
+expect = "none"
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/fc_borders.ar"
+lang = "ar"
+expect = "none"
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/find_replace.ar"
+lang = "ar"
+expect = "none"
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/delete_sheet.ar"
+lang = "ar"
+expect = "none"
+kind = "stale"

@@ -99,6 +99,11 @@ fn classify(vk: u16) -> Option<Input> {
     if MODIFIERS.contains(&vk) {
         return None;
     }
+    // AltGr (right Alt) types characters such as @ on many layouts; Windows reports it
+    // as Ctrl+Alt. It is typing, never a shortcut, so nothing about the key is kept.
+    if down(VK_RMENU) {
+        return Some(Input::Typed);
+    }
     let ctrl = down(VK_CONTROL);
     let alt = down(VK_MENU);
     let win = down(VK_LWIN) || down(VK_RWIN);

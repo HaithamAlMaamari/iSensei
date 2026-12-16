@@ -1,104 +1,154 @@
-"""Recorded lessons against real captured Calc screens, with no model calls.
+"""Recorded lessons on the captured Calc and Writer screens.
 
-The lessons under ``pointing/lessons/`` are written by hand the way the recorder writes
-them (no pictures). These checks cover the part that runs without models: which step
-the person is on, and whether its control is found exactly and only once. A lesson
-recorded in one UI language must never match the other language's screen on its own;
-the models handle that case.
+The lessons under ``pointing/lessons/`` are written the way the recorder writes them
+(no pictures). ``pointing/lessons/cases.toml`` says, for each lesson and screen, what
+iSensei should point at or that it should not point. These tests run the free part
+(no models): the app check, the step finder and the exact-match shortcut.
 """
 
 from __future__ import annotations
 
+import asyncio
+import json
+
 import pytest
 from isensei_sidecar.lessons import Lesson, load_lesson
-from isensei_sidecar.lessons.match import current_step, find_target
+from isensei_sidecar.lessons.match import current_step
+from isensei_sidecar.point.replay import ReplayBrain
 from isensei_sidecar.point.types import Candidate
 
-from isensei_bench.load import DATA_DIR, TestSet
+from isensei_bench import lessons as lb
+from isensei_bench.load import DataError, TestSet
 
-LESSONS = DATA_DIR / "lessons"
-
-
-def _lesson(lesson_id: str) -> Lesson:
-    return load_lesson(LESSONS / "calc" / lesson_id)
+LESSONS = lb.LESSONS_DIR
 
 
-def _candidates(real: TestSet, state: str, ui: str) -> tuple[Candidate, ...]:
-    screen = real.screens.get(("calc", state, ui))
+@pytest.fixture(scope="module")
+def lessons() -> dict[str, Lesson]:
+    return lb.load_lessons()
+
+
+@pytest.fixture(scope="module")
+def cases() -> list[lb.LessonCase]:
+    return lb.load_cases()
+
+
+def _case(cases: list[lb.LessonCase], lesson: str, screen: str) -> lb.LessonCase:
+    return next(c for c in cases if c.lesson == lesson and c.screen == screen)
+
+
+def test_all_bench_lessons_load(lessons: dict[str, Lesson]) -> None:
+    folders = sorted(p.parent for p in LESSONS.glob("*/*/lesson.toml"))
+    assert len(folders) == len(lessons) >= 3
+    for folder in folders:
+        assert load_lesson(folder).id == folder.name
+
+
+def test_cases_cover_every_calc_and_writer_screen(
+    real: TestSet, lessons: dict[str, Lesson], cases: list[lb.LessonCase]
+) -> None:
+    screens = {f"{a}/{s}.{u}" for (a, s, u) in real.screens if a in ("calc", "writer")}
+    if not screens:
+        pytest.skip("no Calc or Writer screens captured")
+    for lid in ("calc-sort-descending", "calc-decimal-places", "calc-decimal-places-ar"):
+        covered = {c.screen for c in cases if c.lesson == lid}
+        assert screens <= covered, sorted(screens - covered)
+    assert {c.lesson for c in cases} <= set(lessons)
+
+
+def test_exact_shortcut_wrong_rate_and_its_known_miss(
+    real: TestSet, lessons: dict[str, Lesson], cases: list[lb.LessonCase]
+) -> None:
+    """With the shortcut switched on, every wrong point across all cases is listed here.
+    The one known miss is a stale lesson whose old control name now belongs to another
+    control: the reason the shortcut is off by default and the models judge each step."""
+    outcomes = [lb.local_outcome(real, lessons, c) for c in cases]
+    wrong = {o.case.id for o in outcomes if o.verdict == "wrong"}
+    assert wrong == {"calc-decimal-places-renamed@calc/fc_numbers.en"}
+    assert lb.tally(outcomes)["all"].rate("wrong") < 0.02
+    for o in outcomes:
+        if o.case.kind == "right_state":
+            assert o.pointed == o.case.expect, o.case.id
+
+
+@pytest.mark.parametrize(
+    ("lesson", "screen"),
+    [
+        # Format Cells open on the wrong tab: not OK, the step still to do.
+        ("calc-decimal-places", "calc/fc_alignment.en"),
+        ("calc-decimal-places", "calc/fc_borders.en"),
+        ("calc-decimal-places-ar", "calc/fc_alignment.ar"),
+        ("calc-decimal-places-ar", "calc/fc_borders.ar"),
+        # Another dialog with an OK button.
+        ("calc-decimal-places", "calc/sort.en"),
+        ("calc-sort-descending", "calc/fc_numbers.en"),
+        # Writer shares Calc's process.
+        ("calc-decimal-places", "writer/main.en"),
+        ("calc-decimal-places-ar", "writer/main.ar"),
+        ("calc-decimal-places", "writer/paragraph.en"),
+    ],
+)
+def test_wrong_state_and_wrong_app_never_point(
+    real: TestSet,
+    lessons: dict[str, Lesson],
+    cases: list[lb.LessonCase],
+    lesson: str,
+    screen: str,
+) -> None:
+    case = _case(cases, lesson, screen)
+    assert case.expect is None
+    try:
+        out = lb.local_outcome(real, lessons, case)
+    except DataError:
+        pytest.skip(f"{screen} is not captured")
+    assert out.pointed is None
+
+
+def _cands(real: TestSet, app: str, state: str, ui: str) -> tuple[Candidate, ...]:
+    screen = real.screens.get((app, state, ui))
     if screen is None:
-        pytest.skip(f"calc/{state}.{ui} is not captured")
+        pytest.skip(f"{app}/{state}.{ui} is not captured")
     return tuple(Candidate.from_json(c) for c in screen.candidates)
 
 
-def test_all_bench_lessons_load() -> None:
-    folders = sorted(p.parent for p in LESSONS.glob("*/*/lesson.toml"))
-    assert folders
-    for folder in folders:
-        lesson = load_lesson(folder)
-        assert lesson.id == folder.name
-        assert lesson.process == "soffice.bin"
+def test_wrong_tab_proposes_the_step_still_to_do(real: TestSet, lessons: dict[str, Lesson]) -> None:
+    cands = _cands(real, "calc", "fc_alignment", "en")
+    at, found = current_step(lessons["calc-decimal-places"], cands, None)
+    assert at == 2 and found[2].found == "absent"  # "Set Decimal places", not "Click OK"
 
 
-# (lesson, screen state, screen UI language, expected step index, expected mark id or None)
-CASES: list[tuple[str, str, str, int, int | None]] = [
-    # Nothing opened yet: step 1, the menu bar item, found by name alone.
-    ("calc-sort-descending", "main", "en", 0, 12),
-    ("calc-decimal-places", "main", "en", 0, 9),
-    # Sort dialog open: three "Descending" buttons; the group picks Sort Key 1.
-    ("calc-sort-descending", "sort", "en", 2, 9),
-    # Format Cells open: the spinner, not OK, since both are on the same screen.
-    ("calc-decimal-places", "fc_numbers", "en", 2, 42),
-    # A lesson recorded in Arabic works on the Arabic screen the same way.
-    ("calc-decimal-places-ar", "fc_numbers", "ar", 2, 42),
-    ("calc-decimal-places-ar", "main", "ar", 0, 9),
-    # Another UI language: nothing matches, the lesson starts at step 1 for the models.
-    ("calc-sort-descending", "sort", "ar", 0, None),
-    ("calc-decimal-places", "fc_numbers", "ar", 0, None),
-    ("calc-decimal-places-ar", "fc_numbers", "en", 0, None),
-]
-
-
-@pytest.mark.parametrize(("lesson_id", "state", "ui", "step", "mark"), CASES)
-def test_step_and_target_on_captured_screens(
-    real: TestSet, lesson_id: str, state: str, ui: str, step: int, mark: int | None
+def test_after_pointing_an_always_there_ok_does_not_skip_ahead(
+    real: TestSet, lessons: dict[str, Lesson]
 ) -> None:
-    lesson = _lesson(lesson_id)
-    cands = _candidates(real, state, ui)
-    at, found = current_step(lesson, cands, last_pointed=None)
-    assert at == step
-    target = lesson.steps[at].target
-    assert target is not None
-    match = found.get(at) or find_target(target, cands)
-    if mark is None:
-        assert match.found == "absent"
-    else:
-        assert match.found == "exact"
-        assert match.candidate is not None and match.candidate.id == mark
+    # Just pointed at Descending: OK is on screen, but it was on screen all along, so
+    # the person stays on Descending until something proves they moved on.
+    cands = _cands(real, "calc", "sort", "en")
+    assert current_step(lessons["calc-sort-descending"], cands, 2)[0] == 2
 
 
-def test_after_pointing_moves_to_the_next_step(real: TestSet) -> None:
-    lesson = _lesson("calc-sort-descending")
-    cands = _candidates(real, "sort", "en")
-    at, found = current_step(lesson, cands, last_pointed=2)
-    assert at == 3
-    match = found[3]
-    assert match.found == "exact" and match.candidate is not None
-    assert match.candidate.id == 29  # OK in the Sort dialog
-
-
-def test_no_lesson_step_points_at_a_wrong_control(real: TestSet) -> None:
-    """Across every captured Calc screen, an exact match is always the recorded control."""
-    for lesson_dir in sorted(p.parent for p in LESSONS.glob("calc/*/lesson.toml")):
-        lesson = load_lesson(lesson_dir)
-        for (app, _state, _ui), screen in real.screens.items():
-            if app != "calc":
-                continue
-            cands = tuple(Candidate.from_json(c) for c in screen.candidates)
-            for s in lesson.steps:
-                if s.target is None:
-                    continue
-                m = find_target(s.target, cands)
-                if m.found == "exact":
-                    assert m.candidate is not None
-                    assert m.candidate.name.casefold() == s.target.name.casefold()
-                    assert m.candidate.control_type == s.target.control_type
+def test_live_path_runs_on_recorded_replies(
+    real: TestSet, lessons: dict[str, Lesson], cases: list[lb.LessonCase]
+) -> None:
+    """The live bench drives the product's ``Lessons.answer``: here with recorded
+    replies, both models agreeing on the spinner."""
+    case = _case(cases, "calc-decimal-places", "calc/fc_numbers.en")
+    try:
+        lb.screen_of(real, case)
+    except DataError:
+        pytest.skip("calc/fc_numbers.en is not captured")
+    pick = json.dumps({"lesson": "calc-decimal-places", "confidence": "high"})
+    point = json.dumps(
+        {
+            "box": 42,
+            "answer": "Set it to 2.",
+            "risk": [],
+            "confidence": "high",
+            "unmarked_visible": False,
+            "also_ok": [],
+        }
+    )
+    brain = ReplayBrain({"picker": [pick, point], "checker": [pick, point]})
+    out = asyncio.run(lb.live_outcome(brain, real, lessons, case))
+    assert out.pointed == 42 and out.verdict == "right" and out.step == 3
+    first = brain.requests[0][1].messages[0].parts[0]
+    assert "App in front: LibreOffice Calc" in getattr(first, "text", "")

@@ -122,6 +122,9 @@ pub struct WindowInfo {
     pub process_name: String,
     pub title: String,
     pub class_name: String,
+    /// Title of the window that owns this one (a dialog's main window), or empty.
+    #[serde(default)]
+    pub owner_title: String,
     /// The visible frame in physical screen pixels (no invisible resize borders).
     pub rect: Rect,
     /// Monitor scale for this window (DPI / 96).
@@ -132,6 +135,30 @@ pub struct WindowInfo {
     /// `Some(true)` when the app runs as administrator and iSensei does not,
     /// so the OS will not let us read it. `None` when this could not be told.
     pub elevated_above_us: Option<bool>,
+}
+
+impl WindowInfo {
+    /// The app's own name as its main window shows it, e.g. "LibreOffice Calc" from
+    /// "budget.ods — LibreOffice Calc". For a dialog this comes from the window that
+    /// owns it. Document names before the dash are left out. Tells apart apps that
+    /// share one process (Calc and Writer are both `soffice.bin`).
+    pub fn app_name(&self) -> String {
+        let title = if self.owner_title.trim().is_empty() {
+            &self.title
+        } else {
+            &self.owner_title
+        };
+        let clean: String = title
+            .chars()
+            .filter(|c| !matches!(c, '\u{200e}' | '\u{200f}' | '\u{202a}'..='\u{202e}'))
+            .collect();
+        let last = [" \u{2014} ", " \u{2013} ", " - "]
+            .iter()
+            .filter_map(|sep| clean.rfind(sep).map(|i| i + sep.len()))
+            .max()
+            .map_or(clean.as_str(), |i| &clean[i..]);
+        last.trim().chars().take(60).collect()
+    }
 }
 
 /// A captured window image: 32-bit BGRA, top-down rows, `width * 4` bytes per row.
@@ -343,5 +370,29 @@ mod tests {
         assert!(Status::TextOnly.can_point());
         assert!(!Status::Elevated.can_point());
         assert!(!Status::Unreadable.can_point());
+    }
+
+    #[test]
+    fn app_name_drops_the_document_and_uses_the_owner_for_dialogs() {
+        let mut w = WindowInfo {
+            handle: 0,
+            process_id: 1,
+            process_name: "soffice.bin".into(),
+            title: "budget-ar.fods \u{200f} \u{2014} LibreOffice Calc".into(),
+            class_name: "SALFRAME".into(),
+            owner_title: String::new(),
+            rect: Rect::new(0, 0, 10, 10),
+            scale: 1.0,
+            rtl_layout: false,
+            minimized: false,
+            elevated_above_us: None,
+        };
+        assert_eq!(w.app_name(), "LibreOffice Calc");
+        w.title = "Sort".into();
+        w.owner_title = "letter.odt - LibreOffice Writer".into();
+        assert_eq!(w.app_name(), "LibreOffice Writer");
+        w.owner_title = String::new();
+        w.title = "Calculator".into();
+        assert_eq!(w.app_name(), "Calculator");
     }
 }

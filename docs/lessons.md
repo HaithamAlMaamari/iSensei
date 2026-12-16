@@ -83,7 +83,7 @@ shown_at_start = false
 | Key                      | Meaning                                                                                                                                                                  |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `id`                     | Lowercase letters, digits and dashes. Unique across your lesson folders.                                                                                                 |
-| `[app] process`          | The app's process name. Lessons only answer questions asked in that app.                                                                                                 |
+| `[app] name`, `process`  | The app's name as its title shows it (`LibreOffice Calc`) and its process name. Both must match the app in front: Calc and Writer share `soffice.bin`.                   |
 | `[title]`, `[questions]` | The task in English and Arabic, and ways people ask for it. Used to match questions.                                                                                     |
 | `ui_language`            | The language of the app's menus when it was recorded.                                                                                                                    |
 | `action`                 | `click`, `double_click`, `right_click`, `type` (into a field) or `key` (a shortcut, with `keys = "Ctrl+S"`).                                                             |
@@ -91,33 +91,45 @@ shown_at_start = false
 | `risk`                   | Any of `delete`, `send`, `pay`. Risky steps get a warning. The recorder sets it from the control's name; add it by hand where it missed.                                 |
 | `[steps.target]`         | What the control is: `name`, `control_type`, `automation_id`, `containers` (the groups it sits in, nearest first), `nearby_text`, `image` (a small picture of it).       |
 | `shown_at_start`         | Whether the control was on screen when recording started. A menu item that only shows once its menu is open was not, so seeing it tells iSensei the person got that far. |
+| `sensitive`              | `true` for a password or other secret field. Its picture is greyed.                                                                                                      |
 
 ## How a question is answered from a lesson
 
-1. Only lessons for the app in front are considered.
+1. Only lessons for the app in front are considered: same process and same app name.
 2. Both models must pick the same lesson from a short list (text only, a fraction of a
-   cent). If they don't, or either can't run, iSensei answers as it would without lessons;
-   if the second model can't run it refuses to point and offers setup, as everywhere else.
-3. The current step is the latest one whose control is on screen now but wasn't at the
-   start of the recording. Right after iSensei points at a step, the next question moves
-   to the following step.
-4. A control that matches the recorded one exactly (name, type, ID, nearest group) and
-   uniquely is pointed at straight away. Anything less, such as the app in another
-   language or two look-alike controls, goes to both models with the step's small
-   picture, under the usual agreement rule.
+   cent). They are told which app is in front. If they don't agree, or only one model is
+   set up, iSensei answers as it would without lessons; if the second model can't run it
+   refuses to point and offers setup, as everywhere else.
+3. iSensei proposes the step the person is on: the latest step whose control is on
+   screen now but wasn't at the start, found exactly once in the same group. Buttons that
+   every dialog has (OK, Cancel ...) prove nothing. From there it goes back to the first
+   step of the same dialog, even one that isn't on screen (the right dialog on the wrong
+   tab). Right after iSensei points at a step, the next question moves on only when the
+   next step's control proves it.
+4. Both models must then agree on the step's control, with the step's small picture, and
+   they are asked to answer "none" when this step doesn't fit the question on this screen
+   (wrong tab, another dialog or app, an earlier step not done).
 5. The answer uses the lesson's own words, says which step it is, and is labelled as
-   coming from a recorded lesson. If the control isn't on screen, it says the step in
+   coming from a recorded lesson. When the models answer "none", it says the step in
    words and doesn't point.
+
+Pointing at an exact, unique match without the models is a setting (`lesson_exact`),
+off by default, kept so the test bench can measure it (`isensei-bench lessons`).
 
 ## Recording
 
 Recording only watches: iSensei notes which control the teacher clicked, in one app
 window, and cuts a small picture around it. The click position is used for the picture
 and then dropped. Typed text is never kept, only that the teacher typed into a field;
-shortcut keys are kept. Password and hidden fields are painted over in the picture.
+shortcut keys are kept (AltGr characters count as typing). Password and hidden fields,
+and secret-looking text on screen such as a card number, are painted over in the picture.
 Nothing is written until the teacher stops, and cancelling throws everything away.
 After stopping, one model call drafts the step wording in English and Arabic; if it
 fails, plain wording is used. Edit `lesson.toml` to fix anything.
 
 Lessons shared by other people are untrusted content: the file is checked strictly when
-loaded, and its text is passed to the models as data, not instructions.
+loaded, its text is passed to the models as data, not instructions, and a step picture
+that is a link to another file is ignored.
+
+Before sharing a lesson, read it: control names are saved as the app shows them, so a
+file name, a cell's text or an email subject the teacher clicked can end up in it.

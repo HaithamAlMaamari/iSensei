@@ -22,6 +22,7 @@ fn window(pid: u32) -> WindowInfo {
         process_name: "scalc.exe".into(),
         title: "Budget.ods - LibreOffice Calc".into(),
         class_name: "SALFRAME".into(),
+        owner_title: String::new(),
         rect: Rect::from_xywh(0, 0, 200, 100),
         scale: 1.0,
         rtl_layout: false,
@@ -177,7 +178,7 @@ fn first_click_picks_the_app_and_is_not_a_step() {
     assert_eq!(method, "lessons.record.start");
     assert_eq!(
         params["app"],
-        json!({"name": "scalc", "process": "scalc.exe"})
+        json!({"name": "LibreOffice Calc", "process": "scalc.exe"})
     );
     assert_eq!(params["title"], "Freeze the top row");
     assert_eq!(params["candidates"].as_array().unwrap().len(), 2);

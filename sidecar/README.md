@@ -168,7 +168,8 @@ Request: `question`; `snapshot` = `{status, window: {rect, rtl_layout},
 candidates: [WP2 Candidate JSON], controls?: [{name, control_type, rect}],
 image: {width, height, bgra: base64} | {png: base64}}`; optional `language`
 (`ar`/`en`, detected from the question otherwise) and `settings` (`picker`,
-`checker`, `grounder` role names, `null` to turn one off; `zoom`). Rects are
+`checker`, `grounder` role names, `null` to turn one off; `zoom`; `lesson_exact`,
+off by default). Rects are
 physical screen pixels; the image is the window at `window.rect`.
 
 Result: `action` (`point`, `none`, `not_sure`, `cannot_see`, `error`), `target`
@@ -182,10 +183,13 @@ from delete/send/pay words in the question and target name, English and Arabic),
 `rounds` (each role's pick per round, for the test bench), `latency_ms`, `usage`.
 
 A recorded lesson for the app in front answers first (`docs/lessons.md`). Send the
-app's process name as `snapshot.window.process`. Its reasons: `lesson_exact` (the
-recorded control was found exactly, no pointing round), `lesson_` + any pointing
-reason when the models found it, `lesson_not_on_screen`, `lesson_say` (a shortcut
-step). The explanation is the lesson's own words. A `lesson` round comes first in
+app's process name as `snapshot.window.process` and its name from the title as
+`snapshot.window.app` (`LibreOffice Calc`; Calc and Writer share one process). Both
+models must agree on the lesson and then on the step's control; with no checker set up
+there is no lesson answer. Its reasons: `lesson_` + any pointing reason when the models
+agreed, `lesson_not_on_screen` (the models found the step doesn't fit this screen),
+`lesson_say` (a shortcut step), and `lesson_exact` only with `settings.lesson_exact`
+(exact match pointed at without a pointing round; for the bench). The explanation is the lesson's own words. A `lesson` round comes first in
 `rounds`.
 
 `reason` codes for the UI's wording: `agreed`, `agreed_same_control`, `agreed_after_runoff`, `both_none`,

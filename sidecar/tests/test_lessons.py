@@ -18,8 +18,10 @@ from isensei_sidecar.lessons.format import parse_lesson, to_toml
 from isensei_sidecar.lessons.match import (
     current_step,
     find_target,
+    lesson_request,
     normalize,
     shortlist,
+    step_question,
     words,
 )
 from isensei_sidecar.point import PointRequest
@@ -116,9 +118,13 @@ def menu_item(cid: int, name: str, container: str, lang: str = "en") -> dict[str
     }
 
 
-def snap(menu_open: bool = False, lang: str = "en", process: str = PROCESS) -> dict[str, Any]:
+def snap(
+    menu_open: bool = False, lang: str = "en", process: str = PROCESS, app: str = ""
+) -> dict[str, Any]:
     s = snapshot(lang)
     s["window"]["process"] = process
+    if app:
+        s["window"]["app"] = app
     if menu_open:
         name = "فرز تصاعدي" if lang == "ar" else "Sort Ascending"
         s["candidates"].append(menu_item(13, name, "ورقة" if lang == "ar" else "Sheet", lang))
@@ -133,7 +139,10 @@ def ask(
     **kw: Any,
 ) -> tuple[Any, ReplayBrain]:
     brain = ReplayBrain(replies)
-    req = PointRequest.from_json({"question": question, "snapshot": kw.pop("snapshot", snap())})
+    obj: dict[str, Any] = {"question": question, "snapshot": kw.pop("snapshot", snap())}
+    if "settings" in kw:
+        obj["settings"] = kw.pop("settings")
+    req = PointRequest.from_json(obj)
     return asyncio.run(lessons.answer(brain, req)), brain
 
 
@@ -253,12 +262,42 @@ def test_current_step_needs_proof_of_progress() -> None:
 # ----------------------------------------------------------------- answering
 
 
-def test_agreed_lesson_and_exact_match_points_without_a_pointing_round(
+def test_agreed_lesson_still_needs_both_models_to_agree_on_the_control(
     lessons: Lessons,
 ) -> None:
     d, brain = ask(
         lessons,
+        {
+            "picker": [lesson_reply("sort-ascending"), reply(3)],
+            "checker": [lesson_reply("sort-ascending"), reply(3)],
+        },
+    )
+    assert d.action == "point" and d.reason == "lesson_agreed" and d.target.id == 3
+    assert [r.kind for r in d.rounds] == ["lesson", "full"]
+    # The pointing question carries the person's question and asks whether the step fits.
+    text = "".join(
+        p.text for p in brain.requests[1][1].messages[0].parts if isinstance(p, TextPart)
+    )
+    assert "sort my list alphabetically" in text and "Answer null" in text
+
+
+def test_models_refusing_the_step_means_words_not_a_point(lessons: Lessons) -> None:
+    d, _ = ask(
+        lessons,
+        {
+            "picker": [lesson_reply("sort-ascending"), reply(None)],
+            "checker": [lesson_reply("sort-ascending"), reply(None)],
+        },
+    )
+    assert d.action == "none" and d.reason == "lesson_not_on_screen" and d.target is None
+    assert d.explanation == "Open the Sheet menu."
+
+
+def test_exact_match_without_models_only_when_switched_on(lessons: Lessons) -> None:
+    d, brain = ask(
+        lessons,
         {"picker": [lesson_reply("sort-ascending")], "checker": [lesson_reply("sort-ascending")]},
+        settings={"lesson_exact": True},
     )
     assert d.action == "point" and d.reason == "lesson_exact"
     assert d.target.id == 3 and d.target.name == "Sheet"
@@ -282,8 +321,18 @@ def test_agreed_lesson_and_exact_match_points_without_a_pointing_round(
 
 def test_next_question_moves_to_the_next_step(lessons: Lessons) -> None:
     both = {
-        "picker": [lesson_reply("sort-ascending")] * 2,
-        "checker": [lesson_reply("sort-ascending")] * 2,
+        "picker": [
+            lesson_reply("sort-ascending"),
+            reply(3),
+            lesson_reply("sort-ascending"),
+            reply(13),
+        ],
+        "checker": [
+            lesson_reply("sort-ascending"),
+            reply(3),
+            lesson_reply("sort-ascending"),
+            reply(13),
+        ],
     }
     brain = ReplayBrain(both)
     first = PointRequest.from_json({"question": "sort my list", "snapshot": snap()})
@@ -298,7 +347,10 @@ def test_next_question_moves_to_the_next_step(lessons: Lessons) -> None:
 def test_answer_in_arabic_uses_the_arabic_step(lessons: Lessons) -> None:
     d, _ = ask(
         lessons,
-        {"picker": [lesson_reply("sort-ascending")], "checker": [lesson_reply("sort-ascending")]},
+        {
+            "picker": [lesson_reply("sort-ascending"), reply(3)],
+            "checker": [lesson_reply("sort-ascending"), reply(3)],
+        },
         question="كيف أرتب القائمة أبجديًا؟",
     )
     assert d.language == "ar" and d.explanation == "افتح قائمة «ورقة»."
@@ -336,13 +388,11 @@ def test_picker_failure_is_an_error(lessons: Lessons) -> None:
     assert d.action == "error" and d.reason == "picker_auth"
 
 
-def test_single_model_mode_needs_high_confidence(tmp_path: Path) -> None:
+def test_no_lesson_answer_from_one_model(tmp_path: Path) -> None:
     write_lesson(tmp_path, SORT_LESSON)
     lessons = Lessons(Library([tmp_path]))
-    d, _ = ask(lessons, {"picker": [lesson_reply("sort-ascending", "medium")]})
-    assert d is None
-    d, _ = ask(lessons, {"picker": [lesson_reply("sort-ascending", "high")]})
-    assert d is not None and d.action == "point"
+    d, brain = ask(lessons, {"picker": [lesson_reply("sort-ascending", "high")]})
+    assert d is None and brain.requests == []
 
 
 def test_other_apps_and_unreadable_windows_skip_lessons(lessons: Lessons) -> None:
@@ -423,9 +473,42 @@ def test_risky_step_is_flagged(tmp_path: Path) -> None:
     lessons = Lessons(Library([tmp_path]))
     d, _ = ask(
         lessons,
-        {"picker": [lesson_reply("sort-ascending")], "checker": [lesson_reply("sort-ascending")]},
+        {
+            "picker": [lesson_reply("sort-ascending"), reply(10)],
+            "checker": [lesson_reply("sort-ascending"), reply(10)],
+        },
     )
-    assert d.action == "point" and d.target.name == "Delete Rows" and d.risk == ("delete",)
+    assert d.action == "point" and d.risk == ("delete",)
+
+
+def test_lessons_from_another_app_on_the_same_process_are_skipped(tmp_path: Path) -> None:
+    write_lesson(tmp_path, SORT_LESSON)  # recorded in "Spreadsheet"
+    lessons = Lessons(Library([tmp_path]))
+    d, brain = ask(lessons, {"picker": [], "checker": []}, snapshot=snap(app="Word Processor"))
+    assert d is None and brain.requests == []
+    assert Library([tmp_path]).for_app(PROCESS, "spreadsheet")
+
+
+def test_lesson_pick_names_the_app_in_front() -> None:
+    lesson = parse_lesson(tomllib.loads(SORT_LESSON))
+    req = lesson_request("sort", [lesson], "Spreadsheet")
+    text = req.messages[0].parts[0].text  # type: ignore[union-attr]
+    assert "App in front: Spreadsheet" in text and '"app": "Spreadsheet"' in text
+
+
+def test_step_question_asks_whether_the_step_fits() -> None:
+    lesson = parse_lesson(tomllib.loads(SORT_LESSON))
+    q = step_question(lesson, 1, "sort my list", "en")
+    assert "step 2 of 2" in q and "Open the Sheet menu." in q and "another tab" in q
+
+
+def test_linked_step_picture_is_refused(tmp_path: Path) -> None:
+    folder = write_lesson(tmp_path, SORT_LESSON)
+    outside = tmp_path / "elsewhere.png"
+    outside.write_bytes(window_image().to_png())
+    (folder / "step-2.png").symlink_to(outside)
+    lesson = Library([tmp_path]).for_app(PROCESS)[0]
+    assert lesson.image_path(lesson.steps[1]) is None
 
 
 def test_progress_is_forgotten_after_ten_minutes(tmp_path: Path) -> None:
@@ -614,10 +697,47 @@ def _screen_with_underline_in(container: list[str]) -> tuple[Candidate, ...]:
     return candidates(s)
 
 
+def _dialog_screen(with_step2: bool) -> tuple[Candidate, ...]:
+    s = snap(menu_open=True)
+    s["candidates"][-1]["containers"] = ["Options", "Sort"]
+    if not with_step2:
+        s["candidates"].pop()  # step 2's control is on another tab
+    for c in s["candidates"]:
+        if c["name"] == "Underline":
+            c["containers"] = ["Sort"]
+    return candidates(s)
+
+
 def test_current_step_in_a_dialog_is_the_first_step_on_it() -> None:
-    # Steps 2 and 3 show at once, like a radio button and OK in one dialog.
-    lesson = _with_third_step([], [])
-    assert current_step(lesson, _screen_with_underline_in([]), None)[0] == 1
+    # Steps 2 and 3 show at once, like a radio button and its dialog's next control.
+    lesson = _with_third_step(["Sort"], ["Options", "Sort"])
+    assert current_step(lesson, _dialog_screen(with_step2=True), None)[0] == 1
+    # Step 2's control is not shown (wrong tab): still step 2, not step 3.
+    at, found = current_step(lesson, _dialog_screen(with_step2=False), None)
+    assert at == 1 and found[1].found == "absent"
+
+
+def test_a_generic_button_proves_nothing() -> None:
+    data = tomllib.loads(SORT_LESSON)
+    data["steps"].append(
+        {
+            "action": "click",
+            "say": {"en": "Click OK."},
+            "target": {
+                "name": "OK",
+                "control_type": "Button",
+                "containers": ["Other dialog"],
+                "shown_at_start": False,
+            },
+        }
+    )
+    lesson = parse_lesson(data)
+    s = snap()
+    # The lesson's OK sat in "Other dialog"; an OK with no group says nothing about which
+    # dialog is open, so it does not jump to the last step.
+    s["candidates"].append({**menu_item(40, "OK", "Other dialog"), "control_type": "Button"})
+    s["candidates"][-1]["containers"] = []
+    assert current_step(lesson, candidates(s), None)[0] == 0
 
 
 def test_current_step_in_a_submenu_is_the_revealed_item() -> None:

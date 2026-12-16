@@ -32,14 +32,16 @@ const DOUBLE_CLICK_MS: u32 = 500;
 /// Controls a person types into.
 const FIELD_TYPES: &[&str] = &["Edit", "ComboBox", "Document", "Spinner", "DataItem"];
 
-/// Fast read for each step: tree and image, no OCR.
+/// Read for each step: tree, image and on-screen text. The text is needed so the
+/// privacy gate can paint over secret-looking words (a card number in a cell next to
+/// the clicked control) before any part of the picture is kept.
 pub fn step_options() -> ReadOptions {
     ReadOptions {
         walk: WalkLimits {
             budget_ms: 1500,
             ..WalkLimits::default()
         },
-        skip_ocr: true,
+        skip_ocr: false,
         keep_image: true,
         ..ReadOptions::default()
     }
@@ -269,10 +271,13 @@ impl Session {
             return Ok(());
         }
         let process = window.process_name.clone();
-        let name = process
-            .rsplit_once('.')
-            .map(|(stem, _)| stem.to_owned())
-            .unwrap_or_else(|| process.clone());
+        let mut name = crate::ask::flow::app_name(window);
+        if name.is_empty() {
+            name = process
+                .rsplit_once('.')
+                .map(|(stem, _)| stem.to_owned())
+                .unwrap_or_else(|| process.clone());
+        }
         let params = json!({
             "title": self.title,
             "language": self.language,

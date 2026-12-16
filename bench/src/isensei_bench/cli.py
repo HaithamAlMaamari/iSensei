@@ -222,6 +222,42 @@ def cmd_run(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_lessons(args: argparse.Namespace) -> int:
+    from isensei_bench import lessons as lb
+
+    ts = _ts(args)
+    lessons = lb.load_lessons()
+    cases = lb.load_cases()
+    if args.kind:
+        cases = [c for c in cases if c.kind in args.kind.split(",")]
+    if args.limit:
+        cases = cases[: args.limit]
+    if not args.live:
+        outcomes = [lb.local_outcome(ts, lessons, c) for c in cases]
+        print(lb.report("Exact-match shortcut (lesson_exact on), no models", outcomes))
+        return 0
+    cost = len(cases) * lb.LIVE_CENTS_PER_CASE / 100
+    print(f"live run: {len(cases)} cases, about ${cost:.2f} at most (less with caching)")
+    if not args.yes:
+        print("add --yes to spend it")
+        return 2
+    from isensei_sidecar.brain import Brain, load_config
+    from isensei_sidecar.keys import KeyringStore
+
+    brain = Brain(load_config(args.config), KeyringStore())
+
+    def progress(done: int, total: int) -> None:
+        if done % 10 == 0 or done == total:
+            print(f"  {done}/{total}", flush=True)
+
+    outcomes = lb.run_live(brain, ts, lessons, cases, progress)
+    md = lb.report("Recorded lessons, both models (product path)", outcomes)
+    print(md)
+    if args.out:
+        args.out.write_text(md + "\n", encoding="utf-8", newline="\n")
+    return 0
+
+
 def cmd_report(args: argparse.Namespace) -> int:
     ts = _ts(args)
     runs = [read_results(p) for p in args.results]
@@ -327,6 +363,17 @@ def parser() -> argparse.ArgumentParser:
     run.add_argument("--concurrency", type=int, default=4)
     _add_selection(run)
     run.set_defaults(func=cmd_run)
+
+    les = sub.add_parser(
+        "lessons", help="ask recorded lessons on every captured screen and count wrong points"
+    )
+    les.add_argument("--live", action="store_true", help="use both models (costs money)")
+    les.add_argument("--yes", action="store_true", help="confirm the live cost")
+    les.add_argument("--kind", help="only these case kinds, comma separated")
+    les.add_argument("--limit", type=int, default=0)
+    les.add_argument("--config", type=Path, help="models config (live)")
+    les.add_argument("--out", type=Path, help="write the live report here")
+    les.set_defaults(func=cmd_lessons)
 
     rep = sub.add_parser("report", help="report one results file, or compare several")
     rep.add_argument("results", type=Path, nargs="+")

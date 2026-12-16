@@ -15,6 +15,7 @@ fn win(process: &str, title: &str) -> WindowInfo {
         process_name: process.into(),
         title: title.into(),
         class_name: "X".into(),
+        owner_title: String::new(),
         rect: Rect::from_xywh(100, 100, 400, 300),
         scale: 1.0,
         rtl_layout: false,

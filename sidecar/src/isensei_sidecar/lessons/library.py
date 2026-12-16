@@ -78,13 +78,25 @@ class Library:
                 lessons.append(item)
         return lessons, errors
 
-    def for_app(self, process: str) -> list[Lesson]:
-        """Lessons recorded in the app with this process name (case ignored)."""
+    def for_app(self, process: str, app: str = "") -> list[Lesson]:
+        """Lessons recorded in this app: same process name (case ignored) and, when both
+        are known, the same app name. Calc and Writer share ``soffice.bin`` and differ
+        only by name."""
         if not process:
             return []
         key = process.casefold()
-        return [x for x in self.scan()[0] if x.process.casefold() == key]
+        return [x for x in self.scan()[0] if x.process.casefold() == key and same_app(x, app)]
 
     def writable_dir(self) -> Path:
         """Where new recordings are saved."""
         return self.dirs[0]
+
+
+def same_app(lesson: Lesson, app: str) -> bool:
+    """``app`` (from the window in front) names the lesson's app, or either is unknown.
+    A lesson whose name is only its process stem (``soffice``) says nothing more."""
+    name = lesson.app_name.strip()
+    stem = lesson.process.rsplit(".", 1)[0]
+    if not app.strip() or not name or name.casefold() == stem.casefold():
+        return True
+    return " ".join(name.casefold().split()) == " ".join(app.casefold().split())

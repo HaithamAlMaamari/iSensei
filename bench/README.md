@@ -27,7 +27,8 @@ pointing/
   states/<app>.toml           screen states and how to set each up by hand
   items/<app>/<state>.<lang>.toml   questions (append only; ids never change)
   screens/<app>/<state>.<ui>/ screen.toml, dump.json (WP2 see_dump), image.png
-  lessons/<app>/<id>/lesson.toml   recorded lessons, checked on the captured screens
+  lessons/<app>/<id>/lesson.toml   recorded lessons for the lesson bench
+  lessons/cases.toml          lesson bench: lesson x screen -> mark to point at, or none
   configs/bakeoff.toml        models config for the bake-off (names only, no keys)
   sample/                     public sample files to open while capturing
 results/                      run outputs (git-ignored)
@@ -35,7 +36,7 @@ results/                      run outputs (git-ignored)
 
 Today: 213 English and 213 Arabic questions on Calc (about 13% "none"), and 309 per language on Paint, Calculator, Settings and Writer. Arabic questions run on English Windows for the Windows apps, and on both UIs for Calc and Writer.
 
-Recorded lessons (`tests/test_lessons.py`) are checked without models: on each captured screen, which step the person is on and whether its control is found exactly once. A lesson recorded in one UI language must not match the other language's screen on its own. Format: [docs/lessons.md](../docs/lessons.md).
+Recorded lessons: `pointing/lessons/cases.toml` asks each bench lesson on every captured Calc and Writer screen (right state, other UI language, wrong dialog or tab, Writer, and simulated stale lessons) and says what should be pointed at, or nothing. `uv run isensei-bench lessons` scores the exact-match shortcut with no models; `--live --yes` runs the product path with both models (it prints the cost first, about 4 cents a case at most). Format: [docs/lessons.md](../docs/lessons.md).
 
 Latest result on the four new apps, with method and caveats: [pointing/CHANGES.md](pointing/CHANGES.md).
 

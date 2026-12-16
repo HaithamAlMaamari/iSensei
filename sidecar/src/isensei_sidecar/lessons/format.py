@@ -56,6 +56,9 @@ class TargetSpec:
     # shows once its menu is open was not, so seeing it proves the person got that far.
     # None: not known (a hand-written lesson).
     shown_at_start: bool | None = None
+    # A password or other secret field: its picture is greyed and it is never typed into
+    # on the person's behalf (nothing is), only named.
+    sensitive: bool = False
 
 
 @dataclass(frozen=True)
@@ -87,9 +90,14 @@ class Lesson:
         return self.title.get(language) or next((t for t in self.title.values() if t), self.id)
 
     def image_path(self, step: Step) -> Path | None:
+        """The step's picture, if it is a plain file in the lesson folder. A link is
+        refused: a shared lesson must not point at another picture on this computer."""
         if self.folder is None or step.target is None or step.target.image is None:
             return None
-        return self.folder / step.target.image
+        path = self.folder / step.target.image
+        if path.is_symlink() or not path.is_file():
+            return None
+        return path
 
 
 # ----------------------------------------------------------------- reading
@@ -150,6 +158,7 @@ def _target(obj: Any, where: str) -> TargetSpec:
             "nearby_text",
             "image",
             "shown_at_start",
+            "sensitive",
         },
         where,
     )
@@ -159,6 +168,9 @@ def _target(obj: Any, where: str) -> TargetSpec:
     shown = obj.get("shown_at_start")
     if shown is not None and not isinstance(shown, bool):
         raise LessonError(f"{where}.shown_at_start must be true or false")
+    sensitive = obj.get("sensitive", False)
+    if not isinstance(sensitive, bool):
+        raise LessonError(f"{where}.sensitive must be true or false")
     return TargetSpec(
         name=_text(obj.get("name"), f"{where}.name", MAX_NAME),
         control_type=_text(obj.get("control_type"), f"{where}.control_type", 40, required=True),
@@ -167,6 +179,7 @@ def _target(obj: Any, where: str) -> TargetSpec:
         nearby_text=_texts(obj.get("nearby_text"), f"{where}.nearby_text"),
         image=image,
         shown_at_start=shown,
+        sensitive=sensitive,
     )
 
 
@@ -312,4 +325,6 @@ def to_toml(lesson: Lesson) -> str:
             lines.append(f"image = {_str(t.image)}")
         if t.shown_at_start is not None:
             lines.append(f"shown_at_start = {'true' if t.shown_at_start else 'false'}")
+        if t.sensitive:
+            lines.append("sensitive = true")
     return "\n".join(lines) + "\n"
