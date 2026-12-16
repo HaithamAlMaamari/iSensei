@@ -249,6 +249,8 @@ class Pick:
     latency_ms: int = 0
     input_tokens: int | None = None
     output_tokens: int | None = None
+    cache_read_tokens: int | None = None
+    cache_write_tokens: int | None = None
 
     @property
     def ok(self) -> bool:
@@ -265,7 +267,12 @@ class Pick:
             "also_ok": list(self.also_ok),
             "error": self.error,
             "latency_ms": self.latency_ms,
-            "usage": {"input_tokens": self.input_tokens, "output_tokens": self.output_tokens},
+            "usage": {
+                "input_tokens": self.input_tokens,
+                "output_tokens": self.output_tokens,
+                "cache_read_tokens": self.cache_read_tokens,
+                "cache_write_tokens": self.cache_write_tokens,
+            },
         }
 
 
@@ -339,5 +346,7 @@ class Decision:
             "usage": {
                 "input_tokens": sum(p.input_tokens or 0 for p in picks),
                 "output_tokens": sum(p.output_tokens or 0 for p in picks),
+                "cache_read_tokens": sum(p.cache_read_tokens or 0 for p in picks),
+                "cache_write_tokens": sum(p.cache_write_tokens or 0 for p in picks),
             },
         }

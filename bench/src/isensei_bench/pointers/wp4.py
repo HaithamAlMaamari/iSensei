@@ -85,6 +85,8 @@ def to_decision(result: Any) -> Decision:
                     "confidence": _get(pick, "confidence"),
                     "also_ok": list(_get(pick, "also_ok") or []),
                     "error": _get(pick, "error"),
+                    # Per call, so cost and cache hits can be split by model.
+                    "usage": dict(_get(pick, "usage") or {}),
                 }
             )
     return Decision(
@@ -96,6 +98,8 @@ def to_decision(result: Any) -> Decision:
         latency_ms=int(_get(result, "latency_ms", 0) or 0),
         input_tokens=int(_get(usage, "input_tokens", 0) or 0),
         output_tokens=int(_get(usage, "output_tokens", 0) or 0),
+        cache_read_tokens=int(_get(usage, "cache_read_tokens", 0) or 0),
+        cache_write_tokens=int(_get(usage, "cache_write_tokens", 0) or 0),
         trace=trace,
         error=redact(str(_get(result, "reason", "") or "")) if action == "error" else "",
     )

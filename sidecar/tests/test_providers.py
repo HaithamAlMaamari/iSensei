@@ -8,7 +8,9 @@ import httpx2
 
 from isensei_sidecar.brain import Brain
 from isensei_sidecar.brain.config import RoleConfig
-from tests.conftest import KEYS, PNG_1PX, FakeServer, question
+from isensei_sidecar.brain.providers.anthropic_provider import AnthropicProvider
+from isensei_sidecar.brain.types import ChatRequest, ImagePart, Message, TextPart
+from tests.conftest import KEYS, PNG_1PX, FakeServer, question, recorded
 
 ANTHROPIC = "api.anthropic.com"
 GEMINI = "generativelanguage.googleapis.com"
@@ -161,3 +163,72 @@ def test_transport_is_mocked_not_live(server: FakeServer) -> None:
     # Guard: the fake server answers 404 for anything unrecorded, so no test can go live.
     response = server.handler(httpx2.Request("POST", "https://example.com/"))
     assert response.status_code == 404
+
+
+def test_anthropic_marks_cache_points_and_counts_cached_input(
+    brain: Brain, server: FakeServer
+) -> None:
+    server.serve(ANTHROPIC, "anthropic_cached.json")
+    request = replace(
+        question(),
+        cache_system=True,
+        messages=(
+            Message(
+                role="user",
+                parts=(
+                    ImagePart(PNG_1PX),
+                    TextPart("<boxes>...</boxes>", cache=True),
+                    TextPart("Where is the Bold button?"),
+                ),
+            ),
+        ),
+    )
+    result = asyncio.run(brain.ask("picker", request))
+
+    # The whole prompt, the part read from the cache, and what was written to it.
+    assert result.usage.input_tokens == 5230
+    assert (result.usage.cache_read_tokens, result.usage.cache_write_tokens) == (5200, 0)
+
+    sent = server.body(ANTHROPIC)
+    ephemeral = {"type": "ephemeral"}
+    assert sent["system"] == [
+        {
+            "type": "text",
+            "text": "You point at one numbered box or say none.",
+            "cache_control": ephemeral,
+        }
+    ]
+    image, boxes, asked = sent["messages"][0]["content"]
+    assert "cache_control" not in image
+    assert boxes == {"type": "text", "text": "<boxes>...</boxes>", "cache_control": ephemeral}
+    assert asked == {"type": "text", "text": "Where is the Bold button?"}
+
+
+def test_anthropic_without_cache_points_sends_plain_system(
+    brain: Brain, server: FakeServer
+) -> None:
+    server.serve(ANTHROPIC, "anthropic_messages.json")
+    result = asyncio.run(brain.ask("picker", question()))
+    sent = server.body(ANTHROPIC)
+    assert isinstance(sent["system"], str)
+    assert all("cache_control" not in b for b in sent["messages"][0]["content"])
+    assert (result.usage.cache_read_tokens, result.usage.cache_write_tokens) == (0, 0)
+
+
+def test_anthropic_keeps_at_most_four_cache_points() -> None:
+    parts = tuple(TextPart(f"part {i}", cache=True) for i in range(6))
+    request = ChatRequest(
+        system="s", cache_system=True, messages=(Message(role="user", parts=parts),)
+    )
+    blocks = AnthropicProvider.build_messages(request)[0]["content"]
+    marked = [b["text"] for b in blocks if "cache_control" in b]
+    assert marked == ["part 3", "part 4", "part 5"]  # 3 here + 1 on the system prompt
+
+
+def test_gemini_reports_implicitly_cached_input(brain: Brain, server: FakeServer) -> None:
+    status, body = recorded("gemini_generate.json")
+    body["usageMetadata"]["cachedContentTokenCount"] = 1024
+    server.routes[GEMINI] = lambda _req: httpx2.Response(status, json=body)
+    result = asyncio.run(brain.ask("checker", question(schema=True)))
+    assert result.usage.input_tokens == 1301  # Gemini's count already includes the cached part
+    assert result.usage.cache_read_tokens == 1024

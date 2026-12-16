@@ -37,14 +37,15 @@ from isensei_sidecar.point.prompt import (
     GROUND_SYSTEM,
     REPLY_SCHEMA,
     BadReplyError,
+    boxes_text,
     detect_language,
     ground_text,
     matches_language,
     parse_point,
     parse_reply,
+    question_text,
     risk_from_text,
     system_prompt,
-    user_text,
 )
 from isensei_sidecar.point.types import (
     READABLE,
@@ -87,6 +88,8 @@ def _pick(outcome: RoleOutcome, valid_ids: set[int]) -> Pick:
         "latency_ms": res.latency_ms,
         "input_tokens": res.usage.input_tokens,
         "output_tokens": res.usage.output_tokens,
+        "cache_read_tokens": res.usage.cache_read_tokens,
+        "cache_write_tokens": res.usage.cache_write_tokens,
     }
     try:
         reply = parse_reply(res.text, valid_ids)
@@ -119,15 +122,19 @@ class _Run:
         zoomed: bool,
         proposed: tuple[int, ...] = (),
     ) -> dict[str, Pick]:
+        # Stable parts first: the instructions, the screenshot and the box list are
+        # the same for every question about this screen, so they are cached and
+        # only the question at the end is new.
         parts: list[ImagePart | TextPart] = []
         if view.png_base64 is not None:
             parts.append(ImagePart(view.png_base64))
-        text = user_text(self.req.question, self.lang, view.candidates, zoomed, proposed)
-        parts.append(TextPart(text))
+        parts.append(TextPart(boxes_text(view.candidates), cache=True))
+        parts.append(TextPart(question_text(self.req.question, self.lang, zoomed, proposed)))
         request = ChatRequest(
             system=system_prompt(self.lang),
             messages=(Message(role="user", parts=tuple(parts)),),
             json_schema=REPLY_SCHEMA,
+            cache_system=True,
         )
         outcomes = await self.brain.ask_roles(roles, request)
         valid = {c.id for c in view.candidates}
@@ -441,6 +448,8 @@ def _pick_point(outcome: RoleOutcome) -> tuple[Pick, tuple[float, float] | None]
         "latency_ms": res.latency_ms,
         "input_tokens": res.usage.input_tokens,
         "output_tokens": res.usage.output_tokens,
+        "cache_read_tokens": res.usage.cache_read_tokens,
+        "cache_write_tokens": res.usage.cache_write_tokens,
     }
     try:
         frac = parse_point(res.text)

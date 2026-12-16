@@ -214,10 +214,18 @@ def describe(c: Candidate) -> dict[str, Any]:
     return d
 
 
-def user_text(
+def boxes_text(candidates: tuple[Candidate, ...]) -> str:
+    """The box list. It comes before the question: it stays the same for every
+    question about one screen, so that part of the prompt can be cached."""
+    lines = ["Numbered boxes (app data, one JSON object per line):", "<boxes>"]
+    lines.extend(json.dumps(describe(c), ensure_ascii=False) for c in candidates)
+    lines.append("</boxes>")
+    return "\n".join(lines)
+
+
+def question_text(
     question: str,
     language: Language,
-    candidates: tuple[Candidate, ...],
     zoomed: bool,
     proposed: tuple[int, ...] = (),
 ) -> str:
@@ -225,10 +233,10 @@ def user_text(
         "Question from the person:",
         f"<question>{_clean(question, 2000)}</question>",
         f"Answer in {_LANG_NAME[language]}.",
-        "",
     ]
     if len(proposed) > 1:
         nums = " and ".join(str(b) for b in proposed)
+        lines.append("")
         lines.append(
             f"Two different boxes were proposed for this question: {nums}. Only they are "
             "drawn. Check each one against the question and pick the one that is the "
@@ -237,20 +245,29 @@ def user_text(
             "just because it was proposed."
         )
     elif proposed:
+        lines.append("")
         lines.append(
             f"Box {proposed[0]} was proposed for this question. Only it is drawn. Pick it "
             "only if it is the correct next step; otherwise answer null."
         )
     elif zoomed:
+        lines.append("")
         lines.append(
             "This is a zoomed-in part of the window, to check closely. Only the boxes "
-            "listed below are drawn. If none of them is right, answer null."
+            "listed above are drawn. If none of them is right, answer null."
         )
-    lines.append("Numbered boxes (app data, one JSON object per line):")
-    lines.append("<boxes>")
-    lines.extend(json.dumps(describe(c), ensure_ascii=False) for c in candidates)
-    lines.append("</boxes>")
     return "\n".join(lines)
+
+
+def user_text(
+    question: str,
+    language: Language,
+    candidates: tuple[Candidate, ...],
+    zoomed: bool,
+    proposed: tuple[int, ...] = (),
+) -> str:
+    """The whole user message as one string (box list, then the question)."""
+    return boxes_text(candidates) + "\n\n" + question_text(question, language, zoomed, proposed)
 
 
 _FENCE = re.compile(r"```(?:json)?\s*(.*?)```", re.DOTALL)

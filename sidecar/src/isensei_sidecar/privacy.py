@@ -402,7 +402,10 @@ def scrub_request(request: ChatRequest) -> tuple[ChatRequest, int]:
     messages = tuple(
         Message(
             m.role,
-            tuple(TextPart(clean(p.text)) if isinstance(p, TextPart) else p for p in m.parts),
+            tuple(
+                dataclasses.replace(p, text=clean(p.text)) if isinstance(p, TextPart) else p
+                for p in m.parts
+            ),
         )
         for m in request.messages
     )
