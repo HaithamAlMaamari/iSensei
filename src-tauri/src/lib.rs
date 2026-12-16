@@ -68,6 +68,7 @@ pub fn run() {
             settings::commands::settings_models,
             settings::commands::settings_keys,
             settings::commands::settings_set_key,
+            settings::commands::settings_test_key,
             settings::commands::settings_delete_key,
             settings::commands::settings_save_models,
             settings::commands::settings_check_role,

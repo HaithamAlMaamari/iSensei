@@ -109,13 +109,13 @@ pub fn setup(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
             .build(),
     )?;
     if let Err(e) = handle.global_shortcut().register(question_shortcut()) {
-        // Another app may own the hotkey; the box still opens at startup.
+        // Another app may own the hotkey. Open the box at startup instead, so
+        // iSensei can still be asked something. Otherwise the main window (and its
+        // first-run setup) is the only thing shown at start.
         eprintln!("iSensei: could not register Ctrl+Shift+Space: {e}");
+        let monitors = monitors(&handle);
+        windows::show_question_box(&handle, monitors.iter().find(|m| m.primary))?;
     }
-
-    // v0.1 spike: open the question box at startup so there is something to try.
-    let monitors = monitors(&handle);
-    windows::show_question_box(&handle, monitors.iter().find(|m| m.primary))?;
     Ok(())
 }
 
@@ -218,6 +218,13 @@ fn fly(
         app.emit_to(windows::overlay_label(m.index), FLIGHT_EVENT, event)?;
     }
     Ok(())
+}
+
+/// The flight the pointer shows now, or `None` when it is hidden.
+pub fn current_flight(app: &AppHandle) -> Option<u64> {
+    let state = app.state::<OverlayState>();
+    let inner = state.inner.lock().unwrap_or_else(|e| e.into_inner());
+    inner.pointer.map(|_| inner.flight_id)
 }
 
 pub fn hide_pointer(app: &AppHandle) -> tauri::Result<()> {

@@ -51,6 +51,54 @@ export async function testRoles(roles: string[]): Promise<CmdError | null> {
   return null;
 }
 
+/** Codes that mean the key itself is wrong, so it must not replace a saved one. */
+const KEY_REJECTED = new Set(["auth"]);
+
+export interface TryResult {
+  /** The key is now saved (it worked, or failed for a reason that isn't the key). */
+  saved: boolean;
+  /** Why the test failed, or `null` when it passed. */
+  error: CmdError | null;
+}
+
+/**
+ * Test a pasted key on the roles that use it before saving it, so a bad paste
+ * never replaces a good saved key. A key that the provider rejects is not saved;
+ * one that fails for another reason (no credit, network) is saved, since the key
+ * itself may be fine.
+ */
+export async function tryAndSaveKey(
+  name: string,
+  value: string,
+  roles: string[],
+): Promise<TryResult> {
+  let error: CmdError | null = null;
+  if (roles.length > 0) {
+    try {
+      const r = await invoke<CheckReply>("settings_test_key", {
+        name,
+        value,
+        roles,
+      });
+      if (!r.ok) error = r.error ?? { code: "failed" };
+    } catch (e) {
+      error = e as CmdError;
+    }
+  }
+  if (error && KEY_REJECTED.has(error.code ?? "")) {
+    return { saved: false, error };
+  }
+  try {
+    await invoke("settings_set_key", { name, value });
+  } catch (e) {
+    return { saved: false, error: e as CmdError };
+  }
+  return { saved: true, error };
+}
+
+/** Where each required key stands on the last step. */
+type KeyCheck = "checking" | "ok" | "missing" | CmdError;
+
 export function SetupWizard({
   models,
   keys,
@@ -63,7 +111,7 @@ export function SetupWizard({
   keys: KeysStatus;
   arabicOcrMissing: boolean;
   onKeys: (k: KeysStatus) => void;
-  /** `finished` is true when the user pressed Finish, not "Set up later". */
+  /** `finished` is true when both keys passed and the user pressed Finish; setup opens again at the next start otherwise. */
   onClose: (finished: boolean) => void;
   onUseLocal: () => void;
 }) {
@@ -81,13 +129,44 @@ export function SetupWizard({
   const step = index >= 1 && index <= steps.length ? steps[index - 1] : null;
   const isDone = index === total - 1;
   const missing = missingSetupKeys(models, keys);
+  const [checks, setChecks] = useState<Record<string, KeyCheck>>({});
+
+  // Arriving at the last step tests every saved key again, so "ready" is only
+  // said when both models really answer (right key, credit, model name).
+  const runId = useRef(0);
+  const go = (i: number) => {
+    setIndex(i);
+    if (i !== total - 1) return;
+    const id = ++runId.current;
+    const start: Record<string, KeyCheck> = {};
+    for (const s of steps) start[s.key] = keys[s.key] ? "checking" : "missing";
+    setChecks(start);
+    for (const s of steps) {
+      if (!keys[s.key]) continue;
+      void testRoles(s.roles).then((err) => {
+        if (runId.current === id) {
+          setChecks((c) => ({ ...c, [s.key]: err ?? "ok" }));
+        }
+      });
+    }
+  };
+
+  const checking = Object.values(checks).includes("checking");
+  const failed = steps.filter(
+    (s) => typeof checks[s.key] === "object" && checks[s.key] !== null,
+  );
+  const ready =
+    isDone &&
+    !checking &&
+    steps.length > 0 &&
+    steps.every((s) => checks[s.key] === "ok");
   const list = (names: string[]) =>
     names.map(providerInText).join(lang === "ar" ? "، " : " and ");
 
   const title = step
     ? t("wizard.keyTitle", { provider: providerInText(step.key) })
     : isDone
-      ? t(missing.length ? "wizard.doneTitleNot" : "wizard.doneTitle")
+      ? t(ready ? "wizard.doneTitle" : "wizard.doneTitleNot")
       : t("wizard.introTitle");
 
   return (
@@ -109,7 +188,7 @@ export function SetupWizard({
           <p>{t("wizard.intro2")}</p>
           <p className="muted">{t("wizard.intro3")}</p>
           <div className="row">
-            <button type="button" onClick={() => setIndex(1)}>
+            <button type="button" onClick={() => go(1)}>
               {t("wizard.start")}
             </button>
             <button
@@ -134,17 +213,34 @@ export function SetupWizard({
           stored={keys[step.key] === true}
           onStored={(v) => onKeys({ ...keys, [step.key]: v })}
           onBack={() => setIndex(index - 1)}
-          onNext={() => setIndex(index + 1)}
+          onNext={() => go(index + 1)}
         />
       )}
 
       {isDone && (
         <>
-          {missing.length > 0 ? (
+          {checking && (
+            <p className="note" role="status">
+              {t("wizard.doneChecking")}
+            </p>
+          )}
+          {!checking && missing.length > 0 && (
             <p className="note" data-tone="warn">
               {t("wizard.doneMissing", { providers: list(missing) })}
             </p>
-          ) : (
+          )}
+          {!checking &&
+            failed.map((s) => (
+              <p key={s.key} className="note" data-tone="error" role="alert">
+                {t(errorKey((checks[s.key] as CmdError).code), {
+                  provider: providerInText(s.key),
+                })}
+              </p>
+            ))}
+          {!checking && failed.length > 0 && (
+            <p className="muted">{t("wizard.doneFix")}</p>
+          )}
+          {ready && (
             <p className="note" data-tone="ok">
               {t("wizard.doneReady")}
             </p>
@@ -166,7 +262,7 @@ export function SetupWizard({
               {t("wizard.back")}
             </button>
             <span className="grow" />
-            <button type="button" onClick={() => onClose(true)}>
+            <button type="button" onClick={() => onClose(ready)}>
               {t("wizard.finish")}
             </button>
           </div>
@@ -225,19 +321,20 @@ function KeyStepView({
     }
     setBusy(true);
     setResult(null);
-    try {
-      await invoke("settings_set_key", {
-        name: step.key,
-        value: cleanKey(value),
-      });
-    } catch (e) {
-      setBusy(false);
-      fail(e as CmdError);
-      return;
+    const r = await tryAndSaveKey(step.key, cleanKey(value), step.roles);
+    setBusy(false);
+    if (r.saved) {
+      setValue(""); // the key never stays in the page
+      onStored(true);
     }
-    setValue(""); // the key never stays in the page
-    onStored(true);
-    await test();
+    if (!r.error) {
+      setResult({ tone: "ok", key: "wizard.works" });
+    } else if (!r.saved && stored) {
+      // The new key was rejected; the one saved before is untouched.
+      setResult({ tone: "error", key: "wizard.keptOld" });
+    } else {
+      fail(r.error);
+    }
   };
 
   const id = `wizard-key-${step.key}`;

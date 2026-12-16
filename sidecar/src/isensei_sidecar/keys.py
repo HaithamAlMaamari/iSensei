@@ -97,3 +97,29 @@ class MemoryStore:
 
     def delete(self, name: str) -> None:
         self._data.pop(check_name(name), None)
+
+
+class TrialStore:
+    """One key tried out before it is saved: ``name`` reads ``value``, every other
+    name reads the real store. Writes are refused, so trying a key never touches
+    the keychain."""
+
+    def __init__(self, base: KeyStore, name: str, value: str) -> None:
+        value = value.strip()
+        if not value:
+            raise KeyStoreError("empty key")
+        register_secret(value)
+        self._base = base
+        self._name = check_name(name)
+        self._value = value
+
+    def get(self, name: str) -> str | None:
+        if check_name(name) == self._name:
+            return self._value
+        return self._base.get(name)
+
+    def set(self, name: str, value: str) -> None:
+        raise KeyStoreError("a trial key store is read-only")
+
+    def delete(self, name: str) -> None:
+        raise KeyStoreError("a trial key store is read-only")

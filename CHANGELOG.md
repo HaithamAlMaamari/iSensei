@@ -2,22 +2,30 @@
 
 All notable changes to iSensei. Versions follow [Semantic Versioning](https://semver.org/). Each release is on the [releases page](https://github.com/HaithamAlMaamari/iSensei/releases) with its installer.
 
-## [0.1.1] - Unreleased
+## [0.1.1] - 2026-12-16
 
 Easier to set up.
 
 ### Added
 
-- First-run setup in the main window. It walks through the two API keys iSensei needs (Anthropic for the Picker, Google Gemini for the Checker), opens each company's key page, and tests each key as soon as it is saved. In English and Arabic.
+- First-run setup in the main window. It walks through the two API keys iSensei needs (Anthropic for the Picker, Google Gemini for the Checker), opens each company's key page, and tests each key. In English and Arabic.
 - **Run setup again** in the main window, and **Open setup** in the question box when a key is missing or rejected.
-- Keys saved under API keys are tested straight away.
+- A pasted key is tested before it is saved. If the company rejects it, the key saved before is kept.
+- Setup's last step tests both keys again and says it's ready only when both models answer.
 - Checks on a pasted key before it is saved: empty, spaces inside, too short, or a key from another company pasted in the wrong box.
 - This changelog.
 - Code signing policy for signing Windows releases through SignPath Foundation (applied for; releases stay unsigned until accepted).
+- Uninstalling with **Delete the application data** also removes the API keys from Windows Credential Manager.
 
 ### Changed
 
+- The question box no longer opens at start; the main window and setup do. Press Ctrl+Shift+Space to ask.
 - Clearer key and model errors. Each one names the company and says what to do: copy the key again, add credit, check the internet connection or the model name.
+
+### Fixed
+
+- A wrong Google Gemini key now says the key wasn't accepted, instead of asking to check the model name.
+- The pointer hides as soon as the window it points into is minimised or closed.
 
 ## [0.1.0] - 2026-12-12
 
@@ -33,5 +41,5 @@ First release, for Windows 10 and 11.
 - Per-user installer (no administrator rights), in English and Arabic.
 - Accuracy on the LibreOffice Calc test set (213 questions per language): English 96.7% right and 0% wrong, Arabic 93.9% right and 0.5% wrong.
 
-[0.1.1]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.0...main
+[0.1.1]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/HaithamAlMaamari/iSensei/releases/tag/v0.1.0

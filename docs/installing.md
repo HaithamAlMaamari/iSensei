@@ -21,7 +21,9 @@ The main window opens with a short setup that walks you through the two API keys
 1. **Anthropic (Claude)** for the Picker, which chooses the control to point at.
 2. **Google (Gemini)** for the Checker, which confirms it. iSensei points only when both agree.
 
-For each key, **Open the key page** takes you to the company's site. Create a key, paste it, and choose **Save and test**. iSensei saves the key to Windows Credential Manager (under "iSensei"; never a file or log) and sends a one-line test question, which costs a fraction of a cent. If the test fails, it says why and what to do: a mistyped or deleted key, no credit on the account, no internet, or a key from the wrong company pasted in the wrong box.
+For each key, **Open the key page** takes you to the company's site. Create a key, paste it, and choose **Save and test**. iSensei first sends a one-line test question with the new key (a fraction of a cent), then saves it to Windows Credential Manager (under "iSensei"; never a file or log). If the company rejects the key, it isn't saved and any key saved before is kept. If the test fails, it says why and what to do: a mistyped or deleted key, no credit on the account, no internet, or a key from the wrong company pasted in the wrong box.
+
+The last step tests both keys again and says you're ready only when both models answer.
 
 You can choose **Set up later** or **Use local models instead**. Setup opens again at the next start until it is finished, and whenever a required key goes missing. **Run setup again** in the main window reopens it any time.
 
@@ -46,6 +48,6 @@ Run the newer installer. It closes iSensei if it is running and replaces the app
 
 ## Uninstall
 
-Settings > Apps > Installed apps > iSensei > Uninstall. Tick **Delete the application data** to also remove your model settings (`%APPDATA%\iSensei`) and the app's own data.
+Settings > Apps > Installed apps > iSensei > Uninstall. Tick **Delete the application data** to also remove your model settings (`%APPDATA%\iSensei`), the app's own data and your API keys in Windows Credential Manager.
 
-API keys stay in Windows Credential Manager after uninstalling, so a reinstall finds them. To remove them, either choose **Remove** next to each key in iSensei before uninstalling, or open Control Panel > Credential Manager > Windows Credentials and remove the entries for "iSensei".
+Without that tick, your keys and settings stay, so a reinstall finds them. To remove keys by hand, choose **Remove** next to each key in iSensei, or open Control Panel > Credential Manager > Windows Credentials and remove the entries ending in "iSensei".
