@@ -6,6 +6,7 @@ import {
   orderedKeys,
   orderedRoles,
   pickerReady,
+  providerInText,
   roleChanges,
   rolesMissingKey,
   rolesUsingKey,
@@ -86,6 +87,10 @@ describe("settings", () => {
   it("shows effort only where the provider supports it", () => {
     expect(supportsEffort(models.providers.anthropic)).toBe(true);
     expect(supportsEffort(models.providers.gemini)).toBe(false);
+  });
+
+  it("isolates company names so brackets keep their order in Arabic", () => {
+    expect(providerInText("gemini")).toBe("\u2068Google (Gemini)\u2069");
   });
 
   it("has wording for every error, out of credit included", () => {

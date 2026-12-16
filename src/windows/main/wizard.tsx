@@ -3,7 +3,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { useLanguage } from "../../i18n";
 import {
   errorKey,
-  providerName,
+  providerInText,
   roleKey,
   type KeysStatus,
   type ModelsInfo,
@@ -82,10 +82,10 @@ export function SetupWizard({
   const isDone = index === total - 1;
   const missing = missingSetupKeys(models, keys);
   const list = (names: string[]) =>
-    names.map(providerName).join(lang === "ar" ? "، " : " and ");
+    names.map(providerInText).join(lang === "ar" ? "، " : " and ");
 
   const title = step
-    ? t("wizard.keyTitle", { provider: providerName(step.key) })
+    ? t("wizard.keyTitle", { provider: providerInText(step.key) })
     : isDone
       ? t(missing.length ? "wizard.doneTitleNot" : "wizard.doneTitle")
       : t("wizard.introTitle");
@@ -190,7 +190,7 @@ function KeyStepView({
   onNext: () => void;
 }) {
   const { t } = useLanguage();
-  const provider = providerName(step.key);
+  const provider = providerInText(step.key);
   const [value, setValue] = useState("");
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<Result>(
@@ -218,7 +218,7 @@ function KeyStepView({
         key: keyProblemKey(problem),
         vars:
           problem.code === "otherProvider"
-            ? { owner: providerName(problem.owner) }
+            ? { owner: providerInText(problem.owner) }
             : undefined,
       });
       return;

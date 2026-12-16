@@ -13,6 +13,7 @@ import {
   orderedKeys,
   orderedRoles,
   pickerReady,
+  providerInText,
   providerName,
   roleChanges,
   roleKey,
@@ -358,7 +359,7 @@ function KeyRow({
   const [value, setValue] = useState("");
   const [note, setNote] = useState<Note>(null);
   const [testing, setTesting] = useState(false);
-  const provider = providerName(name);
+  const provider = providerInText(name);
   const roleNames = usedBy
     .map((r) => (roleKey(r) ? t(roleKey(r) as string) : r))
     .join(lang === "ar" ? "، " : ", ");
@@ -371,7 +372,7 @@ function KeyRow({
         tone: "error",
         vars:
           problem.code === "otherProvider"
-            ? { owner: providerName(problem.owner) }
+            ? { owner: providerInText(problem.owner) }
             : undefined,
       });
       return;
@@ -640,7 +641,7 @@ function RoleRow({
       </div>
       {result && (
         <p className="note" data-tone={result.tone} role="status">
-          {t(result.key, { provider: providerName(value.provider) })}
+          {t(result.key, { provider: providerInText(value.provider) })}
         </p>
       )}
     </div>
