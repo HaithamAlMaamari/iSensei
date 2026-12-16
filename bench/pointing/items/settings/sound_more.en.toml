@@ -49,9 +49,9 @@ kind = "first_step"
 
 [[items]]
 id = "settings.sound_more.en.008"
-q = "Turn on my webcam"
-targets = ["nav_bluetooth"]
-kind = "first_step"
+q = "Take a photo of me with the webcam"
+none = true
+kind = "none"
 
 [[items]]
 id = "settings.sound_more.en.009"

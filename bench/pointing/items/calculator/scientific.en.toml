@@ -91,9 +91,9 @@ kind = "task"
 
 [[items]]
 id = "calculator.scientific.en.015"
-q = "Type 3 times 10 to the 8th"
-targets = ["exp", "three"]
-kind = "first_step"
+q = "To type 3 × 10^8 in scientific notation, which key goes between the 3 and the 8?"
+targets = ["exp"]
+kind = "direct"
 
 [[items]]
 id = "calculator.scientific.en.016"

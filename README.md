@@ -18,7 +18,7 @@ Full guide: [docs/installing.md](docs/installing.md).
 
 - **Windows native.**
 - **English and Arabic**, with a full right-to-left interface.
-- **Says "I'm not sure" instead of guessing.** Two models from different companies must agree before it points. On our LibreOffice Calc test (213 questions per language) it was right 96.7% of the time in English and 93.9% in Arabic, and pointed wrong once in 426 questions. Across Paint, Calculator, Windows Settings and LibreOffice Writer (about 300 questions per language) it was right 97.7% in English and 95.5% in Arabic, and pointed wrong 3 times in 599. That answer key was corrected after the run, Arabic on the Windows apps was asked with Windows in English, and 17 Arabic Writer answers that only one model checked are left out. Details: [bench/](bench/README.md).
+- **Says "I'm not sure" instead of guessing.** Two models from different companies must agree before it points. On our LibreOffice Calc test (213 questions per language) it was right 96.7% of the time in English and 93.9% in Arabic, and pointed wrong once in 426 questions. Details: [bench/](bench/README.md).
 - **Private.** It sees only the window you ask about, hides passwords and card numbers before anything leaves your PC, and uses your own keys. Details: [docs/privacy.md](docs/privacy.md).
 
 ## Limits

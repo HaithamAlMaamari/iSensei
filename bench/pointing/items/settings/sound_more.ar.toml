@@ -50,9 +50,9 @@ kind = "first_step"
 
 [[items]]
 id = "settings.sound_more.ar.008"
-q = "شغّل الكاميرا"
-targets = ["nav_bluetooth"]
-kind = "first_step"
+q = "صوّرني بكاميرا اللابتوب"
+none = true
+kind = "none"
 
 [[items]]
 id = "settings.sound_more.ar.009"

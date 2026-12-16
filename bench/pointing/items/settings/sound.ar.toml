@@ -45,8 +45,8 @@ kind = "first_step"
 [[items]]
 id = "settings.sound.ar.007"
 q = "سجّل الشاشة"
-targets = ["nav_gaming"]
-kind = "first_step"
+none = true
+kind = "none"
 
 [[items]]
 id = "settings.sound.ar.008"

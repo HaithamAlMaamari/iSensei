@@ -7,8 +7,10 @@ key as it is now, so older results can be re-scored with `isensei-bench report`.
 ## 2026-12-16: review of the first run on Paint, Calculator, Settings and Writer
 
 First run: 309 questions per language. 26 wrong points. Each was checked against
-its screen. 21 were errors in the key, 2 came from Arabic questions that can be
-read two ways, and 3 are real wrong points that stay wrong.
+its screen. 21 looked like errors in the key, 2 came from Arabic questions that can be
+read two ways, and 3 are real wrong points that stay wrong. A second, independent
+check of this review rejected 3 of the 21 key changes; they are undone or reworded
+below.
 
 ### Key changes
 
@@ -16,36 +18,39 @@ read two ways, and 3 are real wrong points that stay wrong.
 | --------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------- |
 | `paint.main.{en,ar}.015` save                                   | Also `save_btn` (Save, title bar)                      | Paint now has a Save button next to the menus. One step, same result.                 |
 | `calculator.main.{en,ar}.010` 15 percent                        | Also `multiply`; kind `first_step`                     | In Calculator, 15% of a number is "× 15 %": Multiply by is the first press.           |
-| `calculator.scientific.{en,ar}.015` 3 × 10^8                    | Also `three`; kind `first_step`                        | The question asks to type the number; 3 comes before Exp.                             |
 | `settings.language.{en,ar}.004`, `.010` date format, week start | Also `lang_format_more` (the row's Show more settings) | That arrow opens Change formats, where both are set.                                  |
 | `settings.language.{en,ar}.001` Windows in Arabic               | Also `lang_add`; kind `first_step`                     | Arabic is not installed on this PC, so the display language list cannot offer it yet. |
 | `settings.colors.{en,ar}.010`, `.011` wallpaper, theme          | Also `breadcrumb_personalization`                      | The page heading's Personalisation link is a second one-step route.                   |
-| `settings.sound.{en,ar}.007` record my screen                   | Was "none"; now `nav_gaming`, `first_step`             | Windows records the screen from Gaming > Captures.                                    |
-| `settings.sound_more.{en,ar}.008` webcam                        | Was "none"; now `nav_bluetooth`, `first_step`          | Cameras are under Bluetooth & devices.                                                |
 | `writer.font_effects.{en,ar}.011` underline words only          | Also `fe_underline`; kind `first_step`                 | Individual words is greyed out until an underline is chosen.                          |
 | `writer.paragraph.{en,ar}.013` undo changes in this window      | Also `pa_cancel`                                       | Cancel also throws away the dialog's changes.                                         |
 | `snd_troubleshoot`                                              | Also the Hyperlink inside the row                      | The link and its row are one control to a person.                                     |
 | `snd_input`                                                     | Also each input device row's button                    | Same as the radio button in that row.                                                 |
+| `lang_copy_welcome`, `lang_copy_newuser`                        | Match by automation id only                            | Both Copy buttons on the page share the name.                                         |
 
 ### Reworded (old results left out)
 
-| Item                         | Now                               | Why                                                     |
-| ---------------------------- | --------------------------------- | ------------------------------------------------------- |
-| `paint.main.ar.021`          | قرّب على الصورة عشان أشوف التفاصيل | "كبّر عرض اللوحة" also reads as "make the canvas wider". |
-| `writer.font_effects.ar.013` | حط لون تمييز ورا الكتابة          | "ظلّل" also reads as "give it a shadow".                 |
+| Item                                | Now                                                | Why                                                                                                     |
+| ----------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `paint.main.ar.021`                 | قرّب على الصورة عشان أشوف التفاصيل                  | "كبّر عرض اللوحة" also reads as "make the canvas wider".                                                 |
+| `writer.font_effects.ar.013`        | حط لون تمييز ورا الكتابة                           | "ظلّل" also reads as "give it a shadow".                                                                 |
+| `calculator.scientific.{en,ar}.015` | Which key goes between the 3 and the 8 in 3 × 10^8 | 1250 is already on the display, so "type 3 × 10^8" first needs Clear; pressing 3 or Exp alone is wrong. |
+| `settings.sound_more.{en,ar}.008`   | Take a photo of me with the webcam (none)          | "Turn on my webcam" can mean the camera app or the Cameras page in Settings.                            |
+
+### Undone
+
+- `settings.sound.{en,ar}.007` record my screen is "none" again. Gaming > Captures only shows where recordings are saved; Settings cannot start one.
 
 ### Still wrong (not changed)
 
 - `paint.main.ar.013` upside down -> Flip. Flip vertical mirrors the picture; rotate 180 is what was asked.
 - `paint.resize.ar.014`, `settings.colors.ar.013` black and white: pointed although nothing on screen does it.
+- `writer.page.ar.004` left margin: the right box was picked, but the pointer would land on Page layout (see Known limits), so it counts as wrong.
 
 ### Fresh confirmation questions
 
 42 new questions per language (ids after the existing ones in each file), written
 and keyed against the captures before any run, to check the fixed key is not
-flattering. Not run yet (Haitham chose to skip the paid check for v0.1.2); the
-first run's scores above are with the key corrected after that run. `lang_copy_welcome` now matches only its own Copy button (both Copy
-buttons on the page share the name).
+flattering. Not run yet.
 
 ### Known limits
 
