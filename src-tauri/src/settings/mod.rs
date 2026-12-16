@@ -35,6 +35,17 @@ pub struct SystemCheck {
     pub can_open_language_settings: bool,
 }
 
+/// Bring the main window back: shown, restored and in front. Used when iSensei is
+/// launched again while it is already running.
+pub fn show_main_window(app: &tauri::AppHandle) {
+    use tauri::Manager;
+    if let Some(window) = app.get_webview_window(MAIN_LABEL) {
+        window.show().ok();
+        window.unminimize().ok();
+        window.set_focus().ok();
+    }
+}
+
 /// Build the check from the OCR languages the OS reports.
 pub fn system_check_from(platform: &'static str, ocr_languages: Vec<String>) -> SystemCheck {
     let has = |prefix: &str| {
