@@ -101,9 +101,9 @@ export const en = {
       "After installing, restart iSensei if it still shows as missing.",
     englishMissing:
       "English text reading isn't installed. Add English in Language & region.",
-    keysOk: "API keys are saved for the main models.",
+    keysOk: "API keys are saved for the Picker and the Checker.",
     keysMissing:
-      "Add API keys for the models below. iSensei needs at least the Picker's key.",
+      "iSensei needs keys for both the Picker and the Checker before it can point. Run setup or add them below.",
     notWindows: "Reading other apps works on Windows only in this version.",
   },
   settings: {
@@ -250,7 +250,7 @@ export const en = {
     testing: "Testing…",
     testAgain: "Test again",
     works: "It works. {{provider}} accepted the key.",
-    savedEarlier: "A {{provider}} key is already saved.",
+    savedEarlier: "Your {{provider}} key is already saved.",
     keyEmpty: "Paste the key first.",
     keySpaces: "The key has spaces in it. Copy it again in one piece.",
     keyShort: "That's too short to be an API key. Copy the whole key.",

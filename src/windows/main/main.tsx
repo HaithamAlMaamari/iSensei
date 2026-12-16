@@ -12,7 +12,7 @@ import {
   errorKey,
   orderedKeys,
   orderedRoles,
-  pickerReady,
+  mainKeysReady,
   providerInText,
   providerName,
   roleChanges,
@@ -94,6 +94,9 @@ function MainWindow() {
   const [keys, setKeys] = useState<KeysStatus | null>(null);
   const [voice, setVoice] = useState<VoiceInfo | null>(null);
   const [down, setDown] = useState(false);
+  // Bumped when keys change outside the key cards (setup, a reload), so old
+  // notes on the cards are cleared.
+  const [keysEpoch, setKeysEpoch] = useState(0);
   // null until settings load; then whether the setup walk-through is open.
   const [wizard, setWizard] = useState<boolean | null>(null);
 
@@ -106,6 +109,7 @@ function MainWindow() {
       ([m, k]) => {
         setModels(m);
         setKeys(k);
+        setKeysEpoch((e) => e + 1);
         setDown(false);
         setWizard((w) => w ?? shouldOpenSetup(m, k, setupFinishedBefore()));
       },
@@ -179,7 +183,10 @@ function MainWindow() {
           models={models}
           keys={keys}
           arabicOcrMissing={check?.platform === "windows" && !check.arabicOcr}
-          onKeys={setKeys}
+          onKeys={(k) => {
+            setKeys(k);
+            setKeysEpoch((e) => e + 1);
+          }}
           onClose={closeSetup}
           onUseLocal={() => {
             setWizard(false);
@@ -203,7 +210,12 @@ function MainWindow() {
       )}
       {models && keys && (
         <>
-          <KeysSection models={models} keys={keys} onChange={setKeys} />
+          <KeysSection
+            models={models}
+            keys={keys}
+            epoch={keysEpoch}
+            onChange={setKeys}
+          />
           {/* Keyed by what was loaded, so a reload resets unsaved edits. */}
           <ModelsSection
             key={JSON.stringify(models)}
@@ -309,11 +321,13 @@ function SetupChecks({
       {models && keys && (
         <div
           className="note row"
-          data-tone={pickerReady(models, keys) ? "ok" : "warn"}
+          data-tone={mainKeysReady(models, keys) ? "ok" : "warn"}
         >
           <span className="grow">
             {t(
-              pickerReady(models, keys) ? "setup.keysOk" : "setup.keysMissing",
+              mainKeysReady(models, keys)
+                ? "setup.keysOk"
+                : "setup.keysMissing",
             )}
           </span>
           {onOpenSetup && (
@@ -330,10 +344,12 @@ function SetupChecks({
 function KeysSection({
   models,
   keys,
+  epoch,
   onChange,
 }: {
   models: ModelsInfo;
   keys: KeysStatus;
+  epoch: number;
   onChange: (k: KeysStatus) => void;
 }) {
   const { t } = useLanguage();
@@ -343,7 +359,7 @@ function KeysSection({
       <p className="muted">{t("settings.keysIntro")}</p>
       {orderedKeys(keys).map((name) => (
         <KeyRow
-          key={name}
+          key={`${name}-${epoch}`}
           name={name}
           stored={keys[name]}
           usedBy={rolesUsingKey(models, name)}
@@ -420,8 +436,10 @@ function KeyRow({
   return (
     <div className="card">
       <div className="row">
-        <label htmlFor={id} className="grow" lang="en" dir="ltr">
-          <strong>{providerName(name)}</strong>
+        <label htmlFor={id} className="grow">
+          <bdi lang="en">
+            <strong>{providerName(name)}</strong>
+          </bdi>
         </label>
         <span className="chip" data-on={stored}>
           {t(stored ? "settings.keyStored" : "settings.keyMissing")}
@@ -448,7 +466,10 @@ function KeyRow({
           spellCheck={false}
           value={value}
           placeholder={t("settings.keyPlaceholder")}
-          onChange={(e) => setValue(e.target.value)}
+          onChange={(e) => {
+            setValue(e.target.value);
+            if (note?.tone === "error") setNote(null);
+          }}
         />
         <button type="submit" disabled={testing || !value.trim()}>
           {t("settings.save")}

@@ -43,6 +43,12 @@ fn get_app_info() -> AppInfo {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        // First, so a second launch exits before it builds any window or starts a
+        // sidecar. Closing the main window only hides it, so launching iSensei
+        // again is how people bring it back: show the running copy's window.
+        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
+            settings::show_main_window(app);
+        }))
         // Managed before any window loads: a window can call a settings command
         // before the setup hook below has run.
         .manage(sidecar::SidecarState::default())
