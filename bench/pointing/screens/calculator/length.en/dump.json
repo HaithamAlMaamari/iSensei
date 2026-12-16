@@ -1,0 +1,1251 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "calculatorapp.exe",
+  "title": "Calculator",
+  "class_name": "ApplicationFrameWindow",
+  "rect": {
+   "left": 307,
+   "top": 150,
+   "right": 629,
+   "bottom": 683
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "image_size": [
+  322,
+  533
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 11 mirrored 4"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 32,
+  "accessibility": 51,
+  "ocr": 196,
+  "candidates": 0,
+  "total": 294
+ },
+ "counts": {
+  "accessibility_nodes": 43,
+  "ocr_lines": 23,
+  "candidates": 31,
+  "from_accessibility": 31,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Calculator",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "AppName",
+   "rect": {
+    "left": 356,
+    "top": 159,
+    "right": 411,
+    "bottom": 175
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimise Calculator",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "Minimize",
+   "rect": {
+    "left": 490,
+    "top": 151,
+    "right": 536,
+    "bottom": 183
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Maximise Calculator",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "Maximize",
+   "rect": {
+    "left": 536,
+    "top": 151,
+    "right": 582,
+    "bottom": 183
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close Calculator",
+   "containers": [
+    "Calculator"
+   ],
+   "ocr_text": "x",
+   "automation_id": "Close",
+   "rect": {
+    "left": 582,
+    "top": 151,
+    "right": 628,
+    "bottom": 183
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Open Navigation",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "TogglePaneButton",
+   "rect": {
+    "left": 312,
+    "top": 189,
+    "right": 352,
+    "bottom": 225
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Length Converter mode",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "Header",
+   "rect": {
+    "left": 356,
+    "top": 192,
+    "right": 419,
+    "bottom": 219
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Convert from 12 Inches",
+   "containers": [
+    "Calculator"
+   ],
+   "ocr_text": "12",
+   "automation_id": "Value1",
+   "rect": {
+    "left": 312,
+    "top": 231,
+    "right": 375,
+    "bottom": 287
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "ComboBox",
+   "name": "Input unit",
+   "nearby_text": [
+    "Convert from 12 Inches"
+   ],
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "Units1",
+   "rect": {
+    "left": 320,
+    "top": 287,
+    "right": 396,
+    "bottom": 319
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Inches",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "ContentPresenter",
+   "rect": {
+    "left": 320,
+    "top": 287,
+    "right": 364,
+    "bottom": 319
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Converts into 30.48 Centimetres",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "Value2",
+   "rect": {
+    "left": 312,
+    "top": 319,
+    "right": 428,
+    "bottom": 375
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "ComboBox",
+   "name": "Output unit",
+   "nearby_text": [
+    "Converts into 30.48 Centimetres"
+   ],
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "Units2",
+   "rect": {
+    "left": 320,
+    "top": 375,
+    "right": 431,
+    "bottom": 407
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Centimetres",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "ContentPresenter",
+   "rect": {
+    "left": 320,
+    "top": 375,
+    "right": 399,
+    "bottom": 407
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "About equal to",
+   "containers": [
+    "Calculator"
+   ],
+   "rect": {
+    "left": 324,
+    "top": 407,
+    "right": 406,
+    "bottom": 423
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "1 Feet",
+   "containers": [
+    "Calculator"
+   ],
+   "ocr_text": "Ift",
+   "rect": {
+    "left": 324,
+    "top": 425,
+    "right": 344,
+    "bottom": 444
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "0.33 Yards",
+   "containers": [
+    "Calculator"
+   ],
+   "ocr_text": "0.33 yd",
+   "rect": {
+    "left": 376,
+    "top": 425,
+    "right": 423,
+    "bottom": 444
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "0.3 Metres",
+   "containers": [
+    "Calculator"
+   ],
+   "rect": {
+    "left": 455,
+    "top": 425,
+    "right": 491,
+    "bottom": 444
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "1.63 hands",
+   "containers": [
+    "Calculator"
+   ],
+   "rect": {
+    "left": 507,
+    "top": 420,
+    "right": 600,
+    "bottom": 447
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Display controls",
+   "containers": [
+    "Calculator"
+   ],
+   "rect": {
+    "left": 417,
+    "top": 456,
+    "right": 624,
+    "bottom": 499
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Clear entry",
+   "containers": [
+    "Display controls",
+    "Calculator"
+   ],
+   "ocr_text": "CE",
+   "automation_id": "ClearEntryButtonPos0",
+   "rect": {
+    "left": 417,
+    "top": 456,
+    "right": 520,
+    "bottom": 499
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Backspace",
+   "containers": [
+    "Display controls",
+    "Calculator"
+   ],
+   "automation_id": "BackSpaceButtonSmall",
+   "rect": {
+    "left": 522,
+    "top": 456,
+    "right": 624,
+    "bottom": 499
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Seven",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "automation_id": "num7Button",
+   "rect": {
+    "left": 312,
+    "top": 501,
+    "right": 415,
+    "bottom": 544
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Eight",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "automation_id": "num8Button",
+   "rect": {
+    "left": 417,
+    "top": 501,
+    "right": 520,
+    "bottom": 544
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Nine",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "automation_id": "num9Button",
+   "rect": {
+    "left": 522,
+    "top": 501,
+    "right": 624,
+    "bottom": 544
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Four",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "automation_id": "num4Button",
+   "rect": {
+    "left": 312,
+    "top": 546,
+    "right": 415,
+    "bottom": 589
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Five",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "automation_id": "num5Button",
+   "rect": {
+    "left": 417,
+    "top": 546,
+    "right": 520,
+    "bottom": 589
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Six",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "automation_id": "num6Button",
+   "rect": {
+    "left": 522,
+    "top": 546,
+    "right": 624,
+    "bottom": 589
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "One",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "automation_id": "num1Button",
+   "rect": {
+    "left": 312,
+    "top": 591,
+    "right": 415,
+    "bottom": 634
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Two",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "automation_id": "num2Button",
+   "rect": {
+    "left": 417,
+    "top": 591,
+    "right": 520,
+    "bottom": 634
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Three",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "automation_id": "num3Button",
+   "rect": {
+    "left": 522,
+    "top": 591,
+    "right": 624,
+    "bottom": 634
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Zero",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "automation_id": "num0Button",
+   "rect": {
+    "left": 417,
+    "top": 636,
+    "right": 520,
+    "bottom": 678
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 31,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Decimal separator",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "automation_id": "decimalSeparatorButton",
+   "rect": {
+    "left": 522,
+    "top": 636,
+    "right": 624,
+    "bottom": 678
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "x",
+   "rect": {
+    "left": 600,
+    "top": 162,
+    "right": 610,
+    "bottom": 172
+   },
+   "words": [
+    {
+     "text": "x",
+     "rect": {
+      "left": 600,
+      "top": 162,
+      "right": 610,
+      "bottom": 172
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Calculator",
+   "rect": {
+    "left": 356,
+    "top": 163,
+    "right": 411,
+    "bottom": 173
+   },
+   "words": [
+    {
+     "text": "Calculator",
+     "rect": {
+      "left": 356,
+      "top": 163,
+      "right": 411,
+      "bottom": 173
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Length",
+   "rect": {
+    "left": 356,
+    "top": 199,
+    "right": 417,
+    "bottom": 219
+   },
+   "words": [
+    {
+     "text": "Length",
+     "rect": {
+      "left": 356,
+      "top": 199,
+      "right": 417,
+      "bottom": 219
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "12",
+   "rect": {
+    "left": 324,
+    "top": 247,
+    "right": 361,
+    "bottom": 276
+   },
+   "words": [
+    {
+     "text": "12",
+     "rect": {
+      "left": 324,
+      "top": 247,
+      "right": 361,
+      "bottom": 276
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Inches v",
+   "rect": {
+    "left": 325,
+    "top": 299,
+    "right": 383,
+    "bottom": 310
+   },
+   "words": [
+    {
+     "text": "Inches",
+     "rect": {
+      "left": 325,
+      "top": 299,
+      "right": 364,
+      "bottom": 310
+     }
+    },
+    {
+     "text": "v",
+     "rect": {
+      "left": 373,
+      "top": 302,
+      "right": 383,
+      "bottom": 309
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "30.48",
+   "rect": {
+    "left": 326,
+    "top": 335,
+    "right": 414,
+    "bottom": 364
+   },
+   "words": [
+    {
+     "text": "30.48",
+     "rect": {
+      "left": 326,
+      "top": 335,
+      "right": 414,
+      "bottom": 364
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Centimetres v",
+   "rect": {
+    "left": 324,
+    "top": 386,
+    "right": 418,
+    "bottom": 398
+   },
+   "words": [
+    {
+     "text": "Centimetres",
+     "rect": {
+      "left": 324,
+      "top": 386,
+      "right": 399,
+      "bottom": 398
+     }
+    },
+    {
+     "text": "v",
+     "rect": {
+      "left": 408,
+      "top": 390,
+      "right": 418,
+      "bottom": 397
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "About equal to",
+   "rect": {
+    "left": 324,
+    "top": 411,
+    "right": 405,
+    "bottom": 423
+   },
+   "words": [
+    {
+     "text": "About",
+     "rect": {
+      "left": 324,
+      "top": 411,
+      "right": 358,
+      "bottom": 420
+     }
+    },
+    {
+     "text": "equal",
+     "rect": {
+      "left": 361,
+      "top": 411,
+      "right": 390,
+      "bottom": 423
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 394,
+      "top": 412,
+      "right": 405,
+      "bottom": 420
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Ift",
+   "rect": {
+    "left": 324,
+    "top": 430,
+    "right": 343,
+    "bottom": 441
+   },
+   "words": [
+    {
+     "text": "Ift",
+     "rect": {
+      "left": 324,
+      "top": 430,
+      "right": 343,
+      "bottom": 441
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "0.33 yd",
+   "rect": {
+    "left": 376,
+    "top": 430,
+    "right": 421,
+    "bottom": 443
+   },
+   "words": [
+    {
+     "text": "0.33",
+     "rect": {
+      "left": 376,
+      "top": 430,
+      "right": 403,
+      "bottom": 441
+     }
+    },
+    {
+     "text": "yd",
+     "rect": {
+      "left": 407,
+      "top": 430,
+      "right": 421,
+      "bottom": 443
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "0.3 m",
+   "rect": {
+    "left": 455,
+    "top": 430,
+    "right": 490,
+    "bottom": 441
+   },
+   "words": [
+    {
+     "text": "0.3",
+     "rect": {
+      "left": 455,
+      "top": 430,
+      "right": 474,
+      "bottom": 441
+     }
+    },
+    {
+     "text": "m",
+     "rect": {
+      "left": 479,
+      "top": 433,
+      "right": 490,
+      "bottom": 440
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "1.63",
+   "rect": {
+    "left": 533,
+    "top": 430,
+    "right": 558,
+    "bottom": 441
+   },
+   "words": [
+    {
+     "text": "1.63",
+     "rect": {
+      "left": 533,
+      "top": 430,
+      "right": 558,
+      "bottom": 441
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "hands",
+   "rect": {
+    "left": 563,
+    "top": 430,
+    "right": 599,
+    "bottom": 441
+   },
+   "words": [
+    {
+     "text": "hands",
+     "rect": {
+      "left": 563,
+      "top": 430,
+      "right": 599,
+      "bottom": 441
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "CE",
+   "rect": {
+    "left": 461,
+    "top": 473,
+    "right": 477,
+    "bottom": 484
+   },
+   "words": [
+    {
+     "text": "CE",
+     "rect": {
+      "left": 461,
+      "top": 473,
+      "right": 477,
+      "bottom": 484
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "7",
+   "rect": {
+    "left": 359,
+    "top": 517,
+    "right": 369,
+    "bottom": 531
+   },
+   "words": [
+    {
+     "text": "7",
+     "rect": {
+      "left": 359,
+      "top": 517,
+      "right": 369,
+      "bottom": 531
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "8",
+   "rect": {
+    "left": 464,
+    "top": 517,
+    "right": 474,
+    "bottom": 531
+   },
+   "words": [
+    {
+     "text": "8",
+     "rect": {
+      "left": 464,
+      "top": 517,
+      "right": 474,
+      "bottom": 531
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "9",
+   "rect": {
+    "left": 569,
+    "top": 517,
+    "right": 578,
+    "bottom": 531
+   },
+   "words": [
+    {
+     "text": "9",
+     "rect": {
+      "left": 569,
+      "top": 517,
+      "right": 578,
+      "bottom": 531
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "4",
+   "rect": {
+    "left": 359,
+    "top": 562,
+    "right": 369,
+    "bottom": 576
+   },
+   "words": [
+    {
+     "text": "4",
+     "rect": {
+      "left": 359,
+      "top": 562,
+      "right": 369,
+      "bottom": 576
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "5",
+   "rect": {
+    "left": 465,
+    "top": 562,
+    "right": 474,
+    "bottom": 576
+   },
+   "words": [
+    {
+     "text": "5",
+     "rect": {
+      "left": 465,
+      "top": 562,
+      "right": 474,
+      "bottom": 576
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "6",
+   "rect": {
+    "left": 568,
+    "top": 562,
+    "right": 578,
+    "bottom": 576
+   },
+   "words": [
+    {
+     "text": "6",
+     "rect": {
+      "left": 568,
+      "top": 562,
+      "right": 578,
+      "bottom": 576
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "2",
+   "rect": {
+    "left": 465,
+    "top": 607,
+    "right": 474,
+    "bottom": 621
+   },
+   "words": [
+    {
+     "text": "2",
+     "rect": {
+      "left": 465,
+      "top": 607,
+      "right": 474,
+      "bottom": 621
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "3",
+   "rect": {
+    "left": 569,
+    "top": 607,
+    "right": 578,
+    "bottom": 621
+   },
+   "words": [
+    {
+     "text": "3",
+     "rect": {
+      "left": 569,
+      "top": 607,
+      "right": 578,
+      "bottom": 621
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "0",
+   "rect": {
+    "left": 464,
+    "top": 651,
+    "right": 474,
+    "bottom": 665
+   },
+   "words": [
+    {
+     "text": "0",
+     "rect": {
+      "left": 464,
+      "top": 651,
+      "right": 474,
+      "bottom": 665
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  }
+ ]
+}

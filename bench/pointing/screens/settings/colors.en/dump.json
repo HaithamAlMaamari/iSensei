@@ -1,0 +1,2988 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "systemsettings.exe",
+  "title": "Settings",
+  "class_name": "ApplicationFrameWindow",
+  "rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "image_size": [
+  1920,
+  1032
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 29 mirrored 4",
+  "privacy_hidden: 5"
+ ],
+ "timings_ms": {
+  "find_window": 1,
+  "capture": 22,
+  "accessibility": 147,
+  "ocr": 1771,
+  "candidates": 1,
+  "total": 2116
+ },
+ "counts": {
+  "accessibility_nodes": 134,
+  "ocr_lines": 32,
+  "candidates": 94,
+  "from_accessibility": 94,
+  "from_ocr": 0,
+  "masked": 1
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Back",
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "NavigationViewBackButton",
+   "rect": {
+    "left": 4,
+    "top": 6,
+    "right": 44,
+    "bottom": 42
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Settings",
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "SettingsLabel",
+   "rect": {
+    "left": 50,
+    "top": 16,
+    "right": 1732,
+    "bottom": 32
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Search box, Find a setting",
+   "containers": [
+    "Settings"
+   ],
+   "ocr_text": "Q find a setting",
+   "automation_id": "CommandSearchTextBox",
+   "rect": {
+    "left": 702,
+    "top": 8,
+    "right": 1218,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimise Settings",
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "Minimize",
+   "rect": {
+    "left": 1782,
+    "top": 0,
+    "right": 1828,
+    "bottom": 32
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Restore Settings",
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "Maximize",
+   "rect": {
+    "left": 1828,
+    "top": 0,
+    "right": 1874,
+    "bottom": 32
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close Settings",
+   "containers": [
+    "Settings"
+   ],
+   "ocr_text": "x",
+   "automation_id": "Close",
+   "rect": {
+    "left": 1874,
+    "top": 0,
+    "right": 1920,
+    "bottom": 32
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "[hidden]",
+   "nearby_text": [
+    "User profile picture",
+    "[hidden]",
+    "[hidden email]"
+   ],
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "UserProfileControlButton",
+   "rect": {
+    "left": 5,
+    "top": 49,
+    "right": 295,
+    "bottom": 124
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": true,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Personalisation",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 610,
+    "top": 51,
+    "right": 845,
+    "bottom": 95
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Colours",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 846,
+    "top": 54,
+    "right": 945,
+    "bottom": 92
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Home",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 143,
+    "right": 296,
+    "bottom": 179
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "Image",
+   "name": "[hidden]",
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "BackgroundImage",
+   "rect": {
+    "left": 619,
+    "top": 119,
+    "right": 853,
+    "bottom": 243
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": true,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "System",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 183,
+    "right": 296,
+    "bottom": 219
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Bluetooth & devices",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 223,
+    "right": 296,
+    "bottom": 259
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Network & internet",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 263,
+    "right": 296,
+    "bottom": 299
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Choose your mode",
+   "containers": [
+    "Settings"
+   ],
+   "ocr_text": "9",
+   "rect": {
+    "left": 611,
+    "top": 266,
+    "right": 1611,
+    "bottom": 335
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Choose your mode",
+   "containers": [
+    "Choose your mode",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 283,
+    "right": 788,
+    "bottom": 302
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "ComboBox",
+   "name": "Choose your mode",
+   "containers": [
+    "Choose your mode",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Personalize_Color_ColorMode_ComboBox",
+   "rect": {
+    "left": 1460,
+    "top": 281,
+    "right": 1598,
+    "bottom": 321
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Dark",
+   "containers": [
+    "Choose your mode",
+    "Settings"
+   ],
+   "automation_id": "ContentPresenter",
+   "rect": {
+    "left": 1476,
+    "top": 291,
+    "right": 1556,
+    "bottom": 310
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Personalisation",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 303,
+    "right": 296,
+    "bottom": 339
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Change the colours that appear in Windows and your apps",
+   "containers": [
+    "Choose your mode",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 302,
+    "right": 989,
+    "bottom": 318
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Apps",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 343,
+    "right": 296,
+    "bottom": 379
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Transparency effects",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 356,
+    "right": 796,
+    "bottom": 375
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Transparency effects",
+   "containers": [
+    "Settings"
+   ],
+   "ocr_text": "on",
+   "automation_id": "SystemSettings_Personalize_Color_EnableTransparency_ToggleSwitch",
+   "rect": {
+    "left": 1522,
+    "top": 353,
+    "right": 1594,
+    "bottom": 393
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Windows and surfaces appear translucent",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 375,
+    "right": 896,
+    "bottom": 391
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Accounts",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 383,
+    "right": 296,
+    "bottom": 419
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Time & language",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 423,
+    "right": 296,
+    "bottom": 459
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Accent colour",
+   "containers": [
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 436,
+    "right": 755,
+    "bottom": 455
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "ComboBox",
+   "name": "Accent colour",
+   "containers": [
+    "Accent colour",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Personalize_Color_AccentColorMode_ComboBox",
+   "rect": {
+    "left": 1432,
+    "top": 426,
+    "right": 1570,
+    "bottom": 466
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Manual",
+   "containers": [
+    "Accent colour",
+    "Settings"
+   ],
+   "automation_id": "ContentPresenter",
+   "rect": {
+    "left": 1448,
+    "top": 436,
+    "right": 1528,
+    "bottom": 455
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Show more settings",
+   "containers": [
+    "Accent colour",
+    "Settings"
+   ],
+   "automation_id": "EntityItemButton",
+   "rect": {
+    "left": 1570,
+    "top": 430,
+    "right": 1602,
+    "bottom": 462
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 31,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Gaming",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 463,
+    "right": 296,
+    "bottom": 499
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 32,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Recent colours",
+   "containers": [
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 489,
+    "right": 761,
+    "bottom": 508
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 33,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Accessibility",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 503,
+    "right": 296,
+    "bottom": 539
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 34,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Tan",
+   "containers": [
+    "Recent colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 514,
+    "right": 720,
+    "bottom": 564
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 35,
+   "source": "uia",
+   "control_type": "List",
+   "name": "Recent colours",
+   "containers": [
+    "Accent colour",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Personalize_Color_RecentColors_EntityItemColorGrid",
+   "rect": {
+    "left": 670,
+    "top": 514,
+    "right": 1566,
+    "bottom": 577
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 36,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Dark grey",
+   "containers": [
+    "Recent colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 723,
+    "top": 514,
+    "right": 773,
+    "bottom": 564
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 37,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Dark green",
+   "containers": [
+    "Recent colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 776,
+    "top": 514,
+    "right": 826,
+    "bottom": 564
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 38,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Dark purple",
+   "containers": [
+    "Recent colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 829,
+    "top": 514,
+    "right": 879,
+    "bottom": 564
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 39,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Dark purple",
+   "containers": [
+    "Recent colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 882,
+    "top": 514,
+    "right": 932,
+    "bottom": 564
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 40,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Privacy & security",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 543,
+    "right": 296,
+    "bottom": 579
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 41,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Windows Update",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 583,
+    "right": 296,
+    "bottom": 619
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 42,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Windows colours",
+   "containers": [
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 595,
+    "right": 776,
+    "bottom": 614
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 43,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Yellow gold",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 620,
+    "right": 720,
+    "bottom": 670
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 44,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Gold",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 723,
+    "top": 620,
+    "right": 773,
+    "bottom": 670
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 45,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Orange bright",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 776,
+    "top": 620,
+    "right": 826,
+    "bottom": 670
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 46,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Orange dark",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 829,
+    "top": 620,
+    "right": 879,
+    "bottom": 670
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 47,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Rust",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 882,
+    "top": 620,
+    "right": 932,
+    "bottom": 670
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 48,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Pale rust",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 935,
+    "top": 620,
+    "right": 985,
+    "bottom": 670
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 49,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Brick red",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 988,
+    "top": 620,
+    "right": 1038,
+    "bottom": 670
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 50,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Mod red",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 1041,
+    "top": 620,
+    "right": 1091,
+    "bottom": 670
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 51,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Pale red",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 1094,
+    "top": 620,
+    "right": 1144,
+    "bottom": 670
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 52,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Red",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 673,
+    "right": 720,
+    "bottom": 723
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 53,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Rose bright",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 723,
+    "top": 673,
+    "right": 773,
+    "bottom": 723
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 54,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Rose",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 776,
+    "top": 673,
+    "right": 826,
+    "bottom": 723
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 55,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Plum light",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 829,
+    "top": 673,
+    "right": 879,
+    "bottom": 723
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 56,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Plum",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 882,
+    "top": 673,
+    "right": 932,
+    "bottom": 723
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 57,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Orchid light",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 935,
+    "top": 673,
+    "right": 985,
+    "bottom": 723
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 58,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Orchid",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 988,
+    "top": 673,
+    "right": 1038,
+    "bottom": 723
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 59,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Blue",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 1041,
+    "top": 673,
+    "right": 1091,
+    "bottom": 723
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 60,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Navy blue",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 1094,
+    "top": 673,
+    "right": 1144,
+    "bottom": 723
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 61,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Purple shadow",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 726,
+    "right": 720,
+    "bottom": 776
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 62,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Purple shadow dark",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 723,
+    "top": 726,
+    "right": 773,
+    "bottom": 776
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 63,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Iris pastel",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 776,
+    "top": 726,
+    "right": 826,
+    "bottom": 776
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 64,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Iris Spring",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 829,
+    "top": 726,
+    "right": 879,
+    "bottom": 776
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 65,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Violet red light",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 882,
+    "top": 726,
+    "right": 932,
+    "bottom": 776
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 66,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Violet red",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 935,
+    "top": 726,
+    "right": 985,
+    "bottom": 776
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 67,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Cool blue bright",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 988,
+    "top": 726,
+    "right": 1038,
+    "bottom": 776
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 68,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Cool blue",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 1041,
+    "top": 726,
+    "right": 1091,
+    "bottom": 776
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 69,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Seafoam",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 1094,
+    "top": 726,
+    "right": 1144,
+    "bottom": 776
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 70,
+   "source": "uia",
+   "control_type": "List",
+   "name": "Windows colours",
+   "containers": [
+    "Accent colour",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Personalize_Color_SuggestedColors_EntityItemColorGrid",
+   "rect": {
+    "left": 670,
+    "top": 620,
+    "right": 1566,
+    "bottom": 948
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 71,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Seafoam teal",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 779,
+    "right": 720,
+    "bottom": 829
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 72,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Mint light",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 723,
+    "top": 779,
+    "right": 773,
+    "bottom": 829
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 73,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Mint dark",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 776,
+    "top": 779,
+    "right": 826,
+    "bottom": 829
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 74,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Turf green",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 829,
+    "top": 779,
+    "right": 879,
+    "bottom": 829
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 75,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Sport green",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 882,
+    "top": 779,
+    "right": 932,
+    "bottom": 829
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 76,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Grey",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 935,
+    "top": 779,
+    "right": 985,
+    "bottom": 829
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 77,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Grey brown",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 988,
+    "top": 779,
+    "right": 1038,
+    "bottom": 829
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 78,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Steel blue",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 1041,
+    "top": 779,
+    "right": 1091,
+    "bottom": 829
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 79,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Metal blue",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 1094,
+    "top": 779,
+    "right": 1144,
+    "bottom": 829
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 80,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Pale moss",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 832,
+    "right": 720,
+    "bottom": 882
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 81,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Moss",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 723,
+    "top": 832,
+    "right": 773,
+    "bottom": 882
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 82,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Meadow green",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 776,
+    "top": 832,
+    "right": 826,
+    "bottom": 882
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 83,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Green",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 829,
+    "top": 832,
+    "right": 879,
+    "bottom": 882
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 84,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Overcast",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 882,
+    "top": 832,
+    "right": 932,
+    "bottom": 882
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 85,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Storm",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 935,
+    "top": 832,
+    "right": 985,
+    "bottom": 882
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 86,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Blue grey",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 988,
+    "top": 832,
+    "right": 1038,
+    "bottom": 882
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 87,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Grey dark",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 1041,
+    "top": 832,
+    "right": 1091,
+    "bottom": 882
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 88,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Liddy green",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 1094,
+    "top": 832,
+    "right": 1144,
+    "bottom": 882
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 89,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Sage",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 885,
+    "right": 720,
+    "bottom": 935
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 90,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Camouflage desert",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 723,
+    "top": 885,
+    "right": 773,
+    "bottom": 935
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 91,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Camouflage",
+   "containers": [
+    "Windows colours",
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 776,
+    "top": 885,
+    "right": 826,
+    "bottom": 935
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 92,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Custom colours",
+   "containers": [
+    "Accent colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 974,
+    "right": 767,
+    "bottom": 993
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 93,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "View colours",
+   "containers": [
+    "Accent colour",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Personalize_Color_CustomColors_Button",
+   "rect": {
+    "left": 1436,
+    "top": 967,
+    "right": 1566,
+    "bottom": 999
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 94,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Show accent colour on Start and taskbar",
+   "containers": [
+    "Accent colour",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Personalize_Color_ColorPrevalence_ToggleSwitch",
+   "rect": {
+    "left": 1494,
+    "top": 1018,
+    "right": 1566,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "x",
+   "rect": {
+    "left": 1892,
+    "top": 11,
+    "right": 1902,
+    "bottom": 21
+   },
+   "words": [
+    {
+     "text": "x",
+     "rect": {
+      "left": 1892,
+      "top": 11,
+      "right": 1902,
+      "bottom": 21
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Q find a setting",
+   "rect": {
+    "left": 716,
+    "top": 18,
+    "right": 826,
+    "bottom": 33
+   },
+   "words": [
+    {
+     "text": "Q",
+     "rect": {
+      "left": 716,
+      "top": 18,
+      "right": 729,
+      "bottom": 31
+     }
+    },
+    {
+     "text": "find",
+     "rect": {
+      "left": 744,
+      "top": 18,
+      "right": 769,
+      "bottom": 30
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 774,
+      "top": 22,
+      "right": 780,
+      "bottom": 30
+     }
+    },
+    {
+     "text": "setting",
+     "rect": {
+      "left": 785,
+      "top": 18,
+      "right": 826,
+      "bottom": 33
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Settings",
+   "rect": {
+    "left": 50,
+    "top": 20,
+    "right": 94,
+    "bottom": 33
+   },
+   "words": [
+    {
+     "text": "Settings",
+     "rect": {
+      "left": 50,
+      "top": 20,
+      "right": 94,
+      "bottom": 33
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Personalisation >",
+   "rect": {
+    "left": 611,
+    "top": 64,
+    "right": 829,
+    "bottom": 86
+   },
+   "words": [
+    {
+     "text": "Personalisation",
+     "rect": {
+      "left": 611,
+      "top": 64,
+      "right": 800,
+      "bottom": 86
+     }
+    },
+    {
+     "text": ">",
+     "rect": {
+      "left": 821,
+      "top": 69,
+      "right": 829,
+      "bottom": 81
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Colours",
+   "rect": {
+    "left": 846,
+    "top": 64,
+    "right": 943,
+    "bottom": 86
+   },
+   "words": [
+    {
+     "text": "Colours",
+     "rect": {
+      "left": 846,
+      "top": 64,
+      "right": 943,
+      "bottom": 86
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "[hidden]",
+   "rect": {
+    "left": 89,
+    "top": 74,
+    "right": 219,
+    "bottom": 86
+   },
+   "words": [],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "[hidden email]",
+   "rect": {
+    "left": 88,
+    "top": 93,
+    "right": 216,
+    "bottom": 106
+   },
+   "words": [
+    {
+     "text": "[hidden email]",
+     "rect": {
+      "left": 88,
+      "top": 93,
+      "right": 216,
+      "bottom": 106
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Home",
+   "rect": {
+    "left": 61,
+    "top": 157,
+    "right": 98,
+    "bottom": 168
+   },
+   "words": [
+    {
+     "text": "Home",
+     "rect": {
+      "left": 61,
+      "top": 157,
+      "right": 98,
+      "bottom": 168
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "System",
+   "rect": {
+    "left": 60,
+    "top": 197,
+    "right": 104,
+    "bottom": 211
+   },
+   "words": [
+    {
+     "text": "System",
+     "rect": {
+      "left": 60,
+      "top": 197,
+      "right": 104,
+      "bottom": 211
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Bluetooth & devices",
+   "rect": {
+    "left": 61,
+    "top": 236,
+    "right": 185,
+    "bottom": 248
+   },
+   "words": [
+    {
+     "text": "Bluetooth",
+     "rect": {
+      "left": 61,
+      "top": 237,
+      "right": 120,
+      "bottom": 248
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 125,
+      "top": 237,
+      "right": 135,
+      "bottom": 248
+     }
+    },
+    {
+     "text": "devices",
+     "rect": {
+      "left": 140,
+      "top": 236,
+      "right": 185,
+      "bottom": 248
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Network & internet",
+   "rect": {
+    "left": 61,
+    "top": 276,
+    "right": 180,
+    "bottom": 288
+   },
+   "words": [
+    {
+     "text": "Network",
+     "rect": {
+      "left": 61,
+      "top": 277,
+      "right": 113,
+      "bottom": 288
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 118,
+      "top": 277,
+      "right": 127,
+      "bottom": 288
+     }
+    },
+    {
+     "text": "internet",
+     "rect": {
+      "left": 132,
+      "top": 276,
+      "right": 180,
+      "bottom": 288
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Choose your mode",
+   "rect": {
+    "left": 670,
+    "top": 288,
+    "right": 788,
+    "bottom": 302
+   },
+   "words": [
+    {
+     "text": "Choose",
+     "rect": {
+      "left": 670,
+      "top": 288,
+      "right": 717,
+      "bottom": 299
+     }
+    },
+    {
+     "text": "your",
+     "rect": {
+      "left": 720,
+      "top": 291,
+      "right": 748,
+      "bottom": 302
+     }
+    },
+    {
+     "text": "mode",
+     "rect": {
+      "left": 753,
+      "top": 288,
+      "right": 788,
+      "bottom": 299
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "9",
+   "rect": {
+    "left": 633,
+    "top": 291,
+    "right": 647,
+    "bottom": 312
+   },
+   "words": [
+    {
+     "text": "9",
+     "rect": {
+      "left": 633,
+      "top": 291,
+      "right": 647,
+      "bottom": 312
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Dark",
+   "rect": {
+    "left": 1477,
+    "top": 296,
+    "right": 1505,
+    "bottom": 307
+   },
+   "words": [
+    {
+     "text": "Dark",
+     "rect": {
+      "left": 1477,
+      "top": 296,
+      "right": 1505,
+      "bottom": 307
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Change the colours that appear in Windows and your apps",
+   "rect": {
+    "left": 670,
+    "top": 306,
+    "right": 989,
+    "bottom": 319
+   },
+   "words": [
+    {
+     "text": "Change",
+     "rect": {
+      "left": 670,
+      "top": 306,
+      "right": 712,
+      "bottom": 319
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 715,
+      "top": 306,
+      "right": 732,
+      "bottom": 316
+     }
+    },
+    {
+     "text": "colours",
+     "rect": {
+      "left": 736,
+      "top": 306,
+      "right": 775,
+      "bottom": 316
+     }
+    },
+    {
+     "text": "that",
+     "rect": {
+      "left": 779,
+      "top": 306,
+      "right": 800,
+      "bottom": 316
+     }
+    },
+    {
+     "text": "appear",
+     "rect": {
+      "left": 804,
+      "top": 309,
+      "right": 841,
+      "bottom": 318
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 845,
+      "top": 306,
+      "right": 854,
+      "bottom": 315
+     }
+    },
+    {
+     "text": "Windows",
+     "rect": {
+      "left": 858,
+      "top": 306,
+      "right": 908,
+      "bottom": 316
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 911,
+      "top": 306,
+      "right": 931,
+      "bottom": 316
+     }
+    },
+    {
+     "text": "your",
+     "rect": {
+      "left": 935,
+      "top": 309,
+      "right": 959,
+      "bottom": 319
+     }
+    },
+    {
+     "text": "apps",
+     "rect": {
+      "left": 963,
+      "top": 309,
+      "right": 989,
+      "bottom": 318
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Personalisation",
+   "rect": {
+    "left": 61,
+    "top": 316,
+    "right": 153,
+    "bottom": 328
+   },
+   "words": [
+    {
+     "text": "Personalisation",
+     "rect": {
+      "left": 61,
+      "top": 316,
+      "right": 153,
+      "bottom": 328
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Apps",
+   "rect": {
+    "left": 60,
+    "top": 357,
+    "right": 92,
+    "bottom": 371
+   },
+   "words": [
+    {
+     "text": "Apps",
+     "rect": {
+      "left": 60,
+      "top": 357,
+      "right": 92,
+      "bottom": 371
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Transparency effects",
+   "rect": {
+    "left": 670,
+    "top": 361,
+    "right": 795,
+    "bottom": 375
+   },
+   "words": [
+    {
+     "text": "Transparency",
+     "rect": {
+      "left": 670,
+      "top": 361,
+      "right": 751,
+      "bottom": 375
+     }
+    },
+    {
+     "text": "effects",
+     "rect": {
+      "left": 755,
+      "top": 361,
+      "right": 795,
+      "bottom": 372
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "on",
+   "rect": {
+    "left": 1522,
+    "top": 369,
+    "right": 1541,
+    "bottom": 380
+   },
+   "words": [
+    {
+     "text": "on",
+     "rect": {
+      "left": 1522,
+      "top": 369,
+      "right": 1541,
+      "bottom": 380
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Windows and surfaces appear translucent",
+   "rect": {
+    "left": 670,
+    "top": 379,
+    "right": 896,
+    "bottom": 391
+   },
+   "words": [
+    {
+     "text": "Windows",
+     "rect": {
+      "left": 670,
+      "top": 379,
+      "right": 720,
+      "bottom": 389
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 724,
+      "top": 379,
+      "right": 743,
+      "bottom": 389
+     }
+    },
+    {
+     "text": "surfaces",
+     "rect": {
+      "left": 747,
+      "top": 379,
+      "right": 791,
+      "bottom": 389
+     }
+    },
+    {
+     "text": "appear",
+     "rect": {
+      "left": 795,
+      "top": 382,
+      "right": 832,
+      "bottom": 391
+     }
+    },
+    {
+     "text": "translucent",
+     "rect": {
+      "left": 835,
+      "top": 379,
+      "right": 896,
+      "bottom": 389
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Accounts",
+   "rect": {
+    "left": 60,
+    "top": 397,
+    "right": 117,
+    "bottom": 408
+   },
+   "words": [
+    {
+     "text": "Accounts",
+     "rect": {
+      "left": 60,
+      "top": 397,
+      "right": 117,
+      "bottom": 408
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Time & language",
+   "rect": {
+    "left": 60,
+    "top": 436,
+    "right": 167,
+    "bottom": 451
+   },
+   "words": [
+    {
+     "text": "Time",
+     "rect": {
+      "left": 60,
+      "top": 436,
+      "right": 90,
+      "bottom": 448
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 95,
+      "top": 437,
+      "right": 105,
+      "bottom": 448
+     }
+    },
+    {
+     "text": "language",
+     "rect": {
+      "left": 110,
+      "top": 437,
+      "right": 167,
+      "bottom": 451
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Accent colour",
+   "rect": {
+    "left": 670,
+    "top": 441,
+    "right": 755,
+    "bottom": 452
+   },
+   "words": [
+    {
+     "text": "Accent",
+     "rect": {
+      "left": 670,
+      "top": 441,
+      "right": 712,
+      "bottom": 452
+     }
+    },
+    {
+     "text": "colour",
+     "rect": {
+      "left": 716,
+      "top": 441,
+      "right": 755,
+      "bottom": 452
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Manual",
+   "rect": {
+    "left": 1449,
+    "top": 441,
+    "right": 1494,
+    "bottom": 452
+   },
+   "words": [
+    {
+     "text": "Manual",
+     "rect": {
+      "left": 1449,
+      "top": 441,
+      "right": 1494,
+      "bottom": 452
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Gaming",
+   "rect": {
+    "left": 60,
+    "top": 476,
+    "right": 108,
+    "bottom": 491
+   },
+   "words": [
+    {
+     "text": "Gaming",
+     "rect": {
+      "left": 60,
+      "top": 476,
+      "right": 108,
+      "bottom": 491
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Recent colours",
+   "rect": {
+    "left": 671,
+    "top": 494,
+    "right": 761,
+    "bottom": 505
+   },
+   "words": [
+    {
+     "text": "Recent",
+     "rect": {
+      "left": 671,
+      "top": 494,
+      "right": 712,
+      "bottom": 505
+     }
+    },
+    {
+     "text": "colours",
+     "rect": {
+      "left": 716,
+      "top": 494,
+      "right": 761,
+      "bottom": 505
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Accessibility",
+   "rect": {
+    "left": 60,
+    "top": 516,
+    "right": 135,
+    "bottom": 531
+   },
+   "words": [
+    {
+     "text": "Accessibility",
+     "rect": {
+      "left": 60,
+      "top": 516,
+      "right": 135,
+      "bottom": 531
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Privacy & security",
+   "rect": {
+    "left": 61,
+    "top": 556,
+    "right": 170,
+    "bottom": 571
+   },
+   "words": [
+    {
+     "text": "Privacy",
+     "rect": {
+      "left": 61,
+      "top": 556,
+      "right": 104,
+      "bottom": 571
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 108,
+      "top": 557,
+      "right": 118,
+      "bottom": 568
+     }
+    },
+    {
+     "text": "security",
+     "rect": {
+      "left": 122,
+      "top": 556,
+      "right": 170,
+      "bottom": 571
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Windows Update",
+   "rect": {
+    "left": 60,
+    "top": 596,
+    "right": 167,
+    "bottom": 611
+   },
+   "words": [
+    {
+     "text": "Windows",
+     "rect": {
+      "left": 60,
+      "top": 596,
+      "right": 117,
+      "bottom": 608
+     }
+    },
+    {
+     "text": "Update",
+     "rect": {
+      "left": 122,
+      "top": 597,
+      "right": 167,
+      "bottom": 611
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Windows colours",
+   "rect": {
+    "left": 670,
+    "top": 599,
+    "right": 776,
+    "bottom": 611
+   },
+   "words": [
+    {
+     "text": "Windows",
+     "rect": {
+      "left": 670,
+      "top": 599,
+      "right": 727,
+      "bottom": 611
+     }
+    },
+    {
+     "text": "colours",
+     "rect": {
+      "left": 731,
+      "top": 600,
+      "right": 776,
+      "bottom": 611
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "View colours",
+   "rect": {
+    "left": 1462,
+    "top": 977,
+    "right": 1541,
+    "bottom": 989
+   },
+   "words": [
+    {
+     "text": "View",
+     "rect": {
+      "left": 1462,
+      "top": 977,
+      "right": 1492,
+      "bottom": 989
+     }
+    },
+    {
+     "text": "colours",
+     "rect": {
+      "left": 1496,
+      "top": 978,
+      "right": 1541,
+      "bottom": 989
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Custom colours",
+   "rect": {
+    "left": 670,
+    "top": 979,
+    "right": 767,
+    "bottom": 990
+   },
+   "words": [
+    {
+     "text": "Custom",
+     "rect": {
+      "left": 670,
+      "top": 979,
+      "right": 717,
+      "bottom": 990
+     }
+    },
+    {
+     "text": "colours",
+     "rect": {
+      "left": 722,
+      "top": 979,
+      "right": 767,
+      "bottom": 990
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}

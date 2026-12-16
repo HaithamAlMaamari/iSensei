@@ -1,0 +1,2984 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "systemsettings.exe",
+  "title": "Settings",
+  "class_name": "ApplicationFrameWindow",
+  "rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "image_size": [
+  1920,
+  1032
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 34 mirrored 4",
+  "privacy_hidden: 5"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 32,
+  "accessibility": 114,
+  "ocr": 1839,
+  "candidates": 1,
+  "total": 2268
+ },
+ "counts": {
+  "accessibility_nodes": 102,
+  "ocr_lines": 44,
+  "candidates": 63,
+  "from_accessibility": 63,
+  "from_ocr": 0,
+  "masked": 1
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Back",
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "NavigationViewBackButton",
+   "rect": {
+    "left": 4,
+    "top": 6,
+    "right": 44,
+    "bottom": 42
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Settings",
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "SettingsLabel",
+   "rect": {
+    "left": 50,
+    "top": 16,
+    "right": 1732,
+    "bottom": 32
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Search box, Find a setting",
+   "containers": [
+    "Settings"
+   ],
+   "ocr_text": "Q",
+   "automation_id": "CommandSearchTextBox",
+   "rect": {
+    "left": 702,
+    "top": 8,
+    "right": 1218,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimise Settings",
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "Minimize",
+   "rect": {
+    "left": 1782,
+    "top": 0,
+    "right": 1828,
+    "bottom": 32
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Restore Settings",
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "Maximize",
+   "rect": {
+    "left": 1828,
+    "top": 0,
+    "right": 1874,
+    "bottom": 32
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close Settings",
+   "containers": [
+    "Settings"
+   ],
+   "ocr_text": "x",
+   "automation_id": "Close",
+   "rect": {
+    "left": 1874,
+    "top": 0,
+    "right": 1920,
+    "bottom": 32
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "[hidden]",
+   "nearby_text": [
+    "User profile picture",
+    "[hidden]",
+    "[hidden email]"
+   ],
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "UserProfileControlButton",
+   "rect": {
+    "left": 5,
+    "top": 49,
+    "right": 295,
+    "bottom": 124
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": true,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "System",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 610,
+    "top": 51,
+    "right": 744,
+    "bottom": 95
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Display",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 745,
+    "top": 54,
+    "right": 838,
+    "bottom": 92
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Select a display to change the settings for it. Drag displays to rearrange them.",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 611,
+    "top": 111,
+    "right": 1611,
+    "bottom": 130
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Home",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 143,
+    "right": 296,
+    "bottom": 179
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "System",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 183,
+    "right": 296,
+    "bottom": 219
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Bluetooth & devices",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 223,
+    "right": 296,
+    "bottom": 259
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Display 1",
+   "nearby_text": [
+    "1"
+   ],
+   "containers": [
+    "Monitor layout",
+    "Settings"
+   ],
+   "automation_id": "Display1",
+   "rect": {
+    "left": 853,
+    "top": 180,
+    "right": 1145,
+    "bottom": 345
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Network & internet",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 263,
+    "right": 296,
+    "bottom": 299
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Display 2",
+   "nearby_text": [
+    "2"
+   ],
+   "containers": [
+    "Monitor layout",
+    "Settings"
+   ],
+   "ocr_text": "2",
+   "automation_id": "Display2",
+   "rect": {
+    "left": 1147,
+    "top": 222,
+    "right": 1365,
+    "bottom": 346
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Personalisation",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 303,
+    "right": 296,
+    "bottom": 339
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Apps",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 343,
+    "right": 296,
+    "bottom": 379
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Accounts",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 383,
+    "right": 296,
+    "bottom": 419
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Identify",
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Display_MonitorActions_Identify_Button",
+   "rect": {
+    "left": 1237,
+    "top": 396,
+    "right": 1367,
+    "bottom": 428
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "ComboBox",
+   "name": "Multiple displays",
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Display_Duplicate_ComboBox",
+   "rect": {
+    "left": 1383,
+    "top": 392,
+    "right": 1573,
+    "bottom": 432
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Extend these displays",
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "ContentPresenter",
+   "rect": {
+    "left": 1399,
+    "top": 402,
+    "right": 1531,
+    "bottom": 421
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Time & language",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 423,
+    "right": 296,
+    "bottom": 459
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Gaming",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 463,
+    "right": 296,
+    "bottom": 499
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Multiple displays",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 611,
+    "top": 448,
+    "right": 1611,
+    "bottom": 517
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Multiple displays",
+   "containers": [
+    "Multiple displays",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 465,
+    "right": 774,
+    "bottom": 484
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Show more settings",
+   "containers": [
+    "Multiple displays",
+    "Settings"
+   ],
+   "automation_id": "EntityItemButton",
+   "rect": {
+    "left": 1570,
+    "top": 467,
+    "right": 1602,
+    "bottom": 499
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Choose the presentation mode for your displays",
+   "containers": [
+    "Multiple displays",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 484,
+    "right": 931,
+    "bottom": 500
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Accessibility",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 503,
+    "right": 296,
+    "bottom": 539
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Privacy & security",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 543,
+    "right": 296,
+    "bottom": 579
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 31,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Brightness & colour",
+   "containers": [
+    "Brightness & colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 611,
+    "top": 549,
+    "right": 1611,
+    "bottom": 568
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 32,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Windows Update",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 583,
+    "right": 296,
+    "bottom": 619
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 33,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Night light",
+   "containers": [
+    "Brightness & colour",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Display_BlueLight_AutomaticOnScheduleWithTime_ButtonEntityItem",
+   "rect": {
+    "left": 611,
+    "top": 576,
+    "right": 1611,
+    "bottom": 646
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 34,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Night light",
+   "containers": [
+    "Night light",
+    "Brightness & colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 594,
+    "right": 737,
+    "bottom": 613
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 35,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Night light",
+   "containers": [
+    "Night light",
+    "Brightness & colour",
+    "Settings"
+   ],
+   "ocr_text": "Off",
+   "automation_id": "SystemSettings_Display_BlueLight_AutomaticOnScheduleWithTime_ToggleSwitch",
+   "rect": {
+    "left": 1494,
+    "top": 591,
+    "right": 1566,
+    "bottom": 631
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 36,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Night light",
+   "containers": [
+    "Night light",
+    "Brightness & colour",
+    "Settings"
+   ],
+   "automation_id": "EntityItemButton",
+   "rect": {
+    "left": 1570,
+    "top": 595,
+    "right": 1602,
+    "bottom": 627
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 37,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Use warmer colours to help block blue light",
+   "containers": [
+    "Night light",
+    "Brightness & colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 613,
+    "right": 906,
+    "bottom": 629
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 38,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Brightness & colour",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 611,
+    "top": 549,
+    "right": 1611,
+    "bottom": 791
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 39,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Colour profile",
+   "containers": [
+    "Brightness & colour",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Display_ColorProfileSetting_EntityItem",
+   "rect": {
+    "left": 611,
+    "top": 649,
+    "right": 1611,
+    "bottom": 718
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 40,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Colour profile",
+   "containers": [
+    "Colour profile",
+    "Brightness & colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 666,
+    "right": 755,
+    "bottom": 685
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 41,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Colour profile",
+   "containers": [
+    "Colour profile",
+    "Brightness & colour",
+    "Settings"
+   ],
+   "automation_id": "EntityItemButton",
+   "rect": {
+    "left": 1570,
+    "top": 668,
+    "right": 1602,
+    "bottom": 700
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 42,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Determine how colours appear on your screen",
+   "containers": [
+    "Colour profile",
+    "Brightness & colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 685,
+    "right": 921,
+    "bottom": 701
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 43,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "HDR",
+   "containers": [
+    "Brightness & colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 611,
+    "top": 721,
+    "right": 1611,
+    "bottom": 791
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 44,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "HDR",
+   "containers": [
+    "HDR",
+    "Brightness & colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 739,
+    "right": 1474,
+    "bottom": 758
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 45,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Use HDR",
+   "containers": [
+    "HDR",
+    "Brightness & colour",
+    "Settings"
+   ],
+   "ocr_text": "Off",
+   "automation_id": "SystemSettings_Display_AdvancedColorSupport_ToggleSwitch",
+   "rect": {
+    "left": 1494,
+    "top": 736,
+    "right": 1566,
+    "bottom": 776
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 46,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "HDR",
+   "containers": [
+    "HDR",
+    "Brightness & colour",
+    "Settings"
+   ],
+   "automation_id": "EntityItemButton",
+   "rect": {
+    "left": 1570,
+    "top": 740,
+    "right": 1602,
+    "bottom": 772
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 47,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "More about HDR",
+   "containers": [
+    "More about HDR",
+    "HDR",
+    "Brightness & colour"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 758,
+    "right": 764,
+    "bottom": 773
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 48,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "More about HDR",
+   "containers": [
+    "HDR",
+    "Brightness & colour",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 758,
+    "right": 1474,
+    "bottom": 774
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 49,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Scale & layout",
+   "containers": [
+    "Scale & layout",
+    "Settings"
+   ],
+   "rect": {
+    "left": 611,
+    "top": 823,
+    "right": 1611,
+    "bottom": 842
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 50,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Scale",
+   "containers": [
+    "Scale & layout",
+    "Settings"
+   ],
+   "ocr_text": "ر",
+   "automation_id": "SystemSettings_Display_Scaling_ItemSizeOverride_EntityItem",
+   "rect": {
+    "left": 611,
+    "top": 850,
+    "right": 1611,
+    "bottom": 919
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 51,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Scale",
+   "containers": [
+    "Scale",
+    "Scale & layout",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 867,
+    "right": 702,
+    "bottom": 886
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 52,
+   "source": "uia",
+   "control_type": "ComboBox",
+   "name": "Scale",
+   "nearby_text": [
+    "Change the size of text, apps, and other items"
+   ],
+   "containers": [
+    "Scale",
+    "Scale & layout",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Display_Scaling_ItemSizeOverride_ComboBox",
+   "rect": {
+    "left": 1374,
+    "top": 865,
+    "right": 1570,
+    "bottom": 905
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 53,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "100% (Recommended)",
+   "containers": [
+    "Scale",
+    "Scale & layout",
+    "Settings"
+   ],
+   "automation_id": "ContentPresenter",
+   "rect": {
+    "left": 1390,
+    "top": 875,
+    "right": 1528,
+    "bottom": 894
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 54,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Scale",
+   "containers": [
+    "Scale",
+    "Scale & layout",
+    "Settings"
+   ],
+   "automation_id": "EntityItemButton",
+   "rect": {
+    "left": 1570,
+    "top": 869,
+    "right": 1602,
+    "bottom": 901
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 55,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Change the size of text, apps, and other items",
+   "containers": [
+    "Scale",
+    "Scale & layout",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 886,
+    "right": 1358,
+    "bottom": 902
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 56,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Scale & layout",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 611,
+    "top": 823,
+    "right": 1611,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 57,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Display resolution",
+   "containers": [
+    "Scale & layout",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 939,
+    "right": 781,
+    "bottom": 958
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 58,
+   "source": "uia",
+   "control_type": "ComboBox",
+   "name": "Display resolution",
+   "containers": [
+    "Scale & layout",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Display_Resolution_ComboBox",
+   "rect": {
+    "left": 1359,
+    "top": 937,
+    "right": 1598,
+    "bottom": 977
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 59,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "2560 × 1440 (Recommended)",
+   "containers": [
+    "Scale & layout",
+    "Settings"
+   ],
+   "automation_id": "ContentPresenter",
+   "rect": {
+    "left": 1375,
+    "top": 947,
+    "right": 1556,
+    "bottom": 966
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 60,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Adjust the resolution to fit your connected display",
+   "containers": [
+    "Scale & layout",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 958,
+    "right": 942,
+    "bottom": 974
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 61,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Display orientation",
+   "containers": [
+    "Scale & layout",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 1019,
+    "right": 787,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 62,
+   "source": "uia",
+   "control_type": "ComboBox",
+   "name": "Display orientation",
+   "containers": [
+    "Scale & layout",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Display_Orientation_ComboBox",
+   "rect": {
+    "left": 1460,
+    "top": 1009,
+    "right": 1598,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 63,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Landscape",
+   "containers": [
+    "Scale & layout",
+    "Settings"
+   ],
+   "automation_id": "ContentPresenter",
+   "rect": {
+    "left": 1476,
+    "top": 1019,
+    "right": 1556,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "x",
+   "rect": {
+    "left": 1892,
+    "top": 11,
+    "right": 1902,
+    "bottom": 21
+   },
+   "words": [
+    {
+     "text": "x",
+     "rect": {
+      "left": 1892,
+      "top": 11,
+      "right": 1902,
+      "bottom": 21
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Q",
+   "rect": {
+    "left": 716,
+    "top": 18,
+    "right": 729,
+    "bottom": 31
+   },
+   "words": [
+    {
+     "text": "Q",
+     "rect": {
+      "left": 716,
+      "top": 18,
+      "right": 729,
+      "bottom": 31
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Find a setting",
+   "rect": {
+    "left": 744,
+    "top": 18,
+    "right": 826,
+    "bottom": 33
+   },
+   "words": [
+    {
+     "text": "Find",
+     "rect": {
+      "left": 744,
+      "top": 18,
+      "right": 769,
+      "bottom": 30
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 774,
+      "top": 22,
+      "right": 780,
+      "bottom": 30
+     }
+    },
+    {
+     "text": "setting",
+     "rect": {
+      "left": 785,
+      "top": 18,
+      "right": 826,
+      "bottom": 33
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Settings",
+   "rect": {
+    "left": 50,
+    "top": 20,
+    "right": 94,
+    "bottom": 33
+   },
+   "words": [
+    {
+     "text": "Settings",
+     "rect": {
+      "left": 50,
+      "top": 20,
+      "right": 94,
+      "bottom": 33
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Display",
+   "rect": {
+    "left": 745,
+    "top": 64,
+    "right": 836,
+    "bottom": 92
+   },
+   "words": [
+    {
+     "text": "Display",
+     "rect": {
+      "left": 745,
+      "top": 64,
+      "right": 836,
+      "bottom": 92
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "System >",
+   "rect": {
+    "left": 611,
+    "top": 65,
+    "right": 728,
+    "bottom": 92
+   },
+   "words": [
+    {
+     "text": "System",
+     "rect": {
+      "left": 611,
+      "top": 65,
+      "right": 701,
+      "bottom": 92
+     }
+    },
+    {
+     "text": ">",
+     "rect": {
+      "left": 720,
+      "top": 69,
+      "right": 728,
+      "bottom": 81
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "[hidden]",
+   "rect": {
+    "left": 89,
+    "top": 74,
+    "right": 219,
+    "bottom": 86
+   },
+   "words": [],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "[hidden email]",
+   "rect": {
+    "left": 88,
+    "top": 93,
+    "right": 216,
+    "bottom": 106
+   },
+   "words": [
+    {
+     "text": "[hidden email]",
+     "rect": {
+      "left": 88,
+      "top": 93,
+      "right": 216,
+      "bottom": 106
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Select a display to change the settings for it. Drag displays to rearrange them.",
+   "rect": {
+    "left": 611,
+    "top": 115,
+    "right": 1089,
+    "bottom": 130
+   },
+   "words": [
+    {
+     "text": "Select",
+     "rect": {
+      "left": 611,
+      "top": 116,
+      "right": 648,
+      "bottom": 127
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 652,
+      "top": 119,
+      "right": 658,
+      "bottom": 127
+     }
+    },
+    {
+     "text": "display",
+     "rect": {
+      "left": 663,
+      "top": 115,
+      "right": 706,
+      "bottom": 129
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 709,
+      "top": 117,
+      "right": 722,
+      "bottom": 127
+     }
+    },
+    {
+     "text": "change",
+     "rect": {
+      "left": 727,
+      "top": 116,
+      "right": 771,
+      "bottom": 129
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 775,
+      "top": 116,
+      "right": 795,
+      "bottom": 127
+     }
+    },
+    {
+     "text": "settings",
+     "rect": {
+      "left": 799,
+      "top": 115,
+      "right": 847,
+      "bottom": 130
+     }
+    },
+    {
+     "text": "for",
+     "rect": {
+      "left": 851,
+      "top": 116,
+      "right": 869,
+      "bottom": 127
+     }
+    },
+    {
+     "text": "it.",
+     "rect": {
+      "left": 873,
+      "top": 115,
+      "right": 883,
+      "bottom": 127
+     }
+    },
+    {
+     "text": "Drag",
+     "rect": {
+      "left": 888,
+      "top": 116,
+      "right": 917,
+      "bottom": 130
+     }
+    },
+    {
+     "text": "displays",
+     "rect": {
+      "left": 921,
+      "top": 115,
+      "right": 970,
+      "bottom": 129
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 974,
+      "top": 117,
+      "right": 987,
+      "bottom": 127
+     }
+    },
+    {
+     "text": "rearrange",
+     "rect": {
+      "left": 992,
+      "top": 119,
+      "right": 1050,
+      "bottom": 129
+     }
+    },
+    {
+     "text": "them.",
+     "rect": {
+      "left": 1054,
+      "top": 116,
+      "right": 1089,
+      "bottom": 127
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Home",
+   "rect": {
+    "left": 61,
+    "top": 157,
+    "right": 98,
+    "bottom": 168
+   },
+   "words": [
+    {
+     "text": "Home",
+     "rect": {
+      "left": 61,
+      "top": 157,
+      "right": 98,
+      "bottom": 168
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "System",
+   "rect": {
+    "left": 60,
+    "top": 197,
+    "right": 104,
+    "bottom": 211
+   },
+   "words": [
+    {
+     "text": "System",
+     "rect": {
+      "left": 60,
+      "top": 197,
+      "right": 104,
+      "bottom": 211
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Bluetooth & devices",
+   "rect": {
+    "left": 61,
+    "top": 236,
+    "right": 185,
+    "bottom": 248
+   },
+   "words": [
+    {
+     "text": "Bluetooth",
+     "rect": {
+      "left": 61,
+      "top": 237,
+      "right": 120,
+      "bottom": 248
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 125,
+      "top": 237,
+      "right": 135,
+      "bottom": 248
+     }
+    },
+    {
+     "text": "devices",
+     "rect": {
+      "left": 140,
+      "top": 236,
+      "right": 185,
+      "bottom": 248
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Network & internet",
+   "rect": {
+    "left": 61,
+    "top": 276,
+    "right": 180,
+    "bottom": 288
+   },
+   "words": [
+    {
+     "text": "Network",
+     "rect": {
+      "left": 61,
+      "top": 277,
+      "right": 113,
+      "bottom": 288
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 118,
+      "top": 277,
+      "right": 127,
+      "bottom": 288
+     }
+    },
+    {
+     "text": "internet",
+     "rect": {
+      "left": 132,
+      "top": 276,
+      "right": 180,
+      "bottom": 288
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "2",
+   "rect": {
+    "left": 1250,
+    "top": 276,
+    "right": 1263,
+    "bottom": 297
+   },
+   "words": [
+    {
+     "text": "2",
+     "rect": {
+      "left": 1250,
+      "top": 276,
+      "right": 1263,
+      "bottom": 297
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Personalisation",
+   "rect": {
+    "left": 61,
+    "top": 316,
+    "right": 153,
+    "bottom": 328
+   },
+   "words": [
+    {
+     "text": "Personalisation",
+     "rect": {
+      "left": 61,
+      "top": 316,
+      "right": 153,
+      "bottom": 328
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Apps",
+   "rect": {
+    "left": 60,
+    "top": 357,
+    "right": 92,
+    "bottom": 371
+   },
+   "words": [
+    {
+     "text": "Apps",
+     "rect": {
+      "left": 60,
+      "top": 357,
+      "right": 92,
+      "bottom": 371
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Accounts",
+   "rect": {
+    "left": 60,
+    "top": 397,
+    "right": 117,
+    "bottom": 408
+   },
+   "words": [
+    {
+     "text": "Accounts",
+     "rect": {
+      "left": 60,
+      "top": 397,
+      "right": 117,
+      "bottom": 408
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Identify",
+   "rect": {
+    "left": 1280,
+    "top": 406,
+    "right": 1326,
+    "bottom": 421
+   },
+   "words": [
+    {
+     "text": "Identify",
+     "rect": {
+      "left": 1280,
+      "top": 406,
+      "right": 1326,
+      "bottom": 421
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Extend these displays",
+   "rect": {
+    "left": 1400,
+    "top": 406,
+    "right": 1531,
+    "bottom": 421
+   },
+   "words": [
+    {
+     "text": "Extend",
+     "rect": {
+      "left": 1400,
+      "top": 407,
+      "right": 1440,
+      "bottom": 418
+     }
+    },
+    {
+     "text": "these",
+     "rect": {
+      "left": 1444,
+      "top": 407,
+      "right": 1478,
+      "bottom": 418
+     }
+    },
+    {
+     "text": "displays",
+     "rect": {
+      "left": 1482,
+      "top": 406,
+      "right": 1531,
+      "bottom": 421
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Time & language",
+   "rect": {
+    "left": 60,
+    "top": 436,
+    "right": 167,
+    "bottom": 451
+   },
+   "words": [
+    {
+     "text": "Time",
+     "rect": {
+      "left": 60,
+      "top": 436,
+      "right": 90,
+      "bottom": 448
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 95,
+      "top": 437,
+      "right": 105,
+      "bottom": 448
+     }
+    },
+    {
+     "text": "language",
+     "rect": {
+      "left": 110,
+      "top": 437,
+      "right": 167,
+      "bottom": 451
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Multiple displays",
+   "rect": {
+    "left": 671,
+    "top": 469,
+    "right": 774,
+    "bottom": 484
+   },
+   "words": [
+    {
+     "text": "Multiple",
+     "rect": {
+      "left": 671,
+      "top": 469,
+      "right": 721,
+      "bottom": 483
+     }
+    },
+    {
+     "text": "displays",
+     "rect": {
+      "left": 725,
+      "top": 469,
+      "right": 774,
+      "bottom": 484
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Gaming",
+   "rect": {
+    "left": 60,
+    "top": 476,
+    "right": 108,
+    "bottom": 491
+   },
+   "words": [
+    {
+     "text": "Gaming",
+     "rect": {
+      "left": 60,
+      "top": 476,
+      "right": 108,
+      "bottom": 491
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Choose the presentation mode for your displays",
+   "rect": {
+    "left": 670,
+    "top": 488,
+    "right": 931,
+    "bottom": 501
+   },
+   "words": [
+    {
+     "text": "Choose",
+     "rect": {
+      "left": 670,
+      "top": 488,
+      "right": 711,
+      "bottom": 498
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 714,
+      "top": 488,
+      "right": 732,
+      "bottom": 498
+     }
+    },
+    {
+     "text": "presentation",
+     "rect": {
+      "left": 735,
+      "top": 488,
+      "right": 803,
+      "bottom": 500
+     }
+    },
+    {
+     "text": "mode",
+     "rect": {
+      "left": 807,
+      "top": 488,
+      "right": 838,
+      "bottom": 497
+     }
+    },
+    {
+     "text": "for",
+     "rect": {
+      "left": 841,
+      "top": 488,
+      "right": 857,
+      "bottom": 497
+     }
+    },
+    {
+     "text": "your",
+     "rect": {
+      "left": 860,
+      "top": 491,
+      "right": 885,
+      "bottom": 501
+     }
+    },
+    {
+     "text": "displays",
+     "rect": {
+      "left": 888,
+      "top": 488,
+      "right": 931,
+      "bottom": 500
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Accessibility",
+   "rect": {
+    "left": 60,
+    "top": 516,
+    "right": 135,
+    "bottom": 531
+   },
+   "words": [
+    {
+     "text": "Accessibility",
+     "rect": {
+      "left": 60,
+      "top": 516,
+      "right": 135,
+      "bottom": 531
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Brightness & colour",
+   "rect": {
+    "left": 612,
+    "top": 553,
+    "right": 736,
+    "bottom": 568
+   },
+   "words": [
+    {
+     "text": "Brightness",
+     "rect": {
+      "left": 612,
+      "top": 553,
+      "right": 678,
+      "bottom": 568
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 682,
+      "top": 554,
+      "right": 692,
+      "bottom": 565
+     }
+    },
+    {
+     "text": "colour",
+     "rect": {
+      "left": 695,
+      "top": 554,
+      "right": 736,
+      "bottom": 565
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Privacy & security",
+   "rect": {
+    "left": 61,
+    "top": 556,
+    "right": 170,
+    "bottom": 571
+   },
+   "words": [
+    {
+     "text": "Privacy",
+     "rect": {
+      "left": 61,
+      "top": 556,
+      "right": 104,
+      "bottom": 571
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 108,
+      "top": 557,
+      "right": 118,
+      "bottom": 568
+     }
+    },
+    {
+     "text": "security",
+     "rect": {
+      "left": 122,
+      "top": 556,
+      "right": 170,
+      "bottom": 571
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Windows Update",
+   "rect": {
+    "left": 60,
+    "top": 596,
+    "right": 167,
+    "bottom": 611
+   },
+   "words": [
+    {
+     "text": "Windows",
+     "rect": {
+      "left": 60,
+      "top": 596,
+      "right": 117,
+      "bottom": 608
+     }
+    },
+    {
+     "text": "Update",
+     "rect": {
+      "left": 122,
+      "top": 597,
+      "right": 167,
+      "bottom": 611
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Night light",
+   "rect": {
+    "left": 671,
+    "top": 598,
+    "right": 737,
+    "bottom": 613
+   },
+   "words": [
+    {
+     "text": "Night",
+     "rect": {
+      "left": 671,
+      "top": 598,
+      "right": 705,
+      "bottom": 613
+     }
+    },
+    {
+     "text": "light",
+     "rect": {
+      "left": 709,
+      "top": 598,
+      "right": 737,
+      "bottom": 613
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": ":",
+   "rect": {
+    "left": 630,
+    "top": 601,
+    "right": 651,
+    "bottom": 621
+   },
+   "words": [
+    {
+     "text": ":",
+     "rect": {
+      "left": 630,
+      "top": 601,
+      "right": 651,
+      "bottom": 621
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "Off",
+   "rect": {
+    "left": 1494,
+    "top": 607,
+    "right": 1514,
+    "bottom": 618
+   },
+   "words": [
+    {
+     "text": "Off",
+     "rect": {
+      "left": 1494,
+      "top": 607,
+      "right": 1514,
+      "bottom": 618
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "use warmer colours to help block blue light",
+   "rect": {
+    "left": 671,
+    "top": 617,
+    "right": 906,
+    "bottom": 629
+   },
+   "words": [
+    {
+     "text": "use",
+     "rect": {
+      "left": 671,
+      "top": 618,
+      "right": 690,
+      "bottom": 627
+     }
+    },
+    {
+     "text": "warmer",
+     "rect": {
+      "left": 693,
+      "top": 620,
+      "right": 734,
+      "bottom": 627
+     }
+    },
+    {
+     "text": "colours",
+     "rect": {
+      "left": 737,
+      "top": 617,
+      "right": 777,
+      "bottom": 627
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 780,
+      "top": 618,
+      "right": 792,
+      "bottom": 627
+     }
+    },
+    {
+     "text": "help",
+     "rect": {
+      "left": 796,
+      "top": 617,
+      "right": 818,
+      "bottom": 629
+     }
+    },
+    {
+     "text": "block",
+     "rect": {
+      "left": 822,
+      "top": 617,
+      "right": 851,
+      "bottom": 627
+     }
+    },
+    {
+     "text": "blue",
+     "rect": {
+      "left": 855,
+      "top": 617,
+      "right": 878,
+      "bottom": 627
+     }
+    },
+    {
+     "text": "light",
+     "rect": {
+      "left": 882,
+      "top": 617,
+      "right": 906,
+      "bottom": 629
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Colour profile",
+   "rect": {
+    "left": 670,
+    "top": 670,
+    "right": 755,
+    "bottom": 685
+   },
+   "words": [
+    {
+     "text": "Colour",
+     "rect": {
+      "left": 670,
+      "top": 671,
+      "right": 712,
+      "bottom": 682
+     }
+    },
+    {
+     "text": "profile",
+     "rect": {
+      "left": 716,
+      "top": 670,
+      "right": 755,
+      "bottom": 685
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Determine how colours appear on your screen",
+   "rect": {
+    "left": 671,
+    "top": 689,
+    "right": 921,
+    "bottom": 701
+   },
+   "words": [
+    {
+     "text": "Determine",
+     "rect": {
+      "left": 671,
+      "top": 689,
+      "right": 727,
+      "bottom": 699
+     }
+    },
+    {
+     "text": "how",
+     "rect": {
+      "left": 731,
+      "top": 689,
+      "right": 753,
+      "bottom": 698
+     }
+    },
+    {
+     "text": "colours",
+     "rect": {
+      "left": 757,
+      "top": 689,
+      "right": 796,
+      "bottom": 699
+     }
+    },
+    {
+     "text": "appear",
+     "rect": {
+      "left": 800,
+      "top": 692,
+      "right": 837,
+      "bottom": 701
+     }
+    },
+    {
+     "text": "on",
+     "rect": {
+      "left": 841,
+      "top": 692,
+      "right": 854,
+      "bottom": 699
+     }
+    },
+    {
+     "text": "your",
+     "rect": {
+      "left": 858,
+      "top": 692,
+      "right": 883,
+      "bottom": 701
+     }
+    },
+    {
+     "text": "screen",
+     "rect": {
+      "left": 886,
+      "top": 692,
+      "right": 921,
+      "bottom": 699
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "HDR",
+   "rect": {
+    "left": 671,
+    "top": 744,
+    "right": 698,
+    "bottom": 755
+   },
+   "words": [
+    {
+     "text": "HDR",
+     "rect": {
+      "left": 671,
+      "top": 744,
+      "right": 698,
+      "bottom": 755
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Off",
+   "rect": {
+    "left": 1494,
+    "top": 752,
+    "right": 1514,
+    "bottom": 763
+   },
+   "words": [
+    {
+     "text": "Off",
+     "rect": {
+      "left": 1494,
+      "top": 752,
+      "right": 1514,
+      "bottom": 763
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "More about HDR",
+   "rect": {
+    "left": 671,
+    "top": 762,
+    "right": 764,
+    "bottom": 771
+   },
+   "words": [
+    {
+     "text": "More",
+     "rect": {
+      "left": 671,
+      "top": 763,
+      "right": 699,
+      "bottom": 771
+     }
+    },
+    {
+     "text": "about",
+     "rect": {
+      "left": 703,
+      "top": 762,
+      "right": 736,
+      "bottom": 771
+     }
+    },
+    {
+     "text": "HDR",
+     "rect": {
+      "left": 740,
+      "top": 763,
+      "right": 764,
+      "bottom": 771
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Scale & layout",
+   "rect": {
+    "left": 611,
+    "top": 828,
+    "right": 701,
+    "bottom": 841
+   },
+   "words": [
+    {
+     "text": "Scale",
+     "rect": {
+      "left": 611,
+      "top": 828,
+      "right": 644,
+      "bottom": 839
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 648,
+      "top": 828,
+      "right": 657,
+      "bottom": 839
+     }
+    },
+    {
+     "text": "layout",
+     "rect": {
+      "left": 662,
+      "top": 828,
+      "right": 701,
+      "bottom": 841
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Scale",
+   "rect": {
+    "left": 670,
+    "top": 872,
+    "right": 702,
+    "bottom": 883
+   },
+   "words": [
+    {
+     "text": "Scale",
+     "rect": {
+      "left": 670,
+      "top": 872,
+      "right": 702,
+      "bottom": 883
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "100% (Recommended)",
+   "rect": {
+    "left": 1390,
+    "top": 880,
+    "right": 1527,
+    "bottom": 892
+   },
+   "words": [
+    {
+     "text": "100%",
+     "rect": {
+      "left": 1390,
+      "top": 880,
+      "right": 1422,
+      "bottom": 891
+     }
+    },
+    {
+     "text": "(Recommended)",
+     "rect": {
+      "left": 1426,
+      "top": 880,
+      "right": 1527,
+      "bottom": 892
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "ر",
+   "rect": {
+    "left": 631,
+    "top": 882,
+    "right": 650,
+    "bottom": 895
+   },
+   "words": [
+    {
+     "text": "ر",
+     "rect": {
+      "left": 631,
+      "top": 882,
+      "right": 650,
+      "bottom": 895
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Change the size of text, apps, and other items",
+   "rect": {
+    "left": 670,
+    "top": 890,
+    "right": 918,
+    "bottom": 903
+   },
+   "words": [
+    {
+     "text": "Change",
+     "rect": {
+      "left": 670,
+      "top": 890,
+      "right": 712,
+      "bottom": 903
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 714,
+      "top": 890,
+      "right": 732,
+      "bottom": 900
+     }
+    },
+    {
+     "text": "size",
+     "rect": {
+      "left": 736,
+      "top": 890,
+      "right": 756,
+      "bottom": 900
+     }
+    },
+    {
+     "text": "of",
+     "rect": {
+      "left": 759,
+      "top": 890,
+      "right": 771,
+      "bottom": 900
+     }
+    },
+    {
+     "text": "text,",
+     "rect": {
+      "left": 774,
+      "top": 891,
+      "right": 796,
+      "bottom": 901
+     }
+    },
+    {
+     "text": "apps,",
+     "rect": {
+      "left": 800,
+      "top": 893,
+      "right": 828,
+      "bottom": 902
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 832,
+      "top": 890,
+      "right": 852,
+      "bottom": 900
+     }
+    },
+    {
+     "text": "other",
+     "rect": {
+      "left": 856,
+      "top": 890,
+      "right": 885,
+      "bottom": 900
+     }
+    },
+    {
+     "text": "items",
+     "rect": {
+      "left": 889,
+      "top": 890,
+      "right": 918,
+      "bottom": 900
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Display resolution",
+   "rect": {
+    "left": 671,
+    "top": 943,
+    "right": 781,
+    "bottom": 958
+   },
+   "words": [
+    {
+     "text": "Display",
+     "rect": {
+      "left": 671,
+      "top": 943,
+      "right": 715,
+      "bottom": 958
+     }
+    },
+    {
+     "text": "resolution",
+     "rect": {
+      "left": 719,
+      "top": 943,
+      "right": 781,
+      "bottom": 955
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "2560 x 1440 (Recommended)",
+   "rect": {
+    "left": 1375,
+    "top": 952,
+    "right": 1556,
+    "bottom": 965
+   },
+   "words": [
+    {
+     "text": "2560",
+     "rect": {
+      "left": 1375,
+      "top": 952,
+      "right": 1406,
+      "bottom": 963
+     }
+    },
+    {
+     "text": "x",
+     "rect": {
+      "left": 1411,
+      "top": 955,
+      "right": 1417,
+      "bottom": 962
+     }
+    },
+    {
+     "text": "1440",
+     "rect": {
+      "left": 1423,
+      "top": 952,
+      "right": 1450,
+      "bottom": 963
+     }
+    },
+    {
+     "text": "(Recommended)",
+     "rect": {
+      "left": 1455,
+      "top": 952,
+      "right": 1556,
+      "bottom": 965
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Adjust the resolution to fit your connected display",
+   "rect": {
+    "left": 670,
+    "top": 962,
+    "right": 942,
+    "bottom": 975
+   },
+   "words": [
+    {
+     "text": "Adjust",
+     "rect": {
+      "left": 670,
+      "top": 962,
+      "right": 705,
+      "bottom": 975
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 708,
+      "top": 962,
+      "right": 726,
+      "bottom": 972
+     }
+    },
+    {
+     "text": "resolution",
+     "rect": {
+      "left": 729,
+      "top": 962,
+      "right": 783,
+      "bottom": 972
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 786,
+      "top": 963,
+      "right": 798,
+      "bottom": 972
+     }
+    },
+    {
+     "text": "fit",
+     "rect": {
+      "left": 801,
+      "top": 962,
+      "right": 813,
+      "bottom": 972
+     }
+    },
+    {
+     "text": "your",
+     "rect": {
+      "left": 816,
+      "top": 965,
+      "right": 840,
+      "bottom": 975
+     }
+    },
+    {
+     "text": "connected",
+     "rect": {
+      "left": 844,
+      "top": 962,
+      "right": 900,
+      "bottom": 972
+     }
+    },
+    {
+     "text": "display",
+     "rect": {
+      "left": 904,
+      "top": 962,
+      "right": 942,
+      "bottom": 975
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}

@@ -1,0 +1,1457 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "calculatorapp.exe",
+  "title": "Calculator",
+  "class_name": "ApplicationFrameWindow",
+  "rect": {
+   "left": 307,
+   "top": 150,
+   "right": 629,
+   "bottom": 683
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "image_size": [
+  322,
+  533
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 3 mirrored 4"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 20,
+  "accessibility": 77,
+  "ocr": 223,
+  "candidates": 0,
+  "total": 338
+ },
+ "counts": {
+  "accessibility_nodes": 83,
+  "ocr_lines": 17,
+  "candidates": 49,
+  "from_accessibility": 47,
+  "from_ocr": 2,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Calculator",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "AppName",
+   "rect": {
+    "left": 356,
+    "top": 159,
+    "right": 411,
+    "bottom": 175
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimise Calculator",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "Minimize",
+   "rect": {
+    "left": 490,
+    "top": 151,
+    "right": 536,
+    "bottom": 183
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Maximise Calculator",
+   "containers": [
+    "Calculator"
+   ],
+   "ocr_text": "o",
+   "automation_id": "Maximize",
+   "rect": {
+    "left": 536,
+    "top": 151,
+    "right": 582,
+    "bottom": 183
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close Calculator",
+   "containers": [
+    "Calculator"
+   ],
+   "ocr_text": "x",
+   "automation_id": "Close",
+   "rect": {
+    "left": 582,
+    "top": 151,
+    "right": 628,
+    "bottom": 183
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close Navigation",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "TogglePaneButton",
+   "rect": {
+    "left": 312,
+    "top": 189,
+    "right": 352,
+    "bottom": 225
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Keep on top",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "NormalAlwaysOnTopButton",
+   "rect": {
+    "left": 448,
+    "top": 191,
+    "right": 480,
+    "bottom": 223
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Open history flyout",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "HistoryButton",
+   "rect": {
+    "left": 588,
+    "top": 191,
+    "right": 620,
+    "bottom": 223
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "Calculator",
+   "rect": {
+    "left": 327,
+    "top": 240,
+    "right": 392,
+    "bottom": 252
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Standard Calculator",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "Standard",
+   "rect": {
+    "left": 312,
+    "top": 269,
+    "right": 560,
+    "bottom": 305
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "50",
+   "rect": {
+    "left": 570,
+    "top": 274,
+    "right": 617,
+    "bottom": 308
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Scientific Calculator",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "Scientific",
+   "rect": {
+    "left": 312,
+    "top": 309,
+    "right": 560,
+    "bottom": 345
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Clear all memory",
+   "containers": [
+    "Memory controls",
+    "Calculator"
+   ],
+   "automation_id": "ClearMemoryButton",
+   "rect": {
+    "left": 312,
+    "top": 330,
+    "right": 362,
+    "bottom": 361
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Memory recall",
+   "containers": [
+    "Memory controls",
+    "Calculator"
+   ],
+   "automation_id": "MemRecall",
+   "rect": {
+    "left": 364,
+    "top": 330,
+    "right": 414,
+    "bottom": 361
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Memory add",
+   "containers": [
+    "Memory controls",
+    "Calculator"
+   ],
+   "automation_id": "MemPlus",
+   "rect": {
+    "left": 416,
+    "top": 330,
+    "right": 466,
+    "bottom": 361
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Memory subtract",
+   "containers": [
+    "Memory controls",
+    "Calculator"
+   ],
+   "automation_id": "MemMinus",
+   "rect": {
+    "left": 468,
+    "top": 330,
+    "right": 518,
+    "bottom": 361
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Memory store",
+   "containers": [
+    "Memory controls",
+    "Calculator"
+   ],
+   "automation_id": "memButton",
+   "rect": {
+    "left": 520,
+    "top": 330,
+    "right": 571,
+    "bottom": 361
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Open memory flyout",
+   "containers": [
+    "Memory controls",
+    "Calculator"
+   ],
+   "automation_id": "MemoryButton",
+   "rect": {
+    "left": 574,
+    "top": 330,
+    "right": 624,
+    "bottom": 361
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Graphing Calculator",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "Graphing",
+   "rect": {
+    "left": 312,
+    "top": 349,
+    "right": 560,
+    "bottom": 385
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Percent",
+   "containers": [
+    "Display controls",
+    "Calculator"
+   ],
+   "automation_id": "percentButton",
+   "rect": {
+    "left": 312,
+    "top": 363,
+    "right": 389,
+    "bottom": 414
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Clear entry",
+   "containers": [
+    "Display controls",
+    "Calculator"
+   ],
+   "automation_id": "clearEntryButton",
+   "rect": {
+    "left": 391,
+    "top": 363,
+    "right": 467,
+    "bottom": 414
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Clear",
+   "containers": [
+    "Display controls",
+    "Calculator"
+   ],
+   "automation_id": "clearButton",
+   "rect": {
+    "left": 469,
+    "top": 363,
+    "right": 546,
+    "bottom": 414
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Backspace",
+   "containers": [
+    "Display controls",
+    "Calculator"
+   ],
+   "automation_id": "backSpaceButton",
+   "rect": {
+    "left": 548,
+    "top": 363,
+    "right": 624,
+    "bottom": 414
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Programmer Calculator",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "Programmer",
+   "rect": {
+    "left": 312,
+    "top": 389,
+    "right": 560,
+    "bottom": 425
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "nearby_text": [
+    "Standard Calculator mode",
+    "Display is 1,250",
+    "Memory controls",
+    "Display controls",
+    "Standard functions",
+    "Standard operators",
+    "Calculator"
+   ],
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "LightDismiss",
+   "rect": {
+    "left": 308,
+    "top": 183,
+    "right": 628,
+    "bottom": 682
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Reciprocal",
+   "containers": [
+    "Standard functions",
+    "Calculator"
+   ],
+   "automation_id": "invertButton",
+   "rect": {
+    "left": 312,
+    "top": 416,
+    "right": 389,
+    "bottom": 467
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Date calculation Calculator",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "Date",
+   "rect": {
+    "left": 312,
+    "top": 429,
+    "right": 560,
+    "bottom": 465
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Square",
+   "containers": [
+    "Standard functions",
+    "Calculator"
+   ],
+   "ocr_text": "Date calculation",
+   "automation_id": "xpower2Button",
+   "rect": {
+    "left": 391,
+    "top": 416,
+    "right": 467,
+    "bottom": 467
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Square root",
+   "containers": [
+    "Standard functions",
+    "Calculator"
+   ],
+   "automation_id": "squareRootButton",
+   "rect": {
+    "left": 469,
+    "top": 416,
+    "right": 546,
+    "bottom": 467
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Divide by",
+   "containers": [
+    "Standard operators",
+    "Calculator"
+   ],
+   "automation_id": "divideButton",
+   "rect": {
+    "left": 548,
+    "top": 416,
+    "right": 624,
+    "bottom": 467
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Seven",
+   "nearby_text": [
+    "Converter"
+   ],
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "ocr_text": "Converter",
+   "automation_id": "num7Button",
+   "rect": {
+    "left": 312,
+    "top": 469,
+    "right": 389,
+    "bottom": 520
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 31,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Eight",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "automation_id": "num8Button",
+   "rect": {
+    "left": 391,
+    "top": 469,
+    "right": 468,
+    "bottom": 520
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 32,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Nine",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "automation_id": "num9Button",
+   "rect": {
+    "left": 470,
+    "top": 469,
+    "right": 546,
+    "bottom": 520
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 33,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Multiply by",
+   "containers": [
+    "Standard operators",
+    "Calculator"
+   ],
+   "ocr_text": "x",
+   "automation_id": "multiplyButton",
+   "rect": {
+    "left": 548,
+    "top": 469,
+    "right": 624,
+    "bottom": 520
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 34,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Currency Converter",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "Currency",
+   "rect": {
+    "left": 312,
+    "top": 509,
+    "right": 560,
+    "bottom": 545
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 35,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Four",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "ocr_text": "Volume",
+   "automation_id": "num4Button",
+   "rect": {
+    "left": 312,
+    "top": 522,
+    "right": 389,
+    "bottom": 573
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 36,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Five",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "automation_id": "num5Button",
+   "rect": {
+    "left": 391,
+    "top": 522,
+    "right": 468,
+    "bottom": 573
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 37,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Six",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "automation_id": "num6Button",
+   "rect": {
+    "left": 470,
+    "top": 522,
+    "right": 546,
+    "bottom": 573
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 38,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minus",
+   "containers": [
+    "Standard operators",
+    "Calculator"
+   ],
+   "automation_id": "minusButton",
+   "rect": {
+    "left": 548,
+    "top": 522,
+    "right": 624,
+    "bottom": 573
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 39,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Volume Converter",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "Volume",
+   "rect": {
+    "left": 312,
+    "top": 549,
+    "right": 560,
+    "bottom": 585
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 40,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "One",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "ocr_text": "Length",
+   "automation_id": "num1Button",
+   "rect": {
+    "left": 312,
+    "top": 575,
+    "right": 389,
+    "bottom": 626
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 41,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Length Converter",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "Length",
+   "rect": {
+    "left": 312,
+    "top": 589,
+    "right": 560,
+    "bottom": 624
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 42,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Two",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "automation_id": "num2Button",
+   "rect": {
+    "left": 391,
+    "top": 575,
+    "right": 468,
+    "bottom": 626
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 43,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Three",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "automation_id": "num3Button",
+   "rect": {
+    "left": 470,
+    "top": 575,
+    "right": 546,
+    "bottom": 626
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 44,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Plus",
+   "containers": [
+    "Standard operators",
+    "Calculator"
+   ],
+   "automation_id": "plusButton",
+   "rect": {
+    "left": 548,
+    "top": 575,
+    "right": 624,
+    "bottom": 626
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 45,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Positive negative",
+   "containers": [
+    "Calculator"
+   ],
+   "ocr_text": "Settings",
+   "automation_id": "negateButton",
+   "rect": {
+    "left": 312,
+    "top": 628,
+    "right": 389,
+    "bottom": 678
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 46,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Settings",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "SettingsItem",
+   "rect": {
+    "left": 312,
+    "top": 640,
+    "right": 560,
+    "bottom": 676
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 47,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Zero",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "automation_id": "num0Button",
+   "rect": {
+    "left": 391,
+    "top": 628,
+    "right": 468,
+    "bottom": 678
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 48,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Decimal separator",
+   "containers": [
+    "Number pad",
+    "Calculator"
+   ],
+   "automation_id": "decimalSeparatorButton",
+   "rect": {
+    "left": 470,
+    "top": 628,
+    "right": 546,
+    "bottom": 678
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 49,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Equals",
+   "containers": [
+    "Standard operators",
+    "Calculator"
+   ],
+   "automation_id": "equalButton",
+   "rect": {
+    "left": 548,
+    "top": 628,
+    "right": 624,
+    "bottom": 678
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "Calculator",
+   "rect": {
+    "left": 361,
+    "top": 161,
+    "right": 417,
+    "bottom": 171
+   },
+   "words": [
+    {
+     "text": "Calculator",
+     "rect": {
+      "left": 361,
+      "top": 161,
+      "right": 417,
+      "bottom": 171
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "o",
+   "rect": {
+    "left": 559,
+    "top": 164,
+    "right": 570,
+    "bottom": 174
+   },
+   "words": [
+    {
+     "text": "o",
+     "rect": {
+      "left": 559,
+      "top": 164,
+      "right": 570,
+      "bottom": 174
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "x",
+   "rect": {
+    "left": 605,
+    "top": 165,
+    "right": 616,
+    "bottom": 175
+   },
+   "words": [
+    {
+     "text": "x",
+     "rect": {
+      "left": 605,
+      "top": 165,
+      "right": 616,
+      "bottom": 175
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Calculator",
+   "rect": {
+    "left": 327,
+    "top": 240,
+    "right": 392,
+    "bottom": 252
+   },
+   "words": [
+    {
+     "text": "Calculator",
+     "rect": {
+      "left": 327,
+      "top": 240,
+      "right": 392,
+      "bottom": 252
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "50",
+   "rect": {
+    "left": 570,
+    "top": 274,
+    "right": 617,
+    "bottom": 308
+   },
+   "words": [
+    {
+     "text": "50",
+     "rect": {
+      "left": 570,
+      "top": 274,
+      "right": 617,
+      "bottom": 308
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Standard",
+   "rect": {
+    "left": 359,
+    "top": 281,
+    "right": 413,
+    "bottom": 292
+   },
+   "words": [
+    {
+     "text": "Standard",
+     "rect": {
+      "left": 359,
+      "top": 281,
+      "right": 413,
+      "bottom": 292
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Scientific",
+   "rect": {
+    "left": 358,
+    "top": 320,
+    "right": 413,
+    "bottom": 332
+   },
+   "words": [
+    {
+     "text": "Scientific",
+     "rect": {
+      "left": 358,
+      "top": 320,
+      "right": 413,
+      "bottom": 332
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Graphing",
+   "rect": {
+    "left": 357,
+    "top": 361,
+    "right": 414,
+    "bottom": 375
+   },
+   "words": [
+    {
+     "text": "Graphing",
+     "rect": {
+      "left": 357,
+      "top": 361,
+      "right": 414,
+      "bottom": 375
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "</>",
+   "rect": {
+    "left": 324,
+    "top": 397,
+    "right": 341,
+    "bottom": 412
+   },
+   "words": [
+    {
+     "text": "</>",
+     "rect": {
+      "left": 324,
+      "top": 397,
+      "right": 341,
+      "bottom": 412
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "Programmer",
+   "rect": {
+    "left": 357,
+    "top": 401,
+    "right": 434,
+    "bottom": 415
+   },
+   "words": [
+    {
+     "text": "Programmer",
+     "rect": {
+      "left": 357,
+      "top": 401,
+      "right": 434,
+      "bottom": 415
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Date calculation",
+   "rect": {
+    "left": 356,
+    "top": 441,
+    "right": 454,
+    "bottom": 453
+   },
+   "words": [
+    {
+     "text": "Date",
+     "rect": {
+      "left": 356,
+      "top": 441,
+      "right": 385,
+      "bottom": 452
+     }
+    },
+    {
+     "text": "calculation",
+     "rect": {
+      "left": 388,
+      "top": 441,
+      "right": 454,
+      "bottom": 453
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Converter",
+   "rect": {
+    "left": 322,
+    "top": 480,
+    "right": 385,
+    "bottom": 492
+   },
+   "words": [
+    {
+     "text": "Converter",
+     "rect": {
+      "left": 322,
+      "top": 480,
+      "right": 385,
+      "bottom": 492
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "x",
+   "rect": {
+    "left": 579,
+    "top": 492,
+    "right": 590,
+    "bottom": 503
+   },
+   "words": [
+    {
+     "text": "x",
+     "rect": {
+      "left": 579,
+      "top": 492,
+      "right": 590,
+      "bottom": 503
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Currency",
+   "rect": {
+    "left": 354,
+    "top": 521,
+    "right": 409,
+    "bottom": 535
+   },
+   "words": [
+    {
+     "text": "Currency",
+     "rect": {
+      "left": 354,
+      "top": 521,
+      "right": 409,
+      "bottom": 535
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Volume",
+   "rect": {
+    "left": 353,
+    "top": 561,
+    "right": 400,
+    "bottom": 572
+   },
+   "words": [
+    {
+     "text": "Volume",
+     "rect": {
+      "left": 353,
+      "top": 561,
+      "right": 400,
+      "bottom": 572
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Length",
+   "rect": {
+    "left": 353,
+    "top": 601,
+    "right": 395,
+    "bottom": 615
+   },
+   "words": [
+    {
+     "text": "Length",
+     "rect": {
+      "left": 353,
+      "top": 601,
+      "right": 395,
+      "bottom": 615
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Settings",
+   "rect": {
+    "left": 351,
+    "top": 651,
+    "right": 400,
+    "bottom": 666
+   },
+   "words": [
+    {
+     "text": "Settings",
+     "rect": {
+      "left": 351,
+      "top": 651,
+      "right": 400,
+      "bottom": 666
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}

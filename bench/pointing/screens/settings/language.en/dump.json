@@ -1,0 +1,3923 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "systemsettings.exe",
+  "title": "Settings",
+  "class_name": "ApplicationFrameWindow",
+  "rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "image_size": [
+  1920,
+  1032
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 33 mirrored 4",
+  "privacy_hidden: 5"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 20,
+  "accessibility": 118,
+  "ocr": 2114,
+  "candidates": 2,
+  "total": 3082
+ },
+ "counts": {
+  "accessibility_nodes": 114,
+  "ocr_lines": 53,
+  "candidates": 71,
+  "from_accessibility": 71,
+  "from_ocr": 0,
+  "masked": 1
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Back",
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "NavigationViewBackButton",
+   "rect": {
+    "left": 4,
+    "top": 6,
+    "right": 44,
+    "bottom": 42
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Settings",
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "SettingsLabel",
+   "rect": {
+    "left": 50,
+    "top": 16,
+    "right": 1732,
+    "bottom": 32
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Search box, Find a setting",
+   "containers": [
+    "Settings"
+   ],
+   "ocr_text": "Q find a setting",
+   "automation_id": "CommandSearchTextBox",
+   "rect": {
+    "left": 702,
+    "top": 8,
+    "right": 1218,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimise Settings",
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "Minimize",
+   "rect": {
+    "left": 1782,
+    "top": 0,
+    "right": 1828,
+    "bottom": 32
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Restore Settings",
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "Maximize",
+   "rect": {
+    "left": 1828,
+    "top": 0,
+    "right": 1874,
+    "bottom": 32
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close Settings",
+   "containers": [
+    "Settings"
+   ],
+   "ocr_text": "x",
+   "automation_id": "Close",
+   "rect": {
+    "left": 1874,
+    "top": 0,
+    "right": 1920,
+    "bottom": 32
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "[hidden]",
+   "nearby_text": [
+    "User profile picture",
+    "[hidden]",
+    "[hidden email]"
+   ],
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "UserProfileControlButton",
+   "rect": {
+    "left": 5,
+    "top": 49,
+    "right": 295,
+    "bottom": 124
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": true,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Time & language",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 610,
+    "top": 51,
+    "right": 867,
+    "bottom": 95
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Language & region",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 868,
+    "top": 54,
+    "right": 1110,
+    "bottom": 92
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Language",
+   "containers": [
+    "Language",
+    "Settings"
+   ],
+   "rect": {
+    "left": 611,
+    "top": 111,
+    "right": 1611,
+    "bottom": 130
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Home",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 143,
+    "right": 296,
+    "bottom": 179
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Windows display language",
+   "containers": [
+    "Language",
+    "Settings"
+   ],
+   "rect": {
+    "left": 612,
+    "top": 139,
+    "right": 1570,
+    "bottom": 206
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Windows display language",
+   "containers": [
+    "Windows display language",
+    "Language",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 155,
+    "right": 835,
+    "bottom": 174
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "ComboBox",
+   "name": "Windows display language",
+   "containers": [
+    "Windows display language",
+    "Language",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Language_Display_Language_Dropdown2_ComboBox",
+   "rect": {
+    "left": 1354,
+    "top": 153,
+    "right": 1570,
+    "bottom": 193
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "English (United Kingdom)",
+   "containers": [
+    "Windows display language",
+    "Language",
+    "Settings"
+   ],
+   "automation_id": "ContentPresenter",
+   "rect": {
+    "left": 1370,
+    "top": 163,
+    "right": 1528,
+    "bottom": 182
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Show more settings",
+   "containers": [
+    "Language",
+    "Settings"
+   ],
+   "automation_id": "EntityItemButton",
+   "rect": {
+    "left": 1570,
+    "top": 157,
+    "right": 1602,
+    "bottom": 189
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Windows features like Settings and File Explorer will appear in this language",
+   "containers": [
+    "Windows display language",
+    "Language",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 174,
+    "right": 1081,
+    "bottom": 190
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "System",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 183,
+    "right": 296,
+    "bottom": 219
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Bluetooth & devices",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 223,
+    "right": 296,
+    "bottom": 259
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Language",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 611,
+    "top": 111,
+    "right": 1611,
+    "bottom": 352
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Preferred languages",
+   "containers": [
+    "Language",
+    "Settings"
+   ],
+   "rect": {
+    "left": 611,
+    "top": 210,
+    "right": 1611,
+    "bottom": 279
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Preferred languages",
+   "containers": [
+    "Preferred languages",
+    "Language",
+    "Settings"
+   ],
+   "rect": {
+    "left": 628,
+    "top": 227,
+    "right": 753,
+    "bottom": 246
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Add a language",
+   "containers": [
+    "Preferred languages",
+    "Language",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Language_Add_Profile_Language_Dialog_Button",
+   "rect": {
+    "left": 1464,
+    "top": 229,
+    "right": 1594,
+    "bottom": 261
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Microsoft Store apps will appear in the first supported language in this list",
+   "containers": [
+    "Preferred languages",
+    "Language",
+    "Settings"
+   ],
+   "rect": {
+    "left": 628,
+    "top": 246,
+    "right": 1029,
+    "bottom": 262
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Network & internet",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 263,
+    "right": 296,
+    "bottom": 299
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Personalisation",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 303,
+    "right": 296,
+    "bottom": 339
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "English (United Kingdom)",
+   "nearby_text": [
+    "language pack, text-to-speech, speech recognition, handwriting, basic typing"
+   ],
+   "containers": [
+    "Language",
+    "Settings"
+   ],
+   "ocr_text": "language pack, text-to-speech, speech recognition, handwriting, basic typing",
+   "rect": {
+    "left": 611,
+    "top": 282,
+    "right": 1611,
+    "bottom": 352
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "More options",
+   "containers": [
+    "English (United Kingdom)",
+    "Language",
+    "Settings"
+   ],
+   "automation_id": "OptionsFlyoutButton",
+   "rect": {
+    "left": 1554,
+    "top": 297,
+    "right": 1594,
+    "bottom": 337
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Apps",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 343,
+    "right": 296,
+    "bottom": 379
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Accounts",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 383,
+    "right": 296,
+    "bottom": 419
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 31,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Region",
+   "containers": [
+    "Region",
+    "Settings"
+   ],
+   "rect": {
+    "left": 611,
+    "top": 384,
+    "right": 1611,
+    "bottom": 403
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 32,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Time & language",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 423,
+    "right": 296,
+    "bottom": 459
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 33,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Country or region",
+   "containers": [
+    "Region",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 428,
+    "right": 780,
+    "bottom": 447
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 34,
+   "source": "uia",
+   "control_type": "ComboBox",
+   "name": "Country or region",
+   "containers": [
+    "Region",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Region_CountryRegion_ComboBox",
+   "rect": {
+    "left": 1431,
+    "top": 426,
+    "right": 1570,
+    "bottom": 466
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 35,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "[hidden]",
+   "containers": [
+    "Region",
+    "Settings"
+   ],
+   "automation_id": "ContentPresenter",
+   "rect": {
+    "left": 1447,
+    "top": 436,
+    "right": 1528,
+    "bottom": 455
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": true,
+   "script": "latin"
+  },
+  {
+   "id": 36,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Windows and apps might use your country or region to give you local content",
+   "containers": [
+    "Region",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 447,
+    "right": 1094,
+    "bottom": 463
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 37,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Gaming",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 463,
+    "right": 296,
+    "bottom": 499
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 38,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Region",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 611,
+    "top": 384,
+    "right": 1611,
+    "bottom": 624
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 39,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Regional format",
+   "containers": [
+    "Region",
+    "Settings"
+   ],
+   "rect": {
+    "left": 611,
+    "top": 483,
+    "right": 1611,
+    "bottom": 552
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 40,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Regional format",
+   "containers": [
+    "Regional format",
+    "Region",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 500,
+    "right": 769,
+    "bottom": 519
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 41,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Accessibility",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 503,
+    "right": 296,
+    "bottom": 539
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 42,
+   "source": "uia",
+   "control_type": "ComboBox",
+   "name": "Regional format",
+   "nearby_text": [
+    "Windows and some apps format numbers, currency, date and time based on your regional format"
+   ],
+   "containers": [
+    "Regional format",
+    "Region",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Region_RegionalFormat2_ComboBox",
+   "rect": {
+    "left": 1418,
+    "top": 498,
+    "right": 1570,
+    "bottom": 538
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 43,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Recommended",
+   "containers": [
+    "Regional format",
+    "Region",
+    "Settings"
+   ],
+   "automation_id": "ContentPresenter",
+   "rect": {
+    "left": 1434,
+    "top": 508,
+    "right": 1528,
+    "bottom": 527
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 44,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Show more settings",
+   "containers": [
+    "Regional format",
+    "Region",
+    "Settings"
+   ],
+   "automation_id": "EntityItemButton",
+   "rect": {
+    "left": 1570,
+    "top": 502,
+    "right": 1602,
+    "bottom": 534
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 45,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Windows and some apps format numbers, currency, date and time based on your regional format",
+   "containers": [
+    "Regional format",
+    "Region",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Region_RegionalFormat2_SubtitleTextBlock",
+   "rect": {
+    "left": 670,
+    "top": 519,
+    "right": 1402,
+    "bottom": 535
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 46,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Privacy & security",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 543,
+    "right": 296,
+    "bottom": 579
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 47,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Device setup region",
+   "containers": [
+    "Region",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 572,
+    "right": 793,
+    "bottom": 591
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 48,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "[hidden]",
+   "containers": [
+    "Region",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Region_DeviceSetupRegion_ValueTextBlock",
+   "rect": {
+    "left": 1464,
+    "top": 580,
+    "right": 1566,
+    "bottom": 599
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": true,
+   "script": "latin"
+  },
+  {
+   "id": 49,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Windows Update",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 583,
+    "right": 296,
+    "bottom": 619
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 50,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Country or region selected during device setup",
+   "containers": [
+    "Region",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 591,
+    "right": 925,
+    "bottom": 607
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 51,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Additional settings",
+   "containers": [
+    "Additional settings",
+    "Settings"
+   ],
+   "rect": {
+    "left": 611,
+    "top": 656,
+    "right": 1611,
+    "bottom": 675
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 52,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Copy current user settings to welcome screen and system accounts",
+   "containers": [
+    "Additional settings",
+    "Settings"
+   ],
+   "ocr_text": "00 | co",
+   "automation_id": "SystemSettings_Region_User_And_Welcome_Screen_Toggle_EntityItem",
+   "rect": {
+    "left": 611,
+    "top": 683,
+    "right": 1611,
+    "bottom": 752
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 53,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Copy current user settings to welcome screen and system accounts",
+   "containers": [
+    "Copy current user settings to welcome screen and system acc…",
+    "Additional settings",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 700,
+    "right": 1084,
+    "bottom": 719
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 54,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Copy",
+   "containers": [
+    "Copy current user settings to welcome screen and system acc…",
+    "Additional settings",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Region_User_And_Welcome_Screen_Toggle_Button",
+   "rect": {
+    "left": 1464,
+    "top": 702,
+    "right": 1594,
+    "bottom": 734
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 55,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Additional settings",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 611,
+    "top": 656,
+    "right": 1611,
+    "bottom": 824
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 56,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "This includes display language, input language, format and location",
+   "containers": [
+    "Copy current user settings to welcome screen and system acc…",
+    "Additional settings",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 719,
+    "right": 1036,
+    "bottom": 735
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 57,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Copy current user settings to new user accounts",
+   "containers": [
+    "Additional settings",
+    "Settings"
+   ],
+   "ocr_text": "O",
+   "automation_id": "SystemSettings_Region_Current_To_NewUser_Toggle_EntityItem",
+   "rect": {
+    "left": 611,
+    "top": 755,
+    "right": 1611,
+    "bottom": 824
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 58,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Copy current user settings to new user accounts",
+   "containers": [
+    "Copy current user settings to new user accounts",
+    "Additional settings",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 772,
+    "right": 967,
+    "bottom": 791
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 59,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Copy",
+   "containers": [
+    "Copy current user settings to new user accounts",
+    "Additional settings",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Region_Current_To_NewUser_Toggle_Button",
+   "rect": {
+    "left": 1464,
+    "top": 774,
+    "right": 1594,
+    "bottom": 806
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 60,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "This includes display language, input language, format and location",
+   "containers": [
+    "Copy current user settings to new user accounts",
+    "Additional settings",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 791,
+    "right": 1036,
+    "bottom": 807
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 61,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Related settings",
+   "containers": [
+    "Related settings",
+    "Settings"
+   ],
+   "rect": {
+    "left": 611,
+    "top": 856,
+    "right": 1611,
+    "bottom": 875
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 62,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Date & time",
+   "containers": [
+    "Related settings",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_DateTime_Additional_Settings_Link_ButtonEntityItem",
+   "rect": {
+    "left": 611,
+    "top": 883,
+    "right": 1611,
+    "bottom": 952
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 63,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Date & time",
+   "containers": [
+    "Date & time",
+    "Related settings",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 900,
+    "right": 746,
+    "bottom": 919
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 64,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Date & time",
+   "containers": [
+    "Date & time",
+    "Related settings",
+    "Settings"
+   ],
+   "automation_id": "EntityItemButton",
+   "rect": {
+    "left": 1570,
+    "top": 902,
+    "right": 1602,
+    "bottom": 934
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 65,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Time zones, automatic clock settings, calendar display",
+   "containers": [
+    "Date & time",
+    "Related settings",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 919,
+    "right": 962,
+    "bottom": 935
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 66,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Related settings",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 611,
+    "top": 856,
+    "right": 1611,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 67,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Typing",
+   "containers": [
+    "Related settings",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Keyboard_Additional_Settings_DeviceTyping_Link_ButtonEntityItem",
+   "rect": {
+    "left": 611,
+    "top": 955,
+    "right": 1611,
+    "bottom": 1024
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 68,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Typing",
+   "containers": [
+    "Typing",
+    "Related settings",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 972,
+    "right": 712,
+    "bottom": 991
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 69,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Typing",
+   "containers": [
+    "Typing",
+    "Related settings",
+    "Settings"
+   ],
+   "automation_id": "EntityItemButton",
+   "rect": {
+    "left": 1570,
+    "top": 974,
+    "right": 1602,
+    "bottom": 1006
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 70,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Spell check, autocorrect, text suggestions",
+   "containers": [
+    "Typing",
+    "Related settings",
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 991,
+    "right": 894,
+    "bottom": 1007
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 71,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Windows Backup",
+   "containers": [
+    "Related settings",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Language_WindowsBackup_Link_ButtonEntityItem",
+   "rect": {
+    "left": 611,
+    "top": 1027,
+    "right": 1611,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "x",
+   "rect": {
+    "left": 1892,
+    "top": 11,
+    "right": 1902,
+    "bottom": 21
+   },
+   "words": [
+    {
+     "text": "x",
+     "rect": {
+      "left": 1892,
+      "top": 11,
+      "right": 1902,
+      "bottom": 21
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Q find a setting",
+   "rect": {
+    "left": 716,
+    "top": 18,
+    "right": 826,
+    "bottom": 33
+   },
+   "words": [
+    {
+     "text": "Q",
+     "rect": {
+      "left": 716,
+      "top": 18,
+      "right": 729,
+      "bottom": 31
+     }
+    },
+    {
+     "text": "find",
+     "rect": {
+      "left": 744,
+      "top": 18,
+      "right": 769,
+      "bottom": 30
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 774,
+      "top": 22,
+      "right": 780,
+      "bottom": 30
+     }
+    },
+    {
+     "text": "setting",
+     "rect": {
+      "left": 785,
+      "top": 18,
+      "right": 826,
+      "bottom": 33
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Settings",
+   "rect": {
+    "left": 50,
+    "top": 20,
+    "right": 94,
+    "bottom": 33
+   },
+   "words": [
+    {
+     "text": "Settings",
+     "rect": {
+      "left": 50,
+      "top": 20,
+      "right": 94,
+      "bottom": 33
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Time & language > Language & region",
+   "rect": {
+    "left": 611,
+    "top": 64,
+    "right": 1106,
+    "bottom": 92
+   },
+   "words": [
+    {
+     "text": "Time",
+     "rect": {
+      "left": 611,
+      "top": 64,
+      "right": 672,
+      "bottom": 86
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 681,
+      "top": 65,
+      "right": 701,
+      "bottom": 86
+     }
+    },
+    {
+     "text": "language",
+     "rect": {
+      "left": 709,
+      "top": 64,
+      "right": 825,
+      "bottom": 91
+     }
+    },
+    {
+     "text": ">",
+     "rect": {
+      "left": 843,
+      "top": 69,
+      "right": 851,
+      "bottom": 81
+     }
+    },
+    {
+     "text": "Language",
+     "rect": {
+      "left": 868,
+      "top": 65,
+      "right": 989,
+      "bottom": 92
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 998,
+      "top": 65,
+      "right": 1017,
+      "bottom": 86
+     }
+    },
+    {
+     "text": "region",
+     "rect": {
+      "left": 1026,
+      "top": 64,
+      "right": 1106,
+      "bottom": 92
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "[hidden]",
+   "rect": {
+    "left": 89,
+    "top": 74,
+    "right": 219,
+    "bottom": 86
+   },
+   "words": [],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "[hidden email]",
+   "rect": {
+    "left": 88,
+    "top": 93,
+    "right": 216,
+    "bottom": 106
+   },
+   "words": [
+    {
+     "text": "[hidden email]",
+     "rect": {
+      "left": 88,
+      "top": 93,
+      "right": 216,
+      "bottom": 106
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Language",
+   "rect": {
+    "left": 612,
+    "top": 116,
+    "right": 674,
+    "bottom": 129
+   },
+   "words": [
+    {
+     "text": "Language",
+     "rect": {
+      "left": 612,
+      "top": 116,
+      "right": 674,
+      "bottom": 129
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Home",
+   "rect": {
+    "left": 61,
+    "top": 157,
+    "right": 98,
+    "bottom": 168
+   },
+   "words": [
+    {
+     "text": "Home",
+     "rect": {
+      "left": 61,
+      "top": 157,
+      "right": 98,
+      "bottom": 168
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Windows display language",
+   "rect": {
+    "left": 670,
+    "top": 159,
+    "right": 836,
+    "bottom": 174
+   },
+   "words": [
+    {
+     "text": "Windows",
+     "rect": {
+      "left": 670,
+      "top": 159,
+      "right": 727,
+      "bottom": 171
+     }
+    },
+    {
+     "text": "display",
+     "rect": {
+      "left": 731,
+      "top": 159,
+      "right": 774,
+      "bottom": 174
+     }
+    },
+    {
+     "text": "language",
+     "rect": {
+      "left": 779,
+      "top": 160,
+      "right": 836,
+      "bottom": 174
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "English (United Kingdom)",
+   "rect": {
+    "left": 1371,
+    "top": 168,
+    "right": 1527,
+    "bottom": 182
+   },
+   "words": [
+    {
+     "text": "English",
+     "rect": {
+      "left": 1371,
+      "top": 168,
+      "right": 1414,
+      "bottom": 182
+     }
+    },
+    {
+     "text": "(United",
+     "rect": {
+      "left": 1418,
+      "top": 168,
+      "right": 1463,
+      "bottom": 181
+     }
+    },
+    {
+     "text": "Kingdom)",
+     "rect": {
+      "left": 1468,
+      "top": 168,
+      "right": 1527,
+      "bottom": 182
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Windows features like Settings and File Explorer will appear in this language",
+   "rect": {
+    "left": 670,
+    "top": 178,
+    "right": 1081,
+    "bottom": 191
+   },
+   "words": [
+    {
+     "text": "Windows",
+     "rect": {
+      "left": 670,
+      "top": 178,
+      "right": 720,
+      "bottom": 188
+     }
+    },
+    {
+     "text": "features",
+     "rect": {
+      "left": 723,
+      "top": 178,
+      "right": 767,
+      "bottom": 188
+     }
+    },
+    {
+     "text": "like",
+     "rect": {
+      "left": 771,
+      "top": 178,
+      "right": 789,
+      "bottom": 188
+     }
+    },
+    {
+     "text": "Settings",
+     "rect": {
+      "left": 792,
+      "top": 178,
+      "right": 836,
+      "bottom": 191
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 840,
+      "top": 178,
+      "right": 859,
+      "bottom": 188
+     }
+    },
+    {
+     "text": "File",
+     "rect": {
+      "left": 863,
+      "top": 178,
+      "right": 881,
+      "bottom": 188
+     }
+    },
+    {
+     "text": "Explorer",
+     "rect": {
+      "left": 885,
+      "top": 178,
+      "right": 929,
+      "bottom": 190
+     }
+    },
+    {
+     "text": "will",
+     "rect": {
+      "left": 932,
+      "top": 178,
+      "right": 950,
+      "bottom": 188
+     }
+    },
+    {
+     "text": "appear",
+     "rect": {
+      "left": 954,
+      "top": 181,
+      "right": 991,
+      "bottom": 190
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 995,
+      "top": 178,
+      "right": 1004,
+      "bottom": 187
+     }
+    },
+    {
+     "text": "this",
+     "rect": {
+      "left": 1008,
+      "top": 178,
+      "right": 1027,
+      "bottom": 188
+     }
+    },
+    {
+     "text": "language",
+     "rect": {
+      "left": 1031,
+      "top": 178,
+      "right": 1081,
+      "bottom": 191
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "System",
+   "rect": {
+    "left": 60,
+    "top": 197,
+    "right": 104,
+    "bottom": 211
+   },
+   "words": [
+    {
+     "text": "System",
+     "rect": {
+      "left": 60,
+      "top": 197,
+      "right": 104,
+      "bottom": 211
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Preferred languages",
+   "rect": {
+    "left": 629,
+    "top": 232,
+    "right": 753,
+    "bottom": 246
+   },
+   "words": [
+    {
+     "text": "Preferred",
+     "rect": {
+      "left": 629,
+      "top": 232,
+      "right": 685,
+      "bottom": 243
+     }
+    },
+    {
+     "text": "languages",
+     "rect": {
+      "left": 690,
+      "top": 232,
+      "right": 753,
+      "bottom": 246
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Bluetooth & devices",
+   "rect": {
+    "left": 61,
+    "top": 236,
+    "right": 185,
+    "bottom": 248
+   },
+   "words": [
+    {
+     "text": "Bluetooth",
+     "rect": {
+      "left": 61,
+      "top": 237,
+      "right": 120,
+      "bottom": 248
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 125,
+      "top": 237,
+      "right": 135,
+      "bottom": 248
+     }
+    },
+    {
+     "text": "devices",
+     "rect": {
+      "left": 140,
+      "top": 236,
+      "right": 185,
+      "bottom": 248
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Add a language",
+   "rect": {
+    "left": 1480,
+    "top": 240,
+    "right": 1578,
+    "bottom": 254
+   },
+   "words": [
+    {
+     "text": "Add",
+     "rect": {
+      "left": 1480,
+      "top": 240,
+      "right": 1505,
+      "bottom": 251
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 1510,
+      "top": 243,
+      "right": 1516,
+      "bottom": 251
+     }
+    },
+    {
+     "text": "language",
+     "rect": {
+      "left": 1521,
+      "top": 240,
+      "right": 1578,
+      "bottom": 254
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Microsoft Store apps will appear in the first supported language in this list",
+   "rect": {
+    "left": 629,
+    "top": 250,
+    "right": 1029,
+    "bottom": 263
+   },
+   "words": [
+    {
+     "text": "Microsoft",
+     "rect": {
+      "left": 629,
+      "top": 250,
+      "right": 680,
+      "bottom": 260
+     }
+    },
+    {
+     "text": "Store",
+     "rect": {
+      "left": 683,
+      "top": 251,
+      "right": 711,
+      "bottom": 260
+     }
+    },
+    {
+     "text": "apps",
+     "rect": {
+      "left": 715,
+      "top": 253,
+      "right": 741,
+      "bottom": 262
+     }
+    },
+    {
+     "text": "will",
+     "rect": {
+      "left": 744,
+      "top": 250,
+      "right": 761,
+      "bottom": 259
+     }
+    },
+    {
+     "text": "appear",
+     "rect": {
+      "left": 765,
+      "top": 253,
+      "right": 803,
+      "bottom": 262
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 807,
+      "top": 250,
+      "right": 816,
+      "bottom": 259
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 819,
+      "top": 250,
+      "right": 837,
+      "bottom": 260
+     }
+    },
+    {
+     "text": "first",
+     "rect": {
+      "left": 840,
+      "top": 250,
+      "right": 861,
+      "bottom": 260
+     }
+    },
+    {
+     "text": "supported",
+     "rect": {
+      "left": 864,
+      "top": 250,
+      "right": 920,
+      "bottom": 262
+     }
+    },
+    {
+     "text": "language",
+     "rect": {
+      "left": 924,
+      "top": 250,
+      "right": 974,
+      "bottom": 263
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 978,
+      "top": 250,
+      "right": 987,
+      "bottom": 259
+     }
+    },
+    {
+     "text": "this",
+     "rect": {
+      "left": 990,
+      "top": 250,
+      "right": 1010,
+      "bottom": 260
+     }
+    },
+    {
+     "text": "list",
+     "rect": {
+      "left": 1014,
+      "top": 250,
+      "right": 1029,
+      "bottom": 260
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Network & internet",
+   "rect": {
+    "left": 61,
+    "top": 276,
+    "right": 180,
+    "bottom": 288
+   },
+   "words": [
+    {
+     "text": "Network",
+     "rect": {
+      "left": 61,
+      "top": 277,
+      "right": 113,
+      "bottom": 288
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 118,
+      "top": 277,
+      "right": 127,
+      "bottom": 288
+     }
+    },
+    {
+     "text": "internet",
+     "rect": {
+      "left": 132,
+      "top": 276,
+      "right": 180,
+      "bottom": 288
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "English (United Kingdom)",
+   "rect": {
+    "left": 671,
+    "top": 301,
+    "right": 828,
+    "bottom": 316
+   },
+   "words": [
+    {
+     "text": "English",
+     "rect": {
+      "left": 671,
+      "top": 301,
+      "right": 714,
+      "bottom": 316
+     }
+    },
+    {
+     "text": "(United",
+     "rect": {
+      "left": 718,
+      "top": 301,
+      "right": 763,
+      "bottom": 315
+     }
+    },
+    {
+     "text": "Kingdom)",
+     "rect": {
+      "left": 768,
+      "top": 301,
+      "right": 828,
+      "bottom": 316
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Personalisation",
+   "rect": {
+    "left": 61,
+    "top": 316,
+    "right": 153,
+    "bottom": 328
+   },
+   "words": [
+    {
+     "text": "Personalisation",
+     "rect": {
+      "left": 61,
+      "top": 316,
+      "right": 153,
+      "bottom": 328
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "language pack, text-to-speech, speech recognition, handwriting, basic typing",
+   "rect": {
+    "left": 671,
+    "top": 320,
+    "right": 1087,
+    "bottom": 333
+   },
+   "words": [
+    {
+     "text": "language",
+     "rect": {
+      "left": 671,
+      "top": 320,
+      "right": 720,
+      "bottom": 332
+     }
+    },
+    {
+     "text": "pack,",
+     "rect": {
+      "left": 724,
+      "top": 320,
+      "right": 751,
+      "bottom": 332
+     }
+    },
+    {
+     "text": "text-to-speech,",
+     "rect": {
+      "left": 755,
+      "top": 320,
+      "right": 837,
+      "bottom": 332
+     }
+    },
+    {
+     "text": "speech",
+     "rect": {
+      "left": 841,
+      "top": 320,
+      "right": 878,
+      "bottom": 332
+     }
+    },
+    {
+     "text": "recognition,",
+     "rect": {
+      "left": 882,
+      "top": 320,
+      "right": 946,
+      "bottom": 332
+     }
+    },
+    {
+     "text": "handwriting,",
+     "rect": {
+      "left": 951,
+      "top": 320,
+      "right": 1018,
+      "bottom": 333
+     }
+    },
+    {
+     "text": "basic",
+     "rect": {
+      "left": 1022,
+      "top": 320,
+      "right": 1049,
+      "bottom": 330
+     }
+    },
+    {
+     "text": "typing",
+     "rect": {
+      "left": 1052,
+      "top": 320,
+      "right": 1087,
+      "bottom": 333
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Apps",
+   "rect": {
+    "left": 60,
+    "top": 357,
+    "right": 92,
+    "bottom": 371
+   },
+   "words": [
+    {
+     "text": "Apps",
+     "rect": {
+      "left": 60,
+      "top": 357,
+      "right": 92,
+      "bottom": 371
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Region",
+   "rect": {
+    "left": 612,
+    "top": 388,
+    "right": 656,
+    "bottom": 403
+   },
+   "words": [
+    {
+     "text": "Region",
+     "rect": {
+      "left": 612,
+      "top": 388,
+      "right": 656,
+      "bottom": 403
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Accounts",
+   "rect": {
+    "left": 60,
+    "top": 397,
+    "right": 117,
+    "bottom": 408
+   },
+   "words": [
+    {
+     "text": "Accounts",
+     "rect": {
+      "left": 60,
+      "top": 397,
+      "right": 117,
+      "bottom": 408
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Country or region",
+   "rect": {
+    "left": 670,
+    "top": 432,
+    "right": 780,
+    "bottom": 447
+   },
+   "words": [
+    {
+     "text": "Country",
+     "rect": {
+      "left": 670,
+      "top": 433,
+      "right": 720,
+      "bottom": 447
+     }
+    },
+    {
+     "text": "or",
+     "rect": {
+      "left": 723,
+      "top": 436,
+      "right": 737,
+      "bottom": 444
+     }
+    },
+    {
+     "text": "region",
+     "rect": {
+      "left": 741,
+      "top": 432,
+      "right": 780,
+      "bottom": 447
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Time & language",
+   "rect": {
+    "left": 60,
+    "top": 436,
+    "right": 167,
+    "bottom": 451
+   },
+   "words": [
+    {
+     "text": "Time",
+     "rect": {
+      "left": 60,
+      "top": 436,
+      "right": 90,
+      "bottom": 448
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 95,
+      "top": 437,
+      "right": 105,
+      "bottom": 448
+     }
+    },
+    {
+     "text": "language",
+     "rect": {
+      "left": 110,
+      "top": 437,
+      "right": 167,
+      "bottom": 451
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "[hidden]",
+   "rect": {
+    "left": 1448,
+    "top": 441,
+    "right": 1527,
+    "bottom": 452
+   },
+   "words": [],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Windows and apps might use your country or region to give you local content",
+   "rect": {
+    "left": 670,
+    "top": 451,
+    "right": 1093,
+    "bottom": 464
+   },
+   "words": [
+    {
+     "text": "Windows",
+     "rect": {
+      "left": 670,
+      "top": 451,
+      "right": 720,
+      "bottom": 461
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 724,
+      "top": 451,
+      "right": 743,
+      "bottom": 461
+     }
+    },
+    {
+     "text": "apps",
+     "rect": {
+      "left": 747,
+      "top": 454,
+      "right": 773,
+      "bottom": 463
+     }
+    },
+    {
+     "text": "might",
+     "rect": {
+      "left": 777,
+      "top": 451,
+      "right": 808,
+      "bottom": 464
+     }
+    },
+    {
+     "text": "use",
+     "rect": {
+      "left": 812,
+      "top": 454,
+      "right": 830,
+      "bottom": 461
+     }
+    },
+    {
+     "text": "your",
+     "rect": {
+      "left": 833,
+      "top": 454,
+      "right": 858,
+      "bottom": 464
+     }
+    },
+    {
+     "text": "country",
+     "rect": {
+      "left": 861,
+      "top": 452,
+      "right": 902,
+      "bottom": 464
+     }
+    },
+    {
+     "text": "or",
+     "rect": {
+      "left": 906,
+      "top": 454,
+      "right": 917,
+      "bottom": 461
+     }
+    },
+    {
+     "text": "region",
+     "rect": {
+      "left": 921,
+      "top": 451,
+      "right": 955,
+      "bottom": 464
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 959,
+      "top": 452,
+      "right": 970,
+      "bottom": 461
+     }
+    },
+    {
+     "text": "give",
+     "rect": {
+      "left": 974,
+      "top": 451,
+      "right": 996,
+      "bottom": 464
+     }
+    },
+    {
+     "text": "you",
+     "rect": {
+      "left": 1000,
+      "top": 454,
+      "right": 1019,
+      "bottom": 464
+     }
+    },
+    {
+     "text": "local",
+     "rect": {
+      "left": 1024,
+      "top": 451,
+      "right": 1048,
+      "bottom": 461
+     }
+    },
+    {
+     "text": "content",
+     "rect": {
+      "left": 1051,
+      "top": 452,
+      "right": 1093,
+      "bottom": 461
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Gaming",
+   "rect": {
+    "left": 60,
+    "top": 476,
+    "right": 108,
+    "bottom": 491
+   },
+   "words": [
+    {
+     "text": "Gaming",
+     "rect": {
+      "left": 60,
+      "top": 476,
+      "right": 108,
+      "bottom": 491
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Regional format",
+   "rect": {
+    "left": 671,
+    "top": 504,
+    "right": 769,
+    "bottom": 519
+   },
+   "words": [
+    {
+     "text": "Regional",
+     "rect": {
+      "left": 671,
+      "top": 504,
+      "right": 723,
+      "bottom": 519
+     }
+    },
+    {
+     "text": "format",
+     "rect": {
+      "left": 727,
+      "top": 505,
+      "right": 769,
+      "bottom": 516
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Recommended",
+   "rect": {
+    "left": 1435,
+    "top": 513,
+    "right": 1527,
+    "bottom": 524
+   },
+   "words": [
+    {
+     "text": "Recommended",
+     "rect": {
+      "left": 1435,
+      "top": 513,
+      "right": 1527,
+      "bottom": 524
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Accessibility",
+   "rect": {
+    "left": 60,
+    "top": 516,
+    "right": 135,
+    "bottom": 531
+   },
+   "words": [
+    {
+     "text": "Accessibility",
+     "rect": {
+      "left": 60,
+      "top": 516,
+      "right": 135,
+      "bottom": 531
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Windows and some apps format numbers, currency, date and time based on your regional format",
+   "rect": {
+    "left": 670,
+    "top": 523,
+    "right": 1198,
+    "bottom": 536
+   },
+   "words": [
+    {
+     "text": "Windows",
+     "rect": {
+      "left": 670,
+      "top": 523,
+      "right": 720,
+      "bottom": 533
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 724,
+      "top": 523,
+      "right": 743,
+      "bottom": 533
+     }
+    },
+    {
+     "text": "some",
+     "rect": {
+      "left": 747,
+      "top": 526,
+      "right": 776,
+      "bottom": 533
+     }
+    },
+    {
+     "text": "apps",
+     "rect": {
+      "left": 780,
+      "top": 526,
+      "right": 806,
+      "bottom": 535
+     }
+    },
+    {
+     "text": "format",
+     "rect": {
+      "left": 809,
+      "top": 523,
+      "right": 845,
+      "bottom": 532
+     }
+    },
+    {
+     "text": "numbers,",
+     "rect": {
+      "left": 849,
+      "top": 523,
+      "right": 899,
+      "bottom": 534
+     }
+    },
+    {
+     "text": "currency,",
+     "rect": {
+      "left": 902,
+      "top": 526,
+      "right": 951,
+      "bottom": 536
+     }
+    },
+    {
+     "text": "date",
+     "rect": {
+      "left": 955,
+      "top": 523,
+      "right": 979,
+      "bottom": 533
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 982,
+      "top": 523,
+      "right": 1002,
+      "bottom": 533
+     }
+    },
+    {
+     "text": "time",
+     "rect": {
+      "left": 1006,
+      "top": 523,
+      "right": 1030,
+      "bottom": 533
+     }
+    },
+    {
+     "text": "based",
+     "rect": {
+      "left": 1034,
+      "top": 523,
+      "right": 1065,
+      "bottom": 533
+     }
+    },
+    {
+     "text": "on",
+     "rect": {
+      "left": 1069,
+      "top": 526,
+      "right": 1083,
+      "bottom": 533
+     }
+    },
+    {
+     "text": "your",
+     "rect": {
+      "left": 1086,
+      "top": 526,
+      "right": 1111,
+      "bottom": 536
+     }
+    },
+    {
+     "text": "regional",
+     "rect": {
+      "left": 1115,
+      "top": 523,
+      "right": 1158,
+      "bottom": 536
+     }
+    },
+    {
+     "text": "format",
+     "rect": {
+      "left": 1162,
+      "top": 523,
+      "right": 1198,
+      "bottom": 533
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Privacy & security",
+   "rect": {
+    "left": 61,
+    "top": 556,
+    "right": 170,
+    "bottom": 571
+   },
+   "words": [
+    {
+     "text": "Privacy",
+     "rect": {
+      "left": 61,
+      "top": 556,
+      "right": 104,
+      "bottom": 571
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 108,
+      "top": 557,
+      "right": 118,
+      "bottom": 568
+     }
+    },
+    {
+     "text": "security",
+     "rect": {
+      "left": 122,
+      "top": 556,
+      "right": 170,
+      "bottom": 571
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Device setup region",
+   "rect": {
+    "left": 671,
+    "top": 576,
+    "right": 793,
+    "bottom": 591
+   },
+   "words": [
+    {
+     "text": "Device",
+     "rect": {
+      "left": 671,
+      "top": 576,
+      "right": 711,
+      "bottom": 588
+     }
+    },
+    {
+     "text": "setup",
+     "rect": {
+      "left": 715,
+      "top": 578,
+      "right": 749,
+      "bottom": 590
+     }
+    },
+    {
+     "text": "region",
+     "rect": {
+      "left": 754,
+      "top": 576,
+      "right": 793,
+      "bottom": 591
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "ي",
+   "rect": {
+    "left": 630,
+    "top": 580,
+    "right": 651,
+    "bottom": 600
+   },
+   "words": [
+    {
+     "text": "ي",
+     "rect": {
+      "left": 630,
+      "top": 580,
+      "right": 651,
+      "bottom": 600
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "[hidden]",
+   "rect": {
+    "left": 1465,
+    "top": 584,
+    "right": 1565,
+    "bottom": 599
+   },
+   "words": [],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Country or region selected during device setup",
+   "rect": {
+    "left": 670,
+    "top": 595,
+    "right": 925,
+    "bottom": 608
+   },
+   "words": [
+    {
+     "text": "Country",
+     "rect": {
+      "left": 670,
+      "top": 596,
+      "right": 714,
+      "bottom": 608
+     }
+    },
+    {
+     "text": "or",
+     "rect": {
+      "left": 717,
+      "top": 598,
+      "right": 728,
+      "bottom": 605
+     }
+    },
+    {
+     "text": "region",
+     "rect": {
+      "left": 732,
+      "top": 595,
+      "right": 766,
+      "bottom": 608
+     }
+    },
+    {
+     "text": "selected",
+     "rect": {
+      "left": 770,
+      "top": 595,
+      "right": 814,
+      "bottom": 605
+     }
+    },
+    {
+     "text": "during",
+     "rect": {
+      "left": 818,
+      "top": 595,
+      "right": 853,
+      "bottom": 608
+     }
+    },
+    {
+     "text": "device",
+     "rect": {
+      "left": 857,
+      "top": 595,
+      "right": 892,
+      "bottom": 605
+     }
+    },
+    {
+     "text": "setup",
+     "rect": {
+      "left": 895,
+      "top": 596,
+      "right": 925,
+      "bottom": 607
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Windows Update",
+   "rect": {
+    "left": 60,
+    "top": 596,
+    "right": 167,
+    "bottom": 611
+   },
+   "words": [
+    {
+     "text": "Windows",
+     "rect": {
+      "left": 60,
+      "top": 596,
+      "right": 117,
+      "bottom": 608
+     }
+    },
+    {
+     "text": "Update",
+     "rect": {
+      "left": 122,
+      "top": 597,
+      "right": 167,
+      "bottom": 611
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Additional settings",
+   "rect": {
+    "left": 611,
+    "top": 660,
+    "right": 731,
+    "bottom": 675
+   },
+   "words": [
+    {
+     "text": "Additional",
+     "rect": {
+      "left": 611,
+      "top": 660,
+      "right": 677,
+      "bottom": 672
+     }
+    },
+    {
+     "text": "settings",
+     "rect": {
+      "left": 681,
+      "top": 660,
+      "right": 731,
+      "bottom": 675
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Copy current user settings to welcome screen and system accounts",
+   "rect": {
+    "left": 670,
+    "top": 704,
+    "right": 1084,
+    "bottom": 719
+   },
+   "words": [
+    {
+     "text": "Copy",
+     "rect": {
+      "left": 670,
+      "top": 705,
+      "right": 702,
+      "bottom": 719
+     }
+    },
+    {
+     "text": "current",
+     "rect": {
+      "left": 706,
+      "top": 706,
+      "right": 750,
+      "bottom": 716
+     }
+    },
+    {
+     "text": "user",
+     "rect": {
+      "left": 754,
+      "top": 708,
+      "right": 780,
+      "bottom": 716
+     }
+    },
+    {
+     "text": "settings",
+     "rect": {
+      "left": 784,
+      "top": 704,
+      "right": 832,
+      "bottom": 719
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 836,
+      "top": 706,
+      "right": 849,
+      "bottom": 716
+     }
+    },
+    {
+     "text": "welcome",
+     "rect": {
+      "left": 853,
+      "top": 705,
+      "right": 907,
+      "bottom": 716
+     }
+    },
+    {
+     "text": "screen",
+     "rect": {
+      "left": 911,
+      "top": 708,
+      "right": 951,
+      "bottom": 716
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 955,
+      "top": 705,
+      "right": 978,
+      "bottom": 716
+     }
+    },
+    {
+     "text": "system",
+     "rect": {
+      "left": 982,
+      "top": 706,
+      "right": 1025,
+      "bottom": 719
+     }
+    },
+    {
+     "text": "accounts",
+     "rect": {
+      "left": 1029,
+      "top": 706,
+      "right": 1084,
+      "bottom": 716
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "00",
+   "rect": {
+    "left": 632,
+    "top": 708,
+    "right": 649,
+    "bottom": 717
+   },
+   "words": [
+    {
+     "text": "00",
+     "rect": {
+      "left": 632,
+      "top": 708,
+      "right": 649,
+      "bottom": 717
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Copy",
+   "rect": {
+    "left": 1513,
+    "top": 713,
+    "right": 1545,
+    "bottom": 727
+   },
+   "words": [
+    {
+     "text": "Copy",
+     "rect": {
+      "left": 1513,
+      "top": 713,
+      "right": 1545,
+      "bottom": 727
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "co",
+   "rect": {
+    "left": 630,
+    "top": 717,
+    "right": 651,
+    "bottom": 728
+   },
+   "words": [
+    {
+     "text": "co",
+     "rect": {
+      "left": 630,
+      "top": 717,
+      "right": 651,
+      "bottom": 728
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "This includes display language, input language, format and location",
+   "rect": {
+    "left": 670,
+    "top": 723,
+    "right": 1035,
+    "bottom": 736
+   },
+   "words": [
+    {
+     "text": "This",
+     "rect": {
+      "left": 670,
+      "top": 723,
+      "right": 692,
+      "bottom": 733
+     }
+    },
+    {
+     "text": "includes",
+     "rect": {
+      "left": 696,
+      "top": 723,
+      "right": 740,
+      "bottom": 733
+     }
+    },
+    {
+     "text": "display",
+     "rect": {
+      "left": 743,
+      "top": 723,
+      "right": 781,
+      "bottom": 735
+     }
+    },
+    {
+     "text": "language,",
+     "rect": {
+      "left": 785,
+      "top": 723,
+      "right": 837,
+      "bottom": 736
+     }
+    },
+    {
+     "text": "input",
+     "rect": {
+      "left": 841,
+      "top": 723,
+      "right": 869,
+      "bottom": 735
+     }
+    },
+    {
+     "text": "language,",
+     "rect": {
+      "left": 873,
+      "top": 723,
+      "right": 925,
+      "bottom": 736
+     }
+    },
+    {
+     "text": "format",
+     "rect": {
+      "left": 928,
+      "top": 723,
+      "right": 965,
+      "bottom": 733
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 968,
+      "top": 723,
+      "right": 988,
+      "bottom": 733
+     }
+    },
+    {
+     "text": "location",
+     "rect": {
+      "left": 992,
+      "top": 723,
+      "right": 1035,
+      "bottom": 733
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Copy current user settings to new user accounts",
+   "rect": {
+    "left": 670,
+    "top": 776,
+    "right": 966,
+    "bottom": 791
+   },
+   "words": [
+    {
+     "text": "Copy",
+     "rect": {
+      "left": 670,
+      "top": 777,
+      "right": 702,
+      "bottom": 791
+     }
+    },
+    {
+     "text": "current",
+     "rect": {
+      "left": 706,
+      "top": 778,
+      "right": 750,
+      "bottom": 788
+     }
+    },
+    {
+     "text": "user",
+     "rect": {
+      "left": 754,
+      "top": 780,
+      "right": 780,
+      "bottom": 788
+     }
+    },
+    {
+     "text": "settings",
+     "rect": {
+      "left": 784,
+      "top": 776,
+      "right": 832,
+      "bottom": 791
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 836,
+      "top": 778,
+      "right": 849,
+      "bottom": 788
+     }
+    },
+    {
+     "text": "new",
+     "rect": {
+      "left": 853,
+      "top": 780,
+      "right": 878,
+      "bottom": 788
+     }
+    },
+    {
+     "text": "user",
+     "rect": {
+      "left": 882,
+      "top": 780,
+      "right": 908,
+      "bottom": 788
+     }
+    },
+    {
+     "text": "accounts",
+     "rect": {
+      "left": 912,
+      "top": 778,
+      "right": 966,
+      "bottom": 788
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "O",
+   "rect": {
+    "left": 633,
+    "top": 780,
+    "right": 644,
+    "bottom": 790
+   },
+   "words": [
+    {
+     "text": "O",
+     "rect": {
+      "left": 633,
+      "top": 780,
+      "right": 644,
+      "bottom": 790
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Copy",
+   "rect": {
+    "left": 1513,
+    "top": 785,
+    "right": 1545,
+    "bottom": 799
+   },
+   "words": [
+    {
+     "text": "Copy",
+     "rect": {
+      "left": 1513,
+      "top": 785,
+      "right": 1545,
+      "bottom": 799
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "This includes display language, input language, format and location",
+   "rect": {
+    "left": 670,
+    "top": 795,
+    "right": 1035,
+    "bottom": 808
+   },
+   "words": [
+    {
+     "text": "This",
+     "rect": {
+      "left": 670,
+      "top": 795,
+      "right": 692,
+      "bottom": 805
+     }
+    },
+    {
+     "text": "includes",
+     "rect": {
+      "left": 696,
+      "top": 795,
+      "right": 740,
+      "bottom": 805
+     }
+    },
+    {
+     "text": "display",
+     "rect": {
+      "left": 743,
+      "top": 795,
+      "right": 781,
+      "bottom": 807
+     }
+    },
+    {
+     "text": "language,",
+     "rect": {
+      "left": 785,
+      "top": 795,
+      "right": 837,
+      "bottom": 808
+     }
+    },
+    {
+     "text": "input",
+     "rect": {
+      "left": 841,
+      "top": 795,
+      "right": 869,
+      "bottom": 807
+     }
+    },
+    {
+     "text": "language,",
+     "rect": {
+      "left": 873,
+      "top": 795,
+      "right": 925,
+      "bottom": 808
+     }
+    },
+    {
+     "text": "format",
+     "rect": {
+      "left": 928,
+      "top": 795,
+      "right": 965,
+      "bottom": 805
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 968,
+      "top": 795,
+      "right": 988,
+      "bottom": 805
+     }
+    },
+    {
+     "text": "location",
+     "rect": {
+      "left": 992,
+      "top": 795,
+      "right": 1035,
+      "bottom": 805
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Related settings",
+   "rect": {
+    "left": 612,
+    "top": 860,
+    "right": 713,
+    "bottom": 875
+   },
+   "words": [
+    {
+     "text": "Related",
+     "rect": {
+      "left": 612,
+      "top": 861,
+      "right": 659,
+      "bottom": 872
+     }
+    },
+    {
+     "text": "settings",
+     "rect": {
+      "left": 663,
+      "top": 860,
+      "right": 713,
+      "bottom": 875
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Date & time",
+   "rect": {
+    "left": 671,
+    "top": 904,
+    "right": 746,
+    "bottom": 916
+   },
+   "words": [
+    {
+     "text": "Date",
+     "rect": {
+      "left": 671,
+      "top": 905,
+      "right": 699,
+      "bottom": 916
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 704,
+      "top": 905,
+      "right": 714,
+      "bottom": 916
+     }
+    },
+    {
+     "text": "time",
+     "rect": {
+      "left": 718,
+      "top": 904,
+      "right": 746,
+      "bottom": 916
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Time zones, automatic clock settings, calendar display",
+   "rect": {
+    "left": 670,
+    "top": 923,
+    "right": 962,
+    "bottom": 936
+   },
+   "words": [
+    {
+     "text": "Time",
+     "rect": {
+      "left": 670,
+      "top": 923,
+      "right": 697,
+      "bottom": 933
+     }
+    },
+    {
+     "text": "zones,",
+     "rect": {
+      "left": 700,
+      "top": 926,
+      "right": 733,
+      "bottom": 934
+     }
+    },
+    {
+     "text": "automatic",
+     "rect": {
+      "left": 737,
+      "top": 923,
+      "right": 792,
+      "bottom": 933
+     }
+    },
+    {
+     "text": "clock",
+     "rect": {
+      "left": 795,
+      "top": 923,
+      "right": 823,
+      "bottom": 933
+     }
+    },
+    {
+     "text": "settings,",
+     "rect": {
+      "left": 826,
+      "top": 923,
+      "right": 871,
+      "bottom": 936
+     }
+    },
+    {
+     "text": "calendar",
+     "rect": {
+      "left": 874,
+      "top": 923,
+      "right": 921,
+      "bottom": 933
+     }
+    },
+    {
+     "text": "display",
+     "rect": {
+      "left": 924,
+      "top": 923,
+      "right": 962,
+      "bottom": 936
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Typing",
+   "rect": {
+    "left": 670,
+    "top": 976,
+    "right": 711,
+    "bottom": 991
+   },
+   "words": [
+    {
+     "text": "Typing",
+     "rect": {
+      "left": 670,
+      "top": 976,
+      "right": 711,
+      "bottom": 991
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Spell check, autocorrect, text suggestions",
+   "rect": {
+    "left": 670,
+    "top": 995,
+    "right": 894,
+    "bottom": 1008
+   },
+   "words": [
+    {
+     "text": "Spell",
+     "rect": {
+      "left": 670,
+      "top": 995,
+      "right": 696,
+      "bottom": 1007
+     }
+    },
+    {
+     "text": "check,",
+     "rect": {
+      "left": 700,
+      "top": 995,
+      "right": 733,
+      "bottom": 1006
+     }
+    },
+    {
+     "text": "autocorrect,",
+     "rect": {
+      "left": 736,
+      "top": 996,
+      "right": 801,
+      "bottom": 1006
+     }
+    },
+    {
+     "text": "text",
+     "rect": {
+      "left": 805,
+      "top": 996,
+      "right": 826,
+      "bottom": 1005
+     }
+    },
+    {
+     "text": "suggestions",
+     "rect": {
+      "left": 829,
+      "top": 995,
+      "right": 894,
+      "bottom": 1008
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}

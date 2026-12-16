@@ -1,0 +1,610 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "calculatorapp.exe",
+  "title": "Calculator",
+  "class_name": "ApplicationFrameWindow",
+  "rect": {
+   "left": 307,
+   "top": 150,
+   "right": 629,
+   "bottom": 683
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "image_size": [
+  322,
+  533
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 7 mirrored 4"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 9,
+  "accessibility": 41,
+  "ocr": 202,
+  "candidates": 0,
+  "total": 264
+ },
+ "counts": {
+  "accessibility_nodes": 26,
+  "ocr_lines": 10,
+  "candidates": 12,
+  "from_accessibility": 12,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Calculator",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "AppName",
+   "rect": {
+    "left": 356,
+    "top": 159,
+    "right": 411,
+    "bottom": 175
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimise Calculator",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "Minimize",
+   "rect": {
+    "left": 490,
+    "top": 151,
+    "right": 536,
+    "bottom": 183
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Maximise Calculator",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "Maximize",
+   "rect": {
+    "left": 536,
+    "top": 151,
+    "right": 582,
+    "bottom": 183
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close Calculator",
+   "containers": [
+    "Calculator"
+   ],
+   "ocr_text": "x",
+   "automation_id": "Close",
+   "rect": {
+    "left": 582,
+    "top": 151,
+    "right": 628,
+    "bottom": 183
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Open Navigation",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "TogglePaneButton",
+   "rect": {
+    "left": 312,
+    "top": 189,
+    "right": 352,
+    "bottom": 225
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Date calculation mode",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "Header",
+   "rect": {
+    "left": 356,
+    "top": 192,
+    "right": 503,
+    "bottom": 219
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "ComboBox",
+   "name": "Calculation mode",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "DateCalculationOption",
+   "rect": {
+    "left": 308,
+    "top": 231,
+    "right": 524,
+    "bottom": 271
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Difference between dates",
+   "containers": [
+    "Calculator"
+   ],
+   "rect": {
+    "left": 324,
+    "top": 241,
+    "right": 482,
+    "bottom": 260
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "From",
+   "nearby_text": [
+    "‎16‎ ‎December‎ ‎2026"
+   ],
+   "containers": [
+    "Calculator"
+   ],
+   "ocr_text": "16 December 2026",
+   "automation_id": "DateDiff_FromDate",
+   "rect": {
+    "left": 312,
+    "top": 284,
+    "right": 475,
+    "bottom": 340
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "To",
+   "nearby_text": [
+    "‎16‎ ‎December‎ ‎2026"
+   ],
+   "containers": [
+    "Calculator"
+   ],
+   "ocr_text": "16 December 2026",
+   "automation_id": "DateDiff_ToDate",
+   "rect": {
+    "left": 312,
+    "top": 364,
+    "right": 475,
+    "bottom": 420
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Difference",
+   "containers": [
+    "Calculator"
+   ],
+   "rect": {
+    "left": 324,
+    "top": 444,
+    "right": 612,
+    "bottom": 460
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Difference Same dates",
+   "containers": [
+    "Calculator"
+   ],
+   "automation_id": "DateDiffAllUnitsResultLabel",
+   "rect": {
+    "left": 324,
+    "top": 464,
+    "right": 612,
+    "bottom": 483
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "x",
+   "rect": {
+    "left": 600,
+    "top": 162,
+    "right": 610,
+    "bottom": 172
+   },
+   "words": [
+    {
+     "text": "x",
+     "rect": {
+      "left": 600,
+      "top": 162,
+      "right": 610,
+      "bottom": 172
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Calculator",
+   "rect": {
+    "left": 356,
+    "top": 163,
+    "right": 411,
+    "bottom": 173
+   },
+   "words": [
+    {
+     "text": "Calculator",
+     "rect": {
+      "left": 356,
+      "top": 163,
+      "right": 411,
+      "bottom": 173
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Date calculation",
+   "rect": {
+    "left": 356,
+    "top": 199,
+    "right": 500,
+    "bottom": 215
+   },
+   "words": [
+    {
+     "text": "Date",
+     "rect": {
+      "left": 356,
+      "top": 200,
+      "right": 397,
+      "bottom": 215
+     }
+    },
+    {
+     "text": "calculation",
+     "rect": {
+      "left": 403,
+      "top": 199,
+      "right": 500,
+      "bottom": 215
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "I Difference between dates v",
+   "rect": {
+    "left": 313,
+    "top": 243,
+    "right": 504,
+    "bottom": 259
+   },
+   "words": [
+    {
+     "text": "I",
+     "rect": {
+      "left": 313,
+      "top": 243,
+      "right": 316,
+      "bottom": 259
+     }
+    },
+    {
+     "text": "Difference",
+     "rect": {
+      "left": 325,
+      "top": 245,
+      "right": 387,
+      "bottom": 257
+     }
+    },
+    {
+     "text": "between",
+     "rect": {
+      "left": 392,
+      "top": 246,
+      "right": 444,
+      "bottom": 257
+     }
+    },
+    {
+     "text": "dates",
+     "rect": {
+      "left": 448,
+      "top": 246,
+      "right": 481,
+      "bottom": 257
+     }
+    },
+    {
+     "text": "v",
+     "rect": {
+      "left": 496,
+      "top": 249,
+      "right": 504,
+      "bottom": 254
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "From",
+   "rect": {
+    "left": 325,
+    "top": 289,
+    "right": 352,
+    "bottom": 298
+   },
+   "words": [
+    {
+     "text": "From",
+     "rect": {
+      "left": 325,
+      "top": 289,
+      "right": 352,
+      "bottom": 298
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "16 December 2026",
+   "rect": {
+    "left": 324,
+    "top": 319,
+    "right": 438,
+    "bottom": 330
+   },
+   "words": [
+    {
+     "text": "16",
+     "rect": {
+      "left": 324,
+      "top": 319,
+      "right": 337,
+      "bottom": 330
+     }
+    },
+    {
+     "text": "December",
+     "rect": {
+      "left": 342,
+      "top": 319,
+      "right": 404,
+      "bottom": 330
+     }
+    },
+    {
+     "text": "2026",
+     "rect": {
+      "left": 408,
+      "top": 319,
+      "right": 438,
+      "bottom": 330
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "To",
+   "rect": {
+    "left": 324,
+    "top": 369,
+    "right": 337,
+    "bottom": 378
+   },
+   "words": [
+    {
+     "text": "To",
+     "rect": {
+      "left": 324,
+      "top": 369,
+      "right": 337,
+      "bottom": 378
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "16 December 2026",
+   "rect": {
+    "left": 324,
+    "top": 399,
+    "right": 438,
+    "bottom": 410
+   },
+   "words": [
+    {
+     "text": "16",
+     "rect": {
+      "left": 324,
+      "top": 399,
+      "right": 337,
+      "bottom": 410
+     }
+    },
+    {
+     "text": "December",
+     "rect": {
+      "left": 342,
+      "top": 399,
+      "right": 404,
+      "bottom": 410
+     }
+    },
+    {
+     "text": "2026",
+     "rect": {
+      "left": 408,
+      "top": 399,
+      "right": 438,
+      "bottom": 410
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Difference",
+   "rect": {
+    "left": 325,
+    "top": 448,
+    "right": 380,
+    "bottom": 458
+   },
+   "words": [
+    {
+     "text": "Difference",
+     "rect": {
+      "left": 325,
+      "top": 448,
+      "right": 380,
+      "bottom": 458
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Same dates",
+   "rect": {
+    "left": 324,
+    "top": 469,
+    "right": 396,
+    "bottom": 480
+   },
+   "words": [
+    {
+     "text": "Same",
+     "rect": {
+      "left": 324,
+      "top": 469,
+      "right": 358,
+      "bottom": 480
+     }
+    },
+    {
+     "text": "dates",
+     "rect": {
+      "left": 362,
+      "top": 469,
+      "right": 396,
+      "bottom": 480
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}

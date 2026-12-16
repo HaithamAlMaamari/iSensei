@@ -1,0 +1,2776 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "systemsettings.exe",
+  "title": "Settings",
+  "class_name": "ApplicationFrameWindow",
+  "rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "image_size": [
+  1920,
+  1032
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 34 mirrored 4",
+  "privacy_hidden: 5"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 23,
+  "accessibility": 87,
+  "ocr": 1836,
+  "candidates": 1,
+  "total": 2224
+ },
+ "counts": {
+  "accessibility_nodes": 92,
+  "ocr_lines": 43,
+  "candidates": 57,
+  "from_accessibility": 57,
+  "from_ocr": 0,
+  "masked": 1
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Back",
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "NavigationViewBackButton",
+   "rect": {
+    "left": 4,
+    "top": 6,
+    "right": 44,
+    "bottom": 42
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Settings",
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "SettingsLabel",
+   "rect": {
+    "left": 50,
+    "top": 16,
+    "right": 1732,
+    "bottom": 32
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Search box, Find a setting",
+   "containers": [
+    "Settings"
+   ],
+   "ocr_text": "Q",
+   "automation_id": "CommandSearchTextBox",
+   "rect": {
+    "left": 702,
+    "top": 8,
+    "right": 1218,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimise Settings",
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "Minimize",
+   "rect": {
+    "left": 1782,
+    "top": 0,
+    "right": 1828,
+    "bottom": 32
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Restore Settings",
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "Maximize",
+   "rect": {
+    "left": 1828,
+    "top": 0,
+    "right": 1874,
+    "bottom": 32
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close Settings",
+   "containers": [
+    "Settings"
+   ],
+   "ocr_text": "x",
+   "automation_id": "Close",
+   "rect": {
+    "left": 1874,
+    "top": 0,
+    "right": 1920,
+    "bottom": 32
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "[hidden]",
+   "nearby_text": [
+    "User profile picture",
+    "[hidden]",
+    "[hidden email]"
+   ],
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "UserProfileControlButton",
+   "rect": {
+    "left": 5,
+    "top": 49,
+    "right": 295,
+    "bottom": 124
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": true,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Bluetooth & devices",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 610,
+    "top": 51,
+    "right": 907,
+    "bottom": 95
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Mouse",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 908,
+    "top": 54,
+    "right": 994,
+    "bottom": 92
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Home",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 143,
+    "right": 296,
+    "bottom": 179
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Primary mouse button",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 136,
+    "right": 808,
+    "bottom": 155
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "ComboBox",
+   "name": "Primary mouse button",
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Input_Mouse_SetButtonConfiguration_ComboBox",
+   "rect": {
+    "left": 1460,
+    "top": 126,
+    "right": 1598,
+    "bottom": 166
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Left",
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "ContentPresenter",
+   "rect": {
+    "left": 1476,
+    "top": 136,
+    "right": 1556,
+    "bottom": 155
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "System",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 183,
+    "right": 296,
+    "bottom": 219
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Mouse pointer speed",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 208,
+    "right": 802,
+    "bottom": 227
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Slider",
+   "name": "Mouse pointer speed",
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Input_Mouse_SetCursorSpeed_Slider",
+   "rect": {
+    "left": 1326,
+    "top": 202,
+    "right": 1594,
+    "bottom": 234
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Bluetooth & devices",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 223,
+    "right": 296,
+    "bottom": 259
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Network & internet",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 263,
+    "right": 296,
+    "bottom": 299
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Enhance pointer precision",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 281,
+    "right": 830,
+    "bottom": 300
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Enhance pointer precision",
+   "containers": [
+    "Settings"
+   ],
+   "ocr_text": "Off",
+   "automation_id": "SystemSettings_Input_Mouse_Acceleration_ToggleSwitch",
+   "rect": {
+    "left": 1522,
+    "top": 270,
+    "right": 1594,
+    "bottom": 310
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Personalisation",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 303,
+    "right": 296,
+    "bottom": 339
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Apps",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 343,
+    "right": 296,
+    "bottom": 379
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Scrolling",
+   "containers": [
+    "Scrolling",
+    "Settings"
+   ],
+   "rect": {
+    "left": 611,
+    "top": 357,
+    "right": 1611,
+    "bottom": 376
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Accounts",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 383,
+    "right": 296,
+    "bottom": 419
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Roll the mouse wheel to scroll",
+   "containers": [
+    "Scrolling",
+    "Settings"
+   ],
+   "rect": {
+    "left": 628,
+    "top": 409,
+    "right": 813,
+    "bottom": 428
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "ComboBox",
+   "name": "Roll the mouse wheel to scroll",
+   "containers": [
+    "Scrolling",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Input_Mouse_SetScrollPage_ComboBox",
+   "rect": {
+    "left": 1399,
+    "top": 399,
+    "right": 1598,
+    "bottom": 439
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Multiple lines at a time",
+   "containers": [
+    "Scrolling",
+    "Settings"
+   ],
+   "automation_id": "ContentPresenter",
+   "rect": {
+    "left": 1415,
+    "top": 409,
+    "right": 1556,
+    "bottom": 428
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Time & language",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 423,
+    "right": 296,
+    "bottom": 459
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Gaming",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 463,
+    "right": 296,
+    "bottom": 499
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Lines to scroll at a time",
+   "containers": [
+    "Scrolling",
+    "Settings"
+   ],
+   "rect": {
+    "left": 628,
+    "top": 481,
+    "right": 771,
+    "bottom": 500
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 31,
+   "source": "uia",
+   "control_type": "Slider",
+   "name": "Lines to scroll at a time",
+   "containers": [
+    "Scrolling",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Input_Mouse_SetScrollLines_Slider",
+   "rect": {
+    "left": 1326,
+    "top": 475,
+    "right": 1594,
+    "bottom": 507
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 32,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Accessibility",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 503,
+    "right": 296,
+    "bottom": 539
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 33,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Scrolling",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 611,
+    "top": 357,
+    "right": 1611,
+    "bottom": 670
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 34,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Privacy & security",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 543,
+    "right": 296,
+    "bottom": 579
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 35,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Scroll inactive windows when hovering over them",
+   "containers": [
+    "Scrolling",
+    "Settings"
+   ],
+   "rect": {
+    "left": 628,
+    "top": 554,
+    "right": 933,
+    "bottom": 573
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 36,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Scroll inactive windows when hovering over them",
+   "containers": [
+    "Scrolling",
+    "Settings"
+   ],
+   "ocr_text": "On",
+   "automation_id": "SystemSettings_Input_Mouse_WheelRouting_ToggleSwitch",
+   "rect": {
+    "left": 1522,
+    "top": 543,
+    "right": 1594,
+    "bottom": 583
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 37,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Windows Update",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 583,
+    "right": 296,
+    "bottom": 619
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 38,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Scrolling direction",
+   "containers": [
+    "Scrolling",
+    "Settings"
+   ],
+   "rect": {
+    "left": 628,
+    "top": 626,
+    "right": 740,
+    "bottom": 645
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 39,
+   "source": "uia",
+   "control_type": "ComboBox",
+   "name": "Scrolling direction",
+   "containers": [
+    "Scrolling",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Input_Mouse_ReverseWheelDirection_ComboBox",
+   "rect": {
+    "left": 1375,
+    "top": 616,
+    "right": 1598,
+    "bottom": 656
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 40,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Down motion scrolls down",
+   "containers": [
+    "Scrolling",
+    "Settings"
+   ],
+   "automation_id": "ContentPresenter",
+   "rect": {
+    "left": 1391,
+    "top": 626,
+    "right": 1556,
+    "bottom": 645
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 41,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Related settings",
+   "containers": [
+    "Related settings",
+    "Settings"
+   ],
+   "rect": {
+    "left": 611,
+    "top": 702,
+    "right": 1611,
+    "bottom": 721
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 42,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Mouse pointer and touch",
+   "containers": [
+    "Related settings",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Input_Mouse_EaseOfAccess_Link_ButtonEntityItem",
+   "rect": {
+    "left": 611,
+    "top": 729,
+    "right": 1611,
+    "bottom": 798
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 43,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Mouse pointer and touch",
+   "containers": [
+    "Mouse pointer and touch",
+    "Related settings",
+    "Settings"
+   ],
+   "rect": {
+    "left": 628,
+    "top": 746,
+    "right": 785,
+    "bottom": 765
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 44,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Mouse pointer and touch",
+   "containers": [
+    "Mouse pointer and touch",
+    "Related settings",
+    "Settings"
+   ],
+   "automation_id": "EntityItemButton",
+   "rect": {
+    "left": 1570,
+    "top": 748,
+    "right": 1602,
+    "bottom": 780
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 45,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Pointer size and colour",
+   "containers": [
+    "Mouse pointer and touch",
+    "Related settings",
+    "Settings"
+   ],
+   "rect": {
+    "left": 628,
+    "top": 765,
+    "right": 752,
+    "bottom": 781
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 46,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Accessibility mouse settings",
+   "containers": [
+    "Related settings",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Accessibility_Mouse_MouseLink_ButtonEntityItem",
+   "rect": {
+    "left": 611,
+    "top": 801,
+    "right": 1611,
+    "bottom": 870
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 47,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Accessibility mouse settings",
+   "containers": [
+    "Accessibility mouse settings",
+    "Related settings",
+    "Settings"
+   ],
+   "rect": {
+    "left": 628,
+    "top": 818,
+    "right": 800,
+    "bottom": 837
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 48,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Accessibility mouse settings",
+   "containers": [
+    "Accessibility mouse settings",
+    "Related settings",
+    "Settings"
+   ],
+   "automation_id": "EntityItemButton",
+   "rect": {
+    "left": 1570,
+    "top": 820,
+    "right": 1602,
+    "bottom": 852
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 49,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Related settings",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 611,
+    "top": 702,
+    "right": 1611,
+    "bottom": 1014
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 50,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Double click speed, hide while typing, click lock",
+   "containers": [
+    "Accessibility mouse settings",
+    "Related settings",
+    "Settings"
+   ],
+   "rect": {
+    "left": 628,
+    "top": 837,
+    "right": 885,
+    "bottom": 853
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 51,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Additional mouse settings",
+   "containers": [
+    "Related settings",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Accessibility_MouseLinkLegacy_ButtonEntityItem",
+   "rect": {
+    "left": 611,
+    "top": 873,
+    "right": 1611,
+    "bottom": 942
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 52,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Additional mouse settings",
+   "containers": [
+    "Additional mouse settings",
+    "Related settings",
+    "Settings"
+   ],
+   "rect": {
+    "left": 628,
+    "top": 898,
+    "right": 790,
+    "bottom": 917
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 53,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Additional mouse settings",
+   "containers": [
+    "Additional mouse settings",
+    "Related settings",
+    "Settings"
+   ],
+   "ocr_text": "(3",
+   "automation_id": "EntityItemButton",
+   "rect": {
+    "left": 1570,
+    "top": 892,
+    "right": 1602,
+    "bottom": 924
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 54,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Multiple displays",
+   "containers": [
+    "Related settings",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Input_Mouse_MultipleDisplays_Link_ButtonEntityItem",
+   "rect": {
+    "left": 611,
+    "top": 945,
+    "right": 1611,
+    "bottom": 1014
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 55,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Multiple displays",
+   "containers": [
+    "Multiple displays",
+    "Related settings",
+    "Settings"
+   ],
+   "rect": {
+    "left": 628,
+    "top": 962,
+    "right": 732,
+    "bottom": 981
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 56,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Multiple displays",
+   "containers": [
+    "Multiple displays",
+    "Related settings",
+    "Settings"
+   ],
+   "automation_id": "EntityItemButton",
+   "rect": {
+    "left": 1570,
+    "top": 964,
+    "right": 1602,
+    "bottom": 996
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 57,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Change how cursor moves over display boundaries",
+   "containers": [
+    "Multiple displays",
+    "Related settings",
+    "Settings"
+   ],
+   "rect": {
+    "left": 628,
+    "top": 981,
+    "right": 904,
+    "bottom": 997
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "x",
+   "rect": {
+    "left": 1892,
+    "top": 11,
+    "right": 1902,
+    "bottom": 21
+   },
+   "words": [
+    {
+     "text": "x",
+     "rect": {
+      "left": 1892,
+      "top": 11,
+      "right": 1902,
+      "bottom": 21
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Q",
+   "rect": {
+    "left": 716,
+    "top": 18,
+    "right": 729,
+    "bottom": 31
+   },
+   "words": [
+    {
+     "text": "Q",
+     "rect": {
+      "left": 716,
+      "top": 18,
+      "right": 729,
+      "bottom": 31
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Find a setting",
+   "rect": {
+    "left": 744,
+    "top": 18,
+    "right": 826,
+    "bottom": 33
+   },
+   "words": [
+    {
+     "text": "Find",
+     "rect": {
+      "left": 744,
+      "top": 18,
+      "right": 769,
+      "bottom": 30
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 774,
+      "top": 22,
+      "right": 780,
+      "bottom": 30
+     }
+    },
+    {
+     "text": "setting",
+     "rect": {
+      "left": 785,
+      "top": 18,
+      "right": 826,
+      "bottom": 33
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Settings",
+   "rect": {
+    "left": 50,
+    "top": 20,
+    "right": 94,
+    "bottom": 33
+   },
+   "words": [
+    {
+     "text": "Settings",
+     "rect": {
+      "left": 50,
+      "top": 20,
+      "right": 94,
+      "bottom": 33
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Bluetooth & devices",
+   "rect": {
+    "left": 611,
+    "top": 64,
+    "right": 863,
+    "bottom": 86
+   },
+   "words": [
+    {
+     "text": "Bluetooth",
+     "rect": {
+      "left": 611,
+      "top": 64,
+      "right": 733,
+      "bottom": 86
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 743,
+      "top": 65,
+      "right": 762,
+      "bottom": 85
+     }
+    },
+    {
+     "text": "devices",
+     "rect": {
+      "left": 770,
+      "top": 64,
+      "right": 863,
+      "bottom": 85
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Mouse",
+   "rect": {
+    "left": 907,
+    "top": 65,
+    "right": 991,
+    "bottom": 86
+   },
+   "words": [
+    {
+     "text": "Mouse",
+     "rect": {
+      "left": 907,
+      "top": 65,
+      "right": 991,
+      "bottom": 86
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": ">",
+   "rect": {
+    "left": 883,
+    "top": 69,
+    "right": 891,
+    "bottom": 81
+   },
+   "words": [
+    {
+     "text": ">",
+     "rect": {
+      "left": 883,
+      "top": 69,
+      "right": 891,
+      "bottom": 81
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "[hidden]",
+   "rect": {
+    "left": 89,
+    "top": 74,
+    "right": 219,
+    "bottom": 86
+   },
+   "words": [],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "[hidden email]",
+   "rect": {
+    "left": 88,
+    "top": 93,
+    "right": 216,
+    "bottom": 106
+   },
+   "words": [
+    {
+     "text": "[hidden email]",
+     "rect": {
+      "left": 88,
+      "top": 93,
+      "right": 216,
+      "bottom": 106
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Primary mouse button",
+   "rect": {
+    "left": 671,
+    "top": 140,
+    "right": 808,
+    "bottom": 155
+   },
+   "words": [
+    {
+     "text": "Primary",
+     "rect": {
+      "left": 671,
+      "top": 140,
+      "right": 718,
+      "bottom": 155
+     }
+    },
+    {
+     "text": "mouse",
+     "rect": {
+      "left": 722,
+      "top": 144,
+      "right": 762,
+      "bottom": 152
+     }
+    },
+    {
+     "text": "button",
+     "rect": {
+      "left": 767,
+      "top": 141,
+      "right": 808,
+      "bottom": 152
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Left",
+   "rect": {
+    "left": 1477,
+    "top": 141,
+    "right": 1499,
+    "bottom": 152
+   },
+   "words": [
+    {
+     "text": "Left",
+     "rect": {
+      "left": 1477,
+      "top": 141,
+      "right": 1499,
+      "bottom": 152
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Home",
+   "rect": {
+    "left": 61,
+    "top": 157,
+    "right": 98,
+    "bottom": 168
+   },
+   "words": [
+    {
+     "text": "Home",
+     "rect": {
+      "left": 61,
+      "top": 157,
+      "right": 98,
+      "bottom": 168
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "System",
+   "rect": {
+    "left": 60,
+    "top": 197,
+    "right": 104,
+    "bottom": 211
+   },
+   "words": [
+    {
+     "text": "System",
+     "rect": {
+      "left": 60,
+      "top": 197,
+      "right": 104,
+      "bottom": 211
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Mouse pointer speed",
+   "rect": {
+    "left": 671,
+    "top": 212,
+    "right": 801,
+    "bottom": 227
+   },
+   "words": [
+    {
+     "text": "Mouse",
+     "rect": {
+      "left": 671,
+      "top": 213,
+      "right": 712,
+      "bottom": 224
+     }
+    },
+    {
+     "text": "pointer",
+     "rect": {
+      "left": 717,
+      "top": 212,
+      "right": 761,
+      "bottom": 227
+     }
+    },
+    {
+     "text": "speed",
+     "rect": {
+      "left": 765,
+      "top": 213,
+      "right": 801,
+      "bottom": 226
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Bluetooth & devices",
+   "rect": {
+    "left": 61,
+    "top": 236,
+    "right": 185,
+    "bottom": 248
+   },
+   "words": [
+    {
+     "text": "Bluetooth",
+     "rect": {
+      "left": 61,
+      "top": 237,
+      "right": 120,
+      "bottom": 248
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 125,
+      "top": 237,
+      "right": 135,
+      "bottom": 248
+     }
+    },
+    {
+     "text": "devices",
+     "rect": {
+      "left": 140,
+      "top": 236,
+      "right": 185,
+      "bottom": 248
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Network & internet",
+   "rect": {
+    "left": 61,
+    "top": 276,
+    "right": 180,
+    "bottom": 288
+   },
+   "words": [
+    {
+     "text": "Network",
+     "rect": {
+      "left": 61,
+      "top": 277,
+      "right": 113,
+      "bottom": 288
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 118,
+      "top": 277,
+      "right": 127,
+      "bottom": 288
+     }
+    },
+    {
+     "text": "internet",
+     "rect": {
+      "left": 132,
+      "top": 276,
+      "right": 180,
+      "bottom": 288
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Enhance pointer precision",
+   "rect": {
+    "left": 671,
+    "top": 285,
+    "right": 830,
+    "bottom": 300
+   },
+   "words": [
+    {
+     "text": "Enhance",
+     "rect": {
+      "left": 671,
+      "top": 286,
+      "right": 722,
+      "bottom": 297
+     }
+    },
+    {
+     "text": "pointer",
+     "rect": {
+      "left": 726,
+      "top": 285,
+      "right": 771,
+      "bottom": 300
+     }
+    },
+    {
+     "text": "precision",
+     "rect": {
+      "left": 775,
+      "top": 285,
+      "right": 830,
+      "bottom": 300
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Off",
+   "rect": {
+    "left": 1522,
+    "top": 286,
+    "right": 1542,
+    "bottom": 297
+   },
+   "words": [
+    {
+     "text": "Off",
+     "rect": {
+      "left": 1522,
+      "top": 286,
+      "right": 1542,
+      "bottom": 297
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Personalisation",
+   "rect": {
+    "left": 61,
+    "top": 316,
+    "right": 153,
+    "bottom": 328
+   },
+   "words": [
+    {
+     "text": "Personalisation",
+     "rect": {
+      "left": 61,
+      "top": 316,
+      "right": 153,
+      "bottom": 328
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Apps",
+   "rect": {
+    "left": 60,
+    "top": 357,
+    "right": 92,
+    "bottom": 371
+   },
+   "words": [
+    {
+     "text": "Apps",
+     "rect": {
+      "left": 60,
+      "top": 357,
+      "right": 92,
+      "bottom": 371
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Scrolling",
+   "rect": {
+    "left": 611,
+    "top": 361,
+    "right": 667,
+    "bottom": 376
+   },
+   "words": [
+    {
+     "text": "Scrolling",
+     "rect": {
+      "left": 611,
+      "top": 361,
+      "right": 667,
+      "bottom": 376
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Accounts",
+   "rect": {
+    "left": 60,
+    "top": 397,
+    "right": 117,
+    "bottom": 408
+   },
+   "words": [
+    {
+     "text": "Accounts",
+     "rect": {
+      "left": 60,
+      "top": 397,
+      "right": 117,
+      "bottom": 408
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Multiple lines at a time v",
+   "rect": {
+    "left": 1416,
+    "top": 413,
+    "right": 1578,
+    "bottom": 428
+   },
+   "words": [
+    {
+     "text": "Multiple",
+     "rect": {
+      "left": 1416,
+      "top": 413,
+      "right": 1466,
+      "bottom": 428
+     }
+    },
+    {
+     "text": "lines",
+     "rect": {
+      "left": 1471,
+      "top": 413,
+      "right": 1498,
+      "bottom": 425
+     }
+    },
+    {
+     "text": "at",
+     "rect": {
+      "left": 1502,
+      "top": 415,
+      "right": 1514,
+      "bottom": 425
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 1518,
+      "top": 417,
+      "right": 1524,
+      "bottom": 425
+     }
+    },
+    {
+     "text": "time",
+     "rect": {
+      "left": 1528,
+      "top": 413,
+      "right": 1556,
+      "bottom": 425
+     }
+    },
+    {
+     "text": "v",
+     "rect": {
+      "left": 1570,
+      "top": 417,
+      "right": 1578,
+      "bottom": 422
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Roll the mouse wheel to scroll",
+   "rect": {
+    "left": 629,
+    "top": 414,
+    "right": 813,
+    "bottom": 425
+   },
+   "words": [
+    {
+     "text": "Roll",
+     "rect": {
+      "left": 629,
+      "top": 414,
+      "right": 651,
+      "bottom": 425
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 655,
+      "top": 414,
+      "right": 675,
+      "bottom": 425
+     }
+    },
+    {
+     "text": "mouse",
+     "rect": {
+      "left": 679,
+      "top": 417,
+      "right": 720,
+      "bottom": 425
+     }
+    },
+    {
+     "text": "wheel",
+     "rect": {
+      "left": 724,
+      "top": 414,
+      "right": 760,
+      "bottom": 425
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 764,
+      "top": 415,
+      "right": 777,
+      "bottom": 425
+     }
+    },
+    {
+     "text": "scroll",
+     "rect": {
+      "left": 781,
+      "top": 414,
+      "right": 813,
+      "bottom": 425
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Time & language",
+   "rect": {
+    "left": 60,
+    "top": 436,
+    "right": 167,
+    "bottom": 451
+   },
+   "words": [
+    {
+     "text": "Time",
+     "rect": {
+      "left": 60,
+      "top": 436,
+      "right": 90,
+      "bottom": 448
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 95,
+      "top": 437,
+      "right": 105,
+      "bottom": 448
+     }
+    },
+    {
+     "text": "language",
+     "rect": {
+      "left": 110,
+      "top": 437,
+      "right": 167,
+      "bottom": 451
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Gaming",
+   "rect": {
+    "left": 60,
+    "top": 476,
+    "right": 108,
+    "bottom": 491
+   },
+   "words": [
+    {
+     "text": "Gaming",
+     "rect": {
+      "left": 60,
+      "top": 476,
+      "right": 108,
+      "bottom": 491
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Lines to scroll at a time",
+   "rect": {
+    "left": 629,
+    "top": 485,
+    "right": 771,
+    "bottom": 497
+   },
+   "words": [
+    {
+     "text": "Lines",
+     "rect": {
+      "left": 629,
+      "top": 485,
+      "right": 659,
+      "bottom": 497
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 663,
+      "top": 487,
+      "right": 676,
+      "bottom": 497
+     }
+    },
+    {
+     "text": "scroll",
+     "rect": {
+      "left": 680,
+      "top": 486,
+      "right": 712,
+      "bottom": 497
+     }
+    },
+    {
+     "text": "at",
+     "rect": {
+      "left": 716,
+      "top": 487,
+      "right": 728,
+      "bottom": 497
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 732,
+      "top": 489,
+      "right": 738,
+      "bottom": 497
+     }
+    },
+    {
+     "text": "time",
+     "rect": {
+      "left": 742,
+      "top": 485,
+      "right": 771,
+      "bottom": 497
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Accessibility",
+   "rect": {
+    "left": 60,
+    "top": 516,
+    "right": 135,
+    "bottom": 531
+   },
+   "words": [
+    {
+     "text": "Accessibility",
+     "rect": {
+      "left": 60,
+      "top": 516,
+      "right": 135,
+      "bottom": 531
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Privacy & security",
+   "rect": {
+    "left": 61,
+    "top": 556,
+    "right": 170,
+    "bottom": 571
+   },
+   "words": [
+    {
+     "text": "Privacy",
+     "rect": {
+      "left": 61,
+      "top": 556,
+      "right": 104,
+      "bottom": 571
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 108,
+      "top": 557,
+      "right": 118,
+      "bottom": 568
+     }
+    },
+    {
+     "text": "security",
+     "rect": {
+      "left": 122,
+      "top": 556,
+      "right": 170,
+      "bottom": 571
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Scroll inactive windows when hovering over them",
+   "rect": {
+    "left": 628,
+    "top": 558,
+    "right": 933,
+    "bottom": 573
+   },
+   "words": [
+    {
+     "text": "Scroll",
+     "rect": {
+      "left": 628,
+      "top": 559,
+      "right": 661,
+      "bottom": 570
+     }
+    },
+    {
+     "text": "inactive",
+     "rect": {
+      "left": 666,
+      "top": 558,
+      "right": 713,
+      "bottom": 570
+     }
+    },
+    {
+     "text": "windows",
+     "rect": {
+      "left": 717,
+      "top": 558,
+      "right": 771,
+      "bottom": 570
+     }
+    },
+    {
+     "text": "when",
+     "rect": {
+      "left": 774,
+      "top": 559,
+      "right": 807,
+      "bottom": 570
+     }
+    },
+    {
+     "text": "hovering",
+     "rect": {
+      "left": 812,
+      "top": 558,
+      "right": 865,
+      "bottom": 573
+     }
+    },
+    {
+     "text": "over",
+     "rect": {
+      "left": 870,
+      "top": 562,
+      "right": 897,
+      "bottom": 570
+     }
+    },
+    {
+     "text": "them",
+     "rect": {
+      "left": 901,
+      "top": 559,
+      "right": 933,
+      "bottom": 570
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "On",
+   "rect": {
+    "left": 1522,
+    "top": 559,
+    "right": 1541,
+    "bottom": 570
+   },
+   "words": [
+    {
+     "text": "On",
+     "rect": {
+      "left": 1522,
+      "top": 559,
+      "right": 1541,
+      "bottom": 570
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Windows Update",
+   "rect": {
+    "left": 60,
+    "top": 596,
+    "right": 167,
+    "bottom": 611
+   },
+   "words": [
+    {
+     "text": "Windows",
+     "rect": {
+      "left": 60,
+      "top": 596,
+      "right": 117,
+      "bottom": 608
+     }
+    },
+    {
+     "text": "Update",
+     "rect": {
+      "left": 122,
+      "top": 597,
+      "right": 167,
+      "bottom": 611
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Scrolling direction",
+   "rect": {
+    "left": 628,
+    "top": 630,
+    "right": 740,
+    "bottom": 645
+   },
+   "words": [
+    {
+     "text": "Scrolling",
+     "rect": {
+      "left": 628,
+      "top": 630,
+      "right": 681,
+      "bottom": 645
+     }
+    },
+    {
+     "text": "direction",
+     "rect": {
+      "left": 686,
+      "top": 630,
+      "right": 740,
+      "bottom": 642
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Down motion scrolls down v",
+   "rect": {
+    "left": 1392,
+    "top": 630,
+    "right": 1578,
+    "bottom": 642
+   },
+   "words": [
+    {
+     "text": "Down",
+     "rect": {
+      "left": 1392,
+      "top": 631,
+      "right": 1427,
+      "bottom": 642
+     }
+    },
+    {
+     "text": "motion",
+     "rect": {
+      "left": 1432,
+      "top": 630,
+      "right": 1475,
+      "bottom": 642
+     }
+    },
+    {
+     "text": "scrolls",
+     "rect": {
+      "left": 1480,
+      "top": 631,
+      "right": 1518,
+      "bottom": 642
+     }
+    },
+    {
+     "text": "down",
+     "rect": {
+      "left": 1522,
+      "top": 631,
+      "right": 1556,
+      "bottom": 642
+     }
+    },
+    {
+     "text": "v",
+     "rect": {
+      "left": 1570,
+      "top": 634,
+      "right": 1578,
+      "bottom": 639
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Related settings",
+   "rect": {
+    "left": 612,
+    "top": 706,
+    "right": 713,
+    "bottom": 721
+   },
+   "words": [
+    {
+     "text": "Related",
+     "rect": {
+      "left": 612,
+      "top": 707,
+      "right": 658,
+      "bottom": 718
+     }
+    },
+    {
+     "text": "settings",
+     "rect": {
+      "left": 663,
+      "top": 706,
+      "right": 713,
+      "bottom": 721
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Mouse pointer and touch",
+   "rect": {
+    "left": 629,
+    "top": 750,
+    "right": 785,
+    "bottom": 764
+   },
+   "words": [
+    {
+     "text": "Mouse",
+     "rect": {
+      "left": 629,
+      "top": 751,
+      "right": 670,
+      "bottom": 762
+     }
+    },
+    {
+     "text": "pointer",
+     "rect": {
+      "left": 675,
+      "top": 750,
+      "right": 719,
+      "bottom": 764
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 723,
+      "top": 751,
+      "right": 745,
+      "bottom": 762
+     }
+    },
+    {
+     "text": "touch",
+     "rect": {
+      "left": 749,
+      "top": 751,
+      "right": 785,
+      "bottom": 762
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Pointer size and colour",
+   "rect": {
+    "left": 629,
+    "top": 769,
+    "right": 752,
+    "bottom": 779
+   },
+   "words": [
+    {
+     "text": "Pointer",
+     "rect": {
+      "left": 629,
+      "top": 769,
+      "right": 667,
+      "bottom": 779
+     }
+    },
+    {
+     "text": "size",
+     "rect": {
+      "left": 670,
+      "top": 769,
+      "right": 690,
+      "bottom": 779
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 694,
+      "top": 769,
+      "right": 713,
+      "bottom": 779
+     }
+    },
+    {
+     "text": "colour",
+     "rect": {
+      "left": 717,
+      "top": 769,
+      "right": 752,
+      "bottom": 779
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Accessibility mouse settings",
+   "rect": {
+    "left": 628,
+    "top": 822,
+    "right": 800,
+    "bottom": 837
+   },
+   "words": [
+    {
+     "text": "Accessibility",
+     "rect": {
+      "left": 628,
+      "top": 822,
+      "right": 703,
+      "bottom": 837
+     }
+    },
+    {
+     "text": "mouse",
+     "rect": {
+      "left": 707,
+      "top": 826,
+      "right": 748,
+      "bottom": 834
+     }
+    },
+    {
+     "text": "settings",
+     "rect": {
+      "left": 752,
+      "top": 822,
+      "right": 800,
+      "bottom": 837
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Double click speed, hide while typing, click lock",
+   "rect": {
+    "left": 629,
+    "top": 841,
+    "right": 884,
+    "bottom": 853
+   },
+   "words": [
+    {
+     "text": "Double",
+     "rect": {
+      "left": 629,
+      "top": 841,
+      "right": 668,
+      "bottom": 851
+     }
+    },
+    {
+     "text": "click",
+     "rect": {
+      "left": 671,
+      "top": 841,
+      "right": 694,
+      "bottom": 851
+     }
+    },
+    {
+     "text": "speed,",
+     "rect": {
+      "left": 698,
+      "top": 841,
+      "right": 732,
+      "bottom": 853
+     }
+    },
+    {
+     "text": "hide",
+     "rect": {
+      "left": 737,
+      "top": 841,
+      "right": 760,
+      "bottom": 851
+     }
+    },
+    {
+     "text": "while",
+     "rect": {
+      "left": 763,
+      "top": 841,
+      "right": 791,
+      "bottom": 851
+     }
+    },
+    {
+     "text": "typing,",
+     "rect": {
+      "left": 794,
+      "top": 841,
+      "right": 832,
+      "bottom": 853
+     }
+    },
+    {
+     "text": "click",
+     "rect": {
+      "left": 835,
+      "top": 841,
+      "right": 859,
+      "bottom": 851
+     }
+    },
+    {
+     "text": "lock",
+     "rect": {
+      "left": 863,
+      "top": 841,
+      "right": 884,
+      "bottom": 851
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "(3",
+   "rect": {
+    "left": 1579,
+    "top": 901,
+    "right": 1593,
+    "bottom": 915
+   },
+   "words": [
+    {
+     "text": "(3",
+     "rect": {
+      "left": 1579,
+      "top": 901,
+      "right": 1593,
+      "bottom": 915
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Additional mouse settings",
+   "rect": {
+    "left": 628,
+    "top": 902,
+    "right": 789,
+    "bottom": 917
+   },
+   "words": [
+    {
+     "text": "Additional",
+     "rect": {
+      "left": 628,
+      "top": 902,
+      "right": 691,
+      "bottom": 914
+     }
+    },
+    {
+     "text": "mouse",
+     "rect": {
+      "left": 696,
+      "top": 906,
+      "right": 737,
+      "bottom": 914
+     }
+    },
+    {
+     "text": "settings",
+     "rect": {
+      "left": 741,
+      "top": 902,
+      "right": 789,
+      "bottom": 917
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Multiple displays",
+   "rect": {
+    "left": 629,
+    "top": 966,
+    "right": 732,
+    "bottom": 981
+   },
+   "words": [
+    {
+     "text": "Multiple",
+     "rect": {
+      "left": 629,
+      "top": 966,
+      "right": 679,
+      "bottom": 980
+     }
+    },
+    {
+     "text": "displays",
+     "rect": {
+      "left": 683,
+      "top": 966,
+      "right": 732,
+      "bottom": 981
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Change how cursor moves over display boundaries",
+   "rect": {
+    "left": 628,
+    "top": 985,
+    "right": 904,
+    "bottom": 997
+   },
+   "words": [
+    {
+     "text": "Change",
+     "rect": {
+      "left": 628,
+      "top": 985,
+      "right": 669,
+      "bottom": 997
+     }
+    },
+    {
+     "text": "how",
+     "rect": {
+      "left": 673,
+      "top": 985,
+      "right": 696,
+      "bottom": 995
+     }
+    },
+    {
+     "text": "cursor",
+     "rect": {
+      "left": 699,
+      "top": 988,
+      "right": 733,
+      "bottom": 995
+     }
+    },
+    {
+     "text": "moves",
+     "rect": {
+      "left": 737,
+      "top": 988,
+      "right": 771,
+      "bottom": 995
+     }
+    },
+    {
+     "text": "over",
+     "rect": {
+      "left": 775,
+      "top": 988,
+      "right": 799,
+      "bottom": 995
+     }
+    },
+    {
+     "text": "display",
+     "rect": {
+      "left": 802,
+      "top": 985,
+      "right": 840,
+      "bottom": 997
+     }
+    },
+    {
+     "text": "boundaries",
+     "rect": {
+      "left": 844,
+      "top": 985,
+      "right": 904,
+      "bottom": 995
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}
