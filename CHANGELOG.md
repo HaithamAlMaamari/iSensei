@@ -11,6 +11,8 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 - **Voice** settings in the main window: turn reading aloud on or off, choose the voice for each language, add or test a cloud key, and test English and Arabic. Setup mentions the voice and that a key is optional.
 - Local models only also keeps answers away from cloud voices.
 
+## [0.1.2] - 2026-12-16
+
 Easier to set up, measured on more apps, and cheaper per question. Version 0.1.1 was never released; its changes are in this release.
 
 ### Added
