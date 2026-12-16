@@ -12,7 +12,7 @@ The loop end to end on a real Windows PC with real models, in English and Arabic
    uv run python -m isensei_sidecar keys status
    cd ..
    ```
-   Without the Gemini key, answers still work but say "Checked by one model only", and the bar to point is higher.
+   Without a working Gemini key (missing, out of credit or unreachable), it never points: it says it is not sure and asks you to check the key in setup.
 2. `npm install`, then `npm run tauri dev`. Wait until the question box appears.
 3. Open LibreOffice Calc with a new spreadsheet, maximised, on the main monitor. Calc's interface language is English for part A and Arabic for part B (Tools > Options > Language Settings > Languages > User interface, then restart Calc), if the Arabic language pack is installed. If it is not, run part B with the English interface and note it.
 

@@ -148,11 +148,13 @@ export function describeOutcome(o: Outcome, uiLang: "ar" | "en"): View | null {
           },
         });
       }
+      const checkerDown = o.reason === "checker_failed";
       if (o.keyMissing) lines.push({ key: "answer.keyMissingNote" });
+      else if (checkerDown) lines.push({ key: "answer.checkerDown" });
       return {
         tone: "warn",
         lines,
-        settings: o.keyMissing ? "setup" : undefined,
+        settings: o.keyMissing || checkerDown ? "setup" : undefined,
       };
     }
     case "cannot_see":
@@ -183,6 +185,7 @@ export const ALL_KEYS: string[] = [
   "answer.notSure",
   "answer.maybeOneOf",
   "answer.keyMissingNote",
+  "answer.checkerDown",
   "answer.oneModel",
   "answer.sourceGuess",
   "answer.unreadable",
