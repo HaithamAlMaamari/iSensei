@@ -5,7 +5,7 @@ import {
   errorKey,
   orderedKeys,
   orderedRoles,
-  pickerReady,
+  mainKeysReady,
   providerInText,
   roleChanges,
   rolesMissingKey,
@@ -65,8 +65,12 @@ describe("settings", () => {
     expect(rolesUsingKey(models, "anthropic")).toEqual(["picker"]);
     const keys = { anthropic: true, gemini: false, hcompany: false };
     expect(rolesMissingKey(models, keys)).toEqual(["checker", "grounder"]);
-    expect(pickerReady(models, keys)).toBe(true);
-    expect(pickerReady(models, { anthropic: false })).toBe(false);
+    // The Checker's key is missing, so the main models aren't ready.
+    expect(mainKeysReady(models, keys)).toBe(false);
+    expect(mainKeysReady(models, { ...keys, gemini: true })).toBe(true);
+    expect(mainKeysReady(models, { anthropic: false, gemini: true })).toBe(
+      false,
+    );
   });
 
   it("sends only the roles that changed", () => {

@@ -108,11 +108,17 @@ export function rolesMissingKey(
   });
 }
 
-/** True when the picker can run: without it iSensei can't answer at all. */
-export function pickerReady(models: ModelsInfo, keys: KeysStatus): boolean {
+/**
+ * True when both models iSensei needs before it points (the Picker and the
+ * Checker) have their keys. Local models need none.
+ */
+export function mainKeysReady(models: ModelsInfo, keys: KeysStatus): boolean {
+  const missing = rolesMissingKey(models, keys);
   return (
     "picker" in models.roles &&
-    !rolesMissingKey(models, keys).includes("picker")
+    "checker" in models.roles &&
+    !missing.includes("picker") &&
+    !missing.includes("checker")
   );
 }
 

@@ -46,6 +46,8 @@ Easier to set up.
 - iSensei no longer points when only one model checked the answer (the Checker failed, has no key or is out of credit). It says it isn't sure and offers setup instead.
 - A wrong Google Gemini key now says the key wasn't accepted, instead of asking to check the model name.
 - The pointer hides as soon as the window it points into is minimised or closed.
+- Opening iSensei while it is already running brings its window back, instead of starting a second copy.
+- The "API keys are saved" note now needs both the Picker's and the Checker's keys.
 
 ## [0.1.0] - 2026-12-12
 
