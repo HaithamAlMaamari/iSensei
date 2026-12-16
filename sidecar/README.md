@@ -177,7 +177,9 @@ pick per round, for the test bench), `latency_ms`, `usage`.
 `reason` codes for the UI's wording: `agreed`, `agreed_same_control`, `agreed_after_runoff`, `both_none`,
 `disagree`, `checker_failed`, `single_confirmed`, `single_none` /
 `checker_failed_none`, `..._low_confidence`, `..._not_confirmed`, `..._no_zoom`,
-`no_candidates`, `unmarked` / `no_candidates` + `_ground_confirmed`,
+`no_candidates`, `picker_unsure`, `container_unsure`, `unclear_position` (the target is a field
+reported on top of another field, so the pointer could land on the wrong one),
+`unmarked` / `no_candidates` + `_ground_confirmed`,
 `_ground_none`, `_ground_off_target`, `_ground_not_confirmed`,
 `window_<status>` (`cannot_see`), `no_picker`, `picker_<error code>`.
 
