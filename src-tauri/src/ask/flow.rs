@@ -64,6 +64,15 @@ pub struct TargetView {
     pub enabled: bool,
 }
 
+/// Which lesson an answer came from, and which of its steps (1-based).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LessonView {
+    pub title: String,
+    pub step: u32,
+    pub steps: u32,
+}
+
 /// Physical screen pixels.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize)]
 pub struct ScreenPoint {
@@ -96,6 +105,8 @@ pub struct Outcome {
     pub point: Option<ScreenPoint>,
     /// Names of the controls the models were split between.
     pub alternatives: Vec<String>,
+    /// The recorded lesson this answer came from, if any.
+    pub lesson: Option<LessonView>,
     /// Where the time went, for tuning. Never holds content.
     pub timings: AskTimings,
 }
@@ -133,6 +144,7 @@ impl Outcome {
             target: None,
             point: None,
             alternatives: Vec::new(),
+            lesson: None,
             timings: AskTimings::default(),
         }
     }
@@ -320,6 +332,8 @@ pub fn request(q: &Question, snap: &Snapshot) -> Value {
         "window": {
             "rect": wrect,
             "rtl_layout": window.is_some_and(|w| w.rtl_layout),
+            // Picks the app's recorded lessons. A program name, never a title.
+            "process": window.map(|w| w.process_name.as_str()).unwrap_or_default(),
         },
         "candidates": candidates,
         "controls": controls(snap, &wrect),
@@ -351,7 +365,7 @@ fn controls(snap: &Snapshot, window: &Rect) -> Vec<Value> {
         .collect()
 }
 
-fn image_json(img: &Image) -> Value {
+pub(crate) fn image_json(img: &Image) -> Value {
     use base64::Engine as _;
     json!({
         "width": img.width,
@@ -414,6 +428,8 @@ struct Decision {
     #[serde(default)]
     rounds: Vec<RoundJson>,
     #[serde(default)]
+    lesson: Option<LessonView>,
+    #[serde(default)]
     latency_ms: u64,
 }
 
@@ -466,6 +482,7 @@ impl Decision {
             .iter()
             .flat_map(|r| &r.picks)
             .any(|p| p.error.as_deref() == Some("no_key"));
+        o.lesson = self.lesson.clone();
         o.target = self.target.as_ref().map(|t| TargetView {
             name: t.name.clone(),
             control_type: t.control_type.clone(),

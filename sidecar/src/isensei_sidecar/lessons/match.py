@@ -214,6 +214,9 @@ def current_step(
       lesson was recorded (an open menu, a dialog). Seeing it proves the person got
       that far. A control that is always there (a toolbar button) proves nothing, so
       with no such proof the lesson starts at step 1.
+    - A dialog shows all its steps at once (a radio button, then OK), so from there
+      it goes back to the first step on the same screen. A submenu item revealed by
+      the step before it (its group is that step's control) ends the walk back.
     """
     found: dict[int, TargetMatch] = {}
     for i, step in enumerate(lesson.steps):
@@ -233,7 +236,18 @@ def current_step(
         for i in present
         if (t := lesson.steps[i].target) is not None and t.shown_at_start is False
     ]
-    return (max(proof) if proof else 0), found
+    if not proof:
+        return 0, found
+    at = max(proof)
+    while at > 0 and at - 1 in proof and not _revealed_by(lesson.steps[at], lesson.steps[at - 1]):
+        at -= 1
+    return at, found
+
+
+def _revealed_by(step: Step, before: Step) -> bool:
+    """``step``'s control sits inside the control ``before`` opened (a submenu)."""
+    t, b = step.target, before.target
+    return bool(t and b and t.containers and _same_name(t.containers[0], b.name))
 
 
 def step_question(step: Step, language: Language) -> str:

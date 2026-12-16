@@ -52,6 +52,19 @@ impl Default for WalkLimits {
     }
 }
 
+/// The control under a screen point, for recording a lesson. Plain types only.
+#[derive(Debug, Clone)]
+pub struct PointedElement {
+    /// The control itself. Password values are never read.
+    pub node: UiNode,
+    /// Names of the groups, menus or rows it sits in, nearest first.
+    pub containers: Vec<String>,
+    /// Opaque handle of the top-level window it belongs to (a menu or dialog may be
+    /// its own window).
+    pub window: u64,
+    pub process_id: u32,
+}
+
 /// A window image and how it was taken.
 #[derive(Debug, Clone)]
 pub struct Captured {
@@ -118,6 +131,13 @@ pub trait WindowReader {
     /// Reads text in `image` with the `language` engine. Boxes are in the image's
     /// own pixels; word order within a line may be screen order.
     fn ocr(&self, image: &Image, language: &str) -> Result<Vec<RawLine>, SeeError>;
+
+    /// The control under screen point (`x`, `y`) in physical pixels, or `Ok(None)`
+    /// when there is none. Used only while the person records a lesson.
+    fn element_at(&self, x: i32, y: i32) -> Result<Option<PointedElement>, SeeError> {
+        let _ = (x, y);
+        Err(SeeError::NotSupported)
+    }
 }
 
 /// The backend for the OS this build targets.

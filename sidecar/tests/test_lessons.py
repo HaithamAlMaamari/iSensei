@@ -584,3 +584,44 @@ def test_step_picture_has_no_more_than_the_control_and_a_margin() -> None:
     assert png is not None
     img = decode_png(base64.b64decode(base64.b64encode(png)))
     assert (img.width, img.height) == (48 + 24, 20 + 24)
+
+
+def test_double_click_replaces_its_first_click() -> None:
+    rec = Recorder()
+    start(rec)
+    rec.add(step_params("Sheet"))
+    rec.add(step_params("Sheet", action="double_click"))
+    assert [s.action for s in rec.current.steps] == ["double_click"]  # type: ignore[union-attr]
+
+
+def _with_third_step(third_in: list[str], step2_in: list[str]) -> Any:
+    """The sort lesson plus a third step on the toolbar's Underline button."""
+    data = tomllib.loads(SORT_LESSON)
+    data["steps"][1]["target"]["containers"] = step2_in
+    target = {"name": "Underline", "control_type": "Button", "shown_at_start": False}
+    if third_in:
+        target["containers"] = third_in
+    data["steps"].append({"action": "click", "say": {"en": "Third."}, "target": target})
+    return parse_lesson(data)
+
+
+def _screen_with_underline_in(container: list[str]) -> tuple[Candidate, ...]:
+    s = snap(menu_open=True)
+    s["candidates"][-1]["containers"] = []
+    for c in s["candidates"]:
+        if c["name"] == "Underline":
+            c["containers"] = container
+    return candidates(s)
+
+
+def test_current_step_in_a_dialog_is_the_first_step_on_it() -> None:
+    # Steps 2 and 3 show at once, like a radio button and OK in one dialog.
+    lesson = _with_third_step([], [])
+    assert current_step(lesson, _screen_with_underline_in([]), None)[0] == 1
+
+
+def test_current_step_in_a_submenu_is_the_revealed_item() -> None:
+    # Step 3's control sits inside step 2's (a submenu it opened): step 3 it is.
+    lesson = _with_third_step(["Sort Ascending"], [])
+    screen = _screen_with_underline_in(["Sort Ascending"])
+    assert current_step(lesson, screen, None)[0] == 2

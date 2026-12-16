@@ -188,6 +188,8 @@ class Recorder:
         last = rec.steps[-1] if rec.steps else None
         if action == "type" and last and last.action == "type" and last.target == target:
             return {"steps": len(rec.steps)}  # still typing in the same field
+        if action == "double_click" and last and last.action == "click" and last.target == target:
+            rec.steps.pop()  # the first click of a double click is not a step of its own
         png = None
         if params.get("image") is not None:
             try:

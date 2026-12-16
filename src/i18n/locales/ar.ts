@@ -36,6 +36,7 @@ export const ar = {
   answer: {
     thinking: "جارٍ قراءة الشاشة…",
     sourceLesson: "من شرح مسجّل",
+    lessonStep: "الخطوة {{n, n}} من {{total, n}} في شرح «{{title}}»",
     sourceDocs: "من مستندات الشركة",
     sourceGuess: "إجابة تقريبية، ليست من شرح مسجّل أو مستندات",
     notSure: "لم أتأكد من مكان هذا الزر، لذلك لن أشير إليه.",
@@ -226,5 +227,63 @@ export const ar = {
       "قراءة النص العربي غير مثبّتة بعد. راجع «قبل أن تبدأ» أدناه لإضافتها.",
     finish: "إنهاء",
     runAgain: "إعادة الإعداد",
+  },
+  lessons: {
+    title: "الشروحات المسجّلة",
+    intro:
+      "نفّذ المهمة مرة واحدة بينما يتابعك iSensei، وبعدها يجيب من هذا الشرح أولًا. يحفظ العناصر التي استخدمتها، ولا يحفظ ما تكتبه أبدًا.",
+    titleLabel: "عنوان الشرح",
+    titlePlaceholder: "ماذا يعلّم؟ مثلًا: تثبيت الصف الأول",
+    record: "تسجيل",
+    waiting:
+      "اضغط الآن على التطبيق الذي تريد تسجيله. يبدأ التسجيل من ضغطتك التالية فيه.",
+    recording_zero: "جارٍ التسجيل: لا توجد خطوات بعد.",
+    recording_one: "جارٍ التسجيل: خطوة واحدة حتى الآن.",
+    recording_two: "جارٍ التسجيل: خطوتان حتى الآن.",
+    recording_few: "جارٍ التسجيل: {{count, n}} خطوات حتى الآن.",
+    recording_many: "جارٍ التسجيل: {{count, n}} خطوة حتى الآن.",
+    recording_other: "جارٍ التسجيل: {{count, n}} خطوة حتى الآن.",
+    skipped_zero: "سُجّلت كل الضغطات.",
+    skipped_one: "تعذّر تسجيل ضغطة واحدة.",
+    skipped_two: "تعذّر تسجيل ضغطتين.",
+    skipped_few: "تعذّر تسجيل {{count, n}} ضغطات.",
+    skipped_many: "تعذّر تسجيل {{count, n}} ضغطة.",
+    skipped_other: "تعذّر تسجيل {{count, n}} ضغطة.",
+    stopSave: "إيقاف وحفظ",
+    saving: "جارٍ الحفظ…",
+    cancel: "إلغاء",
+    saved_zero:
+      "تم حفظ الشرح في {{folder}}. عدّل ملف lesson.toml هناك لتغيير الصياغة.",
+    saved_one:
+      "تم حفظ الشرح بخطوة واحدة في {{folder}}. عدّل ملف lesson.toml هناك لتغيير الصياغة.",
+    saved_two:
+      "تم حفظ الشرح بخطوتين في {{folder}}. عدّل ملف lesson.toml هناك لتغيير الصياغة.",
+    saved_few:
+      "تم حفظ الشرح بـ {{count, n}} خطوات في {{folder}}. عدّل ملف lesson.toml هناك لتغيير الصياغة.",
+    saved_many:
+      "تم حفظ الشرح بـ {{count, n}} خطوة في {{folder}}. عدّل ملف lesson.toml هناك لتغيير الصياغة.",
+    saved_other:
+      "تم حفظ الشرح بـ {{count, n}} خطوة في {{folder}}. عدّل ملف lesson.toml هناك لتغيير الصياغة.",
+    nothing: "لم يُسجَّل شيء، لذلك لم يُحفظ أي شرح.",
+    none: "لا توجد شروحات بعد.",
+    steps_zero: "بلا خطوات",
+    steps_one: "خطوة واحدة",
+    steps_two: "خطوتان",
+    steps_few: "{{count, n}} خطوات",
+    steps_many: "{{count, n}} خطوة",
+    steps_other: "{{count, n}} خطوة",
+    broken_zero: "تم تحميل كل ملفات الشروحات.",
+    broken_one: "تعذّر تحميل ملف شرح واحد. راجع lesson.toml الخاص به.",
+    broken_two: "تعذّر تحميل ملفّي شرح. راجع lesson.toml الخاص بهما.",
+    broken_few:
+      "تعذّر تحميل {{count, n}} ملفات شروحات. راجع lesson.toml الخاص بها.",
+    broken_many: "تعذّر تحميل {{count, n}} ملف شرح. راجع lesson.toml الخاص بها.",
+    broken_other:
+      "تعذّر تحميل {{count, n}} ملف شرح. راجع lesson.toml الخاص بها.",
+    folder: "مجلد الشروحات: {{folder}}",
+    notSupported: "التسجيل متاح على Windows فقط في هذا الإصدار.",
+    already: "هناك تسجيل يعمل الآن.",
+    needTitle: "اكتب عنوانًا للشرح أولًا.",
+    failed: "تعذّر بدء التسجيل أو حفظه. حاول مرة أخرى.",
   },
 } satisfies Record<keyof Strings, Record<string, string>>;

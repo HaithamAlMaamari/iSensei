@@ -7,12 +7,14 @@
 //! - [`sidecar`]: start the Python sidecar and talk to it over stdio JSON-RPC (WP3)
 //! - [`ask`]: the question-to-pointer loop that ties them together (WP5)
 //! - [`settings`]: API keys, model roles and the first-run checks (WP9)
+//! - [`record`]: watch the teacher do a task once and save it as a lesson (v0.1.4)
 //!
 //! Rule for every module: iSensei points and explains. It never clicks or types for the user.
 
 pub mod ask;
 pub mod overlay;
 pub mod privacy;
+pub mod record;
 pub mod see;
 pub mod settings;
 pub mod sidecar;
@@ -55,6 +57,7 @@ pub fn run() {
             see::setup(app)?;
             sidecar::setup(app)?;
             ask::setup(app)?;
+            record::setup(app)?;
             Ok(())
         })
         // Register module commands here (e.g. `see::commands::dump_candidates`).
@@ -71,6 +74,10 @@ pub fn run() {
             see::see_snapshot,
             ask::commands::ask_question,
             ask::commands::cancel_question,
+            record::commands::record_start,
+            record::commands::record_status,
+            record::commands::record_stop,
+            record::commands::lessons_list,
             settings::commands::settings_models,
             settings::commands::settings_keys,
             settings::commands::settings_set_key,

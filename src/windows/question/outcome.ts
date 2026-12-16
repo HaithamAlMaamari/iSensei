@@ -1,6 +1,9 @@
 // What the question box says while the loop runs and when it ends without pointing.
 // Mirrors Rust `ask::flow::Outcome`. Pure functions, tested in outcome.test.ts.
 
+import type { LessonStep } from "../overlay/flight";
+import { lessonOptions } from "../overlay/note";
+
 /** Phase of the loop, sent as `isensei://ask-progress`. */
 export type Phase = "reading" | "thinking" | "checking";
 
@@ -26,6 +29,8 @@ export interface Outcome {
   target: { name: string; controlType: string; enabled: boolean } | null;
   point: { x: number; y: number } | null;
   alternatives: string[];
+  /** The recorded lesson the answer came from, if any. */
+  lesson?: LessonStep | null;
   /** Milliseconds per step. Mirrors Rust `AskTimings`. */
   timings?: {
     read: number;
@@ -116,7 +121,11 @@ function notes(o: Outcome): Line[] {
   const out: Line[] = [];
   if (o.keyMissing) out.push({ key: "answer.keyMissingNote" });
   else if (o.oneModelOnly) out.push({ key: "answer.oneModel" });
-  if (o.bestGuess) out.push({ key: "answer.sourceGuess" });
+  if (o.lesson) {
+    out.push({ key: "answer.lessonStep", options: lessonOptions(o.lesson) });
+  } else if (o.bestGuess) {
+    out.push({ key: "answer.sourceGuess" });
+  }
   return out;
 }
 
@@ -140,6 +149,14 @@ export function describeOutcome(o: Outcome, uiLang: "ar" | "en"): View | null {
     }
     case "not_sure": {
       const lines: Line[] = [{ key: "answer.notSure" }];
+      if (o.lesson && o.explanation) {
+        // The lesson still knows the step, even if the control can't be pinned down.
+        lines.push({ text: o.explanation, lang: o.language });
+        lines.push({
+          key: "answer.lessonStep",
+          options: lessonOptions(o.lesson),
+        });
+      }
       if (o.alternatives.length > 0) {
         lines.push({
           key: "answer.maybeOneOf",
@@ -188,6 +205,7 @@ export const ALL_KEYS: string[] = [
   "answer.checkerDown",
   "answer.oneModel",
   "answer.sourceGuess",
+  "answer.lessonStep",
   "answer.unreadable",
   "answer.moved",
   "answer.failed",

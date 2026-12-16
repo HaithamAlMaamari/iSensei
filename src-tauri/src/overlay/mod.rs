@@ -85,6 +85,8 @@ pub struct PointNote {
     pub one_model_only: bool,
     /// The control is greyed out right now.
     pub disabled: bool,
+    /// The recorded lesson the answer came from, and which step.
+    pub lesson: Option<crate::ask::flow::LessonView>,
 }
 
 /// Called once at startup from [`crate::run`].

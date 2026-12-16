@@ -1,0 +1,324 @@
+//! A recording end to end with a fake screen and a fake sidecar.
+
+use std::cell::RefCell;
+
+use serde_json::{Value, json};
+
+use super::platform::{Button, Input};
+use super::session::{Eyes, Session, Sink, State};
+use crate::see::ReadOptions;
+use crate::see::platform::{PointedElement, SeeError, Target};
+use crate::see::types::{Candidate, Image, Rect, Snapshot, Source, Status, UiNode, WindowInfo};
+use crate::sidecar::SidecarError;
+
+const OWN_PID: u32 = 99;
+const APP_PID: u32 = 5;
+const OTHER_PID: u32 = 6;
+
+fn window(pid: u32) -> WindowInfo {
+    WindowInfo {
+        handle: 7,
+        process_id: pid,
+        process_name: "scalc.exe".into(),
+        title: "Budget.ods - LibreOffice Calc".into(),
+        class_name: "SALFRAME".into(),
+        rect: Rect::from_xywh(0, 0, 200, 100),
+        scale: 1.0,
+        rtl_layout: false,
+        minimized: false,
+        elevated_above_us: Some(false),
+    }
+}
+
+fn candidate(id: u32, t: &str, name: &str, r: Rect) -> Candidate {
+    Candidate {
+        id,
+        source: Source::Uia,
+        control_type: t.into(),
+        name: name.into(),
+        nearby_text: vec!["Font".into()],
+        containers: Vec::new(),
+        ocr_text: None,
+        value: None,
+        automation_id: String::new(),
+        rect: r,
+        enabled: true,
+        actionable: true,
+        masked: false,
+        script: "latin".into(),
+    }
+}
+
+const VIEW: Rect = Rect {
+    left: 10,
+    top: 10,
+    right: 40,
+    bottom: 24,
+};
+const NAME_BOX: Rect = Rect {
+    left: 50,
+    top: 10,
+    right: 120,
+    bottom: 24,
+};
+
+fn snapshot(status: Status) -> Snapshot {
+    Snapshot {
+        platform: "fake",
+        status,
+        window: Some(window(APP_PID)),
+        image: Some(Image {
+            width: 200,
+            height: 100,
+            bgra: [240u8, 240, 240, 255].repeat(200 * 100),
+        }),
+        nodes: Vec::new(),
+        ocr_lines: Vec::new(),
+        candidates: vec![
+            candidate(1, "MenuItem", "View", VIEW),
+            candidate(2, "ComboBox", "Name Box", NAME_BOX),
+        ],
+        warnings: Vec::new(),
+        ocr_languages: Vec::new(),
+        timings: Default::default(),
+    }
+}
+
+fn element(t: &str, name: &str, r: Rect, pid: u32) -> PointedElement {
+    PointedElement {
+        node: UiNode {
+            control_type: t.into(),
+            name: name.into(),
+            rect: r,
+            enabled: true,
+            ..Default::default()
+        },
+        containers: vec!["Menu Bar".into()],
+        window: 7,
+        process_id: pid,
+    }
+}
+
+struct FakeEyes {
+    under: RefCell<Option<PointedElement>>,
+    status: Status,
+}
+
+impl FakeEyes {
+    fn new() -> Self {
+        Self {
+            under: RefCell::new(None),
+            status: Status::Ok,
+        }
+    }
+
+    fn at(&self, el: PointedElement) {
+        *self.under.borrow_mut() = Some(el);
+    }
+}
+
+impl Eyes for FakeEyes {
+    fn element_at(&self, _x: i32, _y: i32) -> Result<Option<PointedElement>, SeeError> {
+        Ok(self.under.borrow().clone())
+    }
+
+    fn read(&self, target: Target, _opts: &ReadOptions) -> Result<Snapshot, SeeError> {
+        assert_eq!(target, Target::Handle(7));
+        Ok(snapshot(self.status))
+    }
+}
+
+#[derive(Default)]
+struct FakeSink {
+    calls: RefCell<Vec<(String, Value)>>,
+}
+
+impl Sink for FakeSink {
+    fn call(&self, method: &str, params: Value) -> Result<Value, SidecarError> {
+        let mut calls = self.calls.borrow_mut();
+        calls.push((method.to_owned(), params));
+        let steps = calls
+            .iter()
+            .filter(|(m, _)| m == "lessons.record.step")
+            .count();
+        Ok(json!({"steps": steps}))
+    }
+}
+
+fn click(time_ms: u32) -> Input {
+    Input::Click {
+        x: 20,
+        y: 15,
+        button: Button::Left,
+        time_ms,
+    }
+}
+
+fn started() -> (Session, FakeEyes, FakeSink) {
+    let mut s = Session::new(
+        "Freeze the top row",
+        "en",
+        OWN_PID,
+        Some("Ctrl+Shift+Space".into()),
+    );
+    let eyes = FakeEyes::new();
+    let sink = FakeSink::default();
+    eyes.at(element("MenuItem", "View", VIEW, APP_PID));
+    s.handle(click(0), &eyes, &sink).unwrap();
+    (s, eyes, sink)
+}
+
+#[test]
+fn first_click_picks_the_app_and_is_not_a_step() {
+    let (s, _eyes, sink) = started();
+    let calls = sink.calls.borrow();
+    assert_eq!(calls.len(), 1);
+    let (method, params) = &calls[0];
+    assert_eq!(method, "lessons.record.start");
+    assert_eq!(
+        params["app"],
+        json!({"name": "scalc", "process": "scalc.exe"})
+    );
+    assert_eq!(params["title"], "Freeze the top row");
+    assert_eq!(params["candidates"].as_array().unwrap().len(), 2);
+    // The window title can name a private document; it is never sent.
+    assert!(!params.to_string().contains("Budget"));
+    assert_eq!(s.status().state, State::Recording);
+    assert_eq!(s.status().steps, 0);
+}
+
+#[test]
+fn a_click_is_a_step_with_what_the_control_is_and_its_picture() {
+    let (mut s, eyes, sink) = started();
+    s.handle(click(1000), &eyes, &sink).unwrap();
+    let calls = sink.calls.borrow();
+    let (method, p) = &calls[1];
+    assert_eq!(method, "lessons.record.step");
+    assert_eq!(p["action"], "click");
+    assert_eq!(p["target"]["name"], "View");
+    assert_eq!(p["target"]["control_type"], "MenuItem");
+    // The groups as the window read names them (none for this menu item).
+    assert_eq!(p["target"]["containers"], json!([]));
+    assert_eq!(p["target"]["nearby_text"], json!(["Font"]));
+    assert_eq!(p["target"]["masked"], false);
+    // Rectangles travel only to cut the picture; the sidecar drops them.
+    assert_eq!(p["target_rect"]["left"], 10);
+    assert!(p["image"]["bgra"].is_string());
+    assert_eq!(s.status().steps, 1);
+}
+
+#[test]
+fn two_quick_clicks_on_one_control_are_a_double_click() {
+    let (mut s, eyes, sink) = started();
+    s.handle(click(1000), &eyes, &sink).unwrap();
+    s.handle(click(1300), &eyes, &sink).unwrap();
+    s.handle(click(5000), &eyes, &sink).unwrap();
+    let calls = sink.calls.borrow();
+    let actions: Vec<&str> = calls[1..]
+        .iter()
+        .map(|(_, p)| p["action"].as_str().unwrap())
+        .collect();
+    assert_eq!(actions, ["click", "double_click", "click"]);
+}
+
+#[test]
+fn clicks_elsewhere_are_ignored_and_keys_follow_the_app() {
+    let (mut s, eyes, sink) = started();
+    eyes.at(element("Button", "Send", VIEW, OTHER_PID));
+    s.handle(click(1000), &eyes, &sink).unwrap();
+    eyes.at(element("Button", "Stop", VIEW, OWN_PID));
+    s.handle(click(2000), &eyes, &sink).unwrap();
+    // Keys pressed while another app has the last click are not this lesson's.
+    s.handle(
+        Input::Key {
+            chord: "Ctrl+S".into(),
+        },
+        &eyes,
+        &sink,
+    )
+    .unwrap();
+    assert_eq!(sink.calls.borrow().len(), 1);
+    eyes.at(element("MenuItem", "View", VIEW, APP_PID));
+    s.handle(click(3000), &eyes, &sink).unwrap();
+    s.handle(
+        Input::Key {
+            chord: "Ctrl+S".into(),
+        },
+        &eyes,
+        &sink,
+    )
+    .unwrap();
+    // The stop shortcut is never a step.
+    s.handle(
+        Input::Key {
+            chord: "Ctrl+Shift+Space".into(),
+        },
+        &eyes,
+        &sink,
+    )
+    .unwrap();
+    let calls = sink.calls.borrow();
+    assert_eq!(calls.len(), 3);
+    assert_eq!(calls[2].1, json!({"action": "key", "keys": "Ctrl+S"}));
+}
+
+#[test]
+fn typing_is_one_step_on_the_field_and_never_carries_text() {
+    let (mut s, eyes, sink) = started();
+    // Typing before any field was clicked is not a step.
+    s.handle(Input::Typed, &eyes, &sink).unwrap();
+    assert_eq!(sink.calls.borrow().len(), 1);
+    eyes.at(element("ComboBox", "Name Box", NAME_BOX, APP_PID));
+    s.handle(click(1000), &eyes, &sink).unwrap();
+    for _ in 0..5 {
+        s.handle(Input::Typed, &eyes, &sink).unwrap();
+    }
+    let calls = sink.calls.borrow();
+    assert_eq!(calls.len(), 3);
+    let p = &calls[2].1;
+    assert_eq!(p["action"], "type");
+    assert_eq!(p["target"]["name"], "Name Box");
+    assert!(p.get("text").is_none() && p.get("image").is_none());
+}
+
+#[test]
+fn private_windows_are_never_recorded() {
+    let mut s = Session::new("t", "ar", OWN_PID, None);
+    let mut eyes = FakeEyes::new();
+    eyes.status = Status::Private;
+    let sink = FakeSink::default();
+    eyes.at(element("Edit", "Master password", VIEW, APP_PID));
+    s.handle(click(0), &eyes, &sink).unwrap();
+    assert!(sink.calls.borrow().is_empty());
+    assert_eq!(s.status().state, State::Waiting);
+    assert_eq!(s.status().skipped, 1);
+}
+
+#[test]
+fn password_and_secret_fields_are_marked_masked() {
+    let (mut s, eyes, sink) = started();
+    let mut el = element("Edit", "PIN", NAME_BOX, APP_PID);
+    el.node.is_password = false; // the label alone gives it away
+    eyes.at(el);
+    s.handle(click(1000), &eyes, &sink).unwrap();
+    let mut el = element("Edit", "Account", NAME_BOX, APP_PID);
+    el.node.is_password = true;
+    eyes.at(el);
+    s.handle(click(2000), &eyes, &sink).unwrap();
+    let calls = sink.calls.borrow();
+    assert_eq!(calls[1].1["target"]["masked"], true);
+    assert_eq!(calls[2].1["target"]["masked"], true);
+}
+
+#[test]
+fn no_picture_when_the_control_has_gone_from_the_window() {
+    let (mut s, eyes, sink) = started();
+    // A menu item that closed before the window was read: no matching candidate.
+    eyes.at(element("MenuItem", "Freeze First Row", NAME_BOX, APP_PID));
+    s.handle(click(1000), &eyes, &sink).unwrap();
+    let calls = sink.calls.borrow();
+    let p = &calls[1].1;
+    assert_eq!(p["target"]["name"], "Freeze First Row");
+    assert_eq!(p["target"]["containers"], json!(["Menu Bar"])); // from the OS
+    assert!(p.get("image").is_none() && p.get("target_rect").is_none());
+}
