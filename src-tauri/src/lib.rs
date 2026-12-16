@@ -73,6 +73,7 @@ pub fn run() {
             settings::commands::settings_check_role,
             settings::commands::system_check,
             settings::commands::open_language_settings,
+            settings::commands::open_key_page,
             settings::commands::open_settings,
             settings::commands::quit_app,
         ])

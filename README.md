@@ -9,7 +9,7 @@ An AI teacher for Windows that points at the button you need and tells you what 
 ## Get started
 
 1. Download `iSensei_<version>_x64-setup.exe` from [Releases](https://github.com/HaithamAlMaamari/iSensei/releases/latest) and run it. No administrator rights needed. The build is not signed yet, so if Windows says "Windows protected your PC", choose **More info**, then **Run anyway**.
-2. Paste an Anthropic API key and a Google Gemini API key in the window that opens and choose **Save**.
+2. Follow the short setup in the window that opens: paste an Anthropic API key and a Google Gemini API key, and iSensei tests each one.
 3. Open any app, press **Ctrl+Shift+Space** and type your question.
 
 Full guide: [docs/installing.md](docs/installing.md).
@@ -41,6 +41,10 @@ npm run tauri dev
 ```
 
 Setup commands, checks and the installer build: [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/packaging.md](docs/packaging.md).
+
+## Code signing policy
+
+Windows releases are to be signed through SignPath Foundation: free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). Who builds, reviews and approves signed releases: [docs/code-signing-policy.md](docs/code-signing-policy.md).
 
 ## Credits
 

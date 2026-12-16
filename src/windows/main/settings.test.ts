@@ -6,6 +6,7 @@ import {
   orderedKeys,
   orderedRoles,
   pickerReady,
+  providerInText,
   roleChanges,
   rolesMissingKey,
   rolesUsingKey,
@@ -88,10 +89,26 @@ describe("settings", () => {
     expect(supportsEffort(models.providers.gemini)).toBe(false);
   });
 
+  it("isolates company names so brackets keep their order in Arabic", () => {
+    expect(providerInText("gemini")).toBe("\u2068Google (Gemini)\u2069");
+  });
+
   it("has wording for every error, out of credit included", () => {
     expect(errorKey("no_credit")).toBe("settings.errNoCredit");
     expect(errorKey("something_new")).toBe("settings.errFailed");
     expect(errorKey(undefined)).toBe("settings.errFailed");
+    expect(errorKey("sidecar")).toBe("settings.errSidecar");
+  });
+
+  it("names the company in every error that is about one", () => {
+    initI18n("en");
+    for (const code of ["auth", "no_credit", "unavailable", "timeout"]) {
+      for (const lng of ["en", "ar"]) {
+        const text = i18n.t(errorKey(code), { lng, provider: "Acme" });
+        expect(text, `${lng}:${code}`).toContain("Acme");
+        expect(text).not.toContain("{{");
+      }
+    }
   });
 
   it("every string key exists in both languages", () => {

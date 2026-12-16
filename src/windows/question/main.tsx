@@ -175,7 +175,11 @@ function QuestionWindow() {
                 )
               }
             >
-              {t("answer.openSettings")}
+              {t(
+                view.settings === "setup"
+                  ? "answer.openSetup"
+                  : "answer.openSettings",
+              )}
             </button>
           )}
         </div>

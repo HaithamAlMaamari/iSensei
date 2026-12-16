@@ -51,8 +51,10 @@ export const en = {
     privateWindow:
       "This window looks private (passwords or private browsing), so I won't read it.",
     unreadable: "I couldn't read this window. Try again, or try another app.",
-    noKey: "Add an API key for the model first, then ask again.",
-    badKey: "The model didn't accept your API key. Check it, then ask again.",
+    noKey:
+      "iSensei isn't set up yet. Add your API keys in setup, then ask again.",
+    badKey:
+      "The model company didn't accept your API key. Open setup to test it and paste it again.",
     rateLimit: "The model is busy right now. Wait a moment and ask again.",
     timeout: "The model took too long to answer. Ask again.",
     unreachable: "I couldn't reach the model. Check your internet connection.",
@@ -63,12 +65,14 @@ export const en = {
     notSupported: "Reading windows isn't supported on this system yet.",
     failed: "Something went wrong. Ask again.",
     oneModel: "Checked by one model only.",
-    keyMissingNote: "One model has no API key, so only one model checked this.",
+    keyMissingNote:
+      "One model has no API key, so only one model checked this. Add the key in setup.",
     lessSure: "Less sure: I found it from the picture only.",
     disabled: "This control is greyed out right now.",
     noCredit:
       "The model's account is out of credit. Add credit with the provider, or choose another model in Settings.",
     openSettings: "Open Settings",
+    openSetup: "Open setup",
   },
   main: {
     tagline:
@@ -112,6 +116,8 @@ export const en = {
     usedBy: "Used by: {{roles}}",
     notUsed: "Not used by any model right now",
     keySaved: "Key saved.",
+    keySavedTesting: "Key saved. Testing it…",
+    keySavedWorks: "Key saved, and {{provider}} accepted it.",
     keyRemoved: "Key removed.",
     modelsTitle: "Models",
     modelsIntro:
@@ -141,17 +147,76 @@ export const en = {
     builtIn: "Using the built-in defaults.",
     sidecarDown:
       "iSensei's helper isn't running, so settings can't load. Restart iSensei.",
-    errNoKey: "No API key is saved for this model.",
-    errAuth: "The provider didn't accept the key.",
+    theProvider: "The provider",
+    errNoKey: "No {{provider}} key is saved yet. Add it under API keys.",
+    errAuth:
+      "{{provider}} didn't accept this key. It may be mistyped, deleted or from another account. Copy it again from your {{provider}} account.",
     errNoCredit:
-      "The provider account is out of credit. Add credit or billing with the provider.",
-    errRateLimit: "The provider is busy. Try again in a moment.",
-    errTimeout: "The provider took too long. Try again.",
-    errUnavailable: "Couldn't reach the provider.",
-    errConfig: "The model settings need fixing.",
-    errLocalOnly: "Local-only mode is on, so cloud models are off.",
-    errBadRequest: "The provider refused the request. Check the model name.",
-    errFailed: "Something went wrong.",
+      "Your {{provider}} account has no credit left. Add credit or billing on the {{provider}} website, then test again.",
+    errRateLimit:
+      "{{provider}} is busy right now. Wait a minute, then test again.",
+    errTimeout:
+      "{{provider}} took too long to answer. Check your internet connection and test again.",
+    errUnavailable:
+      "Couldn't reach {{provider}}. Check your internet connection, or whether a firewall or VPN blocks it.",
+    errConfig: "The model settings need fixing. Check the Models section.",
+    errLocalOnly:
+      "Local models only is on, so iSensei won't use {{provider}}. Turn it off under Models to use it.",
+    errBadRequest:
+      "{{provider}} refused the request. Check the model name under Models.",
+    errRefused: "{{provider}} declined to answer the test. Test again.",
+    errBadResponse:
+      "{{provider}} sent back an answer iSensei can't read. Check the model name under Models.",
+    errSidecar: "iSensei's helper stopped. Restart iSensei.",
+    errFailed:
+      "Something went wrong. Try again, and restart iSensei if it keeps happening.",
+  },
+  wizard: {
+    title: "Setup",
+    stepOf: "Step {{n, n}} of {{total, n}}",
+    introTitle: "Welcome to iSensei",
+    intro1:
+      "iSensei looks at the app you're using and points at the button you need. You do the clicking.",
+    intro2:
+      "Before it points, it asks two AI models from different companies and points only when they agree. So you need an API key from each company. A key works like a password that lets iSensei use your account.",
+    intro3:
+      "You pay the companies directly. A question usually costs about 4 US cents. Your keys stay in Windows Credential Manager on this computer.",
+    start: "Start",
+    later: "Set up later",
+    useLocal: "Use local models instead",
+    keyTitle: "Add your {{provider}} key",
+    forPicker: "this model chooses which control to point at.",
+    forChecker:
+      "this model checks that choice. iSensei points only when both agree.",
+    get1: "Sign in to {{provider}}, or create an account.",
+    openPage: "Open the {{provider}} key page",
+    get2: "Create a new API key and copy it.",
+    get3: "Paste it here, then press Save and test.",
+    keyLabel: "{{provider}} API key",
+    saveTest: "Save and test",
+    testing: "Testing…",
+    testAgain: "Test again",
+    works: "It works. {{provider}} accepted the key.",
+    savedEarlier: "A {{provider}} key is already saved.",
+    keyEmpty: "Paste the key first.",
+    keySpaces: "The key has spaces in it. Copy it again in one piece.",
+    keyShort: "That's too short to be an API key. Copy the whole key.",
+    keyOtherProvider:
+      "This looks like a {{owner}} key. Paste your {{provider}} key here.",
+    back: "Back",
+    next: "Next",
+    skip: "Skip for now",
+    doneTitle: "You're ready",
+    doneTitleNot: "Almost ready",
+    doneReady: "Both models are set up and tested.",
+    doneMissing:
+      "Still missing: {{providers}}. iSensei needs these keys before it can point. You can add them any time under API keys below.",
+    doneHow:
+      "Click the app you want help with, press these keys together, and type your question:",
+    doneOcr:
+      "Arabic text reading isn't installed yet. See Before you start below to add it.",
+    finish: "Finish",
+    runAgain: "Run setup again",
   },
 };
 
