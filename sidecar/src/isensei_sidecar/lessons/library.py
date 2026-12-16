@@ -78,25 +78,24 @@ class Library:
                 lessons.append(item)
         return lessons, errors
 
-    def for_app(self, process: str, app: str = "") -> list[Lesson]:
-        """Lessons recorded in this app: same process name (case ignored) and, when both
-        are known, the same app name. Calc and Writer share ``soffice.bin`` and differ
-        only by name."""
+    def for_app(self, process: str, module: str = "") -> list[Lesson]:
+        """Lessons recorded in this app: same process name (case ignored) and, for a
+        process that runs several apps, the same module (Calc and Writer share
+        ``soffice.bin``)."""
         if not process:
             return []
         key = process.casefold()
-        return [x for x in self.scan()[0] if x.process.casefold() == key and same_app(x, app)]
+        return [x for x in self.scan()[0] if x.process.casefold() == key and same_app(x, module)]
 
     def writable_dir(self) -> Path:
         """Where new recordings are saved."""
         return self.dirs[0]
 
 
-def same_app(lesson: Lesson, app: str) -> bool:
-    """``app`` (from the window in front) names the lesson's app, or either is unknown.
-    A lesson whose name is only its process stem (``soffice``) says nothing more."""
-    name = lesson.app_name.strip()
-    stem = lesson.process.rsplit(".", 1)[0]
-    if not app.strip() or not name or name.casefold() == stem.casefold():
+def same_app(lesson: Lesson, module: str) -> bool:
+    """The window in front is the lesson's app. A lesson with a module (``calc``) needs
+    the same module; the module comes from fixed product names, so it is the same in
+    every UI language and holds no document text."""
+    if not lesson.module:
         return True
-    return " ".join(name.casefold().split()) == " ".join(app.casefold().split())
+    return lesson.module == module.strip().casefold()

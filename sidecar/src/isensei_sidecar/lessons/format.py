@@ -84,6 +84,8 @@ class Lesson:
     questions: dict[str, tuple[str, ...]] = field(default_factory=dict)
     ui_language: str = ""
     recorded: str = ""
+    # Which app of a shared process ("calc" for LibreOffice Calc); empty for most apps.
+    module: str = ""
     folder: Path | None = None
 
     def title_in(self, language: Language) -> str:
@@ -210,6 +212,17 @@ def _step(obj: Any, n: int) -> Step:
     )
 
 
+_MODULE = re.compile(r"[a-z][a-z0-9_-]{0,31}")
+
+
+def _module(value: Any) -> str:
+    if value is None or value == "":
+        return ""
+    if not isinstance(value, str) or not _MODULE.fullmatch(value):
+        raise LessonError("app.module must be a short lowercase word, like calc")
+    return value
+
+
 def parse_lesson(data: dict[str, Any], folder: Path | None = None) -> Lesson:
     """Check a parsed ``lesson.toml`` and build the lesson. Raises :class:`LessonError`."""
     _check_keys(
@@ -225,7 +238,7 @@ def parse_lesson(data: dict[str, Any], folder: Path | None = None) -> Lesson:
     app = data.get("app")
     if not isinstance(app, dict):
         raise LessonError("[app] is missing")
-    _check_keys(app, {"name", "process"}, "app")
+    _check_keys(app, {"name", "module", "process"}, "app")
     process = _text(app.get("process"), "app.process", 100, required=True)
     questions_raw = data.get("questions") or {}
     if not isinstance(questions_raw, dict):
@@ -247,6 +260,7 @@ def parse_lesson(data: dict[str, Any], folder: Path | None = None) -> Lesson:
         id=lesson_id,
         app_name=_text(app.get("name"), "app.name", 100) or process,
         process=process,
+        module=_module(app.get("module")),
         title=_per_language(data.get("title"), "title", required=True),
         steps=tuple(_step(s, i + 1) for i, s in enumerate(raw_steps)),
         questions={k: v for k, v in questions.items() if v},
@@ -294,7 +308,10 @@ def to_toml(lesson: Lesson) -> str:
         lines.append(f"recorded = {_str(lesson.recorded)}")
     if lesson.ui_language:
         lines.append(f"ui_language = {_str(lesson.ui_language)}")
-    lines += ["", "[app]", f"name = {_str(lesson.app_name)}", f"process = {_str(lesson.process)}"]
+    lines += ["", "[app]", f"name = {_str(lesson.app_name)}"]
+    if lesson.module:
+        lines.append(f"module = {_str(lesson.module)}")
+    lines.append(f"process = {_str(lesson.process)}")
     lines += ["", "[title]"]
     lines += [f"{k} = {_str(v)}" for k, v in lesson.title.items()]
     if lesson.questions:

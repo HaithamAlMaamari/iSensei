@@ -34,7 +34,7 @@ def cases() -> list[lb.LessonCase]:
 
 
 def _case(cases: list[lb.LessonCase], lesson: str, screen: str) -> lb.LessonCase:
-    return next(c for c in cases if c.lesson == lesson and c.screen == screen)
+    return next(c for c in cases if c.lesson == lesson and c.screen == screen and not c.after)
 
 
 def test_all_bench_lessons_load(lessons: dict[str, Lesson]) -> None:
@@ -44,31 +44,55 @@ def test_all_bench_lessons_load(lessons: dict[str, Lesson]) -> None:
         assert load_lesson(folder).id == folder.name
 
 
-def test_cases_cover_every_calc_and_writer_screen(
+def test_cases_cover_every_screen_of_each_lesson_app(
     real: TestSet, lessons: dict[str, Lesson], cases: list[lb.LessonCase]
 ) -> None:
-    screens = {f"{a}/{s}.{u}" for (a, s, u) in real.screens if a in ("calc", "writer")}
-    if not screens:
-        pytest.skip("no Calc or Writer screens captured")
-    for lid in ("calc-sort-descending", "calc-decimal-places", "calc-decimal-places-ar"):
+    assert {c.lesson for c in cases} == set(lessons)
+    for lid, lesson in lessons.items():
+        app = next(c.screen.split("/")[0] for c in cases if c.lesson == lid)
+        screens = {f"{a}/{s}.{u}" for (a, s, u) in real.screens if a == app}
+        if lesson.ui_language == "ar":
+            screens = {x for x in screens if x.endswith(".ar")}
         covered = {c.screen for c in cases if c.lesson == lid}
-        assert screens <= covered, sorted(screens - covered)
-    assert {c.lesson for c in cases} <= set(lessons)
+        assert screens <= covered, (lid, sorted(screens - covered))
+    # Enough cases that should point, in each question language, to judge the 90% bar.
+    for lang in ("en", "ar"):
+        assert sum(1 for c in cases if c.lang == lang and c.expect is not None) >= 80
 
 
-def test_exact_shortcut_wrong_rate_and_its_known_miss(
+def test_step_proposed_to_the_models(
     real: TestSet, lessons: dict[str, Lesson], cases: list[lb.LessonCase]
 ) -> None:
-    """With the shortcut switched on, every wrong point across all cases is listed here.
-    The one known miss is a stale lesson whose old control name now belongs to another
-    control: the reason the shortcut is off by default and the models judge each step."""
+    """The free half of the product path: the right step is proposed for every case that
+    should point, except where the app's UI is in another language than the lesson (no
+    control name matches, so it starts from step 1: a known limit)."""
+    for c in cases:
+        if c.expect is None or c.kind in ("other_language", "stale"):
+            continue
+        idx, _ = lb._proposal(lessons[c.lesson], lb.screen_of(real, c), c)
+        assert idx + 1 == c.step, c.id
+
+
+def test_lessons_never_reach_another_app(
+    real: TestSet, lessons: dict[str, Lesson], cases: list[lb.LessonCase]
+) -> None:
+    for c in cases:
+        if c.kind == "wrong_app":
+            assert not lb.reaches_lesson(lessons[c.lesson], lb.screen_of(real, c)), c.id
+
+
+def test_exact_shortcut_is_wrong_only_where_the_models_are_needed(
+    real: TestSet, lessons: dict[str, Lesson], cases: list[lb.LessonCase]
+) -> None:
+    """With the shortcut on, every right-state case points right, but a modal dialog in
+    front of the step's control and a stale lesson make it point wrong. That is why it is
+    off in the product and both models judge each step."""
     outcomes = [lb.local_outcome(real, lessons, c) for c in cases]
-    wrong = {o.case.id for o in outcomes if o.verdict == "wrong"}
-    assert wrong == {"calc-decimal-places-renamed@calc/fc_numbers.en"}
-    assert lb.tally(outcomes)["all"].rate("wrong") < 0.02
+    wrong_kinds = {o.case.kind for o in outcomes if o.verdict == "wrong"}
+    assert wrong_kinds <= {"wrong_state", "stale"}
     for o in outcomes:
-        if o.case.kind == "right_state":
-            assert o.pointed == o.case.expect, o.case.id
+        if o.case.kind in ("right_state", "after_pointing"):
+            assert o.verdict == "right", o.case.id
 
 
 @pytest.mark.parametrize(

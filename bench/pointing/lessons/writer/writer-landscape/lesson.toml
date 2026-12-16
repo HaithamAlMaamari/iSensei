@@ -1,0 +1,58 @@
+# iSensei lesson. Steps say what each control is, never where it was on screen.
+# Edit the wording freely; see docs/lessons.md for the format.
+format = 1
+id = "writer-landscape"
+recorded = "2026-12-16"
+ui_language = "en"
+
+[app]
+name = "LibreOffice Writer"
+module = "writer"
+process = "soffice.bin"
+
+[title]
+en = "Turn the page to landscape"
+ar = "جعل الصفحة بالعرض"
+
+[questions]
+en = ["make the page landscape", "rotate the page sideways"]
+ar = ["كيف أخلي الصفحة بالعرض", "تغيير اتجاه الصفحة إلى أفقي"]
+
+[[steps]]
+action = "click"
+say.en = "Open the Format menu."
+say.ar = "افتح قائمة «تنسيق»."
+[steps.target]
+name = "Format"
+control_type = "MenuItem"
+shown_at_start = true
+
+[[steps]]
+action = "click"
+say.en = "Choose Page Style."
+say.ar = "اختر «طراز الصفحة»."
+[steps.target]
+name = "Page Style..."
+control_type = "MenuItem"
+containers = ["Format"]
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Choose Landscape."
+say.ar = "اختر «عرضي»."
+[steps.target]
+name = "Landscape"
+control_type = "RadioButton"
+containers = ["Paper Format", "Page Style: Default Page Style"]
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Click OK."
+say.ar = "اضغط «حسنًا»."
+[steps.target]
+name = "OK"
+control_type = "Button"
+containers = ["Page Style: Default Page Style"]
+shown_at_start = false

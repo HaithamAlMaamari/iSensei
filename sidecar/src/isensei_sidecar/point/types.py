@@ -117,7 +117,8 @@ class Snapshot:
     rtl_layout: bool = False
     controls: tuple[Control, ...] = ()
     process: str = ""  # the app's process name, e.g. "soffice.bin" (picks its lessons)
-    app: str = ""  # the app's name from its title, e.g. "LibreOffice Calc"; may be empty
+    app: str = ""  # the app's name for people and models, e.g. "LibreOffice Calc", "mspaint"
+    module: str = ""  # which app of a shared process ("calc", "writer"); usually empty
 
     def to_image(self, r: Rect) -> Rect:
         """Screen rect -> image pixels."""
@@ -166,6 +167,7 @@ class Snapshot:
             controls=controls,
             process=_str(window, "process")[:260],
             app=_str(window, "app")[:100],
+            module=_str(window, "module")[:32].casefold(),
         )
 
 

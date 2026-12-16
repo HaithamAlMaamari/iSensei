@@ -83,7 +83,8 @@ shown_at_start = false
 | Key                      | Meaning                                                                                                                                                                  |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `id`                     | Lowercase letters, digits and dashes. Unique across your lesson folders.                                                                                                 |
-| `[app] name`, `process`  | The app's name as its title shows it (`LibreOffice Calc`) and its process name. Both must match the app in front: Calc and Writer share `soffice.bin`.                   |
+| `[app] name`, `process`  | The app's name (`LibreOffice Calc`, `mspaint`) and its process name. Lessons only answer in an app with the same process.                                                |
+| `[app] module`           | Only for a process that runs several apps: which one (`calc`, `writer`). Taken from fixed product names, never from document titles, and the same in every UI language.  |
 | `[title]`, `[questions]` | The task in English and Arabic, and ways people ask for it. Used to match questions.                                                                                     |
 | `ui_language`            | The language of the app's menus when it was recorded.                                                                                                                    |
 | `action`                 | `click`, `double_click`, `right_click`, `type` (into a field) or `key` (a shortcut, with `keys = "Ctrl+S"`).                                                             |
@@ -95,7 +96,8 @@ shown_at_start = false
 
 ## How a question is answered from a lesson
 
-1. Only lessons for the app in front are considered: same process and same app name.
+1. Only lessons for the app in front are considered: same process, and the same module for
+   a process that runs several apps (Calc and Writer are both `soffice.bin`).
 2. Both models must pick the same lesson from a short list (text only, a fraction of a
    cent). They are told which app is in front. If they don't agree, or only one model is
    set up, iSensei answers as it would without lessons; if the second model can't run it

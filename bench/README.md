@@ -36,7 +36,7 @@ results/                      run outputs (git-ignored)
 
 Today: 213 English and 213 Arabic questions on Calc (about 13% "none"), and 309 per language on Paint, Calculator, Settings and Writer. Arabic questions run on English Windows for the Windows apps, and on both UIs for Calc and Writer.
 
-Recorded lessons: `pointing/lessons/cases.toml` asks each bench lesson on every captured Calc and Writer screen (right state, other UI language, wrong dialog or tab, Writer, and simulated stale lessons) and says what should be pointed at, or nothing. `uv run isensei-bench lessons` scores the exact-match shortcut with no models; `--live --yes` runs the product path with both models (it prints the cost first, about 4 cents a case at most). Format: [docs/lessons.md](../docs/lessons.md).
+Recorded lessons: 26 bench lessons in Calc, Writer, Paint, Calculator and Settings. `pointing/lessons/cases.toml` asks each one, in English and Arabic, on every captured screen of its app (right state, other UI language, follow-up after a point, wrong dialog or page, the other LibreOffice app, simulated stale lessons) and says what should be pointed at, or nothing: 305 cases, 88 English and 94 Arabic that should point. `uv run isensei-bench lessons` checks, with no models, the step the product proposes to the models and what the exact-match shortcut (off in the product) would point at; `--live --yes` runs the product path with both models (it prints the cost first, about 4 cents a case at most). Format: [docs/lessons.md](../docs/lessons.md).
 
 Latest result on the four new apps, with method and caveats: [pointing/CHANGES.md](pointing/CHANGES.md).
 

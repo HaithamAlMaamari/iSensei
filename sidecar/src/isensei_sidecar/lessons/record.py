@@ -69,6 +69,7 @@ class Recording:
     app_name: str
     process: str
     ui_language: str
+    module: str = ""
     # The window's controls when recording started, to tell which step targets only
     # appear later (menus, dialogs). Kept in memory only, never saved.
     at_start: tuple[Candidate, ...] = ()
@@ -130,6 +131,10 @@ class Recorder:
         ):
             raise RecordError("'app' needs a 'process' name")
         name = app.get("name") if isinstance(app.get("name"), str) else ""
+        raw_module = app.get("module")
+        module = raw_module if isinstance(raw_module, str) else ""
+        if module and not re.fullmatch(r"[a-z][a-z0-9_-]{0,31}", module):
+            raise RecordError("'app.module' must be a short lowercase word")
         ui = params.get("ui_language")
         raw_start = params.get("candidates") or []
         if not isinstance(raw_start, list):
@@ -143,6 +148,7 @@ class Recorder:
             language=language,
             app_name=_clean(name or app["process"], 100),
             process=_clean(app["process"], 100),
+            module=module,
             ui_language=ui if isinstance(ui, str) and len(ui) <= 10 else "",
             at_start=at_start,
         )
@@ -357,6 +363,7 @@ def build_lesson(rec: Recording, wording: Wording | None, now: dt.datetime) -> L
         id=slug(title.get("en") or rec.title, now),
         app_name=rec.app_name,
         process=rec.process,
+        module=rec.module,
         title=title,
         steps=tuple(steps),
         questions=wording.questions if wording else {},

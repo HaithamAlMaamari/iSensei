@@ -232,12 +232,20 @@ def cmd_lessons(args: argparse.Namespace) -> int:
         cases = [c for c in cases if c.kind in args.kind.split(",")]
     if args.limit:
         cases = cases[: args.limit]
+    n, cost = lb.live_cost(ts, lessons, cases)
     if not args.live:
         outcomes = [lb.local_outcome(ts, lessons, c) for c in cases]
-        print(lb.report("Exact-match shortcut (lesson_exact on), no models", outcomes))
+        print(lb.proposals(ts, lessons, cases))
+        print()
+        title = "Exact-match shortcut (lesson_exact on; off in the product), no models"
+        print(lb.report(title, outcomes))
+        print()
+        print(
+            f"The product path needs the live run: {n} of {len(cases)} cases reach the "
+            f"models, about ${cost:.2f} at most (--live --yes)."
+        )
         return 0
-    cost = len(cases) * lb.LIVE_CENTS_PER_CASE / 100
-    print(f"live run: {len(cases)} cases, about ${cost:.2f} at most (less with caching)")
+    print(f"live run: {n} of {len(cases)} cases reach the models, about ${cost:.2f} at most")
     if not args.yes:
         print("add --yes to spend it")
         return 2
@@ -251,7 +259,7 @@ def cmd_lessons(args: argparse.Namespace) -> int:
             print(f"  {done}/{total}", flush=True)
 
     outcomes = lb.run_live(brain, ts, lessons, cases, progress)
-    md = lb.report("Recorded lessons, both models (product path)", outcomes)
+    md = lb.report("Product path: recorded lessons with both models (shortcut off)", outcomes)
     print(md)
     if args.out:
         args.out.write_text(md + "\n", encoding="utf-8", newline="\n")

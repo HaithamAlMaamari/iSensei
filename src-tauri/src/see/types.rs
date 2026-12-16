@@ -137,27 +137,51 @@ pub struct WindowInfo {
     pub elevated_above_us: Option<bool>,
 }
 
+/// Processes that run several apps, and the product name each app shows in its main
+/// window's title. Only these fixed names are ever taken from a title.
+const SHARED_PROCESSES: &[(&str, &[(&str, &str)])] = &[(
+    "soffice.bin",
+    &[
+        ("LibreOffice Calc", "calc"),
+        ("LibreOffice Writer", "writer"),
+        ("LibreOffice Impress", "impress"),
+        ("LibreOffice Draw", "draw"),
+        ("LibreOffice Base", "base"),
+        ("LibreOffice Math", "math"),
+    ],
+)];
+
 impl WindowInfo {
-    /// The app's own name as its main window shows it, e.g. "LibreOffice Calc" from
-    /// "budget.ods — LibreOffice Calc". For a dialog this comes from the window that
-    /// owns it. Document names before the dash are left out. Tells apart apps that
-    /// share one process (Calc and Writer are both `soffice.bin`).
-    pub fn app_name(&self) -> String {
+    /// Which app of a shared process this is ("calc" for LibreOffice Calc), or empty
+    /// when the process is one app. Read from the main window's title (the owner's for
+    /// a dialog), matching only fixed product names, so it holds no document or personal
+    /// text and does not change with the UI language.
+    pub fn app_module(&self) -> &'static str {
+        self.shared_app().map_or("", |(_, module)| module)
+    }
+
+    /// The app's name for people and models: the product name for a shared process,
+    /// else the program's name without its extension (`mspaint`).
+    pub fn app_label(&self) -> String {
+        if let Some((name, _)) = self.shared_app() {
+            return name.to_owned();
+        }
+        let p = self.process_name.as_str();
+        p.rsplit_once('.').map_or(p, |(stem, _)| stem).to_owned()
+    }
+
+    fn shared_app(&self) -> Option<(&'static str, &'static str)> {
+        let (_, apps) = SHARED_PROCESSES
+            .iter()
+            .find(|(process, _)| self.process_name.eq_ignore_ascii_case(process))?;
         let title = if self.owner_title.trim().is_empty() {
             &self.title
         } else {
             &self.owner_title
         };
-        let clean: String = title
-            .chars()
-            .filter(|c| !matches!(c, '\u{200e}' | '\u{200f}' | '\u{202a}'..='\u{202e}'))
-            .collect();
-        let last = [" \u{2014} ", " \u{2013} ", " - "]
-            .iter()
-            .filter_map(|sep| clean.rfind(sep).map(|i| i + sep.len()))
-            .max()
-            .map_or(clean.as_str(), |i| &clean[i..]);
-        last.trim().chars().take(60).collect()
+        apps.iter()
+            .find(|(name, _)| title.contains(name))
+            .map(|&(name, module)| (name, module))
     }
 }
 
@@ -373,7 +397,7 @@ mod tests {
     }
 
     #[test]
-    fn app_name_drops_the_document_and_uses_the_owner_for_dialogs() {
+    fn app_identity_uses_fixed_names_only() {
         let mut w = WindowInfo {
             handle: 0,
             process_id: 1,
@@ -387,12 +411,17 @@ mod tests {
             minimized: false,
             elevated_above_us: None,
         };
-        assert_eq!(w.app_name(), "LibreOffice Calc");
+        assert_eq!(
+            (w.app_module(), w.app_label().as_str()),
+            ("calc", "LibreOffice Calc")
+        );
+        // A dialog: its owner says which app.
         w.title = "Sort".into();
         w.owner_title = "letter.odt - LibreOffice Writer".into();
-        assert_eq!(w.app_name(), "LibreOffice Writer");
-        w.owner_title = String::new();
-        w.title = "Calculator".into();
-        assert_eq!(w.app_name(), "Calculator");
+        assert_eq!(w.app_module(), "writer");
+        // Other programs: the program name, never the title.
+        w.process_name = "mspaint.exe".into();
+        w.title = "Holiday photo of Sara - Paint".into();
+        assert_eq!((w.app_module(), w.app_label().as_str()), ("", "mspaint"));
     }
 }

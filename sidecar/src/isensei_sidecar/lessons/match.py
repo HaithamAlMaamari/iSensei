@@ -263,10 +263,10 @@ def current_step(
       else the next step when no step's control is recognised at all (the app is in
       another language), else as below.
     - Otherwise: the latest step that proves progress (see :func:`proves`), walked back
-      to the first step of the same dialog, even one not on screen (a dialog shows its
-      steps at once; a step on another tab is still to do). A submenu item revealed by
-      the step before it ends the walk back.
-    - No proof, but a dialog or menu from the lesson is open: its first step.
+      over earlier steps of the same dialog that are on screen too (a radio button, then
+      a field). Tab steps and a submenu item's opener end the walk back.
+    - No proof, but a dialog or menu from the lesson is open (a group that holds none of
+      the steps shown at the start): its first step.
     - Else step 1.
 
     This is only a proposal. Unless exact matching is switched on, both models must
@@ -290,12 +290,13 @@ def current_step(
     proof = [i for i in range(n) if proves(steps[i], found.get(i))]
     if proof:
         at = max(proof)
-        while at > 0 and _same_group(steps[at], steps[at - 1]):
-            if _revealed_by(steps[at], steps[at - 1]):
-                break
+        while at - 1 in proof and _walks_back(steps[at], steps[at - 1]):
             at -= 1
         return at, found
-    groups = screen_groups(candidates)
+    # A group on screen is evidence only if no step that is always there (shown at the
+    # start) sits in it: the window itself, a side bar, a toolbar prove nothing.
+    always = {_group(s.target) for s in steps if s.target and s.target.shown_at_start is not False}
+    groups = screen_groups(candidates) - always
     for i, step in enumerate(steps):
         t = step.target
         if t is not None and t.shown_at_start is False and _group(t) and _group(t) in groups:
@@ -303,9 +304,24 @@ def current_step(
     return 0, found
 
 
-def _same_group(step: Step, before: Step) -> bool:
+# Tabs and page lists: a control on a tab only shows once its tab is open, so a later
+# step being on screen means the tab step is done.
+_NAVIGATION = frozenset({"TabItem", "ListItem"})
+
+
+def _walks_back(step: Step, before: Step) -> bool:
+    """A dialog shows several steps at once (a radio button, then a field): when both
+    are on screen, the earlier one comes first. Not across groups, not to a tab that
+    must already be open, and not out of a submenu the earlier step opened."""
     t, b = step.target, before.target
-    return bool(t and b and _group(t) and _group(t) == _group(b))
+    return bool(
+        t
+        and b
+        and _group(t)
+        and _group(t) == _group(b)
+        and b.control_type not in _NAVIGATION
+        and not _revealed_by(step, before)
+    )
 
 
 def _revealed_by(step: Step, before: Step) -> bool:

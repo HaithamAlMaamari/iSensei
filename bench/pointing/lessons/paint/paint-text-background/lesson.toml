@@ -1,0 +1,38 @@
+# iSensei lesson. Steps say what each control is, never where it was on screen.
+# Edit the wording freely; see docs/lessons.md for the format.
+format = 1
+id = "paint-text-background"
+recorded = "2026-12-16"
+ui_language = "en"
+
+[app]
+name = "Paint"
+process = "mspaint.exe"
+
+[title]
+en = "Give text a background colour"
+ar = "إضافة خلفية للنص"
+
+[questions]
+en = ["put a background behind my text", "fill the background of the text box"]
+ar = ["كيف أحط خلفية ورا النص", "تعبئة خلفية مربع النص"]
+
+[[steps]]
+action = "click"
+say.en = "Choose the Text tool."
+say.ar = "اختر أداة «النص»."
+[steps.target]
+name = "Text"
+control_type = "Button"
+containers = ["Tools"]
+shown_at_start = true
+
+[[steps]]
+action = "click"
+say.en = "Tick Background fill."
+say.ar = "فعّل «تعبئة الخلفية»."
+[steps.target]
+name = "Background fill"
+control_type = "CheckBox"
+containers = ["Text toolbar"]
+shown_at_start = false

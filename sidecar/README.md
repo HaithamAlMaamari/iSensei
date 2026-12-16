@@ -183,8 +183,9 @@ from delete/send/pay words in the question and target name, English and Arabic),
 `rounds` (each role's pick per round, for the test bench), `latency_ms`, `usage`.
 
 A recorded lesson for the app in front answers first (`docs/lessons.md`). Send the
-app's process name as `snapshot.window.process` and its name from the title as
-`snapshot.window.app` (`LibreOffice Calc`; Calc and Writer share one process). Both
+app's process name as `snapshot.window.process`, its name as `snapshot.window.app`
+(`LibreOffice Calc`, `mspaint`; told to the models) and, for a process that runs several
+apps, which one as `snapshot.window.module` (`calc`; lessons with a module need it). Both
 models must agree on the lesson and then on the step's control; with no checker set up
 there is no lesson answer. Its reasons: `lesson_` + any pointing reason when the models
 agreed, `lesson_not_on_screen` (the models found the step doesn't fit this screen),

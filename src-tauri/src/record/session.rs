@@ -271,17 +271,12 @@ impl Session {
             return Ok(());
         }
         let process = window.process_name.clone();
-        let mut name = crate::ask::flow::app_name(window);
-        if name.is_empty() {
-            name = process
-                .rsplit_once('.')
-                .map(|(stem, _)| stem.to_owned())
-                .unwrap_or_else(|| process.clone());
-        }
+        let name = window.app_label();
+        let module = window.app_module();
         let params = json!({
             "title": self.title,
             "language": self.language,
-            "app": {"name": name, "process": process},
+            "app": {"name": name, "module": module, "process": process},
             "candidates": snap.candidates,
         });
         sink.call("lessons.record.start", params)?;

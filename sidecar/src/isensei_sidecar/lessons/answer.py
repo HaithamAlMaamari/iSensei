@@ -1,6 +1,7 @@
 """Answering from a recorded lesson, before the models answer on their own.
 
-1. Only lessons for the app in front are considered (same process and app name).
+1. Only lessons for the app in front are considered (same process, and same module for
+   a process that runs several apps, such as LibreOffice).
 2. Both models must pick the same lesson from a short list (text only). With no
    checker configured there is no lesson answer, and a checker that fails means
    "not sure": iSensei never relies on one model.
@@ -62,7 +63,7 @@ class Lessons:
 
     library: Library = field(default_factory=Library)
     clock: Callable[[], float] = time.monotonic
-    # (lesson id, app name) -> (step pointed at, when)
+    # (lesson id, app module) -> (step pointed at, when)
     _progress: dict[tuple[str, str], tuple[int, float]] = field(default_factory=dict)
 
     def last_step(self, lesson_id: str, app: str = "") -> int | None:
@@ -78,7 +79,7 @@ class Lessons:
         snap = req.snapshot
         if snap.status not in READABLE:
             return None
-        lessons = self.library.for_app(snap.process, snap.app)
+        lessons = self.library.for_app(snap.process, snap.module)
         if not lessons:
             return None
         short = shortlist(req.question, lessons)
@@ -152,7 +153,7 @@ class Lessons:
     async def _step(
         self, brain: Asker, req: PointRequest, lesson: Lesson, language: Language, first: Round
     ) -> Decision:
-        app = req.snapshot.app
+        app = req.snapshot.module
         cands = tuple(c for c in req.snapshot.candidates if marks.visible(req.snapshot, c))
         idx, found = current_step(lesson, cands, self.last_step(lesson.id, app))
         step = lesson.steps[idx]

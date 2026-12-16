@@ -5,6 +5,7 @@ ui_language = "ar"
 
 [app]
 name = "LibreOffice Calc"
+module = "calc"
 process = "soffice.bin"
 
 [title]

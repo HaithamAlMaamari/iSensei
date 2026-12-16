@@ -7,6 +7,7 @@ ui_language = "en"
 
 [app]
 name = "LibreOffice Calc"
+module = "calc"
 process = "soffice.bin"
 
 [title]

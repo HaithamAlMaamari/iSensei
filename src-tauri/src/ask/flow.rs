@@ -322,11 +322,6 @@ fn status_reason(s: Status) -> String {
 }
 
 /// The `point.ask` request. The image goes over the sidecar's stdio pipe only.
-/// The app's name for lessons, with anything secret-looking removed.
-pub(crate) fn app_name(w: &WindowInfo) -> String {
-    crate::privacy::detect::scrub(&w.app_name()).0
-}
-
 pub fn request(q: &Question, snap: &Snapshot) -> Value {
     let text: String = q.text.trim().chars().take(MAX_QUESTION_CHARS).collect();
     let window = snap.window.as_ref();
@@ -339,9 +334,10 @@ pub fn request(q: &Question, snap: &Snapshot) -> Value {
             "rtl_layout": window.is_some_and(|w| w.rtl_layout),
             // Picks the app's recorded lessons. A program name, never a title.
             "process": window.map(|w| w.process_name.as_str()).unwrap_or_default(),
-            // Tells apart apps that share a process (Calc and Writer). The app's name
-            // from its title, without the document name.
-            "app": window.map(app_name).unwrap_or_default(),
+            // Tells apart apps that share a process (Calc and Writer). Fixed names only,
+            // never a document name or other title text.
+            "app": window.map(WindowInfo::app_label).unwrap_or_default(),
+            "module": window.map(WindowInfo::app_module).unwrap_or_default(),
         },
         "candidates": candidates,
         "controls": controls(snap, &wrect),

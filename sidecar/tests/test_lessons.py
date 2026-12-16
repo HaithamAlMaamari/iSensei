@@ -119,12 +119,12 @@ def menu_item(cid: int, name: str, container: str, lang: str = "en") -> dict[str
 
 
 def snap(
-    menu_open: bool = False, lang: str = "en", process: str = PROCESS, app: str = ""
+    menu_open: bool = False, lang: str = "en", process: str = PROCESS, module: str = ""
 ) -> dict[str, Any]:
     s = snapshot(lang)
     s["window"]["process"] = process
-    if app:
-        s["window"]["app"] = app
+    if module:
+        s["window"]["module"] = module
     if menu_open:
         name = "فرز تصاعدي" if lang == "ar" else "Sort Ascending"
         s["candidates"].append(menu_item(13, name, "ورقة" if lang == "ar" else "Sheet", lang))
@@ -482,11 +482,16 @@ def test_risky_step_is_flagged(tmp_path: Path) -> None:
 
 
 def test_lessons_from_another_app_on_the_same_process_are_skipped(tmp_path: Path) -> None:
-    write_lesson(tmp_path, SORT_LESSON)  # recorded in "Spreadsheet"
+    text = SORT_LESSON.replace('process = "scalc.exe"', 'module = "calc"\nprocess = "scalc.exe"')
+    write_lesson(tmp_path, text)
     lessons = Lessons(Library([tmp_path]))
-    d, brain = ask(lessons, {"picker": [], "checker": []}, snapshot=snap(app="Word Processor"))
-    assert d is None and brain.requests == []
-    assert Library([tmp_path]).for_app(PROCESS, "spreadsheet")
+    for module in ("writer", ""):
+        d, brain = ask(lessons, {"picker": [], "checker": []}, snapshot=snap(module=module))
+        assert d is None and brain.requests == []
+    assert Library([tmp_path]).for_app(PROCESS, "calc")
+    # Saved and read back with its module.
+    lesson = Library([tmp_path]).for_app(PROCESS, "calc")[0]
+    assert 'module = "calc"' in to_toml(lesson)
 
 
 def test_lesson_pick_names_the_app_in_front() -> None:
@@ -712,9 +717,9 @@ def test_current_step_in_a_dialog_is_the_first_step_on_it() -> None:
     # Steps 2 and 3 show at once, like a radio button and its dialog's next control.
     lesson = _with_third_step(["Sort"], ["Options", "Sort"])
     assert current_step(lesson, _dialog_screen(with_step2=True), None)[0] == 1
-    # Step 2's control is not shown (wrong tab): still step 2, not step 3.
-    at, found = current_step(lesson, _dialog_screen(with_step2=False), None)
-    assert at == 1 and found[1].found == "absent"
+    # Step 2's control is not shown: step 3 is proposed, and the models are told the
+    # step before it so they can refuse when it clearly has not been done.
+    assert current_step(lesson, _dialog_screen(with_step2=False), None)[0] == 2
 
 
 def test_a_generic_button_proves_nothing() -> None:

@@ -178,7 +178,7 @@ fn first_click_picks_the_app_and_is_not_a_step() {
     assert_eq!(method, "lessons.record.start");
     assert_eq!(
         params["app"],
-        json!({"name": "LibreOffice Calc", "process": "scalc.exe"})
+        json!({"name": "scalc", "module": "", "process": "scalc.exe"})
     );
     assert_eq!(params["title"], "Freeze the top row");
     assert_eq!(params["candidates"].as_array().unwrap().len(), 2);

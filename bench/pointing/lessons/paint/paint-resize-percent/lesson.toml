@@ -1,0 +1,58 @@
+# iSensei lesson. Steps say what each control is, never where it was on screen.
+# Edit the wording freely; see docs/lessons.md for the format.
+format = 1
+id = "paint-resize-percent"
+recorded = "2026-12-16"
+ui_language = "en"
+
+[app]
+name = "Paint"
+process = "mspaint.exe"
+
+[title]
+en = "Resize the picture by percentage"
+ar = "تغيير حجم الصورة بالنسبة المئوية"
+
+[questions]
+en = ["make the picture half the size", "resize the image by percent"]
+ar = ["كيف أصغر الصورة للنص", "تغيير حجم الصورة بالنسبة"]
+
+[[steps]]
+action = "click"
+say.en = "Click Resize and skew."
+say.ar = "اضغط «تغيير الحجم والانحراف»."
+[steps.target]
+name = "Resize and skew"
+control_type = "Button"
+containers = ["Image"]
+shown_at_start = true
+
+[[steps]]
+action = "click"
+say.en = "Choose Percentage."
+say.ar = "اختر «النسبة المئوية»."
+[steps.target]
+name = "Percentage"
+control_type = "RadioButton"
+containers = ["Resize and Skew"]
+shown_at_start = false
+
+[[steps]]
+action = "type"
+say.en = "Type the new size, for example 50."
+say.ar = "اكتب الحجم الجديد، مثلًا 50."
+[steps.target]
+name = "Horizontal"
+control_type = "Edit"
+containers = ["Resize and Skew"]
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Click OK."
+say.ar = "اضغط «موافق»."
+[steps.target]
+name = "OK"
+control_type = "Button"
+containers = ["Resize and Skew"]
+shown_at_start = false
