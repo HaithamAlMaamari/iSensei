@@ -112,13 +112,13 @@ describe("question box states", () => {
           ?.lines,
       ),
     ).toEqual(["answer.noCredit"]);
-    expect(settings({ kind: "error", reason: "no_key" })).toBe("keys");
-    expect(settings({ kind: "error", reason: "auth" })).toBe("keys");
+    expect(settings({ kind: "error", reason: "no_key" })).toBe("setup");
+    expect(settings({ kind: "error", reason: "auth" })).toBe("setup");
     expect(settings({ kind: "error", reason: "config" })).toBe("models");
     expect(settings({ kind: "error", reason: "timeout" })).toBeUndefined();
     expect(
       settings({ kind: "not_sure", reason: "disagree", keyMissing: true }),
-    ).toBe("keys");
+    ).toBe("setup");
     expect(settings({ kind: "not_sure", reason: "disagree" })).toBeUndefined();
   });
 

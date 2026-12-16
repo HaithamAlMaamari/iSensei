@@ -46,6 +46,15 @@ export function providerName(id: string): string {
   return PROVIDER_NAMES[id] ?? id;
 }
 
+/**
+ * A company name to put inside a sentence. Wrapped in Unicode isolates so a
+ * Latin name with brackets, such as "Google (Gemini)", keeps its order inside
+ * an Arabic sentence. The marks are invisible.
+ */
+export function providerInText(id: string): string {
+  return `\u2068${providerName(id)}\u2069`;
+}
+
 /** String key for a role's name. */
 export function roleKey(role: string): string | null {
   switch (role) {
@@ -146,9 +155,15 @@ const CHECK_ERRORS: Record<string, string> = {
   config: "settings.errConfig",
   local_only: "settings.errLocalOnly",
   bad_request: "settings.errBadRequest",
+  refused: "settings.errRefused",
+  bad_response: "settings.errBadResponse",
+  sidecar: "settings.errSidecar",
 };
 
-/** Wording for a failed test or save, from the sidecar's error code. */
+/**
+ * Wording for a failed test or save, from the sidecar's error code. Most say
+ * which company and what to do; pass `{ provider }` when translating.
+ */
 export function errorKey(code: string | undefined): string {
   return (code && CHECK_ERRORS[code]) || "settings.errFailed";
 }

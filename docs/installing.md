@@ -16,7 +16,16 @@ On a PC with **Smart App Control** turned on (Windows 11), unsigned apps are blo
 
 ## First start
 
-The main window opens with a short setup check:
+The main window opens with a short setup that walks you through the two API keys iSensei needs:
+
+1. **Anthropic (Claude)** for the Picker, which chooses the control to point at.
+2. **Google (Gemini)** for the Checker, which confirms it. iSensei points only when both agree.
+
+For each key, **Open the key page** takes you to the company's site. Create a key, paste it, and choose **Save and test**. iSensei saves the key to Windows Credential Manager (under "iSensei"; never a file or log) and sends a one-line test question, which costs a fraction of a cent. If the test fails, it says why and what to do: a mistyped or deleted key, no credit on the account, no internet, or a key from the wrong company pasted in the wrong box.
+
+You can choose **Set up later** or **Use local models instead**. Setup opens again at the next start until it is finished, and whenever a required key goes missing. **Run setup again** in the main window reopens it any time.
+
+Below setup, the main window has:
 
 - **Arabic text reading.** iSensei reads Arabic on screen with the Windows OCR language pack. If it is missing, the window says so and offers two ways to add it. Both need administrator rights, so iSensei never does it for you:
   - Settings > Time & language > Language & region > Add a language > Arabic (keep its optional features on), or
@@ -24,10 +33,10 @@ The main window opens with a short setup check:
 
   Then choose **Check again**, or restart iSensei.
 
-- **API keys.** Paste a key for each model you use and choose **Save**. Keys go to Windows Credential Manager (under "iSensei"); they are never written to a file or log. The defaults need an Anthropic key (Picker) and a Google Gemini key (Checker). The H Company key (Fallback) and OpenAI key are optional.
-- **Models.** Change which provider and model plays each role, and turn on **Local models only** if nothing may leave the computer. **Test** sends a one-line question to check the key, the credit and the model name; it costs a fraction of a cent.
+- **API keys.** Change or remove a key. A key is tested as soon as it is saved. The H Company key (Fallback) and OpenAI key are optional.
+- **Models.** Change which provider and model plays each role, and turn on **Local models only** if nothing may leave the computer. **Test** checks one role's key, credit and model name.
 
-Then press **Ctrl+Shift+Space** in any app and type your question. If a key is missing, rejected or out of credit, the answer says so and offers **Open Settings**.
+Then press **Ctrl+Shift+Space** in any app and type your question. If a key is missing or rejected, the answer says so and offers **Open setup**; if an account is out of credit or a model name is wrong, it offers **Open Settings**.
 
 Closing the main window keeps iSensei running in the background. Use **Quit iSensei** in the main window to stop it.
 

@@ -118,7 +118,14 @@ pub fn open_language_settings() -> Result<(), String> {
     platform::open_language_settings()
 }
 
-/// Show the main window at a part of the settings (`keys`, `models` or `ocr`).
+/// Open a provider's API key page in the browser. Only known providers.
+#[tauri::command]
+pub fn open_key_page(provider: String) -> Result<(), String> {
+    let url = super::key_page_url(&provider).ok_or("no key page for this provider")?;
+    platform::open_url(url)
+}
+
+/// Show the main window at a part of the settings (`setup`, `keys`, `models` or `ocr`).
 /// Called from the question box when a key is missing or a model refused.
 #[tauri::command]
 pub async fn open_settings(app: AppHandle, section: Option<String>) -> Result<(), String> {

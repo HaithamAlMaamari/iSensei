@@ -18,7 +18,7 @@ use serde::Serialize;
 
 /// The main window: language, setup checks and settings.
 pub const MAIN_LABEL: &str = "main";
-/// Sent to the main window to scroll to a part of the settings (`keys`, `models`, `ocr`).
+/// Sent to the main window to open setup (`setup`) or scroll to a part of the settings (`keys`, `models`, `ocr`).
 pub const OPEN_SETTINGS_EVENT: &str = "isensei://open-settings";
 
 /// What the first-run check found. Plain data for the main window.
@@ -52,6 +52,17 @@ pub fn system_check_from(platform: &'static str, ocr_languages: Vec<String>) -> 
     }
 }
 
+/// Where each provider hands out API keys. First-run setup opens these in the
+/// user's browser; the window names a provider, never a link.
+pub fn key_page_url(provider: &str) -> Option<&'static str> {
+    match provider {
+        "anthropic" => Some("https://platform.claude.com/keys/api-keys"),
+        "gemini" => Some("https://aistudio.google.com/apikey"),
+        "openai" => Some("https://platform.openai.com/api-keys"),
+        _ => None,
+    }
+}
+
 /// The question we send to check that a role's model answers (key, credit, model name).
 /// Tiny on purpose: it costs a fraction of a cent.
 pub fn check_request() -> serde_json::Value {
@@ -80,6 +91,15 @@ mod tests {
         assert!(c.arabic_ocr, "bare 'ar' counts, case-insensitive");
         let c = system_check_from("windows", vec!["arn-CL".into()]);
         assert!(!c.arabic_ocr);
+    }
+
+    #[test]
+    fn key_pages_are_https_and_known_only() {
+        for p in ["anthropic", "gemini", "openai"] {
+            assert!(key_page_url(p).unwrap().starts_with("https://"));
+        }
+        assert!(key_page_url("https://example.com").is_none());
+        assert!(key_page_url("hcompany").is_none());
     }
 
     #[test]

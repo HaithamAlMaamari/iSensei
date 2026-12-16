@@ -62,7 +62,8 @@ export interface View {
   settings?: SettingsSection;
 }
 
-export type SettingsSection = "keys" | "models";
+/** `setup` opens the first-run walk-through in the main window. */
+export type SettingsSection = "setup" | "keys" | "models";
 
 export function phaseKey(p: Phase): string {
   switch (p) {
@@ -91,8 +92,8 @@ const ERROR_KEYS: Record<string, string> = {
 
 /** Errors the settings screen can fix, and where. */
 const SETTINGS_FOR: Record<string, SettingsSection> = {
-  no_key: "keys",
-  auth: "keys",
+  no_key: "setup",
+  auth: "setup",
   no_credit: "keys",
   config: "models",
   local_only: "models",
@@ -133,7 +134,7 @@ export function describeOutcome(o: Outcome, uiLang: "ar" | "en"): View | null {
         ? { text: o.explanation, lang: o.language }
         : { key: "answer.notFound" };
       const settings: SettingsSection | undefined = o.keyMissing
-        ? "keys"
+        ? "setup"
         : undefined;
       return { tone: "info", lines: [words, ...notes(o)], settings };
     }
@@ -151,7 +152,7 @@ export function describeOutcome(o: Outcome, uiLang: "ar" | "en"): View | null {
       return {
         tone: "warn",
         lines,
-        settings: o.keyMissing ? "keys" : undefined,
+        settings: o.keyMissing ? "setup" : undefined,
       };
     }
     case "cannot_see":
@@ -187,6 +188,8 @@ export const ALL_KEYS: string[] = [
   "answer.unreadable",
   "answer.moved",
   "answer.failed",
+  "answer.openSettings",
+  "answer.openSetup",
   ...Object.values(ERROR_KEYS),
   ...Object.values(CANNOT_SEE_KEYS),
   ...Object.values(CHANGED_KEYS),
