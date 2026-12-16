@@ -8,7 +8,7 @@ use tauri::{AppHandle, Emitter, Manager};
 use super::flow::{self, Brain, Eyes, Kind, Outcome, Phase, Question};
 use super::{AskState, PROGRESS_EVENT, ProgressEvent, READ_TIMEOUT, other_app_in_front};
 use crate::overlay::{self, PointNote, geometry::Point, windows::QUESTION_LABEL};
-use crate::see::platform::{SeeError, Target};
+use crate::see::platform::{SeeError, Target, WindowReader, backend};
 use crate::see::types::Snapshot;
 use crate::see::{ReadOptions, read_window_blocking};
 use crate::sidecar::{ASK_TIMEOUT, SidecarError, SidecarState};
@@ -103,8 +103,44 @@ pub async fn ask_question(app: AppHandle, text: String) -> Result<Outcome, Strin
             disabled: outcome.target.as_ref().is_some_and(|t| !t.enabled),
         };
         overlay::point_at_with_note(&app, Point::new(p.x, p.y), note).map_err(|e| e.to_string())?;
+        if let Target::Handle(window) = target {
+            watch_pointed_window(app.clone(), window);
+        }
     }
     Ok(outcome)
+}
+
+/// How often, and for how long, the pointed-at window is watched. Matches the
+/// overlay's own 60 s before it hides a landed answer.
+const WATCH_EVERY: Duration = Duration::from_millis(500);
+const WATCH_FOR: Duration = Duration::from_secs(65);
+
+/// Hide the pointer as soon as the window it points into is minimised or closed,
+/// instead of leaving it over whatever is underneath. Stops when the pointer
+/// moves on (a new flight) or is hidden.
+fn watch_pointed_window(app: AppHandle, window: u64) {
+    let Some(flight) = overlay::current_flight(&app) else {
+        return;
+    };
+    std::thread::spawn(move || {
+        let reader = backend();
+        let started = std::time::Instant::now();
+        while started.elapsed() < WATCH_FOR {
+            std::thread::sleep(WATCH_EVERY);
+            if overlay::current_flight(&app) != Some(flight) {
+                return;
+            }
+            let gone = match reader.find_window(Target::Handle(window)) {
+                Ok(Some(w)) => w.minimized,
+                Ok(None) | Err(SeeError::WindowGone) => true,
+                Err(_) => false, // can't tell: leave it to the overlay's own timer
+            };
+            if gone {
+                overlay::hide_pointer(&app).ok();
+                return;
+            }
+        }
+    });
 }
 
 /// Esc while working, or the box closed: drop whatever answer comes back.

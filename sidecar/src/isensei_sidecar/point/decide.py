@@ -13,8 +13,10 @@ Accuracy first (a wrong point is far worse than "not sure"):
    with high confidence: point. If each keeps its own box but both say the other's
    box also works (same action), point at that box under the same condition.
    Otherwise say "not sure" and name the boxes, without pointing.
-5. No checker (not configured, or it failed): the picker alone must be highly
-   confident, and pick the same box again on the zoomed view.
+5. The checker failed (no key, no credit, network): never point on the picker
+   alone. Say "not sure" so the person can fix the checker. Only with no checker
+   configured at all (the person chose one model) may the picker point alone, and
+   then it must be highly confident and pick the same box again on a zoomed view.
 6. No usable boxes, or a control the boxes missed: the grounder gives a raw point.
    It counts only if it lands on a real control, and the picker and checker then
    both confirm that control on a zoomed view with only it marked.
@@ -186,6 +188,12 @@ class _Run:
             # both models settling on one usually means neither found the real
             # control. Only point at one when the picker was sure of it.
             return self.not_sure("container_unsure")
+        if self.crosses_another_field(c):
+            # Some apps report a text box where another one is drawn (LibreOffice's
+            # Arabic Page dialog puts the margin boxes on top of Page layout). Two
+            # fields never overlap on screen, so the pointer could land on the
+            # wrong one: say so rather than point.
+            return self.not_sure("unclear_position")
         target = Target(c.id, c.name, c.control_type, c.rect, c.enabled)
         return self.decision(
             "point",
@@ -195,6 +203,22 @@ class _Run:
             risk=self.risk(picks, c.name),
             less_sure=less_sure,
         )
+
+    def crosses_another_field(self, c: Candidate) -> bool:
+        """True if `c` is a field whose box partly covers another field's box."""
+        if c.control_type not in FIELD_TYPES:
+            return False
+        for d in self.by_id.values():
+            if d.id == c.id or d.control_type not in FIELD_TYPES or not d.actionable:
+                continue
+            if self.same_control(c.id, d.id):
+                continue
+            small = min(c.rect.area, d.rect.area)
+            shared = c.rect.intersection(d.rect).area
+            nested = max(c.rect.fraction_inside(d.rect), d.rect.fraction_inside(c.rect))
+            if small and shared / small >= 0.2 and nested < 0.9:
+                return True
+        return False
 
     def alternatives(self, boxes: Sequence[int | None]) -> tuple[dict[str, Any], ...]:
         seen: list[int] = []
@@ -230,8 +254,15 @@ class _Run:
         if not p.ok:
             # Never fall back to the checker alone: it is the weaker model by design.
             return self.decision("error", f"picker_{p.error}")
-        if c is None or not c.ok:
-            return await self.single(p, cands, checked=c is None)
+        if c is not None and not c.ok:
+            # Two models must agree before it points. Not pointing is always safe.
+            if p.box is None and not p.unmarked_visible:
+                return self.decision(
+                    "none", "checker_failed_none", explanation=self.explanation([p], None)
+                )
+            return self.not_sure("checker_failed")
+        if c is None:
+            return await self.single(p, cands)
 
         if p.box is not None and c.box is not None and self.same_control(p.box, c.box):
             reason = "agreed" if p.box == c.box else "agreed_same_control"
@@ -297,9 +328,9 @@ class _Run:
         small, big = sorted((ca, cb), key=lambda c: c.rect.area)
         return small.rect.fraction_inside(big.rect) >= 0.9
 
-    async def single(self, p: Pick, cands: tuple[Candidate, ...], checked: bool) -> Decision:
-        """Only the picker answered: stricter rule."""
-        why = "single" if checked else "checker_failed"
+    async def single(self, p: Pick, cands: tuple[Candidate, ...]) -> Decision:
+        """No checker configured (the person chose one model): stricter rule."""
+        why = "single"
         if p.box is None:
             if p.unmarked_visible:
                 return await self.ground("unmarked")
@@ -389,6 +420,10 @@ class _Run:
                 if best is None or r.area < best.rect.area:
                     best = Candidate(id=0, control_type=ctl.control_type, name=ctl.name, rect=r)
         return best
+
+
+# Controls a person types into or picks a value in. On screen they never overlap.
+FIELD_TYPES = frozenset({"Edit", "Spinner", "ComboBox"})
 
 
 def _norm(name: str) -> str:

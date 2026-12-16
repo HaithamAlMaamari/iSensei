@@ -531,7 +531,6 @@
     "question": "How do I make text bold?",
     "replies": {
       "picker": [
-        "{\"box\": 2, \"answer\": \"Click Bold.\", \"risk\": [], \"confidence\": \"high\", \"unmarked_visible\": false}",
         "{\"box\": 2, \"answer\": \"Click Bold.\", \"risk\": [], \"confidence\": \"high\", \"unmarked_visible\": false}"
       ],
       "checker": [
@@ -539,27 +538,22 @@
       ]
     },
     "decision": {
-      "action": "point",
+      "action": "not_sure",
       "language": "en",
-      "reason": "checker_failed_confirmed",
-      "target": {
-        "id": 2,
-        "name": "Bold",
-        "control_type": "Button",
-        "rect": {
-          "left": 124,
-          "top": 104,
-          "right": 140,
-          "bottom": 120
-        },
-        "enabled": true
-      },
-      "explanation": "Click Bold.",
+      "reason": "checker_failed",
+      "target": null,
+      "explanation": "",
       "risk": {
         "risky": false,
         "kinds": []
       },
-      "alternatives": [],
+      "alternatives": [
+        {
+          "id": 2,
+          "name": "Bold",
+          "control_type": "Button"
+        }
+      ],
       "less_sure": false,
       "best_guess": true,
       "rounds": [
@@ -598,38 +592,17 @@
             }
           ],
           "candidates_shown": 3
-        },
-        {
-          "kind": "zoom",
-          "picks": [
-            {
-              "role": "picker",
-              "model": "replay-picker",
-              "box": 2,
-              "confidence": "high",
-              "risk": [],
-              "unmarked_visible": false,
-              "also_ok": [],
-              "error": null,
-              "latency_ms": 100,
-              "usage": {
-                "input_tokens": 1000,
-                "output_tokens": 50
-              }
-            }
-          ],
-          "candidates_shown": 3
         }
       ],
-      "latency_ms": 200,
+      "latency_ms": 100,
       "usage": {
-        "input_tokens": 2000,
-        "output_tokens": 100
+        "input_tokens": 1000,
+        "output_tokens": 50
       }
     },
     "expect": {
-      "kind": "point",
-      "reason": "checker_failed_confirmed"
+      "kind": "not_sure",
+      "reason": "checker_failed"
     }
   }
 ]

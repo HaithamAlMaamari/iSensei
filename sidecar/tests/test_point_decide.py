@@ -233,15 +233,24 @@ def test_picker_failure_is_an_error_never_the_checker_alone() -> None:
     assert d.action == "error" and d.reason == "picker_timeout" and d.target is None
 
 
-def test_checker_failure_falls_back_to_the_strict_single_rule() -> None:
-    d, brain = run({"picker": [reply(7), reply(7)], "checker": ["!no_key"]})
-    assert d.action == "point" and d.reason == "checker_failed_confirmed"
-    assert brain.requests[1][0] == ("picker",)
+def test_checker_failure_never_points_on_the_picker_alone() -> None:
+    # Two models must agree before it points: a checker with no key, no credit or
+    # no network means "not sure", even when the picker is sure.
+    for err in ("no_key", "no_credit", "timeout", "unreachable"):
+        d, brain = run({"picker": [reply(7), reply(7)], "checker": [f"!{err}"]})
+        assert d.action == "not_sure" and d.reason == "checker_failed", err
+        assert d.target is None
+        assert len(brain.requests) == 1
+
+
+def test_checker_failure_with_picker_none_is_none() -> None:
+    d, _ = run({"picker": [reply(None)], "checker": ["!no_credit"]})
+    assert d.action == "none" and d.reason == "checker_failed_none"
 
 
 def test_single_rule_refuses_without_high_confidence() -> None:
-    d, brain = run({"picker": [reply(7, confidence="medium")], "checker": ["!timeout"]})
-    assert d.action == "not_sure" and d.reason == "checker_failed_low_confidence"
+    d, brain = run({"picker": [reply(7, confidence="medium")]}, settings={"checker": None})
+    assert d.action == "not_sure" and d.reason == "single_low_confidence"
     assert len(brain.requests) == 1
 
 
@@ -471,3 +480,25 @@ def test_a_low_confidence_picker_never_agrees() -> None:
 
     d, _ = run({"picker": [reply(7, confidence="low")], "checker": [reply(7)]})
     assert d.action == "not_sure" and d.reason == "picker_unsure"
+
+
+def _shift(snap: dict[str, Any], box: int, dx: int) -> dict[str, Any]:
+    for c in snap["candidates"]:
+        if c["id"] == box:
+            c["rect"]["left"] += dx
+            c["rect"]["right"] += dx
+    return snap
+
+
+def test_a_field_reported_on_top_of_another_field_is_not_pointed_at() -> None:
+    # LibreOffice's Arabic Page dialog reports the margin boxes on top of the
+    # Page layout box. The pointer would land on the wrong field.
+    snap = _shift(snapshot("ar"), 6, -30)  # Font Size now half over Font Name
+    d, _ = run({"picker": [reply(6)], "checker": [reply(6)]}, snap=snap)
+    assert d.action == "not_sure" and d.reason == "unclear_position" and d.target is None
+
+    # Fields that sit apart, and other controls, still get pointed at.
+    d, _ = run({"picker": [reply(6)], "checker": [reply(6)]})
+    assert d.action == "point" and d.target is not None and d.target.id == 6
+    d, _ = run({"picker": [reply(7)], "checker": [reply(7)]}, snap=_shift(snapshot(), 7, -10))
+    assert d.action == "point"

@@ -146,8 +146,11 @@ first: a wrong point is far worse than "not sure".
    box first proposed with `high` confidence (the picker's medium-confidence picks
    were wrong about half the time on the first PC run, and in the re-run both
    models twice talked each other into one). Otherwise "not sure", naming the boxes.
-4. No checker (not set, or it failed): the picker alone must say `high`
-   confidence and pick the same box again on the zoomed view.
+4. The checker failed (no key, no credit, network): never point on the picker
+   alone; `not_sure` with reason `checker_failed` (or `none` /
+   `checker_failed_none` when the picker found nothing). Only with no checker
+   set at all may the picker point alone: it must say `high` confidence and pick
+   the same box again on the zoomed view.
 5. No usable boxes, or a model saw the control without a box: the grounder gives a
    raw point. It counts only if it lands on a real control (a box, or a
    `controls` entry from UI Automation or OCR smaller than a quarter of the
@@ -172,9 +175,11 @@ from delete/send/pay words in the question and target name, English and Arabic),
 pick per round, for the test bench), `latency_ms`, `usage`.
 
 `reason` codes for the UI's wording: `agreed`, `agreed_same_control`, `agreed_after_runoff`, `both_none`,
-`disagree`, `single_confirmed` / `checker_failed_confirmed`, `single_none` /
+`disagree`, `checker_failed`, `single_confirmed`, `single_none` /
 `checker_failed_none`, `..._low_confidence`, `..._not_confirmed`, `..._no_zoom`,
-`no_candidates`, `unmarked` / `no_candidates` + `_ground_confirmed`,
+`no_candidates`, `picker_unsure`, `container_unsure`, `unclear_position` (the target is a field
+reported on top of another field, so the pointer could land on the wrong one),
+`unmarked` / `no_candidates` + `_ground_confirmed`,
 `_ground_none`, `_ground_off_target`, `_ground_not_confirmed`,
 `window_<status>` (`cannot_see`), `no_picker`, `picker_<error code>`.
 

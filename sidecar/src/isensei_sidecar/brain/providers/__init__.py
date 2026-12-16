@@ -64,14 +64,37 @@ def _is_billing(status: int | None, detail: str, body: Any) -> bool:
         return True
     if status not in (400, 403, 429):
         return False
-    try:
-        body_text = json.dumps(body, ensure_ascii=False) if body is not None else ""
-    except (TypeError, ValueError):
-        body_text = str(body)
-    text = f"{detail} {body_text}".lower()
+    text = f"{detail} {_body_text(body)}".lower()
     if any(marker in text for marker in _BILLING_MARKERS):
         return True
     return status != 429 and any(marker in text for marker in _WEAK_BILLING_MARKERS)
+
+
+# Words providers use for a wrong key when they answer 400 instead of 401/403.
+#   Gemini: 400 INVALID_ARGUMENT "API key not valid. Please pass a valid API key."
+#           with reason API_KEY_INVALID in the details.
+_BAD_KEY_MARKERS = (
+    "api_key_invalid",
+    "api key not valid",
+    "api key not found",
+    "invalid api key",
+    "invalid_api_key",
+    "incorrect api key",
+)
+
+
+def _body_text(body: Any) -> str:
+    try:
+        return json.dumps(body, ensure_ascii=False) if body is not None else ""
+    except (TypeError, ValueError):
+        return str(body)
+
+
+def _is_bad_key(status: int | None, detail: str, body: Any) -> bool:
+    if status != 400:
+        return False
+    text = f"{detail} {_body_text(body)}".lower()
+    return any(marker in text for marker in _BAD_KEY_MARKERS)
 
 
 def error_from_status(status: int | None, detail: str, body: Any = None) -> AdapterError:
@@ -84,7 +107,7 @@ def error_from_status(status: int | None, detail: str, body: Any = None) -> Adap
         detail = redact(detail)[:_MAX_ERROR_CHARS]
         return AdapterError("no_credit", f"the provider account has no credit ({status}): {detail}")
     detail = redact(detail)[:_MAX_ERROR_CHARS]
-    if status in (401, 403):
+    if status in (401, 403) or _is_bad_key(status, detail, body):
         return AdapterError("auth", f"the provider rejected the key ({status}): {detail}")
     if status == 429:
         return AdapterError("rate_limit", f"rate limited: {detail}")

@@ -55,6 +55,10 @@ class Brain:
         self._transport = transport
         self._clock = clock
 
+    def with_keys(self, keys: KeyStore) -> Brain:
+        """The same brain reading another key store, e.g. to try a key before saving it."""
+        return Brain(self.config, keys, self._transport, self._clock)
+
     def _http_client(self) -> httpx2.AsyncClient | None:
         if self._transport is None:
             return None  # each SDK's own default client

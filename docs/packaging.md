@@ -17,7 +17,7 @@ The sidecar is one-folder, not one-file: it starts faster, never unpacks itself 
 
 `bundle.externalBin` and `bundle.resources` live in `src-tauri/tauri.installer.conf.json`, merged in only for installer builds. Dev builds and CI's other jobs need no packaged sidecar; in a debug build the app runs the sidecar with `uv` from `sidecar/` instead (`src-tauri/src/sidecar/process.rs`).
 
-`src-tauri/windows/installer-hooks.nsh` stops a running sidecar before install and uninstall, deletes `sidecar-runtime\` before copying the new one so a reinstall or upgrade never mixes old and new files, and removes `%APPDATA%\iSensei` (the models file) when the user asks to delete app data. API keys stay in Credential Manager.
+`src-tauri/windows/installer-hooks.nsh` stops a running sidecar before install and uninstall, deletes `sidecar-runtime\` before copying the new one so a reinstall or upgrade never mixes old and new files, and, when the user asks to delete app data, removes `%APPDATA%\iSensei` (the models file) and the API keys in Credential Manager (targets `iSensei` and `<name>@iSensei`, as the keyring library writes them). A plain uninstall keeps both.
 
 ## Build
 

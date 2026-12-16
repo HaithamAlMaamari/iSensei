@@ -66,7 +66,9 @@ export const en = {
     failed: "Something went wrong. Ask again.",
     oneModel: "Checked by one model only.",
     keyMissingNote:
-      "One model has no API key, so only one model checked this. Add the key in setup.",
+      "One model has no API key, so the answer couldn't be double-checked. Add the key in setup.",
+    checkerDown:
+      "The second model couldn't check this (key, credit or connection), so I won't point. Check it in setup.",
     lessSure: "Less sure: I found it from the picture only.",
     disabled: "This control is greyed out right now.",
     noCredit:
@@ -84,7 +86,7 @@ export const en = {
   },
   setup: {
     title: "Before you start",
-    hotkey: "To ask about any app, press these keys together:",
+    hotkey: "To ask about any app, press this keyboard shortcut:",
     ocrOk: "Arabic text reading is installed.",
     ocrMissing:
       "Arabic text reading isn't installed yet, so iSensei can't read Arabic on screen. Installing it needs administrator rights.",
@@ -116,7 +118,7 @@ export const en = {
     usedBy: "Used by: {{roles}}",
     notUsed: "Not used by any model right now",
     keySaved: "Key saved.",
-    keySavedTesting: "Key saved. Testing it…",
+    keyTesting: "Testing the key…",
     keySavedWorks: "Key saved, and {{provider}} accepted it.",
     keyRemoved: "Key removed.",
     modelsTitle: "Models",
@@ -208,11 +210,16 @@ export const en = {
     skip: "Skip for now",
     doneTitle: "You're ready",
     doneTitleNot: "Almost ready",
-    doneReady: "Both models are set up and tested.",
+    doneReady: "Both models are set up and answered a test just now.",
+    doneChecking: "Testing your keys…",
+    doneFix:
+      "iSensei won't point until both models answer. Go back to fix the key, or fix it later under API keys.",
+    keptOld:
+      "{{provider}} didn't accept this key, so your saved key was kept. Copy the key again from your {{provider}} account.",
     doneMissing:
       "Still missing: {{providers}}. iSensei needs these keys before it can point. You can add them any time under API keys below.",
     doneHow:
-      "Click the app you want help with, press these keys together, and type your question:",
+      "Click the app you want help with, press this keyboard shortcut, and type your question:",
     doneOcr:
       "Arabic text reading isn't installed yet. See Before you start below to add it.",
     finish: "Finish",

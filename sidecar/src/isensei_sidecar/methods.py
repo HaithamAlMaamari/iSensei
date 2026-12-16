@@ -26,7 +26,7 @@ from isensei_sidecar.brain import AdapterError, Brain, ModelsConfig, load_config
 from isensei_sidecar.brain.config import config_path_for_saving, with_changes
 from isensei_sidecar.brain.save import save_config
 from isensei_sidecar.brain.types import parse_request
-from isensei_sidecar.keys import KeyStore, KeyStoreError
+from isensei_sidecar.keys import KeyStore, KeyStoreError, TrialStore
 from isensei_sidecar.point import PointRequest, RequestError, decide
 from isensei_sidecar.rpc import APP_ERROR, INVALID_PARAMS, Handler, RpcError
 
@@ -116,6 +116,26 @@ def build_methods(
             raise RpcError(INVALID_PARAMS, str(exc)) from None
         return {}
 
+    async def keys_test(params: dict[str, Any]) -> dict[str, Any]:
+        # Try a pasted key on the roles that use it, without saving it, so a bad
+        # paste never replaces a good saved key. Same reply shape as models.ask.
+        value = params.get("value")
+        roles = params.get("roles")
+        if not isinstance(value, str):
+            raise RpcError(INVALID_PARAMS, "'value' must be a string")
+        if not isinstance(roles, list) or not all(isinstance(r, str) for r in roles):
+            raise RpcError(INVALID_PARAMS, "'roles' must be a list of role names")
+        try:
+            trial = TrialStore(keys, _name(params), value)
+        except KeyStoreError as exc:
+            raise RpcError(INVALID_PARAMS, str(exc)) from None
+        try:
+            request = parse_request(params.get("request"))
+            outcomes = await brain.with_keys(trial).ask_roles(roles, request)
+        except AdapterError as exc:
+            raise _app_error(exc) from None
+        return {"results": {o.role: o.to_json() for o in outcomes}}
+
     async def keys_delete(params: dict[str, Any]) -> dict[str, Any]:
         try:
             keys.delete(_name(params))
@@ -132,5 +152,6 @@ def build_methods(
         "point.ask": point_ask,
         "keys.status": keys_status,
         "keys.set": keys_set,
+        "keys.test": keys_test,
         "keys.delete": keys_delete,
     }
