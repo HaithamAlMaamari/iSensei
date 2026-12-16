@@ -76,3 +76,9 @@ id = "paint.text.en.012"
 q = "Check the spelling"
 none = true
 kind = "none"
+
+[[items]]
+id = "paint.text.en.013"
+q = "Set the text size to 24"
+targets = ["tx_size"]
+kind = "task"

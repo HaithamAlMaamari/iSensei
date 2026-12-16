@@ -530,3 +530,53 @@ en = ["Cancel"]
 ar = ["ألغِ", "إلغاء", "الغاء"]
 in_en = ["Paragraph"]
 in_ar = ["فقرة", "الفقرة"]
+
+# Added 2026-12-16 for the fresh confirmation questions.
+
+[targets.w_new]
+where = "Standard toolbar"
+types = ["Button", "SplitButton"]
+en = ["New Document", "New"]
+ar = ["New Document", "جديد", "مستند جديد"]
+
+[targets.w_paste]
+where = "Standard toolbar"
+types = ["Button", "SplitButton"]
+en = ["Paste"]
+ar = ["ألصق", "لصق"]
+
+[targets.w_symbol]
+where = "Standard toolbar"
+types = ["Button", "SplitButton"]
+en = ["Symbol", "Insert Special Character", "Special Character*"]
+ar = ["Symbol", "رمز", "حرف خاص*"]
+
+[targets.w_chart]
+where = "Standard toolbar"
+types = ["Button", "SplitButton"]
+en = ["Chart", "Insert Chart"]
+ar = ["رسم بياني", "مخطط"]
+
+[targets.w_subscript]
+where = "Formatting toolbar"
+types = ["Button", "SplitButton", "CheckBox"]
+en = ["Subscript"]
+ar = ["منخفض"]
+
+[targets.w_navigator]
+where = "Sidebar tab bar"
+types = ["Button", "TabItem", "RadioButton", "CheckBox"]
+en = ["Navigator"]
+ar = ["الملاح", "المتصفح"]
+
+[targets.w_endnote]
+where = "Standard toolbar"
+types = ["Button", "SplitButton"]
+en = ["Endnote", "Insert Endnote"]
+ar = ["حاشية ختامية"]
+
+[targets.w_rtl]
+where = "Formatting toolbar"
+types = ["Button", "CheckBox"]
+en = ["Right-To-Left", "Right-to-Left"]
+ar = ["من اليمين إلى اليسار"]

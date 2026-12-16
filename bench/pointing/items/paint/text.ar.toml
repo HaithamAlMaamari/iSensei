@@ -77,3 +77,9 @@ id = "paint.text.ar.012"
 q = "دقّق الإملاء"
 none = true
 kind = "none"
+
+[[items]]
+id = "paint.text.ar.013"
+q = "خلّ حجم الكتابة 24"
+targets = ["tx_size"]
+kind = "task"

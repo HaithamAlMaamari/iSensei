@@ -40,3 +40,9 @@ id = "calculator.date.en.006"
 q = "Set a reminder for this date"
 none = true
 kind = "none"
+
+[[items]]
+id = "calculator.date.en.007"
+q = "Subtract 10 days from a date"
+targets = ["date_mode"]
+kind = "first_step"

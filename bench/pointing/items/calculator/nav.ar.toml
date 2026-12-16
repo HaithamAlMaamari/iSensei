@@ -83,3 +83,27 @@ id = "calculator.nav.ar.013"
 q = "تابع مصاريفي الشهرية"
 none = true
 kind = "none"
+
+[[items]]
+id = "calculator.nav.ar.014"
+q = "حوّل من بار إلى PSI"
+targets = ["nav_pressure"]
+kind = "task"
+
+[[items]]
+id = "calculator.nav.ar.015"
+q = "حوّل من سعرات حرارية إلى جول"
+targets = ["nav_energy"]
+kind = "task"
+
+[[items]]
+id = "calculator.nav.ar.016"
+q = "حوّل من درجات إلى راديان"
+targets = ["nav_angle"]
+kind = "task"
+
+[[items]]
+id = "calculator.nav.ar.017"
+q = "حوّل من واط إلى حصان"
+targets = ["nav_power"]
+kind = "task"

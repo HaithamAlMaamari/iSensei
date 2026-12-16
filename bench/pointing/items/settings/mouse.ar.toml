@@ -89,3 +89,9 @@ id = "settings.mouse.ar.014"
 q = "اشحن بطارية الماوس"
 none = true
 kind = "none"
+
+[[items]]
+id = "settings.mouse.ar.015"
+q = "لا تخلّ المؤشر يعلق على الحافة بين شاشتيني"
+targets = ["ms_multi_display"]
+kind = "task"

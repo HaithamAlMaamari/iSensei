@@ -82,3 +82,15 @@ id = "settings.language.en.013"
 q = "Teach me Arabic grammar"
 none = true
 kind = "none"
+
+[[items]]
+id = "settings.language.en.014"
+q = "Give new user accounts my language settings"
+targets = ["lang_copy_newuser"]
+kind = "task"
+
+[[items]]
+id = "settings.language.en.015"
+q = "Set my region to the UAE"
+targets = ["lang_country"]
+kind = "task"

@@ -82,3 +82,27 @@ id = "calculator.nav.en.013"
 q = "Track my monthly spending"
 none = true
 kind = "none"
+
+[[items]]
+id = "calculator.nav.en.014"
+q = "Convert bar to PSI"
+targets = ["nav_pressure"]
+kind = "task"
+
+[[items]]
+id = "calculator.nav.en.015"
+q = "Convert calories to joules"
+targets = ["nav_energy"]
+kind = "task"
+
+[[items]]
+id = "calculator.nav.en.016"
+q = "Convert degrees to radians"
+targets = ["nav_angle"]
+kind = "task"
+
+[[items]]
+id = "calculator.nav.en.017"
+q = "Convert watts to horsepower"
+targets = ["nav_power"]
+kind = "task"

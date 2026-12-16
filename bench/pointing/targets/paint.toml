@@ -371,3 +371,47 @@ where = "Title bar"
 types = ["Button"]
 en = ["Save"]
 ar = ["حفظ"]
+
+# Added 2026-12-16 for the fresh confirmation questions.
+
+[targets.shape_heart]
+where = "Shapes gallery"
+types = ["ListItem", "Button"]
+en = ["Heart"]
+ar = ["قلب"]
+
+[targets.shape_star]
+where = "Shapes gallery"
+types = ["ListItem", "Button"]
+en = ["Four-point star", "Five-point star", "Six-point star"]
+ar = ["نجمة*"]
+
+[targets.shape_callout]
+where = "Shapes gallery"
+types = ["ListItem", "Button"]
+en = ["Rounded rectangular callout", "Oval callout", "Cloud callout"]
+ar = ["وسيلة شرح*"]
+
+[targets.fit_window]
+where = "Status bar"
+types = ["Button"]
+en = ["Fit to window"]
+ar = ["احتواء في النافذة"]
+
+[targets.zoom_out]
+where = "Status bar"
+types = ["Button", "Slider", "ComboBox"]
+en = ["Zoom out", "Zoom"]
+ar = ["تصغير", "تكبير/تصغير"]
+
+[targets.color2]
+where = "Colours"
+types = ["RadioButton"]
+en = ["Colour 2*", "Color 2*"]
+ar = ["اللون 2*"]
+
+[targets.opacity]
+where = "Brush settings"
+types = ["Slider"]
+en = ["Opacity"]
+ar = ["العتامة"]

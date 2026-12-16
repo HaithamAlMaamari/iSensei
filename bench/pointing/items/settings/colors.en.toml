@@ -82,3 +82,9 @@ id = "settings.colors.en.013"
 q = "Make my photos black and white"
 none = true
 kind = "none"
+
+[[items]]
+id = "settings.colors.en.014"
+q = "Stop colouring the Start menu and taskbar"
+targets = ["col_taskbar"]
+kind = "task"

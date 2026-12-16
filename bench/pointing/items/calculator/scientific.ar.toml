@@ -125,3 +125,21 @@ id = "calculator.scientific.ar.020"
 q = "حوّل الرقم لأرقام رومانية"
 none = true
 kind = "none"
+
+[[items]]
+id = "calculator.scientific.ar.021"
+q = "سكّر القوس"
+targets = ["close_paren"]
+kind = "task"
+
+[[items]]
+id = "calculator.scientific.ar.022"
+q = "أبي مكعب هذا الرقم"
+targets = ["second"]
+kind = "first_step"
+
+[[items]]
+id = "calculator.scientific.ar.023"
+q = "استخدم الغراد للزوايا"
+targets = ["angle"]
+kind = "task"

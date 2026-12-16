@@ -41,3 +41,9 @@ id = "calculator.date.ar.006"
 q = "حط لي تذكير في هذا التاريخ"
 none = true
 kind = "none"
+
+[[items]]
+id = "calculator.date.ar.007"
+q = "اطرح 10 أيام من تاريخ"
+targets = ["date_mode"]
+kind = "first_step"

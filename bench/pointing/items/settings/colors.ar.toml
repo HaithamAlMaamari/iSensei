@@ -83,3 +83,9 @@ id = "settings.colors.ar.013"
 q = "خلّ صوري أبيض وأسود"
 none = true
 kind = "none"
+
+[[items]]
+id = "settings.colors.ar.014"
+q = "وقّف تلوين قائمة ابدأ وشريط المهام"
+targets = ["col_taskbar"]
+kind = "task"

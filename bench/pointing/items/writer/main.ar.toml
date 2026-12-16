@@ -214,3 +214,57 @@ id = "writer.main.ar.035"
 q = "أرسل هذه الرسالة على الواتساب"
 none = true
 kind = "none"
+
+[[items]]
+id = "writer.main.ar.036"
+q = "افتح مستند جديد فاضي"
+targets = ["w_new"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.037"
+q = "الصق اللي نسخته"
+targets = ["w_paste"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.038"
+q = "أدرج رمز خاص مثل ©"
+targets = ["w_symbol"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.039"
+q = "أضف رسم بياني"
+targets = ["w_chart"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.040"
+q = "خلّها منخفضة تحت السطر مثل رقم 2 في H2O"
+targets = ["w_subscript"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.041"
+q = "أبي أتنقل بين عناوين المستند"
+targets = ["w_navigator"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.042"
+q = "أضف حاشية ختامية"
+targets = ["w_endnote"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.043"
+q = "خلّ اتجاه الفقرة من اليمين لليسار"
+targets = ["w_rtl"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.044"
+q = "اقرأ الرسالة بصوت عالي"
+none = true
+kind = "none"

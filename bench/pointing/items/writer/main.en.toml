@@ -214,3 +214,57 @@ id = "writer.main.en.035"
 q = "Send this letter on WhatsApp"
 none = true
 kind = "none"
+
+[[items]]
+id = "writer.main.en.036"
+q = "Start a new blank document"
+targets = ["w_new"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.037"
+q = "Paste what I copied"
+targets = ["w_paste"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.038"
+q = "Insert a special symbol like ©"
+targets = ["w_symbol"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.039"
+q = "Add a chart"
+targets = ["w_chart"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.040"
+q = "Make it subscript, like the 2 in H2O"
+targets = ["w_subscript"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.041"
+q = "Jump between the headings of this document"
+targets = ["w_navigator"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.042"
+q = "Add an endnote"
+targets = ["w_endnote"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.043"
+q = "Make this paragraph right to left"
+targets = ["w_rtl"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.044"
+q = "Read this letter out loud"
+none = true
+kind = "none"

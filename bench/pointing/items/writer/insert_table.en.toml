@@ -58,3 +58,9 @@ id = "writer.insert_table.en.009"
 q = "Merge these two cells"
 none = true
 kind = "none"
+
+[[items]]
+id = "writer.insert_table.en.010"
+q = "I only need 3 columns"
+targets = ["it_columns"]
+kind = "task"

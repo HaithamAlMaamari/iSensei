@@ -76,3 +76,9 @@ id = "writer.page.en.012"
 q = "Insert a page break here"
 none = true
 kind = "none"
+
+[[items]]
+id = "writer.page.en.013"
+q = "Use A4 paper"
+targets = ["pg_format"]
+kind = "task"

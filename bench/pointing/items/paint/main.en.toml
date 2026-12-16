@@ -220,3 +220,51 @@ id = "paint.main.en.036"
 q = "Play some background music"
 none = true
 kind = "none"
+
+[[items]]
+id = "paint.main.en.037"
+q = "Draw a heart shape"
+targets = ["shape_heart"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.038"
+q = "Draw a star"
+targets = ["shape_star"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.039"
+q = "Add a speech bubble"
+targets = ["shape_callout"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.040"
+q = "Show the whole picture in the window"
+targets = ["fit_window"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.041"
+q = "Zoom out a bit"
+targets = ["zoom_out"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.042"
+q = "Change the second colour"
+targets = ["color2"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.043"
+q = "Make the brush more see-through"
+targets = ["opacity"]
+kind = "task"
+
+[[items]]
+id = "paint.main.en.044"
+q = "Add a hyperlink to this picture"
+none = true
+kind = "none"

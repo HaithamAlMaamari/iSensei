@@ -39,6 +39,13 @@ read two ways, and 3 are real wrong points that stay wrong.
 - `paint.main.ar.013` upside down -> Flip. Flip vertical mirrors the picture; rotate 180 is what was asked.
 - `paint.resize.ar.014`, `settings.colors.ar.013` black and white: pointed although nothing on screen does it.
 
+### Fresh confirmation questions
+
+42 new questions per language (ids after the existing ones in each file), written
+and keyed against the captures before any run, to check the fixed key is not
+flattering. `lang_copy_welcome` now matches only its own Copy button (both Copy
+buttons on the page share the name).
+
 ### Known limits
 
 - In the Arabic Page dialog, LibreOffice reports the Left, Right and Gutter margin boxes about 295 px away from where it draws them. The bench scores the control picked, not where the pointer lands, so this does not show in scores.

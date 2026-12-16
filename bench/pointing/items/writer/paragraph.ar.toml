@@ -94,3 +94,9 @@ id = "writer.paragraph.ar.015"
 q = "غيّر الخط"
 none = true
 kind = "none"
+
+[[items]]
+id = "writer.paragraph.ar.016"
+q = "خلّ تباعد الأسطر 1.5"
+targets = ["pa_line_spacing"]
+kind = "task"

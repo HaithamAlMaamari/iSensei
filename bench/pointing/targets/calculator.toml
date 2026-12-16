@@ -444,3 +444,47 @@ types = ["Button"]
 en = ["Three"]
 ar = ["ثلاثة"]
 automation_id = "num3Button"
+
+# Added 2026-12-16 for the fresh confirmation questions.
+
+[targets.close_paren]
+where = "Scientific keypad"
+types = ["Button"]
+en = ["Right parenthesis"]
+ar = ["قوس أيمن"]
+automation_id = "closeParenthesisButton"
+
+[targets.five]
+where = "Number pad"
+types = ["Button"]
+en = ["Five"]
+ar = ["خمسة"]
+automation_id = "num5Button"
+
+[targets.nav_pressure]
+where = "Navigation menu"
+types = ["ListItem"]
+en = ["Pressure Converter"]
+ar = ["الضغط*"]
+automation_id = "Pressure"
+
+[targets.nav_energy]
+where = "Navigation menu"
+types = ["ListItem"]
+en = ["Energy Converter"]
+ar = ["الطاقة*"]
+automation_id = "Energy"
+
+[targets.nav_angle]
+where = "Navigation menu"
+types = ["ListItem"]
+en = ["Angle Converter"]
+ar = ["الزاوية*"]
+automation_id = "Angle"
+
+[targets.nav_power]
+where = "Navigation menu"
+types = ["ListItem"]
+en = ["Power Converter"]
+ar = ["القدرة*"]
+automation_id = "Power"

@@ -52,3 +52,15 @@ id = "settings.sound_more.en.008"
 q = "Turn on my webcam"
 targets = ["nav_bluetooth"]
 kind = "first_step"
+
+[[items]]
+id = "settings.sound_more.en.009"
+q = "Mute my microphone"
+targets = ["snd_mic_mute"]
+kind = "task"
+
+[[items]]
+id = "settings.sound_more.en.010"
+q = "Move the volume popup to another corner"
+targets = ["snd_indicator"]
+kind = "task"

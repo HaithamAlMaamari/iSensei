@@ -88,3 +88,9 @@ id = "settings.mouse.en.014"
 q = "Charge my mouse battery"
 none = true
 kind = "none"
+
+[[items]]
+id = "settings.mouse.en.015"
+q = "Stop the cursor sticking at the edge between my two screens"
+targets = ["ms_multi_display"]
+kind = "task"

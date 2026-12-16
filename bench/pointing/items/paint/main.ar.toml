@@ -220,3 +220,51 @@ id = "paint.main.ar.036"
 q = "شغّل موسيقى في الخلفية"
 none = true
 kind = "none"
+
+[[items]]
+id = "paint.main.ar.037"
+q = "ارسم شكل قلب"
+targets = ["shape_heart"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.038"
+q = "ارسم نجمة"
+targets = ["shape_star"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.039"
+q = "أضف فقاعة كلام"
+targets = ["shape_callout"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.040"
+q = "اعرض الصورة كاملة داخل النافذة"
+targets = ["fit_window"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.041"
+q = "صغّر العرض شوي"
+targets = ["zoom_out"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.042"
+q = "غيّر اللون الثاني"
+targets = ["color2"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.043"
+q = "خلّ الفرشاة شفافة أكثر"
+targets = ["opacity"]
+kind = "task"
+
+[[items]]
+id = "paint.main.ar.044"
+q = "أضف رابط لهذه الصورة"
+none = true
+kind = "none"

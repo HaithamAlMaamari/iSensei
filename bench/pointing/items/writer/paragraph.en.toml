@@ -94,3 +94,9 @@ id = "writer.paragraph.en.015"
 q = "Change the font"
 none = true
 kind = "none"
+
+[[items]]
+id = "writer.paragraph.en.016"
+q = "Set 1.5 line spacing"
+targets = ["pa_line_spacing"]
+kind = "task"

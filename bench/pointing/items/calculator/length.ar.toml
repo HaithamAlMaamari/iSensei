@@ -47,3 +47,15 @@ id = "calculator.length.ar.007"
 q = "اعرض التحويل كرسم بياني"
 none = true
 kind = "none"
+
+[[items]]
+id = "calculator.length.ar.008"
+q = "اكتب 5"
+targets = ["five"]
+kind = "task"
+
+[[items]]
+id = "calculator.length.ar.009"
+q = "احسب قسط القرض الشهري"
+none = true
+kind = "none"

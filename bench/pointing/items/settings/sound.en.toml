@@ -52,3 +52,9 @@ id = "settings.sound.en.008"
 q = "Play a song for me"
 none = true
 kind = "none"
+
+[[items]]
+id = "settings.sound.en.009"
+q = "Turn the volume down"
+targets = ["snd_volume"]
+kind = "task"

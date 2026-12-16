@@ -94,3 +94,9 @@ id = "writer.font_effects.ar.015"
 q = "عدّ الكلمات"
 none = true
 kind = "none"
+
+[[items]]
+id = "writer.font_effects.ar.016"
+q = "خلّ الحروف تبان محفورة"
+targets = ["fe_relief"]
+kind = "task"

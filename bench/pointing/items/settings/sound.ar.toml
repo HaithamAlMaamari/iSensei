@@ -53,3 +53,9 @@ id = "settings.sound.ar.008"
 q = "شغّل لي أغنية"
 none = true
 kind = "none"
+
+[[items]]
+id = "settings.sound.ar.009"
+q = "نزّل الصوت"
+targets = ["snd_volume"]
+kind = "task"

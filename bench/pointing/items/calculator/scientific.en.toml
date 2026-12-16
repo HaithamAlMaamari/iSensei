@@ -124,3 +124,21 @@ id = "calculator.scientific.en.020"
 q = "Convert this to Roman numerals"
 none = true
 kind = "none"
+
+[[items]]
+id = "calculator.scientific.en.021"
+q = "Close the bracket"
+targets = ["close_paren"]
+kind = "task"
+
+[[items]]
+id = "calculator.scientific.en.022"
+q = "Cube this number"
+targets = ["second"]
+kind = "first_step"
+
+[[items]]
+id = "calculator.scientific.en.023"
+q = "Use gradians for angles"
+targets = ["angle"]
+kind = "task"

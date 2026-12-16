@@ -46,3 +46,15 @@ id = "calculator.length.en.007"
 q = "Show the conversion as a chart"
 none = true
 kind = "none"
+
+[[items]]
+id = "calculator.length.en.008"
+q = "Type a 5"
+targets = ["five"]
+kind = "task"
+
+[[items]]
+id = "calculator.length.en.009"
+q = "Work out my monthly loan payment"
+none = true
+kind = "none"

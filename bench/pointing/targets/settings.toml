@@ -333,8 +333,6 @@ in_en = ["Regional format"]
 [targets.lang_copy_welcome]
 where = "Additional settings"
 types = ["Button"]
-en = ["Copy"]
-ar = ["نسخ"]
 automation_id = "SystemSettings_Region_User_And_Welcome_Screen_Toggle_Button"
 
 [targets.lang_date_time]
@@ -367,3 +365,35 @@ types = ["ListItem"]
 en = ["Gaming"]
 ar = ["الألعاب"]
 note = "Gaming > Captures is where Windows records the screen."
+
+# Added 2026-12-16 for the fresh confirmation questions.
+
+[targets.snd_mic_mute]
+where = "Input, Volume"
+types = ["Button"]
+en = ["Mute microphone"]
+ar = ["كتم الميكروفون"]
+
+[targets.snd_indicator]
+where = "Related settings"
+types = ["Button", "ListItem"]
+en = ["Position of on-screen indicators"]
+ar = ["موضع المؤشرات على الشاشة"]
+
+[targets.ms_multi_display]
+where = "Related settings"
+types = ["Button", "ListItem"]
+en = ["Multiple displays"]
+ar = ["شاشات متعددة"]
+in_en = ["Multiple displays"]
+
+[targets.lang_copy_newuser]
+where = "Additional settings"
+types = ["Button"]
+automation_id = "SystemSettings_Region_Current_To_NewUser_Toggle_Button"
+
+[targets.nav_accounts]
+where = "Navigation pane"
+types = ["ListItem"]
+en = ["Accounts"]
+ar = ["الحسابات"]

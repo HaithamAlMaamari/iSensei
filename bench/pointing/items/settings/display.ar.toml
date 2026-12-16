@@ -107,3 +107,21 @@ id = "settings.display.ar.017"
 q = "غيّر الخط في ملف الوورد"
 none = true
 kind = "none"
+
+[[items]]
+id = "settings.display.ar.018"
+q = "اعرض نفس الشي على الشاشتين"
+targets = ["disp_multiple"]
+kind = "task"
+
+[[items]]
+id = "settings.display.ar.019"
+q = "غيّر رمز PIN لتسجيل الدخول"
+targets = ["nav_accounts"]
+kind = "first_step"
+
+[[items]]
+id = "settings.display.ar.020"
+q = "اطلب لي شاشة جديدة"
+none = true
+kind = "none"

@@ -106,3 +106,21 @@ id = "settings.display.en.017"
 q = "Change the font in my Word document"
 none = true
 kind = "none"
+
+[[items]]
+id = "settings.display.en.018"
+q = "Show the same thing on both screens"
+targets = ["disp_multiple"]
+kind = "task"
+
+[[items]]
+id = "settings.display.en.019"
+q = "Change my sign-in PIN"
+targets = ["nav_accounts"]
+kind = "first_step"
+
+[[items]]
+id = "settings.display.en.020"
+q = "Order a new monitor"
+none = true
+kind = "none"

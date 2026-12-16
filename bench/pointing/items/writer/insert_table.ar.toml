@@ -58,3 +58,9 @@ id = "writer.insert_table.ar.009"
 q = "ادمج هاتين الخليتين"
 none = true
 kind = "none"
+
+[[items]]
+id = "writer.insert_table.ar.010"
+q = "أبي 3 أعمدة بس"
+targets = ["it_columns"]
+kind = "task"

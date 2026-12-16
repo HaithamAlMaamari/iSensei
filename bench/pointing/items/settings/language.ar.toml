@@ -83,3 +83,15 @@ id = "settings.language.ar.013"
 q = "علّمني قواعد اللغة العربية"
 none = true
 kind = "none"
+
+[[items]]
+id = "settings.language.ar.014"
+q = "خلّ الحسابات الجديدة تاخذ إعدادات اللغة حقتي"
+targets = ["lang_copy_newuser"]
+kind = "task"
+
+[[items]]
+id = "settings.language.ar.015"
+q = "خلّ المنطقة الإمارات"
+targets = ["lang_country"]
+kind = "task"
