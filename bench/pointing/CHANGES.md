@@ -4,6 +4,105 @@ Changes to targets and items after they were checked against real captures. Item
 ids never change; only what an item accepts does. Results are scored against the
 key as it is now, so older results can be re-scored with `isensei-bench report`.
 
+## 2026-12-16: result on Paint, Calculator, Settings and Writer
+
+After the review below, 107 cases were asked again on the current version
+(prompt caching, PRs 43 and 44): the 84 fresh questions, the 6 reworded ones and the
+17 Arabic Writer cases the checker never saw (Gemini was out of credit). All other
+answers are the first run's recorded replies, replayed through the current decision
+rules (`--pointer replay`). Where a case ran twice, the newer answer counts. The
+result was re-scored independently from the result files before publishing.
+
+| Questions in | Cases | Right       | Wrong    | Not sure |
+| ------------ | ----: | ----------- | -------- | -------: |
+| English      |   351 | 97.2% (341) | 0.6% (2) |     2.3% |
+| Arabic       |   351 | 95.4% (335) | 1.1% (4) |     3.4% |
+
+The fresh questions alone (keyed before any run of them): English 95.2% right, 1
+wrong in 42; Arabic 97.6% right, 1 wrong in 42. 42 cases are too few to test the 2%
+bar on their own.
+
+### Caveats
+
+- 309 of the 351 questions per language were scored with a key corrected after
+  their first run (below). The fresh questions are the check that the key was not
+  fitted to the answers, but they are easier than the main set (fewer "none" and
+  first-step questions).
+- 595 of the 702 answers were recorded with the earlier prompt layout. Prompt
+  caching moved the box list before the question with the same wording; of the 17
+  old questions asked again, the picker chose the same box in 16.
+- Arabic questions on Paint, Calculator and Settings were asked on English Windows.
+  Writer was tested with Arabic questions on the Arabic interface.
+- "Under 2% wrong" is the measured rate. With 351 cases the 95% upper bound is 2.1%
+  for English and 2.9% for Arabic.
+- One PC, one run, one screen size and theme.
+
+### Wrong points
+
+| Item                                                 | Pointed at      | Expected            |
+| ---------------------------------------------------- | --------------- | ------------------- |
+| `calculator.length.{en,ar}.009` monthly loan payment | Open Navigation | none (no loan mode) |
+| `paint.main.ar.013` upside down                      | Flip            | Rotate              |
+| `paint.resize.ar.014` black and white                | File            | none                |
+| `settings.colors.ar.013` black and white             | Accessibility   | none                |
+| `settings.sound.en.007` record my screen             | Gaming          | none                |
+
+Known issue: asked for something an app can't do, iSensei sometimes points at the
+app's main menu ("look in here") instead of saying it isn't on this screen.
+
+## 2026-12-16: review of the first run on Paint, Calculator, Settings and Writer
+
+First run: 309 questions per language. 26 wrong points. Each was checked against
+its screen. 21 looked like errors in the key, 2 came from Arabic questions that can be
+read two ways, and 3 are real wrong points that stay wrong. A second, independent
+check of this review rejected 3 of the 21 key changes; they are undone or reworded
+below.
+
+### Key changes
+
+| Item                                                            | Change                                                 | Why                                                                                   |
+| --------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| `paint.main.{en,ar}.015` save                                   | Also `save_btn` (Save, title bar)                      | Paint now has a Save button next to the menus. One step, same result.                 |
+| `calculator.main.{en,ar}.010` 15 percent                        | Also `multiply`; kind `first_step`                     | In Calculator, 15% of a number is "× 15 %": Multiply by is the first press.           |
+| `settings.language.{en,ar}.004`, `.010` date format, week start | Also `lang_format_more` (the row's Show more settings) | That arrow opens Change formats, where both are set.                                  |
+| `settings.language.{en,ar}.001` Windows in Arabic               | Also `lang_add`; kind `first_step`                     | Arabic is not installed on this PC, so the display language list cannot offer it yet. |
+| `settings.colors.{en,ar}.010`, `.011` wallpaper, theme          | Also `breadcrumb_personalization`                      | The page heading's Personalisation link is a second one-step route.                   |
+| `writer.font_effects.{en,ar}.011` underline words only          | Also `fe_underline`; kind `first_step`                 | Individual words is greyed out until an underline is chosen.                          |
+| `writer.paragraph.{en,ar}.013` undo changes in this window      | Also `pa_cancel`                                       | Cancel also throws away the dialog's changes.                                         |
+| `snd_troubleshoot`                                              | Also the Hyperlink inside the row                      | The link and its row are one control to a person.                                     |
+| `snd_input`                                                     | Also each input device row's button                    | Same as the radio button in that row.                                                 |
+| `lang_copy_welcome`, `lang_copy_newuser`                        | Match by automation id only                            | Both Copy buttons on the page share the name.                                         |
+
+### Reworded (old results left out)
+
+| Item                                | Now                                                | Why                                                                                                     |
+| ----------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `paint.main.ar.021`                 | قرّب على الصورة عشان أشوف التفاصيل                  | "كبّر عرض اللوحة" also reads as "make the canvas wider".                                                 |
+| `writer.font_effects.ar.013`        | حط لون تمييز ورا الكتابة                           | "ظلّل" also reads as "give it a shadow".                                                                 |
+| `calculator.scientific.{en,ar}.015` | Which key goes between the 3 and the 8 in 3 × 10^8 | 1250 is already on the display, so "type 3 × 10^8" first needs Clear; pressing 3 or Exp alone is wrong. |
+| `settings.sound_more.{en,ar}.008`   | Take a photo of me with the webcam (none)          | "Turn on my webcam" can mean the camera app or the Cameras page in Settings.                            |
+
+### Undone
+
+- `settings.sound.{en,ar}.007` record my screen is "none" again. Gaming > Captures only shows where recordings are saved; Settings cannot start one.
+
+### Still wrong (not changed)
+
+- `paint.main.ar.013` upside down -> Flip. Flip vertical mirrors the picture; rotate 180 is what was asked.
+- `paint.resize.ar.014`, `settings.colors.ar.013` black and white: pointed although nothing on screen does it.
+- `writer.page.ar.004` left margin: the right box was picked, but the pointer would land on Page layout (see Known limits), so it counts as wrong.
+
+### Fresh confirmation questions
+
+42 new questions per language (ids after the existing ones in each file), written
+and keyed against the captures before any run, to check the fixed key is not
+flattering. Not run yet.
+
+### Known limits
+
+- In the Arabic Page dialog, LibreOffice reports the Left, Right and Gutter margin boxes about 295 px away from where it draws them. The bench scores the control picked, not where the pointer lands, so this does not show in scores.
+- Paint's text toolbar is a separate pop-up window: its buttons are read, but they are not in the window image.
+
 ## 2026-12-11: review of the first scored run (LibreOffice Calc 26.8)
 
 The first run (75 questions per language) had 5 wrong points. All 5 were errors in

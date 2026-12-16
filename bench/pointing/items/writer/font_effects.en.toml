@@ -1,0 +1,102 @@
+# writer / font_effects, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "writer"
+state = "font_effects"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "writer.font_effects.en.001"
+q = "Change the text colour"
+targets = ["fe_font_color"]
+kind = "task"
+
+[[items]]
+id = "writer.font_effects.en.002"
+q = "Underline it"
+targets = ["fe_underline"]
+kind = "task"
+
+[[items]]
+id = "writer.font_effects.en.003"
+q = "Use a double strikethrough"
+targets = ["fe_strike"]
+kind = "task"
+
+[[items]]
+id = "writer.font_effects.en.004"
+q = "Put a line above the text"
+targets = ["fe_overline"]
+kind = "task"
+
+[[items]]
+id = "writer.font_effects.en.005"
+q = "Make it ALL CAPS"
+targets = ["fe_case"]
+kind = "task"
+
+[[items]]
+id = "writer.font_effects.en.006"
+q = "Use small caps"
+targets = ["fe_case"]
+kind = "task"
+
+[[items]]
+id = "writer.font_effects.en.007"
+q = "Give the text a shadow"
+targets = ["fe_shadow"]
+kind = "task"
+
+[[items]]
+id = "writer.font_effects.en.008"
+q = "Show only the outline of the letters"
+targets = ["fe_outline"]
+kind = "task"
+
+[[items]]
+id = "writer.font_effects.en.009"
+q = "Hide this text"
+targets = ["fe_hidden"]
+kind = "task"
+
+[[items]]
+id = "writer.font_effects.en.010"
+q = "Make it look embossed"
+targets = ["fe_relief"]
+kind = "task"
+
+[[items]]
+id = "writer.font_effects.en.011"
+q = "Underline the words but not the spaces"
+targets = ["fe_individual", "fe_underline"]
+kind = "first_step"
+
+[[items]]
+id = "writer.font_effects.en.012"
+q = "Make it superscript"
+targets = ["fe_tab_position"]
+kind = "first_step"
+
+[[items]]
+id = "writer.font_effects.en.013"
+q = "Highlight the text"
+targets = ["fe_tab_highlighting"]
+kind = "first_step"
+
+[[items]]
+id = "writer.font_effects.en.014"
+q = "Change the font size"
+targets = ["fe_tab_font"]
+kind = "first_step"
+
+[[items]]
+id = "writer.font_effects.en.015"
+q = "Count the words"
+none = true
+kind = "none"
+
+[[items]]
+id = "writer.font_effects.en.016"
+q = "Make the letters look engraved"
+targets = ["fe_relief"]
+kind = "task"

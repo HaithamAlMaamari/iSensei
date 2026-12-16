@@ -1,0 +1,32 @@
+# Windows 11 Settings. Display language = the screen's UI language.
+# Common start for every state: Settings window maximised on the main monitor.
+# The navigation pane shows the account name and picture: always capture with
+#   --redact "<account name>" and the account picture's mark id (--redact-mark), then
+#   check image.png by eye. Emails are hidden automatically.
+# Pick pages that show nothing personal (no Wi-Fi names, device lists, wallpapers).
+app = "settings"
+processes = ["systemsettings.exe", "applicationframehost.exe"]
+
+[states.display]
+title = "System > Display"
+setup = ["Open Settings, choose System, then Display. Scroll to the top."]
+
+[states.sound]
+title = "System > Sound"
+setup = ["Open Settings, choose System, then Sound. Scroll to the top."]
+
+[states.mouse]
+title = "Bluetooth & devices > Mouse"
+setup = ["Open Settings, choose Bluetooth & devices, then Mouse. Scroll to the top."]
+
+[states.colors]
+title = "Personalization > Colors"
+setup = ["Open Settings, choose Personalization, then Colors. Scroll to the top."]
+
+[states.language]
+title = "Time & language > Language & region"
+setup = ["Open Settings, choose Time & language, then Language & region. Scroll to the top."]
+
+[states.sound_more]
+title = "System > Sound, scrolled to the bottom"
+setup = ["Open Settings, choose System, then Sound. Scroll to the bottom (Input and Advanced sections)."]

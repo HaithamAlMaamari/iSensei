@@ -8,6 +8,8 @@ requires-python = ">=3.12"
 dependencies = [
     # The brain (model adapter, and WP4's pointing logic once merged) is what we score.
     "isensei-sidecar",
+    # capture: paint personal text (account name, email) out of screenshots
+    "pillow>=11",
 ]
 
 [project.scripts]

@@ -1,0 +1,270 @@
+# writer / main, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "writer"
+state = "main"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "writer.main.en.001"
+q = "Make this word bold"
+targets = ["w_bold"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.002"
+q = "Put it in italics"
+targets = ["w_italic"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.003"
+q = "Underline it"
+targets = ["w_underline"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.004"
+q = "Cross this word out"
+targets = ["w_strike"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.005"
+q = "Change the font to Arial"
+targets = ["w_font_name"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.006"
+q = "Make the text bigger"
+targets = ["w_font_size", "w_grow"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.007"
+q = "Make the text red"
+targets = ["w_font_color"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.008"
+q = "Highlight it in yellow"
+targets = ["w_highlight"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.009"
+q = "Centre this paragraph"
+targets = ["w_center"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.010"
+q = "Line the paragraph up on both sides"
+targets = ["w_justify"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.011"
+q = "Make a bulleted list"
+targets = ["w_bullets"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.012"
+q = "Make a numbered list"
+targets = ["w_numbering"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.013"
+q = "Make this line a heading"
+targets = ["w_para_style", "w_sb_styles"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.014"
+q = "Use double line spacing"
+targets = ["w_line_spacing"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.015"
+q = "Insert a table"
+targets = ["w_table", "menu_table"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.016"
+q = "Insert a picture"
+targets = ["w_image"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.017"
+q = "Save this as a PDF"
+targets = ["w_pdf"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.018"
+q = "Print the letter"
+targets = ["w_print"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.019"
+q = "Save my changes"
+targets = ["w_save"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.020"
+q = "Check the spelling"
+targets = ["w_spelling"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.021"
+q = "How many words is this?"
+targets = ["w_word_count"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.022"
+q = "Replace one word with another everywhere"
+targets = ["w_find_replace"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.023"
+q = "Add a comment here"
+targets = ["w_comment"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.024"
+q = "Track my changes so others can see them"
+targets = ["menu_edit", "w_track_changes"]
+kind = "first_step"
+
+[[items]]
+id = "writer.main.en.025"
+q = "Start a new page here"
+targets = ["w_page_break"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.026"
+q = "Add a footnote"
+targets = ["w_footnote"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.027"
+q = "Turn this word into a link"
+targets = ["w_hyperlink"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.028"
+q = "Make it superscript"
+targets = ["w_superscript"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.029"
+q = "Undo that"
+targets = ["w_undo"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.030"
+q = "Show the hidden paragraph marks"
+targets = ["w_formatting_marks"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.031"
+q = "Change the page margins"
+targets = ["menu_format", "w_sb_page"]
+kind = "first_step"
+
+[[items]]
+id = "writer.main.en.032"
+q = "Remove all the formatting from this"
+targets = ["w_clear_format"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.033"
+q = "Indent this paragraph"
+targets = ["w_indent_inc"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.034"
+q = "Record a video of me reading this"
+none = true
+kind = "none"
+
+[[items]]
+id = "writer.main.en.035"
+q = "Send this letter on WhatsApp"
+none = true
+kind = "none"
+
+[[items]]
+id = "writer.main.en.036"
+q = "Start a new blank document"
+targets = ["w_new"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.037"
+q = "Paste what I copied"
+targets = ["w_paste"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.038"
+q = "Insert a special symbol like ©"
+targets = ["w_symbol"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.039"
+q = "Add a chart"
+targets = ["w_chart"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.040"
+q = "Make it subscript, like the 2 in H2O"
+targets = ["w_subscript"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.041"
+q = "Jump between the headings of this document"
+targets = ["w_navigator"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.042"
+q = "Add an endnote"
+targets = ["w_endnote"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.043"
+q = "Make this paragraph right to left"
+targets = ["w_rtl"]
+kind = "task"
+
+[[items]]
+id = "writer.main.en.044"
+q = "Read this letter out loud"
+none = true
+kind = "none"

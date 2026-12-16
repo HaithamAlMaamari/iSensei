@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import base64
 import datetime as dt
+import io
 import json
 import platform
 import re
@@ -21,6 +22,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 from typing import Any
+
+from PIL import Image, ImageDraw
 
 from isensei_bench.load import TestSet
 from isensei_bench.match import near_misses, resolve
@@ -47,6 +50,88 @@ def scrub(dump: dict[str, Any]) -> dict[str, Any]:
     window["process_id"] = 0
     dump["window"] = window
     return dump
+
+
+_EMAIL = re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+")
+HIDDEN = "[hidden]"
+
+
+def _hit(text: str, needles: list[str]) -> bool:
+    low = text.casefold()
+    return bool(_EMAIL.search(text)) or any(n.casefold() in low for n in needles if n)
+
+
+def _strings(value: Any) -> list[str]:
+    """Every string inside a candidate field (names, nearby text, OCR text, containers)."""
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, dict):
+        return [s for v in value.values() for s in _strings(v)]
+    if isinstance(value, list):
+        return [s for v in value for s in _strings(v)]
+    return []
+
+
+def _blank(value: Any) -> Any:
+    """Replace every non-empty string inside a field, keep numbers and flags."""
+    if isinstance(value, str):
+        return HIDDEN if value else ""
+    if isinstance(value, dict):
+        return {k: _blank(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_blank(v) for v in value]
+    return value
+
+
+def redact(
+    dump: dict[str, Any], png: bytes, texts: list[str], marks: list[int]
+) -> tuple[dict[str, Any], bytes, int]:
+    """Hide personal text the app shows (Settings lists the account name and email).
+
+    Any candidate or OCR line whose text contains one of ``texts`` (case ignored), looks
+    like an email address, or whose mark id is in ``marks`` has its text replaced and
+    its box painted grey in the screenshot. Returns the new dump, PNG and boxes hidden.
+    """
+    dump = json.loads(json.dumps(dump))
+    boxes: list[dict[str, Any]] = []
+    for c in dump.get("candidates") or []:
+        hit = int(c.get("id", -1)) in marks or any(_hit(t, texts) for t in _strings(c))
+        if hit:
+            for key, value in list(c.items()):
+                if key not in ("id", "rect", "control_type", "source", "script"):
+                    c[key] = _blank(value)
+            c["masked"] = True
+            if c.get("rect"):
+                boxes.append(c["rect"])
+    for line in dump.get("ocr_lines") or []:
+        if _hit(str(line.get("text") or ""), texts):
+            line["text"] = HIDDEN
+            line["words"] = []
+            if line.get("rect"):
+                boxes.append(line["rect"])
+    window = dump.get("window") or {}
+    if _hit(str(window.get("title") or ""), texts):
+        window["title"] = HIDDEN
+    if not boxes:
+        return dump, png, 0
+    img = Image.open(io.BytesIO(png)).convert("RGB")
+    rect = window.get("rect") or {}
+    width = int(rect.get("right", 0)) - int(rect.get("left", 0))
+    k = img.width / width if width > 0 else 1.0
+    draw = ImageDraw.Draw(img)
+    for b in boxes:
+        draw.rectangle(
+            [
+                int(b["left"] * k) - 2,
+                int(b["top"] * k) - 2,
+                int(b["right"] * k) + 2,
+                int(b["bottom"] * k) + 2,
+            ],
+            fill=(128, 128, 128),
+        )
+    out = io.BytesIO()
+    img.save(out, format="PNG")
+    return dump, out.getvalue(), len(boxes)
 
 
 def _toml_str(s: str) -> str:
@@ -115,6 +200,8 @@ def file_screen(
     dest_root: Path,
     note: str = "",
     app_version: str = "",
+    redact_texts: list[str] | None = None,
+    redact_marks: list[int] | None = None,
 ) -> Path:
     st = ts.states.get((app, state))
     if st is None:
@@ -135,9 +222,11 @@ def file_screen(
         png = png_from_svg(svg_path.read_text(encoding="utf-8"))
     if png is None:
         raise CaptureError("no screenshot in the SVG (was --image refused?)")
+    clean, png, hidden = redact(scrub(dump), png, redact_texts or [], redact_marks or [])
+    if hidden:
+        print(f"hid {hidden} box(es) of personal text; check image.png by eye")
     dest = dest_root / app / f"{state}.{ui}"
     dest.mkdir(parents=True, exist_ok=True)
-    clean = scrub(dump)
     (dest / "dump.json").write_text(
         json.dumps(clean, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n"
     )
@@ -157,10 +246,14 @@ def capture(
     dest_root: Path,
     note: str,
     app_version: str,
+    redact_texts: list[str] | None = None,
+    redact_marks: list[int] | None = None,
 ) -> Path:
     with tempfile.TemporaryDirectory(prefix="isensei-capture-") as tmp:
         j, svg = run_see_dump(delay, Path(tmp))
-        return file_screen(ts, app, state, ui, j, svg, dest_root, note, app_version)
+        return file_screen(
+            ts, app, state, ui, j, svg, dest_root, note, app_version, redact_texts, redact_marks
+        )
 
 
 def resolve_report(ts: TestSet, screen: Screen) -> list[str]:

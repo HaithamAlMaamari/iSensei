@@ -1,0 +1,33 @@
+# Screen states of LibreOffice Writer, and how to set each one up by hand.
+# Common start for every state:
+#   - LibreOffice UI language matches the screen's UI language (Tools > Options >
+#     Language Settings > Languages > User interface; restart LibreOffice).
+#   - Open bench/pointing/sample/letter-en.fodt for an English UI, letter-ar.fodt for Arabic.
+#   - Window maximised on the main monitor. Default toolbars (Standard, Formatting),
+#     ruler and status bar on (View menu). No other documents open.
+app = "writer"
+processes = ["soffice.bin", "soffice.exe", "swriter.exe"]
+
+[states.main]
+title = "Main window, sample letter open, sidebar collapsed"
+setup = [
+  "Open the sample letter and maximise the window.",
+  "View > Sidebar on, then click the highlighted sidebar tab (Properties) so only the sidebar's icon strip shows.",
+  "Double-click a word in the first body paragraph so it is selected.",
+]
+
+[states.paragraph]
+title = "Paragraph dialog, Indents & Spacing tab"
+setup = ["From main: Format > Paragraph, click the Indents & Spacing tab."]
+
+[states.font_effects]
+title = "Character dialog, Font Effects tab"
+setup = ["From main: Format > Character, click the Font Effects tab."]
+
+[states.page]
+title = "Page Style dialog, Page tab"
+setup = ["From main: Format > Page Style, click the Page tab."]
+
+[states.insert_table]
+title = "Insert Table dialog"
+setup = ["From main: click in an empty line at the end, then Table > Insert Table (Ctrl+F12)."]

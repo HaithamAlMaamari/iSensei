@@ -1,0 +1,96 @@
+# settings / mouse, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "settings"
+state = "mouse"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "settings.mouse.en.001"
+q = "Swap the left and right buttons, I'm left-handed"
+targets = ["ms_primary"]
+kind = "task"
+
+[[items]]
+id = "settings.mouse.en.002"
+q = "Slow the pointer down"
+targets = ["ms_speed"]
+kind = "task"
+
+[[items]]
+id = "settings.mouse.en.003"
+q = "Scroll more lines at a time"
+targets = ["ms_lines"]
+kind = "task"
+
+[[items]]
+id = "settings.mouse.en.004"
+q = "Scroll one whole screen at a time"
+targets = ["ms_wheel"]
+kind = "task"
+
+[[items]]
+id = "settings.mouse.en.005"
+q = "Make the cursor bigger"
+targets = ["ms_pointer"]
+kind = "task"
+
+[[items]]
+id = "settings.mouse.en.006"
+q = "Change the pointer colour"
+targets = ["ms_pointer"]
+kind = "task"
+
+[[items]]
+id = "settings.mouse.en.007"
+q = "Scroll windows without clicking on them first"
+targets = ["ms_inactive"]
+kind = "task"
+
+[[items]]
+id = "settings.mouse.en.008"
+q = "Change the double-click speed"
+targets = ["ms_access", "ms_additional"]
+kind = "task"
+
+[[items]]
+id = "settings.mouse.en.009"
+q = "Turn off mouse acceleration"
+targets = ["ms_precision", "ms_additional"]
+kind = "task"
+
+[[items]]
+id = "settings.mouse.en.010"
+q = "Reverse the scrolling direction"
+targets = ["ms_scroll_dir"]
+kind = "task"
+
+[[items]]
+id = "settings.mouse.en.011"
+q = "Pair a new wireless mouse"
+targets = ["nav_bluetooth"]
+kind = "first_step"
+
+[[items]]
+id = "settings.mouse.en.012"
+q = "Change my keyboard language"
+targets = ["nav_time_language"]
+kind = "first_step"
+
+[[items]]
+id = "settings.mouse.en.013"
+q = "Clean my mouse"
+none = true
+kind = "none"
+
+[[items]]
+id = "settings.mouse.en.014"
+q = "Charge my mouse battery"
+none = true
+kind = "none"
+
+[[items]]
+id = "settings.mouse.en.015"
+q = "Stop the cursor sticking at the edge between my two screens"
+targets = ["ms_multi_display"]
+kind = "task"

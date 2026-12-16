@@ -88,7 +88,8 @@ def single(ts: TestSet, head: dict[str, Any], records: list[dict[str, Any]]) -> 
         out.append("- **Synthetic screens: this run checks the bench, not a model.**")
     out.append("")
 
-    demo_names = ", ".join(ts.apps.get(a, a) for a in sorted(ts.demo_apps)) or "none"
+    in_run = {r["app"] for r in records} & ts.demo_apps
+    demo_names = ", ".join(ts.apps.get(a, a) for a in sorted(in_run)) or "none"
     out += [
         f"## Pass bar ({demo_names}): "
         f"right at least {pct(PASS_RIGHT)}, wrong under {pct(PASS_WRONG)}",
@@ -217,7 +218,7 @@ def compare(ts: TestSet, runs: Iterable[tuple[dict[str, Any], list[dict[str, Any
     out = [
         "# Pointing test: comparison",
         "",
-        f"Pass bar on the demo app: right at least {pct(PASS_RIGHT)} "
+        f"Pass bar on the pass-bar apps: right at least {pct(PASS_RIGHT)} "
         f"and wrong under {pct(PASS_WRONG)} "
         "in each question language.",
         "",

@@ -1,0 +1,66 @@
+# settings / sound_more, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "settings"
+state = "sound_more"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "settings.sound_more.en.001"
+q = "Turn up my microphone"
+targets = ["snd_input_volume"]
+kind = "task"
+
+[[items]]
+id = "settings.sound_more.en.002"
+q = "My sound isn't working, fix it"
+targets = ["snd_troubleshoot"]
+kind = "task"
+
+[[items]]
+id = "settings.sound_more.en.003"
+q = "Change the volume for one app only"
+targets = ["snd_mixer"]
+kind = "task"
+
+[[items]]
+id = "settings.sound_more.en.004"
+q = "Open the old sound control panel"
+targets = ["snd_more"]
+kind = "task"
+
+[[items]]
+id = "settings.sound_more.en.005"
+q = "See all my sound devices"
+targets = ["snd_all_devices"]
+kind = "task"
+
+[[items]]
+id = "settings.sound_more.en.006"
+q = "Test my microphone"
+targets = ["snd_input"]
+kind = "first_step"
+
+[[items]]
+id = "settings.sound_more.en.007"
+q = "Change the Windows notification sounds"
+targets = ["snd_more"]
+kind = "first_step"
+
+[[items]]
+id = "settings.sound_more.en.008"
+q = "Take a photo of me with the webcam"
+none = true
+kind = "none"
+
+[[items]]
+id = "settings.sound_more.en.009"
+q = "Mute my microphone"
+targets = ["snd_mic_mute"]
+kind = "task"
+
+[[items]]
+id = "settings.sound_more.en.010"
+q = "Move the volume popup to another corner"
+targets = ["snd_indicator"]
+kind = "task"

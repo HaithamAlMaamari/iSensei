@@ -128,12 +128,15 @@ def cmd_capture(args: argparse.Namespace) -> int:
                 dest_root,
                 args.note,
                 args.app_version,
+                args.redact,
+                args.redact_mark,
             )
         else:
             print(f"Set up: {st.title} (UI language: {args.capture_ui})")
             for i, step in enumerate(st.setup, 1):
                 print(f"  {i}. {step}")
-            input("Press Enter, then click into the app window within the delay and keep still. ")
+            if not args.no_wait:
+                input("Press Enter, then click into the app window within the delay; keep still. ")
             dest = capture(
                 ts,
                 st.app,
@@ -143,6 +146,8 @@ def cmd_capture(args: argparse.Namespace) -> int:
                 dest_root,
                 args.note,
                 args.app_version,
+                args.redact,
+                args.redact_mark,
             )
     except (CaptureError, OSError) as exc:
         print(f"capture failed: {exc}", file=sys.stderr)
@@ -285,6 +290,22 @@ def parser() -> argparse.ArgumentParser:
     c.add_argument("--app-version", default="", help="e.g. 'LibreOffice 25.8.3'")
     c.add_argument("--dump", type=Path, help="file an existing see_dump JSON instead of capturing")
     c.add_argument("--svg", type=Path, help="the see_dump SVG that goes with --dump")
+    c.add_argument(
+        "--redact",
+        action="append",
+        default=[],
+        metavar="TEXT",
+        help="hide any control or OCR text containing TEXT (repeat; emails are always hidden)",
+    )
+    c.add_argument(
+        "--redact-mark",
+        action="append",
+        type=int,
+        default=[],
+        metavar="ID",
+        help="also hide this mark (repeat), e.g. an account picture",
+    )
+    c.add_argument("--no-wait", action="store_true", help="start the delay without asking")
     c.set_defaults(func=cmd_capture)
 
     run = sub.add_parser("run", help="ask a pointer every case and write results + report")

@@ -1,0 +1,85 @@
+# paint / text, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "paint"
+state = "text"
+lang = "ar"
+# Arabic questions on the English UI: Windows apps follow the Windows display language.
+ui = ["en"]
+
+[[items]]
+id = "paint.text.ar.001"
+q = "خلّ الكتابة عريضة"
+targets = ["tx_bold"]
+kind = "task"
+
+[[items]]
+id = "paint.text.ar.002"
+q = "خلّ الكتابة مائلة"
+targets = ["tx_italic"]
+kind = "task"
+
+[[items]]
+id = "paint.text.ar.003"
+q = "حط خط تحت الكتابة"
+targets = ["tx_underline"]
+kind = "task"
+
+[[items]]
+id = "paint.text.ar.004"
+q = "شطّب على الكتابة"
+targets = ["tx_strike"]
+kind = "task"
+
+[[items]]
+id = "paint.text.ar.005"
+q = "كبّر حجم الحروف"
+targets = ["tx_size"]
+kind = "task"
+
+[[items]]
+id = "paint.text.ar.006"
+q = "غيّر الخط إلى Arial"
+targets = ["tx_font"]
+kind = "task"
+
+[[items]]
+id = "paint.text.ar.007"
+q = "حط خلفية مصمتة ورا الكتابة"
+targets = ["tx_fill"]
+kind = "task"
+
+[[items]]
+id = "paint.text.ar.008"
+q = "خلّ لون الكتابة أحمر"
+targets = ["color_red"]
+kind = "task"
+
+[[items]]
+id = "paint.text.ar.009"
+q = "وسّط الكتابة داخل المربع"
+targets = ["tx_center"]
+kind = "task"
+
+[[items]]
+id = "paint.text.ar.010"
+q = "حاذِ الكتابة لليمين"
+targets = ["tx_right"]
+kind = "task"
+
+[[items]]
+id = "paint.text.ar.011"
+q = "وين أختار نوع الخط؟"
+targets = ["tx_font"]
+kind = "direct"
+
+[[items]]
+id = "paint.text.ar.012"
+q = "دقّق الإملاء"
+none = true
+kind = "none"
+
+[[items]]
+id = "paint.text.ar.013"
+q = "خلّ حجم الكتابة 24"
+targets = ["tx_size"]
+kind = "task"

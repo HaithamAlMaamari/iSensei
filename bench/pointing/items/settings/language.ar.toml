@@ -1,0 +1,97 @@
+# settings / language, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "settings"
+state = "language"
+lang = "ar"
+# Arabic questions on the English UI: Windows apps follow the Windows display language.
+ui = ["en"]
+
+[[items]]
+id = "settings.language.ar.001"
+q = "غيّر لغة ويندوز للعربي"
+targets = ["lang_display", "lang_add"]
+kind = "first_step"
+
+[[items]]
+id = "settings.language.ar.002"
+q = "أضف اللغة الفرنسية"
+targets = ["lang_add"]
+kind = "task"
+
+[[items]]
+id = "settings.language.ar.003"
+q = "غيّر الدولة"
+targets = ["lang_country"]
+kind = "task"
+
+[[items]]
+id = "settings.language.ar.004"
+q = "غيّر طريقة كتابة التاريخ"
+targets = ["lang_format", "lang_format_more"]
+kind = "task"
+
+[[items]]
+id = "settings.language.ar.005"
+q = "طفّي التصحيح التلقائي وقت الكتابة"
+targets = ["lang_typing"]
+kind = "task"
+
+[[items]]
+id = "settings.language.ar.006"
+q = "أضف تخطيط كيبورد عربي"
+targets = ["lang_add"]
+kind = "first_step"
+
+[[items]]
+id = "settings.language.ar.007"
+q = "غيّر المنطقة الزمنية"
+targets = ["lang_date_time", "nav_time_language", "breadcrumb_time_language"]
+kind = "first_step"
+
+[[items]]
+id = "settings.language.ar.008"
+q = "استخدم إعدادات اللغة نفسها في شاشة تسجيل الدخول"
+targets = ["lang_copy_welcome"]
+kind = "task"
+
+[[items]]
+id = "settings.language.ar.009"
+q = "غيّر إعدادات الكيبورد للغة الإنجليزية"
+targets = ["lang_more_en"]
+kind = "task"
+
+[[items]]
+id = "settings.language.ar.010"
+q = "خلّ الأسبوع يبدأ يوم الأحد"
+targets = ["lang_format", "lang_format_more"]
+kind = "task"
+
+[[items]]
+id = "settings.language.ar.011"
+q = "غيّر لغة التعرف على الكلام"
+targets = ["nav_time_language", "breadcrumb_time_language"]
+kind = "first_step"
+
+[[items]]
+id = "settings.language.ar.012"
+q = "ترجم هذه الصفحة"
+none = true
+kind = "none"
+
+[[items]]
+id = "settings.language.ar.013"
+q = "علّمني قواعد اللغة العربية"
+none = true
+kind = "none"
+
+[[items]]
+id = "settings.language.ar.014"
+q = "خلّ الحسابات الجديدة تاخذ إعدادات اللغة حقتي"
+targets = ["lang_copy_newuser"]
+kind = "task"
+
+[[items]]
+id = "settings.language.ar.015"
+q = "خلّ المنطقة الإمارات"
+targets = ["lang_country"]
+kind = "task"

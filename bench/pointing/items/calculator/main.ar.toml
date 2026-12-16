@@ -62,8 +62,8 @@ kind = "task"
 [[items]]
 id = "calculator.main.ar.010"
 q = "احسب 15% من هذا المبلغ"
-targets = ["percent"]
-kind = "task"
+targets = ["percent", "multiply"]
+kind = "first_step"
 
 [[items]]
 id = "calculator.main.ar.011"
@@ -148,3 +148,45 @@ id = "calculator.main.ar.024"
 q = "اكتب 7"
 targets = ["seven"]
 kind = "task"
+
+[[items]]
+id = "calculator.main.ar.025"
+q = "وين القائمة؟"
+targets = ["nav"]
+kind = "direct"
+
+[[items]]
+id = "calculator.main.ar.026"
+q = "امسح اللي محفوظ في الذاكرة"
+targets = ["mem_clear"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.ar.027"
+q = "أضف هذا للرقم اللي في الذاكرة"
+targets = ["mem_add"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.ar.028"
+q = "اطرح هذا من الرقم اللي في الذاكرة"
+targets = ["mem_sub"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.ar.029"
+q = "اعرض كل اللي حفظته في الذاكرة"
+targets = ["mem_list"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.ar.030"
+q = "ارسم منحنى y = 2x"
+targets = ["nav"]
+kind = "first_step"
+
+[[items]]
+id = "calculator.main.ar.031"
+q = "أرسل هذه النتيجة لمديري بالإيميل"
+none = true
+kind = "none"

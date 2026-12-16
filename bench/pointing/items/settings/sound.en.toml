@@ -1,0 +1,60 @@
+# settings / sound, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "settings"
+state = "sound"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "settings.sound.en.001"
+q = "Make it louder"
+targets = ["snd_volume"]
+kind = "task"
+
+[[items]]
+id = "settings.sound.en.002"
+q = "Mute the sound"
+targets = ["snd_mute"]
+kind = "task"
+
+[[items]]
+id = "settings.sound.en.003"
+q = "Play the same sound in both ears"
+targets = ["snd_mono"]
+kind = "task"
+
+[[items]]
+id = "settings.sound.en.004"
+q = "Choose which speakers play the sound"
+targets = ["snd_output"]
+kind = "task"
+
+[[items]]
+id = "settings.sound.en.005"
+q = "Connect new Bluetooth speakers"
+targets = ["snd_add_device"]
+kind = "task"
+
+[[items]]
+id = "settings.sound.en.006"
+q = "Change how fast the mouse moves"
+targets = ["nav_bluetooth"]
+kind = "first_step"
+
+[[items]]
+id = "settings.sound.en.007"
+q = "Record my screen"
+none = true
+kind = "none"
+
+[[items]]
+id = "settings.sound.en.008"
+q = "Play a song for me"
+none = true
+kind = "none"
+
+[[items]]
+id = "settings.sound.en.009"
+q = "Turn the volume down"
+targets = ["snd_volume"]
+kind = "task"

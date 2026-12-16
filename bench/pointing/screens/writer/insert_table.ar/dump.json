@@ -1,0 +1,1796 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "soffice.bin",
+  "title": "أدرج جدولًا",
+  "class_name": "SALSUBFRAME",
+  "rect": {
+   "left": 750,
+   "top": 271,
+   "right": 1170,
+   "bottom": 753
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "image_size": [
+  420,
+  482
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 0 mirrored 9",
+  "geometry_mirrored_fixed"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 5,
+  "accessibility": 83,
+  "ocr": 251,
+  "candidates": 0,
+  "total": 442
+ },
+ "counts": {
+  "accessibility_nodes": 47,
+  "ocr_lines": 37,
+  "candidates": 38,
+  "from_accessibility": 29,
+  "from_ocr": 9,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimise",
+   "rect": {
+    "left": 1030,
+    "top": 272,
+    "right": 1077,
+    "bottom": 302
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Maximise",
+   "ocr_text": "o",
+   "rect": {
+    "left": 1077,
+    "top": 272,
+    "right": 1123,
+    "bottom": 302
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "ocr_text": "x",
+   "rect": {
+    "left": 1123,
+    "top": 272,
+    "right": 1170,
+    "bottom": 302
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "جدولا",
+   "rect": {
+    "left": 764,
+    "top": 335,
+    "right": 798,
+    "bottom": 352
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "الاسم:",
+   "containers": [
+    "عامّ",
+    "أدرج جدولًا"
+   ],
+   "value": "جدول1",
+   "rect": {
+    "left": 813,
+    "top": 332,
+    "right": 1149,
+    "bottom": 354
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "الاسم:",
+   "containers": [
+    "عامّ",
+    "أدرج جدولًا"
+   ],
+   "rect": {
+    "left": 1161,
+    "top": 332,
+    "right": 1170,
+    "bottom": 354
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Spinner",
+   "name": "الصفوف:",
+   "containers": [
+    "عامّ",
+    "أدرج جدولًا"
+   ],
+   "rect": {
+    "left": 813,
+    "top": 360,
+    "right": 922,
+    "bottom": 382
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "الصفوف:",
+   "containers": [
+    "عامّ",
+    "أدرج جدولًا"
+   ],
+   "rect": {
+    "left": 934,
+    "top": 360,
+    "right": 1028,
+    "bottom": 382
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Spinner",
+   "name": "الأعمدة:",
+   "containers": [
+    "عامّ",
+    "أدرج جدولًا"
+   ],
+   "rect": {
+    "left": 1040,
+    "top": 360,
+    "right": 1149,
+    "bottom": 382
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "الأعمدة:",
+   "containers": [
+    "عامّ",
+    "أدرج جدولًا"
+   ],
+   "rect": {
+    "left": 1161,
+    "top": 360,
+    "right": 1170,
+    "bottom": 382
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Header",
+   "containers": [
+    "خيارات",
+    "أدرج جدولًا"
+   ],
+   "rect": {
+    "left": 990,
+    "top": 416,
+    "right": 1170,
+    "bottom": 432
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Repeat header rows on new pages",
+   "containers": [
+    "خيارات",
+    "أدرج جدولًا"
+   ],
+   "rect": {
+    "left": 990,
+    "top": 438,
+    "right": 1170,
+    "bottom": 454
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Spinner",
+   "name": "Header rows:",
+   "containers": [
+    "خيارات",
+    "أدرج جدولًا"
+   ],
+   "rect": {
+    "left": 1027,
+    "top": 460,
+    "right": 1089,
+    "bottom": 482
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Header rows:",
+   "containers": [
+    "خيارات",
+    "أدرج جدولًا"
+   ],
+   "rect": {
+    "left": 1101,
+    "top": 460,
+    "right": 1170,
+    "bottom": 482
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "لا تقسم الجدول على صفحات",
+   "containers": [
+    "خيارات",
+    "أدرج جدولًا"
+   ],
+   "rect": {
+    "left": 990,
+    "top": 488,
+    "right": 1170,
+    "bottom": 504
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "بِلا",
+   "containers": [
+    "الطُرُز",
+    "أدرج جدولًا"
+   ],
+   "rect": {
+    "left": 1028,
+    "top": 538,
+    "right": 1170,
+    "bottom": 557
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 17,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "Jan",
+   "rect": {
+    "left": 801,
+    "top": 563,
+    "right": 818,
+    "bottom": 573
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "Feb",
+   "rect": {
+    "left": 840,
+    "top": 563,
+    "right": 858,
+    "bottom": 573
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "Mar",
+   "rect": {
+    "left": 878,
+    "top": 563,
+    "right": 899,
+    "bottom": 573
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 20,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "Total",
+   "rect": {
+    "left": 915,
+    "top": 563,
+    "right": 940,
+    "bottom": 573
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Default Style",
+   "containers": [
+    "الطُرُز",
+    "أدرج جدولًا"
+   ],
+   "rect": {
+    "left": 1028,
+    "top": 557,
+    "right": 1170,
+    "bottom": 576
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "Nort",
+   "rect": {
+    "left": 769,
+    "top": 587,
+    "right": 793,
+    "bottom": 597
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Academic",
+   "containers": [
+    "الطُرُز",
+    "أدرج جدولًا"
+   ],
+   "rect": {
+    "left": 1028,
+    "top": 576,
+    "right": 1170,
+    "bottom": 595
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Box List Blue",
+   "containers": [
+    "الطُرُز",
+    "أدرج جدولًا"
+   ],
+   "rect": {
+    "left": 1028,
+    "top": 595,
+    "right": 1170,
+    "bottom": 614
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "Mid",
+   "rect": {
+    "left": 769,
+    "top": 611,
+    "right": 789,
+    "bottom": 621
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Box List Green",
+   "containers": [
+    "الطُرُز",
+    "أدرج جدولًا"
+   ],
+   "rect": {
+    "left": 1028,
+    "top": 614,
+    "right": 1170,
+    "bottom": 633
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 27,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "Sout 16",
+   "rect": {
+    "left": 768,
+    "top": 635,
+    "right": 814,
+    "bottom": 645
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Box List Red",
+   "containers": [
+    "الطُرُز",
+    "أدرج جدولًا"
+   ],
+   "rect": {
+    "left": 1028,
+    "top": 633,
+    "right": 1170,
+    "bottom": 652
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 29,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "Total",
+   "rect": {
+    "left": 768,
+    "top": 659,
+    "right": 793,
+    "bottom": 669
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Box List Yellow",
+   "containers": [
+    "الطُرُز",
+    "أدرج جدولًا"
+   ],
+   "rect": {
+    "left": 1028,
+    "top": 652,
+    "right": 1170,
+    "bottom": 671
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 31,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Elegant",
+   "containers": [
+    "الطُرُز",
+    "أدرج جدولًا"
+   ],
+   "rect": {
+    "left": 1028,
+    "top": 671,
+    "right": 1170,
+    "bottom": 690
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 32,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Financial",
+   "containers": [
+    "الطُرُز",
+    "أدرج جدولًا"
+   ],
+   "rect": {
+    "left": 1028,
+    "top": 690,
+    "right": 1170,
+    "bottom": 709
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 33,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "ألغ",
+   "containers": [
+    "أدرج جدولًا"
+   ],
+   "rect": {
+    "left": 816,
+    "top": 709,
+    "right": 901,
+    "bottom": 739
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 34,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "أدرج",
+   "containers": [
+    "أدرج جدولًا"
+   ],
+   "rect": {
+    "left": 907,
+    "top": 709,
+    "right": 992,
+    "bottom": 739
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 35,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Simple Grid Columns",
+   "containers": [
+    "الطُرُز",
+    "أدرج جدولًا"
+   ],
+   "rect": {
+    "left": 1028,
+    "top": 709,
+    "right": 1170,
+    "bottom": 728
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 36,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "مساعدة",
+   "containers": [
+    "أدرج جدولًا"
+   ],
+   "rect": {
+    "left": 1123,
+    "top": 709,
+    "right": 1170,
+    "bottom": 739
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 37,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Simple Grid Rows",
+   "containers": [
+    "الطُرُز",
+    "أدرج جدولًا"
+   ],
+   "rect": {
+    "left": 1028,
+    "top": 728,
+    "right": 1170,
+    "bottom": 747
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 38,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Simple List Shaded",
+   "containers": [
+    "الطُرُز",
+    "أدرج جدولًا"
+   ],
+   "rect": {
+    "left": 1028,
+    "top": 747,
+    "right": 1170,
+    "bottom": 753
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "أدرج جدولا",
+   "rect": {
+    "left": 760,
+    "top": 278,
+    "right": 811,
+    "bottom": 295
+   },
+   "words": [
+    {
+     "text": "أدرج",
+     "rect": {
+      "left": 790,
+      "top": 278,
+      "right": 811,
+      "bottom": 295
+     }
+    },
+    {
+     "text": "جدولا",
+     "rect": {
+      "left": 760,
+      "top": 281,
+      "right": 787,
+      "bottom": 295
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "o",
+   "rect": {
+    "left": 1095,
+    "top": 281,
+    "right": 1106,
+    "bottom": 292
+   },
+   "words": [
+    {
+     "text": "o",
+     "rect": {
+      "left": 1095,
+      "top": 281,
+      "right": 1106,
+      "bottom": 292
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "x",
+   "rect": {
+    "left": 1141,
+    "top": 281,
+    "right": 1152,
+    "bottom": 292
+   },
+   "words": [
+    {
+     "text": "x",
+     "rect": {
+      "left": 1141,
+      "top": 281,
+      "right": 1152,
+      "bottom": 292
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "جدولا",
+   "rect": {
+    "left": 764,
+    "top": 335,
+    "right": 798,
+    "bottom": 352
+   },
+   "words": [
+    {
+     "text": "جدولا",
+     "rect": {
+      "left": 764,
+      "top": 335,
+      "right": 798,
+      "bottom": 352
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Header",
+   "rect": {
+    "left": 1094,
+    "top": 420,
+    "right": 1133,
+    "bottom": 430
+   },
+   "words": [
+    {
+     "text": "Header",
+     "rect": {
+      "left": 1094,
+      "top": 420,
+      "right": 1133,
+      "bottom": 430
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Repeat header rows on new' pages",
+   "rect": {
+    "left": 942,
+    "top": 442,
+    "right": 1120,
+    "bottom": 454
+   },
+   "words": [
+    {
+     "text": "Repeat",
+     "rect": {
+      "left": 942,
+      "top": 442,
+      "right": 977,
+      "bottom": 454
+     }
+    },
+    {
+     "text": "header",
+     "rect": {
+      "left": 981,
+      "top": 442,
+      "right": 1017,
+      "bottom": 451
+     }
+    },
+    {
+     "text": "rows",
+     "rect": {
+      "left": 1020,
+      "top": 445,
+      "right": 1044,
+      "bottom": 451
+     }
+    },
+    {
+     "text": "on",
+     "rect": {
+      "left": 1048,
+      "top": 445,
+      "right": 1061,
+      "bottom": 451
+     }
+    },
+    {
+     "text": "new'",
+     "rect": {
+      "left": 1065,
+      "top": 445,
+      "right": 1086,
+      "bottom": 451
+     }
+    },
+    {
+     "text": "pages",
+     "rect": {
+      "left": 1090,
+      "top": 445,
+      "right": 1120,
+      "bottom": 454
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": ": H eader rows",
+   "rect": {
+    "left": 1051,
+    "top": 467,
+    "right": 1119,
+    "bottom": 476
+   },
+   "words": [
+    {
+     "text": ":",
+     "rect": {
+      "left": 1051,
+      "top": 470,
+      "right": 1052,
+      "bottom": 476
+     }
+    },
+    {
+     "text": "H",
+     "rect": {
+      "left": 1054,
+      "top": 467,
+      "right": 1061,
+      "bottom": 476
+     }
+    },
+    {
+     "text": "eader",
+     "rect": {
+      "left": 1063,
+      "top": 467,
+      "right": 1092,
+      "bottom": 476
+     }
+    },
+    {
+     "text": "rows",
+     "rect": {
+      "left": 1095,
+      "top": 470,
+      "right": 1119,
+      "bottom": 476
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "ص لا تقسم الجدول على صفحات",
+   "rect": {
+    "left": 992,
+    "top": 489,
+    "right": 1150,
+    "bottom": 505
+   },
+   "words": [
+    {
+     "text": "ص",
+     "rect": {
+      "left": 1136,
+      "top": 489,
+      "right": 1150,
+      "bottom": 503
+     }
+    },
+    {
+     "text": "لا",
+     "rect": {
+      "left": 1125,
+      "top": 492,
+      "right": 1131,
+      "bottom": 502
+     }
+    },
+    {
+     "text": "تقسم",
+     "rect": {
+      "left": 1095,
+      "top": 493,
+      "right": 1123,
+      "bottom": 504
+     }
+    },
+    {
+     "text": "الجدول",
+     "rect": {
+      "left": 1059,
+      "top": 492,
+      "right": 1093,
+      "bottom": 505
+     }
+    },
+    {
+     "text": "على",
+     "rect": {
+      "left": 1035,
+      "top": 492,
+      "right": 1055,
+      "bottom": 504
+     }
+    },
+    {
+     "text": "صفحات",
+     "rect": {
+      "left": 992,
+      "top": 492,
+      "right": 1031,
+      "bottom": 502
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Jan",
+   "rect": {
+    "left": 801,
+    "top": 563,
+    "right": 818,
+    "bottom": 573
+   },
+   "words": [
+    {
+     "text": "Jan",
+     "rect": {
+      "left": 801,
+      "top": 563,
+      "right": 818,
+      "bottom": 573
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Feb",
+   "rect": {
+    "left": 840,
+    "top": 563,
+    "right": 858,
+    "bottom": 573
+   },
+   "words": [
+    {
+     "text": "Feb",
+     "rect": {
+      "left": 840,
+      "top": 563,
+      "right": 858,
+      "bottom": 573
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Mar",
+   "rect": {
+    "left": 878,
+    "top": 563,
+    "right": 899,
+    "bottom": 573
+   },
+   "words": [
+    {
+     "text": "Mar",
+     "rect": {
+      "left": 878,
+      "top": 563,
+      "right": 899,
+      "bottom": 573
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Total",
+   "rect": {
+    "left": 915,
+    "top": 563,
+    "right": 940,
+    "bottom": 573
+   },
+   "words": [
+    {
+     "text": "Total",
+     "rect": {
+      "left": 915,
+      "top": 563,
+      "right": 940,
+      "bottom": 573
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "[kfault Style",
+   "rect": {
+    "left": 1081,
+    "top": 563,
+    "right": 1147,
+    "bottom": 576
+   },
+   "words": [
+    {
+     "text": "[kfault",
+     "rect": {
+      "left": 1081,
+      "top": 563,
+      "right": 1119,
+      "bottom": 573
+     }
+    },
+    {
+     "text": "Style",
+     "rect": {
+      "left": 1121,
+      "top": 563,
+      "right": 1147,
+      "bottom": 576
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Nort",
+   "rect": {
+    "left": 769,
+    "top": 587,
+    "right": 793,
+    "bottom": 597
+   },
+   "words": [
+    {
+     "text": "Nort",
+     "rect": {
+      "left": 769,
+      "top": 587,
+      "right": 793,
+      "bottom": 597
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "6",
+   "rect": {
+    "left": 801,
+    "top": 587,
+    "right": 808,
+    "bottom": 597
+   },
+   "words": [
+    {
+     "text": "6",
+     "rect": {
+      "left": 801,
+      "top": 587,
+      "right": 808,
+      "bottom": 597
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "7",
+   "rect": {
+    "left": 839,
+    "top": 587,
+    "right": 846,
+    "bottom": 597
+   },
+   "words": [
+    {
+     "text": "7",
+     "rect": {
+      "left": 839,
+      "top": 587,
+      "right": 846,
+      "bottom": 597
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "8",
+   "rect": {
+    "left": 877,
+    "top": 587,
+    "right": 884,
+    "bottom": 597
+   },
+   "words": [
+    {
+     "text": "8",
+     "rect": {
+      "left": 877,
+      "top": 587,
+      "right": 884,
+      "bottom": 597
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "21",
+   "rect": {
+    "left": 915,
+    "top": 587,
+    "right": 926,
+    "bottom": 597
+   },
+   "words": [
+    {
+     "text": "21",
+     "rect": {
+      "left": 915,
+      "top": 587,
+      "right": 926,
+      "bottom": 597
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Box List Blue",
+   "rect": {
+    "left": 1079,
+    "top": 601,
+    "right": 1147,
+    "bottom": 611
+   },
+   "words": [
+    {
+     "text": "Box",
+     "rect": {
+      "left": 1079,
+      "top": 601,
+      "right": 1099,
+      "bottom": 611
+     }
+    },
+    {
+     "text": "List",
+     "rect": {
+      "left": 1103,
+      "top": 601,
+      "right": 1121,
+      "bottom": 611
+     }
+    },
+    {
+     "text": "Blue",
+     "rect": {
+      "left": 1124,
+      "top": 601,
+      "right": 1147,
+      "bottom": 611
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Mid",
+   "rect": {
+    "left": 769,
+    "top": 611,
+    "right": 789,
+    "bottom": 621
+   },
+   "words": [
+    {
+     "text": "Mid",
+     "rect": {
+      "left": 769,
+      "top": 611,
+      "right": 789,
+      "bottom": 621
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "11",
+   "rect": {
+    "left": 802,
+    "top": 611,
+    "right": 812,
+    "bottom": 620
+   },
+   "words": [
+    {
+     "text": "11",
+     "rect": {
+      "left": 802,
+      "top": 611,
+      "right": 812,
+      "bottom": 620
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "12",
+   "rect": {
+    "left": 840,
+    "top": 611,
+    "right": 852,
+    "bottom": 621
+   },
+   "words": [
+    {
+     "text": "12",
+     "rect": {
+      "left": 840,
+      "top": 611,
+      "right": 852,
+      "bottom": 621
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "13",
+   "rect": {
+    "left": 878,
+    "top": 611,
+    "right": 889,
+    "bottom": 621
+   },
+   "words": [
+    {
+     "text": "13",
+     "rect": {
+      "left": 878,
+      "top": 611,
+      "right": 889,
+      "bottom": 621
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "36",
+   "rect": {
+    "left": 915,
+    "top": 611,
+    "right": 928,
+    "bottom": 621
+   },
+   "words": [
+    {
+     "text": "36",
+     "rect": {
+      "left": 915,
+      "top": 611,
+      "right": 928,
+      "bottom": 621
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Box List Green",
+   "rect": {
+    "left": 1071,
+    "top": 620,
+    "right": 1146,
+    "bottom": 630
+   },
+   "words": [
+    {
+     "text": "Box",
+     "rect": {
+      "left": 1071,
+      "top": 620,
+      "right": 1091,
+      "bottom": 630
+     }
+    },
+    {
+     "text": "List",
+     "rect": {
+      "left": 1094,
+      "top": 620,
+      "right": 1113,
+      "bottom": 630
+     }
+    },
+    {
+     "text": "Green",
+     "rect": {
+      "left": 1115,
+      "top": 620,
+      "right": 1146,
+      "bottom": 630
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Sout 16",
+   "rect": {
+    "left": 768,
+    "top": 635,
+    "right": 814,
+    "bottom": 645
+   },
+   "words": [
+    {
+     "text": "Sout",
+     "rect": {
+      "left": 768,
+      "top": 635,
+      "right": 793,
+      "bottom": 645
+     }
+    },
+    {
+     "text": "16",
+     "rect": {
+      "left": 802,
+      "top": 635,
+      "right": 814,
+      "bottom": 645
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "17",
+   "rect": {
+    "left": 840,
+    "top": 635,
+    "right": 852,
+    "bottom": 644
+   },
+   "words": [
+    {
+     "text": "17",
+     "rect": {
+      "left": 840,
+      "top": 635,
+      "right": 852,
+      "bottom": 644
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "18",
+   "rect": {
+    "left": 878,
+    "top": 635,
+    "right": 890,
+    "bottom": 645
+   },
+   "words": [
+    {
+     "text": "18",
+     "rect": {
+      "left": 878,
+      "top": 635,
+      "right": 890,
+      "bottom": 645
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "51",
+   "rect": {
+    "left": 916,
+    "top": 635,
+    "right": 926,
+    "bottom": 645
+   },
+   "words": [
+    {
+     "text": "51",
+     "rect": {
+      "left": 916,
+      "top": 635,
+      "right": 926,
+      "bottom": 645
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Box List Red",
+   "rect": {
+    "left": 1082,
+    "top": 639,
+    "right": 1146,
+    "bottom": 649
+   },
+   "words": [
+    {
+     "text": "Box",
+     "rect": {
+      "left": 1082,
+      "top": 639,
+      "right": 1102,
+      "bottom": 649
+     }
+    },
+    {
+     "text": "List",
+     "rect": {
+      "left": 1105,
+      "top": 639,
+      "right": 1124,
+      "bottom": 649
+     }
+    },
+    {
+     "text": "Red",
+     "rect": {
+      "left": 1127,
+      "top": 639,
+      "right": 1146,
+      "bottom": 649
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Box List Yellow",
+   "rect": {
+    "left": 1069,
+    "top": 658,
+    "right": 1146,
+    "bottom": 668
+   },
+   "words": [
+    {
+     "text": "Box",
+     "rect": {
+      "left": 1069,
+      "top": 658,
+      "right": 1088,
+      "bottom": 668
+     }
+    },
+    {
+     "text": "List",
+     "rect": {
+      "left": 1092,
+      "top": 658,
+      "right": 1110,
+      "bottom": 668
+     }
+    },
+    {
+     "text": "Yellow",
+     "rect": {
+      "left": 1112,
+      "top": 658,
+      "right": 1146,
+      "bottom": 667
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Total",
+   "rect": {
+    "left": 768,
+    "top": 659,
+    "right": 793,
+    "bottom": 669
+   },
+   "words": [
+    {
+     "text": "Total",
+     "rect": {
+      "left": 768,
+      "top": 659,
+      "right": 793,
+      "bottom": 669
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "33",
+   "rect": {
+    "left": 802,
+    "top": 659,
+    "right": 813,
+    "bottom": 669
+   },
+   "words": [
+    {
+     "text": "33",
+     "rect": {
+      "left": 802,
+      "top": 659,
+      "right": 813,
+      "bottom": 669
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "36",
+   "rect": {
+    "left": 839,
+    "top": 659,
+    "right": 852,
+    "bottom": 669
+   },
+   "words": [
+    {
+     "text": "36",
+     "rect": {
+      "left": 839,
+      "top": 659,
+      "right": 852,
+      "bottom": 669
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "39",
+   "rect": {
+    "left": 878,
+    "top": 659,
+    "right": 890,
+    "bottom": 669
+   },
+   "words": [
+    {
+     "text": "39",
+     "rect": {
+      "left": 878,
+      "top": 659,
+      "right": 890,
+      "bottom": 669
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "108",
+   "rect": {
+    "left": 916,
+    "top": 659,
+    "right": 934,
+    "bottom": 669
+   },
+   "words": [
+    {
+     "text": "108",
+     "rect": {
+      "left": 916,
+      "top": 659,
+      "right": 934,
+      "bottom": 669
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Elegant",
+   "rect": {
+    "left": 1107,
+    "top": 677,
+    "right": 1147,
+    "bottom": 690
+   },
+   "words": [
+    {
+     "text": "Elegant",
+     "rect": {
+      "left": 1107,
+      "top": 677,
+      "right": 1147,
+      "bottom": 690
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}

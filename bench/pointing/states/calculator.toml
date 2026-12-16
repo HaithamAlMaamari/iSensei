@@ -6,3 +6,22 @@ processes = ["calculatorapp.exe", "applicationframehost.exe"]
 [states.main]
 title = "Calculator in Standard mode showing 1250"
 setup = ["Open Calculator, Standard mode, default size. Type 1250."]
+
+[states.scientific]
+title = "Calculator in Scientific mode showing 1250"
+setup = ["Open Calculator, menu > Scientific, maximise the window. Type 1250."]
+
+[states.nav]
+title = "Calculator with the navigation menu open"
+setup = [
+  "From main (Standard mode), click the menu button at the top left so the list of modes and converters shows.",
+  "During the capture delay click the Calculator title bar, not the menu.",
+]
+
+[states.length]
+title = "Length converter"
+setup = ["Open Calculator, menu > Length. Leave the default units, type 12."]
+
+[states.date]
+title = "Date calculation"
+setup = ["Open Calculator, menu > Date calculation. Leave Difference between dates selected."]

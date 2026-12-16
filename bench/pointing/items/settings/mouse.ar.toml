@@ -1,0 +1,97 @@
+# settings / mouse, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "settings"
+state = "mouse"
+lang = "ar"
+# Arabic questions on the English UI: Windows apps follow the Windows display language.
+ui = ["en"]
+
+[[items]]
+id = "settings.mouse.ar.001"
+q = "بدّل الزر اليمين واليسار، أنا أعسر"
+targets = ["ms_primary"]
+kind = "task"
+
+[[items]]
+id = "settings.mouse.ar.002"
+q = "خفّف سرعة المؤشر"
+targets = ["ms_speed"]
+kind = "task"
+
+[[items]]
+id = "settings.mouse.ar.003"
+q = "خلّه ينزل أسطر أكثر مع كل لفة"
+targets = ["ms_lines"]
+kind = "task"
+
+[[items]]
+id = "settings.mouse.ar.004"
+q = "خلّ العجلة تنزل صفحة كاملة كل مرة"
+targets = ["ms_wheel"]
+kind = "task"
+
+[[items]]
+id = "settings.mouse.ar.005"
+q = "كبّر مؤشر الماوس"
+targets = ["ms_pointer"]
+kind = "task"
+
+[[items]]
+id = "settings.mouse.ar.006"
+q = "غيّر لون المؤشر"
+targets = ["ms_pointer"]
+kind = "task"
+
+[[items]]
+id = "settings.mouse.ar.007"
+q = "أبي أمرّر النوافذ بدون ما أضغط عليها"
+targets = ["ms_inactive"]
+kind = "task"
+
+[[items]]
+id = "settings.mouse.ar.008"
+q = "غيّر سرعة النقر المزدوج"
+targets = ["ms_access", "ms_additional"]
+kind = "task"
+
+[[items]]
+id = "settings.mouse.ar.009"
+q = "طفّي تسريع الماوس"
+targets = ["ms_precision", "ms_additional"]
+kind = "task"
+
+[[items]]
+id = "settings.mouse.ar.010"
+q = "اعكس اتجاه التمرير"
+targets = ["ms_scroll_dir"]
+kind = "task"
+
+[[items]]
+id = "settings.mouse.ar.011"
+q = "أبي أوصّل ماوس لاسلكي جديد"
+targets = ["nav_bluetooth"]
+kind = "first_step"
+
+[[items]]
+id = "settings.mouse.ar.012"
+q = "غيّر لغة الكيبورد"
+targets = ["nav_time_language"]
+kind = "first_step"
+
+[[items]]
+id = "settings.mouse.ar.013"
+q = "نظّف الماوس"
+none = true
+kind = "none"
+
+[[items]]
+id = "settings.mouse.ar.014"
+q = "اشحن بطارية الماوس"
+none = true
+kind = "none"
+
+[[items]]
+id = "settings.mouse.ar.015"
+q = "لا تخلّ المؤشر يعلق على الحافة بين شاشتيني"
+targets = ["ms_multi_display"]
+kind = "task"

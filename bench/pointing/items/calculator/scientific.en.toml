@@ -1,0 +1,144 @@
+# calculator / scientific, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "calculator"
+state = "scientific"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "calculator.scientific.en.001"
+q = "What's the sine of 30?"
+targets = ["trig"]
+kind = "first_step"
+
+[[items]]
+id = "calculator.scientific.en.002"
+q = "Take the log base 10"
+targets = ["log"]
+kind = "task"
+
+[[items]]
+id = "calculator.scientific.en.003"
+q = "Natural log of this number"
+targets = ["ln"]
+kind = "task"
+
+[[items]]
+id = "calculator.scientific.en.004"
+q = "Put in pi"
+targets = ["pi"]
+kind = "task"
+
+[[items]]
+id = "calculator.scientific.en.005"
+q = "Work out the factorial"
+targets = ["factorial"]
+kind = "task"
+
+[[items]]
+id = "calculator.scientific.en.006"
+q = "Raise this to the power of 5"
+targets = ["xpowy"]
+kind = "task"
+
+[[items]]
+id = "calculator.scientific.en.007"
+q = "10 to the power of this number"
+targets = ["tenpow"]
+kind = "task"
+
+[[items]]
+id = "calculator.scientific.en.008"
+q = "Open a bracket"
+targets = ["open_paren"]
+kind = "task"
+
+[[items]]
+id = "calculator.scientific.en.009"
+q = "Give me the absolute value"
+targets = ["abs"]
+kind = "task"
+
+[[items]]
+id = "calculator.scientific.en.010"
+q = "What's the remainder after dividing by 7?"
+targets = ["mod"]
+kind = "task"
+
+[[items]]
+id = "calculator.scientific.en.011"
+q = "Switch angles to radians"
+targets = ["angle"]
+kind = "task"
+
+[[items]]
+id = "calculator.scientific.en.012"
+q = "Show the result in scientific notation"
+targets = ["fe"]
+kind = "task"
+
+[[items]]
+id = "calculator.scientific.en.013"
+q = "Find the cube root"
+targets = ["second"]
+kind = "first_step"
+
+[[items]]
+id = "calculator.scientific.en.014"
+q = "Put in the number e"
+targets = ["euler"]
+kind = "task"
+
+[[items]]
+id = "calculator.scientific.en.015"
+q = "To type 3 × 10^8 in scientific notation, which key goes between the 3 and the 8?"
+targets = ["exp"]
+kind = "direct"
+
+[[items]]
+id = "calculator.scientific.en.016"
+q = "Square this number"
+targets = ["sci_square"]
+kind = "task"
+
+[[items]]
+id = "calculator.scientific.en.017"
+q = "Round this down to a whole number"
+targets = ["function"]
+kind = "first_step"
+
+[[items]]
+id = "calculator.scientific.en.018"
+q = "Go back to the simple calculator"
+targets = ["nav"]
+kind = "first_step"
+
+[[items]]
+id = "calculator.scientific.en.019"
+q = "Solve this equation for x"
+none = true
+kind = "none"
+
+[[items]]
+id = "calculator.scientific.en.020"
+q = "Convert this to Roman numerals"
+none = true
+kind = "none"
+
+[[items]]
+id = "calculator.scientific.en.021"
+q = "Close the bracket"
+targets = ["close_paren"]
+kind = "task"
+
+[[items]]
+id = "calculator.scientific.en.022"
+q = "Cube this number"
+targets = ["second"]
+kind = "first_step"
+
+[[items]]
+id = "calculator.scientific.en.023"
+q = "Use gradians for angles"
+targets = ["angle"]
+kind = "task"

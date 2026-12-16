@@ -62,8 +62,8 @@ kind = "task"
 [[items]]
 id = "calculator.main.en.010"
 q = "Work out 15 percent of this"
-targets = ["percent"]
-kind = "task"
+targets = ["percent", "multiply"]
+kind = "first_step"
 
 [[items]]
 id = "calculator.main.en.011"
@@ -148,3 +148,45 @@ id = "calculator.main.en.024"
 q = "Type a 7"
 targets = ["seven"]
 kind = "task"
+
+[[items]]
+id = "calculator.main.en.025"
+q = "Where's the menu?"
+targets = ["nav"]
+kind = "direct"
+
+[[items]]
+id = "calculator.main.en.026"
+q = "Clear what's stored in memory"
+targets = ["mem_clear"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.en.027"
+q = "Add this to the number in memory"
+targets = ["mem_add"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.en.028"
+q = "Subtract this from the number in memory"
+targets = ["mem_sub"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.en.029"
+q = "Show everything I saved in memory"
+targets = ["mem_list"]
+kind = "task"
+
+[[items]]
+id = "calculator.main.en.030"
+q = "Draw a graph of y = 2x"
+targets = ["nav"]
+kind = "first_step"
+
+[[items]]
+id = "calculator.main.en.031"
+q = "Email this result to my boss"
+none = true
+kind = "none"

@@ -1,0 +1,73 @@
+# paint / properties, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "paint"
+state = "properties"
+lang = "ar"
+# Arabic questions on the English UI: Windows apps follow the Windows display language.
+ui = ["en"]
+
+[[items]]
+id = "paint.properties.ar.001"
+q = "اعرض المقاسات بالسنتيمتر"
+targets = ["ip_cm"]
+kind = "task"
+
+[[items]]
+id = "paint.properties.ar.002"
+q = "اعرض المقاسات بالإنش"
+targets = ["ip_inches"]
+kind = "task"
+
+[[items]]
+id = "paint.properties.ar.003"
+q = "خلّ الوحدة بالبكسل"
+targets = ["ip_pixels"]
+kind = "task"
+
+[[items]]
+id = "paint.properties.ar.004"
+q = "خلّ عرض اللوحة 1024"
+targets = ["ip_width"]
+kind = "task"
+
+[[items]]
+id = "paint.properties.ar.005"
+q = "غيّر ارتفاع اللوحة"
+targets = ["ip_height"]
+kind = "task"
+
+[[items]]
+id = "paint.properties.ar.006"
+q = "حوّل الصورة لأبيض وأسود"
+none = true
+kind = "none"
+
+[[items]]
+id = "paint.properties.ar.007"
+q = "رجّع المقاس الافتراضي"
+targets = ["ip_default"]
+kind = "task"
+
+[[items]]
+id = "paint.properties.ar.008"
+q = "أكّد هذه الخصائص"
+targets = ["ip_ok"]
+kind = "task"
+
+[[items]]
+id = "paint.properties.ar.009"
+q = "سكّر بدون ما تحفظ التغييرات"
+targets = ["ip_cancel"]
+kind = "task"
+
+[[items]]
+id = "paint.properties.ar.010"
+q = "أضف عنوان واسم المؤلف للملف"
+none = true
+kind = "none"
+
+[[items]]
+id = "paint.properties.ar.011"
+q = "خلّ الدقة 300 نقطة في الإنش"
+none = true
+kind = "none"

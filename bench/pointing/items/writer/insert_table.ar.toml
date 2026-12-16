@@ -1,0 +1,66 @@
+# writer / insert_table, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "writer"
+state = "insert_table"
+lang = "ar"
+ui = ["ar", "en"]
+
+[[items]]
+id = "writer.insert_table.ar.001"
+q = "أبي 5 أعمدة"
+targets = ["it_columns"]
+kind = "task"
+
+[[items]]
+id = "writer.insert_table.ar.002"
+q = "خلّها 10 صفوف"
+targets = ["it_rows"]
+kind = "task"
+
+[[items]]
+id = "writer.insert_table.ar.003"
+q = "بدون صف عناوين لو سمحت"
+targets = ["it_heading"]
+kind = "task"
+
+[[items]]
+id = "writer.insert_table.ar.004"
+q = "كرّر صف العناوين في كل صفحة"
+targets = ["it_repeat"]
+kind = "task"
+
+[[items]]
+id = "writer.insert_table.ar.005"
+q = "سمِّ الجدول"
+targets = ["it_name"]
+kind = "task"
+
+[[items]]
+id = "writer.insert_table.ar.006"
+q = "اختار شكل جاهز للجدول"
+targets = ["it_styles"]
+kind = "task"
+
+[[items]]
+id = "writer.insert_table.ar.007"
+q = "أنشئ الجدول"
+targets = ["it_insert"]
+kind = "task"
+
+[[items]]
+id = "writer.insert_table.ar.008"
+q = "لا تخلّ الجدول ينقسم بين الصفحات"
+targets = ["it_nosplit"]
+kind = "task"
+
+[[items]]
+id = "writer.insert_table.ar.009"
+q = "ادمج هاتين الخليتين"
+none = true
+kind = "none"
+
+[[items]]
+id = "writer.insert_table.ar.010"
+q = "أبي 3 أعمدة بس"
+targets = ["it_columns"]
+kind = "task"

@@ -1,0 +1,72 @@
+# paint / properties, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "paint"
+state = "properties"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "paint.properties.en.001"
+q = "Show the size in centimetres"
+targets = ["ip_cm"]
+kind = "task"
+
+[[items]]
+id = "paint.properties.en.002"
+q = "Show the size in inches"
+targets = ["ip_inches"]
+kind = "task"
+
+[[items]]
+id = "paint.properties.en.003"
+q = "Use pixels as the unit"
+targets = ["ip_pixels"]
+kind = "task"
+
+[[items]]
+id = "paint.properties.en.004"
+q = "Make the canvas 1024 wide"
+targets = ["ip_width"]
+kind = "task"
+
+[[items]]
+id = "paint.properties.en.005"
+q = "Change the canvas height"
+targets = ["ip_height"]
+kind = "task"
+
+[[items]]
+id = "paint.properties.en.006"
+q = "Make the image black and white"
+none = true
+kind = "none"
+
+[[items]]
+id = "paint.properties.en.007"
+q = "Go back to the default size"
+targets = ["ip_default"]
+kind = "task"
+
+[[items]]
+id = "paint.properties.en.008"
+q = "Confirm these properties"
+targets = ["ip_ok"]
+kind = "task"
+
+[[items]]
+id = "paint.properties.en.009"
+q = "Close without keeping these changes"
+targets = ["ip_cancel"]
+kind = "task"
+
+[[items]]
+id = "paint.properties.en.010"
+q = "Add a title and author name to the file"
+none = true
+kind = "none"
+
+[[items]]
+id = "paint.properties.en.011"
+q = "Set the resolution to 300 DPI"
+none = true
+kind = "none"

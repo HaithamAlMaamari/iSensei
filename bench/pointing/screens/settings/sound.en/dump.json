@@ -1,0 +1,2848 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "systemsettings.exe",
+  "title": "Settings",
+  "class_name": "ApplicationFrameWindow",
+  "rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "image_size": [
+  1920,
+  1032
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 60 mirrored 4",
+  "privacy_hidden: 5"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 20,
+  "accessibility": 113,
+  "ocr": 1874,
+  "candidates": 2,
+  "total": 2338
+ },
+ "counts": {
+  "accessibility_nodes": 137,
+  "ocr_lines": 57,
+  "candidates": 58,
+  "from_accessibility": 58,
+  "from_ocr": 0,
+  "masked": 1
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Back",
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "NavigationViewBackButton",
+   "rect": {
+    "left": 4,
+    "top": 6,
+    "right": 44,
+    "bottom": 42
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Settings",
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "SettingsLabel",
+   "rect": {
+    "left": 50,
+    "top": 16,
+    "right": 1732,
+    "bottom": 32
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Search box, Find a setting",
+   "containers": [
+    "Settings"
+   ],
+   "ocr_text": "Q",
+   "automation_id": "CommandSearchTextBox",
+   "rect": {
+    "left": 702,
+    "top": 8,
+    "right": 1218,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimise Settings",
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "Minimize",
+   "rect": {
+    "left": 1782,
+    "top": 0,
+    "right": 1828,
+    "bottom": 32
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Restore Settings",
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "Maximize",
+   "rect": {
+    "left": 1828,
+    "top": 0,
+    "right": 1874,
+    "bottom": 32
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close Settings",
+   "containers": [
+    "Settings"
+   ],
+   "ocr_text": "x",
+   "automation_id": "Close",
+   "rect": {
+    "left": 1874,
+    "top": 0,
+    "right": 1920,
+    "bottom": 32
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "[hidden]",
+   "nearby_text": [
+    "User profile picture",
+    "[hidden]",
+    "[hidden email]"
+   ],
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "UserProfileControlButton",
+   "rect": {
+    "left": 5,
+    "top": 49,
+    "right": 295,
+    "bottom": 124
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": true,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "System",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 610,
+    "top": 51,
+    "right": 744,
+    "bottom": 95
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Sound",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 745,
+    "top": 54,
+    "right": 827,
+    "bottom": 92
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Output",
+   "containers": [
+    "Output",
+    "Settings"
+   ],
+   "rect": {
+    "left": 611,
+    "top": 111,
+    "right": 1611,
+    "bottom": 130
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Home",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 143,
+    "right": 296,
+    "bottom": 179
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Choose where to play sound. System selected. Apps might have their own settings.",
+   "containers": [
+    "Choose where to play sound. System selected. Apps might hav…",
+    "Output",
+    "Settings"
+   ],
+   "ocr_text": "ه",
+   "automation_id": "SystemSettings_Audio_OutputCollectionHeader_EntityItem",
+   "rect": {
+    "left": 612,
+    "top": 139,
+    "right": 1566,
+    "bottom": 206
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Choose where to play sound",
+   "containers": [
+    "Choose where to play sound. System selected. Apps might hav…",
+    "Choose where to play sound. System selected. Apps might hav…",
+    "Output"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 155,
+    "right": 846,
+    "bottom": 174
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "System",
+   "containers": [
+    "Choose where to play sound. System selected. Apps might hav…",
+    "Choose where to play sound. System selected. Apps might hav…",
+    "Output"
+   ],
+   "automation_id": "SystemSettings_Audio_OutputCollectionHeader_ValueTextBlock",
+   "rect": {
+    "left": 1522,
+    "top": 163,
+    "right": 1566,
+    "bottom": 182
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Show more settings",
+   "containers": [
+    "Choose where to play sound. System selected. Apps might hav…",
+    "Output",
+    "Settings"
+   ],
+   "automation_id": "EntityItemButton",
+   "rect": {
+    "left": 1570,
+    "top": 157,
+    "right": 1602,
+    "bottom": 189
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Apps might have their own settings",
+   "containers": [
+    "Choose where to play sound. System selected. Apps might hav…",
+    "Choose where to play sound. System selected. Apps might hav…",
+    "Output"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 174,
+    "right": 863,
+    "bottom": 190
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "System",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 183,
+    "right": 296,
+    "bottom": 219
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Bluetooth & devices",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 223,
+    "right": 296,
+    "bottom": 259
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "System",
+   "containers": [
+    "System",
+    "Choose where to play sound. System selected. Apps might hav…",
+    "Output"
+   ],
+   "automation_id": "EntityItemButton",
+   "rect": {
+    "left": 612,
+    "top": 207,
+    "right": 1610,
+    "bottom": 276
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "System",
+   "nearby_text": [
+    "[hidden]",
+    "Default device"
+   ],
+   "containers": [
+    "System",
+    "Choose where to play sound. System selected. Apps might hav…",
+    "Output"
+   ],
+   "ocr_text": "[hidden]",
+   "rect": {
+    "left": 670,
+    "top": 216,
+    "right": 847,
+    "bottom": 267
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Network & internet",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 263,
+    "right": 296,
+    "bottom": 299
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Personalisation",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 303,
+    "right": 296,
+    "bottom": 339
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "[hidden]",
+   "containers": [
+    "[hidden]",
+    "Choose where to play sound. System selected. Apps might hav…",
+    "Output"
+   ],
+   "automation_id": "EntityItemButton",
+   "rect": {
+    "left": 612,
+    "top": 277,
+    "right": 1610,
+    "bottom": 346
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": true,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "[hidden]",
+   "nearby_text": [
+    "[hidden]",
+    "Enabled"
+   ],
+   "containers": [
+    "[hidden]",
+    "Choose where to play sound. System selected. Apps might hav…",
+    "Output"
+   ],
+   "ocr_text": "[hidden]",
+   "rect": {
+    "left": 670,
+    "top": 286,
+    "right": 859,
+    "bottom": 337
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": true,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Apps",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 343,
+    "right": 296,
+    "bottom": 379
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Sample",
+   "containers": [
+    "Sample",
+    "Choose where to play sound. System selected. Apps might hav…",
+    "Output"
+   ],
+   "automation_id": "EntityItemButton",
+   "rect": {
+    "left": 612,
+    "top": 347,
+    "right": 1610,
+    "bottom": 416
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Sample",
+   "nearby_text": [
+    "[hidden]",
+    "Default communications device"
+   ],
+   "containers": [
+    "Sample",
+    "Choose where to play sound. System selected. Apps might hav…",
+    "Output"
+   ],
+   "ocr_text": "[hidden]",
+   "rect": {
+    "left": 670,
+    "top": 356,
+    "right": 869,
+    "bottom": 407
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Accounts",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 383,
+    "right": 296,
+    "bottom": 419
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Time & language",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 423,
+    "right": 296,
+    "bottom": 459
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Chat",
+   "containers": [
+    "Chat",
+    "Choose where to play sound. System selected. Apps might hav…",
+    "Output"
+   ],
+   "automation_id": "EntityItemButton",
+   "rect": {
+    "left": 612,
+    "top": 417,
+    "right": 1610,
+    "bottom": 486
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 31,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Chat",
+   "nearby_text": [
+    "[hidden]",
+    "Enabled"
+   ],
+   "containers": [
+    "Chat",
+    "Choose where to play sound. System selected. Apps might hav…",
+    "Output"
+   ],
+   "ocr_text": "[hidden]",
+   "rect": {
+    "left": 670,
+    "top": 426,
+    "right": 847,
+    "bottom": 477
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 32,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Gaming",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 463,
+    "right": 296,
+    "bottom": 499
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 33,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Accessibility",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 503,
+    "right": 296,
+    "bottom": 539
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 34,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Game",
+   "containers": [
+    "Game",
+    "Choose where to play sound. System selected. Apps might hav…",
+    "Output"
+   ],
+   "automation_id": "EntityItemButton",
+   "rect": {
+    "left": 612,
+    "top": 487,
+    "right": 1610,
+    "bottom": 556
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 35,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Game",
+   "nearby_text": [
+    "[hidden]",
+    "Enabled"
+   ],
+   "containers": [
+    "Game",
+    "Choose where to play sound. System selected. Apps might hav…",
+    "Output"
+   ],
+   "ocr_text": "[hidden]",
+   "rect": {
+    "left": 670,
+    "top": 496,
+    "right": 847,
+    "bottom": 547
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 36,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Privacy & security",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 543,
+    "right": 296,
+    "bottom": 579
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 37,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Windows Update",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 583,
+    "right": 296,
+    "bottom": 619
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 38,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Music",
+   "containers": [
+    "Music",
+    "Choose where to play sound. System selected. Apps might hav…",
+    "Output"
+   ],
+   "automation_id": "EntityItemButton",
+   "rect": {
+    "left": 612,
+    "top": 557,
+    "right": 1610,
+    "bottom": 626
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 39,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Music",
+   "nearby_text": [
+    "[hidden]",
+    "Enabled"
+   ],
+   "containers": [
+    "Music",
+    "Choose where to play sound. System selected. Apps might hav…",
+    "Output"
+   ],
+   "ocr_text": "[hidden]",
+   "rect": {
+    "left": 670,
+    "top": 566,
+    "right": 847,
+    "bottom": 617
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 40,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Digital Audio (S/PDIF)",
+   "containers": [
+    "Digital Audio (S/PDIF)",
+    "Choose where to play sound. System selected. Apps might hav…",
+    "Output"
+   ],
+   "automation_id": "EntityItemButton",
+   "rect": {
+    "left": 612,
+    "top": 627,
+    "right": 1610,
+    "bottom": 696
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 41,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Digital Audio (S/PDIF)",
+   "nearby_text": [
+    "High Definition Audio Device",
+    "Enabled"
+   ],
+   "containers": [
+    "Digital Audio (S/PDIF)",
+    "Choose where to play sound. System selected. Apps might hav…",
+    "Output"
+   ],
+   "ocr_text": "High Definition Audio Device | Enabled",
+   "rect": {
+    "left": 670,
+    "top": 636,
+    "right": 856,
+    "bottom": 687
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 42,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "[hidden]",
+   "containers": [
+    "[hidden]",
+    "Choose where to play sound. System selected. Apps might hav…",
+    "Output"
+   ],
+   "automation_id": "EntityItemButton",
+   "rect": {
+    "left": 612,
+    "top": 697,
+    "right": 1610,
+    "bottom": 766
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": true,
+   "script": "latin"
+  },
+  {
+   "id": 43,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "[hidden]",
+   "nearby_text": [
+    "[hidden]",
+    "Enabled"
+   ],
+   "containers": [
+    "[hidden]",
+    "Choose where to play sound. System selected. Apps might hav…",
+    "Output"
+   ],
+   "ocr_text": "[hidden]",
+   "rect": {
+    "left": 670,
+    "top": 706,
+    "right": 859,
+    "bottom": 757
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": true,
+   "script": "latin"
+  },
+  {
+   "id": 44,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Pair a new output device",
+   "containers": [
+    "Choose where to play sound. System selected. Apps might hav…",
+    "Output",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Audio_BluetoothLauncher_Output_EntityItem",
+   "rect": {
+    "left": 612,
+    "top": 767,
+    "right": 1610,
+    "bottom": 817
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 45,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Pair a new output device",
+   "containers": [
+    "Pair a new output device",
+    "Choose where to play sound. System selected. Apps might hav…",
+    "Output"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 783,
+    "right": 822,
+    "bottom": 802
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 46,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Add device",
+   "containers": [
+    "Pair a new output device",
+    "Choose where to play sound. System selected. Apps might hav…",
+    "Output"
+   ],
+   "automation_id": "SystemSettings_Audio_BluetoothLauncher_Output_Button",
+   "rect": {
+    "left": 1436,
+    "top": 776,
+    "right": 1566,
+    "bottom": 808
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 47,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Volume",
+   "containers": [
+    "Output",
+    "Settings"
+   ],
+   "ocr_text": "68 ه)",
+   "automation_id": "SystemSettings_Audio_Output_VolumeValue_EntityItem",
+   "rect": {
+    "left": 611,
+    "top": 821,
+    "right": 1611,
+    "bottom": 890
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 48,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Volume",
+   "containers": [
+    "Volume",
+    "Output",
+    "Settings"
+   ],
+   "rect": {
+    "left": 628,
+    "top": 846,
+    "right": 675,
+    "bottom": 865
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 49,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Mute volume",
+   "containers": [
+    "Volume",
+    "Output",
+    "Settings"
+   ],
+   "rect": {
+    "left": 1336,
+    "top": 840,
+    "right": 1366,
+    "bottom": 872
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 50,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "68",
+   "containers": [
+    "Volume",
+    "Output",
+    "Settings"
+   ],
+   "rect": {
+    "left": 1372,
+    "top": 846,
+    "right": 1388,
+    "bottom": 865
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 51,
+   "source": "uia",
+   "control_type": "Slider",
+   "name": "Adjust the output volume",
+   "nearby_text": [
+    "68"
+   ],
+   "containers": [
+    "Volume",
+    "Output",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Audio_Output_VolumeValue_Slider",
+   "rect": {
+    "left": 1394,
+    "top": 840,
+    "right": 1594,
+    "bottom": 872
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 52,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Mono audio",
+   "containers": [
+    "Output",
+    "Settings"
+   ],
+   "rect": {
+    "left": 628,
+    "top": 911,
+    "right": 704,
+    "bottom": 930
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 53,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Mono audio",
+   "containers": [
+    "Output",
+    "Settings"
+   ],
+   "ocr_text": "Off",
+   "automation_id": "SystemSettings_Audio_MonoMixState_ToggleSwitch",
+   "rect": {
+    "left": 1522,
+    "top": 908,
+    "right": 1594,
+    "bottom": 948
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 54,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Combine left and right audio channels into one",
+   "containers": [
+    "Output",
+    "Settings"
+   ],
+   "rect": {
+    "left": 628,
+    "top": 930,
+    "right": 884,
+    "bottom": 946
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 55,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Input",
+   "containers": [
+    "Input",
+    "Settings"
+   ],
+   "rect": {
+    "left": 611,
+    "top": 995,
+    "right": 1611,
+    "bottom": 1014
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 56,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Input",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 611,
+    "top": 995,
+    "right": 1611,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 57,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "[hidden]",
+   "containers": [
+    "Input",
+    "Settings"
+   ],
+   "rect": {
+    "left": 611,
+    "top": 1022,
+    "right": 1611,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": true,
+   "script": "latin"
+  },
+  {
+   "id": 58,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "[hidden]",
+   "containers": [
+    "[hidden]",
+    "Input",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Audio_InputCollectionHeader_EntityItem",
+   "rect": {
+    "left": 612,
+    "top": 1023,
+    "right": 1566,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": true,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "x",
+   "rect": {
+    "left": 1892,
+    "top": 11,
+    "right": 1902,
+    "bottom": 21
+   },
+   "words": [
+    {
+     "text": "x",
+     "rect": {
+      "left": 1892,
+      "top": 11,
+      "right": 1902,
+      "bottom": 21
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Q",
+   "rect": {
+    "left": 716,
+    "top": 18,
+    "right": 729,
+    "bottom": 31
+   },
+   "words": [
+    {
+     "text": "Q",
+     "rect": {
+      "left": 716,
+      "top": 18,
+      "right": 729,
+      "bottom": 31
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Find a setting",
+   "rect": {
+    "left": 744,
+    "top": 18,
+    "right": 826,
+    "bottom": 33
+   },
+   "words": [
+    {
+     "text": "Find",
+     "rect": {
+      "left": 744,
+      "top": 18,
+      "right": 769,
+      "bottom": 30
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 774,
+      "top": 22,
+      "right": 780,
+      "bottom": 30
+     }
+    },
+    {
+     "text": "setting",
+     "rect": {
+      "left": 785,
+      "top": 18,
+      "right": 826,
+      "bottom": 33
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Settings",
+   "rect": {
+    "left": 50,
+    "top": 20,
+    "right": 94,
+    "bottom": 33
+   },
+   "words": [
+    {
+     "text": "Settings",
+     "rect": {
+      "left": 50,
+      "top": 20,
+      "right": 94,
+      "bottom": 33
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Sound",
+   "rect": {
+    "left": 745,
+    "top": 64,
+    "right": 825,
+    "bottom": 86
+   },
+   "words": [
+    {
+     "text": "Sound",
+     "rect": {
+      "left": 745,
+      "top": 64,
+      "right": 825,
+      "bottom": 86
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "System >",
+   "rect": {
+    "left": 611,
+    "top": 65,
+    "right": 728,
+    "bottom": 92
+   },
+   "words": [
+    {
+     "text": "System",
+     "rect": {
+      "left": 611,
+      "top": 65,
+      "right": 701,
+      "bottom": 92
+     }
+    },
+    {
+     "text": ">",
+     "rect": {
+      "left": 720,
+      "top": 69,
+      "right": 728,
+      "bottom": 81
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "[hidden]",
+   "rect": {
+    "left": 89,
+    "top": 74,
+    "right": 219,
+    "bottom": 86
+   },
+   "words": [],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "[hidden email]",
+   "rect": {
+    "left": 88,
+    "top": 93,
+    "right": 216,
+    "bottom": 106
+   },
+   "words": [
+    {
+     "text": "[hidden email]",
+     "rect": {
+      "left": 88,
+      "top": 93,
+      "right": 216,
+      "bottom": 106
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Output",
+   "rect": {
+    "left": 611,
+    "top": 116,
+    "right": 657,
+    "bottom": 129
+   },
+   "words": [
+    {
+     "text": "Output",
+     "rect": {
+      "left": 611,
+      "top": 116,
+      "right": 657,
+      "bottom": 129
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Home",
+   "rect": {
+    "left": 61,
+    "top": 157,
+    "right": 98,
+    "bottom": 168
+   },
+   "words": [
+    {
+     "text": "Home",
+     "rect": {
+      "left": 61,
+      "top": 157,
+      "right": 98,
+      "bottom": 168
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Choose where to play sound",
+   "rect": {
+    "left": 670,
+    "top": 160,
+    "right": 845,
+    "bottom": 174
+   },
+   "words": [
+    {
+     "text": "Choose",
+     "rect": {
+      "left": 670,
+      "top": 160,
+      "right": 717,
+      "bottom": 171
+     }
+    },
+    {
+     "text": "where",
+     "rect": {
+      "left": 720,
+      "top": 160,
+      "right": 758,
+      "bottom": 171
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 761,
+      "top": 161,
+      "right": 774,
+      "bottom": 171
+     }
+    },
+    {
+     "text": "play",
+     "rect": {
+      "left": 779,
+      "top": 160,
+      "right": 804,
+      "bottom": 174
+     }
+    },
+    {
+     "text": "sound",
+     "rect": {
+      "left": 808,
+      "top": 160,
+      "right": 845,
+      "bottom": 171
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "ه",
+   "rect": {
+    "left": 630,
+    "top": 164,
+    "right": 651,
+    "bottom": 182
+   },
+   "words": [
+    {
+     "text": "ه",
+     "rect": {
+      "left": 630,
+      "top": 164,
+      "right": 651,
+      "bottom": 182
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "System",
+   "rect": {
+    "left": 1523,
+    "top": 168,
+    "right": 1565,
+    "bottom": 181
+   },
+   "words": [
+    {
+     "text": "System",
+     "rect": {
+      "left": 1523,
+      "top": 168,
+      "right": 1565,
+      "bottom": 181
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Apps might have their own settings",
+   "rect": {
+    "left": 670,
+    "top": 178,
+    "right": 862,
+    "bottom": 191
+   },
+   "words": [
+    {
+     "text": "Apps",
+     "rect": {
+      "left": 670,
+      "top": 179,
+      "right": 698,
+      "bottom": 190
+     }
+    },
+    {
+     "text": "might",
+     "rect": {
+      "left": 701,
+      "top": 178,
+      "right": 733,
+      "bottom": 191
+     }
+    },
+    {
+     "text": "have",
+     "rect": {
+      "left": 737,
+      "top": 178,
+      "right": 762,
+      "bottom": 188
+     }
+    },
+    {
+     "text": "their",
+     "rect": {
+      "left": 765,
+      "top": 178,
+      "right": 790,
+      "bottom": 188
+     }
+    },
+    {
+     "text": "own",
+     "rect": {
+      "left": 794,
+      "top": 181,
+      "right": 816,
+      "bottom": 188
+     }
+    },
+    {
+     "text": "settings",
+     "rect": {
+      "left": 820,
+      "top": 178,
+      "right": 862,
+      "bottom": 191
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "System",
+   "rect": {
+    "left": 60,
+    "top": 197,
+    "right": 104,
+    "bottom": 211
+   },
+   "words": [
+    {
+     "text": "System",
+     "rect": {
+      "left": 60,
+      "top": 197,
+      "right": 104,
+      "bottom": 211
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "O System",
+   "rect": {
+    "left": 670,
+    "top": 221,
+    "right": 742,
+    "bottom": 242
+   },
+   "words": [
+    {
+     "text": "O",
+     "rect": {
+      "left": 670,
+      "top": 222,
+      "right": 690,
+      "bottom": 242
+     }
+    },
+    {
+     "text": "System",
+     "rect": {
+      "left": 698,
+      "top": 221,
+      "right": 742,
+      "bottom": 235
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Bluetooth & devices",
+   "rect": {
+    "left": 61,
+    "top": 236,
+    "right": 185,
+    "bottom": 248
+   },
+   "words": [
+    {
+     "text": "Bluetooth",
+     "rect": {
+      "left": 61,
+      "top": 237,
+      "right": 120,
+      "bottom": 248
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 125,
+      "top": 237,
+      "right": 135,
+      "bottom": 248
+     }
+    },
+    {
+     "text": "devices",
+     "rect": {
+      "left": 140,
+      "top": 236,
+      "right": 185,
+      "bottom": 248
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "[hidden]",
+   "rect": {
+    "left": 698,
+    "top": 239,
+    "right": 846,
+    "bottom": 249
+   },
+   "words": [],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Default device",
+   "rect": {
+    "left": 699,
+    "top": 255,
+    "right": 775,
+    "bottom": 264
+   },
+   "words": [
+    {
+     "text": "Default",
+     "rect": {
+      "left": 699,
+      "top": 255,
+      "right": 737,
+      "bottom": 264
+     }
+    },
+    {
+     "text": "device",
+     "rect": {
+      "left": 741,
+      "top": 255,
+      "right": 775,
+      "bottom": 264
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Network & internet",
+   "rect": {
+    "left": 61,
+    "top": 276,
+    "right": 180,
+    "bottom": 288
+   },
+   "words": [
+    {
+     "text": "Network",
+     "rect": {
+      "left": 61,
+      "top": 277,
+      "right": 113,
+      "bottom": 288
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 118,
+      "top": 277,
+      "right": 127,
+      "bottom": 288
+     }
+    },
+    {
+     "text": "internet",
+     "rect": {
+      "left": 132,
+      "top": 276,
+      "right": 180,
+      "bottom": 288
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "[hidden]",
+   "rect": {
+    "left": 698,
+    "top": 291,
+    "right": 741,
+    "bottom": 303
+   },
+   "words": [],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "[hidden]",
+   "rect": {
+    "left": 699,
+    "top": 309,
+    "right": 859,
+    "bottom": 321
+   },
+   "words": [],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Personalisation",
+   "rect": {
+    "left": 61,
+    "top": 316,
+    "right": 153,
+    "bottom": 328
+   },
+   "words": [
+    {
+     "text": "Personalisation",
+     "rect": {
+      "left": 61,
+      "top": 316,
+      "right": 153,
+      "bottom": 328
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Enabled",
+   "rect": {
+    "left": 699,
+    "top": 325,
+    "right": 741,
+    "bottom": 335
+   },
+   "words": [
+    {
+     "text": "Enabled",
+     "rect": {
+      "left": 699,
+      "top": 325,
+      "right": 741,
+      "bottom": 335
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Apps",
+   "rect": {
+    "left": 60,
+    "top": 357,
+    "right": 92,
+    "bottom": 371
+   },
+   "words": [
+    {
+     "text": "Apps",
+     "rect": {
+      "left": 60,
+      "top": 357,
+      "right": 92,
+      "bottom": 371
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Sample",
+   "rect": {
+    "left": 698,
+    "top": 361,
+    "right": 744,
+    "bottom": 375
+   },
+   "words": [
+    {
+     "text": "Sample",
+     "rect": {
+      "left": 698,
+      "top": 361,
+      "right": 744,
+      "bottom": 375
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "[hidden]",
+   "rect": {
+    "left": 698,
+    "top": 379,
+    "right": 846,
+    "bottom": 389
+   },
+   "words": [],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Default communications device",
+   "rect": {
+    "left": 699,
+    "top": 395,
+    "right": 868,
+    "bottom": 404
+   },
+   "words": [
+    {
+     "text": "Default",
+     "rect": {
+      "left": 699,
+      "top": 395,
+      "right": 737,
+      "bottom": 404
+     }
+    },
+    {
+     "text": "communications",
+     "rect": {
+      "left": 741,
+      "top": 395,
+      "right": 830,
+      "bottom": 404
+     }
+    },
+    {
+     "text": "device",
+     "rect": {
+      "left": 834,
+      "top": 395,
+      "right": 868,
+      "bottom": 404
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Accounts",
+   "rect": {
+    "left": 60,
+    "top": 397,
+    "right": 117,
+    "bottom": 408
+   },
+   "words": [
+    {
+     "text": "Accounts",
+     "rect": {
+      "left": 60,
+      "top": 397,
+      "right": 117,
+      "bottom": 408
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Chat",
+   "rect": {
+    "left": 698,
+    "top": 431,
+    "right": 727,
+    "bottom": 442
+   },
+   "words": [
+    {
+     "text": "Chat",
+     "rect": {
+      "left": 698,
+      "top": 431,
+      "right": 727,
+      "bottom": 442
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Time & language",
+   "rect": {
+    "left": 60,
+    "top": 436,
+    "right": 167,
+    "bottom": 451
+   },
+   "words": [
+    {
+     "text": "Time",
+     "rect": {
+      "left": 60,
+      "top": 436,
+      "right": 90,
+      "bottom": 448
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 95,
+      "top": 437,
+      "right": 105,
+      "bottom": 448
+     }
+    },
+    {
+     "text": "language",
+     "rect": {
+      "left": 110,
+      "top": 437,
+      "right": 167,
+      "bottom": 451
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "[hidden]",
+   "rect": {
+    "left": 698,
+    "top": 449,
+    "right": 846,
+    "bottom": 459
+   },
+   "words": [],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Enabled",
+   "rect": {
+    "left": 699,
+    "top": 465,
+    "right": 741,
+    "bottom": 474
+   },
+   "words": [
+    {
+     "text": "Enabled",
+     "rect": {
+      "left": 699,
+      "top": 465,
+      "right": 741,
+      "bottom": 474
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Gaming",
+   "rect": {
+    "left": 60,
+    "top": 476,
+    "right": 108,
+    "bottom": 491
+   },
+   "words": [
+    {
+     "text": "Gaming",
+     "rect": {
+      "left": 60,
+      "top": 476,
+      "right": 108,
+      "bottom": 491
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Game",
+   "rect": {
+    "left": 698,
+    "top": 501,
+    "right": 735,
+    "bottom": 512
+   },
+   "words": [
+    {
+     "text": "Game",
+     "rect": {
+      "left": 698,
+      "top": 501,
+      "right": 735,
+      "bottom": 512
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Accessibility",
+   "rect": {
+    "left": 60,
+    "top": 516,
+    "right": 135,
+    "bottom": 531
+   },
+   "words": [
+    {
+     "text": "Accessibility",
+     "rect": {
+      "left": 60,
+      "top": 516,
+      "right": 135,
+      "bottom": 531
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "[hidden]",
+   "rect": {
+    "left": 698,
+    "top": 519,
+    "right": 846,
+    "bottom": 529
+   },
+   "words": [],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Enabled",
+   "rect": {
+    "left": 699,
+    "top": 535,
+    "right": 741,
+    "bottom": 545
+   },
+   "words": [
+    {
+     "text": "Enabled",
+     "rect": {
+      "left": 699,
+      "top": 535,
+      "right": 741,
+      "bottom": 545
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Privacy & security",
+   "rect": {
+    "left": 61,
+    "top": 556,
+    "right": 170,
+    "bottom": 571
+   },
+   "words": [
+    {
+     "text": "Privacy",
+     "rect": {
+      "left": 61,
+      "top": 556,
+      "right": 104,
+      "bottom": 571
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 108,
+      "top": 557,
+      "right": 118,
+      "bottom": 568
+     }
+    },
+    {
+     "text": "security",
+     "rect": {
+      "left": 122,
+      "top": 556,
+      "right": 170,
+      "bottom": 571
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Music",
+   "rect": {
+    "left": 699,
+    "top": 570,
+    "right": 735,
+    "bottom": 582
+   },
+   "words": [
+    {
+     "text": "Music",
+     "rect": {
+      "left": 699,
+      "top": 570,
+      "right": 735,
+      "bottom": 582
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "[hidden]",
+   "rect": {
+    "left": 698,
+    "top": 589,
+    "right": 846,
+    "bottom": 599
+   },
+   "words": [],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Windows Update",
+   "rect": {
+    "left": 60,
+    "top": 596,
+    "right": 167,
+    "bottom": 611
+   },
+   "words": [
+    {
+     "text": "Windows",
+     "rect": {
+      "left": 60,
+      "top": 596,
+      "right": 117,
+      "bottom": 608
+     }
+    },
+    {
+     "text": "Update",
+     "rect": {
+      "left": 122,
+      "top": 597,
+      "right": 167,
+      "bottom": 611
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Enabled",
+   "rect": {
+    "left": 699,
+    "top": 605,
+    "right": 741,
+    "bottom": 614
+   },
+   "words": [
+    {
+     "text": "Enabled",
+     "rect": {
+      "left": 699,
+      "top": 605,
+      "right": 741,
+      "bottom": 614
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Digital Audio (S/PDIF)",
+   "rect": {
+    "left": 699,
+    "top": 640,
+    "right": 832,
+    "bottom": 655
+   },
+   "words": [
+    {
+     "text": "Digital",
+     "rect": {
+      "left": 699,
+      "top": 640,
+      "right": 738,
+      "bottom": 655
+     }
+    },
+    {
+     "text": "Audio",
+     "rect": {
+      "left": 742,
+      "top": 640,
+      "right": 779,
+      "bottom": 652
+     }
+    },
+    {
+     "text": "(S/PDIF)",
+     "rect": {
+      "left": 783,
+      "top": 641,
+      "right": 832,
+      "bottom": 654
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "High Definition Audio Device",
+   "rect": {
+    "left": 699,
+    "top": 659,
+    "right": 855,
+    "bottom": 671
+   },
+   "words": [
+    {
+     "text": "High",
+     "rect": {
+      "left": 699,
+      "top": 659,
+      "right": 723,
+      "bottom": 671
+     }
+    },
+    {
+     "text": "Definition",
+     "rect": {
+      "left": 728,
+      "top": 659,
+      "right": 780,
+      "bottom": 668
+     }
+    },
+    {
+     "text": "Audio",
+     "rect": {
+      "left": 784,
+      "top": 659,
+      "right": 816,
+      "bottom": 668
+     }
+    },
+    {
+     "text": "Device",
+     "rect": {
+      "left": 820,
+      "top": 659,
+      "right": 855,
+      "bottom": 668
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Enabled",
+   "rect": {
+    "left": 699,
+    "top": 675,
+    "right": 741,
+    "bottom": 685
+   },
+   "words": [
+    {
+     "text": "Enabled",
+     "rect": {
+      "left": 699,
+      "top": 675,
+      "right": 741,
+      "bottom": 685
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "[hidden]",
+   "rect": {
+    "left": 698,
+    "top": 711,
+    "right": 771,
+    "bottom": 722
+   },
+   "words": [],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "[hidden]",
+   "rect": {
+    "left": 699,
+    "top": 729,
+    "right": 859,
+    "bottom": 741
+   },
+   "words": [],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Enabled",
+   "rect": {
+    "left": 699,
+    "top": 745,
+    "right": 741,
+    "bottom": 755
+   },
+   "words": [
+    {
+     "text": "Enabled",
+     "rect": {
+      "left": 699,
+      "top": 745,
+      "right": 741,
+      "bottom": 755
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Add device",
+   "rect": {
+    "left": 1467,
+    "top": 786,
+    "right": 1536,
+    "bottom": 798
+   },
+   "words": [
+    {
+     "text": "Add",
+     "rect": {
+      "left": 1467,
+      "top": 787,
+      "right": 1492,
+      "bottom": 798
+     }
+    },
+    {
+     "text": "device",
+     "rect": {
+      "left": 1497,
+      "top": 786,
+      "right": 1536,
+      "bottom": 798
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Pair a new output device",
+   "rect": {
+    "left": 671,
+    "top": 787,
+    "right": 822,
+    "bottom": 801
+   },
+   "words": [
+    {
+     "text": "Pair",
+     "rect": {
+      "left": 671,
+      "top": 787,
+      "right": 693,
+      "bottom": 799
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 697,
+      "top": 791,
+      "right": 703,
+      "bottom": 799
+     }
+    },
+    {
+     "text": "new",
+     "rect": {
+      "left": 708,
+      "top": 791,
+      "right": 733,
+      "bottom": 799
+     }
+    },
+    {
+     "text": "output",
+     "rect": {
+      "left": 737,
+      "top": 789,
+      "right": 779,
+      "bottom": 801
+     }
+    },
+    {
+     "text": "device",
+     "rect": {
+      "left": 783,
+      "top": 787,
+      "right": 822,
+      "bottom": 799
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "68 ه)",
+   "rect": {
+    "left": 1342,
+    "top": 847,
+    "right": 1387,
+    "bottom": 865
+   },
+   "words": [
+    {
+     "text": "68",
+     "rect": {
+      "left": 1372,
+      "top": 851,
+      "right": 1387,
+      "bottom": 862
+     }
+    },
+    {
+     "text": "ه)",
+     "rect": {
+      "left": 1342,
+      "top": 847,
+      "right": 1363,
+      "bottom": 865
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Volume",
+   "rect": {
+    "left": 628,
+    "top": 851,
+    "right": 675,
+    "bottom": 862
+   },
+   "words": [
+    {
+     "text": "Volume",
+     "rect": {
+      "left": 628,
+      "top": 851,
+      "right": 675,
+      "bottom": 862
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Mono audio",
+   "rect": {
+    "left": 629,
+    "top": 915,
+    "right": 704,
+    "bottom": 927
+   },
+   "words": [
+    {
+     "text": "Mono",
+     "rect": {
+      "left": 629,
+      "top": 916,
+      "right": 665,
+      "bottom": 927
+     }
+    },
+    {
+     "text": "audio",
+     "rect": {
+      "left": 669,
+      "top": 915,
+      "right": 704,
+      "bottom": 927
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Off",
+   "rect": {
+    "left": 1522,
+    "top": 924,
+    "right": 1542,
+    "bottom": 935
+   },
+   "words": [
+    {
+     "text": "Off",
+     "rect": {
+      "left": 1522,
+      "top": 924,
+      "right": 1542,
+      "bottom": 935
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Combine left and right audio channels into one",
+   "rect": {
+    "left": 628,
+    "top": 934,
+    "right": 884,
+    "bottom": 947
+   },
+   "words": [
+    {
+     "text": "Combine",
+     "rect": {
+      "left": 628,
+      "top": 934,
+      "right": 677,
+      "bottom": 944
+     }
+    },
+    {
+     "text": "left",
+     "rect": {
+      "left": 681,
+      "top": 934,
+      "right": 698,
+      "bottom": 944
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 701,
+      "top": 934,
+      "right": 721,
+      "bottom": 944
+     }
+    },
+    {
+     "text": "right",
+     "rect": {
+      "left": 725,
+      "top": 934,
+      "right": 751,
+      "bottom": 947
+     }
+    },
+    {
+     "text": "audio",
+     "rect": {
+      "left": 754,
+      "top": 934,
+      "right": 784,
+      "bottom": 944
+     }
+    },
+    {
+     "text": "channels",
+     "rect": {
+      "left": 788,
+      "top": 934,
+      "right": 835,
+      "bottom": 944
+     }
+    },
+    {
+     "text": "into",
+     "rect": {
+      "left": 839,
+      "top": 934,
+      "right": 860,
+      "bottom": 944
+     }
+    },
+    {
+     "text": "one",
+     "rect": {
+      "left": 864,
+      "top": 937,
+      "right": 884,
+      "bottom": 944
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Input",
+   "rect": {
+    "left": 612,
+    "top": 1000,
+    "right": 645,
+    "bottom": 1013
+   },
+   "words": [
+    {
+     "text": "Input",
+     "rect": {
+      "left": 612,
+      "top": 1000,
+      "right": 645,
+      "bottom": 1013
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}

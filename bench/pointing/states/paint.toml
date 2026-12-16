@@ -5,3 +5,18 @@ processes = ["mspaint.exe"]
 [states.main]
 title = "Paint with a blank canvas"
 setup = ["Open Paint, maximise it, blank canvas, Pencil tool selected."]
+
+[states.resize]
+title = "Resize and Skew dialog"
+setup = ["From main: press Ctrl+W (Image > Resize and skew). Leave the values as they are."]
+
+[states.properties]
+title = "Image properties dialog"
+setup = ["From main: press Ctrl+E (File > Image properties). Leave the values as they are."]
+
+[states.text]
+title = "Text tool in use, text box open with a word typed"
+setup = [
+  "From main: choose the Text tool (A), drag a text box on the canvas and type Hello.",
+  "Keep the text box open. During the capture delay click the Paint title bar, not the canvas.",
+]

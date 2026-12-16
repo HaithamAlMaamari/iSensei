@@ -1,0 +1,145 @@
+# calculator / scientific, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "calculator"
+state = "scientific"
+lang = "ar"
+# Arabic questions on the English UI: Windows apps follow the Windows display language.
+ui = ["en"]
+
+[[items]]
+id = "calculator.scientific.ar.001"
+q = "كم جيب الزاوية 30؟"
+targets = ["trig"]
+kind = "first_step"
+
+[[items]]
+id = "calculator.scientific.ar.002"
+q = "احسب اللوغاريتم للأساس 10"
+targets = ["log"]
+kind = "task"
+
+[[items]]
+id = "calculator.scientific.ar.003"
+q = "اللوغاريتم الطبيعي لهذا الرقم"
+targets = ["ln"]
+kind = "task"
+
+[[items]]
+id = "calculator.scientific.ar.004"
+q = "أدخل باي"
+targets = ["pi"]
+kind = "task"
+
+[[items]]
+id = "calculator.scientific.ar.005"
+q = "احسب المضروب"
+targets = ["factorial"]
+kind = "task"
+
+[[items]]
+id = "calculator.scientific.ar.006"
+q = "ارفع هذا للأس 5"
+targets = ["xpowy"]
+kind = "task"
+
+[[items]]
+id = "calculator.scientific.ar.007"
+q = "10 أس هذا الرقم"
+targets = ["tenpow"]
+kind = "task"
+
+[[items]]
+id = "calculator.scientific.ar.008"
+q = "افتح قوس"
+targets = ["open_paren"]
+kind = "task"
+
+[[items]]
+id = "calculator.scientific.ar.009"
+q = "أبي القيمة المطلقة"
+targets = ["abs"]
+kind = "task"
+
+[[items]]
+id = "calculator.scientific.ar.010"
+q = "كم الباقي بعد القسمة على 7؟"
+targets = ["mod"]
+kind = "task"
+
+[[items]]
+id = "calculator.scientific.ar.011"
+q = "حوّل الزوايا للراديان"
+targets = ["angle"]
+kind = "task"
+
+[[items]]
+id = "calculator.scientific.ar.012"
+q = "اعرض النتيجة بالصيغة العلمية"
+targets = ["fe"]
+kind = "task"
+
+[[items]]
+id = "calculator.scientific.ar.013"
+q = "أبي الجذر التكعيبي"
+targets = ["second"]
+kind = "first_step"
+
+[[items]]
+id = "calculator.scientific.ar.014"
+q = "أدخل العدد e"
+targets = ["euler"]
+kind = "task"
+
+[[items]]
+id = "calculator.scientific.ar.015"
+q = "أبي أكتب 3 × 10 أس 8 بالصيغة العلمية، أي زر أضغط بين الـ 3 والـ 8؟"
+targets = ["exp"]
+kind = "direct"
+
+[[items]]
+id = "calculator.scientific.ar.016"
+q = "ربّع هذا الرقم"
+targets = ["sci_square"]
+kind = "task"
+
+[[items]]
+id = "calculator.scientific.ar.017"
+q = "قرّب الرقم لأقل عدد صحيح"
+targets = ["function"]
+kind = "first_step"
+
+[[items]]
+id = "calculator.scientific.ar.018"
+q = "رجّعني للحاسبة العادية"
+targets = ["nav"]
+kind = "first_step"
+
+[[items]]
+id = "calculator.scientific.ar.019"
+q = "حل هذه المعادلة وطلّع قيمة x"
+none = true
+kind = "none"
+
+[[items]]
+id = "calculator.scientific.ar.020"
+q = "حوّل الرقم لأرقام رومانية"
+none = true
+kind = "none"
+
+[[items]]
+id = "calculator.scientific.ar.021"
+q = "سكّر القوس"
+targets = ["close_paren"]
+kind = "task"
+
+[[items]]
+id = "calculator.scientific.ar.022"
+q = "أبي مكعب هذا الرقم"
+targets = ["second"]
+kind = "first_step"
+
+[[items]]
+id = "calculator.scientific.ar.023"
+q = "استخدم الغراد للزوايا"
+targets = ["angle"]
+kind = "task"

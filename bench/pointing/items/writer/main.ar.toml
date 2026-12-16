@@ -1,0 +1,270 @@
+# writer / main, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "writer"
+state = "main"
+lang = "ar"
+ui = ["ar", "en"]
+
+[[items]]
+id = "writer.main.ar.001"
+q = "خلّ هذه الكلمة عريضة"
+targets = ["w_bold"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.002"
+q = "خلّها مائلة"
+targets = ["w_italic"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.003"
+q = "حط خط تحتها"
+targets = ["w_underline"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.004"
+q = "شطّب على هذه الكلمة"
+targets = ["w_strike"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.005"
+q = "غيّر الخط إلى Arial"
+targets = ["w_font_name"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.006"
+q = "كبّر حجم الخط"
+targets = ["w_font_size", "w_grow"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.007"
+q = "خلّ لون الكتابة أحمر"
+targets = ["w_font_color"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.008"
+q = "ظلّلها بالأصفر"
+targets = ["w_highlight"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.009"
+q = "وسّط هذه الفقرة"
+targets = ["w_center"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.010"
+q = "اضبط الفقرة من الجهتين"
+targets = ["w_justify"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.011"
+q = "سوّ قائمة نقطية"
+targets = ["w_bullets"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.012"
+q = "سوّ قائمة مرقمة"
+targets = ["w_numbering"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.013"
+q = "خلّ هذا السطر عنوان"
+targets = ["w_para_style", "w_sb_styles"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.014"
+q = "خلّ المسافة بين الأسطر مزدوجة"
+targets = ["w_line_spacing"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.015"
+q = "أدرج جدول"
+targets = ["w_table", "menu_table"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.016"
+q = "أدرج صورة"
+targets = ["w_image"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.017"
+q = "احفظه PDF"
+targets = ["w_pdf"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.018"
+q = "اطبع الرسالة"
+targets = ["w_print"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.019"
+q = "احفظ التعديلات"
+targets = ["w_save"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.020"
+q = "دقّق الإملاء"
+targets = ["w_spelling"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.021"
+q = "كم كلمة فيه؟"
+targets = ["w_word_count"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.022"
+q = "استبدل كلمة بكلمة ثانية في كل المستند"
+targets = ["w_find_replace"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.023"
+q = "أضف تعليق هنا"
+targets = ["w_comment"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.024"
+q = "تتبّع تعديلاتي عشان يشوفونها غيري"
+targets = ["menu_edit", "w_track_changes"]
+kind = "first_step"
+
+[[items]]
+id = "writer.main.ar.025"
+q = "ابدأ صفحة جديدة من هنا"
+targets = ["w_page_break"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.026"
+q = "أضف حاشية سفلية"
+targets = ["w_footnote"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.027"
+q = "حوّل هذه الكلمة لرابط"
+targets = ["w_hyperlink"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.028"
+q = "خلّها مرتفعة فوق السطر"
+targets = ["w_superscript"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.029"
+q = "تراجع عن هذا"
+targets = ["w_undo"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.030"
+q = "أظهر علامات الفقرات المخفية"
+targets = ["w_formatting_marks"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.031"
+q = "غيّر هوامش الصفحة"
+targets = ["menu_format", "w_sb_page"]
+kind = "first_step"
+
+[[items]]
+id = "writer.main.ar.032"
+q = "شيل كل التنسيق من هذا"
+targets = ["w_clear_format"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.033"
+q = "أزِح هذه الفقرة للداخل"
+targets = ["w_indent_inc"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.034"
+q = "سجّل لي فيديو وأنا أقرأ هذا"
+none = true
+kind = "none"
+
+[[items]]
+id = "writer.main.ar.035"
+q = "أرسل هذه الرسالة على الواتساب"
+none = true
+kind = "none"
+
+[[items]]
+id = "writer.main.ar.036"
+q = "افتح مستند جديد فاضي"
+targets = ["w_new"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.037"
+q = "الصق اللي نسخته"
+targets = ["w_paste"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.038"
+q = "أدرج رمز خاص مثل ©"
+targets = ["w_symbol"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.039"
+q = "أضف رسم بياني"
+targets = ["w_chart"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.040"
+q = "خلّها منخفضة تحت السطر مثل رقم 2 في H2O"
+targets = ["w_subscript"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.041"
+q = "أبي أتنقل بين عناوين المستند"
+targets = ["w_navigator"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.042"
+q = "أضف حاشية ختامية"
+targets = ["w_endnote"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.043"
+q = "خلّ اتجاه الفقرة من اليمين لليسار"
+targets = ["w_rtl"]
+kind = "task"
+
+[[items]]
+id = "writer.main.ar.044"
+q = "اقرأ الرسالة بصوت عالي"
+none = true
+kind = "none"

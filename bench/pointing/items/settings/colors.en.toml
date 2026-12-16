@@ -1,0 +1,90 @@
+# settings / colors, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "settings"
+state = "colors"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "settings.colors.en.001"
+q = "Turn on dark mode"
+targets = ["col_mode"]
+kind = "task"
+
+[[items]]
+id = "settings.colors.en.002"
+q = "Turn off the see-through effects"
+targets = ["col_transparency"]
+kind = "task"
+
+[[items]]
+id = "settings.colors.en.003"
+q = "Change the highlight colour to green"
+targets = ["col_greens", "col_recent_green"]
+kind = "task"
+
+[[items]]
+id = "settings.colors.en.004"
+q = "Pick the accent colour from my wallpaper automatically"
+targets = ["col_accent"]
+kind = "task"
+
+[[items]]
+id = "settings.colors.en.005"
+q = "Show my accent colour on the taskbar"
+targets = ["col_taskbar"]
+kind = "task"
+
+[[items]]
+id = "settings.colors.en.006"
+q = "Go back to the dark green I used before"
+targets = ["col_recent_green"]
+kind = "task"
+
+[[items]]
+id = "settings.colors.en.007"
+q = "Make my own custom colour"
+targets = ["col_custom"]
+kind = "task"
+
+[[items]]
+id = "settings.colors.en.008"
+q = "Use a high contrast theme"
+targets = ["nav_accessibility"]
+kind = "first_step"
+
+[[items]]
+id = "settings.colors.en.009"
+q = "Dark mode for apps only, not Windows"
+targets = ["col_mode"]
+kind = "task"
+
+[[items]]
+id = "settings.colors.en.010"
+q = "Change my wallpaper"
+targets = ["nav_personalization", "breadcrumb_personalization"]
+kind = "first_step"
+
+[[items]]
+id = "settings.colors.en.011"
+q = "Install a new theme"
+targets = ["nav_personalization", "breadcrumb_personalization"]
+kind = "first_step"
+
+[[items]]
+id = "settings.colors.en.012"
+q = "Change the colour of my Excel cells"
+none = true
+kind = "none"
+
+[[items]]
+id = "settings.colors.en.013"
+q = "Make my photos black and white"
+none = true
+kind = "none"
+
+[[items]]
+id = "settings.colors.en.014"
+q = "Stop colouring the Start menu and taskbar"
+targets = ["col_taskbar"]
+kind = "task"

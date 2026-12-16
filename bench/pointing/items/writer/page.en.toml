@@ -1,0 +1,84 @@
+# writer / page, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "writer"
+state = "page"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "writer.page.en.001"
+q = "Turn the page sideways"
+targets = ["pg_landscape"]
+kind = "task"
+
+[[items]]
+id = "writer.page.en.002"
+q = "Use Letter size paper"
+targets = ["pg_format"]
+kind = "task"
+
+[[items]]
+id = "writer.page.en.003"
+q = "Change the top margin"
+targets = ["pg_top"]
+kind = "task"
+
+[[items]]
+id = "writer.page.en.004"
+q = "Make the left margin wider"
+targets = ["pg_left"]
+kind = "task"
+
+[[items]]
+id = "writer.page.en.005"
+q = "Change the bottom margin"
+targets = ["pg_bottom"]
+kind = "task"
+
+[[items]]
+id = "writer.page.en.006"
+q = "Add a header"
+targets = ["pg_tab_header"]
+kind = "first_step"
+
+[[items]]
+id = "writer.page.en.007"
+q = "Add a footer"
+targets = ["pg_tab_footer"]
+kind = "first_step"
+
+[[items]]
+id = "writer.page.en.008"
+q = "Split the page into two columns"
+targets = ["pg_tab_columns"]
+kind = "first_step"
+
+[[items]]
+id = "writer.page.en.009"
+q = "Give the page a background colour"
+targets = ["pg_tab_area"]
+kind = "first_step"
+
+[[items]]
+id = "writer.page.en.010"
+q = "Put a border around the page"
+targets = ["pg_tab_borders"]
+kind = "first_step"
+
+[[items]]
+id = "writer.page.en.011"
+q = "Number the pages with Roman numerals"
+targets = ["pg_numbers"]
+kind = "task"
+
+[[items]]
+id = "writer.page.en.012"
+q = "Insert a page break here"
+none = true
+kind = "none"
+
+[[items]]
+id = "writer.page.en.013"
+q = "Use A4 paper"
+targets = ["pg_format"]
+kind = "task"

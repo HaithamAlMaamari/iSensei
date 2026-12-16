@@ -1,0 +1,90 @@
+# paint / resize, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "paint"
+state = "resize"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "paint.resize.en.001"
+q = "Make it exactly 800 pixels wide"
+targets = ["rs_pixels", "rs_width"]
+kind = "first_step"
+
+[[items]]
+id = "paint.resize.en.002"
+q = "Make the picture half its size"
+targets = ["rs_width", "rs_height"]
+kind = "task"
+
+[[items]]
+id = "paint.resize.en.003"
+q = "Change only the width without changing the height"
+targets = ["rs_keep_ratio"]
+kind = "first_step"
+
+[[items]]
+id = "paint.resize.en.004"
+q = "Where do I keep the proportions locked?"
+targets = ["rs_keep_ratio"]
+kind = "direct"
+
+[[items]]
+id = "paint.resize.en.005"
+q = "Set the height to 600 pixels"
+targets = ["rs_pixels", "rs_height"]
+kind = "first_step"
+
+[[items]]
+id = "paint.resize.en.006"
+q = "Slant the picture sideways"
+targets = ["rs_skew_h"]
+kind = "task"
+
+[[items]]
+id = "paint.resize.en.007"
+q = "Tilt it vertically by 10 degrees"
+targets = ["rs_skew_v"]
+kind = "task"
+
+[[items]]
+id = "paint.resize.en.008"
+q = "Apply these changes"
+targets = ["rs_ok"]
+kind = "task"
+
+[[items]]
+id = "paint.resize.en.009"
+q = "Close this without changing anything"
+targets = ["rs_cancel"]
+kind = "task"
+
+[[items]]
+id = "paint.resize.en.010"
+q = "Where do I choose to resize by percentage?"
+targets = ["rs_percent"]
+kind = "direct"
+
+[[items]]
+id = "paint.resize.en.011"
+q = "Make it twice as big"
+targets = ["rs_width", "rs_height"]
+kind = "task"
+
+[[items]]
+id = "paint.resize.en.012"
+q = "Use pixels instead of percent"
+targets = ["rs_pixels"]
+kind = "task"
+
+[[items]]
+id = "paint.resize.en.013"
+q = "Rotate the picture 90 degrees"
+none = true
+kind = "none"
+
+[[items]]
+id = "paint.resize.en.014"
+q = "Turn the picture black and white"
+none = true
+kind = "none"
