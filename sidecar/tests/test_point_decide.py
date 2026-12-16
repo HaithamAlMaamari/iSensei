@@ -480,3 +480,18 @@ def test_a_low_confidence_picker_never_agrees() -> None:
 
     d, _ = run({"picker": [reply(7, confidence="low")], "checker": [reply(7)]})
     assert d.action == "not_sure" and d.reason == "picker_unsure"
+
+
+def test_screen_parts_come_first_and_are_marked_for_the_cache() -> None:
+    # Two questions about one screen must send the same prefix (instructions,
+    # screenshot, box list) so the second one reads it from the prompt cache.
+    _d1, first = run({"picker": [reply(7)], "checker": [reply(7)]}, "Make it bold")
+    _d2, second = run({"picker": [reply(7)], "checker": [reply(7)]}, "Where is Bold?")
+    a, b = first.requests[0][1], second.requests[0][1]
+    assert a.cache_system and a.system == b.system
+    image, boxes, asked = a.messages[0].parts
+    assert isinstance(image, ImagePart) and not image.cache
+    assert isinstance(boxes, TextPart) and boxes.cache and boxes.text.startswith("Numbered boxes")
+    assert isinstance(asked, TextPart) and not asked.cache and "Make it bold" in asked.text
+    assert a.messages[0].parts[:2] == b.messages[0].parts[:2]
+    assert "Make it bold" not in boxes.text

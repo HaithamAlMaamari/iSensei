@@ -184,6 +184,16 @@ pick per round, for the test bench), `latency_ms`, `usage`.
 Images stay in memory; marks are drawn in pure Python (no Pillow). Neither the
 question nor any pixels are logged.
 
+Prompt caching: each request sends the parts that stay the same for one screen
+first (instructions, then the marked screenshot, then the box list) and the
+question last. With Claude the instructions and the box list are marked as cache
+points, so a second question about an unchanged screen within 5 minutes reads
+nearly the whole prompt from the cache (billed at a twentieth of the input price on
+Opus 5.5; the first request pays a quarter extra to write it). Gemini caches
+matching prefixes on its own once they pass its minimum size. `usage` gives
+`input_tokens` (all input), `cache_read_tokens` and `cache_write_tokens`, per pick
+and in total.
+
 Quick offline check of the logic (the official score is the test bench's):
 
 ```powershell

@@ -161,6 +161,8 @@ def single(ts: TestSet, head: dict[str, Any], records: list[dict[str, Any]]) -> 
             "",
             f"- Latency: median {t.percentile(0.5)} ms, 95th percentile {t.percentile(0.95)} ms",
             f"- Tokens per case: {t.input_tokens // per} in, {t.output_tokens // per} out",
+            f"- Prompt cache per case: {t.cache_read_tokens // per} of the input read from "
+            f"the cache, {t.cache_write_tokens // per} written to it",
             "",
         ]
 

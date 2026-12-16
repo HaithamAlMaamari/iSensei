@@ -2,6 +2,13 @@
 
 All notable changes to iSensei. Versions follow [Semantic Versioning](https://semver.org/). Each release is on the [releases page](https://github.com/HaithamAlMaamari/iSensei/releases) with its installer.
 
+## [Unreleased]
+
+### Changed
+
+- Cheaper questions: requests to the models now put what stays the same for a screen (instructions, screenshot, list of boxes) before the question, and mark it for Claude's prompt cache. Asking again about the same screen reads most of the prompt from the cache at a fraction of the price. Answers are unaffected; only the order of the prompt parts changed.
+- The test bench asks one screen at a time so its questions share the cache, and records cached tokens.
+
 ## [0.1.1] - 2026-12-16
 
 Easier to set up.
