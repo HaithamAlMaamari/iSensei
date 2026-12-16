@@ -70,3 +70,39 @@ def test_resolve_report_suggests_near_misses(tmp_path: Path, real: TestSet) -> N
     ts = load_testset(screens_root=dest_root)
     text = "\n".join(resolve_report(ts, ts.screens[("calc", "sort", "en")]))
     assert "MISSING so_asc" in text and "Ascending order" in text
+
+
+def test_redact_hides_personal_text_and_paints_it_over() -> None:
+    import io
+
+    from PIL import Image
+
+    from isensei_bench.capture import HIDDEN, redact
+
+    img = Image.new("RGB", (100, 50), (255, 255, 255))
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+
+    def box(left: int, top: int) -> dict[str, int]:
+        return {"left": left, "top": top, "right": left + 20, "bottom": top + 10}
+
+    dump = {
+        "window": {"title": "Settings", "rect": {"left": 0, "top": 0, "right": 100, "bottom": 50}},
+        "candidates": [
+            {"id": 1, "name": "Sam Example", "rect": box(10, 10)},
+            {"id": 2, "name": "Display", "rect": box(40, 10)},
+            {"id": 3, "name": "", "rect": box(70, 30)},
+        ],
+        "ocr_lines": [
+            {"text": "sam@example.com", "rect": {"left": 10, "top": 30, "right": 50, "bottom": 40}}
+        ],
+    }
+    out, png, n = redact(dump, buf.getvalue(), ["sam example"], [3])
+    assert n == 3
+    names = [c["name"] for c in out["candidates"]]
+    assert names == [HIDDEN, "Display", ""]
+    assert out["ocr_lines"][0]["text"] == HIDDEN
+    shot = Image.open(io.BytesIO(png)).convert("RGB")
+    assert shot.getpixel((20, 15)) == (128, 128, 128)
+    assert shot.getpixel((50, 15)) == (255, 255, 255)
+    assert shot.getpixel((75, 35)) == (128, 128, 128)

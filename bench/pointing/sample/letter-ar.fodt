@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<office:document xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" office:version="1.3" office:mimetype="application/vnd.oasis.opendocument.text">
+ <office:automatic-styles>
+  <style:style style:name="P1" style:family="paragraph"><style:paragraph-properties style:writing-mode="rl-tb" fo:text-align="start"/></style:style>
+  <style:style style:name="H1" style:family="paragraph" style:parent-style-name="Heading_20_1"><style:paragraph-properties style:writing-mode="rl-tb" fo:text-align="start"/></style:style>
+ </office:automatic-styles>
+ <office:body>
+  <office:text>
+   <text:h text:style-name="H1" text:outline-level="1">نشرة الحديقة المجتمعية</text:h>
+   <text:p text:style-name="P1">جيراننا الأعزاء،</text:p>
+   <text:p text:style-name="P1">تبدأ زراعة الربيع يوم السبت 14 مارس الساعة 9 صباحًا. أحضروا معكم قفازات وقارورة ماء، وستوفر لجنة الحديقة البذور والأدوات.</text:p>
+   <text:p text:style-name="P1">أضفنا هذا العام 4 أحواض مرتفعة جديدة بجانب السور الشمالي، وهذا يتسع لـ 10 عائلات إضافية. إذا رغبتم في حوض، سجلوا أسماءكم في القائمة عند البوابة قبل نهاية الشهر.</text:p>
+   <text:p text:style-name="P1">شكرًا لكم على مساعدتنا في إبقاء الحديقة نظيفة وخضراء.</text:p>
+   <text:p text:style-name="P1">لجنة الحديقة</text:p>
+   <text:p text:style-name="P1"/>
+  </office:text>
+ </office:body>
+</office:document>

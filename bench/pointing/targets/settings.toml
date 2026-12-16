@@ -1,0 +1,6 @@
+# Controls of Windows 11 Settings, by type and name in each UI language. Never coordinates.
+# Same matching rules as calc.toml. Names are filled in from real captures.
+app = "settings"
+name = "Settings (Windows 11)"
+
+[targets]
