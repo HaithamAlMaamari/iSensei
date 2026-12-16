@@ -2,6 +2,7 @@
 # Same matching rules as calc.toml. Names are filled in from real captures.
 app = "writer"
 name = "LibreOffice Writer"
+demo = true
 
 [targets]
 # First draft from Calc's real names and LibreOffice 26.8; checked against Writer captures.
@@ -521,3 +522,11 @@ where = "Insert Table"
 types = ["Button"]
 en = ["Insert"]
 ar = ["إدراج", "أدرج"]
+
+[targets.pa_cancel]
+where = "Paragraph dialog"
+types = ["Button"]
+en = ["Cancel"]
+ar = ["ألغِ", "إلغاء", "الغاء"]
+in_en = ["Paragraph"]
+in_ar = ["فقرة", "الفقرة"]

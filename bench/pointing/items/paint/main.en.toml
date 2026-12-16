@@ -92,7 +92,7 @@ kind = "task"
 [[items]]
 id = "paint.main.en.015"
 q = "Save the picture"
-targets = ["menu_file"]
+targets = ["menu_file", "save_btn"]
 kind = "first_step"
 
 [[items]]

@@ -2,6 +2,7 @@
 # Same matching rules as calc.toml. Names are filled in from real captures.
 app = "settings"
 name = "Settings (Windows 11)"
+demo = true
 
 [targets]
 
@@ -150,14 +151,15 @@ en = ["Adjust the input volume*", "Input volume*"]
 ar = ["ضبط مستوى صوت الإدخال*"]
 
 [targets.snd_input]
-where = "Input"
-types = ["RadioButton"]
-en = ["*"]
+where = "Input, Choose a device for speaking or recording"
+types = ["RadioButton", "Button"]
+en = ["Chat Mic", "Sample", "Microphone*", "[hidden]"]
 in_en = ["Choose a device for speaking or recording*"]
+note = "Any input device row. Device names are this PC's; personal ones were hidden at capture."
 
 [targets.snd_troubleshoot]
 where = "Advanced"
-types = ["Button", "ListItem"]
+types = ["Button", "ListItem", "Hyperlink"]
 en = ["Troubleshoot common sound problems*", "Output devices", "Input devices"]
 ar = ["استكشاف*"]
 
@@ -346,3 +348,22 @@ where = "Related settings"
 types = ["Button", "ListItem"]
 en = ["Typing"]
 ar = ["الكتابة"]
+
+[targets.lang_format_more]
+where = "Region, Regional format row"
+types = ["Button"]
+en = ["Show more settings"]
+in_en = ["Regional format"]
+
+[targets.breadcrumb_personalization]
+where = "Page title breadcrumb"
+types = ["Button"]
+en = ["Personalisation", "Personalization"]
+ar = ["التخصيص"]
+
+[targets.nav_gaming]
+where = "Navigation pane"
+types = ["ListItem"]
+en = ["Gaming"]
+ar = ["الألعاب"]
+note = "Gaming > Captures is where Windows records the screen."

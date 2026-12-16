@@ -68,8 +68,8 @@ kind = "task"
 [[items]]
 id = "writer.font_effects.ar.011"
 q = "حط خط تحت الكلمات بس بدون المسافات"
-targets = ["fe_individual"]
-kind = "task"
+targets = ["fe_individual", "fe_underline"]
+kind = "first_step"
 
 [[items]]
 id = "writer.font_effects.ar.012"
@@ -79,7 +79,7 @@ kind = "first_step"
 
 [[items]]
 id = "writer.font_effects.ar.013"
-q = "ظلّل الكتابة"
+q = "حط لون تمييز ورا الكتابة"
 targets = ["fe_tab_highlighting"]
 kind = "first_step"
 

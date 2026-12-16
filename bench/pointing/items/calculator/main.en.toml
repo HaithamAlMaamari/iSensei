@@ -62,8 +62,8 @@ kind = "task"
 [[items]]
 id = "calculator.main.en.010"
 q = "Work out 15 percent of this"
-targets = ["percent"]
-kind = "task"
+targets = ["percent", "multiply"]
+kind = "first_step"
 
 [[items]]
 id = "calculator.main.en.011"

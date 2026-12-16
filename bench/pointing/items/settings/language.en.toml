@@ -8,8 +8,8 @@ ui = ["en"]
 [[items]]
 id = "settings.language.en.001"
 q = "Change the Windows language to Arabic"
-targets = ["lang_display"]
-kind = "task"
+targets = ["lang_display", "lang_add"]
+kind = "first_step"
 
 [[items]]
 id = "settings.language.en.002"
@@ -26,7 +26,7 @@ kind = "task"
 [[items]]
 id = "settings.language.en.004"
 q = "Change how dates are written"
-targets = ["lang_format"]
+targets = ["lang_format", "lang_format_more"]
 kind = "task"
 
 [[items]]
@@ -62,7 +62,7 @@ kind = "task"
 [[items]]
 id = "settings.language.en.010"
 q = "Make the week start on Sunday"
-targets = ["lang_format"]
+targets = ["lang_format", "lang_format_more"]
 kind = "task"
 
 [[items]]

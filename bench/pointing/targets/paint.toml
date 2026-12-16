@@ -6,6 +6,7 @@
 # corrected from the real screen (they were written before any Arabic capture).
 app = "paint"
 name = "Paint (Windows 11)"
+demo = true
 
 [targets.menu_file]
 where = "Toolbar"
@@ -364,3 +365,9 @@ where = "Text toolbar"
 types = ["Button", "CheckBox", "ComboBox", "SplitButton"]
 en = ["Fill background*", "Background*"]
 ar = ["تعبئة الخلفية*", "الخلفية*"]
+
+[targets.save_btn]
+where = "Title bar"
+types = ["Button"]
+en = ["Save"]
+ar = ["حفظ"]

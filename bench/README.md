@@ -2,7 +2,7 @@
 
 Pointing test set, its scorer and report (WP8), and later the test bot. This is the only place in the repo where automation (clicking, typing, replaying input) is allowed. Product code must never import from here. Today nothing in the bench clicks or types: screens are set up by hand.
 
-Fixtures describe the expected control by name and type, never by screen coordinates. Public apps only (demo app: LibreOffice Calc; sanity checks on Notepad, Paint and Calculator). No employer screens or data.
+Fixtures describe the expected control by name and type, never by screen coordinates. Public apps only: LibreOffice Calc and Writer, Paint, Calculator and Windows Settings (Notepad is a sanity check only). No employer screens or data.
 
 ## What it measures
 
@@ -15,7 +15,7 @@ Each item is a typed question, in English or Arabic, asked on one screen of a pu
 | refused | said none / not sure / can't see although a right control was on screen (never wrong) |
 | error   | the pointer failed (network, key); counted in the total, never right                  |
 
-**Pass bar (SPEC v0.4):** on the demo app, per question language, right at least 90% and wrong under 2%. The report also shows 95% intervals: with about 200 cases, 2% is 4 wrong points, so the bar needs roughly 0 to 3 wrong per language to be convincing.
+**Pass bar (SPEC v0.4):** on each set of pass-bar apps (Calc since v0.1; Paint, Calculator, Settings and Writer together since v0.1.2), per question language, right at least 90% and wrong under 2%. The report also shows 95% intervals: with about 200 cases, 2% is 4 wrong points, so the bar needs roughly 0 to 3 wrong per language to be convincing.
 
 Arabic questions run on both an Arabic and an English UI (many Arabic speakers use English software); English questions run on the English UI.
 
@@ -32,7 +32,7 @@ pointing/
 results/                      run outputs (git-ignored)
 ```
 
-Today: 213 English and 213 Arabic questions on Calc (about 13% "none"), 60 per language on the sanity apps, 22 screens to capture.
+Today: 213 English and 213 Arabic questions on Calc (about 13% "none"), and 309 per language on Paint, Calculator, Settings and Writer. Arabic questions run on English Windows for the Windows apps, and on both UIs for Calc and Writer.
 
 ## Commands
 

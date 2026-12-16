@@ -63,13 +63,13 @@ kind = "task"
 [[items]]
 id = "settings.colors.ar.010"
 q = "غيّر خلفية الشاشة"
-targets = ["nav_personalization"]
+targets = ["nav_personalization", "breadcrumb_personalization"]
 kind = "first_step"
 
 [[items]]
 id = "settings.colors.ar.011"
 q = "ثبّت سمة جديدة"
-targets = ["nav_personalization"]
+targets = ["nav_personalization", "breadcrumb_personalization"]
 kind = "first_step"
 
 [[items]]

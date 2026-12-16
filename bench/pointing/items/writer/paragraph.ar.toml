@@ -80,7 +80,7 @@ kind = "first_step"
 [[items]]
 id = "writer.paragraph.ar.013"
 q = "ألغِ اللي غيرته في هذه النافذة"
-targets = ["pa_reset"]
+targets = ["pa_reset", "pa_cancel"]
 kind = "task"
 
 [[items]]

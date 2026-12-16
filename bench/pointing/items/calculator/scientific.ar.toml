@@ -93,8 +93,8 @@ kind = "task"
 [[items]]
 id = "calculator.scientific.ar.015"
 q = "اكتب 3 ضرب 10 أس 8"
-targets = ["exp"]
-kind = "task"
+targets = ["exp", "three"]
+kind = "first_step"
 
 [[items]]
 id = "calculator.scientific.ar.016"

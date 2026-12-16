@@ -9,8 +9,8 @@ ui = ["en"]
 [[items]]
 id = "settings.language.ar.001"
 q = "غيّر لغة ويندوز للعربي"
-targets = ["lang_display"]
-kind = "task"
+targets = ["lang_display", "lang_add"]
+kind = "first_step"
 
 [[items]]
 id = "settings.language.ar.002"
@@ -27,7 +27,7 @@ kind = "task"
 [[items]]
 id = "settings.language.ar.004"
 q = "غيّر طريقة كتابة التاريخ"
-targets = ["lang_format"]
+targets = ["lang_format", "lang_format_more"]
 kind = "task"
 
 [[items]]
@@ -63,7 +63,7 @@ kind = "task"
 [[items]]
 id = "settings.language.ar.010"
 q = "خلّ الأسبوع يبدأ يوم الأحد"
-targets = ["lang_format"]
+targets = ["lang_format", "lang_format_more"]
 kind = "task"
 
 [[items]]

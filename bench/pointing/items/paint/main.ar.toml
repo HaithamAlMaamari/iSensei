@@ -92,7 +92,7 @@ kind = "task"
 [[items]]
 id = "paint.main.ar.015"
 q = "احفظ الصورة"
-targets = ["menu_file"]
+targets = ["menu_file", "save_btn"]
 kind = "first_step"
 
 [[items]]
@@ -127,7 +127,7 @@ kind = "task"
 
 [[items]]
 id = "paint.main.ar.021"
-q = "كبّر عرض اللوحة"
+q = "قرّب على الصورة عشان أشوف التفاصيل"
 targets = ["zoom_in"]
 kind = "task"
 

@@ -6,6 +6,7 @@
 # corrected from the real screen (they were written before any Arabic capture).
 app = "calculator"
 name = "Calculator (Windows 11)"
+demo = true
 
 [targets.plus]
 where = "Standard keypad"
@@ -436,3 +437,10 @@ types = ["Button", "ComboBox"]
 en = ["To"]
 ar = ["إلى"]
 automation_id = "DateDiff_ToDate"
+
+[targets.three]
+where = "Number pad"
+types = ["Button"]
+en = ["Three"]
+ar = ["ثلاثة"]
+automation_id = "num3Button"

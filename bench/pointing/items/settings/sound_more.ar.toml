@@ -51,5 +51,5 @@ kind = "first_step"
 [[items]]
 id = "settings.sound_more.ar.008"
 q = "شغّل الكاميرا"
-none = true
-kind = "none"
+targets = ["nav_bluetooth"]
+kind = "first_step"

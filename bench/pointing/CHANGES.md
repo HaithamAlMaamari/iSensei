@@ -4,6 +4,46 @@ Changes to targets and items after they were checked against real captures. Item
 ids never change; only what an item accepts does. Results are scored against the
 key as it is now, so older results can be re-scored with `isensei-bench report`.
 
+## 2026-12-16: review of the first run on Paint, Calculator, Settings and Writer
+
+First run: 309 questions per language. 26 wrong points. Each was checked against
+its screen. 20 were errors in the key, 2 came from questions that can be read two
+ways, and 4 are real wrong points that stay wrong.
+
+### Key changes
+
+| Item | Change | Why |
+| --- | --- | --- |
+| `paint.main.{en,ar}.015` save | Also `save_btn` (Save, title bar) | Paint now has a Save button next to the menus. One step, same result. |
+| `calculator.main.{en,ar}.010` 15 percent | Also `multiply`; kind `first_step` | In Calculator, 15% of a number is "× 15 %": Multiply by is the first press. |
+| `calculator.scientific.{en,ar}.015` 3 × 10^8 | Also `three`; kind `first_step` | The question asks to type the number; 3 comes before Exp. |
+| `settings.language.{en,ar}.004`, `.010` date format, week start | Also `lang_format_more` (the row's Show more settings) | That arrow opens Change formats, where both are set. |
+| `settings.language.{en,ar}.001` Windows in Arabic | Also `lang_add`; kind `first_step` | Arabic is not installed on this PC, so the display language list cannot offer it yet. |
+| `settings.colors.{en,ar}.010`, `.011` wallpaper, theme | Also `breadcrumb_personalization` | The page heading's Personalisation link is a second one-step route. |
+| `settings.sound.{en,ar}.007` record my screen | Was "none"; now `nav_gaming`, `first_step` | Windows records the screen from Gaming > Captures. |
+| `settings.sound_more.{en,ar}.008` webcam | Was "none"; now `nav_bluetooth`, `first_step` | Cameras are under Bluetooth & devices. |
+| `writer.font_effects.{en,ar}.011` underline words only | Also `fe_underline`; kind `first_step` | Individual words is greyed out until an underline is chosen. |
+| `writer.paragraph.{en,ar}.013` undo changes in this window | Also `pa_cancel` | Cancel also throws away the dialog's changes. |
+| `snd_troubleshoot` | Also the Hyperlink inside the row | The link and its row are one control to a person. |
+| `snd_input` | Also each input device row's button | Same as the radio button in that row. |
+
+### Reworded (old results left out)
+
+| Item | Now | Why |
+| --- | --- | --- |
+| `paint.main.ar.021` | قرّب على الصورة عشان أشوف التفاصيل | "كبّر عرض اللوحة" also reads as "make the canvas wider". |
+| `writer.font_effects.ar.013` | حط لون تمييز ورا الكتابة | "ظلّل" also reads as "give it a shadow". |
+
+### Still wrong (not changed)
+
+- `paint.main.ar.013` upside down -> Flip. Flip vertical mirrors the picture; rotate 180 is what was asked.
+- `paint.resize.ar.014`, `settings.colors.ar.013` black and white: pointed although nothing on screen does it.
+
+### Known limits
+
+- In the Arabic Page dialog, LibreOffice reports the Left, Right and Gutter margin boxes about 295 px away from where it draws them. The bench scores the control picked, not where the pointer lands, so this does not show in scores.
+- Paint's text toolbar is a separate pop-up window: its buttons are read, but they are not in the window image.
+
 ## 2026-12-11: review of the first scored run (LibreOffice Calc 26.8)
 
 The first run (75 questions per language) had 5 wrong points. All 5 were errors in

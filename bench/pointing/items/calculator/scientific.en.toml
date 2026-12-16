@@ -92,8 +92,8 @@ kind = "task"
 [[items]]
 id = "calculator.scientific.en.015"
 q = "Type 3 times 10 to the 8th"
-targets = ["exp"]
-kind = "task"
+targets = ["exp", "three"]
+kind = "first_step"
 
 [[items]]
 id = "calculator.scientific.en.016"

@@ -68,8 +68,8 @@ kind = "task"
 [[items]]
 id = "writer.font_effects.en.011"
 q = "Underline the words but not the spaces"
-targets = ["fe_individual"]
-kind = "task"
+targets = ["fe_individual", "fe_underline"]
+kind = "first_step"
 
 [[items]]
 id = "writer.font_effects.en.012"

@@ -44,8 +44,8 @@ kind = "first_step"
 [[items]]
 id = "settings.sound.en.007"
 q = "Record my screen"
-none = true
-kind = "none"
+targets = ["nav_gaming"]
+kind = "first_step"
 
 [[items]]
 id = "settings.sound.en.008"
