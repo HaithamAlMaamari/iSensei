@@ -32,7 +32,7 @@ import {
   shouldOpenSetup,
 } from "./setup";
 import { SetupWizard, tryAndSaveKey } from "./wizard";
-import type { VoiceInfo } from "./voice";
+import { arabicUnheard, type VoiceInfo } from "./voice";
 import { VoiceSection } from "./voicesection";
 import "./main.css";
 
@@ -183,6 +183,7 @@ function MainWindow() {
           models={models}
           keys={keys}
           arabicOcrMissing={check?.platform === "windows" && !check.arabicOcr}
+          arabicVoiceMissing={voice !== null && arabicUnheard(voice)}
           onKeys={(k) => {
             setKeys(k);
             setKeysEpoch((e) => e + 1);

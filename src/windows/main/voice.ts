@@ -100,6 +100,23 @@ export function systemVoicesFor(v: VoiceInfo, lang: VoiceLang): SystemVoice[] {
   });
 }
 
+/**
+ * Arabic answers would go unheard with the saved settings: voice on, the
+ * computer's own voice speaks, and Windows has no Arabic voice.
+ */
+export function arabicUnheard(v: VoiceInfo): boolean {
+  const engine = activeEngine(v, editsFrom(v));
+  // ElevenLabs has no Arabic voice until the user pastes one.
+  const arabic =
+    engine === "elevenlabs" && !v.elevenlabs.voices.ar ? "builtin" : engine;
+  return (
+    v.enabled &&
+    v.system.platform === "windows" &&
+    arabic === "builtin" &&
+    !hasSystemVoice(v, "ar")
+  );
+}
+
 /** Company names are the same in every language. */
 export function engineName(e: CloudEngine): string {
   return e === "azure" ? "Microsoft Azure" : "ElevenLabs";

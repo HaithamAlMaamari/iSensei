@@ -23,6 +23,8 @@ export interface Outcome {
   lessSure: boolean;
   oneModelOnly: boolean;
   keyMissing: boolean;
+  /** Voice is on but this computer can't read the answer's language aloud (told once per run). */
+  voiceMissing?: boolean;
   target: { name: string; controlType: string; enabled: boolean } | null;
   point: { x: number; y: number } | null;
   alternatives: string[];
@@ -63,7 +65,7 @@ export interface View {
 }
 
 /** `setup` opens the first-run walk-through in the main window. */
-export type SettingsSection = "setup" | "keys" | "models";
+export type SettingsSection = "setup" | "keys" | "models" | "voice";
 
 export function phaseKey(p: Phase): string {
   switch (p) {
@@ -135,8 +137,11 @@ export function describeOutcome(o: Outcome, uiLang: "ar" | "en"): View | null {
         : { key: "answer.notFound" };
       const settings: SettingsSection | undefined = o.keyMissing
         ? "setup"
-        : undefined;
-      return { tone: "info", lines: [words, ...notes(o)], settings };
+        : o.voiceMissing
+          ? "voice"
+          : undefined;
+      const voice: Line[] = o.voiceMissing ? [{ key: "answer.noVoice" }] : [];
+      return { tone: "info", lines: [words, ...notes(o), ...voice], settings };
     }
     case "not_sure": {
       const lines: Line[] = [{ key: "answer.notSure" }];
@@ -185,6 +190,7 @@ export const ALL_KEYS: string[] = [
   "answer.notSure",
   "answer.maybeOneOf",
   "answer.keyMissingNote",
+  "answer.noVoice",
   "answer.checkerDown",
   "answer.oneModel",
   "answer.sourceGuess",

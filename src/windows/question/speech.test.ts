@@ -63,6 +63,16 @@ describe("spoken explanations", () => {
     expect(s?.text).toContain(en("answer.disabled"));
   });
 
+  it("says less sure aloud, but not best guess or the voice note", () => {
+    const s = spokenText(
+      outcome({ lessSure: true, bestGuess: true, voiceMissing: true }),
+      en,
+    );
+    expect(s?.text).toBe(
+      `Click Bold to make the text bold. ${en("answer.lessSure")}`,
+    );
+  });
+
   it("reads a plain answer, and stays quiet for everything else", () => {
     expect(
       spokenText(outcome({ kind: "answer", explanation: "Use Ctrl+B." }), en),

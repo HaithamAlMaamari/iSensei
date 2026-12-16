@@ -3,6 +3,7 @@ import { i18n, initI18n } from "../../i18n";
 import {
   ALL_KEYS,
   activeEngine,
+  arabicUnheard,
   cleanEdits,
   editsFrom,
   hasSystemVoice,
@@ -91,6 +92,32 @@ describe("voice settings", () => {
         .region,
     ).toBe("westeurope");
     expect(isDirty(v, { ...e, enabled: false })).toBe(true);
+  });
+
+  it("knows when Arabic answers would go unheard", () => {
+    const englishOnly = info({
+      system: {
+        platform: "windows",
+        voices: [{ name: "Microsoft Zira", language: "en-US" }],
+      },
+    });
+    expect(arabicUnheard(englishOnly)).toBe(true);
+    expect(arabicUnheard(info())).toBe(false);
+    expect(arabicUnheard({ ...englishOnly, enabled: false })).toBe(false);
+    const azure = {
+      ...englishOnly,
+      azure: { ...englishOnly.azure, region: "uaenorth" },
+      stored: { azure: true, elevenlabs: false },
+    };
+    expect(arabicUnheard(azure)).toBe(false);
+    // ElevenLabs without an Arabic voice ID still reads Arabic with the computer.
+    const eleven: VoiceInfo = {
+      ...englishOnly,
+      engine: "elevenlabs",
+      stored: { azure: false, elevenlabs: true },
+      elevenlabs: { ...englishOnly.elevenlabs, voices: { en: "x", ar: "" } },
+    };
+    expect(arabicUnheard(eleven)).toBe(true);
   });
 
   it("voice errors have their own wording, others reuse the key wording", () => {

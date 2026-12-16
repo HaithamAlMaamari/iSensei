@@ -386,6 +386,7 @@ function ElevenLabsCard({
               <input
                 dir="ltr"
                 spellCheck={false}
+                placeholder={t("voice.pasteVoiceId")}
                 value={edits.elevenlabs[field]}
                 onChange={(e) =>
                   onChange({

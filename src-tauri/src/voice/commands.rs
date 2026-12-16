@@ -3,7 +3,7 @@
 use serde_json::{Value, json};
 use tauri::{AppHandle, Manager};
 
-use super::{Spoken, VOICE_TIMEOUT, VoiceFailure, VoiceState, play_reply};
+use super::{Spoken, VOICE_TIMEOUT, VoiceFailure, VoiceState};
 use crate::sidecar::{QUICK_TIMEOUT, SidecarState};
 
 fn failure(e: crate::sidecar::SidecarError) -> VoiceFailure {
@@ -90,13 +90,7 @@ pub async fn voice_test(
             .state::<SidecarState>()
             .call("voice.test", params, VOICE_TIMEOUT)
             .map_err(failure)?;
-        if !state.is_current(id) {
-            return Ok(Spoken {
-                engine: "off".into(),
-                fallback: None,
-            });
-        }
-        play_reply(state.backend(), &reply)
+        state.play_if_current(id, &reply)
     })
     .await
 }

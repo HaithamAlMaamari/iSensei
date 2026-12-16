@@ -9,6 +9,8 @@
 pub mod commands;
 pub mod platform;
 
+use std::collections::HashSet;
+use std::sync::Mutex;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::Duration;
 
@@ -18,10 +20,13 @@ use serde_json::{Value, json};
 use tauri::{App, AppHandle, Manager};
 
 use crate::sidecar::SidecarState;
-use platform::{Audio, AudioFormat, VoiceError, VoicePlatform};
+use platform::{Audio, AudioFormat, SystemVoice, VoiceError, VoicePlatform, pick_voice};
 
-/// A cloud voice answers in well under this; the sidecar's own timeout is 20 s.
-pub const VOICE_TIMEOUT: Duration = Duration::from_secs(25);
+/// The sidecar gives a cloud voice 5 s (15 s for a settings test) before it
+/// falls back to the computer's voice.
+pub const VOICE_TIMEOUT: Duration = Duration::from_secs(20);
+/// `voice.plan` makes no network call.
+const PLAN_TIMEOUT: Duration = Duration::from_secs(3);
 
 /// Why nothing was said: a machine code for the wording, and the detail.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -57,6 +62,11 @@ pub struct Spoken {
 pub struct VoiceState {
     /// Bumped by each new answer and by stop; audio for an older one is dropped.
     generation: AtomicU64,
+    /// Held from "is this answer still current?" until playback has started, and
+    /// by stop, so a stop can never slip in between and leave old audio playing.
+    playing: Mutex<()>,
+    /// Languages the user was already told can't be spoken, this run.
+    warned: Mutex<HashSet<String>>,
     backend: Box<dyn VoicePlatform>,
 }
 
@@ -70,6 +80,8 @@ impl VoiceState {
     pub fn with_backend(backend: Box<dyn VoicePlatform>) -> Self {
         Self {
             generation: AtomicU64::new(0),
+            playing: Mutex::new(()),
+            warned: Mutex::new(HashSet::new()),
             backend,
         }
     }
@@ -86,7 +98,29 @@ impl VoiceState {
 
     pub fn stop(&self) {
         self.generation.fetch_add(1, Ordering::SeqCst);
+        let _playing = self.playing.lock().unwrap_or_else(|e| e.into_inner());
         self.backend.stop();
+    }
+
+    /// Play `reply` only if answer `id` is still the current one.
+    pub fn play_if_current(&self, id: u64, reply: &Value) -> Result<Spoken, VoiceFailure> {
+        let _playing = self.playing.lock().unwrap_or_else(|e| e.into_inner());
+        if !self.is_current(id) {
+            // A newer answer, or stop, came in while the audio was fetched.
+            return Ok(Spoken {
+                engine: "off".into(),
+                fallback: None,
+            });
+        }
+        play_reply(self.backend(), reply)
+    }
+
+    /// True the first time this run that `language` can't be spoken.
+    fn first_warning(&self, language: &str) -> bool {
+        self.warned
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .insert(language.to_string())
     }
 
     pub fn backend(&self) -> &dyn VoicePlatform {
@@ -148,14 +182,36 @@ pub fn say(app: &AppHandle, text: &str, language: Option<&str>) -> Result<Spoken
             VOICE_TIMEOUT,
         )
         .map_err(|e| VoiceFailure::new(&crate::ask::flow::error_code(&e), e.to_string()))?;
-    if !state.is_current(id) {
-        // A newer answer, or stop, came in while the audio was fetched.
-        return Ok(Spoken {
-            engine: "off".into(),
-            fallback: None,
-        });
+    state.play_if_current(id, &reply)
+}
+
+/// Would an answer in `language` go unheard? Voice on, the computer's own voice
+/// chosen (no cloud key, or local-only), and no installed voice for the language.
+/// Other OSes have no voice backend yet and are not warned.
+pub fn voice_is_missing(plan: &Value, platform: &str, voices: &[SystemVoice]) -> bool {
+    if plan["engine"] != "builtin" || platform == "unsupported" {
+        return false;
     }
-    play_reply(state.backend(), &reply)
+    let language = plan["language"].as_str().unwrap_or("en");
+    let wanted = plan["voice"].as_str().unwrap_or_default();
+    pick_voice(voices, language, wanted).is_none()
+}
+
+/// Called before an answer is shown: true, once per language per run, when the
+/// answer can't be read aloud, so the screen can say how to fix it.
+pub fn warn_missing_voice(app: &AppHandle, language: &str) -> bool {
+    let Some(state) = app.try_state::<VoiceState>() else {
+        return false;
+    };
+    let Ok(plan) =
+        app.state::<SidecarState>()
+            .call("voice.plan", json!({"language": language}), PLAN_TIMEOUT)
+    else {
+        return false;
+    };
+    let backend = state.backend();
+    voice_is_missing(&plan, backend.platform(), &backend.system_voices())
+        && state.first_warning(language)
 }
 
 #[cfg(test)]

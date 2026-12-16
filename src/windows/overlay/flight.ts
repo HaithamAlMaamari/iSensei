@@ -54,6 +54,8 @@ export interface PointNote {
   lessSure: boolean;
   oneModelOnly: boolean;
   disabled: boolean;
+  /** This answer can't be read aloud: no voice for its language. Mirrors Rust. */
+  voiceMissing?: boolean;
 }
 
 /**

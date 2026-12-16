@@ -289,3 +289,41 @@ def test_methods_reject_bad_params(tmp_path: Path) -> None:
         run(m["voice.save"]({"changes": {"engine": "loud"}}))
     with pytest.raises(RpcError):
         run(m["voice.test"]({"engine": "nope", "text": "hi"}))
+
+
+def test_plan_says_which_voice_without_calling_anyone() -> None:
+    fake = FakeVoice()
+    assert speaker(fake).plan("ar") == {"engine": "builtin", "language": "ar", "voice": ""}
+    assert speaker(fake, VoiceConfig(enabled=False)).plan("ar") == {"engine": "off"}
+    azure = speaker(fake, VoiceConfig(azure_region="uaenorth"), {"azure-speech": AZURE_KEY})
+    assert azure.plan("ar")["engine"] == "azure"
+    local = speaker(
+        fake, VoiceConfig(azure_region="uaenorth"), {"azure-speech": AZURE_KEY}, local_only=True
+    )
+    assert local.plan("en")["engine"] == "builtin"
+    assert not fake.seen
+
+
+def test_elevenlabs_has_no_english_voice_as_the_arabic_default() -> None:
+    fake = FakeVoice()
+    s = speaker(fake, VoiceConfig(engine="elevenlabs"), {"elevenlabs": ELEVEN_KEY})
+    assert s.plan("ar")["engine"] == "builtin"
+    out = run(s.speak("اضغط على زر الخط العريض.", "ar"))
+    assert out["engine"] == "builtin" and out["fallback"]["code"] == "config"
+    assert not fake.seen
+
+
+def test_a_slow_cloud_voice_gives_way_quickly() -> None:
+    def slow(_request: httpx2.Request) -> httpx2.Response:
+        raise httpx2.ReadTimeout("slow")
+
+    s = Speaker(
+        VoiceConfig(azure_region="uaenorth"),
+        MemoryStore({"azure-speech": AZURE_KEY}),
+        transport=httpx2.MockTransport(slow),
+    )
+    out = run(s.speak("Click Bold.", "en"))
+    assert out["engine"] == "builtin" and out["fallback"]["code"] == "timeout"
+    from isensei_sidecar.voice.speaker import SPEAK_TIMEOUT_S
+
+    assert SPEAK_TIMEOUT_S <= 5

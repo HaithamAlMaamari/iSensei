@@ -12,9 +12,13 @@ export interface Speech {
 /** Looks up a fixed string in the answer's language. */
 export type Lookup = (key: string) => string;
 
+/** Small print that changes what the answer means, so a listener hears it too. */
+const SPOKEN_SMALL = new Set(["answer.lessSure"]);
+
 /**
- * Pointing: the words in the bubble and any delete/send/pay warning, in the
- * bubble's order. A plain answer: its words. Anything else: nothing, because
+ * Pointing: the words in the bubble, any delete/send/pay warning and "less
+ * sure", in the bubble's order. "Best guess" is on every answer until lessons
+ * and docs exist, so it stays unspoken for now. A plain answer: its words. Anything else: nothing, because
  * the box shows how to fix it and reading that aloud adds no help.
  */
 export function spokenText(o: Outcome, t: Lookup): Speech | null {
@@ -29,7 +33,12 @@ export function spokenText(o: Outcome, t: Lookup): Speech | null {
       disabled: o.target ? !o.target.enabled : false,
     });
     const text = lines
-      .filter((l) => l.kind === "words" || l.kind === "warn")
+      .filter(
+        (l) =>
+          l.kind === "words" ||
+          l.kind === "warn" ||
+          ("key" in l && SPOKEN_SMALL.has(l.key)),
+      )
       .map((l) => ("text" in l ? l.text : t(l.key)))
       .join(" ")
       .trim();

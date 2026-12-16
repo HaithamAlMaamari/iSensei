@@ -65,6 +65,8 @@ export const en = {
     notSupported: "Reading windows isn't supported on this system yet.",
     failed: "Something went wrong. Ask again.",
     oneModel: "Checked by one model only.",
+    noVoice:
+      "This answer can't be read aloud: this computer has no voice for its language. Add one under Voice in iSensei's settings.",
     keyMissingNote:
       "One model has no API key, so the answer couldn't be double-checked. Add the key in setup.",
     checkerDown:
@@ -200,9 +202,10 @@ export const en = {
       "Azure's neural voices sound natural in Arabic and English. Its free tier covers 500,000 characters a month (about 2,500 answers); after that you pay Microsoft directly. Enter the region your Speech resource is in.",
     region: "Region",
     elevenIntro:
-      "ElevenLabs voices are optional. Paste a voice ID for each language; its multilingual model reads Arabic and English. You pay ElevenLabs directly.",
+      "ElevenLabs voices are optional. Paste a voice ID for each language from its voice library; its multilingual model reads Arabic and English. Until you add an Arabic voice, Arabic answers use this computer's voice. You pay ElevenLabs directly.",
     voiceIdEnglish: "English voice ID",
     voiceIdArabic: "Arabic voice ID",
+    pasteVoiceId: "Paste a voice ID",
     azureGet:
       "In the Azure portal, create a Speech resource, then copy Key 1 and its region from Keys and Endpoint.",
     elevenGet: "In ElevenLabs, create an API key with text to speech allowed.",
@@ -275,6 +278,8 @@ export const en = {
       "Arabic text reading isn't installed yet. See Before you start below to add it.",
     doneVoice:
       "iSensei also reads each answer aloud with this computer's voice. For a more natural voice, add an Azure key under Voice. It's optional.",
+    doneVoiceNoArabic:
+      "English answers are also read aloud with this computer's voice. Arabic answers can't be read aloud yet: this computer has no Arabic voice. Add Arabic with its speech feature in Language & region, or add an Azure key under Voice.",
     finish: "Finish",
     runAgain: "Run setup again",
   },

@@ -151,3 +151,42 @@ fn picks_the_named_voice_or_one_for_the_language() {
     }];
     assert!(pick_voice(&only, "ar", "").is_none());
 }
+
+#[test]
+fn warns_only_when_the_computer_voice_cant_speak_the_language() {
+    let english = vec![SystemVoice {
+        name: "Microsoft Zira".into(),
+        language: "en-US".into(),
+    }];
+    let builtin = |lang: &str| json!({"engine": "builtin", "language": lang, "voice": ""});
+    assert!(voice_is_missing(&builtin("ar"), "windows", &english));
+    assert!(!voice_is_missing(&builtin("en"), "windows", &english));
+    // A cloud voice or voice off: nothing to warn about.
+    assert!(!voice_is_missing(
+        &json!({"engine": "azure"}),
+        "windows",
+        &[]
+    ));
+    assert!(!voice_is_missing(&json!({"engine": "off"}), "windows", &[]));
+    // No voice backend on this OS yet.
+    assert!(!voice_is_missing(&builtin("ar"), "unsupported", &[]));
+}
+
+#[test]
+fn warns_once_per_language() {
+    let state = VoiceState::with_backend(Box::new(FakeVoice::default()));
+    assert!(state.first_warning("ar"));
+    assert!(!state.first_warning("ar"));
+    assert!(state.first_warning("en"));
+}
+
+#[test]
+fn stopped_answers_never_play() {
+    let state = VoiceState::with_backend(Box::new(FakeVoice::default()));
+    let reply = json!({"engine": "azure", "format": "mp3", "audio": "SUQzBA=="});
+    let id = state.begin();
+    state.stop();
+    assert_eq!(state.play_if_current(id, &reply).unwrap().engine, "off");
+    let id = state.begin();
+    assert_eq!(state.play_if_current(id, &reply).unwrap().engine, "azure");
+}

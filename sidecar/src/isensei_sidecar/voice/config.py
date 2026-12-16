@@ -34,8 +34,10 @@ _REGION = re.compile(r"^[a-z][a-z0-9]{1,30}$")
 _VOICE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 _.:()\-]{0,99}$")
 
 DEFAULT_AZURE_VOICES = {"en": "en-US-AvaNeural", "ar": "ar-AE-FatimaNeural"}
-# ElevenLabs premade voice "George"; its multilingual model reads Arabic too.
-DEFAULT_ELEVENLABS_VOICES = {"en": "JBFqnCBsd6RMkjVDRZzb", "ar": "JBFqnCBsd6RMkjVDRZzb"}
+# ElevenLabs premade voice "George" for English. Its premade voices are English
+# voices, so Arabic has no default: the user picks an Arabic voice ID, and until
+# then Arabic answers use the computer's voice.
+DEFAULT_ELEVENLABS_VOICES = {"en": "JBFqnCBsd6RMkjVDRZzb", "ar": ""}
 DEFAULT_ELEVENLABS_MODEL = "eleven_multilingual_v2"
 
 
@@ -127,7 +129,7 @@ def parse_voice_config(data: dict[str, Any], source: str) -> VoiceConfig:
     if not isinstance(model, str) or not _VOICE.fullmatch(model):
         raise _fail(source, "elevenlabs.model must be a model id")
     eleven_voices = _voices(
-        source, "elevenlabs", eleven, DEFAULT_ELEVENLABS_VOICES, allow_empty=False
+        source, "elevenlabs", eleven, DEFAULT_ELEVENLABS_VOICES, allow_empty=True
     )
 
     builtin = _check_fields(source, "builtin", data.get("builtin", {}), voice_fields)

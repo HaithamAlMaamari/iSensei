@@ -26,6 +26,10 @@ from isensei_sidecar.voice.text import language_of, speakable
 log = logging.getLogger(__name__)
 
 CACHE_SIZE = 32
+# An answer is spoken right after the pointer lands; a slow cloud voice gives way
+# to the computer's voice quickly. The settings test may wait longer.
+SPEAK_TIMEOUT_S = 5.0
+TEST_TIMEOUT_S = 15.0
 KEY_NAMES = {"azure": AZURE_KEY, "elevenlabs": ELEVENLABS_KEY}
 
 
@@ -56,11 +60,13 @@ class Speaker:
     def stored_keys(self) -> dict[str, bool]:
         return {engine: self._key(self._keys, engine) is not None for engine in KEY_NAMES}
 
-    def _cloud(self, config: VoiceConfig, keys: KeyStore, engine: str) -> CloudVoice:
+    def _cloud(
+        self, config: VoiceConfig, keys: KeyStore, engine: str, timeout_s: float
+    ) -> CloudVoice:
         key = self._key(keys, engine) or ""
         if engine == "azure":
-            return Azure(key, config.azure_region, self._transport)
-        return ElevenLabs(key, config.elevenlabs_model, self._transport)
+            return Azure(key, config.azure_region, self._transport, timeout_s)
+        return ElevenLabs(key, config.elevenlabs_model, self._transport, timeout_s)
 
     def _choose(self, config: VoiceConfig) -> str:
         """The engine to try first: builtin, azure or elevenlabs."""
@@ -88,7 +94,9 @@ class Speaker:
         if cache_key in self._cache:
             self._cache.move_to_end(cache_key)
             return self._cache[cache_key], True
-        audio = await self._cloud(config, keys, engine).synthesize(text, voice)
+        if not voice:
+            raise AdapterError("config", f"no {engine} voice is set for this language")
+        audio = await self._cloud(config, keys, engine, SPEAK_TIMEOUT_S).synthesize(text, voice)
         self._cache[cache_key] = audio
         while len(self._cache) > CACHE_SIZE:
             self._cache.popitem(last=False)
@@ -107,6 +115,19 @@ class Speaker:
         if fallback is not None:
             out["fallback"] = {"code": fallback.code, "message": redact(fallback.message)}
         return out
+
+    def plan(self, language: str | None) -> dict[str, Any]:
+        """Which voice would read an answer in ``language``, without calling any
+        service: ``off``, ``builtin`` (with the chosen system voice name), or a
+        cloud engine. Lets the app warn before an answer would go unheard."""
+        config = self.config
+        if not config.enabled:
+            return {"engine": "off"}
+        lang = "ar" if language == "ar" else "en"
+        engine = self._choose(config)
+        if engine != "builtin" and (self._local_only() or not self._voice(config, engine, lang)):
+            engine = "builtin"
+        return {"engine": engine, "language": lang, "voice": self._voice(config, engine, lang)}
 
     async def speak(self, text: str, language: str | None) -> dict[str, Any]:
         """What to play for this answer. Never raises for a cloud failure: it falls
@@ -169,7 +190,9 @@ class Speaker:
             except KeyStoreError as exc:
                 raise AdapterError("bad_request", str(exc)) from None
         voice = self._voice(config, engine, lang)
-        audio = await self._cloud(config, keys, engine).synthesize(clean, voice)
+        if not voice:
+            raise AdapterError("config", f"no {engine} voice is set for this language")
+        audio = await self._cloud(config, keys, engine, TEST_TIMEOUT_S).synthesize(clean, voice)
         return {
             "engine": engine,
             "language": lang,

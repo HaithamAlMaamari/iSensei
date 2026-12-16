@@ -67,6 +67,11 @@ pub async fn ask_question(app: AppHandle, text: String) -> Result<Outcome, Strin
         };
         let wait = u64::try_from(waited.elapsed().as_millis()).unwrap_or(0);
         let mut out = flow::run(&OsEyes, &SidecarBrain(&sidecar), &q, &mut progress);
+        if matches!(out.kind, Kind::Point | Kind::Answer)
+            && let Some(lang) = out.language.as_deref()
+        {
+            out.voice_missing = crate::voice::warn_missing_voice(&worker, lang);
+        }
         out.timings.read += wait;
         out.timings.total += wait;
         let t = &out.timings;
@@ -102,6 +107,7 @@ pub async fn ask_question(app: AppHandle, text: String) -> Result<Outcome, Strin
             less_sure: outcome.less_sure,
             one_model_only: outcome.one_model_only,
             disabled: outcome.target.as_ref().is_some_and(|t| !t.enabled),
+            voice_missing: outcome.voice_missing,
         };
         overlay::point_at_with_note(&app, Point::new(p.x, p.y), note).map_err(|e| e.to_string())?;
         if let Target::Handle(window) = target {

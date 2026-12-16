@@ -13,6 +13,7 @@
 | `keys.delete`   | `{"name": str}`                      | `{}`                                    |
 | `voice.config`  | none                                 | voice settings, which keys are stored   |
 | `voice.save`    | `{"changes": {...}}`                 | same as `voice.config`, after saving    |
+| `voice.plan`    | `{"language": str}`                  | which voice would speak, no network     |
 | `voice.speak`   | `{"text": str, "language": str}`     | audio (MP3, base64) or "use built-in"   |
 | `voice.test`    | engine, text, language, changes, value | like `voice.speak`, raises on errors |
 
@@ -184,6 +185,12 @@ def build_methods(
             raise RpcError(INVALID_PARAMS, "'language' must be a string")
         return text, language
 
+    async def voice_plan(params: dict[str, Any]) -> dict[str, Any]:
+        language = params.get("language")
+        if language is not None and not isinstance(language, str):
+            raise RpcError(INVALID_PARAMS, "'language' must be a string")
+        return voice.plan(language)
+
     async def voice_speak(params: dict[str, Any]) -> dict[str, Any]:
         return await voice.speak(*_text(params))
 
@@ -214,6 +221,7 @@ def build_methods(
         "keys.delete": keys_delete,
         "voice.config": voice_config,
         "voice.save": voice_save,
+        "voice.plan": voice_plan,
         "voice.speak": voice_speak,
         "voice.test": voice_test,
     }
