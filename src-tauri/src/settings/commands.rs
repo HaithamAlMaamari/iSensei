@@ -69,6 +69,38 @@ pub async fn settings_set_key(
         .map(|_| ())
 }
 
+/// Try a pasted key on the roles that use it, without saving it, so a bad paste
+/// never replaces a good saved key. Returns `{ok: true}` or the first failure as
+/// `{ok: false, error: {code, message}}`. The value is never echoed or logged.
+#[tauri::command]
+pub async fn settings_test_key(
+    app: AppHandle,
+    name: String,
+    value: String,
+    roles: Vec<String>,
+) -> Result<Value, SettingsError> {
+    let params = json!({
+        "name": name,
+        "value": value,
+        "roles": roles.clone(),
+        "request": check_request(),
+    });
+    let reply = sidecar(&app, "keys.test", params, ASK_TIMEOUT).await?;
+    Ok(first_failure(&reply, &roles))
+}
+
+/// `{ok: true}` when every role answered, else the first role's error. Never the
+/// model's text.
+fn first_failure(reply: &Value, roles: &[String]) -> Value {
+    for role in roles {
+        let outcome = &reply["results"][role];
+        if outcome.get("ok").and_then(Value::as_bool) != Some(true) {
+            return json!({"ok": false, "error": outcome.get("error").cloned().unwrap_or(Value::Null)});
+        }
+    }
+    json!({"ok": true})
+}
+
 #[tauri::command]
 pub async fn settings_delete_key(app: AppHandle, name: String) -> Result<(), SettingsError> {
     sidecar(&app, "keys.delete", json!({"name": name}), QUICK_TIMEOUT)
@@ -93,12 +125,7 @@ pub async fn settings_save_models(
 pub async fn settings_check_role(app: AppHandle, role: String) -> Result<Value, SettingsError> {
     let params = json!({"roles": [role.clone()], "request": check_request()});
     let reply = sidecar(&app, "models.ask", params, ASK_TIMEOUT).await?;
-    let outcome = reply["results"][&role].clone();
-    // Never pass the model's text back; the check only needs ok or the error.
-    Ok(match outcome.get("ok").and_then(Value::as_bool) {
-        Some(true) => json!({"ok": true}),
-        _ => json!({"ok": false, "error": outcome.get("error").cloned().unwrap_or(Value::Null)}),
-    })
+    Ok(first_failure(&reply, &[role]))
 }
 
 /// First-run check: OCR languages, Arabic above all.
@@ -148,4 +175,24 @@ pub async fn open_settings(app: AppHandle, section: Option<String>) -> Result<()
 #[tauri::command]
 pub fn quit_app(app: AppHandle) {
     app.exit(0);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn first_failure_never_passes_model_text() {
+        let reply = json!({"results": {
+            "picker": {"ok": true, "result": {"text": "OK"}},
+            "checker": {"ok": false, "error": {"code": "auth", "message": "x"}},
+        }});
+        let roles = vec!["picker".to_string(), "checker".to_string()];
+        assert_eq!(
+            first_failure(&reply, &roles),
+            json!({"ok": false, "error": {"code": "auth", "message": "x"}})
+        );
+        assert_eq!(first_failure(&reply, &roles[..1]), json!({"ok": true}));
+        assert_eq!(first_failure(&json!({}), &roles)["ok"], json!(false));
+    }
 }

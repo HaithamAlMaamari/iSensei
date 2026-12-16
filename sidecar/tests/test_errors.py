@@ -35,6 +35,36 @@ def test_bad_key_is_auth_error(brain: Brain, server: FakeServer) -> None:
     assert _code(brain, "picker") == "auth"
 
 
+def test_wrong_gemini_key_is_auth_not_bad_request(brain: Brain, server: FakeServer) -> None:
+    # Gemini answers a wrong key with 400 INVALID_ARGUMENT, not 401.
+    server.routes[GEMINI] = lambda _r: httpx2.Response(
+        400,
+        json={
+            "error": {
+                "code": 400,
+                "message": "API key not valid. Please pass a valid API key.",
+                "status": "INVALID_ARGUMENT",
+                "details": [
+                    {
+                        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+                        "reason": "API_KEY_INVALID",
+                        "domain": "googleapis.com",
+                    }
+                ],
+            }
+        },
+    )
+    assert _code(brain, "checker") == "auth"
+
+
+def test_other_400_stays_bad_request(brain: Brain, server: FakeServer) -> None:
+    server.routes[GEMINI] = lambda _r: httpx2.Response(
+        400,
+        json={"error": {"code": 400, "message": "model not found", "status": "INVALID_ARGUMENT"}},
+    )
+    assert _code(brain, "checker") == "bad_request"
+
+
 def test_rate_limit(brain: Brain, server: FakeServer) -> None:
     server.routes[GEMINI] = lambda _r: httpx2.Response(
         429, json={"error": {"code": 429, "message": "quota", "status": "RESOURCE_EXHAUSTED"}}

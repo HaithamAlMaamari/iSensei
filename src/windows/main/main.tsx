@@ -31,7 +31,7 @@ import {
   keyProblemKey,
   shouldOpenSetup,
 } from "./setup";
-import { SetupWizard, testRoles } from "./wizard";
+import { SetupWizard, tryAndSaveKey } from "./wizard";
 import "./main.css";
 
 initI18n();
@@ -377,28 +377,24 @@ function KeyRow({
       });
       return;
     }
-    try {
-      await invoke("settings_set_key", { name, value: cleanKey(value) });
-    } catch (e) {
-      setNote({ key: errorKey((e as CmdError).code), tone: "error" });
-      return;
-    }
-    setValue(""); // the key never stays in the page
-    onStored(true);
-    if (usedBy.length === 0) {
-      setNote({ key: "settings.keySaved", tone: "ok" });
-      return;
-    }
-    // Test it straight away, so a wrong key shows up here, not mid-question.
-    setNote({ key: "settings.keySavedTesting", tone: "ok" });
+    setNote({ key: "settings.keyTesting", tone: "ok" });
     setTesting(true);
-    const err = await testRoles(usedBy);
+    const r = await tryAndSaveKey(name, cleanKey(value), usedBy);
     setTesting(false);
-    setNote(
-      err
-        ? { key: errorKey(err.code), tone: "error" }
-        : { key: "settings.keySavedWorks", tone: "ok" },
-    );
+    if (r.saved) {
+      setValue(""); // the key never stays in the page
+      onStored(true);
+    }
+    if (!r.error) {
+      setNote({
+        key: usedBy.length ? "settings.keySavedWorks" : "settings.keySaved",
+        tone: "ok",
+      });
+    } else if (!r.saved && stored) {
+      setNote({ key: "wizard.keptOld", tone: "error" });
+    } else {
+      setNote({ key: errorKey(r.error.code), tone: "error" });
+    }
   };
   const remove = async () => {
     try {
