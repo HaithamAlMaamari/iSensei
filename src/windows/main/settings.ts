@@ -146,9 +146,15 @@ const CHECK_ERRORS: Record<string, string> = {
   config: "settings.errConfig",
   local_only: "settings.errLocalOnly",
   bad_request: "settings.errBadRequest",
+  refused: "settings.errRefused",
+  bad_response: "settings.errBadResponse",
+  sidecar: "settings.errSidecar",
 };
 
-/** Wording for a failed test or save, from the sidecar's error code. */
+/**
+ * Wording for a failed test or save, from the sidecar's error code. Most say
+ * which company and what to do; pass `{ provider }` when translating.
+ */
 export function errorKey(code: string | undefined): string {
   return (code && CHECK_ERRORS[code]) || "settings.errFailed";
 }

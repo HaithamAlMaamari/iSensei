@@ -23,14 +23,24 @@ import {
   type ModelsInfo,
   type RoleInfo,
 } from "./settings";
+import {
+  SETUP_DONE_KEY,
+  cleanKey,
+  keyProblem,
+  keyProblemKey,
+  shouldOpenSetup,
+} from "./setup";
+import { SetupWizard, testRoles } from "./wizard";
 import "./main.css";
 
 initI18n();
 loadFonts();
 
-// Main window (WP9): language, first-run checks and settings (API keys, models).
-// Shown at start; closing it only hides it. The question box opens it at the
-// keys or models section when a key is missing or a model refuses.
+// Main window (WP9): language, first-run setup and checks, and settings (API
+// keys, models). Shown at start; closing it only hides it. Setup opens on its
+// own until it is finished once (and again whenever a required key is missing).
+// The question box opens setup, or the keys or models section, when a key is
+// missing or a model refuses.
 
 interface SystemCheck {
   platform: string;
@@ -50,7 +60,28 @@ interface CmdError {
   message?: string;
 }
 
-type Note = { key: string; tone: "ok" | "error" } | null;
+type Note = {
+  key: string;
+  tone: "ok" | "error";
+  vars?: Record<string, string>;
+} | null;
+
+function setupFinishedBefore(): boolean {
+  try {
+    return localStorage.getItem(SETUP_DONE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function scrollToSection(section: string) {
+  // After React has drawn the section.
+  requestAnimationFrame(() =>
+    document
+      .getElementById(`section-${section}`)
+      ?.scrollIntoView({ block: "start" }),
+  );
+}
 
 function MainWindow() {
   const { t, lang, dir, setLanguage } = useLanguage();
@@ -59,6 +90,8 @@ function MainWindow() {
   const [models, setModels] = useState<ModelsInfo | null>(null);
   const [keys, setKeys] = useState<KeysStatus | null>(null);
   const [down, setDown] = useState(false);
+  // null until settings load; then whether the setup walk-through is open.
+  const [wizard, setWizard] = useState<boolean | null>(null);
 
   const loadSettings = useCallback(
     () =>
@@ -70,11 +103,28 @@ function MainWindow() {
           setModels(m);
           setKeys(k);
           setDown(false);
+          setWizard((w) => w ?? shouldOpenSetup(m, k, setupFinishedBefore()));
         },
         () => setDown(true),
       ),
     [],
   );
+
+  const openSetup = useCallback(() => {
+    setWizard(true);
+    scrollToSection("setup");
+  }, []);
+
+  const closeSetup = (finished: boolean) => {
+    if (finished) {
+      try {
+        localStorage.setItem(SETUP_DONE_KEY, "1");
+      } catch {
+        // Private storage off: setup may open again next time, which is fine.
+      }
+    }
+    setWizard(false);
+  };
 
   const runCheck = useCallback(() => {
     invoke<SystemCheck>("system_check").then(setCheck, () => setCheck(null));
@@ -88,15 +138,14 @@ function MainWindow() {
       "isensei://open-settings",
       ({ payload }) => {
         void loadSettings();
-        document
-          .getElementById(`section-${payload}`)
-          ?.scrollIntoView({ block: "start" });
+        if (payload === "setup") openSetup();
+        else scrollToSection(payload);
       },
     );
     return () => {
       un.then((f) => f());
     };
-  }, [loadSettings]);
+  }, [loadSettings, openSetup]);
 
   return (
     <main className="main" lang={lang} dir={dir}>
@@ -122,11 +171,26 @@ function MainWindow() {
         </label>
       </header>
 
+      {wizard && models && keys && (
+        <SetupWizard
+          models={models}
+          keys={keys}
+          arabicOcrMissing={check?.platform === "windows" && !check.arabicOcr}
+          onKeys={setKeys}
+          onClose={closeSetup}
+          onUseLocal={() => {
+            setWizard(false);
+            scrollToSection("models");
+          }}
+        />
+      )}
+
       <SetupChecks
         check={check}
         models={models}
         keys={keys}
         onRecheck={runCheck}
+        onOpenSetup={wizard === false ? openSetup : undefined}
       />
 
       {down && (
@@ -164,11 +228,13 @@ function SetupChecks({
   models,
   keys,
   onRecheck,
+  onOpenSetup,
 }: {
   check: SystemCheck | null;
   models: ModelsInfo | null;
   keys: KeysStatus | null;
   onRecheck: () => void;
+  onOpenSetup?: () => void;
 }) {
   const { t } = useLanguage();
   const [copied, setCopied] = useState(false);
@@ -230,12 +296,21 @@ function SetupChecks({
         </p>
       )}
       {models && keys && (
-        <p
-          className="note"
+        <div
+          className="note row"
           data-tone={pickerReady(models, keys) ? "ok" : "warn"}
         >
-          {t(pickerReady(models, keys) ? "setup.keysOk" : "setup.keysMissing")}
-        </p>
+          <span className="grow">
+            {t(
+              pickerReady(models, keys) ? "setup.keysOk" : "setup.keysMissing",
+            )}
+          </span>
+          {onOpenSetup && (
+            <button type="button" className="quiet" onClick={onOpenSetup}>
+              {t("wizard.runAgain")}
+            </button>
+          )}
+        </div>
       )}
     </section>
   );
@@ -282,19 +357,47 @@ function KeyRow({
   const { t, lang } = useLanguage();
   const [value, setValue] = useState("");
   const [note, setNote] = useState<Note>(null);
+  const [testing, setTesting] = useState(false);
+  const provider = providerName(name);
   const roleNames = usedBy
     .map((r) => (roleKey(r) ? t(roleKey(r) as string) : r))
     .join(lang === "ar" ? "، " : ", ");
 
   const save = async () => {
+    const problem = keyProblem(name, value);
+    if (problem) {
+      setNote({
+        key: keyProblemKey(problem),
+        tone: "error",
+        vars:
+          problem.code === "otherProvider"
+            ? { owner: providerName(problem.owner) }
+            : undefined,
+      });
+      return;
+    }
     try {
-      await invoke("settings_set_key", { name, value });
-      setValue(""); // the key never stays in the page
-      onStored(true);
-      setNote({ key: "settings.keySaved", tone: "ok" });
+      await invoke("settings_set_key", { name, value: cleanKey(value) });
     } catch (e) {
       setNote({ key: errorKey((e as CmdError).code), tone: "error" });
+      return;
     }
+    setValue(""); // the key never stays in the page
+    onStored(true);
+    if (usedBy.length === 0) {
+      setNote({ key: "settings.keySaved", tone: "ok" });
+      return;
+    }
+    // Test it straight away, so a wrong key shows up here, not mid-question.
+    setNote({ key: "settings.keySavedTesting", tone: "ok" });
+    setTesting(true);
+    const err = await testRoles(usedBy);
+    setTesting(false);
+    setNote(
+      err
+        ? { key: errorKey(err.code), tone: "error" }
+        : { key: "settings.keySavedWorks", tone: "ok" },
+    );
   };
   const remove = async () => {
     try {
@@ -340,7 +443,7 @@ function KeyRow({
           placeholder={t("settings.keyPlaceholder")}
           onChange={(e) => setValue(e.target.value)}
         />
-        <button type="submit" disabled={!value.trim()}>
+        <button type="submit" disabled={testing || !value.trim()}>
           {t("settings.save")}
         </button>
         {stored && (
@@ -351,7 +454,7 @@ function KeyRow({
       </form>
       {note && (
         <p className="note" data-tone={note.tone} role="status">
-          {t(note.key)}
+          {t(note.key, { provider, ...note.vars })}
         </p>
       )}
     </div>
@@ -431,7 +534,7 @@ function ModelsSection({
       </div>
       {note && (
         <p className="note" data-tone={note.tone} role="status">
-          {t(note.key)}
+          {t(note.key, { provider: t("settings.theProvider") })}
         </p>
       )}
     </section>
@@ -537,7 +640,7 @@ function RoleRow({
       </div>
       {result && (
         <p className="note" data-tone={result.tone} role="status">
-          {t(result.key)}
+          {t(result.key, { provider: providerName(value.provider) })}
         </p>
       )}
     </div>

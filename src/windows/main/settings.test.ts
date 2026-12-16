@@ -92,6 +92,18 @@ describe("settings", () => {
     expect(errorKey("no_credit")).toBe("settings.errNoCredit");
     expect(errorKey("something_new")).toBe("settings.errFailed");
     expect(errorKey(undefined)).toBe("settings.errFailed");
+    expect(errorKey("sidecar")).toBe("settings.errSidecar");
+  });
+
+  it("names the company in every error that is about one", () => {
+    initI18n("en");
+    for (const code of ["auth", "no_credit", "unavailable", "timeout"]) {
+      for (const lng of ["en", "ar"]) {
+        const text = i18n.t(errorKey(code), { lng, provider: "Acme" });
+        expect(text, `${lng}:${code}`).toContain("Acme");
+        expect(text).not.toContain("{{");
+      }
+    }
   });
 
   it("every string key exists in both languages", () => {
