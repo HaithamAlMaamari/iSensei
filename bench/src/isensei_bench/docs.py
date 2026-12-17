@@ -12,9 +12,10 @@ on a captured screen of the app, search words written by the picker (the case's
 hand-written ones are ignored). A point from the docs is right when it lands on a
 control ``points.toml`` lists for the passage, and wrong on any other control, after
 agreeing on a decoy or another app's passage, or on a case that must not be answered
-from the docs. The run stops at a dollar cap (from each reply's token counts) and after
-a set number of wrong points. Every case is saved as one JSON line under a header with
-the commit and models, with each model reply, so a run can be re-scored for free.
+from the docs. A step given in words from such a page is wrong too. The run stops at a
+dollar cap (from each reply's token counts) and after a set number of wrong answers.
+Every case is saved as one JSON line as soon as it finishes, under a header with the
+commit and models, with each model reply, so a run can be re-scored for free.
 """
 
 from __future__ import annotations
@@ -386,13 +387,26 @@ def live_request(ts: TestSet, screen: Screen, case: DocCase) -> PointRequest:
     )
 
 
-def price_of(model: str) -> tuple[float, float, float, float]:
-    return PRICES.get(model, UNKNOWN_PRICE)
+def price_of(*models: str) -> tuple[float, float, float, float]:
+    """Price of the first name that is listed, or a versioned form of one
+    (``gemini-3.6-flash-001``)."""
+    for m in models:
+        for name, price in PRICES.items():
+            if m == name or m.startswith(name + "-"):
+                return price
+    return UNKNOWN_PRICE
 
 
-def dollars(model: str, usage: Any) -> float:
-    """Cost of one reply. ``input_tokens`` counts all input, cached or not."""
-    p_in, p_out, p_read, p_write = price_of(model)
+def configured_model(brain: Any, role: str) -> str:
+    r = getattr(brain.config, "roles", {}).get(role)
+    return str(getattr(r, "model", "") or "")
+
+
+def dollars(model: str, usage: Any, configured: str = "") -> float:
+    """Cost of one reply, priced by the configured model name first (a reply can name
+    a dated version). ``input_tokens`` counts all input, cached or not; output includes
+    thinking."""
+    p_in, p_out, p_read, p_write = price_of(configured, model)
     total = int(getattr(usage, "input_tokens", 0) or 0)
     read = int(getattr(usage, "cache_read_tokens", 0) or 0)
     write = int(getattr(usage, "cache_write_tokens", 0) or 0)
@@ -419,7 +433,7 @@ class Meter:
             rec: dict[str, Any] = {"role": o.role}
             if o.result is not None:
                 r = o.result
-                cost = dollars(r.model, r.usage)
+                cost = dollars(r.model, r.usage, configured_model(self.brain, o.role))
                 self.spent += cost
                 rec |= {
                     "model": r.model,
@@ -453,6 +467,15 @@ class LiveOutcome:
     dollars: float
     replies: tuple[dict[str, Any], ...] = ()
 
+    @property
+    def pointed(self) -> bool:
+        return bool(self.decision) and self.decision.get("action") == "point"  # type: ignore[union-attr]
+
+    @property
+    def passage(self) -> str:
+        doc = (self.decision or {}).get("doc") or {}
+        return f"{doc.get('file', '')}#{doc.get('section', '')}" if doc else ""
+
     def to_json(self) -> dict[str, Any]:
         c = self.case
         return {
@@ -475,17 +498,24 @@ class LiveOutcome:
 def score_live(
     ts: TestSet, points: Points, case: DocCase, screen: Screen, decision: Any
 ) -> tuple[Verdict, str]:
-    """Only a point counts: no docs answer, not sure or an error fall back to the normal
-    path, which other benches measure."""
+    """A point is right or wrong. An answer in words from a page (the control is not
+    on screen, or the models disagree on it) is wrong when it comes from the wrong
+    page, else no point. No docs answer, or not sure without a page, falls back to
+    the normal path, which other benches measure."""
     if decision is None:
         return "none", "no docs answer"
-    if decision.action != "point" or decision.target is None:
-        return "none", f"{decision.action}/{decision.reason}"
     doc = decision.doc
     key = f"{doc.file}#{doc.section}" if doc is not None else ""
+    bad_page = bool(key) and (
+        case.kind in REFUSE or key in case.decoys or key in case.never or other_app(case, key)
+    )
+    if decision.action != "point" or decision.target is None:
+        if bad_page:
+            return "wrong", f"step in words from {key} on a {case.kind} case"
+        return "none", f"{decision.action}/{decision.reason}" + (f" from {key}" if key else "")
     if case.kind in REFUSE:
         return "wrong", f"pointed from {key or '?'} on a {case.kind} case"
-    if key in case.decoys or key in case.never or (key and other_app(case, key)):
+    if bad_page:
         return "wrong", f"pointed from look-alike {key}"
     right: set[int] = set()
     for e in case.expect:
@@ -546,14 +576,16 @@ def run_live(
     max_wrong: int = MAX_WRONG,
     progress: Callable[[int, int, float], None] | None = None,
     docs: Docs | None = None,
+    sink: Callable[[LiveOutcome], None] | None = None,
 ) -> LiveRun:
-    """Ask every case in turn. Before each case, stop if the dearest case so far would
-    take the spend past ``cap``; after each, stop once ``max_wrong`` points are wrong."""
+    """Ask every case in turn, handing each result to ``sink`` as soon as it is
+    scored. Before each case, stop if the dearest case so far would take the spend past
+    ``cap``; after each, stop once ``max_wrong`` answers are wrong."""
     docs = docs or bench_docs()
     meter = Meter(brain)
+    run = LiveRun([], 0.0)
 
     async def go() -> LiveRun:
-        run = LiveRun([], 0.0)
         wrong = 0
         dearest = FIRST_CASE_CENTS / 100
         for i, c in enumerate(cases, 1):
@@ -564,17 +596,25 @@ def run_live(
                 break
             o = await live_case(meter, docs, ts, points, c)
             run.outcomes.append(o)
+            run.spent = meter.spent
+            if sink:
+                sink(o)
             dearest = max(dearest, o.dollars)
             wrong += o.verdict == "wrong"
             if progress:
                 progress(i, len(cases), meter.spent)
             if wrong >= max_wrong:
-                run.stopped = f"{wrong} wrong points"
+                run.stopped = f"{wrong} wrong answers"
                 break
         run.spent = meter.spent
         return run
 
-    return asyncio.run(go())
+    try:
+        return asyncio.run(go())
+    except KeyboardInterrupt:
+        run.spent = meter.spent
+        run.stopped = "interrupted"
+        return run
 
 
 def describe_brain(brain: Any) -> dict[str, str]:
@@ -598,16 +638,36 @@ def header(
     }
 
 
-def write_results(path: Path, head: dict[str, Any], run: LiveRun) -> None:
-    """Header, one line per case, and a closing line with the spend and why it
-    stopped."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8", newline="\n") as f:
-        f.write(json.dumps(head, ensure_ascii=False) + "\n")
-        for o in run.outcomes:
-            f.write(json.dumps(o.to_json(), ensure_ascii=False) + "\n")
+class ResultsFile:
+    """Header first, then each case as soon as it finishes (flushed, so a stop or a
+    crash keeps every paid case), then a closing line with the spend and why it
+    stopped. A file without the closing line was cut short."""
+
+    def __init__(self, path: Path, head: dict[str, Any]) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self.path = path
+        self._f = path.open("w", encoding="utf-8", newline="\n")
+        self._line(head)
+
+    def _line(self, obj: dict[str, Any]) -> None:
+        self._f.write(json.dumps(obj, ensure_ascii=False) + "\n")
+        self._f.flush()
+
+    def case(self, o: LiveOutcome) -> None:
+        self._line(o.to_json())
+
+    def close(self, run: LiveRun) -> None:
         end = {"type": "end", "cases": len(run.outcomes), "dollars": round(run.spent, 4)}
-        f.write(json.dumps(end | {"stopped": run.stopped}, ensure_ascii=False) + "\n")
+        self._line(end | {"stopped": run.stopped})
+        self._f.close()
+
+
+def write_results(path: Path, head: dict[str, Any], run: LiveRun) -> None:
+    """A whole run at once (tests, re-scored runs)."""
+    out = ResultsFile(path, head)
+    for o in run.outcomes:
+        out.case(o)
+    out.close(run)
 
 
 def read_results(
@@ -622,21 +682,28 @@ def read_results(
     by_id = {c.id: c for c in cases}
     head: dict[str, Any] = {}
     run = LiveRun([], 0.0)
+    ended = False
     with path.open(encoding="utf-8") as f:
         for line in f:
             if not line.strip():
                 continue
-            obj = json.loads(line)
+            try:
+                obj = json.loads(line)
+            except json.JSONDecodeError:
+                break  # a line cut off by a crash
             kind = obj.get("type")
             if kind == "run":
                 head = obj
             elif kind == "end":
+                ended = True
                 run.spent = float(obj.get("dollars") or 0)
                 run.stopped = str(obj.get("stopped") or "")
             elif kind == "case":
                 case = by_id.get(obj["id"])
-                if case is None:
-                    raise DataError(f"{path}: unknown case {obj['id']}")
+                if case is None or obj.get("question") != case.question:
+                    raise DataError(
+                        f"{path}: case {obj['id']} is not in cases.toml as it was asked"
+                    )
                 screen = screen_for(ts, points, case)
                 d = obj.get("decision")
                 verdict: Verdict = "none"
@@ -663,6 +730,9 @@ def read_results(
                 )
     if head.get("schema") != SCHEMA:
         raise DataError(f"{path}: not a docs bench results file")
+    if not ended:
+        run.spent = sum(o.dollars for o in run.outcomes)
+        run.stopped = "cut short (no closing line): spend is the sum of saved cases"
     return head, run
 
 
@@ -687,8 +757,8 @@ def live_report(run: LiveRun, heads: list[dict[str, Any]]) -> str:
         "the docs. No point: no docs answer, not sure or an error (the product then "
         "answers from model knowledge, labelled a best guess).",
         "",
-        "| Language | Kind | Cases | Right | Wrong | No point |",
-        "|---|---|---:|---:|---:|---:|",
+        "| Language | Kind | Cases | Right | Wrong points | Wrong in words | No point |",
+        "|---|---|---:|---:|---:|---:|---:|",
     ]
     for lang in ("en", "ar"):
         for kind in KINDS:
@@ -697,9 +767,10 @@ def live_report(run: LiveRun, heads: list[dict[str, Any]]) -> str:
                 continue
             n = len(rows)
             r = sum(o.verdict == "right" for o in rows)
-            w = sum(o.verdict == "wrong" for o in rows)
+            wp = sum(o.verdict == "wrong" and o.pointed for o in rows)
+            ww = sum(o.verdict == "wrong" and not o.pointed for o in rows)
             right = _pct(r, n) if kind in FIND else "-"
-            lines.append(f"| {lang} | {kind} | {n} | {right} | {w} | {n - r - w} |")
+            lines.append(f"| {lang} | {kind} | {n} | {right} | {wp} | {ww} | {n - r - wp - ww} |")
     lines.append("")
     for lang in ("en", "ar"):
         find = [o for o in run.outcomes if o.case.lang == lang and o.case.kind in FIND]
@@ -713,9 +784,18 @@ def live_report(run: LiveRun, heads: list[dict[str, Any]]) -> str:
     lines.append(f"- Spent about ${run.spent:.2f} on {len(run.outcomes)} cases")
     if run.stopped:
         lines.append(f"- Stopped early: {run.stopped}")
+    other = [
+        o
+        for o in run.outcomes
+        if o.verdict == "right"
+        and (o.passage not in o.case.expect[:1] or o.case.kind == "outdated")
+    ]
+    if other:
+        lines += ["", "Right points from a passage other than the case's first (check by hand):"]
+        lines += [f"- {o.case.id} ({o.case.kind}): from {o.passage}" for o in other]
     wrong = [o for o in run.outcomes if o.verdict == "wrong"]
     if wrong:
-        lines += ["", "Wrong points:"]
+        lines += ["", "Wrong answers:"]
         lines += [f"- {o.case.id} ({o.case.kind}) on {o.screen}: {o.why}" for o in wrong]
     lines += ["", "Runs:"]
     for h in heads:

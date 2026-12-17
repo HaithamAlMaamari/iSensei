@@ -67,7 +67,7 @@ right = ["menu_format"]
 
 [[passage]]
 keys = ["shared/writing-tips.md#Count the words in a document"]
-right = ["w_word_count"]
+right = ["menu_tools", "w_word_count"]
 
 # Paint
 [[passage]]

@@ -346,7 +346,7 @@ def cmd_docs(args: argparse.Namespace) -> int:
     cap = min(args.cap, db.CAP_DOLLARS)
     print(
         f"live run: {len(cases)} cases, about ${db.live_cost(cases):.2f} at most before any "
-        f"has run; stops at ${cap:.2f} or after {args.max_wrong} wrong points"
+        f"has run; stops at ${cap:.2f} or after {args.max_wrong} wrong answers"
     )
     if not args.yes:
         print("add --yes to spend it")
@@ -364,8 +364,15 @@ def cmd_docs(args: argparse.Namespace) -> int:
         if done % 10 == 0 or done == total:
             print(f"  {done}/{total}, ${spent:.2f}", flush=True)
 
-    run = db.run_live(brain, ts, points, cases, cap, args.max_wrong, progress, docs)
-    db.write_results(out, head, run)
+    results = db.ResultsFile(out, head)
+    try:
+        run = db.run_live(
+            brain, ts, points, cases, cap, args.max_wrong, progress, docs, sink=results.case
+        )
+    except BaseException:
+        print(f"stopped by an error; the cases so far are in {out}")
+        raise
+    results.close(run)
     md = db.live_report(run, [head])
     out.with_suffix(".md").write_text(md + "\n", encoding="utf-8", newline="\n")
     print(md)
@@ -520,7 +527,10 @@ def parser() -> argparse.ArgumentParser:
         "--cap", type=float, default=5.0, help="live: stop before spending more dollars (max 5)"
     )
     dcs.add_argument(
-        "--max-wrong", type=int, default=2, help="live: stop once this many points are wrong"
+        "--max-wrong",
+        type=int,
+        default=2,
+        help="live: stop once this many answers are wrong (points, or steps in words)",
     )
     dcs.add_argument("--kind", help="live: only these case kinds, comma separated")
     dcs.add_argument("--lang", choices=["en", "ar"], help="live: only this language")

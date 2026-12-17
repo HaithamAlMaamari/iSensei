@@ -110,11 +110,13 @@ hand-written ones are not used). `bench/pointing/docs/points.toml` says which sc
 passage is asked on and which controls count as a right point; a look-alike case is
 asked on the screen where the look-alike's control is. A point from the docs is wrong if
 it lands on any other control, comes from a look-alike or another app's page, or answers
-a question the docs should not answer. No point (no docs answer, not sure) is reported
+a question the docs should not answer; a step given in words from such a page counts
+as wrong too. No point (no docs answer, not sure) is reported
 apart: the product then answers from model knowledge, labelled a best guess. The run
 stops before spending more than `--cap` dollars (at most 5, worked out from each reply's
-token counts) and once `--max-wrong` points (default 2) are wrong. It saves every case
-to `bench/results/<label>.jsonl`: a header with the commit, models and prices, then per
+token counts, priced by the configured model, thinking included) and once `--max-wrong`
+answers (default 2) are wrong. It saves every case to `bench/results/<label>.jsonl` as
+soon as the case finishes, so a stop or a crash keeps what was paid for: a header with the commit, models and prices, then per
 case the screen, each model reply with its tokens and cost, the decision and the score,
 and a closing line with the spend and why it stopped. `--results a.jsonl` scores saved
 runs again against the current files, with no models.

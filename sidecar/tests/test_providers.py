@@ -232,3 +232,11 @@ def test_gemini_reports_implicitly_cached_input(brain: Brain, server: FakeServer
     result = asyncio.run(brain.ask("checker", question(schema=True)))
     assert result.usage.input_tokens == 1301  # Gemini's count already includes the cached part
     assert result.usage.cache_read_tokens == 1024
+
+
+def test_gemini_counts_thinking_as_output(brain: Brain, server: FakeServer) -> None:
+    status, body = recorded("gemini_generate.json")
+    body["usageMetadata"]["thoughtsTokenCount"] = 300
+    server.routes[GEMINI] = lambda _req: httpx2.Response(status, json=body)
+    result = asyncio.run(brain.ask("checker", question(schema=True)))
+    assert result.usage.output_tokens == 19 + 300

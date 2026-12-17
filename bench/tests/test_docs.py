@@ -253,3 +253,44 @@ def test_reply_cost_counts_cache_and_prices_unknown_models_high() -> None:
     # 500k plain at $4, 500k cached at $0.20, 100k out at $20.
     assert db.dollars("claude-opus-5-5", u) == pytest.approx(2.0 + 0.1 + 2.0)
     assert db.dollars("some-new-model", u) > db.dollars("claude-opus-5-5", u)
+
+
+def test_a_wrong_step_in_words_is_wrong(
+    ts: Any, points: db.Points, cases: list[db.DocCase]
+) -> None:
+    near = next(c for c in cases if c.kind == "near_miss" and c.decoys)
+    screen = db.screen_for(ts, points, near)
+    words = _decision("none", None, near.decoys[0])
+    assert db.score_live(ts, points, near, screen, words)[0] == "wrong"
+    # Words from the right page are no point, not wrong.
+    find = _case(cases, "same_language")
+    words = _decision("none", None, find.expect[0])
+    assert db.score_live(ts, points, find, db.screen_for(ts, points, find), words)[0] == "none"
+
+
+def test_each_case_is_saved_as_it_finishes(
+    ts: Any, points: db.Points, cases: list[db.DocCase], tmp_path: Any
+) -> None:
+    picked = [c for c in cases if c.kind == "no_doc"][:3]
+    path = tmp_path / "run.jsonl"
+    out = db.ResultsFile(path, db.header("t", {}, {}, 5.0, 2))
+    seen: list[int] = []
+
+    def sink(o: db.LiveOutcome) -> None:
+        out.case(o)
+        seen.append(len(path.read_text(encoding="utf-8").splitlines()))
+
+    db.run_live(ScriptedBrain(box=1), ts, points, picked, max_wrong=99, sink=sink)
+    assert seen == [2, 3, 4]  # header + one more line after every case, before the next
+    # Cut short (no closing line): still readable, and says so.
+    _, run = db.read_results(path, ts, points, cases)
+    assert len(run.outcomes) == 3 and run.stopped.startswith("cut short")
+
+
+def test_prices_follow_the_configured_model() -> None:
+    from isensei_sidecar.brain.types import Usage
+
+    u = Usage(input_tokens=1_000_000, output_tokens=0)
+    assert db.dollars("gemini-3.6-flash-002", u) == pytest.approx(1.5)
+    assert db.dollars("models/gem-xyz", u, "gemini-3.6-flash") == pytest.approx(1.5)
+    assert db.dollars("gem-xyz", u) == pytest.approx(db.UNKNOWN_PRICE[0])
