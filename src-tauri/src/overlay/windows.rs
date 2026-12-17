@@ -111,6 +111,10 @@ pub fn build_question_box(app: &AppHandle) -> tauri::Result<WebviewWindow> {
         .skip_taskbar(true)
         .resizable(false)
         .visible(false)
+        // Hidden until the hotkey shows and focuses it. Without this the
+        // webview takes keyboard focus as soon as it is built, so typing
+        // right after launch goes into the invisible box.
+        .focused(false)
         .build()
 }
 
