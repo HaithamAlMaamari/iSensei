@@ -9,6 +9,16 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 - Recorded lessons (preview): record a task once in the main window, and iSensei answers matching questions from that lesson first, pointing at the step the person is on. Lessons are plain TOML files with small pictures and no screen coordinates; typed text is never recorded. Both models must agree on the lesson and on the step's control before it points. Lesson test (275 cases, 5 apps): 0 wrong points; pointed when it should 89.8% in English and 85.1% in Arabic. A lesson recorded with the app in one language often says "not sure" on the other. Details: [docs/lessons.md](docs/lessons.md).
 - Lesson test bench (`isensei-bench lessons`): 26 lessons and 305 cases, a free check with no models, and a paid live run that saves every case (what each model picked, the decision and its reason) so runs can be scored and reported together again for free.
 
+### Changed
+
+- Releases stay unsigned for now: the SignPath Foundation application was not accepted. The code signing policy and README say so, and show how to check a download's SHA-256 checksum.
+
+### Fixed
+
+- After an answer that didn't point (for example "not sure"), the question stays in the box but is selected, so the next question typed replaces it instead of being added to the end.
+- A long explanation for a control near the bottom of the screen now stays on screen. The bubble is placed by its real height and moved up when needed.
+- Esc closes the question box even after one of its buttons (such as the language switch) was clicked.
+
 ## [0.1.2] - 2026-12-16
 
 Easier to set up, measured on more apps, and cheaper per question. Version 0.1.1 was never released; its changes are in this release.
@@ -58,5 +68,6 @@ First release, for Windows 10 and 11.
 - Per-user installer (no administrator rights), in English and Arabic.
 - Accuracy on the LibreOffice Calc test set (213 questions per language): English 96.7% right and 0% wrong, Arabic 93.9% right and 0.5% wrong.
 
+[Unreleased]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.2...HEAD
 [0.1.2]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.0...v0.1.2
 [0.1.0]: https://github.com/HaithamAlMaamari/iSensei/releases/tag/v0.1.0

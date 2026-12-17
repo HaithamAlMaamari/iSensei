@@ -133,9 +133,9 @@ models: right state, wrong dialog or tab, stale lesson, other app language, foll
 questions). Method and cases: [bench/](../bench/README.md).
 
 | question language | wrong points | right, all cases | pointed, of cases that should point |
-|---|---|---|---|
-| English | 0 of 129 | 93.0% | 79 of 88 (89.8%) |
-| Arabic | 0 of 146 | 90.4% | 80 of 94 (85.1%) |
+| ----------------- | ------------ | ---------------- | ----------------------------------- |
+| English           | 0 of 129     | 93.0%            | 79 of 88 (89.8%)                    |
+| Arabic            | 0 of 146     | 90.4%            | 80 of 94 (85.1%)                    |
 
 "Right, all cases" counts a correct "no point" as right, as the main pointing test does.
 When no lesson applies, iSensei answers through the normal model path, which this test

@@ -46,7 +46,7 @@ Setup commands, checks and the installer build: [CONTRIBUTING.md](CONTRIBUTING.m
 
 ## Code signing policy
 
-Windows releases are to be signed through SignPath Foundation: free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). Who builds, reviews and approves signed releases: [docs/code-signing-policy.md](docs/code-signing-policy.md).
+Windows releases are not code-signed for now. Each one is built by the Release workflow in this repository and lists the installer's SHA-256 checksum. How releases are built and how to check a download: [docs/code-signing-policy.md](docs/code-signing-policy.md).
 
 ## Credits
 
