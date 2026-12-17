@@ -86,4 +86,32 @@ describe("answer bubble", () => {
       options: { n: 1, total: 3, title: "Freeze the top row" },
     });
   });
+
+  it("names the docs page and section instead of best guess", () => {
+    const lines = noteLines({
+      ...base,
+      bestGuess: false,
+      doc: { title: "Calc how-to", section: "Sort a list" },
+    });
+    expect(lines.map(keyOf)).toEqual([
+      "text:Click Bold on the toolbar.",
+      "answer.docSection",
+      "answer.youClick",
+    ]);
+    expect(lines[1]).toEqual({
+      kind: "small",
+      key: "answer.docSection",
+      options: { title: "Calc how-to", section: "Sort a list" },
+    });
+    const page = noteLines({
+      ...base,
+      bestGuess: false,
+      doc: { title: "Calc how-to", section: "" },
+    });
+    expect(page[1]).toEqual({
+      kind: "small",
+      key: "answer.docPage",
+      options: { title: "Calc how-to" },
+    });
+  });
 });

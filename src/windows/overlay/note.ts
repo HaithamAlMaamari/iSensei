@@ -1,6 +1,6 @@
 // Lines of the answer bubble beside the pointer (WP5). Pure, tested in note.test.ts.
 
-import type { LessonStep, PointNote } from "./flight";
+import type { DocPage, LessonStep, PointNote } from "./flight";
 
 export type NoteLine =
   | { kind: "words"; text: string }
@@ -13,6 +13,19 @@ export type NoteLine =
 /** "Step 2 of 3 in the lesson …", for the bubble and the question box. */
 export function lessonOptions(l: LessonStep): Record<string, unknown> {
   return { n: l.step, total: l.steps, title: l.title };
+}
+
+/** "From your company's docs: …", naming the page and its section. */
+export function docLine(d: DocPage): {
+  key: string;
+  options: Record<string, unknown>;
+} {
+  return d.section && d.section !== d.title
+    ? {
+        key: "answer.docSection",
+        options: { title: d.title, section: d.section },
+      }
+    : { key: "answer.docPage", options: { title: d.title } };
 }
 
 const RISK_KEYS: Record<string, string> = {
@@ -42,6 +55,8 @@ export function noteLines(note: PointNote): NoteLine[] {
       key: "answer.lessonStep",
       options: lessonOptions(note.lesson),
     });
+  } else if (note.doc) {
+    out.push({ kind: "small", ...docLine(note.doc) });
   } else if (note.bestGuess) {
     out.push({ kind: "small", key: "answer.sourceGuess" });
   }

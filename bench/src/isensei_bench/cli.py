@@ -292,6 +292,26 @@ def cmd_lessons(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_docs(args: argparse.Namespace) -> int:
+    from isensei_bench import docs as db
+
+    docs = db.bench_docs()
+    cases = db.load_cases()
+    problems = db.check_expectations(cases, docs)
+    if problems:
+        print("\n".join(problems))
+        return 1
+    only_q = [db.run_case(docs, c, with_words=False) for c in cases]
+    with_w = [db.run_case(docs, c) for c in cases]
+    md = db.report(only_q, with_w)
+    print("Docs search (no models): does the passage that answers the question reach the models?")
+    print()
+    print(md)
+    if args.out:
+        args.out.write_text(md + "\n", encoding="utf-8", newline="\n")
+    return 0
+
+
 def cmd_report(args: argparse.Namespace) -> int:
     ts = _ts(args)
     runs = [read_results(p) for p in args.results]
@@ -429,6 +449,12 @@ def parser() -> argparse.ArgumentParser:
         help="score saved live runs again and report them together; no models",
     )
     les.set_defaults(func=cmd_lessons)
+
+    dcs = sub.add_parser(
+        "docs", help="check that company docs search sends the right passage (no models)"
+    )
+    dcs.add_argument("--out", type=Path, help="write the report here")
+    dcs.set_defaults(func=cmd_docs)
 
     rep = sub.add_parser("report", help="report one results file, or compare several")
     rep.add_argument("results", type=Path, nargs="+")

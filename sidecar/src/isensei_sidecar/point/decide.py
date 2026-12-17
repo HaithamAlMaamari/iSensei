@@ -133,6 +133,8 @@ class _Run:
             # A lesson step: how its control looked when the lesson was recorded.
             parts.append(TextPart(REFERENCE_TEXT))
             parts.append(ImagePart(self.req.reference.to_png_base64()))
+        if self.req.context:
+            parts.append(TextPart(self.req.context))
         parts.append(TextPart(question_text(self.req.question, self.lang, zoomed, proposed)))
         request = ChatRequest(
             system=system_prompt(self.lang),
