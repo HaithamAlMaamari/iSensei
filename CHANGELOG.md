@@ -6,7 +6,7 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ### Added
 
-- Recorded lessons (preview): record a task once in the main window, and iSensei answers matching questions from that lesson first, pointing at the step the person is on. Lessons are plain TOML files with small pictures and no screen coordinates; typed text is never recorded. Both models must agree on the lesson and on the step's control before it points. Lesson test (275 cases, 5 apps): 0 wrong points; pointed when it should 89.8% in English and 85.1% in Arabic. A lesson recorded with the app in one language often says "not sure" on the other. Details: [docs/lessons.md](docs/lessons.md).
+- Recorded lessons (preview): record a task once in the main window, and iSensei answers matching questions from that lesson first, pointing at the step the person is on. Lessons are plain TOML files with small pictures and no screen coordinates; typed text is never recorded. Both models must agree on the lesson and on the step's control before it points. The Lessons section and answers from a lesson are marked preview. Lesson test (275 cases, 5 apps): 0 wrong points; pointed when it should 89.8% in English and 85.1% in Arabic. A lesson recorded with the app in one language often says "not sure" on the other. Details: [docs/lessons.md](docs/lessons.md).
 - Lesson test bench (`isensei-bench lessons`): 26 lessons and 305 cases, a free check with no models, and a paid live run that saves every case (what each model picked, the decision and its reason) so runs can be scored and reported together again for free.
 
 ### Changed
