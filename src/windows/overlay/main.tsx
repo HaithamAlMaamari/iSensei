@@ -225,7 +225,7 @@ function NoteBubble({ at, event }: { at: Point; event: FlightEvent }) {
     >
       {lines.map((l, i) => (
         <div key={i} className={`line ${l.kind}`} dir="auto">
-          {"text" in l ? l.text : t(l.key)}
+          {"text" in l ? l.text : t(l.key, l.options ?? {})}
         </div>
       ))}
     </div>

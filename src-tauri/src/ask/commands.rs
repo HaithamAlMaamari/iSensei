@@ -101,6 +101,7 @@ pub async fn ask_question(app: AppHandle, text: String) -> Result<Outcome, Strin
             less_sure: outcome.less_sure,
             one_model_only: outcome.one_model_only,
             disabled: outcome.target.as_ref().is_some_and(|t| !t.enabled),
+            lesson: outcome.lesson.clone(),
         };
         overlay::point_at_with_note(&app, Point::new(p.x, p.y), note).map_err(|e| e.to_string())?;
         if let Target::Handle(window) = target {
@@ -174,6 +175,7 @@ mod watch_tests {
             process_name: String::new(),
             title: String::new(),
             class_name: String::new(),
+            owner_title: String::new(),
             rect: Default::default(),
             scale: 1.0,
             rtl_layout: false,

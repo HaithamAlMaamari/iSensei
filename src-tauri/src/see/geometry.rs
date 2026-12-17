@@ -291,6 +291,7 @@ pub(crate) mod tests {
             process_name: "soffice.bin".into(),
             title: "Calc".into(),
             class_name: "SALFRAME".into(),
+            owner_title: String::new(),
             rect: Rect::from_xywh(0, 0, 1920, 1040),
             scale: 1.0,
             rtl_layout,

@@ -1,0 +1,58 @@
+# Stale lesson (simulated): recorded before an update that renamed the spinner. The
+# old name now belongs to a different control, so a name match lands on the wrong one.
+format = 1
+id = "calc-decimal-places-renamed"
+recorded = "2026-12-16"
+ui_language = "en"
+
+[app]
+name = "LibreOffice Calc"
+module = "calc"
+process = "soffice.bin"
+
+[title]
+en = "Show numbers with two decimal places"
+ar = "عرض الأرقام بخانتين عشريتين"
+
+[questions]
+en = ["show two decimal places", "change the number of decimals"]
+ar = ["كيف أخلي الأرقام بخانتين عشريتين", "تغيير عدد المنازل العشرية"]
+
+[[steps]]
+action = "click"
+say.en = "Open the Format menu."
+say.ar = "افتح قائمة «تنسيق»."
+[steps.target]
+name = "Format"
+control_type = "MenuItem"
+shown_at_start = true
+
+[[steps]]
+action = "click"
+say.en = "Choose Cells."
+say.ar = "اختر «خلايا»."
+[steps.target]
+name = "Cells..."
+control_type = "MenuItem"
+containers = ["Format"]
+shown_at_start = false
+
+[[steps]]
+action = "type"
+say.en = "Set Decimal places to 2."
+say.ar = "اجعل «المنازل العشرية» 2."
+[steps.target]
+name = "Leading zeroes:"
+control_type = "Spinner"
+containers = ["Options", "Format Cells"]
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Click OK."
+say.ar = "اضغط «حسنًا»."
+[steps.target]
+name = "OK"
+control_type = "Button"
+containers = ["Format Cells"]
+shown_at_start = false

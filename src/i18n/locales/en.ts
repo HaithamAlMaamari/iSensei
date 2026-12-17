@@ -27,6 +27,7 @@ export const en = {
   answer: {
     thinking: "Looking at your screen…",
     sourceLesson: "From a recorded lesson",
+    lessonStep: "Step {{n, n}} of {{total, n}} in the lesson “{{title}}”",
     sourceDocs: "From your company's docs",
     sourceGuess: "Best guess, not from a lesson or docs",
     notSure: "I'm not sure which control that is, so I won't point.",
@@ -224,6 +225,43 @@ export const en = {
       "Arabic text reading isn't installed yet. See Before you start below to add it.",
     finish: "Finish",
     runAgain: "Run setup again",
+  },
+  lessons: {
+    title: "Recorded lessons",
+    preview: "Preview",
+    previewNote:
+      "Lessons are a preview. iSensei points from a lesson only when both models agree on the step, so it won't point at the wrong control, but it often says it's not sure instead. That happens most when the lesson was recorded with the app in another language, so record it in the language you use the app in.",
+    intro:
+      "Do a task once while iSensei watches, and it answers from that lesson first. It saves which controls you used, never what you type.",
+    titleLabel: "Lesson title",
+    titlePlaceholder: "What it teaches, e.g. Freeze the top row",
+    record: "Record",
+    waiting:
+      "First click once on an empty spot in the app you want to record. That click only picks the app and is not a step. Then do the steps.",
+    recording_one: "Recording: {{count, n}} step so far.",
+    recording_other: "Recording: {{count, n}} steps so far.",
+    skipped_one: "{{count, n}} click couldn't be recorded.",
+    skipped_other: "{{count, n}} clicks couldn't be recorded.",
+    stopSave: "Stop and save",
+    saving: "Saving…",
+    cancel: "Cancel",
+    saved_one:
+      "Saved with {{count, n}} step in {{folder}}. Edit lesson.toml there to change the wording.",
+    saved_other:
+      "Saved with {{count, n}} steps in {{folder}}. Edit lesson.toml there to change the wording.",
+    nothing: "Nothing was recorded, so no lesson was saved.",
+    none: "No lessons yet.",
+    steps_one: "{{count, n}} step",
+    steps_other: "{{count, n}} steps",
+    broken_one:
+      "{{count, n}} lesson file couldn't be loaded. Check its lesson.toml.",
+    broken_other:
+      "{{count, n}} lesson files couldn't be loaded. Check their lesson.toml.",
+    folder: "Lessons folder: {{folder}}",
+    notSupported: "Recording works on Windows only in this version.",
+    already: "A recording is already running.",
+    needTitle: "Give the lesson a title first.",
+    failed: "Recording couldn't start or save. Try again.",
   },
 };
 

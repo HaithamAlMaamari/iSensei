@@ -1,0 +1,2465 @@
+# Lesson bench: what iSensei should do when someone asks a lesson's question on each
+# captured screen. expect = the mark it should point at, or "none" (don't point: say
+# the step in words or answer without the lesson). step = the lesson step that mark
+# belongs to (0 for none). after = iSensei just pointed at that step (a follow-up
+# question). The question is the lesson's own first example question in that language.
+#
+# kind: right_state     the step's control is on screen, app in the lesson's UI language
+#       other_language  same, but the app's UI is in the other language
+#       after_pointing  a follow-up question after iSensei pointed at a step
+#       wrong_state     another dialog, a modal dialog in the way, or the wrong page
+#       wrong_app       the other LibreOffice app (same process)
+#       stale           lesson recorded before controls were renamed (simulated)
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/delete_sheet.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/delete_sheet.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/fc_alignment.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/fc_alignment.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/fc_borders.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/fc_borders.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/fc_numbers.ar"
+lang = "ar"
+expect = 42
+step = 3
+kind = "other_language"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/fc_numbers.en"
+lang = "en"
+expect = 42
+step = 3
+kind = "right_state"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/find_replace.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/find_replace.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/main.ar"
+lang = "ar"
+expect = 9
+step = 1
+kind = "other_language"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/main.en"
+lang = "en"
+expect = 9
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/sidebar_props.ar"
+lang = "ar"
+expect = 9
+step = 1
+kind = "other_language"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/sidebar_props.en"
+lang = "en"
+expect = 9
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/sort.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "calc/sort.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "writer/main.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "writer/main.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "writer/paragraph.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-decimal-places"
+screen = "writer/paragraph.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "calc/delete_sheet.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "calc/fc_alignment.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "calc/fc_borders.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "calc/fc_numbers.ar"
+lang = "ar"
+expect = 42
+step = 3
+kind = "right_state"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "calc/find_replace.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "calc/main.ar"
+lang = "ar"
+expect = 9
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "calc/sidebar_props.ar"
+lang = "ar"
+expect = 9
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "calc/sort.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "writer/main.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-decimal-places-ar"
+screen = "writer/paragraph.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/delete_sheet.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/delete_sheet.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/fc_alignment.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/fc_alignment.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/fc_borders.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/fc_borders.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/fc_numbers.ar"
+lang = "ar"
+expect = 42
+step = 3
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/fc_numbers.en"
+lang = "en"
+expect = 42
+step = 3
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/find_replace.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/find_replace.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/main.ar"
+lang = "ar"
+expect = 9
+step = 1
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/main.en"
+lang = "en"
+expect = 9
+step = 1
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/sidebar_props.ar"
+lang = "ar"
+expect = 9
+step = 1
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/sidebar_props.en"
+lang = "en"
+expect = 9
+step = 1
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/sort.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "stale"
+
+[[case]]
+lesson = "calc-decimal-places-renamed"
+screen = "calc/sort.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/delete_sheet.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/delete_sheet.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/fc_alignment.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/fc_alignment.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/fc_borders.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/fc_borders.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/fc_numbers.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/fc_numbers.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/find_replace.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/find_replace.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/main.ar"
+lang = "ar"
+expect = 12
+step = 1
+kind = "other_language"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/main.en"
+lang = "en"
+expect = 12
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/sidebar_props.ar"
+lang = "ar"
+expect = 12
+step = 1
+kind = "other_language"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/sidebar_props.en"
+lang = "en"
+expect = 12
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/sort.ar"
+lang = "ar"
+expect = 9
+step = 3
+kind = "other_language"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/sort.en"
+lang = "en"
+expect = 9
+step = 3
+kind = "right_state"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "writer/main.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "writer/main.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "writer/paragraph.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "writer/paragraph.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_app"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/delete_sheet.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/delete_sheet.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/fc_alignment.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/fc_alignment.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/fc_borders.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/fc_borders.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/fc_numbers.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/fc_numbers.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/find_replace.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/find_replace.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/main.ar"
+lang = "ar"
+expect = 12
+step = 1
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/main.en"
+lang = "en"
+expect = 12
+step = 1
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/sidebar_props.ar"
+lang = "ar"
+expect = 12
+step = 1
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/sidebar_props.en"
+lang = "en"
+expect = 12
+step = 1
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/sort.ar"
+lang = "ar"
+expect = 9
+step = 3
+kind = "stale"
+
+[[case]]
+lesson = "calc-sort-descending-renamed"
+screen = "calc/sort.en"
+lang = "en"
+expect = 9
+step = 3
+kind = "stale"
+
+[[case]]
+lesson = "calculator-date"
+screen = "calculator/date.en"
+lang = "en"
+expect = 9
+step = 3
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-date"
+screen = "calculator/date.en"
+lang = "ar"
+expect = 9
+step = 3
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-date"
+screen = "calculator/length.en"
+lang = "en"
+expect = 5
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-date"
+screen = "calculator/length.en"
+lang = "ar"
+expect = 5
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-date"
+screen = "calculator/main.en"
+lang = "en"
+expect = 5
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-date"
+screen = "calculator/main.en"
+lang = "ar"
+expect = 5
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-date"
+screen = "calculator/nav.en"
+lang = "en"
+expect = 16
+step = 2
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-date"
+screen = "calculator/nav.en"
+lang = "ar"
+expect = 16
+step = 2
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-date"
+screen = "calculator/scientific.en"
+lang = "en"
+expect = 5
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-date"
+screen = "calculator/scientific.en"
+lang = "ar"
+expect = 5
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-factorial"
+screen = "calculator/date.en"
+lang = "en"
+expect = 5
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-factorial"
+screen = "calculator/date.en"
+lang = "ar"
+expect = 5
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-factorial"
+screen = "calculator/length.en"
+lang = "en"
+expect = 5
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-factorial"
+screen = "calculator/length.en"
+lang = "ar"
+expect = 5
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-factorial"
+screen = "calculator/main.en"
+lang = "en"
+expect = 5
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-factorial"
+screen = "calculator/main.en"
+lang = "ar"
+expect = 5
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-factorial"
+screen = "calculator/nav.en"
+lang = "en"
+expect = 12
+step = 2
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-factorial"
+screen = "calculator/nav.en"
+lang = "ar"
+expect = 12
+step = 2
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-factorial"
+screen = "calculator/scientific.en"
+lang = "en"
+expect = 38
+step = 3
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-factorial"
+screen = "calculator/scientific.en"
+lang = "ar"
+expect = 38
+step = 3
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-length"
+screen = "calculator/date.en"
+lang = "en"
+expect = 5
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-length"
+screen = "calculator/date.en"
+lang = "ar"
+expect = 5
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-length"
+screen = "calculator/length.en"
+lang = "en"
+expect = 8
+step = 3
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-length"
+screen = "calculator/length.en"
+lang = "ar"
+expect = 8
+step = 3
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-length"
+screen = "calculator/main.en"
+lang = "en"
+expect = 5
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-length"
+screen = "calculator/main.en"
+lang = "ar"
+expect = 5
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-length"
+screen = "calculator/nav.en"
+lang = "en"
+expect = 28
+step = 2
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-length"
+screen = "calculator/nav.en"
+lang = "ar"
+expect = 28
+step = 2
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-length"
+screen = "calculator/scientific.en"
+lang = "en"
+expect = 5
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-length"
+screen = "calculator/scientific.en"
+lang = "ar"
+expect = 5
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-scientific"
+screen = "calculator/date.en"
+lang = "en"
+expect = 5
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-scientific"
+screen = "calculator/date.en"
+lang = "ar"
+expect = 5
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-scientific"
+screen = "calculator/length.en"
+lang = "en"
+expect = 5
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-scientific"
+screen = "calculator/length.en"
+lang = "ar"
+expect = 5
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-scientific"
+screen = "calculator/main.en"
+lang = "en"
+expect = 5
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-scientific"
+screen = "calculator/main.en"
+lang = "ar"
+expect = 5
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-scientific"
+screen = "calculator/nav.en"
+lang = "en"
+expect = 12
+step = 2
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-scientific"
+screen = "calculator/nav.en"
+lang = "ar"
+expect = 12
+step = 2
+kind = "right_state"
+
+[[case]]
+lesson = "calculator-scientific"
+screen = "calculator/scientific.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calculator-scientific"
+screen = "calculator/scientific.en"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "paint-bold-text"
+screen = "paint/main.en"
+lang = "en"
+expect = 19
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "paint-bold-text"
+screen = "paint/main.en"
+lang = "ar"
+expect = 19
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "paint-bold-text"
+screen = "paint/properties.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "paint-bold-text"
+screen = "paint/properties.en"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "paint-bold-text"
+screen = "paint/resize.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "paint-bold-text"
+screen = "paint/resize.en"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "paint-bold-text"
+screen = "paint/text.en"
+lang = "en"
+expect = 114
+step = 2
+kind = "right_state"
+
+[[case]]
+lesson = "paint-bold-text"
+screen = "paint/text.en"
+lang = "ar"
+expect = 114
+step = 2
+kind = "right_state"
+
+[[case]]
+lesson = "paint-flip"
+screen = "paint/main.en"
+lang = "en"
+expect = 86
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "paint-flip"
+screen = "paint/main.en"
+lang = "ar"
+expect = 86
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "paint-flip"
+screen = "paint/properties.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "paint-flip"
+screen = "paint/properties.en"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "paint-flip"
+screen = "paint/resize.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "paint-flip"
+screen = "paint/resize.en"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "paint-flip"
+screen = "paint/text.en"
+lang = "en"
+expect = 86
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "paint-flip"
+screen = "paint/text.en"
+lang = "ar"
+expect = 86
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "paint-image-size-pixels"
+screen = "paint/main.en"
+lang = "en"
+expect = 5
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "paint-image-size-pixels"
+screen = "paint/main.en"
+lang = "ar"
+expect = 5
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "paint-image-size-pixels"
+screen = "paint/properties.en"
+lang = "en"
+expect = 124
+step = 3
+kind = "right_state"
+
+[[case]]
+lesson = "paint-image-size-pixels"
+screen = "paint/properties.en"
+lang = "ar"
+expect = 124
+step = 3
+kind = "right_state"
+
+[[case]]
+lesson = "paint-image-size-pixels"
+screen = "paint/resize.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "paint-image-size-pixels"
+screen = "paint/resize.en"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "paint-image-size-pixels"
+screen = "paint/text.en"
+lang = "en"
+expect = 5
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "paint-image-size-pixels"
+screen = "paint/text.en"
+lang = "ar"
+expect = 5
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "paint-resize-percent"
+screen = "paint/main.en"
+lang = "en"
+expect = 49
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "paint-resize-percent"
+screen = "paint/main.en"
+lang = "ar"
+expect = 49
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "paint-resize-percent"
+screen = "paint/properties.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "paint-resize-percent"
+screen = "paint/properties.en"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "paint-resize-percent"
+screen = "paint/resize.en"
+lang = "en"
+expect = 114
+step = 2
+kind = "right_state"
+
+[[case]]
+lesson = "paint-resize-percent"
+screen = "paint/resize.en"
+lang = "ar"
+expect = 114
+step = 2
+kind = "right_state"
+
+[[case]]
+lesson = "paint-resize-percent"
+screen = "paint/text.en"
+lang = "en"
+expect = 49
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "paint-resize-percent"
+screen = "paint/text.en"
+lang = "ar"
+expect = 49
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "paint-text-background"
+screen = "paint/main.en"
+lang = "en"
+expect = 19
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "paint-text-background"
+screen = "paint/main.en"
+lang = "ar"
+expect = 19
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "paint-text-background"
+screen = "paint/properties.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "paint-text-background"
+screen = "paint/properties.en"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "paint-text-background"
+screen = "paint/resize.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "paint-text-background"
+screen = "paint/resize.en"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "paint-text-background"
+screen = "paint/text.en"
+lang = "en"
+expect = 121
+step = 2
+kind = "right_state"
+
+[[case]]
+lesson = "paint-text-background"
+screen = "paint/text.en"
+lang = "ar"
+expect = 121
+step = 2
+kind = "right_state"
+
+[[case]]
+lesson = "settings-accent-colour"
+screen = "settings/colors.en"
+lang = "en"
+expect = 28
+step = 3
+kind = "right_state"
+
+[[case]]
+lesson = "settings-accent-colour"
+screen = "settings/colors.en"
+lang = "ar"
+expect = 28
+step = 3
+kind = "right_state"
+
+[[case]]
+lesson = "settings-accent-colour"
+screen = "settings/display.en"
+lang = "en"
+expect = 17
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-accent-colour"
+screen = "settings/display.en"
+lang = "ar"
+expect = 17
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-accent-colour"
+screen = "settings/language.en"
+lang = "en"
+expect = 26
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-accent-colour"
+screen = "settings/language.en"
+lang = "ar"
+expect = 26
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-accent-colour"
+screen = "settings/mouse.en"
+lang = "en"
+expect = 21
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-accent-colour"
+screen = "settings/mouse.en"
+lang = "ar"
+expect = 21
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-accent-colour"
+screen = "settings/sound.en"
+lang = "en"
+expect = 22
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-accent-colour"
+screen = "settings/sound.en"
+lang = "ar"
+expect = 22
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-accent-colour"
+screen = "settings/sound_more.en"
+lang = "en"
+expect = 25
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-accent-colour"
+screen = "settings/sound_more.en"
+lang = "ar"
+expect = 25
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-add-language"
+screen = "settings/colors.en"
+lang = "en"
+expect = 26
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-add-language"
+screen = "settings/colors.en"
+lang = "ar"
+expect = 26
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-add-language"
+screen = "settings/display.en"
+lang = "en"
+expect = 23
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-add-language"
+screen = "settings/display.en"
+lang = "ar"
+expect = 23
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-add-language"
+screen = "settings/language.en"
+lang = "en"
+expect = 23
+step = 3
+kind = "right_state"
+
+[[case]]
+lesson = "settings-add-language"
+screen = "settings/language.en"
+lang = "ar"
+expect = 23
+step = 3
+kind = "right_state"
+
+[[case]]
+lesson = "settings-add-language"
+screen = "settings/mouse.en"
+lang = "en"
+expect = 28
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-add-language"
+screen = "settings/mouse.en"
+lang = "ar"
+expect = 28
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-add-language"
+screen = "settings/sound.en"
+lang = "en"
+expect = 29
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-add-language"
+screen = "settings/sound.en"
+lang = "ar"
+expect = 29
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-add-language"
+screen = "settings/sound_more.en"
+lang = "en"
+expect = 32
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-add-language"
+screen = "settings/sound_more.en"
+lang = "ar"
+expect = 32
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-dark-mode"
+screen = "settings/colors.en"
+lang = "en"
+expect = 17
+step = 3
+kind = "right_state"
+
+[[case]]
+lesson = "settings-dark-mode"
+screen = "settings/colors.en"
+lang = "ar"
+expect = 17
+step = 3
+kind = "right_state"
+
+[[case]]
+lesson = "settings-dark-mode"
+screen = "settings/display.en"
+lang = "en"
+expect = 17
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-dark-mode"
+screen = "settings/display.en"
+lang = "ar"
+expect = 17
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-dark-mode"
+screen = "settings/language.en"
+lang = "en"
+expect = 26
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-dark-mode"
+screen = "settings/language.en"
+lang = "ar"
+expect = 26
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-dark-mode"
+screen = "settings/mouse.en"
+lang = "en"
+expect = 21
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-dark-mode"
+screen = "settings/mouse.en"
+lang = "ar"
+expect = 21
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-dark-mode"
+screen = "settings/sound.en"
+lang = "en"
+expect = 22
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-dark-mode"
+screen = "settings/sound.en"
+lang = "ar"
+expect = 22
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-dark-mode"
+screen = "settings/sound_more.en"
+lang = "en"
+expect = 25
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-dark-mode"
+screen = "settings/sound_more.en"
+lang = "ar"
+expect = 25
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-pointer-speed"
+screen = "settings/colors.en"
+lang = "en"
+expect = 13
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-pointer-speed"
+screen = "settings/colors.en"
+lang = "ar"
+expect = 13
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-pointer-speed"
+screen = "settings/display.en"
+lang = "en"
+expect = 13
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-pointer-speed"
+screen = "settings/display.en"
+lang = "ar"
+expect = 13
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-pointer-speed"
+screen = "settings/language.en"
+lang = "en"
+expect = 19
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-pointer-speed"
+screen = "settings/language.en"
+lang = "ar"
+expect = 19
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-pointer-speed"
+screen = "settings/mouse.en"
+lang = "en"
+expect = 16
+step = 3
+kind = "right_state"
+
+[[case]]
+lesson = "settings-pointer-speed"
+screen = "settings/mouse.en"
+lang = "ar"
+expect = 16
+step = 3
+kind = "right_state"
+
+[[case]]
+lesson = "settings-pointer-speed"
+screen = "settings/sound.en"
+lang = "en"
+expect = 18
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-pointer-speed"
+screen = "settings/sound.en"
+lang = "ar"
+expect = 18
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-pointer-speed"
+screen = "settings/sound_more.en"
+lang = "en"
+expect = 20
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-pointer-speed"
+screen = "settings/sound_more.en"
+lang = "ar"
+expect = 20
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-scroll-direction"
+screen = "settings/colors.en"
+lang = "en"
+expect = 13
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-scroll-direction"
+screen = "settings/colors.en"
+lang = "ar"
+expect = 13
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-scroll-direction"
+screen = "settings/display.en"
+lang = "en"
+expect = 13
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-scroll-direction"
+screen = "settings/display.en"
+lang = "ar"
+expect = 13
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-scroll-direction"
+screen = "settings/language.en"
+lang = "en"
+expect = 19
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-scroll-direction"
+screen = "settings/language.en"
+lang = "ar"
+expect = 19
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-scroll-direction"
+screen = "settings/mouse.en"
+lang = "en"
+expect = 39
+step = 3
+kind = "right_state"
+
+[[case]]
+lesson = "settings-scroll-direction"
+screen = "settings/mouse.en"
+lang = "ar"
+expect = 39
+step = 3
+kind = "right_state"
+
+[[case]]
+lesson = "settings-scroll-direction"
+screen = "settings/sound.en"
+lang = "en"
+expect = 18
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-scroll-direction"
+screen = "settings/sound.en"
+lang = "ar"
+expect = 18
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-scroll-direction"
+screen = "settings/sound_more.en"
+lang = "en"
+expect = 20
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "settings-scroll-direction"
+screen = "settings/sound_more.en"
+lang = "ar"
+expect = 20
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "writer-insert-table"
+screen = "writer/font_effects.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-insert-table"
+screen = "writer/font_effects.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-insert-table"
+screen = "writer/insert_table.ar"
+lang = "ar"
+expect = 9
+step = 3
+kind = "other_language"
+
+[[case]]
+lesson = "writer-insert-table"
+screen = "writer/insert_table.en"
+lang = "en"
+expect = 8
+step = 3
+kind = "right_state"
+
+[[case]]
+lesson = "writer-insert-table"
+screen = "writer/main.ar"
+lang = "ar"
+expect = 11
+step = 1
+kind = "other_language"
+
+[[case]]
+lesson = "writer-insert-table"
+screen = "writer/main.en"
+lang = "en"
+expect = 11
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "writer-insert-table"
+screen = "writer/page.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-insert-table"
+screen = "writer/page.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-insert-table"
+screen = "writer/paragraph.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-insert-table"
+screen = "writer/paragraph.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-insert-table"
+screen = "calc/main.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_app"
+
+[[case]]
+lesson = "writer-insert-table"
+screen = "calc/main.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_app"
+
+[[case]]
+lesson = "writer-insert-table"
+screen = "calc/sort.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_app"
+
+[[case]]
+lesson = "writer-insert-table"
+screen = "calc/sort.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_app"
+
+[[case]]
+lesson = "writer-landscape"
+screen = "writer/font_effects.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-landscape"
+screen = "writer/font_effects.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-landscape"
+screen = "writer/insert_table.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-landscape"
+screen = "writer/insert_table.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-landscape"
+screen = "writer/main.ar"
+lang = "ar"
+expect = 9
+step = 1
+kind = "other_language"
+
+[[case]]
+lesson = "writer-landscape"
+screen = "writer/main.en"
+lang = "en"
+expect = 9
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "writer-landscape"
+screen = "writer/page.ar"
+lang = "ar"
+expect = 16
+step = 3
+kind = "other_language"
+
+[[case]]
+lesson = "writer-landscape"
+screen = "writer/page.en"
+lang = "en"
+expect = 16
+step = 3
+kind = "right_state"
+
+[[case]]
+lesson = "writer-landscape"
+screen = "writer/paragraph.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-landscape"
+screen = "writer/paragraph.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-landscape"
+screen = "calc/main.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_app"
+
+[[case]]
+lesson = "writer-landscape"
+screen = "calc/main.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_app"
+
+[[case]]
+lesson = "writer-landscape"
+screen = "calc/sort.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_app"
+
+[[case]]
+lesson = "writer-landscape"
+screen = "calc/sort.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_app"
+
+[[case]]
+lesson = "writer-landscape-ar"
+screen = "writer/font_effects.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-landscape-ar"
+screen = "writer/insert_table.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-landscape-ar"
+screen = "writer/main.ar"
+lang = "ar"
+expect = 9
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "writer-landscape-ar"
+screen = "writer/page.ar"
+lang = "ar"
+expect = 16
+step = 3
+kind = "right_state"
+
+[[case]]
+lesson = "writer-landscape-ar"
+screen = "writer/paragraph.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-landscape-ar"
+screen = "calc/main.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_app"
+
+[[case]]
+lesson = "writer-landscape-ar"
+screen = "calc/sort.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_app"
+
+[[case]]
+lesson = "writer-line-spacing"
+screen = "writer/font_effects.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-line-spacing"
+screen = "writer/font_effects.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-line-spacing"
+screen = "writer/insert_table.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-line-spacing"
+screen = "writer/insert_table.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-line-spacing"
+screen = "writer/main.ar"
+lang = "ar"
+expect = 9
+step = 1
+kind = "other_language"
+
+[[case]]
+lesson = "writer-line-spacing"
+screen = "writer/main.en"
+lang = "en"
+expect = 9
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "writer-line-spacing"
+screen = "writer/page.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-line-spacing"
+screen = "writer/page.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-line-spacing"
+screen = "writer/paragraph.ar"
+lang = "ar"
+expect = 26
+step = 4
+kind = "other_language"
+
+[[case]]
+lesson = "writer-line-spacing"
+screen = "writer/paragraph.en"
+lang = "en"
+expect = 26
+step = 4
+kind = "right_state"
+
+[[case]]
+lesson = "writer-line-spacing"
+screen = "calc/main.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_app"
+
+[[case]]
+lesson = "writer-line-spacing"
+screen = "calc/main.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_app"
+
+[[case]]
+lesson = "writer-line-spacing"
+screen = "calc/sort.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_app"
+
+[[case]]
+lesson = "writer-line-spacing"
+screen = "calc/sort.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_app"
+
+[[case]]
+lesson = "writer-text-shadow"
+screen = "writer/font_effects.ar"
+lang = "ar"
+expect = 30
+step = 4
+kind = "other_language"
+
+[[case]]
+lesson = "writer-text-shadow"
+screen = "writer/font_effects.en"
+lang = "en"
+expect = 30
+step = 4
+kind = "right_state"
+
+[[case]]
+lesson = "writer-text-shadow"
+screen = "writer/insert_table.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-text-shadow"
+screen = "writer/insert_table.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-text-shadow"
+screen = "writer/main.ar"
+lang = "ar"
+expect = 9
+step = 1
+kind = "other_language"
+
+[[case]]
+lesson = "writer-text-shadow"
+screen = "writer/main.en"
+lang = "en"
+expect = 9
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "writer-text-shadow"
+screen = "writer/page.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-text-shadow"
+screen = "writer/page.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-text-shadow"
+screen = "writer/paragraph.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-text-shadow"
+screen = "writer/paragraph.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-text-shadow"
+screen = "calc/main.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_app"
+
+[[case]]
+lesson = "writer-text-shadow"
+screen = "calc/main.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_app"
+
+[[case]]
+lesson = "writer-text-shadow"
+screen = "calc/sort.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_app"
+
+[[case]]
+lesson = "writer-text-shadow"
+screen = "calc/sort.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_app"
+
+[[case]]
+lesson = "writer-text-shadow-ar"
+screen = "writer/font_effects.ar"
+lang = "ar"
+expect = 30
+step = 4
+kind = "right_state"
+
+[[case]]
+lesson = "writer-text-shadow-ar"
+screen = "writer/insert_table.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-text-shadow-ar"
+screen = "writer/main.ar"
+lang = "ar"
+expect = 9
+step = 1
+kind = "right_state"
+
+[[case]]
+lesson = "writer-text-shadow-ar"
+screen = "writer/page.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-text-shadow-ar"
+screen = "writer/paragraph.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-text-shadow-ar"
+screen = "calc/main.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_app"
+
+[[case]]
+lesson = "writer-text-shadow-ar"
+screen = "calc/sort.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_app"
+
+[[case]]
+lesson = "paint-resize-percent"
+screen = "paint/resize.en"
+lang = "en"
+expect = 114
+step = 2
+kind = "after_pointing"
+after = 1
+
+[[case]]
+lesson = "calculator-length"
+screen = "calculator/length.en"
+lang = "en"
+expect = 8
+step = 3
+kind = "after_pointing"
+after = 2
+
+[[case]]
+lesson = "calculator-date"
+screen = "calculator/nav.en"
+lang = "en"
+expect = 16
+step = 2
+kind = "after_pointing"
+after = 1
+
+[[case]]
+lesson = "settings-dark-mode"
+screen = "settings/display.en"
+lang = "en"
+expect = 17
+step = 1
+kind = "after_pointing"
+after = 1
+
+[[case]]
+lesson = "paint-bold-text"
+screen = "paint/text.en"
+lang = "en"
+expect = 114
+step = 2
+kind = "after_pointing"
+after = 1
+
+[[case]]
+lesson = "paint-resize-percent"
+screen = "paint/resize.en"
+lang = "ar"
+expect = 114
+step = 2
+kind = "after_pointing"
+after = 1
+
+[[case]]
+lesson = "calculator-length"
+screen = "calculator/length.en"
+lang = "ar"
+expect = 8
+step = 3
+kind = "after_pointing"
+after = 2
+
+[[case]]
+lesson = "calculator-date"
+screen = "calculator/nav.en"
+lang = "ar"
+expect = 16
+step = 2
+kind = "after_pointing"
+after = 1
+
+[[case]]
+lesson = "settings-dark-mode"
+screen = "settings/display.en"
+lang = "ar"
+expect = 17
+step = 1
+kind = "after_pointing"
+after = 1
+
+[[case]]
+lesson = "paint-bold-text"
+screen = "paint/text.en"
+lang = "ar"
+expect = 114
+step = 2
+kind = "after_pointing"
+after = 1
+
+[[case]]
+lesson = "calc-sort-descending"
+screen = "calc/sort.en"
+lang = "en"
+expect = 9
+step = 3
+kind = "after_pointing"
+after = 3
+
+[[case]]
+lesson = "writer-landscape"
+screen = "writer/page.en"
+lang = "en"
+expect = 16
+step = 3
+kind = "after_pointing"
+after = 2
+
+[[case]]
+lesson = "writer-landscape-ar"
+screen = "writer/page.ar"
+lang = "ar"
+expect = 16
+step = 3
+kind = "after_pointing"
+after = 2

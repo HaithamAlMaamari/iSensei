@@ -129,6 +129,10 @@ class _Run:
         if view.png_base64 is not None:
             parts.append(ImagePart(view.png_base64))
         parts.append(TextPart(boxes_text(view.candidates), cache=True))
+        if self.req.reference is not None:
+            # A lesson step: how its control looked when the lesson was recorded.
+            parts.append(TextPart(REFERENCE_TEXT))
+            parts.append(ImagePart(self.req.reference.to_png_base64()))
         parts.append(TextPart(question_text(self.req.question, self.lang, zoomed, proposed)))
         request = ChatRequest(
             system=system_prompt(self.lang),
@@ -428,6 +432,11 @@ class _Run:
                     best = Candidate(id=0, control_type=ctl.control_type, name=ctl.name, rect=r)
         return best
 
+
+REFERENCE_TEXT = (
+    "The next picture is not the screen. It is a small picture of the control being "
+    "looked for, taken when a lesson was recorded. Colours, language and size may differ."
+)
 
 # Controls a person types into or picks a value in. On screen they never overlap.
 FIELD_TYPES = frozenset({"Edit", "Spinner", "ComboBox"})

@@ -156,6 +156,7 @@ mod tests {
             process_name: "scalc.exe".into(),
             title: "Untitled 1 - LibreOffice Calc".into(),
             class_name: "SALFRAME".into(),
+            owner_title: String::new(),
             rect: Rect::from_xywh(x, y, w, h),
             scale: 1.0,
             rtl_layout: false,

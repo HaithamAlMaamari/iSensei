@@ -1,0 +1,48 @@
+# iSensei lesson. Steps say what each control is, never where it was on screen.
+# Edit the wording freely; see docs/lessons.md for the format.
+format = 1
+id = "calculator-length"
+recorded = "2026-12-16"
+ui_language = "en"
+
+[app]
+name = "Calculator"
+process = "calculatorapp.exe"
+
+[title]
+en = "Convert lengths"
+ar = "تحويل الأطوال"
+
+[questions]
+en = ["convert centimetres to inches", "change length units"]
+ar = ["كيف أحول من سنتيمتر إلى إنش", "تحويل وحدات الطول"]
+
+[[steps]]
+action = "click"
+say.en = "Open the navigation menu."
+say.ar = "افتح قائمة التنقل."
+[steps.target]
+name = "Open Navigation"
+control_type = "Button"
+containers = ["Calculator"]
+shown_at_start = true
+
+[[steps]]
+action = "click"
+say.en = "Choose Length."
+say.ar = "اختر «الطول»."
+[steps.target]
+name = "Length Converter"
+control_type = "ListItem"
+containers = ["Calculator"]
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Pick the unit to convert from."
+say.ar = "اختر الوحدة التي تحوّل منها."
+[steps.target]
+name = "Input unit"
+control_type = "ComboBox"
+containers = ["Calculator"]
+shown_at_start = false

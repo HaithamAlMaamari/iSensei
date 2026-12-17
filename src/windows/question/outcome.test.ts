@@ -159,6 +159,48 @@ describe("question box states", () => {
     expect(ch("control_gone")).toBe("answer.moved");
     expect(ch("not_in_front")).toBe("answer.notInFront");
   });
+
+  it("names the lesson and step instead of best guess", () => {
+    const lesson = { title: "Freeze the top row", step: 2, steps: 3 };
+    const v = describeOutcome(
+      outcome({
+        kind: "answer",
+        reason: "lesson_say",
+        explanation: "Press Ctrl+S.",
+        bestGuess: false,
+        lesson,
+      }),
+      "en",
+    );
+    expect(keys(v?.lines)).toContain("answer.lessonStep");
+    expect(keys(v?.lines)).not.toContain("answer.sourceGuess");
+    const step = v?.lines.find(
+      (l) => "key" in l && l.key === "answer.lessonStep",
+    );
+    expect(step && "options" in step ? step.options : null).toEqual({
+      n: 2,
+      total: 3,
+      title: "Freeze the top row",
+    });
+  });
+
+  it("still gives the lesson's step when not sure where the control is", () => {
+    const v = describeOutcome(
+      outcome({
+        kind: "not_sure",
+        reason: "disagree",
+        explanation: "Choose Freeze First Row.",
+        bestGuess: false,
+        lesson: { title: "Freeze the top row", step: 3, steps: 3 },
+      }),
+      "en",
+    );
+    expect(v?.lines[1]).toEqual({
+      text: "Choose Freeze First Row.",
+      lang: "en",
+    });
+    expect(keys(v?.lines)).toContain("answer.lessonStep");
+  });
 });
 
 describe("questionAfter", () => {

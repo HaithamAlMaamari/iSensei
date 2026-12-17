@@ -222,6 +222,76 @@ def cmd_run(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_lessons(args: argparse.Namespace) -> int:
+    from isensei_bench import lessons as lb
+
+    ts = _ts(args)
+    lessons = lb.load_lessons()
+    cases = lb.load_cases()
+    title = "Product path: recorded lessons with both models (shortcut off)"
+    if args.results:
+        # Saved live runs, scored again and reported together (both stages in one table).
+        heads, outcomes = [], []
+        for path in args.results:
+            head, got = lb.read_results(path, cases)
+            heads.append(head)
+            outcomes += got
+        md = "\n\n".join([lb.report(title, outcomes), "Runs:", lb.runs_line(heads)])
+        print(md)
+        if args.out:
+            args.out.write_text(md + "\n", encoding="utf-8", newline="\n")
+            print(f"wrote {args.out}")
+        return 0
+    if args.stage:
+        cases = [c for c in cases if c.kind in lb.STAGES[args.stage]]
+    if args.kind:
+        cases = [c for c in cases if c.kind in args.kind.split(",")]
+    if args.limit:
+        cases = cases[: args.limit]
+    n, cost = lb.live_cost(ts, lessons, cases)
+    if not args.live:
+        outcomes = [lb.local_outcome(ts, lessons, c) for c in cases]
+        print(lb.proposals(ts, lessons, cases))
+        print()
+        print(
+            lb.report(
+                "Exact-match shortcut (lesson_exact on; off in the product), no models", outcomes
+            )
+        )
+        print()
+        print(
+            f"The product path needs the live run: {n} of {len(cases)} cases reach the "
+            f"models, about ${cost:.2f} at most (--live --yes)."
+        )
+        return 0
+    print(f"live run: {n} of {len(cases)} cases reach the models, about ${cost:.2f} at most")
+    if not args.yes:
+        print("add --yes to spend it")
+        return 2
+    from isensei_sidecar.brain import Brain, load_config
+    from isensei_sidecar.keys import KeyringStore
+
+    brain = Brain(load_config(args.config), KeyringStore())
+    label = args.label or f"lessons-{args.stage or 'all'}-{dt.datetime.now():%Y%m%d-%H%M}"
+    out = args.out or RESULTS_DIR / f"{_slug(label)}.jsonl"
+    selection = {"stage": args.stage, "kind": args.kind, "limit": args.limit}
+    head = lb.header(label, lb.describe_brain(brain), selection)
+
+    def progress(done: int, total: int) -> None:
+        if done % 10 == 0 or done == total:
+            print(f"  {done}/{total}", flush=True)
+
+    outcomes = lb.run_live(brain, ts, lessons, cases, progress, max_wrong=args.max_wrong)
+    if len(outcomes) < len(cases):
+        print(f"stopped after {len(outcomes)} cases: more than {args.max_wrong} wrong")
+    lb.write_results(out, head, outcomes)
+    md = "\n\n".join([lb.report(title, outcomes), "Runs:", lb.runs_line([head])])
+    out.with_suffix(".md").write_text(md + "\n", encoding="utf-8", newline="\n")
+    print(md)
+    print(f"wrote {out}\nwrote {out.with_suffix('.md')}")
+    return 0
+
+
 def cmd_report(args: argparse.Namespace) -> int:
     ts = _ts(args)
     runs = [read_results(p) for p in args.results]
@@ -327,6 +397,38 @@ def parser() -> argparse.ArgumentParser:
     run.add_argument("--concurrency", type=int, default=4)
     _add_selection(run)
     run.set_defaults(func=cmd_run)
+
+    les = sub.add_parser(
+        "lessons", help="ask recorded lessons on every captured screen and count wrong points"
+    )
+    les.add_argument("--live", action="store_true", help="use both models (costs money)")
+    les.add_argument("--yes", action="store_true", help="confirm the live cost")
+    les.add_argument(
+        "--stage",
+        choices=["risky", "normal"],
+        help="risky: wrong state, stale, other UI language, follow-ups; normal: right state",
+    )
+    les.add_argument("--kind", help="only these case kinds, comma separated")
+    les.add_argument(
+        "--max-wrong", type=int, default=None, help="live: stop once more points are wrong"
+    )
+    les.add_argument("--limit", type=int, default=0)
+    les.add_argument("--config", type=Path, help="models config (live)")
+    les.add_argument("--label", help="live: run name (default lessons-<stage>-<time>)")
+    les.add_argument(
+        "--out",
+        type=Path,
+        help="live: results file (default results/<label>.jsonl, report next to it); "
+        "--results: write the report here",
+    )
+    les.add_argument(
+        "--results",
+        type=Path,
+        nargs="+",
+        metavar="JSONL",
+        help="score saved live runs again and report them together; no models",
+    )
+    les.set_defaults(func=cmd_lessons)
 
     rep = sub.add_parser("report", help="report one results file, or compare several")
     rep.add_argument("results", type=Path, nargs="+")

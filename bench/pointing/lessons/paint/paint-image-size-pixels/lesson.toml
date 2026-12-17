@@ -1,0 +1,67 @@
+# iSensei lesson. Steps say what each control is, never where it was on screen.
+# Edit the wording freely; see docs/lessons.md for the format.
+format = 1
+id = "paint-image-size-pixels"
+recorded = "2026-12-16"
+ui_language = "en"
+
+[app]
+name = "Paint"
+process = "mspaint.exe"
+
+[title]
+en = "Set the canvas size in pixels"
+ar = "تحديد حجم اللوحة بالبكسل"
+
+[questions]
+en = ["set the canvas size in pixels", "change the image width and height"]
+ar = ["كيف أحدد حجم اللوحة بالبكسل", "تغيير عرض وطول الصورة"]
+
+[[steps]]
+action = "click"
+say.en = "Open the File menu."
+say.ar = "افتح قائمة «ملف»."
+[steps.target]
+name = "File"
+control_type = "MenuItem"
+shown_at_start = true
+
+[[steps]]
+action = "click"
+say.en = "Choose Image properties."
+say.ar = "اختر «خصائص الصورة»."
+[steps.target]
+name = "Image properties"
+control_type = "MenuItem"
+containers = ["File"]
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Choose Pixels."
+say.ar = "اختر «بكسل»."
+[steps.target]
+name = "Pixels"
+control_type = "RadioButton"
+containers = ["Units", "Image Properties"]
+shown_at_start = false
+
+[[steps]]
+action = "type"
+say.en = "Type the width."
+say.ar = "اكتب العرض."
+[steps.target]
+name = "Width:"
+control_type = "Spinner"
+containers = ["Image Properties"]
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Click OK."
+say.ar = "اضغط «موافق»."
+[steps.target]
+name = "OK"
+control_type = "Button"
+containers = ["Image Properties"]
+shown_at_start = false

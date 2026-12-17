@@ -1,0 +1,68 @@
+# iSensei lesson. Steps say what each control is, never where it was on screen.
+# Edit the wording freely; see docs/lessons.md for the format.
+format = 1
+id = "writer-insert-table"
+recorded = "2026-12-16"
+ui_language = "en"
+
+[app]
+name = "LibreOffice Writer"
+module = "writer"
+process = "soffice.bin"
+
+[title]
+en = "Insert a table"
+ar = "إدراج جدول"
+
+[questions]
+en = ["insert a table", "add a table with 3 columns"]
+ar = ["كيف أضيف جدول", "إدراج جدول من 3 أعمدة"]
+
+[[steps]]
+action = "click"
+say.en = "Open the Table menu."
+say.ar = "افتح قائمة «جدول»."
+[steps.target]
+name = "Table"
+control_type = "MenuItem"
+shown_at_start = true
+
+[[steps]]
+action = "click"
+say.en = "Choose Insert Table."
+say.ar = "اختر «إدراج جدول»."
+[steps.target]
+name = "Insert Table..."
+control_type = "MenuItem"
+containers = ["Table"]
+shown_at_start = false
+
+[[steps]]
+action = "type"
+say.en = "Set the number of columns."
+say.ar = "اكتب عدد الأعمدة."
+[steps.target]
+name = "Columns:"
+control_type = "Spinner"
+containers = ["General", "Insert Table"]
+shown_at_start = false
+
+[[steps]]
+action = "type"
+say.en = "Set the number of rows."
+say.ar = "اكتب عدد الصفوف."
+[steps.target]
+name = "Rows:"
+control_type = "Spinner"
+containers = ["General", "Insert Table"]
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Click Insert."
+say.ar = "اضغط «أدرج»."
+[steps.target]
+name = "Insert"
+control_type = "Button"
+containers = ["Insert Table"]
+shown_at_start = false

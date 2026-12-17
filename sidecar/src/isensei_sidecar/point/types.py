@@ -116,6 +116,9 @@ class Snapshot:
     image: Bitmap | None
     rtl_layout: bool = False
     controls: tuple[Control, ...] = ()
+    process: str = ""  # the app's process name, e.g. "soffice.bin" (picks its lessons)
+    app: str = ""  # the app's name for people and models, e.g. "LibreOffice Calc", "mspaint"
+    module: str = ""  # which app of a shared process ("calc", "writer"); usually empty
 
     def to_image(self, r: Rect) -> Rect:
         """Screen rect -> image pixels."""
@@ -162,6 +165,9 @@ class Snapshot:
             image=image,
             rtl_layout=window.get("rtl_layout") is True,
             controls=controls,
+            process=_str(window, "process")[:260],
+            app=_str(window, "app")[:100],
+            module=_str(window, "module")[:32].casefold(),
         )
 
 
@@ -173,6 +179,10 @@ class PointSettings:
     checker: str | None = "checker"  # None: single-model mode (stricter)
     grounder: str | None = "grounder"  # None: no raw-vision fallback
     zoom: bool = True
+    # Point at a recorded lesson's control without asking the models when exactly one
+    # control on screen fits its description. Off: both models must agree on every
+    # point, lessons included. Kept as a switch so the bench can measure it.
+    lesson_exact: bool = False
 
     @classmethod
     def from_json(cls, obj: Any) -> PointSettings:
@@ -180,7 +190,7 @@ class PointSettings:
             return cls()
         if not isinstance(obj, dict):
             raise RequestError("settings must be an object")
-        unknown = set(obj) - {"picker", "checker", "grounder", "zoom"}
+        unknown = set(obj) - {"picker", "checker", "grounder", "zoom", "lesson_exact"}
         if unknown:
             raise RequestError(f"unknown settings {sorted(unknown)}")
         d = cls()
@@ -198,11 +208,15 @@ class PointSettings:
         zoom = obj.get("zoom", d.zoom)
         if not isinstance(zoom, bool):
             raise RequestError("settings.zoom must be true or false")
+        lesson_exact = obj.get("lesson_exact", d.lesson_exact)
+        if not isinstance(lesson_exact, bool):
+            raise RequestError("settings.lesson_exact must be true or false")
         return cls(
             picker=picker,
             checker=role("checker", d.checker, optional=True),
             grounder=role("grounder", d.grounder, optional=True),
             zoom=zoom,
+            lesson_exact=lesson_exact,
         )
 
 
@@ -212,6 +226,9 @@ class PointRequest:
     snapshot: Snapshot
     language: Language | None = None  # None: detect from the question
     settings: PointSettings = field(default_factory=PointSettings)
+    # A recorded lesson's small picture of the control being looked for. Set only when
+    # a lesson step asks the models to find its control; never read from JSON.
+    reference: Bitmap | None = None
 
     @classmethod
     def from_json(cls, obj: Any) -> PointRequest:
@@ -244,6 +261,7 @@ class Pick:
     confidence: str = "low"
     unmarked_visible: bool = False
     also_ok: tuple[int, ...] = ()  # runoff: other proposed boxes it says would also work
+    lesson: str | None = None  # lesson round only: the lesson id it picked, if any
     error: str | None = None  # adapter error code, or "bad_reply"
     model: str = ""
     latency_ms: int = 0
@@ -257,7 +275,7 @@ class Pick:
         return self.error is None
 
     def to_json(self) -> dict[str, Any]:
-        return {
+        out: dict[str, Any] = {
             "role": self.role,
             "model": self.model,
             "box": self.box,
@@ -274,11 +292,14 @@ class Pick:
                 "cache_write_tokens": self.cache_write_tokens,
             },
         }
+        if self.lesson is not None:
+            out["lesson"] = self.lesson
+        return out
 
 
 @dataclass(frozen=True)
 class Round:
-    kind: Literal["full", "zoom", "runoff", "ground", "verify"]
+    kind: Literal["lesson", "full", "zoom", "runoff", "ground", "verify"]
     picks: tuple[Pick, ...]
     candidate_ids: tuple[int, ...] = ()
     point: tuple[int, int] | None = None  # grounder only, screen pixels
@@ -316,6 +337,19 @@ class Target:
 
 
 @dataclass(frozen=True)
+class LessonStep:
+    """Which recorded lesson an answer came from, and which of its steps."""
+
+    id: str
+    title: str  # in the question's language
+    step: int  # 1-based
+    steps: int
+
+    def to_json(self) -> dict[str, Any]:
+        return {"id": self.id, "title": self.title, "step": self.step, "steps": self.steps}
+
+
+@dataclass(frozen=True)
 class Decision:
     action: Action
     language: Language
@@ -325,8 +359,10 @@ class Decision:
     risk: tuple[RiskKind, ...] = ()
     alternatives: tuple[dict[str, Any], ...] = ()
     less_sure: bool = False  # raw-vision fallback was used
-    best_guess: bool = True  # v0.1 has no lessons or docs: model knowledge only
+    best_guess: bool = True  # model knowledge only (no lesson or docs behind it)
     rounds: tuple[Round, ...] = ()
+    source: Literal["model", "lesson"] = "model"
+    lesson: LessonStep | None = None
 
     def to_json(self) -> dict[str, Any]:
         picks = [p for r in self.rounds for p in r.picks]
@@ -340,6 +376,8 @@ class Decision:
             "alternatives": list(self.alternatives),
             "less_sure": self.less_sure,
             "best_guess": self.best_guess,
+            "source": self.source,
+            "lesson": self.lesson.to_json() if self.lesson else None,
             "rounds": [r.to_json() for r in self.rounds],
             # Roles in one round run at once, so a round takes as long as its slowest role.
             "latency_ms": sum(max((p.latency_ms for p in r.picks), default=0) for r in self.rounds),

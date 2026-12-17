@@ -1,0 +1,48 @@
+# iSensei lesson. Steps say what each control is, never where it was on screen.
+# Edit the wording freely; see docs/lessons.md for the format.
+format = 1
+id = "settings-pointer-speed"
+recorded = "2026-12-16"
+ui_language = "en"
+
+[app]
+name = "Settings"
+process = "systemsettings.exe"
+
+[title]
+en = "Change the mouse pointer speed"
+ar = "تغيير سرعة مؤشر الماوس"
+
+[questions]
+en = ["make the mouse pointer faster", "change mouse speed"]
+ar = ["كيف أسرع مؤشر الماوس", "تغيير سرعة الماوس"]
+
+[[steps]]
+action = "click"
+say.en = "Open Bluetooth & devices."
+say.ar = "افتح «البلوتوث والأجهزة»."
+[steps.target]
+name = "Bluetooth & devices"
+control_type = "ListItem"
+containers = ["Settings"]
+shown_at_start = true
+
+[[steps]]
+action = "click"
+say.en = "Open Mouse."
+say.ar = "افتح «الماوس»."
+[steps.target]
+name = "Mouse"
+control_type = "Button"
+containers = ["Bluetooth & devices"]
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Drag Mouse pointer speed."
+say.ar = "اسحب «سرعة مؤشر الماوس»."
+[steps.target]
+name = "Mouse pointer speed"
+control_type = "Slider"
+containers = ["Settings"]
+shown_at_start = false

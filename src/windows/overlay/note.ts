@@ -1,10 +1,19 @@
 // Lines of the answer bubble beside the pointer (WP5). Pure, tested in note.test.ts.
 
-import type { PointNote } from "./flight";
+import type { LessonStep, PointNote } from "./flight";
 
 export type NoteLine =
   | { kind: "words"; text: string }
-  | { kind: "words" | "warn" | "small"; key: string };
+  | {
+      kind: "words" | "warn" | "small";
+      key: string;
+      options?: Record<string, unknown>;
+    };
+
+/** "Step 2 of 3 in the lesson …", for the bubble and the question box. */
+export function lessonOptions(l: LessonStep): Record<string, unknown> {
+  return { n: l.step, total: l.steps, title: l.title };
+}
 
 const RISK_KEYS: Record<string, string> = {
   delete: "answer.riskyDelete",
@@ -27,7 +36,15 @@ export function noteLines(note: PointNote): NoteLine[] {
   if (note.disabled) out.push({ kind: "warn", key: "answer.disabled" });
   if (note.lessSure) out.push({ kind: "small", key: "answer.lessSure" });
   if (note.oneModelOnly) out.push({ kind: "small", key: "answer.oneModel" });
-  if (note.bestGuess) out.push({ kind: "small", key: "answer.sourceGuess" });
+  if (note.lesson) {
+    out.push({
+      kind: "small",
+      key: "answer.lessonStep",
+      options: lessonOptions(note.lesson),
+    });
+  } else if (note.bestGuess) {
+    out.push({ kind: "small", key: "answer.sourceGuess" });
+  }
   out.push({ kind: "small", key: "answer.youClick" });
   return out;
 }
