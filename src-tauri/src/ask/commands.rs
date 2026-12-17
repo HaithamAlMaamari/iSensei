@@ -175,6 +175,7 @@ mod watch_tests {
             process_name: String::new(),
             title: String::new(),
             class_name: String::new(),
+            owner_title: String::new(),
             rect: Default::default(),
             scale: 1.0,
             rtl_layout: false,
