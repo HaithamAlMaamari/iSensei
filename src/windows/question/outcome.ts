@@ -124,6 +124,16 @@ function notes(o: Outcome): Line[] {
  * What the box shows for an outcome, or `null` when it shows nothing
  * (the pointer flew, or the question was cancelled).
  */
+/**
+ * What happens to the typed question once an answer comes back. After a point
+ * it is cleared. Otherwise it is kept but selected, so the person can edit it,
+ * or just type the next question over it instead of onto the end of it.
+ */
+export function questionAfter(kind: OutcomeKind): "clear" | "select" | "keep" {
+  if (kind === "cancelled") return "keep";
+  return kind === "point" ? "clear" : "select";
+}
+
 export function describeOutcome(o: Outcome, uiLang: "ar" | "en"): View | null {
   switch (o.kind) {
     case "point":

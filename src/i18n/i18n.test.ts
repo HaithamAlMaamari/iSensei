@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ar } from "./locales/ar";
 import { en } from "./locales/en";
-import { bubbleLayout } from "./bubble";
+import { bubbleLayout, withHeight } from "./bubble";
 import { detectLanguage, formatNumber, i18n, initI18n } from "./index";
 import { textDirection } from "./direction";
 
@@ -124,6 +124,31 @@ describe("bubbleLayout", () => {
     expect(bubbleLayout({ x: 1800, y: 500 }, screen, "ltr").side).toBe("left");
     expect(bubbleLayout({ x: 40, y: 500 }, screen, "rtl").side).toBe("right");
     expect(bubbleLayout({ x: 960, y: 1050 }, screen, "ltr").vertical).toBe(
+      "above",
+    );
+  });
+
+  it("keeps a long explanation on screen near the bottom edge", () => {
+    const tall = withHeight(300);
+    const near = bubbleLayout({ x: 960, y: 900 }, screen, "ltr", tall);
+    expect(near.vertical).toBe("above");
+    expect(near.y + 300).toBeLessThanOrEqual(screen.height);
+    expect(near.y).toBeGreaterThanOrEqual(0);
+    // Taller than the room above and below: moved, not cut off.
+    const huge = withHeight(700);
+    for (const y of [100, 540, 1000]) {
+      const l = bubbleLayout({ x: 960, y }, screen, "ltr", huge);
+      expect(l.y).toBeGreaterThanOrEqual(0);
+      expect(l.y + 700).toBeLessThanOrEqual(screen.height);
+    }
+  });
+
+  it("uses the measured height to choose below or above", () => {
+    const at = { x: 960, y: 900 };
+    expect(bubbleLayout(at, screen, "ltr", withHeight(60)).vertical).toBe(
+      "below",
+    );
+    expect(bubbleLayout(at, screen, "ltr", withHeight(200)).vertical).toBe(
       "above",
     );
   });
