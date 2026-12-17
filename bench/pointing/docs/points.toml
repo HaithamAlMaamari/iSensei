@@ -1,0 +1,124 @@
+# Where a docs case is asked live, and which controls count as a right point.
+#
+# [screens]: the captured screen each app's cases are asked on (pointing/screens/<app>/),
+# in the question's language where that screen was captured in it, else English.
+# [[passage]]: for a passage a case expects, the screen to ask on instead (a dialog or
+# page where the passage's step is) and the controls that count as right. Any other
+# point that comes from the docs is wrong. Target ids are from pointing/targets/<app>.toml.
+
+[screens]
+calc = "main"
+writer = "main"
+paint = "main"
+calculator = "main"
+settings = "colors"
+
+# LibreOffice Calc
+[[passage]]
+keys = [
+  "calc/calc-howto.en.md#Show numbers with two decimal places",
+  "calc/calc-howto.ar.md#إظهار الأرقام بمنزلتين عشريتين",
+]
+right = ["menu_format", "add_decimal", "fmt_number"]
+
+[[passage]]
+keys = ["calc/calc-howto.en.md#Sort a list from A to Z", "calc/calc-howto.ar.md#ترتيب قائمة أبجديًا"]
+right = ["menu_data", "sort_asc", "sort"]
+
+[[passage]]
+keys = [
+  "calc/calc-howto.en.md#Keep the header row visible when scrolling",
+  "calc/calc-howto.ar.md#تثبيت صف العناوين أثناء التمرير",
+]
+right = ["menu_view", "freeze"]
+
+[[passage]]
+keys = ["calc/calc-howto.en.md#Find and replace text", "calc/calc-howto.ar.md#البحث عن نص واستبداله"]
+right = ["menu_edit", "find_replace"]
+
+[[passage]]
+keys = ["calc/calc-howto.en.md#Add borders around cells"]
+right = ["menu_format", "borders"]
+
+[[passage]]
+keys = ["calc/calc-howto.en.md#Delete a sheet"]
+right = ["sheet_tab", "menu_sheet"]
+
+[[passage]]
+keys = ["calc/calc-howto.ar.md#إخفاء عمود"]
+right = ["menu_format"]
+
+# LibreOffice Writer
+[[passage]]
+keys = ["writer/writer-howto.en.md#Turn the page to landscape", "writer/writer-howto.ar.md#جعل اتجاه الصفحة أفقيًا"]
+right = ["menu_format", "w_sb_page"]
+
+[[passage]]
+keys = ["writer/writer-howto.en.md#Insert a table", "writer/writer-howto.ar.md#إدراج جدول"]
+right = ["menu_table", "w_table"]
+
+[[passage]]
+keys = ["writer/writer-howto.en.md#Change the line spacing", "writer/writer-howto.ar.md#تغيير تباعد الأسطر"]
+right = ["menu_format", "w_line_spacing"]
+
+[[passage]]
+keys = ["writer/writer-howto.en.md#Add a shadow to text"]
+right = ["menu_format"]
+
+[[passage]]
+keys = ["shared/writing-tips.md#Count the words in a document"]
+right = ["w_word_count"]
+
+# Paint
+[[passage]]
+keys = ["paint/paint-howto.en.md#Resize a picture"]
+right = ["resize"]
+
+[[passage]]
+keys = ["paint/paint-howto.en.md#Flip a picture"]
+right = ["rotate", "flip"]
+
+[[passage]]
+keys = ["paint/paint-howto.en.md#See the picture's size in pixels"]
+right = ["menu_file"]
+
+[[passage]]
+keys = ["paint/paint-howto.en.md#Make text bold"]
+right = ["text"]
+
+# Windows Calculator (the outdated page's View menu is not there: Open Navigation is
+# the right first step, and so is turning the page down)
+[[passage]]
+keys = [
+  "calculator/calculator-howto.en.md#Use the scientific calculator",
+  "calculator/calculator-howto.en.md#Count the days between two dates",
+  "calculator/calculator-howto.en.md#Convert centimetres to inches",
+  "calculator/currency.html#Convert one currency to another",
+  "calculator/calculator-old.md#Switch to scientific mode",
+]
+right = ["nav"]
+
+[[passage]]
+keys = ["calculator/calculator-old.md#Keep a history of calculations"]
+right = ["history"]
+
+# Windows Settings (asked on the page the passage's second step is on)
+[[passage]]
+keys = ["settings/settings-howto.en.md#Turn on dark mode", "settings/settings-howto.ar.md#تشغيل الوضع الداكن"]
+screen = "colors"
+right = ["col_mode"]
+
+[[passage]]
+keys = ["settings/settings-howto.en.md#Change the accent colour"]
+screen = "colors"
+right = ["col_accent"]
+
+[[passage]]
+keys = ["settings/settings-howto.en.md#Make the mouse pointer faster", "settings/settings-howto.ar.md#تسريع مؤشر الماوس"]
+screen = "mouse"
+right = ["ms_speed"]
+
+[[passage]]
+keys = ["settings/settings-howto.en.md#Add a language", "settings/settings-howto.ar.md#إضافة لغة"]
+screen = "language"
+right = ["lang_add"]

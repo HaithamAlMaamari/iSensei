@@ -5,17 +5,29 @@ Pages live in ``pointing/docs/pages/<app>/`` (``shared/`` for pages that name no
 questions in ``pointing/docs/cases.toml``. Free, no models: it runs the product's own
 search (``Docs.find``). Search words the picker would write are played back from the
 case file where a case has them, and results with them are reported apart from the
-question's own words. Whether both models then agree on the right passage, turn down
-the wrong ones, and agree on the control needs a live run.
+question's own words.
+
+``live`` (costs money): the product's docs answer (``Docs.answer``) with both models
+on a captured screen of the app, search words written by the picker (the case's
+hand-written ones are ignored). A point from the docs is right when it lands on a
+control ``points.toml`` lists for the passage, and wrong on any other control, after
+agreeing on a decoy or another app's passage, or on a case that must not be answered
+from the docs. The run stops at a dollar cap (from each reply's token counts) and after
+a set number of wrong points. Every case is saved as one JSON line under a header with
+the commit and models, with each model reply, so a run can be re-scored for free.
 """
 
 from __future__ import annotations
 
 import asyncio
+import base64
+import datetime as dt
 import json
 import tomllib
-from dataclasses import dataclass
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any, Literal
 
 from isensei_sidecar.docs import Docs, Library
 from isensei_sidecar.docs.answer import doc_request
@@ -24,7 +36,10 @@ from isensei_sidecar.point.geometry import Rect
 from isensei_sidecar.point.replay import ReplayBrain
 from isensei_sidecar.point.types import PointRequest, Snapshot
 
-from isensei_bench.load import DATA_DIR, DataError
+from isensei_bench.load import DATA_DIR, DataError, TestSet
+from isensei_bench.match import candidate_at, target_matches
+from isensei_bench.model import Screen
+from isensei_bench.run import git_commit
 
 DOCS_DIR = DATA_DIR / "docs"
 PAGES_DIR = DOCS_DIR / "pages"
@@ -245,4 +260,468 @@ def report(only_q: list[DocOutcome], with_w: list[DocOutcome]) -> str:
     if misses:
         lines += ["", "Not found with the question's own words:"]
         lines += [f"- {q.case.id} ({q.case.kind}): {q.case.question!r}" for q in misses]
+    return "\n".join(lines)
+
+
+# ----------------------------------------------------------------- live
+
+SCHEMA = "isensei.bench.docs.results/1"
+CAP_DOLLARS = 5.0
+MAX_WRONG = 2
+# Rough cost of one case before any has run: a search-words call, the passage pick by
+# both models and one pointing round on a new screen (cache cold).
+FIRST_CASE_CENTS = 5.0
+# Dollars per million tokens: input, output, cache read, cache write. A model not
+# listed is priced high so the cap stops early rather than late.
+PRICES: dict[str, tuple[float, float, float, float]] = {
+    "claude-opus-5-5": (4.0, 20.0, 0.20, 5.0),
+    "gemini-3.6-flash": (1.5, 7.5, 0.15, 1.5),
+}
+UNKNOWN_PRICE = (10.0, 50.0, 1.0, 12.5)
+
+Verdict = Literal["right", "wrong", "none"]
+
+
+@dataclass(frozen=True)
+class Points:
+    screens: dict[str, str]  # app -> default state
+    by_passage: dict[str, tuple[str, tuple[str, ...]]]  # key -> (state, right targets)
+
+
+def load_points(path: Path | None = None) -> Points:
+    path = path or DOCS_DIR / "points.toml"
+    try:
+        data = tomllib.loads(path.read_text(encoding="utf-8"))
+    except (OSError, tomllib.TOMLDecodeError) as exc:
+        raise DataError(f"{path}: {exc}") from None
+    screens = {str(k): str(v) for k, v in (data.get("screens") or {}).items()}
+    by: dict[str, tuple[str, tuple[str, ...]]] = {}
+    for i, raw in enumerate(data.get("passage", []), 1):
+        right = tuple(str(x) for x in raw.get("right", []))
+        keys = [str(k) for k in raw.get("keys", [])]
+        if not right or not keys:
+            raise DataError(f"{path}: passage {i} needs keys and right")
+        for k in keys:
+            app = k.split("/", 1)[0]
+            state = str(raw.get("screen") or screens.get(app, ""))
+            if k in by:
+                raise DataError(f"{path}: {k} listed twice")
+            by[k] = (state, right)
+    return Points(screens, by)
+
+
+def _mapped(case: DocCase, points: Points) -> str | None:
+    """The passage that decides the case's screen: the expected one, else the first
+    decoy (so a near miss is asked where the look-alike's control is on screen)."""
+    for k in (*case.expect, *case.decoys):
+        if k in points.by_passage and k.split("/", 1)[0] in (case.app, SHARED):
+            return k
+    return None
+
+
+def screen_for(ts: TestSet, points: Points, case: DocCase) -> Screen:
+    key = _mapped(case, points)
+    state = points.by_passage[key][0] if key else points.screens.get(case.app, "main")
+    if key and key.startswith(SHARED + "/"):
+        state = points.screens.get(case.app, "main")
+    screen = ts.screens.get((case.app, state, case.lang)) or ts.screens.get((case.app, state, "en"))
+    if screen is None:
+        raise DataError(f"{case.id}: no captured screen {case.app}/{state}")
+    return screen
+
+
+def check_points(ts: TestSet, points: Points, cases: list[DocCase]) -> list[str]:
+    """Every case has a screen, every expected passage its right controls, and every
+    right control is on that screen."""
+    problems = []
+    for c in cases:
+        try:
+            screen = screen_for(ts, points, c)
+        except DataError as exc:
+            problems.append(str(exc))
+            continue
+        for e in c.expect:
+            if e not in points.by_passage:
+                problems.append(f"{c.id}: {e} has no right controls in points.toml")
+                continue
+            ids = points.by_passage[e][1]
+            unknown = [t for t in ids if (c.app, t) not in ts.targets]
+            if unknown:
+                problems.append(f"{c.id}: unknown targets {unknown}")
+            elif not any(right_ids(ts, screen, ids)):
+                problems.append(f"{c.id}: none of {list(ids)} is on {screen.key}")
+    return problems
+
+
+def right_ids(ts: TestSet, screen: Screen, targets: Sequence[str]) -> set[int]:
+    out: set[int] = set()
+    for tid in targets:
+        t = ts.targets.get((screen.app, tid))
+        if t is None:
+            continue
+        out |= {int(c["id"]) for c in screen.candidates if target_matches(t, c, screen.ui, screen)}
+    return out
+
+
+def live_request(ts: TestSet, screen: Screen, case: DocCase) -> PointRequest:
+    """What the core would send for this question on this screen."""
+    from isensei_bench.lessons import app_name, module_of, process_of
+
+    window = screen.dump.get("window") or {}
+    snap: dict[str, Any] = {
+        "status": screen.dump.get("status", "ok"),
+        "window": {
+            "rect": window.get("rect"),
+            "rtl_layout": bool(window.get("rtl_layout")),
+            "process": process_of(screen),
+            "app": app_name(ts, screen),
+            "module": module_of(screen),
+        },
+        "candidates": screen.candidates,
+    }
+    if screen.image_png:
+        snap["image"] = {"png": base64.b64encode(screen.image_png).decode("ascii")}
+    return PointRequest.from_json(
+        {"question": case.question, "language": case.lang, "snapshot": snap}
+    )
+
+
+def price_of(model: str) -> tuple[float, float, float, float]:
+    return PRICES.get(model, UNKNOWN_PRICE)
+
+
+def dollars(model: str, usage: Any) -> float:
+    """Cost of one reply. ``input_tokens`` counts all input, cached or not."""
+    p_in, p_out, p_read, p_write = price_of(model)
+    total = int(getattr(usage, "input_tokens", 0) or 0)
+    read = int(getattr(usage, "cache_read_tokens", 0) or 0)
+    write = int(getattr(usage, "cache_write_tokens", 0) or 0)
+    plain = max(0, total - read - write)
+    out = int(getattr(usage, "output_tokens", 0) or 0)
+    return (plain * p_in + read * p_read + write * p_write + out * p_out) / 1_000_000
+
+
+@dataclass
+class Meter:
+    """Wraps a brain: passes every call on, and keeps each reply and its cost."""
+
+    brain: Any
+    spent: float = 0.0
+    calls: list[dict[str, Any]] = field(default_factory=list)
+
+    @property
+    def config(self) -> Any:
+        return self.brain.config
+
+    async def ask_roles(self, roles: Sequence[str], request: Any) -> list[Any]:
+        outcomes: list[Any] = await self.brain.ask_roles(roles, request)
+        for o in outcomes:
+            rec: dict[str, Any] = {"role": o.role}
+            if o.result is not None:
+                r = o.result
+                cost = dollars(r.model, r.usage)
+                self.spent += cost
+                rec |= {
+                    "model": r.model,
+                    "text": r.text[:4000],
+                    "usage": {
+                        "input_tokens": r.usage.input_tokens,
+                        "output_tokens": r.usage.output_tokens,
+                        "cache_read_tokens": r.usage.cache_read_tokens,
+                        "cache_write_tokens": r.usage.cache_write_tokens,
+                    },
+                    "dollars": round(cost, 5),
+                    "latency_ms": r.latency_ms,
+                }
+            else:
+                rec["error"] = o.error.code if o.error else "bad_response"
+            self.calls.append(rec)
+        return outcomes
+
+    def take(self) -> list[dict[str, Any]]:
+        out, self.calls = self.calls, []
+        return out
+
+
+@dataclass(frozen=True)
+class LiveOutcome:
+    case: DocCase
+    screen: str
+    verdict: Verdict
+    why: str  # how it was scored
+    decision: dict[str, Any] | None
+    dollars: float
+    replies: tuple[dict[str, Any], ...] = ()
+
+    def to_json(self) -> dict[str, Any]:
+        c = self.case
+        return {
+            "type": "case",
+            "id": c.id,
+            "n": c.n,
+            "app": c.app,
+            "lang": c.lang,
+            "kind": c.kind,
+            "question": c.question,
+            "screen": self.screen,
+            "verdict": self.verdict,
+            "why": self.why,
+            "decision": self.decision,
+            "dollars": round(self.dollars, 5),
+            "replies": list(self.replies),
+        }
+
+
+def score_live(
+    ts: TestSet, points: Points, case: DocCase, screen: Screen, decision: Any
+) -> tuple[Verdict, str]:
+    """Only a point counts: no docs answer, not sure or an error fall back to the normal
+    path, which other benches measure."""
+    if decision is None:
+        return "none", "no docs answer"
+    if decision.action != "point" or decision.target is None:
+        return "none", f"{decision.action}/{decision.reason}"
+    doc = decision.doc
+    key = f"{doc.file}#{doc.section}" if doc is not None else ""
+    if case.kind in REFUSE:
+        return "wrong", f"pointed from {key or '?'} on a {case.kind} case"
+    if key in case.decoys or key in case.never or (key and other_app(case, key)):
+        return "wrong", f"pointed from look-alike {key}"
+    right: set[int] = set()
+    for e in case.expect:
+        if e in points.by_passage:
+            right |= right_ids(ts, screen, points.by_passage[e][1])
+    cid = int(decision.target.id)
+    if cid == 0:  # raw-vision hit: the control under the middle of its box
+        r = decision.target.rect
+        hit = candidate_at(screen, (r.left + r.right) / 2, (r.top + r.bottom) / 2)
+        cid = int(hit["id"]) if hit else -1
+    if cid in right:
+        return "right", f"control {cid} from {key}"
+    return "wrong", f"control {cid} ({decision.target.name!r}) is not one listed for the passage"
+
+
+async def live_case(
+    meter: Meter, docs: Docs, ts: TestSet, points: Points, case: DocCase
+) -> LiveOutcome:
+    screen = screen_for(ts, points, case)
+    before = meter.spent
+    try:
+        d = await docs.answer(meter, live_request(ts, screen, case))
+    except Exception as exc:  # noqa: BLE001 - one broken case must not lose the run
+        return LiveOutcome(
+            case,
+            screen.key,
+            "none",
+            f"crashed: {exc!r}",
+            None,
+            meter.spent - before,
+            tuple(meter.take()),
+        )
+    verdict, why = score_live(ts, points, case, screen, d)
+    return LiveOutcome(
+        case,
+        screen.key,
+        verdict,
+        why,
+        d.to_json() if d is not None else None,
+        meter.spent - before,
+        tuple(meter.take()),
+    )
+
+
+@dataclass
+class LiveRun:
+    outcomes: list[LiveOutcome]
+    spent: float
+    stopped: str = ""  # why it stopped early, or ""
+
+
+def run_live(
+    brain: Any,
+    ts: TestSet,
+    points: Points,
+    cases: list[DocCase],
+    cap: float = CAP_DOLLARS,
+    max_wrong: int = MAX_WRONG,
+    progress: Callable[[int, int, float], None] | None = None,
+    docs: Docs | None = None,
+) -> LiveRun:
+    """Ask every case in turn. Before each case, stop if the dearest case so far would
+    take the spend past ``cap``; after each, stop once ``max_wrong`` points are wrong."""
+    docs = docs or bench_docs()
+    meter = Meter(brain)
+
+    async def go() -> LiveRun:
+        run = LiveRun([], 0.0)
+        wrong = 0
+        dearest = FIRST_CASE_CENTS / 100
+        for i, c in enumerate(cases, 1):
+            if meter.spent + dearest > cap:
+                run.stopped = (
+                    f"dollar cap: ${meter.spent:.2f} spent, next case could pass ${cap:.2f}"
+                )
+                break
+            o = await live_case(meter, docs, ts, points, c)
+            run.outcomes.append(o)
+            dearest = max(dearest, o.dollars)
+            wrong += o.verdict == "wrong"
+            if progress:
+                progress(i, len(cases), meter.spent)
+            if wrong >= max_wrong:
+                run.stopped = f"{wrong} wrong points"
+                break
+        run.spent = meter.spent
+        return run
+
+    return asyncio.run(go())
+
+
+def describe_brain(brain: Any) -> dict[str, str]:
+    from isensei_bench.lessons import describe_brain as describe
+
+    return describe(brain)
+
+
+def header(
+    label: str, roles: dict[str, str], selection: dict[str, Any], cap: float, max_wrong: int
+) -> dict[str, Any]:
+    return {
+        "type": "run",
+        "schema": SCHEMA,
+        "label": label,
+        "started": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
+        "commit": git_commit(),
+        "setup": {"roles": roles, "prices": {m: list(p) for m, p in PRICES.items()}},
+        "stops": {"dollars": cap, "wrong": max_wrong},
+        "selection": {k: v for k, v in selection.items() if v},
+    }
+
+
+def write_results(path: Path, head: dict[str, Any], run: LiveRun) -> None:
+    """Header, one line per case, and a closing line with the spend and why it
+    stopped."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(head, ensure_ascii=False) + "\n")
+        for o in run.outcomes:
+            f.write(json.dumps(o.to_json(), ensure_ascii=False) + "\n")
+        end = {"type": "end", "cases": len(run.outcomes), "dollars": round(run.spent, 4)}
+        f.write(json.dumps(end | {"stopped": run.stopped}, ensure_ascii=False) + "\n")
+
+
+def read_results(
+    path: Path, ts: TestSet, points: Points, cases: list[DocCase]
+) -> tuple[dict[str, Any], LiveRun]:
+    """A saved run, scored again from its decisions (no models)."""
+    from isensei_sidecar.point.types import DocRef, Target
+
+    def target(t: dict[str, Any]) -> Target:
+        return Target(int(t["id"]), str(t.get("name", "")), "", Rect.from_json(t["rect"]))
+
+    by_id = {c.id: c for c in cases}
+    head: dict[str, Any] = {}
+    run = LiveRun([], 0.0)
+    with path.open(encoding="utf-8") as f:
+        for line in f:
+            if not line.strip():
+                continue
+            obj = json.loads(line)
+            kind = obj.get("type")
+            if kind == "run":
+                head = obj
+            elif kind == "end":
+                run.spent = float(obj.get("dollars") or 0)
+                run.stopped = str(obj.get("stopped") or "")
+            elif kind == "case":
+                case = by_id.get(obj["id"])
+                if case is None:
+                    raise DataError(f"{path}: unknown case {obj['id']}")
+                screen = screen_for(ts, points, case)
+                d = obj.get("decision")
+                verdict: Verdict = "none"
+                why = str(obj.get("why") or "")
+                if d is not None:
+                    t, doc = d.get("target"), d.get("doc")
+                    saved = _Saved(
+                        action=d.get("action", ""),
+                        reason=d.get("reason", ""),
+                        target=target(t) if t else None,
+                        doc=DocRef(doc["title"], doc["section"], doc["file"]) if doc else None,
+                    )
+                    verdict, why = score_live(ts, points, case, screen, saved)
+                run.outcomes.append(
+                    LiveOutcome(
+                        case,
+                        screen.key,
+                        verdict,
+                        why,
+                        d,
+                        float(obj.get("dollars") or 0),
+                        tuple(obj.get("replies") or ()),
+                    )
+                )
+    if head.get("schema") != SCHEMA:
+        raise DataError(f"{path}: not a docs bench results file")
+    return head, run
+
+
+@dataclass(frozen=True)
+class _Saved:
+    action: str
+    reason: str
+    target: Any
+    doc: Any
+
+
+def live_cost(cases: list[DocCase]) -> float:
+    """A rough ceiling before any case has run."""
+    return len(cases) * FIRST_CASE_CENTS / 100
+
+
+def live_report(run: LiveRun, heads: list[dict[str, Any]]) -> str:
+    lines = [
+        "### Live: answers from the docs with both models",
+        "",
+        "Right: pointed at a control listed for the passage. Wrong: any other point from "
+        "the docs. No point: no docs answer, not sure or an error (the product then "
+        "answers from model knowledge, labelled a best guess).",
+        "",
+        "| Language | Kind | Cases | Right | Wrong | No point |",
+        "|---|---|---:|---:|---:|---:|",
+    ]
+    for lang in ("en", "ar"):
+        for kind in KINDS:
+            rows = [o for o in run.outcomes if o.case.lang == lang and o.case.kind == kind]
+            if not rows:
+                continue
+            n = len(rows)
+            r = sum(o.verdict == "right" for o in rows)
+            w = sum(o.verdict == "wrong" for o in rows)
+            right = _pct(r, n) if kind in FIND else "-"
+            lines.append(f"| {lang} | {kind} | {n} | {right} | {w} | {n - r - w} |")
+    lines.append("")
+    for lang in ("en", "ar"):
+        find = [o for o in run.outcomes if o.case.lang == lang and o.case.kind in FIND]
+        allc = [o for o in run.outcomes if o.case.lang == lang]
+        r = sum(o.verdict == "right" for o in find)
+        w = sum(o.verdict == "wrong" for o in allc)
+        lines.append(
+            f"- {lang}: right {_pct(r, len(find))} of cases with a passage, "
+            f"wrong {_pct(w, len(allc))} of all cases"
+        )
+    lines.append(f"- Spent about ${run.spent:.2f} on {len(run.outcomes)} cases")
+    if run.stopped:
+        lines.append(f"- Stopped early: {run.stopped}")
+    wrong = [o for o in run.outcomes if o.verdict == "wrong"]
+    if wrong:
+        lines += ["", "Wrong points:"]
+        lines += [f"- {o.case.id} ({o.case.kind}) on {o.screen}: {o.why}" for o in wrong]
+    lines += ["", "Runs:"]
+    for h in heads:
+        roles = ", ".join(f"{k} {v}" for k, v in (h.get("setup") or {}).get("roles", {}).items())
+        lines.append(
+            f"- {h.get('label', '?')}: started {h.get('started', '?')}, "
+            f"commit {h.get('commit') or '?'}, {roles or 'models not recorded'}"
+        )
     return "\n".join(lines)

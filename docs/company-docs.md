@@ -102,3 +102,19 @@ in `bench/pointing/docs/cases.toml`. It reports two things:
   and other apps' pages, which must never be sent (checked by the folder a page sits
   in, not by the product's own filter). Turning the others down is up to both models,
   which only a live run shows.
+
+`isensei-bench docs --live --yes` is that live run (it costs money and prints an
+estimate first). Each question goes through the product's docs answer with both models
+on a captured screen of its app, and the Picker writes its own search words (the
+hand-written ones are not used). `bench/pointing/docs/points.toml` says which screen each
+passage is asked on and which controls count as a right point; a look-alike case is
+asked on the screen where the look-alike's control is. A point from the docs is wrong if
+it lands on any other control, comes from a look-alike or another app's page, or answers
+a question the docs should not answer. No point (no docs answer, not sure) is reported
+apart: the product then answers from model knowledge, labelled a best guess. The run
+stops before spending more than `--cap` dollars (at most 5, worked out from each reply's
+token counts) and once `--max-wrong` points (default 2) are wrong. It saves every case
+to `bench/results/<label>.jsonl`: a header with the commit, models and prices, then per
+case the screen, each model reply with its tokens and cost, the decision and the score,
+and a closing line with the spend and why it stopped. `--results a.jsonl` scores saved
+runs again against the current files, with no models.

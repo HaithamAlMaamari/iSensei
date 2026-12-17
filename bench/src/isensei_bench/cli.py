@@ -301,14 +301,75 @@ def cmd_docs(args: argparse.Namespace) -> int:
     if problems:
         print("\n".join(problems))
         return 1
-    only_q = [db.run_case(docs, c, with_words=False) for c in cases]
-    with_w = [db.run_case(docs, c) for c in cases]
-    md = db.report(only_q, with_w)
-    print("Docs search (no models): does the passage that answers the question reach the models?")
-    print()
+    if args.results or args.live:
+        ts = _ts(args)
+        points = db.load_points()
+        problems = db.check_points(ts, points, cases)
+        if problems:
+            print("\n".join(problems))
+            return 1
+    if args.results:
+        heads, runs = [], []
+        for path in args.results:
+            head, got = db.read_results(path, ts, points, cases)
+            heads.append(head)
+            runs.append(got)
+        merged = db.LiveRun(
+            [o for r in runs for o in r.outcomes],
+            sum(r.spent for r in runs),
+            "; ".join(r.stopped for r in runs if r.stopped),
+        )
+        md = db.live_report(merged, heads)
+        print(md)
+        if args.out:
+            args.out.write_text(md + "\n", encoding="utf-8", newline="\n")
+            print(f"wrote {args.out}")
+        return 0
+    if not args.live:
+        only_q = [db.run_case(docs, c, with_words=False) for c in cases]
+        with_w = [db.run_case(docs, c) for c in cases]
+        md = db.report(only_q, with_w)
+        print(
+            "Docs search (no models): does the passage that answers the question reach the models?"
+        )
+        print()
+        print(md)
+        if args.out:
+            args.out.write_text(md + "\n", encoding="utf-8", newline="\n")
+        return 0
+    if args.kind:
+        cases = [c for c in cases if c.kind in args.kind.split(",")]
+    if args.lang:
+        cases = [c for c in cases if c.lang == args.lang]
+    if args.limit:
+        cases = cases[: args.limit]
+    cap = min(args.cap, db.CAP_DOLLARS)
+    print(
+        f"live run: {len(cases)} cases, about ${db.live_cost(cases):.2f} at most before any "
+        f"has run; stops at ${cap:.2f} or after {args.max_wrong} wrong points"
+    )
+    if not args.yes:
+        print("add --yes to spend it")
+        return 2
+    from isensei_sidecar.brain import Brain, load_config
+    from isensei_sidecar.keys import KeyringStore
+
+    brain = Brain(load_config(args.config), KeyringStore())
+    label = args.label or f"docs-{dt.datetime.now():%Y%m%d-%H%M}"
+    out = args.out or RESULTS_DIR / f"{_slug(label)}.jsonl"
+    selection = {"kind": args.kind, "lang": args.lang, "limit": args.limit}
+    head = db.header(label, db.describe_brain(brain), selection, cap, args.max_wrong)
+
+    def progress(done: int, total: int, spent: float) -> None:
+        if done % 10 == 0 or done == total:
+            print(f"  {done}/{total}, ${spent:.2f}", flush=True)
+
+    run = db.run_live(brain, ts, points, cases, cap, args.max_wrong, progress, docs)
+    db.write_results(out, head, run)
+    md = db.live_report(run, [head])
+    out.with_suffix(".md").write_text(md + "\n", encoding="utf-8", newline="\n")
     print(md)
-    if args.out:
-        args.out.write_text(md + "\n", encoding="utf-8", newline="\n")
+    print(f"wrote {out}\nwrote {out.with_suffix('.md')}")
     return 0
 
 
@@ -451,9 +512,34 @@ def parser() -> argparse.ArgumentParser:
     les.set_defaults(func=cmd_lessons)
 
     dcs = sub.add_parser(
-        "docs", help="check that company docs search sends the right passage (no models)"
+        "docs", help="check that company docs search sends the right passage, and (live) points"
     )
-    dcs.add_argument("--out", type=Path, help="write the report here")
+    dcs.add_argument("--live", action="store_true", help="use both models (costs money)")
+    dcs.add_argument("--yes", action="store_true", help="confirm the live cost")
+    dcs.add_argument(
+        "--cap", type=float, default=5.0, help="live: stop before spending more dollars (max 5)"
+    )
+    dcs.add_argument(
+        "--max-wrong", type=int, default=2, help="live: stop once this many points are wrong"
+    )
+    dcs.add_argument("--kind", help="live: only these case kinds, comma separated")
+    dcs.add_argument("--lang", choices=["en", "ar"], help="live: only this language")
+    dcs.add_argument("--limit", type=int, default=0)
+    dcs.add_argument("--config", type=Path, help="models config (live)")
+    dcs.add_argument("--label", help="live: run name (default docs-<time>)")
+    dcs.add_argument(
+        "--out",
+        type=Path,
+        help="free: write the report here; live: results file (default "
+        "results/<label>.jsonl, report next to it); --results: write the report here",
+    )
+    dcs.add_argument(
+        "--results",
+        type=Path,
+        nargs="+",
+        metavar="JSONL",
+        help="score saved live runs again and report them together; no models",
+    )
     dcs.set_defaults(func=cmd_docs)
 
     rep = sub.add_parser("report", help="report one results file, or compare several")
