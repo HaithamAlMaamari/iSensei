@@ -21,7 +21,10 @@ it couldn't read.
 | `.txt`             | Cut between paragraphs. The first line is the title.                    |
 | `.html`, `.htm`    | Cut at `h1` to `h4`. Scripts, styles, navigation and forms are skipped. |
 
-Pages must be UTF-8 and at most 2 MB. A link to a file outside the docs folder is not
+Pages must be UTF-8 and at most 2 MB. Some Windows tools save text as UTF-16, and
+Arabic HTML is sometimes saved as windows-1256: save those again as UTF-8, or the main
+window lists them as unreadable. HTML text hidden with CSS is still read, so remove
+anything from a saved page that you don't want sent to the models. A link to a file outside the docs folder is not
 read. iSensei never writes anything next to the pages: the search index is kept in
 memory and rebuilt when a page changes.
 
@@ -35,6 +38,8 @@ title: Freeze the top row
 app: calc
 ---
 ```
+
+An HTML page says it with `<meta name="app" content="calc">` in its `head`.
 
 `app` takes one or more names, separated by commas. A page fits when a name equals the
 app in front: `calc` or `writer` for LibreOffice, else the program name with or without
@@ -50,18 +55,21 @@ Good pages say one task per heading and name controls as the app shows them
 1. Only pages for the app in front are searched.
 2. A keyword search runs on this computer. Arabic letter forms are unified and common
    prefixes such as «ال» are dropped, so «الصفوف» finds «صفوف».
-3. If the question's own words find no strong match (an Arabic question and English
+3. If the question's own words find no strong match (fewer than half of them, or fewer
+   than 2 words, in the best passage) (an Arabic question and English
    pages, or the other way round), the Picker writes a short search in English and in
    Arabic (text only, a few hundred tokens) and the search runs again. This only finds
-   passages; it decides nothing.
+   passages; it decides nothing. Most questions that don't use a page's own words (for
+   example "shrink the photo" for "Resize a picture") depend on this step.
 4. At most 4 passages are sent to both models, text only. Both must pick the same
    passage, neither with low confidence. If they don't, iSensei answers as it would
    without docs. If only one model is set up there is no docs answer, and if the
    Checker can't run, iSensei says it is not sure and offers setup, as everywhere else.
 5. Both models then look for the control for the passage's next step on the screen,
    with the passage attached, under the usual rule: they must agree before it points.
-   If the control isn't on screen, iSensei says the page's step in words and doesn't
-   point.
+   They are told pages can be out of date or written for another app, and to answer
+   null when the page names a control that isn't on screen or does something else.
+   Then iSensei says the page's step in words and doesn't point.
 6. The answer says it comes from your docs and names the page and section.
 
 ## What leaves the computer
@@ -79,8 +87,18 @@ cents with the default cloud models.
 
 ## Testing
 
-`isensei-bench docs` checks, without models, that the passage that answers each
-question in `bench/pointing/docs/cases.toml` is among those sent to the models. The
-sample pages in `bench/pointing/docs/pages/` were written for this test about public
-apps; the search words in the cases stand in for the Picker's, so cross-language
-results show what good search words find, not what a model writes.
+`isensei-bench docs` runs the product's search, without models, on the sample pages in
+`bench/pointing/docs/pages/` (written for this test about public apps) and the questions
+in `bench/pointing/docs/cases.toml`. It reports two things:
+
+- Whether the passage that answers a question reaches the models: with the question's
+  own words only, and, separately, for the cases that have hand-written search words,
+  with those words. The hand-written words stand in for the Picker's, so results with
+  them show what good search words find, not what a model writes. Questions written by
+  the independent review of this feature, without looking at the pages, are reported
+  as their own kind.
+- Which wrong passages reach the models: near misses (deleting a row, not a sheet), a
+  page with no app header written for another app, a page with planted instructions,
+  and other apps' pages, which must never be sent (checked by the folder a page sits
+  in, not by the product's own filter). Turning the others down is up to both models,
+  which only a live run shows.

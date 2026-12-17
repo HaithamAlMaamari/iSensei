@@ -10,9 +10,18 @@ export type NoteLine =
       options?: Record<string, unknown>;
     };
 
+/**
+ * A name from a file (a page or lesson title) to put inside a sentence. Wrapped in
+ * Unicode isolates so an Arabic title with an English word keeps its word order in
+ * an English sentence, and the other way round.
+ */
+export function isolate(text: string): string {
+  return `\u2068${text}\u2069`;
+}
+
 /** "Step 2 of 3 in the lesson …", for the bubble and the question box. */
 export function lessonOptions(l: LessonStep): Record<string, unknown> {
-  return { n: l.step, total: l.steps, title: l.title };
+  return { n: l.step, total: l.steps, title: isolate(l.title) };
 }
 
 /** "From your company's docs: …", naming the page and its section. */
@@ -23,9 +32,9 @@ export function docLine(d: DocPage): {
   return d.section && d.section !== d.title
     ? {
         key: "answer.docSection",
-        options: { title: d.title, section: d.section },
+        options: { title: isolate(d.title), section: isolate(d.section) },
       }
-    : { key: "answer.docPage", options: { title: d.title } };
+    : { key: "answer.docPage", options: { title: isolate(d.title) } };
 }
 
 const RISK_KEYS: Record<string, string> = {

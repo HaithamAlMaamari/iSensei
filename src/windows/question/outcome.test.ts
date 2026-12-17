@@ -180,7 +180,7 @@ describe("question box states", () => {
     expect(step && "options" in step ? step.options : null).toEqual({
       n: 2,
       total: 3,
-      title: "Freeze the top row",
+      title: "\u2068Freeze the top row\u2069",
     });
   });
 

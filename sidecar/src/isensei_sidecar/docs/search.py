@@ -49,6 +49,7 @@ class Hit:
     passage: Passage
     score: float
     coverage: float  # share of the query's words found in the passage
+    matched: int = 0  # how many of the query's words the passage has
 
 
 @dataclass
@@ -96,7 +97,7 @@ class Index:
                 idf = math.log(1 + (n - df + 0.5) / (df + 0.5))
                 score += idf * f * (K1 + 1) / (f + K1 * (1 - B + B * self._len[i] / self._avg))
             if found:
-                hits.append(Hit(p, score, found / len(q)))
+                hits.append(Hit(p, score, found / len(q), found))
         hits.sort(key=lambda h: (-h.score, h.passage.id))
         return hits[:k]
 

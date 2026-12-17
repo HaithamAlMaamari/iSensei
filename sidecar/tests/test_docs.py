@@ -52,7 +52,8 @@ AR_PAGE = """\
 افتح قائمة «ورقة» واختر «فرز تصاعدي».
 """
 
-HTML_PAGE = """<html><head><title>Writer help</title><style>p{}</style></head>
+HTML_PAGE = """<html><head><title>Writer help</title><style>p{}</style>
+<meta name="app" content="writer"></head>
 <body><nav>Home | Search</nav><h1>Writer help</h1>
 <h2>Insert a table</h2><p>Open <b>Table</b> &gt; Insert Table.</p>
 <script>alert(1)</script></body></html>"""
@@ -116,7 +117,7 @@ def test_markdown_page_is_cut_at_headings() -> None:
 
 def test_html_page_keeps_text_and_drops_scripts_and_navigation() -> None:
     page = parse_page(HTML_PAGE, "writer.html")
-    assert page.title == "Writer help"
+    assert page.title == "Writer help" and page.apps == ("writer",)
     table = next(p for p in page.passages if p.section == "Insert a table")
     assert table.text == "Open Table > Insert Table."
     joined = " ".join(p.text for p in page.passages)
@@ -312,6 +313,19 @@ def test_arabic_question_on_english_pages_asks_for_search_words(docs: Docs) -> N
     assert d.action == "point" and d.language == "ar" and d.source == "docs"
     assert d.explanation == "افتح قائمة «ورقة» واختر «فرز تصاعدي»."
     assert [r.kind for r in d.rounds] == ["docs_search", "docs", "full"]
+
+
+def test_one_matching_word_is_not_a_strong_match(docs: Docs) -> None:
+    # "delete a row" shares one word with a page section: too weak to skip the search
+    # words, which keep the object of the task.
+    words = json.dumps({"en": "sort ascending", "ar": "فرز تصاعدي"}, ensure_ascii=False)
+    _, brain = ask(
+        docs,
+        {"picker": [words, doc_reply(None)], "checker": [doc_reply(None)]},
+        question="How do I sort?",
+    )
+    assert brain.requests[0][0] == ("picker",)
+    assert "Keep the object of the task exact" in (brain.requests[0][1].system or "")
 
 
 def test_nothing_found_costs_one_small_call_and_falls_through(docs: Docs) -> None:

@@ -11,6 +11,9 @@ A Markdown or text page may start with a short header saying which app it is for
     app: calc
     ---
 
+An HTML page says it with ``<meta name="app" content="calc">``. A page that names no
+app is offered for every app.
+
 Nothing is ever written next to the pages.
 """
 
@@ -117,6 +120,7 @@ class _Html(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.title = ""
+        self.app = ""
         self.sections: list[tuple[str, list[str]]] = [("", [])]
         self._skip = 0
         self._in_title = False
@@ -132,6 +136,10 @@ class _Html(HTMLParser):
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag in self.SKIP:
             self._skip += 1
+        elif tag == "meta":
+            a = dict(attrs)
+            if (a.get("name") or "").casefold() == "app" and a.get("content"):
+                self.app = a["content"] or ""
         elif tag == "title":
             self._in_title = True
         elif tag in self.HEADINGS and not self._skip:
@@ -223,6 +231,7 @@ def parse_page(text: str, file: str) -> Page:
         parser.close()
         sections = parser.sections
         title = parser.title
+        meta = {"app": parser.app}
     else:
         meta, body = _header(text.replace("\r\n", "\n"))
         if suffix == ".txt":

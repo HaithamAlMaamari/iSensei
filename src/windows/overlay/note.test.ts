@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { en } from "../../i18n/locales/en";
 import { ar } from "../../i18n/locales/ar";
-import { noteLines } from "./note";
+import { docLine, noteLines } from "./note";
 import type { PointNote } from "./flight";
 
 const base: PointNote = {
@@ -83,7 +83,7 @@ describe("answer bubble", () => {
     expect(lines[1]).toEqual({
       kind: "small",
       key: "answer.lessonStep",
-      options: { n: 1, total: 3, title: "Freeze the top row" },
+      options: { n: 1, total: 3, title: "\u2068Freeze the top row\u2069" },
     });
   });
 
@@ -101,7 +101,10 @@ describe("answer bubble", () => {
     expect(lines[1]).toEqual({
       kind: "small",
       key: "answer.docSection",
-      options: { title: "Calc how-to", section: "Sort a list" },
+      options: {
+        title: "\u2068Calc how-to\u2069",
+        section: "\u2068Sort a list\u2069",
+      },
     });
     const page = noteLines({
       ...base,
@@ -111,7 +114,21 @@ describe("answer bubble", () => {
     expect(page[1]).toEqual({
       kind: "small",
       key: "answer.docPage",
-      options: { title: "Calc how-to" },
+      options: { title: "\u2068Calc how-to\u2069" },
     });
+  });
+
+  it("keeps an Arabic page title in order inside an English sentence", async () => {
+    const { i18n, initI18n } = await import("../../i18n");
+    initI18n();
+    const line = docLine({
+      title: "دليل إعدادات Windows",
+      section: "إضافة لغة",
+    });
+    for (const lng of ["en", "ar"]) {
+      const text = i18n.t(line.key, { ...line.options, lng });
+      expect(text).toContain("\u2068دليل إعدادات Windows\u2069");
+      expect(text).toContain("\u2068إضافة لغة\u2069");
+    }
   });
 });
