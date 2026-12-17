@@ -9,7 +9,7 @@ use super::flow::{self, Brain, Eyes, Kind, Outcome, Phase, Question};
 use super::{AskState, PROGRESS_EVENT, ProgressEvent, READ_TIMEOUT, other_app_in_front};
 use crate::overlay::{self, PointNote, geometry::Point, windows::QUESTION_LABEL};
 use crate::see::platform::{SeeError, Target, WindowReader, backend};
-use crate::see::types::Snapshot;
+use crate::see::types::{Snapshot, WindowInfo};
 use crate::see::{ReadOptions, read_window_blocking};
 use crate::sidecar::{ASK_TIMEOUT, SidecarError, SidecarState};
 
@@ -116,26 +116,27 @@ const WATCH_EVERY: Duration = Duration::from_millis(500);
 const WATCH_FOR: Duration = Duration::from_secs(65);
 
 /// Hide the pointer as soon as the window it points into is minimised or closed,
-/// instead of leaving it over whatever is underneath. Stops when the pointer
-/// moves on (a new flight) or is hidden.
+/// or another app comes to the front over it, instead of leaving it over whatever
+/// is now on top. Menus and dialogs of the same app keep it. Stops when the
+/// pointer moves on (a new flight) or is hidden.
 fn watch_pointed_window(app: AppHandle, window: u64) {
     let Some(flight) = overlay::current_flight(&app) else {
         return;
     };
     std::thread::spawn(move || {
         let reader = backend();
+        let own = Target::Foreground {
+            skip_process: std::process::id(),
+        };
         let started = std::time::Instant::now();
         while started.elapsed() < WATCH_FOR {
             std::thread::sleep(WATCH_EVERY);
             if overlay::current_flight(&app) != Some(flight) {
                 return;
             }
-            let gone = match reader.find_window(Target::Handle(window)) {
-                Ok(Some(w)) => w.minimized,
-                Ok(None) | Err(SeeError::WindowGone) => true,
-                Err(_) => false, // can't tell: leave it to the overlay's own timer
-            };
-            if gone {
+            let pointed = reader.find_window(Target::Handle(window));
+            let front = reader.find_window(own).ok().flatten();
+            if pointer_should_hide(&pointed, front.as_ref()) {
                 overlay::hide_pointer(&app).ok();
                 return;
             }
@@ -143,8 +144,72 @@ fn watch_pointed_window(app: AppHandle, window: u64) {
     });
 }
 
+/// `pointed` is what the OS says about the window the pointer is in; `front` is
+/// the app window in front, iSensei's own windows passed over.
+fn pointer_should_hide(
+    pointed: &Result<Option<WindowInfo>, SeeError>,
+    front: Option<&WindowInfo>,
+) -> bool {
+    match pointed {
+        Ok(Some(w)) => w.minimized || front.is_some_and(|f| f.process_id != w.process_id),
+        Ok(None) | Err(SeeError::WindowGone) => true,
+        Err(_) => false, // can't tell: leave it to the overlay's own timer
+    }
+}
+
 /// Esc while working, or the box closed: drop whatever answer comes back.
 #[tauri::command]
 pub fn cancel_question(app: AppHandle) {
     app.state::<AskState>().cancel();
+}
+
+#[cfg(test)]
+mod watch_tests {
+    use super::*;
+
+    fn window(process_id: u32, minimized: bool) -> WindowInfo {
+        WindowInfo {
+            handle: 1,
+            process_id,
+            process_name: String::new(),
+            title: String::new(),
+            class_name: String::new(),
+            rect: Default::default(),
+            scale: 1.0,
+            rtl_layout: false,
+            minimized,
+            elevated_above_us: None,
+        }
+    }
+
+    #[test]
+    fn pointer_stays_while_its_app_is_in_front() {
+        let app = window(10, false);
+        assert!(!pointer_should_hide(&Ok(Some(app.clone())), Some(&app)));
+        // A menu or dialog of the same app.
+        assert!(!pointer_should_hide(
+            &Ok(Some(app)),
+            Some(&window(10, false))
+        ));
+    }
+
+    #[test]
+    fn pointer_hides_when_another_app_covers_it() {
+        assert!(pointer_should_hide(
+            &Ok(Some(window(10, false))),
+            Some(&window(20, false))
+        ));
+    }
+
+    #[test]
+    fn pointer_hides_when_its_window_is_minimised_or_gone() {
+        assert!(pointer_should_hide(&Ok(Some(window(10, true))), None));
+        assert!(pointer_should_hide(&Ok(None), None));
+        assert!(pointer_should_hide(&Err(SeeError::WindowGone), None));
+    }
+
+    #[test]
+    fn pointer_stays_when_it_cant_tell() {
+        assert!(!pointer_should_hide(&Ok(Some(window(10, false))), None));
+    }
 }
