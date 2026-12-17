@@ -27,7 +27,8 @@ export const en = {
   answer: {
     thinking: "Looking at your screen…",
     sourceLesson: "From a recorded lesson",
-    lessonStep: "Step {{n, n}} of {{total, n}} in the lesson “{{title}}”",
+    lessonStep:
+      "Step {{n, n}} of {{total, n}} in the lesson “{{title}}” (preview)",
     sourceDocs: "From your company's docs",
     docPage: "From your company's docs: “{{title}}”",
     docSection: "From your company's docs: “{{title}}”, section “{{section}}”",
@@ -232,7 +233,7 @@ export const en = {
     title: "Recorded lessons",
     preview: "Preview",
     previewNote:
-      "Lessons are a preview. iSensei points from a lesson only when both models agree on the step, so it won't point at the wrong control, but it often says it's not sure instead. That happens most when the lesson was recorded with the app in another language, so record it in the language you use the app in.",
+      "Lessons are a preview. iSensei points from a lesson only when both models agree on the step. In our tests it never pointed at the wrong control, but it often said it wasn't sure instead, most of all when the lesson was recorded with the app in another language. Record lessons with the app in the language you use it in.",
     intro:
       "Do a task once while iSensei watches, and it answers from that lesson first. It saves which controls you used, never what you type.",
     titleLabel: "Lesson title",
