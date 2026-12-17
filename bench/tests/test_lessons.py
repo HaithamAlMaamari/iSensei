@@ -204,3 +204,31 @@ def test_live_run_stops_once_too_many_points_are_wrong(
     out = lb.run_live(brain, real, lessons, picked, max_wrong=0)
     assert len(out) == 1 and out[0].verdict == "wrong"
     assert set(lb.STAGES["risky"]) | set(lb.STAGES["normal"]) == set(lb.KINDS) - {"wrong_app"}
+
+
+@pytest.mark.parametrize("screen", ["calc/fc_alignment.en", "calc/fc_borders.ar"])
+def test_models_picking_the_tab_on_the_wrong_tab_is_not_a_point(
+    real: TestSet, lessons: dict[str, Lesson], cases: list[lb.LessonCase], screen: str
+) -> None:
+    """The first live run's two wrong points: Format Cells open on another tab, both
+    models agreed on the Numbers tab (mark 4), which is not the step's control."""
+    case = _case(cases, "calc-decimal-places", screen)
+    try:
+        lb.screen_of(real, case)
+    except DataError:
+        pytest.skip(f"{screen} is not captured")
+    pick = json.dumps({"lesson": "calc-decimal-places", "confidence": "high"})
+    point = json.dumps(
+        {
+            "box": 4,
+            "answer": "Open Numbers.",
+            "risk": [],
+            "confidence": "high",
+            "unmarked_visible": False,
+            "also_ok": [],
+        }
+    )
+    brain = ReplayBrain({"picker": [pick, point], "checker": [pick, point]})
+    out = asyncio.run(lb.live_outcome(brain, real, lessons, case))
+    assert out.pointed is None and out.verdict == "right"
+    assert out.note == "none/lesson_other_control"

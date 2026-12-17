@@ -478,7 +478,8 @@ def test_risky_step_is_flagged(tmp_path: Path) -> None:
             "checker": [lesson_reply("sort-ascending"), reply(10)],
         },
     )
-    assert d.action == "point" and d.risk == ("delete",)
+    assert d.action == "point" and d.target.control_type == "Button"
+    assert d.risk == ("delete",)
 
 
 def test_lessons_from_another_app_on_the_same_process_are_skipped(tmp_path: Path) -> None:
@@ -750,3 +751,18 @@ def test_current_step_in_a_submenu_is_the_revealed_item() -> None:
     lesson = _with_third_step(["Sort Ascending"], [])
     screen = _screen_with_underline_in(["Sort Ascending"])
     assert current_step(lesson, screen, None)[0] == 2
+
+
+def test_models_agreeing_on_another_kind_of_control_is_not_a_lesson_point(
+    lessons: Lessons,
+) -> None:
+    # Step 1 is the Sheet menu item; both models agree on a toolbar button instead.
+    d, _ = ask(
+        lessons,
+        {
+            "picker": [lesson_reply("sort-ascending"), reply(10)],
+            "checker": [lesson_reply("sort-ascending"), reply(10)],
+        },
+    )
+    assert d.action == "none" and d.reason == "lesson_other_control" and d.target is None
+    assert d.explanation == "Open the Sheet menu." and d.source == "lesson"

@@ -189,6 +189,8 @@ apps, which one as `snapshot.window.module` (`calc`; lessons with a module need 
 models must agree on the lesson and then on the step's control; with no checker set up
 there is no lesson answer. Its reasons: `lesson_` + any pointing reason when the models
 agreed, `lesson_not_on_screen` (the models found the step doesn't fit this screen),
+`lesson_other_control` (both models agreed on a control of another kind than the
+step's, such as a tab when the step is a field on it; the step is said in words),
 `lesson_say` (a shortcut step), and `lesson_exact` only with `settings.lesson_exact`
 (exact match pointed at without a pointing round; for the bench). The explanation is the lesson's own words. A `lesson` round comes first in
 `rounds`.

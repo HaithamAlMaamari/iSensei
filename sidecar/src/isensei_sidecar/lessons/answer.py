@@ -201,6 +201,26 @@ class Lessons:
         )
         d = await decide(brain, sub)
         rounds = (first, *d.rounds)
+        if d.action == "point" and d.target is not None and not same_kind(step, d.target):
+            # Both models agreed on a control, but not one like the step's (for example
+            # a tab when the step is a spinner on that tab). Pointing there while saying
+            # the step's words would mislead, so say the step in words instead.
+            log.info(
+                "lessons: %s step %d: models picked a %s, step is a %s",
+                lesson.id,
+                idx + 1,
+                d.target.control_type,
+                step.target.control_type,
+            )
+            return Decision(
+                "none",
+                language,
+                "lesson_other_control",
+                explanation=words,
+                risk=_risk(step, ""),
+                rounds=rounds,
+                **common,  # type: ignore[arg-type]
+            )
         if d.action == "point" and d.target is not None:
             self.remember(lesson.id, idx, app)
             return Decision(
@@ -236,6 +256,27 @@ class Lessons:
             rounds=rounds,
             **common,  # type: ignore[arg-type]
         )
+
+
+# Control types the app may report for the same control (a combo box and the edit
+# inside it, a split button and its button).
+_SAME_KIND = (
+    frozenset({"ComboBox", "Edit"}),
+    frozenset({"Spinner", "Edit"}),
+    frozenset({"Button", "SplitButton"}),
+    frozenset({"ListItem", "TabItem"}),
+)
+
+
+def same_kind(step: Step, target: Target) -> bool:
+    """The models' control could be the step's control: same type, or a type the app
+    reports for the same kind of control. Names are not compared: the app may be in
+    another language than the lesson."""
+    t = step.target
+    if t is None:
+        return False
+    a, b = t.control_type, target.control_type
+    return a == b or any(a in g and b in g for g in _SAME_KIND)
 
 
 def _risk(step: Step, name: str, extra: tuple[RiskKind, ...] = ()) -> tuple[RiskKind, ...]:
