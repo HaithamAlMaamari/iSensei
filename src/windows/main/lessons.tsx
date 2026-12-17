@@ -82,8 +82,11 @@ export function LessonsSection() {
   const lessons = list ? sortLessons(list.lessons, lang) : [];
   return (
     <section id="section-lessons" aria-labelledby="lessons-title">
-      <h2 id="lessons-title">{t("lessons.title")}</h2>
+      <h2 id="lessons-title">
+        {t("lessons.title")} <span className="tag">{t("lessons.preview")}</span>
+      </h2>
       <p className="muted">{t("lessons.intro")}</p>
+      <p className="muted">{t("lessons.previewNote")}</p>
 
       {status ? (
         <div className="card" role="status" aria-live="polite">

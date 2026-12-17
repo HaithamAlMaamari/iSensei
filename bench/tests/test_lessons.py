@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+from pathlib import Path
 
 import pytest
 from isensei_sidecar.lessons import Lesson, load_lesson
@@ -232,3 +233,36 @@ def test_models_picking_the_tab_on_the_wrong_tab_is_not_a_point(
     out = asyncio.run(lb.live_outcome(brain, real, lessons, case))
     assert out.pointed is None and out.verdict == "right"
     assert out.note == "none/lesson_other_control"
+
+
+def test_live_results_are_saved_and_can_be_reported_again(
+    real: TestSet,
+    lessons: dict[str, Lesson],
+    cases: list[lb.LessonCase],
+    tmp_path: Path,
+) -> None:
+    """Each live case is saved with what each model said and why, under a header with
+    the commit and models; saved runs score and report again without models."""
+    case = _case(cases, "calc-decimal-places", "calc/fc_numbers.en")
+    try:
+        lb.screen_of(real, case)
+    except DataError:
+        pytest.skip("calc/fc_numbers.en is not captured")
+    agree = json.dumps({"lesson": "calc-decimal-places", "confidence": "high"})
+    other = json.dumps({"lesson": None, "confidence": "high"})
+    brain = ReplayBrain({"picker": [agree], "checker": [other]})
+    out = asyncio.run(lb.live_outcome(brain, real, lessons, case))
+    assert out.verdict == "refused" and out.note == "no lesson/no_agreed_lesson"
+    assert out.pick is not None
+    assert [p.get("lesson") for p in out.pick["picks"]] == ["calc-decimal-places", None]
+
+    path = tmp_path / "run.jsonl"
+    head = lb.header("test", {"picker": "anthropic:x", "checker": "google:y"}, {"stage": "normal"})
+    lb.write_results(path, head, [out])
+    head2, back = lb.read_results(path, cases)
+    assert head2["setup"]["roles"]["checker"] == "google:y" and "commit" in head2
+    assert back[0].to_json() == out.to_json()
+    md = lb.report("t", back)
+    assert "Should have pointed, did not:" in md
+    assert "lesson: picker calc-decimal-places, checker none" in md
+    assert "checker google:y" in lb.runs_line([head2])

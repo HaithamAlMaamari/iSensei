@@ -6,13 +6,17 @@ Cases live in ``pointing/lessons/cases.toml``; lessons in ``pointing/lessons/<ap
   half of the product path), and what the exact-match shortcut (``lesson_exact``, off in
   the product) would point at.
 - ``live``: the product path, ``Lessons.answer`` with both models. Costs money; the
-  command states an estimate first.
+  command states an estimate first. Every case is saved as one JSON line (what each
+  model picked, the decision and its reason, the score) under a header with the commit
+  and models, so a run can be re-scored and several runs reported together for free.
 """
 
 from __future__ import annotations
 
 import asyncio
 import base64
+import datetime as dt
+import json
 import tomllib
 from collections import Counter
 from collections.abc import Callable
@@ -28,6 +32,7 @@ from isensei_sidecar.point.types import Candidate
 
 from isensei_bench.load import DATA_DIR, DataError, TestSet
 from isensei_bench.model import Screen
+from isensei_bench.run import git_commit
 
 LESSONS_DIR = DATA_DIR / "lessons"
 KINDS = (
@@ -49,6 +54,7 @@ SHARED_PROCESSES = {"soffice.bin"}
 # Rough ceiling per live case: two short lesson picks plus one pointing round on a new
 # screen (cache cold). Repeats on the same screen cost less.
 LIVE_CENTS_PER_CASE = 4.0
+SCHEMA = "isensei.bench.lessons.results/1"
 
 Verdict = Literal["right", "wrong", "refused"]
 
@@ -160,11 +166,48 @@ class Outcome:
     case: LessonCase
     pointed: int | None
     step: int | None  # 1-based step used, if a lesson answered
-    note: str = ""
+    note: str = ""  # "<action>/<reason>", or why no lesson applied
+    decision: dict[str, Any] | None = None  # live: the product's decision, as JSON
+    pick: dict[str, Any] | None = None  # live: the lesson round, when the models were asked
 
     @property
     def verdict(self) -> Verdict:
         return score(self.case.expect, self.pointed)
+
+    def to_json(self) -> dict[str, Any]:
+        c = self.case
+        return {
+            "type": "case",
+            "id": c.id,
+            "lesson": c.lesson,
+            "screen": c.screen,
+            "lang": c.lang,
+            "kind": c.kind,
+            "expect": c.expect,
+            "expect_step": c.step or None,
+            "after": c.after,
+            "verdict": self.verdict,
+            "pointed": self.pointed,
+            "step": self.step,
+            "note": self.note,
+            "lesson_pick": self.pick,
+            "decision": self.decision,
+        }
+
+
+def outcome_from_json(rec: dict[str, Any], cases: dict[str, LessonCase]) -> Outcome:
+    """A saved case, scored again against the current case list."""
+    case = cases.get(str(rec.get("id")))
+    if case is None:
+        raise DataError(f"saved case {rec.get('id')!r} is not in cases.toml")
+    return Outcome(
+        case,
+        rec.get("pointed"),
+        rec.get("step"),
+        str(rec.get("note") or ""),
+        rec.get("decision"),
+        rec.get("lesson_pick"),
+    )
 
 
 def _proposal(
@@ -196,6 +239,22 @@ def tally(outcomes: list[Outcome]) -> dict[str, Tally]:
         if o.case.expect is not None:
             out.setdefault(f"point:{o.case.lang}", Tally()).add(o.verdict)
     return out
+
+
+def _picks(o: Outcome) -> str:
+    """What each model said, in short: the lesson it picked, then each pointing round."""
+    out: list[str] = []
+    rounds = [o.pick] if o.pick else []
+    rounds += [r for r in (o.decision or {}).get("rounds", []) if r.get("kind") != "lesson"]
+    for r in rounds:
+        said = []
+        for p in r.get("picks", []):
+            what = p.get("error") or (
+                p.get("lesson") if r.get("kind") == "lesson" else p.get("box")
+            )
+            said.append(f"{p.get('role')} {what if what is not None else 'none'}")
+        out.append(f"{r.get('kind')}: {', '.join(said)}")
+    return "; ".join(out)
 
 
 def report(title: str, outcomes: list[Outcome]) -> str:
@@ -231,13 +290,24 @@ def report(title: str, outcomes: list[Outcome]) -> str:
         "",
         f"Wrong points: {a.counts['wrong']} of {a.n} = {a.rate('wrong'):.1%} (under 2%: {bar}).",
     ]
+    reasons: Counter[tuple[str, str]] = Counter((o.verdict, o.note) for o in outcomes)
+    lines += ["", "| result | reason | cases |", "|---|---|---|"]
+    lines += [f"| {v} | {n or '-'} | {k} |" for (v, n), k in sorted(reasons.items())]
     wrong = [o for o in outcomes if o.verdict == "wrong"]
     if wrong:
         lines += ["", "Wrong points:"]
         lines += [
             f"- {o.case.id}: pointed at {o.pointed}, expected {o.case.expect or 'no point'} "
-            f"(step {o.step}, {o.note})"
+            f"(step {o.step}, {o.note}) {_picks(o)}".rstrip()
             for o in wrong
+        ]
+    refused = [o for o in outcomes if o.verdict == "refused"]
+    if refused:
+        lines += ["", "Should have pointed, did not:"]
+        lines += [
+            f"- {o.case.id} ({o.case.kind}): expected {o.case.expect} at step {o.case.step}; "
+            f"{o.note or 'no lesson'} {_picks(o)}".rstrip()
+            for o in refused
         ]
     return "\n".join(lines)
 
@@ -331,12 +401,75 @@ async def live_outcome(
     answerer = Lessons(_FixedLibrary(_library_for(lessons, case)))
     if case.after:
         answerer.remember(lesson.id, case.after - 1, module_of(screen_of(ts, case)))
-    d = await answerer.answer(brain, request_for(ts, lesson, case))
+    a = await answerer.trace(brain, request_for(ts, lesson, case))
+    pick = a.pick.to_json() if a.pick is not None else None
+    d = a.decision
     if d is None:
-        return Outcome(case, None, None, "no lesson")
+        return Outcome(case, None, None, f"no lesson/{a.why}", None, pick)
     pointed = d.target.id if d.action == "point" and d.target is not None else None
     step = d.lesson.step if d.lesson is not None else None
-    return Outcome(case, pointed, step, f"{d.action}/{d.reason}")
+    return Outcome(case, pointed, step, f"{d.action}/{d.reason}", d.to_json(), pick)
+
+
+def describe_brain(brain: Any) -> dict[str, str]:
+    """Models per role, as the pointing bench records them."""
+    roles: dict[str, str] = {}
+    for name, r in brain.config.roles.items():
+        effort = getattr(r, "effort", None)
+        roles[name] = f"{getattr(r, 'provider', '?')}:{getattr(r, 'model', '?')}" + (
+            f" effort={effort}" if effort else ""
+        )
+    return roles
+
+
+def header(label: str, roles: dict[str, str], selection: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "type": "run",
+        "schema": SCHEMA,
+        "label": label,
+        "started": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
+        "commit": git_commit(),
+        "setup": {"roles": roles},
+        "selection": {k: v for k, v in selection.items() if v},
+    }
+
+
+def write_results(path: Path, head: dict[str, Any], outcomes: list[Outcome]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(head, ensure_ascii=False) + "\n")
+        for o in outcomes:
+            f.write(json.dumps(o.to_json(), ensure_ascii=False) + "\n")
+
+
+def read_results(path: Path, cases: list[LessonCase]) -> tuple[dict[str, Any], list[Outcome]]:
+    by_id = {c.id: c for c in cases}
+    head: dict[str, Any] = {}
+    out: list[Outcome] = []
+    with path.open(encoding="utf-8") as f:
+        for line in f:
+            if not line.strip():
+                continue
+            obj = json.loads(line)
+            if obj.get("type") == "run":
+                head = obj
+            elif obj.get("type") == "case":
+                out.append(outcome_from_json(obj, by_id))
+    if head.get("schema") != SCHEMA:
+        raise DataError(f"{path}: not a lesson bench results file")
+    return head, out
+
+
+def runs_line(heads: list[dict[str, Any]]) -> str:
+    """Where the results came from: commit and models of each run."""
+    parts = []
+    for h in heads:
+        roles = ", ".join(f"{k} {v}" for k, v in (h.get("setup") or {}).get("roles", {}).items())
+        parts.append(
+            f"- {h.get('label', '?')}: started {h.get('started', '?')}, "
+            f"commit {h.get('commit') or '?'}, {roles or 'models not recorded'}"
+        )
+    return "\n".join(parts)
 
 
 def run_live(

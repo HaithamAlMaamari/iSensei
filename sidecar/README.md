@@ -193,7 +193,7 @@ agreed, `lesson_not_on_screen` (the models found the step doesn't fit this scree
 step's, such as a tab when the step is a field on it; the step is said in words),
 `lesson_say` (a shortcut step), and `lesson_exact` only with `settings.lesson_exact`
 (exact match pointed at without a pointing round; for the bench). The explanation is the lesson's own words. A `lesson` round comes first in
-`rounds`.
+`rounds`; its picks carry `lesson`, the lesson id each model picked (absent for none).
 
 `reason` codes for the UI's wording: `agreed`, `agreed_same_control`, `agreed_after_runoff`, `both_none`,
 `disagree`, `checker_failed`, `single_confirmed`, `single_none` /

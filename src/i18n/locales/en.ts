@@ -228,6 +228,9 @@ export const en = {
   },
   lessons: {
     title: "Recorded lessons",
+    preview: "Preview",
+    previewNote:
+      "Lessons are a preview. iSensei points from a lesson only when both models agree on the step, so it won't point at the wrong control, but it often says it's not sure instead. That happens most when the lesson was recorded with the app in another language, so record it in the language you use the app in.",
     intro:
       "Do a task once while iSensei watches, and it answers from that lesson first. It saves which controls you used, never what you type.",
     titleLabel: "Lesson title",

@@ -7,6 +7,11 @@ that step's control on their screen, and points. It still never clicks or types.
 Answer order: a recorded lesson, then the company's docs, then the models' own
 knowledge, labelled as a best guess.
 
+**Status: preview.** Lessons never pointed at a wrong control in the lesson test, but
+they still say "not sure" more often than we'd like, so they are labelled preview in the
+app and we don't claim the 90% bar for them yet. Figures and limits:
+[How well it works](#how-well-it-works).
+
 ## Where lessons live
 
 One folder per lesson, under `lessons/` in the iSensei data folder
@@ -111,12 +116,43 @@ shown_at_start = false
 4. Both models must then agree on the step's control, with the step's small picture, and
    they are asked to answer "none" when this step doesn't fit the question on this screen
    (wrong tab, another dialog or app, an earlier step not done).
-5. The answer uses the lesson's own words, says which step it is, and is labelled as
+5. If the control they agree on isn't the kind of control the step uses (for example a
+   tab when the step is a spinner on that tab), it doesn't point.
+6. The answer uses the lesson's own words, says which step it is, and is labelled as
    coming from a recorded lesson. When the models answer "none", it says the step in
    words and doesn't point.
 
 Pointing at an exact, unique match without the models is a setting (`lesson_exact`),
 off by default, kept so the test bench can measure it (`isensei-bench lessons`).
+
+## How well it works
+
+Live test on 17 December 2026: 26 lessons in Calc, Writer, Paint, Calculator and
+Windows Settings, asked on every captured screen of their app (275 cases that reach the
+models: right state, wrong dialog or tab, stale lesson, other app language, follow-up
+questions). Method and cases: [bench/](../bench/README.md).
+
+| question language | wrong points | right, all cases | pointed, of cases that should point |
+|---|---|---|---|
+| English | 0 of 129 | 93.0% | 79 of 88 (89.8%) |
+| Arabic | 0 of 146 | 90.4% | 80 of 94 (85.1%) |
+
+"Right, all cases" counts a correct "no point" as right, as the main pointing test does.
+When no lesson applies, iSensei answers through the normal model path, which this test
+doesn't score.
+
+Known limits:
+
+- A lesson recorded with the app in one language, used with the app in the other, often
+  gets "not sure", most of all in the middle of a dialog. Record lessons in the language
+  the app is used in.
+- The check that the models picked the right kind of control compares control types
+  only. A wrong control of the same type (another spinner, the OK of another dialog) is
+  caught only if the models catch it.
+- When it refuses, it says the step in words, but not yet the earlier step that's
+  missing (for example "open the Numbers tab first").
+- The test lessons were written by hand from the captured screens, and Arabic app
+  screens exist only for Calc and Writer.
 
 ## Recording
 

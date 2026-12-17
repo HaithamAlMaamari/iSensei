@@ -261,6 +261,7 @@ class Pick:
     confidence: str = "low"
     unmarked_visible: bool = False
     also_ok: tuple[int, ...] = ()  # runoff: other proposed boxes it says would also work
+    lesson: str | None = None  # lesson round only: the lesson id it picked, if any
     error: str | None = None  # adapter error code, or "bad_reply"
     model: str = ""
     latency_ms: int = 0
@@ -274,7 +275,7 @@ class Pick:
         return self.error is None
 
     def to_json(self) -> dict[str, Any]:
-        return {
+        out: dict[str, Any] = {
             "role": self.role,
             "model": self.model,
             "box": self.box,
@@ -291,6 +292,9 @@ class Pick:
                 "cache_write_tokens": self.cache_write_tokens,
             },
         }
+        if self.lesson is not None:
+            out["lesson"] = self.lesson
+        return out
 
 
 @dataclass(frozen=True)

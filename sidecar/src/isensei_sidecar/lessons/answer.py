@@ -14,6 +14,8 @@
    setting (``lesson_exact``), off by default, kept so the bench can measure it.
 
 Returns ``None`` when no lesson applies, so the caller asks the models as before.
+:meth:`Lessons.trace` gives the same answer plus why no lesson applied and what each
+model picked, for the test bench.
 """
 
 from __future__ import annotations
@@ -57,6 +59,17 @@ PROGRESS_TTL_S = 600.0  # a step pointed at longer ago than this no longer count
 MAX_STEP_IMAGE_BYTES = 512 * 1024
 
 
+@dataclass(frozen=True)
+class LessonAnswer:
+    """A lesson answer with its trace. ``decision`` is None when no lesson applies;
+    ``why`` then says which check stopped it, and ``pick`` holds the lesson round when
+    the models were asked."""
+
+    decision: Decision | None
+    why: str = ""
+    pick: Round | None = None
+
+
 @dataclass
 class Lessons:
     """The lesson library plus where each person is in each lesson (memory only)."""
@@ -76,22 +89,25 @@ class Lessons:
         self._progress[(lesson_id, app.casefold())] = (step, self.clock())
 
     async def answer(self, brain: Asker, req: PointRequest) -> Decision | None:
+        return (await self.trace(brain, req)).decision
+
+    async def trace(self, brain: Asker, req: PointRequest) -> LessonAnswer:
         snap = req.snapshot
         if snap.status not in READABLE:
-            return None
+            return LessonAnswer(None, "unreadable")
         lessons = self.library.for_app(snap.process, snap.module)
         if not lessons:
-            return None
+            return LessonAnswer(None, "no_lessons_for_app")
         short = shortlist(req.question, lessons)
         if not short:
-            return None
+            return LessonAnswer(None, "no_shortlist")
         roles = brain.config.roles
         picker = req.settings.picker
         if picker not in roles:
-            return None
+            return LessonAnswer(None, "no_picker")
         checker = req.settings.checker if req.settings.checker in roles else None
         if checker is None:
-            return None  # one model is never enough; the normal path says so
+            return LessonAnswer(None, "no_checker")  # one model is never enough
         language = req.language or detect_language(req.question)
 
         outcomes = await brain.ask_roles(
@@ -113,6 +129,7 @@ class Lessons:
                     role=o.role,
                     model=r.model,
                     confidence=picks[o.role].confidence,
+                    lesson=picks[o.role].lesson,
                     error=picks[o.role].error,
                     latency_ms=r.latency_ms,
                     input_tokens=r.usage.input_tokens,
@@ -125,14 +142,19 @@ class Lessons:
 
         p = picks[picker]
         if p.error == "bad_reply":
-            return None  # an unreadable reply picks no lesson
+            return LessonAnswer(None, "picker_bad_reply", first)  # picks no lesson
         if not p.ok:
-            return Decision("error", language, f"picker_{p.error}", rounds=(first,))
+            return LessonAnswer(
+                Decision("error", language, f"picker_{p.error}", rounds=(first,)), pick=first
+            )
         c = picks[checker]
         if not c.ok:
             if p.lesson is None:
-                return None  # no lesson either way; the normal path reports the checker
-            return Decision("not_sure", language, "checker_failed", rounds=(first,))
+                # No lesson either way; the normal path reports the checker.
+                return LessonAnswer(None, "no_lesson_checker_failed", first)
+            return LessonAnswer(
+                Decision("not_sure", language, "checker_failed", rounds=(first,)), pick=first
+            )
         agreed = (
             p.lesson
             if p.lesson is not None
@@ -146,9 +168,9 @@ class Lessons:
                 "lessons: no agreed lesson (%s)",
                 ",".join(f"{k}={v.lesson}" for k, v in picks.items()),
             )
-            return None
+            return LessonAnswer(None, "no_agreed_lesson", first)
         lesson = next(x for x in short if x.id == agreed)
-        return await self._step(brain, req, lesson, language, first)
+        return LessonAnswer(await self._step(brain, req, lesson, language, first), pick=first)
 
     async def _step(
         self, brain: Asker, req: PointRequest, lesson: Lesson, language: Language, first: Round

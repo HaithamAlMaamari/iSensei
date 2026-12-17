@@ -7,13 +7,14 @@
 - :mod:`.record`: turning the teacher's recorded clicks into a lesson.
 """
 
-from isensei_sidecar.lessons.answer import Lessons
+from isensei_sidecar.lessons.answer import LessonAnswer, Lessons
 from isensei_sidecar.lessons.format import Lesson, LessonError, Step, TargetSpec, load_lesson
 from isensei_sidecar.lessons.library import Library
 from isensei_sidecar.lessons.record import Recorder, RecordError
 
 __all__ = [
     "Lesson",
+    "LessonAnswer",
     "LessonError",
     "Lessons",
     "Library",

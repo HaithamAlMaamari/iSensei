@@ -25,9 +25,11 @@ Full guide: [docs/installing.md](docs/installing.md).
 
 v0.1 is Windows 10 and 11 only, takes typed questions only, and can't see apps running as administrator. A question costs about 4 US cents with the default models.
 
+Recorded lessons (on `main`, not yet in a release) are a preview: in our lesson test they pointed wrong 0 times in 275 cases, but pointed when they should only 89.8% of the time in English and 85.1% in Arabic, and a lesson recorded with the app in one language often says "not sure" on the other. Details: [docs/lessons.md](docs/lessons.md).
+
 ## Roadmap
 
-macOS, voice questions and answers, recorded lessons, and an API so other tools can build iSensei in.
+macOS, voice questions and answers, company docs, better recorded lessons, and an API so other tools can build iSensei in.
 
 ## Build from source
 
