@@ -2,6 +2,18 @@
 
 All notable changes to iSensei. Versions follow [Semantic Versioning](https://semver.org/). Each release is on the [releases page](https://github.com/HaithamAlMaamari/iSensei/releases) with its installer.
 
+## [Unreleased]
+
+### Changed
+
+- Releases stay unsigned for now: the SignPath Foundation application was not accepted. The code signing policy and README say so, and show how to check a download's SHA-256 checksum.
+
+### Fixed
+
+- After an answer that didn't point (for example "not sure"), the question stays in the box but is selected, so the next question typed replaces it instead of being added to the end.
+- A long explanation for a control near the bottom of the screen now stays on screen. The bubble is placed by its real height and moved up when needed.
+- Esc closes the question box even after one of its buttons (such as the language switch) was clicked.
+
 ## [0.1.2] - 2026-12-16
 
 Easier to set up, measured on more apps, and cheaper per question. Version 0.1.1 was never released; its changes are in this release.
@@ -51,5 +63,6 @@ First release, for Windows 10 and 11.
 - Per-user installer (no administrator rights), in English and Arabic.
 - Accuracy on the LibreOffice Calc test set (213 questions per language): English 96.7% right and 0% wrong, Arabic 93.9% right and 0.5% wrong.
 
+[Unreleased]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.2...HEAD
 [0.1.2]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.0...v0.1.2
 [0.1.0]: https://github.com/HaithamAlMaamari/iSensei/releases/tag/v0.1.0

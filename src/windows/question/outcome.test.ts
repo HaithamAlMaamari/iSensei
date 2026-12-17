@@ -7,6 +7,7 @@ import {
   phaseKey,
   type Line,
   type Outcome,
+  questionAfter,
 } from "./outcome";
 
 function outcome(o: Partial<Outcome>): Outcome {
@@ -157,5 +158,27 @@ describe("question box states", () => {
       )[0];
     expect(ch("control_gone")).toBe("answer.moved");
     expect(ch("not_in_front")).toBe("answer.notInFront");
+  });
+});
+
+describe("questionAfter", () => {
+  it("clears the question after a point", () => {
+    expect(questionAfter("point")).toBe("clear");
+  });
+
+  it("selects it after any other answer, so typing replaces it", () => {
+    for (const kind of [
+      "answer",
+      "not_sure",
+      "cannot_see",
+      "changed",
+      "error",
+    ] as const) {
+      expect(questionAfter(kind)).toBe("select");
+    }
+  });
+
+  it("leaves it alone when the question was cancelled", () => {
+    expect(questionAfter("cancelled")).toBe("keep");
   });
 });
