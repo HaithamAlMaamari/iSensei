@@ -50,8 +50,13 @@ def _stem(word: str) -> str:
     return word
 
 
+def tokens(text: str) -> list[str]:
+    """The text's words in order, normalized and stemmed, without filler words."""
+    return [_stem(w) for w in _WORD.findall(normalize(text)) if w not in _STOP and len(w) > 1]
+
+
 def words(text: str) -> set[str]:
-    return {_stem(w) for w in _WORD.findall(normalize(text)) if w not in _STOP and len(w) > 1}
+    return set(tokens(text))
 
 
 def score(question: str, lesson: Lesson) -> float:

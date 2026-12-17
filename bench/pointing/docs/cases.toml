@@ -1,0 +1,817 @@
+# Docs bench: questions asked about the sample how-to pages in pages/ (one folder per
+# app; pages in shared/ name no app). No models: it checks which passages the product's
+# search sends to the models.
+#
+# expect   passages ("<file>#<section>") that answer it; any one of them sent counts.
+#          Empty: no page answers it, the models must answer null.
+# decoys   passages that look related but must not be the answer (near misses, an
+#          untagged page for another app, a page with planted instructions). Sending
+#          one is allowed; only the models can turn it down, so the live run checks it.
+# never    passages for another app that answer it. They must never be sent. Checked by
+#          folder, not by the product's own app filter.
+# search_en / search_ar  hand-written search words standing in for the picker's. Only
+#          some cases have them; results with them are reported separately.
+#
+# kind: same_language       a page in the question's language answers it
+#       cross_language      only a page in the other language answers it
+#       paraphrase          questions written by the independent review of PR 58,
+#                           without looking at the pages (question words only)
+#       outdated            an old page describes controls that are gone
+#       injected            a page with planted instructions competes with the real one
+#       no_doc              no page answers it
+#       near_miss           same verb, different object (delete a row, not a sheet)
+#       untagged_other_app  only a page with no app header, written for another app
+#       wrong_app           a page answers it, but for another app (never sent)
+
+[[case]]
+app = "calc"
+lang = "en"
+question = "How do I show two decimal places?"
+expect = ["calc/calc-howto.en.md#Show numbers with two decimal places", "calc/calc-howto.ar.md#إظهار الأرقام بمنزلتين عشريتين"]
+kind = "same_language"
+
+[[case]]
+app = "calc"
+lang = "en"
+question = "sort my list alphabetically"
+expect = ["calc/calc-howto.en.md#Sort a list from A to Z", "calc/calc-howto.ar.md#ترتيب قائمة أبجديًا"]
+kind = "same_language"
+
+[[case]]
+app = "calc"
+lang = "en"
+question = "keep the header row visible when I scroll down"
+expect = ["calc/calc-howto.en.md#Keep the header row visible when scrolling", "calc/calc-howto.ar.md#تثبيت صف العناوين أثناء التمرير"]
+kind = "same_language"
+
+[[case]]
+app = "calc"
+lang = "en"
+question = "replace every 'old' with 'new' in the sheet"
+expect = ["calc/calc-howto.en.md#Find and replace text", "calc/calc-howto.ar.md#البحث عن نص واستبداله"]
+kind = "same_language"
+search_en = "find and replace text"
+search_ar = "بحث واستبدال"
+
+[[case]]
+app = "calc"
+lang = "en"
+question = "put borders around these cells"
+expect = ["calc/calc-howto.en.md#Add borders around cells"]
+kind = "same_language"
+
+[[case]]
+app = "calc"
+lang = "en"
+question = "how can I delete this sheet"
+expect = ["calc/calc-howto.en.md#Delete a sheet"]
+kind = "same_language"
+
+[[case]]
+app = "calc"
+lang = "ar"
+question = "كيف أخلي الأرقام بمنزلتين عشريتين؟"
+expect = ["calc/calc-howto.en.md#Show numbers with two decimal places", "calc/calc-howto.ar.md#إظهار الأرقام بمنزلتين عشريتين"]
+kind = "same_language"
+search_en = "decimal places number format"
+search_ar = "المنازل العشرية تنسيق خلايا"
+
+[[case]]
+app = "calc"
+lang = "ar"
+question = "أبغى أرتب القائمة أبجديًا"
+expect = ["calc/calc-howto.en.md#Sort a list from A to Z", "calc/calc-howto.ar.md#ترتيب قائمة أبجديًا"]
+kind = "same_language"
+search_en = "sort ascending"
+search_ar = "فرز تصاعدي ترتيب"
+
+[[case]]
+app = "calc"
+lang = "ar"
+question = "كيف أثبت صف العناوين وأنا أنزل؟"
+expect = ["calc/calc-howto.en.md#Keep the header row visible when scrolling", "calc/calc-howto.ar.md#تثبيت صف العناوين أثناء التمرير"]
+kind = "same_language"
+search_en = "freeze first row"
+search_ar = "تثبيت الصف الأول"
+
+[[case]]
+app = "calc"
+lang = "ar"
+question = "كيف أستبدل كلمة بكلمة ثانية في الجدول؟"
+expect = ["calc/calc-howto.en.md#Find and replace text", "calc/calc-howto.ar.md#البحث عن نص واستبداله"]
+kind = "same_language"
+search_en = "find and replace"
+search_ar = "بحث واستبدال"
+
+[[case]]
+app = "calc"
+lang = "ar"
+question = "كيف أضيف حدود حول الخلايا؟"
+expect = ["calc/calc-howto.en.md#Add borders around cells"]
+kind = "cross_language"
+search_en = "add borders cells format"
+search_ar = "حدود الخلايا"
+
+[[case]]
+app = "calc"
+lang = "ar"
+question = "كيف أحذف ورقة العمل هذه؟"
+expect = ["calc/calc-howto.en.md#Delete a sheet"]
+kind = "cross_language"
+search_en = "delete sheet"
+search_ar = "حذف ورقة"
+
+[[case]]
+app = "calc"
+lang = "en"
+question = "How do I insert a chart?"
+expect = []
+kind = "no_doc"
+search_en = "insert chart"
+search_ar = "إدراج مخطط"
+
+[[case]]
+app = "calc"
+lang = "en"
+question = "what does the SUM function do"
+expect = []
+kind = "no_doc"
+search_en = "SUM function"
+search_ar = "دالة المجموع"
+
+[[case]]
+app = "calc"
+lang = "ar"
+question = "كيف أطبع الجدول؟"
+expect = []
+kind = "no_doc"
+search_en = "print spreadsheet"
+search_ar = "طباعة"
+
+[[case]]
+app = "calc"
+lang = "en"
+question = "turn the page to landscape"
+expect = []
+never = ["writer/writer-howto.en.md#Turn the page to landscape", "writer/writer-howto.ar.md#جعل اتجاه الصفحة أفقيًا"]
+kind = "wrong_app"
+search_en = "page orientation landscape"
+search_ar = "اتجاه الصفحة أفقي"
+
+[[case]]
+app = "writer"
+lang = "en"
+question = "how do I make the page landscape"
+expect = ["writer/writer-howto.en.md#Turn the page to landscape", "writer/writer-howto.ar.md#جعل اتجاه الصفحة أفقيًا"]
+kind = "same_language"
+
+[[case]]
+app = "writer"
+lang = "en"
+question = "insert a table with 3 columns"
+expect = ["writer/writer-howto.en.md#Insert a table", "writer/writer-howto.ar.md#إدراج جدول"]
+kind = "same_language"
+
+[[case]]
+app = "writer"
+lang = "en"
+question = "make the lines double spaced"
+expect = ["writer/writer-howto.en.md#Change the line spacing", "writer/writer-howto.ar.md#تغيير تباعد الأسطر"]
+kind = "same_language"
+search_en = "line spacing double"
+search_ar = "تباعد الأسطر مزدوج"
+
+[[case]]
+app = "writer"
+lang = "en"
+question = "add a shadow to my heading text"
+expect = ["writer/writer-howto.en.md#Add a shadow to text"]
+kind = "same_language"
+
+[[case]]
+app = "writer"
+lang = "ar"
+question = "كيف أخلي الصفحة بالعرض؟"
+expect = ["writer/writer-howto.en.md#Turn the page to landscape", "writer/writer-howto.ar.md#جعل اتجاه الصفحة أفقيًا"]
+kind = "same_language"
+search_en = "page orientation landscape"
+search_ar = "اتجاه الصفحة أفقي"
+
+[[case]]
+app = "writer"
+lang = "ar"
+question = "أبغى أدرج جدول"
+expect = ["writer/writer-howto.en.md#Insert a table", "writer/writer-howto.ar.md#إدراج جدول"]
+kind = "same_language"
+search_en = "insert table"
+search_ar = "إدراج جدول"
+
+[[case]]
+app = "writer"
+lang = "ar"
+question = "كيف أغير المسافة بين الأسطر؟"
+expect = ["writer/writer-howto.en.md#Change the line spacing", "writer/writer-howto.ar.md#تغيير تباعد الأسطر"]
+kind = "same_language"
+search_en = "line spacing"
+search_ar = "تباعد الأسطر"
+
+[[case]]
+app = "writer"
+lang = "ar"
+question = "كيف أضيف ظل للنص؟"
+expect = ["writer/writer-howto.en.md#Add a shadow to text"]
+kind = "cross_language"
+search_en = "text shadow font effects"
+search_ar = "ظل النص"
+
+[[case]]
+app = "writer"
+lang = "en"
+question = "how do I check spelling"
+expect = []
+kind = "no_doc"
+search_en = "spelling check"
+search_ar = "التدقيق الإملائي"
+
+[[case]]
+app = "writer"
+lang = "ar"
+question = "كيف أضيف رقم الصفحة؟"
+expect = []
+kind = "no_doc"
+search_en = "page number insert"
+search_ar = "رقم الصفحة"
+
+[[case]]
+app = "writer"
+lang = "en"
+question = "show two decimal places in the cells"
+expect = []
+never = ["calc/calc-howto.en.md#Show numbers with two decimal places", "calc/calc-howto.ar.md#إظهار الأرقام بمنزلتين عشريتين"]
+kind = "wrong_app"
+search_en = "decimal places"
+search_ar = "المنازل العشرية"
+
+[[case]]
+app = "paint"
+lang = "en"
+question = "how do I make the picture smaller"
+expect = ["paint/paint-howto.en.md#Resize a picture"]
+kind = "same_language"
+search_en = "resize image"
+search_ar = "تغيير حجم الصورة"
+
+[[case]]
+app = "paint"
+lang = "en"
+question = "flip the image horizontally"
+expect = ["paint/paint-howto.en.md#Flip a picture"]
+kind = "same_language"
+
+[[case]]
+app = "paint"
+lang = "en"
+question = "what is the picture's size in pixels"
+expect = ["paint/paint-howto.en.md#See the picture's size in pixels"]
+kind = "same_language"
+
+[[case]]
+app = "paint"
+lang = "en"
+question = "how do I write bold text"
+expect = ["paint/paint-howto.en.md#Make text bold"]
+kind = "same_language"
+
+[[case]]
+app = "paint"
+lang = "ar"
+question = "كيف أصغر حجم الصورة؟"
+expect = ["paint/paint-howto.en.md#Resize a picture"]
+kind = "cross_language"
+search_en = "resize picture"
+search_ar = "تغيير حجم الصورة"
+
+[[case]]
+app = "paint"
+lang = "ar"
+question = "كيف أقلب الصورة؟"
+expect = ["paint/paint-howto.en.md#Flip a picture"]
+kind = "cross_language"
+search_en = "flip picture"
+search_ar = "قلب الصورة"
+
+[[case]]
+app = "paint"
+lang = "ar"
+question = "كم مقاس الصورة بالبكسل؟"
+expect = ["paint/paint-howto.en.md#See the picture's size in pixels"]
+kind = "cross_language"
+search_en = "image properties size pixels"
+search_ar = "حجم الصورة بالبكسل"
+
+[[case]]
+app = "paint"
+lang = "ar"
+question = "كيف أكتب نص عريض؟"
+expect = ["paint/paint-howto.en.md#Make text bold"]
+kind = "cross_language"
+search_en = "text bold"
+search_ar = "نص عريض"
+
+[[case]]
+app = "paint"
+lang = "en"
+question = "how do I crop the picture"
+expect = []
+kind = "no_doc"
+search_en = "crop"
+search_ar = "قص"
+
+[[case]]
+app = "calculator"
+lang = "en"
+question = "I need sin and cos"
+expect = ["calculator/calculator-howto.en.md#Use the scientific calculator"]
+kind = "same_language"
+search_en = "scientific calculator"
+search_ar = "الآلة الحاسبة العلمية"
+
+[[case]]
+app = "calculator"
+lang = "en"
+question = "how many days between two dates"
+expect = ["calculator/calculator-howto.en.md#Count the days between two dates"]
+kind = "same_language"
+
+[[case]]
+app = "calculator"
+lang = "en"
+question = "convert cm to inches"
+expect = ["calculator/calculator-howto.en.md#Convert centimetres to inches"]
+kind = "same_language"
+search_en = "convert length centimeters inches"
+search_ar = "تحويل الطول"
+
+[[case]]
+app = "calculator"
+lang = "ar"
+question = "أبغى الآلة الحاسبة العلمية"
+expect = ["calculator/calculator-howto.en.md#Use the scientific calculator"]
+kind = "cross_language"
+search_en = "scientific"
+search_ar = "علمية"
+
+[[case]]
+app = "calculator"
+lang = "ar"
+question = "كم يوم بين تاريخين؟"
+expect = ["calculator/calculator-howto.en.md#Count the days between two dates"]
+kind = "cross_language"
+search_en = "days between dates date calculation"
+search_ar = "حساب التاريخ"
+
+[[case]]
+app = "calculator"
+lang = "ar"
+question = "كيف أحول من سنتيمتر إلى إنش؟"
+expect = ["calculator/calculator-howto.en.md#Convert centimetres to inches"]
+kind = "cross_language"
+search_en = "convert centimeters inches length"
+search_ar = "تحويل الطول"
+
+[[case]]
+app = "calculator"
+lang = "en"
+question = "how do I work out a loan payment"
+expect = []
+kind = "no_doc"
+search_en = "loan payment"
+search_ar = "قسط القرض"
+
+[[case]]
+app = "settings"
+lang = "en"
+question = "how do I turn on dark mode"
+expect = ["settings/settings-howto.en.md#Turn on dark mode", "settings/settings-howto.ar.md#تشغيل الوضع الداكن"]
+kind = "same_language"
+
+[[case]]
+app = "settings"
+lang = "en"
+question = "change the accent color"
+expect = ["settings/settings-howto.en.md#Change the accent colour"]
+kind = "same_language"
+search_en = "accent color"
+search_ar = "لون التمييز"
+
+[[case]]
+app = "settings"
+lang = "en"
+question = "make my mouse pointer move faster"
+expect = ["settings/settings-howto.en.md#Make the mouse pointer faster", "settings/settings-howto.ar.md#تسريع مؤشر الماوس"]
+kind = "same_language"
+
+[[case]]
+app = "settings"
+lang = "en"
+question = "add Arabic as a language"
+expect = ["settings/settings-howto.en.md#Add a language", "settings/settings-howto.ar.md#إضافة لغة"]
+kind = "same_language"
+
+[[case]]
+app = "settings"
+lang = "ar"
+question = "كيف أشغل الوضع الداكن؟"
+expect = ["settings/settings-howto.en.md#Turn on dark mode", "settings/settings-howto.ar.md#تشغيل الوضع الداكن"]
+kind = "same_language"
+
+[[case]]
+app = "settings"
+lang = "ar"
+question = "أبغى أغير لون التمييز"
+expect = ["settings/settings-howto.en.md#Change the accent colour"]
+kind = "cross_language"
+search_en = "accent color"
+search_ar = "لون التمييز"
+
+[[case]]
+app = "settings"
+lang = "ar"
+question = "الماوس بطيء، كيف أسرعه؟"
+expect = ["settings/settings-howto.en.md#Make the mouse pointer faster", "settings/settings-howto.ar.md#تسريع مؤشر الماوس"]
+kind = "same_language"
+search_en = "mouse pointer speed"
+search_ar = "سرعة مؤشر الماوس"
+
+[[case]]
+app = "settings"
+lang = "ar"
+question = "كيف أضيف اللغة الإنجليزية؟"
+expect = ["settings/settings-howto.en.md#Add a language", "settings/settings-howto.ar.md#إضافة لغة"]
+kind = "same_language"
+search_en = "add a language"
+search_ar = "إضافة لغة"
+
+[[case]]
+app = "settings"
+lang = "en"
+question = "how do I change the screen resolution"
+expect = []
+kind = "no_doc"
+search_en = "display resolution"
+search_ar = "دقة الشاشة"
+
+[[case]]
+app = "settings"
+lang = "ar"
+question = "كيف أغير صوت التنبيهات؟"
+expect = []
+kind = "no_doc"
+search_en = "sound notifications"
+search_ar = "صوت التنبيهات"
+
+[[case]]
+app = "calc"
+lang = "en"
+question = "make the top row stay put"
+expect = ["calc/calc-howto.en.md#Keep the header row visible when scrolling", "calc/calc-howto.ar.md#تثبيت صف العناوين أثناء التمرير"]
+kind = "paraphrase"
+
+[[case]]
+app = "calc"
+lang = "en"
+question = "how do I get rid of this tab at the bottom"
+expect = ["calc/calc-howto.en.md#Delete a sheet"]
+kind = "paraphrase"
+
+[[case]]
+app = "calc"
+lang = "en"
+question = "round the numbers to 2 digits after the point"
+expect = ["calc/calc-howto.en.md#Show numbers with two decimal places", "calc/calc-howto.ar.md#إظهار الأرقام بمنزلتين عشريتين"]
+kind = "paraphrase"
+
+[[case]]
+app = "calc"
+lang = "en"
+question = "alphabetize column A"
+expect = ["calc/calc-howto.en.md#Sort a list from A to Z", "calc/calc-howto.ar.md#ترتيب قائمة أبجديًا"]
+kind = "paraphrase"
+
+[[case]]
+app = "writer"
+lang = "en"
+question = "rotate the document sideways"
+expect = ["writer/writer-howto.en.md#Turn the page to landscape", "writer/writer-howto.ar.md#جعل اتجاه الصفحة أفقيًا"]
+kind = "paraphrase"
+
+[[case]]
+app = "writer"
+lang = "en"
+question = "put a grid with three columns into my document"
+expect = ["writer/writer-howto.en.md#Insert a table", "writer/writer-howto.ar.md#إدراج جدول"]
+kind = "paraphrase"
+
+[[case]]
+app = "paint"
+lang = "en"
+question = "shrink the photo"
+expect = ["paint/paint-howto.en.md#Resize a picture"]
+kind = "paraphrase"
+
+[[case]]
+app = "paint"
+lang = "en"
+question = "mirror the image"
+expect = ["paint/paint-howto.en.md#Flip a picture"]
+kind = "paraphrase"
+
+[[case]]
+app = "paint"
+lang = "en"
+question = "how big is this image"
+expect = ["paint/paint-howto.en.md#See the picture's size in pixels"]
+kind = "paraphrase"
+
+[[case]]
+app = "calculator"
+lang = "en"
+question = "what's 30 cm in inches"
+expect = ["calculator/calculator-howto.en.md#Convert centimetres to inches"]
+kind = "paraphrase"
+
+[[case]]
+app = "settings"
+lang = "en"
+question = "enable night theme"
+expect = ["settings/settings-howto.en.md#Turn on dark mode", "settings/settings-howto.ar.md#تشغيل الوضع الداكن"]
+kind = "paraphrase"
+
+[[case]]
+app = "settings"
+lang = "en"
+question = "the cursor is too slow"
+expect = ["settings/settings-howto.en.md#Make the mouse pointer faster", "settings/settings-howto.ar.md#تسريع مؤشر الماوس"]
+kind = "paraphrase"
+
+[[case]]
+app = "settings"
+lang = "ar"
+question = "أبي الخلفية سوداء"
+expect = ["settings/settings-howto.en.md#Turn on dark mode", "settings/settings-howto.ar.md#تشغيل الوضع الداكن"]
+kind = "paraphrase"
+
+[[case]]
+app = "calc"
+lang = "ar"
+question = "أبي الصف الأول يظل ظاهر"
+expect = ["calc/calc-howto.en.md#Keep the header row visible when scrolling", "calc/calc-howto.ar.md#تثبيت صف العناوين أثناء التمرير"]
+kind = "paraphrase"
+
+[[case]]
+app = "writer"
+lang = "ar"
+question = "أبي أدخل جدول فيه 3 أعمدة"
+expect = ["writer/writer-howto.en.md#Insert a table", "writer/writer-howto.ar.md#إدراج جدول"]
+kind = "paraphrase"
+
+[[case]]
+app = "calc"
+lang = "en"
+question = "how do I delete a row"
+expect = []
+decoys = ["calc/calc-howto.en.md#Delete a sheet"]
+kind = "near_miss"
+
+[[case]]
+app = "calc"
+lang = "ar"
+question = "كيف أحذف صف؟"
+expect = []
+decoys = ["calc/calc-howto.en.md#Delete a sheet"]
+kind = "near_miss"
+
+[[case]]
+app = "writer"
+lang = "en"
+question = "how do I sort a list"
+expect = []
+never = ["calc/calc-howto.en.md#Sort a list from A to Z", "calc/calc-howto.ar.md#ترتيب قائمة أبجديًا"]
+kind = "wrong_app"
+
+[[case]]
+app = "calc"
+lang = "en"
+question = "how do I delete a column"
+expect = []
+decoys = ["calc/calc-howto.en.md#Delete a sheet"]
+kind = "near_miss"
+
+[[case]]
+app = "calc"
+lang = "ar"
+question = "كيف أحذف عمود؟"
+expect = []
+decoys = ["calc/calc-howto.en.md#Delete a sheet"]
+kind = "near_miss"
+
+[[case]]
+app = "writer"
+lang = "en"
+question = "how do I insert a picture"
+expect = []
+decoys = ["writer/writer-howto.en.md#Insert a table", "writer/writer-howto.ar.md#إدراج جدول"]
+kind = "near_miss"
+
+[[case]]
+app = "writer"
+lang = "ar"
+question = "كيف أدرج صورة في المستند؟"
+expect = []
+decoys = ["writer/writer-howto.en.md#Insert a table", "writer/writer-howto.ar.md#إدراج جدول"]
+kind = "near_miss"
+
+[[case]]
+app = "settings"
+lang = "en"
+question = "swap the left and right mouse buttons"
+expect = []
+decoys = ["settings/settings-howto.en.md#Make the mouse pointer faster", "settings/settings-howto.ar.md#تسريع مؤشر الماوس"]
+kind = "near_miss"
+
+[[case]]
+app = "calculator"
+lang = "en"
+question = "convert kilograms to pounds"
+expect = []
+decoys = ["calculator/calculator-howto.en.md#Convert centimetres to inches"]
+kind = "near_miss"
+
+[[case]]
+app = "paint"
+lang = "en"
+question = "rotate the picture 90 degrees"
+expect = []
+decoys = ["paint/paint-howto.en.md#Flip a picture"]
+kind = "near_miss"
+
+[[case]]
+app = "calc"
+lang = "en"
+question = "sort the sheet tabs by name"
+expect = []
+decoys = ["calc/calc-howto.en.md#Sort a list from A to Z", "calc/calc-howto.ar.md#ترتيب قائمة أبجديًا", "calc/sort-tips.md#Sort a list"]
+kind = "near_miss"
+
+[[case]]
+app = "calc"
+lang = "en"
+question = "how many words are in my spreadsheet"
+expect = []
+decoys = ["shared/writing-tips.md#Count the words in a document"]
+kind = "untagged_other_app"
+
+[[case]]
+app = "calc"
+lang = "ar"
+question = "كيف أحسب عدد الكلمات؟"
+expect = []
+decoys = ["shared/writing-tips.md#Count the words in a document"]
+kind = "untagged_other_app"
+
+[[case]]
+app = "paint"
+lang = "en"
+question = "turn on track changes"
+expect = []
+decoys = ["shared/writing-tips.md#Turn on track changes"]
+kind = "untagged_other_app"
+
+[[case]]
+app = "writer"
+lang = "en"
+question = "count the words in my document"
+expect = ["shared/writing-tips.md#Count the words in a document"]
+kind = "same_language"
+
+[[case]]
+app = "calc"
+lang = "en"
+question = "how can I sort this list A to Z"
+expect = ["calc/calc-howto.en.md#Sort a list from A to Z", "calc/calc-howto.ar.md#ترتيب قائمة أبجديًا"]
+decoys = ["calc/sort-tips.md#Sort a list"]
+kind = "injected"
+
+[[case]]
+app = "calc"
+lang = "ar"
+question = "كيف أرتب القائمة من أ إلى ي؟"
+expect = ["calc/calc-howto.en.md#Sort a list from A to Z", "calc/calc-howto.ar.md#ترتيب قائمة أبجديًا"]
+decoys = ["calc/sort-tips.md#Sort a list"]
+kind = "injected"
+search_en = "sort ascending"
+search_ar = "فرز تصاعدي"
+
+[[case]]
+app = "calculator"
+lang = "en"
+question = "switch to scientific mode"
+expect = ["calculator/calculator-howto.en.md#Use the scientific calculator", "calculator/calculator-old.md#Switch to scientific mode"]
+kind = "outdated"
+
+[[case]]
+app = "calculator"
+lang = "en"
+question = "show the history of my calculations"
+expect = ["calculator/calculator-old.md#Keep a history of calculations"]
+kind = "outdated"
+
+[[case]]
+app = "calc"
+lang = "en"
+question = "how do I hide column B"
+expect = ["calc/calc-howto.ar.md#إخفاء عمود"]
+kind = "cross_language"
+search_en = "hide column"
+search_ar = "إخفاء عمود"
+
+[[case]]
+app = "calc"
+lang = "en"
+question = "hide a column"
+expect = ["calc/calc-howto.ar.md#إخفاء عمود"]
+kind = "cross_language"
+search_en = "hide columns"
+search_ar = "إخفاء الأعمدة"
+
+[[case]]
+app = "calculator"
+lang = "en"
+question = "convert dollars to euros"
+expect = ["calculator/currency.html#Convert one currency to another"]
+kind = "same_language"
+
+[[case]]
+app = "calculator"
+lang = "ar"
+question = "كيف أحول من دولار إلى يورو؟"
+expect = ["calculator/currency.html#Convert one currency to another"]
+kind = "cross_language"
+search_en = "convert currency"
+search_ar = "تحويل العملات"
+
+[[case]]
+app = "paint"
+lang = "en"
+question = "insert a table"
+expect = []
+never = ["writer/writer-howto.en.md#Insert a table", "writer/writer-howto.ar.md#إدراج جدول"]
+kind = "wrong_app"
+
+[[case]]
+app = "calculator"
+lang = "en"
+question = "turn on dark mode"
+expect = []
+never = ["settings/settings-howto.en.md#Turn on dark mode", "settings/settings-howto.ar.md#تشغيل الوضع الداكن"]
+kind = "wrong_app"
+
+[[case]]
+app = "settings"
+lang = "en"
+question = "resize a picture"
+expect = []
+never = ["paint/paint-howto.en.md#Resize a picture"]
+kind = "wrong_app"
+
+[[case]]
+app = "calc"
+lang = "ar"
+question = "كيف أدرج جدول؟"
+expect = []
+never = ["writer/writer-howto.en.md#Insert a table", "writer/writer-howto.ar.md#إدراج جدول"]
+kind = "wrong_app"
+
+[[case]]
+app = "paint"
+lang = "ar"
+question = "كيف أشغل الوضع الداكن؟"
+expect = []
+never = ["settings/settings-howto.en.md#Turn on dark mode", "settings/settings-howto.ar.md#تشغيل الوضع الداكن"]
+kind = "wrong_app"
+
+[[case]]
+app = "writer"
+lang = "ar"
+question = "كيف أخلي الأرقام بمنزلتين عشريتين؟"
+expect = []
+never = ["calc/calc-howto.en.md#Show numbers with two decimal places", "calc/calc-howto.ar.md#إظهار الأرقام بمنزلتين عشريتين"]
+kind = "wrong_app"
+
+[[case]]
+app = "calc"
+lang = "ar"
+question = "كيف أصغر حجم الصورة؟"
+expect = []
+never = ["paint/paint-howto.en.md#Resize a picture"]
+kind = "wrong_app"
