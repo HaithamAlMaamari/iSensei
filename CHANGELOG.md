@@ -18,6 +18,7 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 - After an answer that didn't point (for example "not sure"), the question stays in the box but is selected, so the next question typed replaces it instead of being added to the end.
 - A long explanation for a control near the bottom of the screen now stays on screen. The bubble is placed by its real height and moved up when needed.
 - Esc closes the question box even after one of its buttons (such as the language switch) was clicked.
+- Picking a recorded lesson no longer uses its own short output limit. The models think within that limit, so a reply could be cut off mid-answer and the lesson treated as not agreed or "not sure". The role's own limit now applies.
 
 ## [0.1.2] - 2026-12-16
 

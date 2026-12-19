@@ -129,7 +129,8 @@ def lesson_request(question: str, lessons: list[Lesson], app: str = "") -> ChatR
         system=LESSON_SYSTEM,
         messages=(Message(role="user", parts=(TextPart("\n".join(lines)),)),),
         json_schema=LESSON_SCHEMA,
-        max_tokens=200,
+        # No cap of its own: the role's limit applies. Both models think within it, and
+        # a short cap cut replies off mid-JSON.
         cache_system=True,
     )
 
