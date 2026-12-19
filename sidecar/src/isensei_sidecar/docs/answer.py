@@ -90,7 +90,8 @@ def search_request(question: str, app: str) -> ChatRequest:
         system=SEARCH_SYSTEM,
         messages=(Message(role="user", parts=(TextPart(text),)),),
         json_schema=SEARCH_SCHEMA,
-        max_tokens=150,
+        # No cap of its own: the role's limit applies. Thinking counts against it, and
+        # a short cap cut replies off mid-JSON (Arabic most of all).
         cache_system=True,
     )
 
@@ -170,7 +171,7 @@ def doc_request(
         system=DOC_SYSTEM,
         messages=(Message(role="user", parts=(TextPart("\n".join(lines)),)),),
         json_schema=DOC_SCHEMA,
-        max_tokens=400,
+        # The role's limit applies (see search_request).
         cache_system=True,
     )
     return req, ids

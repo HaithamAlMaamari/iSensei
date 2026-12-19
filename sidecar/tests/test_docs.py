@@ -365,3 +365,13 @@ def test_lesson_answers_first_then_docs_then_the_models(tmp_path: Path) -> None:
     listed = asyncio.run(call("docs.list", {}))
     assert listed["pages"][0]["title"] == "Spreadsheet how-to"
     assert listed["pages"][0]["apps"] == ["scalc"] and listed["errors"] == []
+
+
+def test_docs_calls_use_the_roles_output_limit(docs: Docs) -> None:
+    # A short per-call cap cut the checker's Arabic replies off mid-JSON once its
+    # thinking was counted; the role's own limit applies instead.
+    from isensei_sidecar.docs.answer import doc_request, search_request
+
+    assert search_request("q", "Calc").max_tokens is None
+    hits = docs.library.index().search("sort list", 4, None)
+    assert doc_request("q", hits, "Calc", "ar")[0].max_tokens is None

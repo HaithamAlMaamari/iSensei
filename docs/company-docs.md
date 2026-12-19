@@ -120,3 +120,14 @@ soon as the case finishes, so a stop or a crash keeps what was paid for: a heade
 case the screen, each model reply with its tokens and cost, the decision and the score,
 and a closing line with the spend and why it stopped. `--results a.jsonl` scores saved
 runs again against the current files, with no models.
+
+## How well it works
+
+First live run (19 Dec 2026, commit 153dc88, picker Opus 5.5, checker Gemini 3.6 Flash,
+98 questions, about $2): no wrong answers in either language, as points or in words.
+Every question with no page, a look-alike page, an untagged page for another app or
+another app's page ended without a point. English pointed right in 30 of 40 questions
+that have a page. Arabic pointed right in only 4 of 26, because the checker's replies
+were cut off: the pick and search calls had a short output limit, and Gemini's thinking
+counts against it. Those calls now use the role's own limit; Arabic needs a new run
+before any figure is claimed.
