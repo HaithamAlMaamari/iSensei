@@ -500,6 +500,9 @@ def test_lesson_pick_names_the_app_in_front() -> None:
     req = lesson_request("sort", [lesson], "Spreadsheet")
     text = req.messages[0].parts[0].text  # type: ignore[union-attr]
     assert "App in front: Spreadsheet" in text and '"app": "Spreadsheet"' in text
+    # The role's own output limit applies: thinking counts against it, so a short cap
+    # of its own cut the checker's reply off mid-JSON.
+    assert req.max_tokens is None
 
 
 def test_step_question_asks_whether_the_step_fits() -> None:
