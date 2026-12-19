@@ -6,6 +6,17 @@ An AI teacher for Windows that points at the button you need and tells you what 
 
 **[Download for Windows](https://github.com/HaithamAlMaamari/iSensei/releases/latest)** · free and open source (Apache-2.0)
 
+## Test results
+
+Two models from different companies must agree on the control before iSensei points. If they don't, it says "not sure". The bar, per language: at least 90% right and under 2% wrong. "Not sure" never counts as wrong.
+
+| Apps                                                            | Questions per language | English right | Arabic right | Wrong (EN / AR) |
+| --------------------------------------------------------------- | ---------------------: | ------------: | -----------: | --------------: |
+| LibreOffice Calc                                                |                    213 |         96.2% |        93.0% |           0 / 1 |
+| Paint, Windows Calculator, Windows Settings, LibreOffice Writer |                    351 |         97.2% |        95.4% |           2 / 4 |
+
+564 questions on 5 apps, each asked in English and in Arabic: 7 wrong points. One PC and screen size; answers come from earlier runs replayed through the current rules, with changed questions asked again. Part of the four-app answer key was fixed after its first run, and Arabic questions on the Windows apps ran with Windows in English. Every result and wrong point: [bench/pointing/CHANGES.md](bench/pointing/CHANGES.md).
+
 ## Get started
 
 1. Download `iSensei_<version>_x64-setup.exe` from [Releases](https://github.com/HaithamAlMaamari/iSensei/releases/latest) and run it. No administrator rights needed. The build is not signed yet, so if Windows says "Windows protected your PC", choose **More info**, then **Run anyway**.
@@ -18,7 +29,7 @@ Full guide: [docs/installing.md](docs/installing.md).
 
 - **Windows native.**
 - **English and Arabic**, with a full right-to-left interface.
-- **Says "I'm not sure" instead of guessing.** Two models from different companies must agree before it points. On our LibreOffice Calc test (213 questions per language) it was right 96.2% of the time in English and 93.0% in Arabic, and pointed wrong once in 426 questions. On Paint, Calculator, Windows Settings and LibreOffice Writer (351 questions per language) it was right 97.2% in English and 95.4% in Arabic, and pointed wrong 6 times in 702. Part of that answer key was corrected after a first run and checked again independently, and Arabic questions on the Windows apps were asked with Windows in English. Details: [bench/](bench/README.md).
+- **Says "I'm not sure" instead of guessing** (see [Test results](#test-results)). Test bench details: [bench/](bench/README.md).
 - **Private.** It sees only the window you ask about, hides passwords and card numbers before anything leaves your PC, and uses your own keys. Details: [docs/privacy.md](docs/privacy.md).
 
 ## Limits
