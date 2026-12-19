@@ -19,7 +19,7 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 - A long explanation for a control near the bottom of the screen now stays on screen. The bubble is placed by its real height and moved up when needed.
 - Esc closes the question box even after one of its buttons (such as the language switch) was clicked.
 
-## [0.1.2] - 2026-12-16
+## [0.1.2] - 2026-12-17
 
 Easier to set up, measured on more apps, and cheaper per question. Version 0.1.1 was never released; its changes are in this release.
 
@@ -54,7 +54,7 @@ Easier to set up, measured on more apps, and cheaper per question. Version 0.1.1
 - Closing the question box (for example with Alt+F4) now only hides it, so Ctrl+Shift+Space still opens it. Before, the shortcut stopped working until iSensei was restarted.
 - The "API keys are saved" note now needs both the Picker's and the Checker's keys.
 
-## [0.1.0] - 2026-12-12
+## [0.1.0] - 2026-12-11
 
 First release, for Windows 10 and 11.
 
