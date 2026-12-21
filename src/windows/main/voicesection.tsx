@@ -611,7 +611,11 @@ function CloudKey({
           {t("wizard.saveTest")}
         </button>
         {stored && (
-          <button type="button" onClick={() => void remove()}>
+          <button
+            type="button"
+            className="quiet"
+            onClick={() => void remove()}
+          >
             {t("settings.remove")}
           </button>
         )}
