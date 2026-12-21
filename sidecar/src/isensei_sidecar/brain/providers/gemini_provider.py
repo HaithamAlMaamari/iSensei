@@ -100,7 +100,12 @@ class GeminiProvider:
             stop_reason=finish_name,
             usage=Usage(
                 input_tokens=usage.prompt_token_count if usage else None,
-                output_tokens=usage.candidates_token_count if usage else None,
+                # Thinking is billed as output, so it counts here too.
+                output_tokens=(
+                    (usage.candidates_token_count or 0) + (usage.thoughts_token_count or 0)
+                    if usage
+                    else None
+                ),
                 # Gemini caches repeated prefixes on its own (implicit caching);
                 # prompt_token_count already includes these.
                 cache_read_tokens=(usage.cached_content_token_count or 0) if usage else None,

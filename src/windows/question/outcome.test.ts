@@ -180,7 +180,7 @@ describe("question box states", () => {
     expect(step && "options" in step ? step.options : null).toEqual({
       n: 2,
       total: 3,
-      title: "Freeze the top row",
+      title: "\u2068Freeze the top row\u2069",
     });
   });
 
@@ -200,6 +200,37 @@ describe("question box states", () => {
       lang: "en",
     });
     expect(keys(v?.lines)).toContain("answer.lessonStep");
+  });
+
+  it("names the docs page, and keeps its words when not sure", () => {
+    const doc = { title: "Calc how-to", section: "Sort a list" };
+    const answered = describeOutcome(
+      outcome({
+        kind: "answer",
+        reason: "docs_agreed",
+        explanation: "Open the Data menu.",
+        bestGuess: false,
+        doc,
+      }),
+      "en",
+    );
+    expect(keys(answered?.lines)).toContain("answer.docSection");
+    expect(keys(answered?.lines)).not.toContain("answer.sourceGuess");
+    const unsure = describeOutcome(
+      outcome({
+        kind: "not_sure",
+        reason: "disagree",
+        explanation: "Open the Data menu.",
+        bestGuess: false,
+        doc,
+      }),
+      "en",
+    );
+    expect(unsure?.lines[1]).toEqual({
+      text: "Open the Data menu.",
+      lang: "en",
+    });
+    expect(keys(unsure?.lines)).toContain("answer.docSection");
   });
 });
 

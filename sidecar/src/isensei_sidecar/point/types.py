@@ -229,6 +229,9 @@ class PointRequest:
     # A recorded lesson's small picture of the control being looked for. Set only when
     # a lesson step asks the models to find its control; never read from JSON.
     reference: Bitmap | None = None
+    # Text the models read before the question: a passage from the team's how-to pages.
+    # Set only when docs answer; never read from JSON.
+    context: str = ""
 
     @classmethod
     def from_json(cls, obj: Any) -> PointRequest:
@@ -299,7 +302,7 @@ class Pick:
 
 @dataclass(frozen=True)
 class Round:
-    kind: Literal["lesson", "full", "zoom", "runoff", "ground", "verify"]
+    kind: Literal["lesson", "docs_search", "docs", "full", "zoom", "runoff", "ground", "verify"]
     picks: tuple[Pick, ...]
     candidate_ids: tuple[int, ...] = ()
     point: tuple[int, int] | None = None  # grounder only, screen pixels
@@ -350,6 +353,18 @@ class LessonStep:
 
 
 @dataclass(frozen=True)
+class DocRef:
+    """Which of the team's how-to pages an answer came from."""
+
+    title: str  # the page's title
+    section: str  # the heading of the passage, or ""
+    file: str  # path inside its docs folder
+
+    def to_json(self) -> dict[str, Any]:
+        return {"title": self.title, "section": self.section, "file": self.file}
+
+
+@dataclass(frozen=True)
 class Decision:
     action: Action
     language: Language
@@ -361,8 +376,9 @@ class Decision:
     less_sure: bool = False  # raw-vision fallback was used
     best_guess: bool = True  # model knowledge only (no lesson or docs behind it)
     rounds: tuple[Round, ...] = ()
-    source: Literal["model", "lesson"] = "model"
+    source: Literal["model", "lesson", "docs"] = "model"
     lesson: LessonStep | None = None
+    doc: DocRef | None = None
 
     def to_json(self) -> dict[str, Any]:
         picks = [p for r in self.rounds for p in r.picks]
@@ -378,6 +394,7 @@ class Decision:
             "best_guess": self.best_guess,
             "source": self.source,
             "lesson": self.lesson.to_json() if self.lesson else None,
+            "doc": self.doc.to_json() if self.doc else None,
             "rounds": [r.to_json() for r in self.rounds],
             # Roles in one round run at once, so a round takes as long as its slowest role.
             "latency_ms": sum(max((p.latency_ms for p in r.picks), default=0) for r in self.rounds),

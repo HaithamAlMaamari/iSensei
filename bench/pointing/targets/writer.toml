@@ -31,6 +31,12 @@ types = ["MenuItem", "Text"]
 en = ["Table"]
 ar = ["جدول"]
 
+[targets.menu_tools]
+where = "Menu bar"
+types = ["MenuItem", "Text"]
+en = ["Tools"]
+ar = ["أدوات"]
+
 [targets.w_bold]
 where = "Formatting toolbar"
 types = ["Button", "SplitButton", "CheckBox", "RadioButton"]

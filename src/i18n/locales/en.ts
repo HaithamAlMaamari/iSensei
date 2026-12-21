@@ -30,6 +30,8 @@ export const en = {
     lessonStep:
       "Step {{n, n}} of {{total, n}} in the lesson “{{title}}” (preview)",
     sourceDocs: "From your company's docs",
+    docPage: "From your company's docs: “{{title}}”",
+    docSection: "From your company's docs: “{{title}}”, section “{{section}}”",
     sourceGuess: "Best guess, not from a lesson or docs",
     notSure: "I'm not sure which control that is, so I won't point.",
     cantSee: "I can't see this window. It may be running as administrator.",
@@ -263,6 +265,17 @@ export const en = {
     already: "A recording is already running.",
     needTitle: "Give the lesson a title first.",
     failed: "Recording couldn't start or save. Try again.",
+  },
+  docs: {
+    title: "Company docs",
+    intro:
+      "Put your team's how-to pages here (Markdown, text or HTML). iSensei searches them on this computer and sends only the few passages that fit a question to your models.",
+    none: "No pages yet.",
+    passages_one: "{{count, n}} part",
+    passages_other: "{{count, n}} parts",
+    broken_one: "{{count, n}} page couldn't be read.",
+    broken_other: "{{count, n}} pages couldn't be read.",
+    folder: "Docs folder: {{folder}}",
   },
 };
 

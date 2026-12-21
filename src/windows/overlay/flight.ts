@@ -56,6 +56,14 @@ export interface PointNote {
   disabled: boolean;
   /** The recorded lesson the answer came from, and which step (1-based). */
   lesson?: LessonStep | null;
+  /** The team's how-to page the answer came from. */
+  doc?: DocPage | null;
+}
+
+/** Mirrors Rust `ask::flow::DocView`. */
+export interface DocPage {
+  title: string;
+  section: string;
 }
 
 /** Mirrors Rust `ask::flow::LessonView`. */

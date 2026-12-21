@@ -32,6 +32,7 @@ import {
   shouldOpenSetup,
 } from "./setup";
 import { SetupWizard, tryAndSaveKey } from "./wizard";
+import { DocsSection } from "./docs";
 import { LessonsSection } from "./lessons";
 import "./main.css";
 
@@ -222,6 +223,7 @@ function MainWindow() {
             onSaved={setModels}
           />
           <LessonsSection />
+          <DocsSection />
         </>
       )}
 
