@@ -7,6 +7,10 @@ points at the control that passage says to use. It still never clicks or types.
 Answer order: a recorded lesson, then the company's docs, then the models' own
 knowledge, labelled as a best guess.
 
+**Status: preview.** In the 0.1.3 test, docs answers were right on most questions with a
+page and wrong once, so they are labelled preview in the app and we don't claim the 90%
+bar for them yet. Figures and limits: [How well it works](#how-well-it-works).
+
 ## Where the pages live
 
 Put pages in `docs/` in the iSensei data folder (`%APPDATA%\iSensei\docs` on Windows).
@@ -127,21 +131,22 @@ runs again against the current files, with no models.
 
 Measured with `isensei-bench docs --live` (98 questions in English and Arabic on
 Calc, Writer, Paint, Calculator and Settings; picker Opus 5.5, checker Gemini 3.6
-Flash). The full set was run at commit 642f0f8 (21 Dec 2026, about $3). The fix that
-followed (a page whose control isn't on screen is no longer used, see step 5) changes
-only questions that end that way, so those 5 were asked again at 877179a ($0.17).
-Together:
+Flash), all asked on the 0.1.3 release code (commit 6471797, 21 Dec 2026, about $3):
 
 | Language | Right, questions with a page | Wrong, all questions |
 | -------- | ---------------------------: | -------------------: |
-| English  |               36 of 39 (92%) |              0 of 61 |
-| Arabic   |               24 of 26 (92%) |              0 of 37 |
+| English  |             35 of 39 (89.7%) |              0 of 61 |
+| Arabic   |             24 of 26 (92.3%) |              1 of 37 |
 
-Every question with no page, a look-alike page, an untagged page for another app,
-another app's page, an outdated page or a page with planted instructions ended without
-a wrong answer. Most misses are the two models not agreeing, which ends with no point
-by design. These figures combine a full run with a partial re-ask, not one run of the
-final code: the full 98 questions are run again at each release.
+All 33 questions that should get no docs answer (no page, a look-alike page, an
+untagged page for another app, another app's page, an outdated page or a page with
+planted instructions) got none. The wrong answer: asked in Arabic for the picture's
+size in pixels in Paint, iSensei pointed at the size shown in Paint's status bar, which
+the test doesn't accept. Most misses are the two models not agreeing, which ends with no
+point by design. English is just under 90%, so docs answers stay a preview.
+
+An earlier run before the last fixes (a full run at 642f0f8 plus 5 questions asked
+again at 877179a) gave English 36 of 39 and Arabic 24 of 26, with 0 wrong.
 
 Not measured: every bench screen shows the right control, so the cost of not using a
 page whose next control is only hidden (on another tab, or in a dialog not open yet)

@@ -30,8 +30,9 @@ export const en = {
     lessonStep:
       "Step {{n, n}} of {{total, n}} in the lesson “{{title}}” (preview)",
     sourceDocs: "From your company's docs",
-    docPage: "From your company's docs: “{{title}}”",
-    docSection: "From your company's docs: “{{title}}”, section “{{section}}”",
+    docPage: "From your company's docs: “{{title}}” (preview)",
+    docSection:
+      "From your company's docs: “{{title}}”, section “{{section}}” (preview)",
     sourceGuess: "Best guess, not from a lesson or docs",
     notSure: "I'm not sure which control that is, so I won't point.",
     cantSee: "I can't see this window. It may be running as administrator.",
@@ -335,6 +336,9 @@ export const en = {
   },
   docs: {
     title: "Company docs",
+    preview: "Preview",
+    previewNote:
+      "Company docs are a preview. iSensei answers from a page only when both models agree on the passage and on the control. In our tests it was usually right and rarely wrong, but not yet often enough to drop the preview label. Keep each page up to date, with one task per section.",
     intro:
       "Put your team's how-to pages here (Markdown, text or HTML). iSensei searches them on this computer and sends only the few passages that fit a question to your models.",
     none: "No pages yet.",
