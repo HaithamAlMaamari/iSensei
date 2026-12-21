@@ -9,12 +9,14 @@ import { cleanKey } from "./setup";
 import {
   ENGINES,
   SAMPLE_KEY,
+  AZURE_SUGGESTIONS,
   activeEngine,
+  arabicUnheard,
   cleanEdits,
   editsFrom,
   engineName,
-  hasSystemVoice,
   isDirty,
+  regionProblem,
   systemVoicesFor,
   voiceErrorKey,
   type CloudEngine,
@@ -66,7 +68,17 @@ export function VoiceSection({
     setEdits(e);
   };
 
+  // Azure is chosen, or will be picked automatically once its key is saved.
+  const azureRegionProblem =
+    edits.enabled && (edits.engine === "azure" || active === "azure")
+      ? regionProblem(edits.azure.region)
+      : null;
+
   const save = async () => {
+    if (azureRegionProblem && edits.engine === "azure") {
+      setNote({ key: azureRegionProblem, tone: "error" });
+      return;
+    }
     try {
       const v = await invoke<VoiceInfo>("voice_save", {
         changes: cleanEdits(edits),
@@ -79,6 +91,10 @@ export function VoiceSection({
   };
 
   const test = async (lang: VoiceLang) => {
+    if (azureRegionProblem) {
+      setNote({ key: azureRegionProblem, tone: "error" });
+      return;
+    }
     setBusy(true);
     setNote({ key: "voice.speaking", tone: "ok" });
     try {
@@ -145,7 +161,7 @@ export function VoiceSection({
                   provider: isolate(engineName(active)),
                 })}
           </p>
-          {windows && !hasSystemVoice(voice, "ar") && (
+          {windows && arabicUnheard(voice, edits) && (
             <div className="note" data-tone="warn">
               <p>{t("voice.noArabicVoice")}</p>
               {canOpenLanguageSettings && (
@@ -310,7 +326,7 @@ function AzureCard({
           <input
             dir="ltr"
             spellCheck={false}
-            placeholder="uaenorth"
+            placeholder={t("voice.regionHint")}
             value={edits.azure.region}
             onChange={(e) =>
               onChange({
@@ -328,6 +344,7 @@ function AzureCard({
               <input
                 dir="ltr"
                 spellCheck={false}
+                list={`azure-voices-${l}`}
                 value={edits.azure[field]}
                 onChange={(e) =>
                   onChange({
@@ -336,6 +353,11 @@ function AzureCard({
                   })
                 }
               />
+              <datalist id={`azure-voices-${l}`}>
+                {AZURE_SUGGESTIONS[l].map((name) => (
+                  <option key={name} value={name} />
+                ))}
+              </datalist>
             </label>
           );
         })}
@@ -453,6 +475,12 @@ function CloudKey({
     const key = cleanKey(value);
     if (/\s/.test(key) || key.length < 16) {
       setNote({ key: "wizard.keyShort", tone: "error" });
+      return;
+    }
+    const region =
+      engine === "azure" ? regionProblem(edits.azure.region) : null;
+    if (region) {
+      setNote({ key: region, tone: "error" });
       return;
     }
     setBusy(true);

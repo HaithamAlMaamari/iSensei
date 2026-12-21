@@ -80,6 +80,12 @@ def test_defaults_without_a_file(tmp_path: Path) -> None:
     assert config.builtin_voices == {"en": "", "ar": ""}
 
 
+def test_region_as_azure_shows_it() -> None:
+    for written in ("UAE North", "uae-north", " uaenorth "):
+        config = parse_voice_config({"azure": {"region": written}}, "test")
+        assert config.azure_region == "uaenorth"
+
+
 def test_file_round_trips() -> None:
     config = parse_voice_config(
         {

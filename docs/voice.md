@@ -30,8 +30,15 @@ names, never keys. `ISENSEI_VOICE_CONFIG` points at another file.
 ## Set up Azure
 
 1. In the [Azure portal](https://portal.azure.com/#create/Microsoft.CognitiveServicesSpeechServices), create a **Speech** resource. The free (F0) tier is enough to try it.
-2. Open the resource's **Keys and Endpoint** page and copy **Key 1** and the **Location/Region** (for example `uaenorth`).
+2. Open the resource's **Keys and Endpoint** page and copy **Key 1** and the **Location/Region** (for example `uaenorth`). "UAE North" works too; iSensei turns it into `uaenorth`.
 3. In iSensei's main window, under **Voice**, enter the region, paste the key and press **Save and test**. The key is tried with a short sentence first and saved only if Azure accepts it.
+
+## Choosing a voice
+
+The voice boxes suggest Azure voices to try (Ava, Andrew, Emma and Brian in
+English; Fatima, Hamdan, Zariyah, Hamed, Aysha and others in Arabic), and any
+other Azure voice name can be typed. Press **Test English** or **Test Arabic**
+to hear one before saving.
 
 ## How it works
 

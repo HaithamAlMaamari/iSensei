@@ -118,7 +118,10 @@ def parse_voice_config(data: dict[str, Any], source: str) -> VoiceConfig:
 
     azure = _check_fields(source, "azure", data.get("azure", {}), {"region"} | voice_fields)
     region = azure.get("region", "")
-    if not isinstance(region, str) or (region and not _REGION.fullmatch(region.strip().lower())):
+    if isinstance(region, str):
+        # "UAE North" and "uae-north" mean "uaenorth".
+        region = re.sub(r"[\s-]+", "", region).lower()
+    if not isinstance(region, str) or (region and not _REGION.fullmatch(region)):
         raise _fail(source, "azure.region must be a region name such as 'uaenorth'")
     azure_voices = _voices(source, "azure", azure, DEFAULT_AZURE_VOICES, allow_empty=False)
 
@@ -138,7 +141,7 @@ def parse_voice_config(data: dict[str, Any], source: str) -> VoiceConfig:
     return VoiceConfig(
         enabled=enabled,
         engine=engine,
-        azure_region=region.strip().lower(),
+        azure_region=region,
         azure_voices=azure_voices,
         elevenlabs_model=model,
         elevenlabs_voices=eleven_voices,

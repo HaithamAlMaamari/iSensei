@@ -3,6 +3,8 @@ import { i18n, initI18n } from "../../i18n";
 import {
   ALL_KEYS,
   activeEngine,
+  cleanRegion,
+  regionProblem,
   arabicUnheard,
   cleanEdits,
   editsFrom,
@@ -118,6 +120,26 @@ describe("voice settings", () => {
       elevenlabs: { ...englishOnly.elevenlabs, voices: { en: "x", ar: "" } },
     };
     expect(arabicUnheard(eleven)).toBe(true);
+  });
+
+  it("accepts the region as Azure shows it, and says when it's missing", () => {
+    expect(cleanRegion(" UAE North ")).toBe("uaenorth");
+    expect(cleanRegion("uae-north")).toBe("uaenorth");
+    expect(regionProblem("UAE North")).toBe(null);
+    expect(regionProblem("  ")).toBe("voice.regionMissing");
+    expect(regionProblem("https://x")).toBe("voice.regionInvalid");
+  });
+
+  it("doesn't warn about Arabic once Azure will read it", () => {
+    const v = info({
+      stored: { azure: true, elevenlabs: false },
+      system: { platform: "windows", voices: [] },
+    });
+    const e = editsFrom(v);
+    expect(arabicUnheard(v, e)).toBe(true); // no region yet
+    expect(
+      arabicUnheard(v, { ...e, azure: { ...e.azure, region: "UAE North" } }),
+    ).toBe(false);
   });
 
   it("voice errors have their own wording, others reuse the key wording", () => {

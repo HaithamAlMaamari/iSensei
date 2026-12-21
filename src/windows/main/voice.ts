@@ -55,13 +55,59 @@ export function editsFrom(v: VoiceInfo): VoiceEdits {
   };
 }
 
+/**
+ * Azure's region name as the service wants it: "UAE North" or "uae-north"
+ * becomes "uaenorth".
+ */
+export function cleanRegion(region: string): string {
+  return region.toLowerCase().replace(/[\s-]+/g, "");
+}
+
+/**
+ * Why Azure can't be used with this region, as a string key, or null when it
+ * looks right. Checked before a test or a key is sent.
+ */
+export function regionProblem(region: string): string | null {
+  const r = cleanRegion(region);
+  if (!r) return "voice.regionMissing";
+  if (!/^[a-z][a-z0-9]{1,30}$/.test(r)) return "voice.regionInvalid";
+  return null;
+}
+
+/**
+ * Azure voices worth trying, offered as suggestions beside the voice boxes.
+ * Any other Azure voice name can still be typed.
+ */
+export const AZURE_SUGGESTIONS: Record<VoiceLang, string[]> = {
+  en: [
+    "en-US-AvaNeural",
+    "en-US-AndrewNeural",
+    "en-US-EmmaNeural",
+    "en-US-BrianNeural",
+    "en-US-AvaMultilingualNeural",
+    "en-US-AndrewMultilingualNeural",
+    "en-GB-SoniaNeural",
+    "en-GB-RyanNeural",
+  ],
+  ar: [
+    "ar-AE-FatimaNeural",
+    "ar-AE-HamdanNeural",
+    "ar-SA-ZariyahNeural",
+    "ar-SA-HamedNeural",
+    "ar-OM-AyshaNeural",
+    "ar-OM-AbdullahNeural",
+    "ar-EG-SalmaNeural",
+    "ar-EG-ShakirNeural",
+  ],
+};
+
 /** Trim the free-text fields; the region is a lowercase name such as "uaenorth". */
 export function cleanEdits(e: VoiceEdits): VoiceEdits {
   const trim = <T extends Record<string, string>>(o: T): T =>
     Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v.trim()])) as T;
   return {
     ...e,
-    azure: { ...trim(e.azure), region: e.azure.region.trim().toLowerCase() },
+    azure: { ...trim(e.azure), region: cleanRegion(e.azure.region) },
     elevenlabs: trim(e.elevenlabs),
     builtin: trim(e.builtin),
   };
@@ -83,7 +129,7 @@ export function activeEngine(
 ): "builtin" | CloudEngine {
   if (v.local_only) return "builtin";
   if (e.engine !== "auto") return e.engine;
-  if (v.stored.azure && e.azure.region.trim()) return "azure";
+  if (v.stored.azure && cleanRegion(e.azure.region)) return "azure";
   if (v.stored.elevenlabs) return "elevenlabs";
   return "builtin";
 }
@@ -104,13 +150,18 @@ export function systemVoicesFor(v: VoiceInfo, lang: VoiceLang): SystemVoice[] {
  * Arabic answers would go unheard with the saved settings: voice on, the
  * computer's own voice speaks, and Windows has no Arabic voice.
  */
-export function arabicUnheard(v: VoiceInfo): boolean {
-  const engine = activeEngine(v, editsFrom(v));
+export function arabicUnheard(
+  v: VoiceInfo,
+  e: VoiceEdits = editsFrom(v),
+): boolean {
+  const engine = activeEngine(v, e);
   // ElevenLabs has no Arabic voice until the user pastes one.
   const arabic =
-    engine === "elevenlabs" && !v.elevenlabs.voices.ar ? "builtin" : engine;
+    engine === "elevenlabs" && !e.elevenlabs.voice_ar.trim()
+      ? "builtin"
+      : engine;
   return (
-    v.enabled &&
+    e.enabled &&
     v.system.platform === "windows" &&
     arabic === "builtin" &&
     !hasSystemVoice(v, "ar")
@@ -145,4 +196,9 @@ export function voiceErrorKey(code: string | undefined): string {
 export const SAMPLE_KEY = "voice.sample";
 
 /** Every string key this file can produce, for the test that checks they exist. */
-export const ALL_KEYS: string[] = [...Object.values(VOICE_ERRORS), SAMPLE_KEY];
+export const ALL_KEYS: string[] = [
+  ...Object.values(VOICE_ERRORS),
+  SAMPLE_KEY,
+  "voice.regionMissing",
+  "voice.regionInvalid",
+];

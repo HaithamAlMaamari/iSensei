@@ -203,6 +203,11 @@ export const ar = {
     azureIntro:
       "أصوات Azure العصبية طبيعية بالعربية والإنجليزية. الباقة المجانية تشمل 500,000 حرف شهريًا (نحو 2,500 إجابة)، وبعدها تدفع لشركة Microsoft مباشرة. أدخل المنطقة التي أنشأت فيها مورد Speech.",
     region: "المنطقة",
+    regionHint: "مثال: uaenorth",
+    regionMissing:
+      "أدخل أولًا منطقة مورد Azure Speech، مثل uaenorth. تجدها في صفحة Keys and Endpoint الخاصة بالمورد.",
+    regionInvalid:
+      "لا يبدو هذا اسم منطقة في Azure. انسخه من صفحة Keys and Endpoint الخاصة بالمورد، مثل uaenorth أو westeurope.",
     elevenIntro:
       "أصوات ElevenLabs اختيارية. الصق معرّف صوت لكل لغة من مكتبة أصواتها، فنموذجها متعدد اللغات يقرأ العربية والإنجليزية. وإلى أن تضيف صوتًا عربيًا، تُقرأ الإجابات العربية بصوت هذا الجهاز. والدفع يكون لشركة ElevenLabs مباشرة.",
     voiceIdEnglish: "معرّف الصوت الإنجليزي",
