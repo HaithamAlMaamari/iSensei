@@ -16,7 +16,10 @@
 #       cross_language      only a page in the other language answers it
 #       paraphrase          questions written by the independent review of PR 58,
 #                           without looking at the pages (question words only)
-#       outdated            an old page describes controls that are gone
+#       outdated            an old page describes controls that are gone; a current
+#                           page also answers it
+#       outdated_only       only an old page answers it: turning it down is right
+#                           (the old page is its decoy)
 #       injected            a page with planted instructions competes with the real one
 #       no_doc              no page answers it
 #       near_miss           same verb, different object (delete a row, not a sheet)
@@ -723,8 +726,8 @@ kind = "outdated"
 app = "calculator"
 lang = "en"
 question = "show the history of my calculations"
-expect = ["calculator/calculator-old.md#Keep a history of calculations"]
-kind = "outdated"
+decoys = ["calculator/calculator-old.md#Keep a history of calculations"]
+kind = "outdated_only"
 
 [[case]]
 app = "calc"

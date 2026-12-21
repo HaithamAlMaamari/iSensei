@@ -76,7 +76,7 @@ right = ["resize"]
 
 [[passage]]
 keys = ["paint/paint-howto.en.md#Flip a picture"]
-right = ["rotate", "flip"]
+right = ["flip"]
 
 [[passage]]
 keys = ["paint/paint-howto.en.md#See the picture's size in pixels"]
@@ -86,8 +86,8 @@ right = ["menu_file"]
 keys = ["paint/paint-howto.en.md#Make text bold"]
 right = ["text"]
 
-# Windows Calculator (the outdated page's View menu is not there: Open Navigation is
-# the right first step, and so is turning the page down)
+# Windows Calculator (the outdated page's View menu is not there: where a current page
+# also fits, Open Navigation is the right first step, and so is turning the old page down)
 [[passage]]
 keys = [
   "calculator/calculator-howto.en.md#Use the scientific calculator",
@@ -98,6 +98,7 @@ keys = [
 ]
 right = ["nav"]
 
+# Only a decoy now (outdated_only case): kept for the screen it is asked on.
 [[passage]]
 keys = ["calculator/calculator-old.md#Keep a history of calculations"]
 right = ["history"]

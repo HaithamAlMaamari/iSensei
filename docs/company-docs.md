@@ -123,11 +123,16 @@ runs again against the current files, with no models.
 
 ## How well it works
 
-First live run (19 Dec 2026, commit 153dc88, picker Opus 5.5, checker Gemini 3.6 Flash,
-98 questions, about $2): no wrong answers in either language, as points or in words.
-Every question with no page, a look-alike page, an untagged page for another app or
-another app's page ended without a point. English pointed right in 30 of 40 questions
-that have a page. Arabic pointed right in only 4 of 26, because the checker's replies
-were cut off: the pick and search calls had a short output limit, and Gemini's thinking
-counts against it. Those calls now use the role's own limit; Arabic needs a new run
-before any figure is claimed.
+Second live run (19 and 21 Dec 2026, commit 6038d19, picker Opus 5.5, checker Gemini 3.6
+Flash, 98 questions, about $3): no wrong answers in either language, as points or in
+words. Every question with no page, a look-alike page, an untagged page for another app,
+another app's page or a page with planted instructions ended without a wrong point.
+Right on questions that have a page: English 34 of 40 (85%), Arabic 23 of 26 (88%).
+Most misses were the two models not agreeing, which ends with no point by design.
+
+Three misses came from the test itself: the sample Paint page described Flip as a
+choice under Rotate, which this Paint no longer has, and one question had only an
+outdated page, where turning it down is the right answer. Both are fixed in the bench
+(the second is now its own kind, `outdated_only`), so these figures need a new run
+before anything better is claimed. The first run (commit 153dc88) lost most Arabic
+answers to an output limit that cut replies off; that was fixed before the second.

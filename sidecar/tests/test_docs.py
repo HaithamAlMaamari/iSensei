@@ -375,3 +375,19 @@ def test_docs_calls_use_the_roles_output_limit(docs: Docs) -> None:
     assert search_request("q", "Calc").max_tokens is None
     hits = docs.library.index().search("sort list", 4, None)
     assert doc_request("q", hits, "Calc", "ar")[0].max_tokens is None
+
+
+def test_trace_says_why_there_is_no_docs_answer(docs: Docs) -> None:
+    def why(replies: dict[str, list[str]]) -> str:
+        brain = ReplayBrain(replies)
+        obj = {"question": "How do I sort my list from A to Z?", "snapshot": snap()}
+        d, reason = asyncio.run(docs.trace(brain, PointRequest.from_json(obj)))
+        assert d is None
+        return reason
+
+    assert why({"picker": [doc_reply("p1")], "checker": [doc_reply("p2")]}) == "disagree"
+    assert why({"picker": [doc_reply("p1")], "checker": [doc_reply(None)]}) == "disagree"
+    assert why({"picker": [doc_reply(None)], "checker": [doc_reply(None)]}) == "no_passage"
+    low = {"picker": [doc_reply("p1")], "checker": [doc_reply("p1", "", "low")]}
+    assert why(low) == "low_confidence"
+    assert why({"picker": [doc_reply("p1")]}) == "no_checker"

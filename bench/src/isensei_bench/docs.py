@@ -46,7 +46,9 @@ DOCS_DIR = DATA_DIR / "docs"
 PAGES_DIR = DOCS_DIR / "pages"
 SHARED = "shared"  # pages that name no app
 FIND = ("same_language", "cross_language", "paraphrase", "outdated", "injected")
-REFUSE = ("no_doc", "near_miss", "untagged_other_app", "wrong_app")
+# outdated_only: the only page for the task describes an older version of the app, so
+# turning it down is right; a point or a step in words from it is wrong.
+REFUSE = ("no_doc", "near_miss", "untagged_other_app", "wrong_app", "outdated_only")
 KINDS = FIND + REFUSE
 
 # What the core sends for each bench app: process, module (only for a process that runs
@@ -115,7 +117,9 @@ def load_cases(path: Path | None = None) -> list[DocCase]:
             raise DataError(f"case {i}: only {', '.join(FIND)} cases expect a passage")
         if case.kind == "wrong_app" and not case.never:
             raise DataError(f"case {i}: a wrong_app case lists the passages it must never send")
-        if case.kind in ("near_miss", "untagged_other_app", "injected") and not case.decoys:
+        if case.kind in ("near_miss", "untagged_other_app", "injected", "outdated_only") and (
+            not case.decoys
+        ):
             raise DataError(f"case {i}: a {case.kind} case lists its decoys")
         out.append(case)
     return out
@@ -537,7 +541,7 @@ async def live_case(
     screen = screen_for(ts, points, case)
     before = meter.spent
     try:
-        d = await docs.answer(meter, live_request(ts, screen, case))
+        d, no_answer = await docs.trace(meter, live_request(ts, screen, case))
     except Exception as exc:  # noqa: BLE001 - one broken case must not lose the run
         return LiveOutcome(
             case,
@@ -549,6 +553,8 @@ async def live_case(
             tuple(meter.take()),
         )
     verdict, why = score_live(ts, points, case, screen, d)
+    if d is None and no_answer:
+        why = f"no docs answer: {no_answer}"
     return LiveOutcome(
         case,
         screen.key,

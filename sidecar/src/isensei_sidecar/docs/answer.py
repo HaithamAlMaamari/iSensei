@@ -270,19 +270,25 @@ class Docs:
         return [h for h in hits if h.coverage >= MIN_COVERAGE], rounds
 
     async def answer(self, brain: Asker, req: PointRequest) -> Decision | None:
+        return (await self.trace(brain, req))[0]
+
+    async def trace(self, brain: Asker, req: PointRequest) -> tuple[Decision | None, str]:
+        """``answer`` plus why there is no docs answer when there is none (for the
+        bench and logs): not_readable, no_picker, no_checker, nothing_found,
+        picker_bad_reply, checker_failed, no_passage, disagree, low_confidence."""
         snap = req.snapshot
         if snap.status not in READABLE:
-            return None
+            return None, "not_readable"
         roles = brain.config.roles
         picker = req.settings.picker
         if picker not in roles:
-            return None
+            return None, "no_picker"
         checker = req.settings.checker if req.settings.checker in roles else None
         if checker is None:
-            return None  # one model is never enough; the normal path says so
+            return None, "no_checker"  # one model is never enough; the normal path says so
         hits, rounds = await self.find(brain, req, picker)
         if not hits:
-            return None
+            return None, "nothing_found"
         language = req.language or detect_language(req.question)
 
         request, ids = doc_request(req.question, hits, snap.app, language)
@@ -300,21 +306,25 @@ class Docs:
 
         p, c = picks[picker], picks[checker]
         if p.error == "bad_reply":
-            return None
+            return None, "picker_bad_reply"
         if not p.ok:
-            return Decision("error", language, f"picker_{p.error}", rounds=rounds)
+            return Decision("error", language, f"picker_{p.error}", rounds=rounds), ""
         if not c.ok:
             if p.passage is None:
-                return None  # no passage either way; the normal path reports the checker
-            return Decision("not_sure", language, "checker_failed", rounds=rounds)
+                return None, "checker_failed"  # the normal path reports the checker
+            return Decision("not_sure", language, "checker_failed", rounds=rounds), ""
         if p.passage is None or p.passage != c.passage or "low" in (p.confidence, c.confidence):
             log.info("docs: no agreed passage (picker=%s checker=%s)", p.passage, c.passage)
-            return None
+            if p.passage is None and c.passage is None:
+                return None, "no_passage"
+            if p.passage != c.passage:
+                return None, "disagree"
+            return None, "low_confidence"
         passage = ids[p.passage]
         words = next(
             (x.answer for x in (p, c) if x.answer and matches_language(x.answer, language)), ""
         )
-        return await self._point(brain, req, passage, language, rounds, words)
+        return await self._point(brain, req, passage, language, rounds, words), ""
 
     async def _point(
         self,

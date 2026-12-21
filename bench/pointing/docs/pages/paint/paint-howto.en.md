@@ -14,7 +14,7 @@ app: mspaint
 
 ## Flip a picture
 
-1. On the Home tab, in the Image group, click Rotate.
+1. On the Home tab, in the Image group, click Flip.
 2. Choose Flip horizontal or Flip vertical.
 
 ## See the picture's size in pixels
