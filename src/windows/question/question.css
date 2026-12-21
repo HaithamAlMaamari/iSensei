@@ -23,6 +23,7 @@ body {
 
 /* The question field, with the mark at its start. */
 .field {
+  flex: none;
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -57,6 +58,7 @@ body {
 }
 
 .row {
+  flex: none;
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
@@ -113,8 +115,10 @@ body {
 }
 
 /* WP5: working line and the answer when the pointer does not fly. */
+/* Takes the room left in the box, so its button stays in view. */
 .answer {
-  max-block-size: 5.5rem;
+  flex: 0 1 auto;
+  min-block-size: 0;
   overflow-y: auto;
   font-size: 15px;
   color: var(--on-ink);
