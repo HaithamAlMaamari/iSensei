@@ -57,6 +57,18 @@ section {
   font-size: 0.92rem;
 }
 
+.tag {
+  display: inline-block;
+  margin-inline-start: 0.4rem;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: #fff4d6;
+  color: #7a5200;
+  font-size: 0.75rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
 .card {
   background: #fff;
   border: 1px solid #dde1ec;

@@ -11,8 +11,21 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 - **Voice** settings in the main window: turn reading aloud on or off, choose the voice for each language, add or test a cloud key, and test English and Arabic. Setup mentions the voice and that a key is optional.
 - Local models only also keeps answers away from cloud voices.
 - If an answer can't be read aloud (for example Arabic with no Arabic voice on the computer and no cloud key), iSensei says so once, with how to fix it.
+- Recorded lessons (preview): record a task once in the main window, and iSensei answers matching questions from that lesson first, pointing at the step the person is on. Lessons are plain TOML files with small pictures and no screen coordinates; typed text is never recorded. Both models must agree on the lesson and on the step's control before it points. The Lessons section and answers from a lesson are marked preview. Lesson test (275 cases, 5 apps): 0 wrong points; pointed when it should 89.8% in English and 85.1% in Arabic. A lesson recorded with the app in one language often says "not sure" on the other. Details: [docs/lessons.md](docs/lessons.md).
+- Lesson test bench (`isensei-bench lessons`): 26 lessons and 305 cases, a free check with no models, and a paid live run that saves every case (what each model picked, the decision and its reason) so runs can be scored and reported together again for free.
 
-## [0.1.2] - 2026-12-16
+### Changed
+
+- Releases stay unsigned for now: the SignPath Foundation application was not accepted. The code signing policy and README say so, and show how to check a download's SHA-256 checksum.
+
+### Fixed
+
+- After an answer that didn't point (for example "not sure"), the question stays in the box but is selected, so the next question typed replaces it instead of being added to the end.
+- A long explanation for a control near the bottom of the screen now stays on screen. The bubble is placed by its real height and moved up when needed.
+- Esc closes the question box even after one of its buttons (such as the language switch) was clicked.
+- Picking a recorded lesson no longer uses its own short output limit. The models think within that limit, so a reply could be cut off mid-answer and the lesson treated as not agreed or "not sure". The role's own limit now applies.
+
+## [0.1.2] - 2026-12-17
 
 Easier to set up, measured on more apps, and cheaper per question. Version 0.1.1 was never released; its changes are in this release.
 
@@ -41,11 +54,13 @@ Easier to set up, measured on more apps, and cheaper per question. Version 0.1.1
 - iSensei no longer points when only one model checked the answer (the Checker failed, has no key or is out of credit). It says it isn't sure and offers setup instead.
 - iSensei no longer points at a text box that the app reports on top of another one (seen in LibreOffice's Arabic Page dialog), where the pointer could land on the wrong box.
 - A wrong Google Gemini key now says the key wasn't accepted, instead of asking to check the model name.
-- The pointer hides as soon as the window it points into is minimised or closed.
+- The pointer hides as soon as the window it points into is minimised or closed, or another app comes in front of it.
+- Typing right after iSensei starts no longer goes into the hidden question box.
 - Opening iSensei while it is already running brings its window back, instead of starting a second copy.
+- Closing the question box (for example with Alt+F4) now only hides it, so Ctrl+Shift+Space still opens it. Before, the shortcut stopped working until iSensei was restarted.
 - The "API keys are saved" note now needs both the Picker's and the Checker's keys.
 
-## [0.1.0] - 2026-12-12
+## [0.1.0] - 2026-12-11
 
 First release, for Windows 10 and 11.
 
@@ -59,5 +74,6 @@ First release, for Windows 10 and 11.
 - Per-user installer (no administrator rights), in English and Arabic.
 - Accuracy on the LibreOffice Calc test set (213 questions per language): English 96.7% right and 0% wrong, Arabic 93.9% right and 0.5% wrong.
 
+[Unreleased]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.2...HEAD
 [0.1.2]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.0...v0.1.2
 [0.1.0]: https://github.com/HaithamAlMaamari/iSensei/releases/tag/v0.1.0

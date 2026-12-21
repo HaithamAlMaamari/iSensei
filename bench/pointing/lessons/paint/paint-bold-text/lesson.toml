@@ -1,0 +1,38 @@
+# iSensei lesson. Steps say what each control is, never where it was on screen.
+# Edit the wording freely; see docs/lessons.md for the format.
+format = 1
+id = "paint-bold-text"
+recorded = "2026-12-16"
+ui_language = "en"
+
+[app]
+name = "Paint"
+process = "mspaint.exe"
+
+[title]
+en = "Write bold text"
+ar = "كتابة نص عريض"
+
+[questions]
+en = ["make my text bold", "write in bold"]
+ar = ["كيف أخلي الكتابة عريضة", "خط عريض للنص"]
+
+[[steps]]
+action = "click"
+say.en = "Choose the Text tool."
+say.ar = "اختر أداة «النص»."
+[steps.target]
+name = "Text"
+control_type = "Button"
+containers = ["Tools"]
+shown_at_start = true
+
+[[steps]]
+action = "click"
+say.en = "Click Bold."
+say.ar = "اضغط «غامق»."
+[steps.target]
+name = "Bold"
+control_type = "Button"
+containers = ["Text toolbar"]
+shown_at_start = false

@@ -19,7 +19,9 @@ use windows::Globalization::Language;
 use windows::Graphics::Imaging::{BitmapPixelFormat, SoftwareBitmap};
 use windows::Media::Ocr::OcrEngine;
 use windows::Storage::Streams::DataWriter;
-use windows::Win32::Foundation::{CloseHandle, ERROR_ACCESS_DENIED, HANDLE, HWND, LPARAM, RECT};
+use windows::Win32::Foundation::{
+    CloseHandle, ERROR_ACCESS_DENIED, HANDLE, HWND, LPARAM, POINT, RECT,
+};
 use windows::Win32::Graphics::Dwm::{
     DWMWA_CLOAKED, DWMWA_EXTENDED_FRAME_BOUNDS, DwmGetWindowAttribute,
 };
@@ -43,14 +45,14 @@ use windows::Win32::UI::HiDpi::{
     DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, GetDpiForWindow, SetThreadDpiAwarenessContext,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
-    EnumChildWindows, GA_ROOT, GW_HWNDNEXT, GWL_EXSTYLE, GetAncestor, GetClassNameW,
+    EnumChildWindows, GA_ROOT, GW_HWNDNEXT, GW_OWNER, GWL_EXSTYLE, GetAncestor, GetClassNameW,
     GetForegroundWindow, GetWindow, GetWindowLongW, GetWindowRect, GetWindowTextW,
     GetWindowThreadProcessId, IsIconic, IsWindow, IsWindowVisible, WS_EX_LAYOUTRTL,
-    WS_EX_TOOLWINDOW,
+    WS_EX_TOOLWINDOW, WindowFromPoint,
 };
 use windows::core::{BOOL, BSTR, HSTRING, Interface, PWSTR};
 
-use super::{Captured, SeeError, Target, WalkLimits, WindowReader};
+use super::{Captured, PointedElement, SeeError, Target, WalkLimits, WindowReader};
 use crate::see::ocr::RawLine;
 use crate::see::types::{Image, OcrWord, Rect, UiNode, WindowInfo};
 
@@ -276,6 +278,22 @@ fn is_app_window(h: HWND, skip_process: u32) -> bool {
     process_id(h) != skip_process && !visible_frame(h).is_empty()
 }
 
+/// Title of the top window that owns `h` (a dialog's main window), or empty.
+fn owner_title(h: HWND) -> String {
+    let mut owner = None;
+    let mut at = h;
+    for _ in 0..4 {
+        match unsafe { GetWindow(at, GW_OWNER) } {
+            Ok(o) if !o.is_invalid() => {
+                owner = Some(o);
+                at = o;
+            }
+            _ => break,
+        }
+    }
+    owner.map(window_text).unwrap_or_default()
+}
+
 fn describe(h: HWND) -> WindowInfo {
     let frame_pid = process_id(h);
     let mut pid = frame_pid;
@@ -294,6 +312,7 @@ fn describe(h: HWND) -> WindowInfo {
         process_name: name,
         title: window_text(h),
         class_name: class_name(h),
+        owner_title: owner_title(h),
         rect: visible_frame(h),
         scale: if dpi > 0 { f64::from(dpi) / 96.0 } else { 1.0 },
         rtl_layout: ex & WS_EX_LAYOUTRTL.0 != 0,
@@ -625,6 +644,52 @@ fn walk(h: HWND, limits: &WalkLimits) -> Result<Vec<UiNode>, SeeError> {
     Ok(nodes)
 }
 
+/// How many groups above a pointed control are named in a lesson.
+const MAX_CONTAINERS: usize = 4;
+
+fn element_at(x: i32, y: i32) -> Result<Option<PointedElement>, SeeError> {
+    let pt = POINT { x, y };
+    let top = unsafe { WindowFromPoint(pt) };
+    if top.is_invalid() {
+        return Ok(None);
+    }
+    let mut root = unsafe { GetAncestor(top, GA_ROOT) };
+    if root.is_invalid() {
+        root = top;
+    }
+    let a = automation()?;
+    let cache = cache_request(&a)?;
+    let el = match unsafe { a.ElementFromPointBuildCache(pt, &cache) } {
+        Ok(el) => el,
+        Err(_) => return Ok(None),
+    };
+    let node = node_of(&el, 0, None);
+    let walker = unsafe { a.ControlViewWalker() }.map_err(|e| os("ControlViewWalker", e))?;
+    let mut containers = Vec::new();
+    let mut parent = unsafe { walker.GetParentElementBuildCache(&el, &cache) }.ok();
+    let mut hops = 0;
+    while let Some(p) = parent {
+        if containers.len() >= MAX_CONTAINERS || hops > 12 {
+            break;
+        }
+        let up = node_of(&p, 0, None);
+        if up.control_type == "Window" {
+            break;
+        }
+        if !up.name.trim().is_empty() {
+            containers.push(up.name);
+        }
+        parent = unsafe { walker.GetParentElementBuildCache(&p, &cache) }.ok();
+        hops += 1;
+    }
+    Ok(Some(PointedElement {
+        node,
+        containers,
+        window: root.0 as usize as u64,
+        process_id: process_id(root),
+    }))
+}
+
 // -------------------------------------------------------------------- OCR
 
 fn ocr_engine(language: &str) -> Result<OcrEngine, SeeError> {
@@ -771,6 +836,11 @@ impl WindowReader for Backend {
     fn ocr_max_dimension(&self) -> u32 {
         prepare_thread();
         OcrEngine::MaxImageDimension().unwrap_or(4096)
+    }
+
+    fn element_at(&self, x: i32, y: i32) -> Result<Option<PointedElement>, SeeError> {
+        prepare_thread();
+        element_at(x, y)
     }
 
     fn ocr(&self, image: &Image, language: &str) -> Result<Vec<RawLine>, SeeError> {

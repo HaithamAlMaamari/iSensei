@@ -87,6 +87,8 @@ pub struct PointNote {
     pub disabled: bool,
     /// This answer can't be read aloud: no voice for its language.
     pub voice_missing: bool,
+    /// The recorded lesson the answer came from, and which step.
+    pub lesson: Option<crate::ask::flow::LessonView>,
 }
 
 /// Called once at startup from [`crate::run`].

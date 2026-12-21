@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import ReactDOM from "react-dom/client";
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
@@ -17,7 +17,7 @@ import {
   currentLanguage,
 } from "../../i18n";
 import { noteLines } from "./note";
-import { bubbleLayout } from "../../i18n/bubble";
+import { bubbleLayout, withHeight } from "../../i18n/bubble";
 import { loadFonts } from "../../i18n/fonts";
 import { directionOf } from "../../lib/app";
 import "../../i18n/bubble.css";
@@ -167,13 +167,16 @@ function Pointer({ at }: { at: Point }) {
  */
 function Label({ at, text }: { at: Point; text: string }) {
   const dir = textDirection(text, directionOf(currentLanguage()));
+  const [ref, height] = useHeight();
   const b = bubbleLayout(
     at,
     { width: window.innerWidth, height: window.innerHeight },
     dir,
+    withHeight(height),
   );
   return (
     <div
+      ref={ref}
       className="bubble"
       dir="auto"
       data-dir={dir}
@@ -195,6 +198,7 @@ function Label({ at, text }: { at: Point; text: string }) {
  */
 function NoteBubble({ at, event }: { at: Point; event: FlightEvent }) {
   const note = event.note;
+  const [ref, height] = useHeight();
   if (!note) return null;
   const lang = isLanguage(note.language) ? note.language : currentLanguage();
   const t = i18n.getFixedT(lang);
@@ -204,9 +208,11 @@ function NoteBubble({ at, event }: { at: Point; event: FlightEvent }) {
     at,
     { width: window.innerWidth, height: window.innerHeight },
     dir,
+    withHeight(height),
   );
   return (
     <div
+      ref={ref}
       className="bubble answer"
       lang={lang}
       dir={dir}
@@ -219,11 +225,30 @@ function NoteBubble({ at, event }: { at: Point; event: FlightEvent }) {
     >
       {lines.map((l, i) => (
         <div key={i} className={`line ${l.kind}`} dir="auto">
-          {"text" in l ? l.text : t(l.key)}
+          {"text" in l ? l.text : t(l.key, l.options ?? {})}
         </div>
       ))}
     </div>
   );
+}
+
+/**
+ * The bubble's drawn height in CSS px, kept current as its text or font
+ * changes, so it can be placed fully on screen. `null` until first drawn.
+ */
+function useHeight(): [React.RefObject<HTMLDivElement | null>, number | null] {
+  const ref = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState<number | null>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => setHeight(el.offsetHeight);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  return [ref, height];
 }
 
 /** Draws nothing if the overlay page ever fails, so it can never cover the screen. */

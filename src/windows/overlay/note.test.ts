@@ -73,4 +73,22 @@ describe("answer bubble", () => {
       expect(ar.answer[k], l.key).toBeTruthy();
     }
   });
+
+  it("names the lesson and step instead of best guess", () => {
+    const lines = noteLines({
+      ...base,
+      bestGuess: false,
+      lesson: { title: "Freeze the top row", step: 1, steps: 3 },
+    });
+    expect(lines.map(keyOf)).toEqual([
+      "text:Click Bold on the toolbar.",
+      "answer.lessonStep",
+      "answer.youClick",
+    ]);
+    expect(lines[1]).toEqual({
+      kind: "small",
+      key: "answer.lessonStep",
+      options: { n: 1, total: 3, title: "Freeze the top row" },
+    });
+  });
 });

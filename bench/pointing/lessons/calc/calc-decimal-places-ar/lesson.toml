@@ -1,0 +1,55 @@
+format = 1
+id = "calc-decimal-places-ar"
+recorded = "2026-12-16"
+ui_language = "ar"
+
+[app]
+name = "LibreOffice Calc"
+module = "calc"
+process = "soffice.bin"
+
+[title]
+en = "Show numbers with two decimal places"
+ar = "عرض الأرقام بخانتين عشريتين"
+
+[questions]
+ar = ["كيف أخلي الأرقام بخانتين عشريتين", "تغيير عدد المنازل العشرية"]
+
+[[steps]]
+action = "click"
+say.en = "Open the Format menu."
+say.ar = "افتح قائمة «تنسيق»."
+[steps.target]
+name = "تنسيق"
+control_type = "MenuItem"
+shown_at_start = true
+
+[[steps]]
+action = "click"
+say.en = "Choose Cells."
+say.ar = "اختر «خلايا»."
+[steps.target]
+name = "خلايا..."
+control_type = "MenuItem"
+containers = ["تنسيق"]
+shown_at_start = false
+
+[[steps]]
+action = "type"
+say.en = "Set Decimal places to 2."
+say.ar = "اجعل «المنازل العشرية» 2."
+[steps.target]
+name = "المنازل العشرية:"
+control_type = "Spinner"
+containers = ["خيارات", "تنسيق الخلايا"]
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Click OK."
+say.ar = "اضغط «حسنًا»."
+[steps.target]
+name = "حسنا"
+control_type = "Button"
+containers = ["تنسيق الخلايا"]
+shown_at_start = false

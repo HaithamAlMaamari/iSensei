@@ -7,7 +7,12 @@
 | `models.reload` | none                                 | same as `models.config`                 |
 | `models.save`   | `{"roles": {...}, "local_only": bool}` | same as `models.config`, after saving |
 | `models.ask`    | `{"roles": [str], "request": {...}}` | `{"results": {role: {"ok", ...}}}`      |
-| `point.ask`     | question, snapshot, settings (WP4)   | the pointing decision                   |
+| `point.ask`     | question, snapshot, settings (WP4)   | the pointing decision (lesson first)    |
+| `lessons.list`  | `{"process"?: str}`                  | lessons, load problems, save folder     |
+| `lessons.record.start`  | title, language, app, ui_language | `{"recording": true}`             |
+| `lessons.record.step`   | action, target, keys, picture cut  | `{"steps": int}`                 |
+| `lessons.record.finish` | `{"draft"?: bool}`                 | `{"id", "folder", "steps"}`      |
+| `lessons.record.cancel` | none                               | `{"recording": false}`           |
 | `keys.status`   | none                                 | `{key_name: bool}` for configured keys  |
 | `keys.set`      | `{"name": str, "value": str}`        | `{}`, the value is never echoed/logged  |
 | `keys.delete`   | `{"name": str}`                      | `{}`                                    |
@@ -32,6 +37,7 @@ from isensei_sidecar.brain.config import config_path_for_saving, with_changes
 from isensei_sidecar.brain.save import save_config
 from isensei_sidecar.brain.types import parse_request
 from isensei_sidecar.keys import KeyStore, KeyStoreError, TrialStore
+from isensei_sidecar.lessons import Lessons, Recorder, RecordError
 from isensei_sidecar.point import PointRequest, RequestError, decide
 from isensei_sidecar.rpc import APP_ERROR, INVALID_PARAMS, Handler, RpcError
 from isensei_sidecar.voice import Speaker, VoiceConfig
@@ -51,8 +57,11 @@ def build_methods(
     save_path: Callable[[], Path] = config_path_for_saving,
     speaker: Speaker | None = None,
     voice_save_path: Callable[[], Path] = voice_config_path,
+    lessons: Lessons | None = None,
 ) -> dict[str, Handler]:
     voice = speaker or Speaker(VoiceConfig(), keys, lambda: brain.config.local_only)
+    lessons = lessons if lessons is not None else Lessons()
+    recorder = Recorder()
 
     async def ping(_: dict[str, Any]) -> dict[str, Any]:
         return {"version": __version__}
@@ -104,7 +113,52 @@ def build_methods(
             request = PointRequest.from_json(params)
         except RequestError as exc:
             raise RpcError(INVALID_PARAMS, str(exc)) from None
-        return (await decide(brain, request)).to_json()
+        # A recorded lesson answers first; with none that fits, the models answer.
+        answer = await lessons.answer(brain, request)
+        if answer is None:
+            answer = await decide(brain, request)
+        return answer.to_json()
+
+    async def lessons_list(params: dict[str, Any]) -> dict[str, Any]:
+        process = params.get("process")
+        found, errors = lessons.library.scan()
+        if isinstance(process, str) and process:
+            found = [x for x in found if x.process.casefold() == process.casefold()]
+        return {
+            "lessons": [
+                {
+                    "id": x.id,
+                    "title": x.title,
+                    "app": x.app_name,
+                    "process": x.process,
+                    "steps": len(x.steps),
+                    "folder": str(x.folder) if x.folder else None,
+                }
+                for x in found
+            ],
+            "errors": [str(e) for e in errors],
+            "folder": str(lessons.library.writable_dir()),
+        }
+
+    def _recording(fn: Callable[[dict[str, Any]], dict[str, Any]]) -> Handler:
+        async def handler(params: dict[str, Any]) -> dict[str, Any]:
+            try:
+                return fn(params)
+            except RecordError as exc:
+                raise RpcError(INVALID_PARAMS, str(exc)) from None
+
+        return handler
+
+    async def record_finish(params: dict[str, Any]) -> dict[str, Any]:
+        draft = params.get("draft", True)
+        if not isinstance(draft, bool):
+            raise RpcError(INVALID_PARAMS, "'draft' must be true or false")
+        try:
+            return await recorder.finish(
+                brain, "picker", lessons.library.writable_dir(), draft=draft
+            )
+        except RecordError as exc:
+            raise RpcError(INVALID_PARAMS, str(exc)) from None
 
     def _name(params: dict[str, Any]) -> str:
         name = params.get("name")
@@ -215,6 +269,11 @@ def build_methods(
         "models.save": models_save,
         "models.ask": models_ask,
         "point.ask": point_ask,
+        "lessons.list": lessons_list,
+        "lessons.record.start": _recording(recorder.start),
+        "lessons.record.step": _recording(recorder.add),
+        "lessons.record.finish": record_finish,
+        "lessons.record.cancel": _recording(lambda _: recorder.cancel()),
         "keys.status": keys_status,
         "keys.set": keys_set,
         "keys.test": keys_test,

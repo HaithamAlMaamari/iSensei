@@ -6,6 +6,17 @@ An AI teacher for Windows that points at the button you need and tells you what 
 
 **[Download for Windows](https://github.com/HaithamAlMaamari/iSensei/releases/latest)** · free and open source (Apache-2.0)
 
+## Test results
+
+Two models from different companies must agree on the control before iSensei points. If they don't, it says "not sure". The bar, per language: at least 90% right and under 2% wrong. "Not sure" never counts as wrong.
+
+| Apps                                                            | Questions per language | English right | Arabic right | Wrong (EN / AR) |
+| --------------------------------------------------------------- | ---------------------: | ------------: | -----------: | --------------: |
+| LibreOffice Calc                                                |                    213 |         96.2% |        93.0% |           0 / 1 |
+| Paint, Windows Calculator, Windows Settings, LibreOffice Writer |                    351 |         97.2% |        95.4% |           2 / 4 |
+
+564 questions on 5 apps, each asked in English and in Arabic: 7 wrong points. One PC and screen size; answers come from earlier runs replayed through the current rules, with changed questions asked again. Part of the four-app answer key was fixed after its first run, and Arabic questions on the Windows apps ran with Windows in English. Every result and wrong point: [bench/pointing/CHANGES.md](bench/pointing/CHANGES.md).
+
 ## Get started
 
 1. Download `iSensei_<version>_x64-setup.exe` from [Releases](https://github.com/HaithamAlMaamari/iSensei/releases/latest) and run it. No administrator rights needed. The build is not signed yet, so if Windows says "Windows protected your PC", choose **More info**, then **Run anyway**.
@@ -18,16 +29,18 @@ Full guide: [docs/installing.md](docs/installing.md).
 
 - **Windows native.**
 - **English and Arabic**, with a full right-to-left interface.
-- **Says "I'm not sure" instead of guessing.** Two models from different companies must agree before it points. On our LibreOffice Calc test (213 questions per language) it was right 96.7% of the time in English and 93.9% in Arabic, and pointed wrong once in 426 questions. On Paint, Calculator, Windows Settings and LibreOffice Writer (351 questions per language) it was right 97.2% in English and 95.4% in Arabic, and pointed wrong 6 times in 702. Part of that answer key was corrected after a first run and checked again independently, and Arabic questions on the Windows apps were asked with Windows in English. Details: [bench/](bench/README.md).
+- **Says "I'm not sure" instead of guessing** (see [Test results](#test-results)). Test bench details: [bench/](bench/README.md).
 - **Private.** It sees only the window you ask about, hides passwords and card numbers before anything leaves your PC, and uses your own keys. Details: [docs/privacy.md](docs/privacy.md).
 
 ## Limits
 
 v0.1 is Windows 10 and 11 only, takes typed questions only, and can't see apps running as administrator. A question costs about 4 US cents with the default models.
 
+Recorded lessons (on `main`, not yet in a release) are a preview: in our lesson test they pointed wrong 0 times in 275 cases, but pointed when they should only 89.8% of the time in English and 85.1% in Arabic, and a lesson recorded with the app in one language often says "not sure" on the other. Details: [docs/lessons.md](docs/lessons.md).
+
 ## Roadmap
 
-macOS, voice questions and answers, recorded lessons, and an API so other tools can build iSensei in.
+macOS, voice questions and answers, company docs, better recorded lessons, and an API so other tools can build iSensei in.
 
 ## Build from source
 
@@ -44,7 +57,7 @@ Setup commands, checks and the installer build: [CONTRIBUTING.md](CONTRIBUTING.m
 
 ## Code signing policy
 
-Windows releases are to be signed through SignPath Foundation: free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/). Who builds, reviews and approves signed releases: [docs/code-signing-policy.md](docs/code-signing-policy.md).
+Windows releases are not code-signed for now. Each one is built by the Release workflow in this repository and lists the installer's SHA-256 checksum. How releases are built and how to check a download: [docs/code-signing-policy.md](docs/code-signing-policy.md).
 
 ## Credits
 

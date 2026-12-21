@@ -8,6 +8,8 @@
   2. Smoke-tests the installed sidecar over stdio.
   3. Plants a stray file in the sidecar runtime folder, reinstalls, and checks
      the folder was replaced whole (the stray file is gone).
+     Before that, it marks the Installed apps entry with an older version and
+     checks the reinstall writes this build's version back (an upgrade).
   4. Silent uninstall: the install folder is gone.
 
   Run after scripts\build-installer.ps1:
@@ -50,8 +52,14 @@ Assert-Path (Join-Path $dir 'isensei-sidecar.exe') 'sidecar'
 Assert-Path (Join-Path $dir 'sidecar-runtime') 'sidecar runtime folder'
 Assert-Path (Join-Path $dir 'uninstall.exe') 'uninstaller'
 $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\iSensei'
-if (Test-Path $key) { Write-Host "  ok: listed in Installed apps ($((Get-ItemProperty $key).DisplayVersion))" }
-else { throw "Not listed in Installed apps ($key)" }
+$version = (Get-Content (Join-Path $root 'src-tauri\tauri.conf.json') -Raw | ConvertFrom-Json).version
+function Assert-ListedVersion([string]$When) {
+  if (-not (Test-Path $key)) { throw "Not listed in Installed apps ($key)" }
+  $listed = (Get-ItemProperty $key).DisplayVersion
+  if ($listed -ne $version) { throw "Installed apps shows $listed $When, expected $version" }
+  Write-Host "  ok: listed in Installed apps as $listed $When"
+}
+Assert-ListedVersion 'after install'
 
 Write-Host '==> Installed sidecar answers' -ForegroundColor Cyan
 Push-Location (Join-Path $root 'sidecar')
@@ -64,7 +72,9 @@ finally { Pop-Location }
 Write-Host '==> Reinstall replaces the sidecar' -ForegroundColor Cyan
 $stray = Join-Path $dir 'sidecar-runtime\stray-from-old-build.txt'
 Set-Content -Path $stray -Value 'left by an older build'
+Set-ItemProperty -Path $key -Name DisplayVersion -Value '0.0.1'
 Install-Silently
+Assert-ListedVersion 'after upgrade'
 if (Test-Path $stray) { throw 'Reinstall left an old file in sidecar-runtime' }
 Assert-Path (Join-Path $dir 'isensei-sidecar.exe') 'sidecar after reinstall'
 

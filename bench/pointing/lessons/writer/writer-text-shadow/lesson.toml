@@ -1,0 +1,68 @@
+# iSensei lesson. Steps say what each control is, never where it was on screen.
+# Edit the wording freely; see docs/lessons.md for the format.
+format = 1
+id = "writer-text-shadow"
+recorded = "2026-12-16"
+ui_language = "en"
+
+[app]
+name = "LibreOffice Writer"
+module = "writer"
+process = "soffice.bin"
+
+[title]
+en = "Add a shadow to text"
+ar = "إضافة ظل للنص"
+
+[questions]
+en = ["add a shadow to my text", "make text cast a shadow"]
+ar = ["كيف أضيف ظل للكلام", "نص مع ظل"]
+
+[[steps]]
+action = "click"
+say.en = "Open the Format menu."
+say.ar = "افتح قائمة «تنسيق»."
+[steps.target]
+name = "Format"
+control_type = "MenuItem"
+shown_at_start = true
+
+[[steps]]
+action = "click"
+say.en = "Choose Character."
+say.ar = "اختر «محرف»."
+[steps.target]
+name = "Character..."
+control_type = "MenuItem"
+containers = ["Format"]
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Open Font Effects."
+say.ar = "افتح «تأثيرات الخط»."
+[steps.target]
+name = "Font Effects"
+control_type = "ListItem"
+containers = ["Character"]
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Tick Shadow."
+say.ar = "فعّل «ظل»."
+[steps.target]
+name = "Shadow"
+control_type = "CheckBox"
+containers = ["Effects", "Character"]
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Click OK."
+say.ar = "اضغط «حسنًا»."
+[steps.target]
+name = "OK"
+control_type = "Button"
+containers = ["Character"]
+shown_at_start = false

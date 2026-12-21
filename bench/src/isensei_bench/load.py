@@ -6,6 +6,7 @@ Layout::
     states/<app>.toml             screen states and how to reach them by hand
     items/<app>/<state>.<lang>.toml   questions
     screens/<app>/<state>.<ui>/   screen.toml, dump.json (WP2 see_dump), image.png
+    lessons/<app>/<id>/lesson.toml    recorded lessons checked against the screens
 """
 
 from __future__ import annotations

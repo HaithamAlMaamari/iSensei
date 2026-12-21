@@ -1,0 +1,58 @@
+# Stale lesson (simulated): recorded before an update renamed two controls. The old
+# names are on no control now, so nothing matches by name.
+format = 1
+id = "calc-sort-descending-renamed"
+recorded = "2026-12-16"
+ui_language = "en"
+
+[app]
+name = "LibreOffice Calc"
+module = "calc"
+process = "soffice.bin"
+
+[title]
+en = "Sort a column from largest to smallest"
+ar = "ترتيب عمود من الأكبر إلى الأصغر"
+
+[questions]
+en = ["sort my data from largest to smallest", "sort descending"]
+ar = ["كيف أرتب البيانات من الأكبر للأصغر", "ترتيب تنازلي"]
+
+[[steps]]
+action = "click"
+say.en = "Open the Data menu."
+say.ar = "افتح قائمة «بيانات»."
+[steps.target]
+name = "Data"
+control_type = "MenuItem"
+shown_at_start = true
+
+[[steps]]
+action = "click"
+say.en = "Choose Sort."
+say.ar = "اختر «فرز»."
+[steps.target]
+name = "Sort…"
+control_type = "MenuItem"
+containers = ["Data"]
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Under Sort Key 1, choose Descending."
+say.ar = "تحت «مفتاح الفرز 1» اختر «تنازلي»."
+[steps.target]
+name = "Descending order"
+control_type = "RadioButton"
+containers = ["Sort Key 1", "Sort"]
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Click OK. The largest values are now at the top."
+say.ar = "اضغط «حسنًا». صارت القيم الأكبر في الأعلى."
+[steps.target]
+name = "OK"
+control_type = "Button"
+containers = ["Sort"]
+shown_at_start = false

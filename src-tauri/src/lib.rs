@@ -8,18 +8,21 @@
 //! - [`ask`]: the question-to-pointer loop that ties them together (WP5)
 //! - [`settings`]: API keys, model roles and the first-run checks (WP9)
 //! - [`voice`]: say the shown answer aloud (v0.1.3)
+//! - [`record`]: watch the teacher do a task once and save it as a lesson (v0.1.4)
 //!
 //! Rule for every module: iSensei points and explains. It never clicks or types for the user.
 
 pub mod ask;
 pub mod overlay;
 pub mod privacy;
+pub mod record;
 pub mod see;
 pub mod settings;
 pub mod sidecar;
 pub mod voice;
 
 use serde::Serialize;
+use tauri::Manager;
 
 /// Basic facts about this build, for the about box and bug reports.
 #[derive(Debug, Clone, Serialize, PartialEq, Eq)]
@@ -58,6 +61,7 @@ pub fn run() {
             sidecar::setup(app)?;
             ask::setup(app)?;
             voice::setup(app)?;
+            record::setup(app)?;
             Ok(())
         })
         // Register module commands here (e.g. `see::commands::dump_candidates`).
@@ -74,6 +78,10 @@ pub fn run() {
             see::see_snapshot,
             ask::commands::ask_question,
             ask::commands::cancel_question,
+            record::commands::record_start,
+            record::commands::record_status,
+            record::commands::record_stop,
+            record::commands::lessons_list,
             settings::commands::settings_models,
             settings::commands::settings_keys,
             settings::commands::settings_set_key,
@@ -92,23 +100,42 @@ pub fn run() {
             voice::commands::voice_save,
             voice::commands::voice_test,
         ])
-        // Closing the main window hides it; the hotkey and question box keep
-        // working, and "Quit" in the main window ends the app.
+        // Closing the main window or the question box (for example with
+        // Alt+F4) hides it instead, so the hotkey can show it again. "Quit"
+        // in the main window ends the app.
         .on_window_event(|window, event| {
-            if window.label() == settings::MAIN_LABEL
-                && let tauri::WindowEvent::CloseRequested { api, .. } = event
+            if let tauri::WindowEvent::CloseRequested { api, .. } = event
+                && hides_on_close(window.label())
             {
                 api.prevent_close();
-                window.hide().ok();
+                if window.label() == overlay::windows::QUESTION_LABEL {
+                    overlay::windows::hide_question_box(window.app_handle()).ok();
+                } else {
+                    window.hide().ok();
+                }
             }
         })
         .run(tauri::generate_context!())
         .expect("error while running iSensei");
 }
 
+/// Windows that are hidden rather than destroyed when the user closes them.
+/// The app has no way to rebuild them later, so closing one for real would
+/// leave the hotkey or the main window doing nothing until a restart.
+fn hides_on_close(label: &str) -> bool {
+    label == settings::MAIN_LABEL || label == overlay::windows::QUESTION_LABEL
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn closing_main_or_question_box_hides_it() {
+        assert!(hides_on_close(settings::MAIN_LABEL));
+        assert!(hides_on_close(overlay::windows::QUESTION_LABEL));
+        assert!(!hides_on_close("overlay-0"));
+    }
 
     #[test]
     fn app_info_matches_package() {

@@ -34,6 +34,8 @@
       "alternatives": [],
       "less_sure": false,
       "best_guess": true,
+      "source": "model",
+      "lesson": null,
       "rounds": [
         {
           "kind": "full",
@@ -125,6 +127,8 @@
       "alternatives": [],
       "less_sure": false,
       "best_guess": true,
+      "source": "model",
+      "lesson": null,
       "rounds": [
         {
           "kind": "full",
@@ -218,6 +222,8 @@
       "alternatives": [],
       "less_sure": false,
       "best_guess": true,
+      "source": "model",
+      "lesson": null,
       "rounds": [
         {
           "kind": "full",
@@ -313,6 +319,8 @@
       ],
       "less_sure": false,
       "best_guess": true,
+      "source": "model",
+      "lesson": null,
       "rounds": [
         {
           "kind": "full",
@@ -432,6 +440,8 @@
       "alternatives": [],
       "less_sure": false,
       "best_guess": true,
+      "source": "model",
+      "lesson": null,
       "rounds": [
         {
           "kind": "full",
@@ -511,6 +521,8 @@
       "alternatives": [],
       "less_sure": false,
       "best_guess": true,
+      "source": "model",
+      "lesson": null,
       "rounds": [
         {
           "kind": "full",
@@ -596,6 +608,8 @@
       ],
       "less_sure": false,
       "best_guess": true,
+      "source": "model",
+      "lesson": null,
       "rounds": [
         {
           "kind": "full",

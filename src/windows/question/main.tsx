@@ -7,6 +7,7 @@ import { loadFonts } from "../../i18n/fonts";
 import {
   describeOutcome,
   phaseKey,
+  questionAfter,
   seconds,
   type Line,
   type Outcome,
@@ -74,15 +75,29 @@ function QuestionWindow() {
         if (o.kind === "cancelled") return;
         setBusy(null);
         setLast(o.timings);
-        if (o.kind === "point") setText("");
+        const next = questionAfter(o.kind);
+        if (next === "clear") setText("");
+        if (next === "select") selectQuestion.current = true;
         setView(describeOutcome(o, lang));
         say(o);
       })
       .catch(() => {
         setBusy(null);
+        selectQuestion.current = true;
         setView({ tone: "error", lines: [{ key: "answer.failed" }] });
       });
   };
+
+  // After an answer that didn't point, select the question once it is drawn,
+  // so the next one typed replaces it.
+  const selectQuestion = useRef(false);
+  useEffect(() => {
+    if (selectQuestion.current && !busy) {
+      selectQuestion.current = false;
+      input.current?.focus();
+      input.current?.select();
+    }
+  }, [busy, view]);
 
   useEffect(() => {
     const focus = () => input.current?.focus();
@@ -93,14 +108,24 @@ function QuestionWindow() {
 
   const report = (e: unknown) => setStatus(String(e));
 
-  const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Escape") {
+  // Esc closes the box wherever focus is in it, also after a click on one of
+  // its buttons (language, Tests, Open setup).
+  useEffect(() => {
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || e.isComposing) return;
+      e.preventDefault();
       // Also drops the window read that started when the box opened.
       invoke("cancel_question").catch(report);
       setBusy(null);
       setView(null);
       invoke("hide_question_box").catch(report);
-    } else if (
+    };
+    window.addEventListener("keydown", onEsc);
+    return () => window.removeEventListener("keydown", onEsc);
+  }, []);
+
+  const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (
       e.key === "Enter" &&
       !busy &&
       text.trim() &&

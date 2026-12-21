@@ -1,10 +1,8 @@
 # Code signing policy
 
-Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+Status: Windows releases are **not code-signed** for now. iSensei applied for SignPath Foundation's free signing for open-source projects and was not accepted. Until a certificate is in place, expect a SmartScreen warning; see [installing.md](installing.md) for what that means. The rules below apply to the releases built today and to signing once it is added.
 
-Status: iSensei has applied to SignPath Foundation. Until the project is accepted, Windows releases are unsigned; see [installing.md](installing.md) for what that means.
-
-## What gets signed
+## What gets signed (once signing is added)
 
 - Only the Windows installer and the programs built from this repository's own source: the app (`isensei.exe`), the helper (`isensei-sidecar.exe`) and the uninstaller.
 - Builds come only from the **Release** workflow in this repository's GitHub Actions, from a commit on `main`. Nothing is signed from a personal computer.
@@ -19,7 +17,7 @@ Status: iSensei has applied to SignPath Foundation. Until the project is accepte
 | Reviewers  | [HaithamAlMaamari](https://github.com/HaithamAlMaamari) |
 | Approvers  | [HaithamAlMaamari](https://github.com/HaithamAlMaamari) |
 
-Changes reach `main` only through pull requests that pass the required checks. All team members must use multi-factor authentication for GitHub and SignPath.
+Changes reach `main` only through pull requests that pass the required checks. All team members must use multi-factor authentication for GitHub and for any signing service.
 
 ## Privacy
 
@@ -31,8 +29,10 @@ iSensei sends a question to an AI model only when the user asks one: a screensho
 
 In PowerShell:
 
+Compare the installer's SHA-256 checksum with the `.sha256` file on the release page. In PowerShell:
+
 ```powershell
-Get-AuthenticodeSignature .\iSensei_<version>_x64-setup.exe | Format-List Status, SignerCertificate
+Get-FileHash .\iSensei_<version>_x64-setup.exe -Algorithm SHA256
 ```
 
-A signed file shows `Status : Valid` and a certificate issued to SignPath Foundation. Each release also lists the installer's SHA-256 checksum.
+The two must match. Once releases are signed, `Get-AuthenticodeSignature` on the installer will also show `Status : Valid`.

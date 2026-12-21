@@ -1,0 +1,48 @@
+# iSensei lesson. Steps say what each control is, never where it was on screen.
+# Edit the wording freely; see docs/lessons.md for the format.
+format = 1
+id = "calculator-factorial"
+recorded = "2026-12-16"
+ui_language = "en"
+
+[app]
+name = "Calculator"
+process = "calculatorapp.exe"
+
+[title]
+en = "Work out a factorial"
+ar = "حساب المضروب"
+
+[questions]
+en = ["calculate a factorial", "work out 5 factorial"]
+ar = ["كيف أحسب المضروب", "حساب مضروب العدد 5"]
+
+[[steps]]
+action = "click"
+say.en = "Open the navigation menu."
+say.ar = "افتح قائمة التنقل."
+[steps.target]
+name = "Open Navigation"
+control_type = "Button"
+containers = ["Calculator"]
+shown_at_start = true
+
+[[steps]]
+action = "click"
+say.en = "Choose Scientific."
+say.ar = "اختر «علمي»."
+[steps.target]
+name = "Scientific Calculator"
+control_type = "ListItem"
+containers = ["Calculator"]
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Type the number, then click n!."
+say.ar = "اكتب العدد ثم اضغط «n!»."
+[steps.target]
+name = "Factorial"
+control_type = "Button"
+containers = ["Calculator"]
+shown_at_start = false

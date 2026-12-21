@@ -90,6 +90,9 @@
     },
     "status": "ok",
     "window": {
+      "app": "scalc",
+      "module": "",
+      "process": "scalc.exe",
       "rect": {
         "bottom": 148,
         "left": 100,

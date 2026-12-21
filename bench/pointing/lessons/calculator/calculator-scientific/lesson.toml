@@ -1,0 +1,38 @@
+# iSensei lesson. Steps say what each control is, never where it was on screen.
+# Edit the wording freely; see docs/lessons.md for the format.
+format = 1
+id = "calculator-scientific"
+recorded = "2026-12-16"
+ui_language = "en"
+
+[app]
+name = "Calculator"
+process = "calculatorapp.exe"
+
+[title]
+en = "Switch to the scientific calculator"
+ar = "التبديل إلى الحاسبة العلمية"
+
+[questions]
+en = ["switch to scientific mode", "show the scientific calculator"]
+ar = ["كيف أفتح الحاسبة العلمية", "التبديل للوضع العلمي"]
+
+[[steps]]
+action = "click"
+say.en = "Open the navigation menu."
+say.ar = "افتح قائمة التنقل."
+[steps.target]
+name = "Open Navigation"
+control_type = "Button"
+containers = ["Calculator"]
+shown_at_start = true
+
+[[steps]]
+action = "click"
+say.en = "Choose Scientific."
+say.ar = "اختر «علمي»."
+[steps.target]
+name = "Scientific Calculator"
+control_type = "ListItem"
+containers = ["Calculator"]
+shown_at_start = false

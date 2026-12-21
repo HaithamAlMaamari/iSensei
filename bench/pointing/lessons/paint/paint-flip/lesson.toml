@@ -1,0 +1,28 @@
+# iSensei lesson. Steps say what each control is, never where it was on screen.
+# Edit the wording freely; see docs/lessons.md for the format.
+format = 1
+id = "paint-flip"
+recorded = "2026-12-16"
+ui_language = "en"
+
+[app]
+name = "Paint"
+process = "mspaint.exe"
+
+[title]
+en = "Flip the picture"
+ar = "قلب الصورة"
+
+[questions]
+en = ["flip the picture", "mirror the image"]
+ar = ["كيف أقلب الصورة", "عكس الصورة"]
+
+[[steps]]
+action = "click"
+say.en = "Click Flip and choose a direction."
+say.ar = "اضغط «قلب» واختر الاتجاه."
+[steps.target]
+name = "Flip"
+control_type = "Button"
+containers = ["Image"]
+shown_at_start = true

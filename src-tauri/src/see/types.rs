@@ -122,6 +122,9 @@ pub struct WindowInfo {
     pub process_name: String,
     pub title: String,
     pub class_name: String,
+    /// Title of the window that owns this one (a dialog's main window), or empty.
+    #[serde(default)]
+    pub owner_title: String,
     /// The visible frame in physical screen pixels (no invisible resize borders).
     pub rect: Rect,
     /// Monitor scale for this window (DPI / 96).
@@ -132,6 +135,62 @@ pub struct WindowInfo {
     /// `Some(true)` when the app runs as administrator and iSensei does not,
     /// so the OS will not let us read it. `None` when this could not be told.
     pub elevated_above_us: Option<bool>,
+}
+
+/// Processes that run several apps, and the product name each app shows in its main
+/// window's title. Only these fixed names are ever taken from a title.
+const SHARED_PROCESSES: &[(&str, &[(&str, &str)])] = &[(
+    "soffice.bin",
+    &[
+        ("LibreOffice Calc", "calc"),
+        ("LibreOffice Writer", "writer"),
+        ("LibreOffice Impress", "impress"),
+        ("LibreOffice Draw", "draw"),
+        ("LibreOffice Base", "base"),
+        ("LibreOffice Math", "math"),
+    ],
+)];
+
+impl WindowInfo {
+    /// Which app of a shared process this is ("calc" for LibreOffice Calc), or empty
+    /// when the process is one app. Read from the main window's title (the owner's for
+    /// a dialog), matching only fixed product names, so it holds no document or personal
+    /// text and does not change with the UI language.
+    pub fn app_module(&self) -> &'static str {
+        self.shared_app().map_or("", |(_, module)| module)
+    }
+
+    /// The app's name for people and models: the product name for a shared process,
+    /// else the program's name without its extension (`mspaint`).
+    pub fn app_label(&self) -> String {
+        if let Some((name, _)) = self.shared_app() {
+            return name.to_owned();
+        }
+        let p = self.process_name.as_str();
+        p.rsplit_once('.').map_or(p, |(stem, _)| stem).to_owned()
+    }
+
+    fn shared_app(&self) -> Option<(&'static str, &'static str)> {
+        let (_, apps) = SHARED_PROCESSES
+            .iter()
+            .find(|(process, _)| self.process_name.eq_ignore_ascii_case(process))?;
+        let title = if self.owner_title.trim().is_empty() {
+            &self.title
+        } else {
+            &self.owner_title
+        };
+        // LibreOffice puts the product name last ("budget.ods — LibreOffice Calc");
+        // a document whose name holds a product name ("LibreOffice Calc notes.odt —
+        // LibreOffice Writer") must not count.
+        let clean: String = title
+            .chars()
+            .filter(|c| !matches!(c, '\u{200e}' | '\u{200f}' | '\u{202a}'..='\u{202e}'))
+            .collect();
+        let clean = clean.trim_end();
+        apps.iter()
+            .find(|(name, _)| clean == *name || clean.ends_with(&format!(" {name}")))
+            .map(|&(name, module)| (name, module))
+    }
 }
 
 /// A captured window image: 32-bit BGRA, top-down rows, `width * 4` bytes per row.
@@ -343,5 +402,34 @@ mod tests {
         assert!(Status::TextOnly.can_point());
         assert!(!Status::Elevated.can_point());
         assert!(!Status::Unreadable.can_point());
+    }
+
+    #[test]
+    fn app_identity_uses_fixed_names_only() {
+        let mut w = WindowInfo {
+            handle: 0,
+            process_id: 1,
+            process_name: "soffice.bin".into(),
+            title: "budget-ar.fods \u{200f} \u{2014} LibreOffice Calc".into(),
+            class_name: "SALFRAME".into(),
+            owner_title: String::new(),
+            rect: Rect::new(0, 0, 10, 10),
+            scale: 1.0,
+            rtl_layout: false,
+            minimized: false,
+            elevated_above_us: None,
+        };
+        assert_eq!(
+            (w.app_module(), w.app_label().as_str()),
+            ("calc", "LibreOffice Calc")
+        );
+        // A dialog: its owner says which app.
+        w.title = "Sort".into();
+        w.owner_title = "LibreOffice Calc notes.odt - LibreOffice Writer".into();
+        assert_eq!(w.app_module(), "writer");
+        // Other programs: the program name, never the title.
+        w.process_name = "mspaint.exe".into();
+        w.title = "Holiday photo of Sara - Paint".into();
+        assert_eq!((w.app_module(), w.app_label().as_str()), ("", "mspaint"));
     }
 }
