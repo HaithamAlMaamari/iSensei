@@ -34,8 +34,9 @@ Locator order: UI Automation, then on-screen text, then vision. Answer order: re
 | `src-tauri/src/settings/`                       | Settings commands, first-run OCR check                            | WP9          |
 | `src-tauri/src/voice/`                          | Read answers aloud: playback and the computer's voice             | v0.1.3       |
 | `src-tauri/src/record/`                         | Lesson recorder: watches clicks and shortcuts (listen only)       | Lessons      |
+| `src-tauri/src/docs/`                           | Company docs: lists the how-to pages for the main window          | Docs         |
 | `scripts/`, `src-tauri/windows/`                | Installer build, installer test, NSIS hooks                       | WP9          |
-| `sidecar/`                                      | Python sidecar: model adapter, later docs search and recorder     | WP3, WP4     |
+| `sidecar/`                                      | Python sidecar: model adapter, lessons, docs search               | WP3, WP4     |
 | `bench/`                                        | Pointing test set and test bot (only place automation is allowed) | WP8          |
 | `docs/`                                         | Architecture and contributor notes                                | shared       |
 
@@ -55,6 +56,7 @@ Each work package edits its own folders. Shared files take one-line additions on
 | WP8 bench    | `bench/`                                                                                                                                                                                                   | CI workflow (new job)                                                                                                                   |
 | Lessons      | `src-tauri/src/record/` (OS code in `platform/`), `sidecar/src/isensei_sidecar/lessons/`, `src/windows/main/lessons.tsx`, `src/windows/main/recording.ts`, `docs/lessons.md`, `bench/pointing/lessons/`    | `lib.rs` command list, `methods.py` method list, `see` `element_at`, `Decision.source`/`lesson`                                         |
 | v0.1.3 voice | `src-tauri/src/voice/` (OS code in `platform/`), `sidecar/src/isensei_sidecar/voice/`, `src/windows/question/speech.ts`, `src/windows/main/voice.ts`, `src/windows/main/voicesection.tsx`, `docs/voice.md` | `lib.rs` command list, `Cargo.toml` (`cfg(windows)` features), sidecar `methods.py`, main window section, question box `voice_say` call |
+| Docs         | `src-tauri/src/docs/`, `sidecar/src/isensei_sidecar/docs/`, `src/windows/main/docs.tsx`, `docs/company-docs.md`, `bench/pointing/docs/`                                                                    | `lib.rs` command list, `methods.py` method list, `PointRequest.context`, `Decision.source`/`doc`                                        |
 | WP9 package  | `src/windows/main/`, `src-tauri/src/settings/` (OS code in `platform.rs`), `scripts/`, `src-tauri/windows/`, `sidecar/packaging/`, `tauri.installer.conf.json`                                             | `tauri.conf.json` bundle, CI workflow (new job), sidecar `models.save`                                                                  |
 
 Shared: `src/lib/`, `src-tauri/src/lib.rs`, `package.json`, `.github/`. Keep changes there small and rebase often.

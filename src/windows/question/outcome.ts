@@ -1,8 +1,8 @@
 // What the question box says while the loop runs and when it ends without pointing.
 // Mirrors Rust `ask::flow::Outcome`. Pure functions, tested in outcome.test.ts.
 
-import type { LessonStep } from "../overlay/flight";
-import { lessonOptions } from "../overlay/note";
+import type { DocPage, LessonStep } from "../overlay/flight";
+import { docLine, lessonOptions } from "../overlay/note";
 
 /** Phase of the loop, sent as `isensei://ask-progress`. */
 export type Phase = "reading" | "thinking" | "checking";
@@ -33,6 +33,8 @@ export interface Outcome {
   alternatives: string[];
   /** The recorded lesson the answer came from, if any. */
   lesson?: LessonStep | null;
+  /** The team's how-to page the answer came from, if any. */
+  doc?: DocPage | null;
   /** Milliseconds per step. Mirrors Rust `AskTimings`. */
   timings?: {
     read: number;
@@ -125,6 +127,8 @@ function notes(o: Outcome): Line[] {
   else if (o.oneModelOnly) out.push({ key: "answer.oneModel" });
   if (o.lesson) {
     out.push({ key: "answer.lessonStep", options: lessonOptions(o.lesson) });
+  } else if (o.doc) {
+    out.push(docLine(o.doc));
   } else if (o.bestGuess) {
     out.push({ key: "answer.sourceGuess" });
   }
@@ -171,6 +175,10 @@ export function describeOutcome(o: Outcome, uiLang: "ar" | "en"): View | null {
           key: "answer.lessonStep",
           options: lessonOptions(o.lesson),
         });
+      } else if (o.doc && o.explanation) {
+        // The page still says what to do, even if the control can't be pinned down.
+        lines.push({ text: o.explanation, lang: o.language });
+        lines.push(docLine(o.doc));
       }
       if (o.alternatives.length > 0) {
         lines.push({
@@ -222,6 +230,8 @@ export const ALL_KEYS: string[] = [
   "answer.oneModel",
   "answer.sourceGuess",
   "answer.lessonStep",
+  "answer.docPage",
+  "answer.docSection",
   "answer.unreadable",
   "answer.moved",
   "answer.failed",

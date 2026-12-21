@@ -34,6 +34,7 @@ import {
 import { SetupWizard, tryAndSaveKey } from "./wizard";
 import { arabicUnheard, type VoiceInfo } from "./voice";
 import { VoiceSection } from "./voicesection";
+import { DocsSection } from "./docs";
 import { LessonsSection } from "./lessons";
 import "./main.css";
 
@@ -225,6 +226,7 @@ function MainWindow() {
             onSaved={setModels}
           />
           <LessonsSection />
+          <DocsSection />
         </>
       )}
       {voice && (

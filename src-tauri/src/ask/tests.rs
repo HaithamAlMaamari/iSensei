@@ -259,6 +259,29 @@ fn agreed_point_flies_to_the_control_centre_with_its_words() {
 }
 
 #[test]
+fn answer_from_company_docs_names_the_page() {
+    let eyes = FakeEyes::same();
+    let mut decision = scenario("point_en")["decision"].clone();
+    decision["reason"] = json!("docs_agreed");
+    decision["best_guess"] = json!(false);
+    decision["source"] = json!("docs");
+    decision["doc"] =
+        json!({"title": "Calc how-to", "section": "Make text bold", "file": "calc.md"});
+    let brain = Replay::ok(decision);
+    let (out, _) = run(&eyes, &brain, "How do I make text bold?");
+    assert_eq!(out.kind, Kind::Point);
+    assert!(!out.best_guess);
+    let doc = out.doc.expect("doc");
+    assert_eq!(doc.title, "Calc how-to");
+    assert_eq!(doc.section, "Make text bold");
+    let shown = serde_json::to_value(&doc).unwrap();
+    assert_eq!(
+        shown,
+        json!({"title": "Calc how-to", "section": "Make text bold"})
+    );
+}
+
+#[test]
 fn arabic_question_keeps_arabic_words() {
     let eyes = FakeEyes::same();
     let s = scenario("point_ar");

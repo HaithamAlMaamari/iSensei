@@ -89,6 +89,8 @@ pub struct PointNote {
     pub voice_missing: bool,
     /// The recorded lesson the answer came from, and which step.
     pub lesson: Option<crate::ask::flow::LessonView>,
+    /// The team's how-to page the answer came from.
+    pub doc: Option<crate::ask::flow::DocView>,
 }
 
 /// Called once at startup from [`crate::run`].

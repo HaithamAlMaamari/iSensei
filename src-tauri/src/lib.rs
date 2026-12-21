@@ -13,6 +13,7 @@
 //! Rule for every module: iSensei points and explains. It never clicks or types for the user.
 
 pub mod ask;
+pub mod docs;
 pub mod overlay;
 pub mod privacy;
 pub mod record;
@@ -82,6 +83,7 @@ pub fn run() {
             record::commands::record_status,
             record::commands::record_stop,
             record::commands::lessons_list,
+            docs::commands::docs_list,
             settings::commands::settings_models,
             settings::commands::settings_keys,
             settings::commands::settings_set_key,

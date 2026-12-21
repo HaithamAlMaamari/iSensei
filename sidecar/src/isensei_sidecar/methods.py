@@ -9,6 +9,7 @@
 | `models.ask`    | `{"roles": [str], "request": {...}}` | `{"results": {role: {"ok", ...}}}`      |
 | `point.ask`     | question, snapshot, settings (WP4)   | the pointing decision (lesson first)    |
 | `lessons.list`  | `{"process"?: str}`                  | lessons, load problems, save folder     |
+| `docs.list`     | none                                 | how-to pages, load problems, folders    |
 | `lessons.record.start`  | title, language, app, ui_language | `{"recording": true}`             |
 | `lessons.record.step`   | action, target, keys, picture cut  | `{"steps": int}`                 |
 | `lessons.record.finish` | `{"draft"?: bool}`                 | `{"id", "folder", "steps"}`      |
@@ -36,6 +37,7 @@ from isensei_sidecar.brain import AdapterError, Brain, ModelsConfig, load_config
 from isensei_sidecar.brain.config import config_path_for_saving, with_changes
 from isensei_sidecar.brain.save import save_config
 from isensei_sidecar.brain.types import parse_request
+from isensei_sidecar.docs import Docs
 from isensei_sidecar.keys import KeyStore, KeyStoreError, TrialStore
 from isensei_sidecar.lessons import Lessons, Recorder, RecordError
 from isensei_sidecar.point import PointRequest, RequestError, decide
@@ -58,9 +60,11 @@ def build_methods(
     speaker: Speaker | None = None,
     voice_save_path: Callable[[], Path] = voice_config_path,
     lessons: Lessons | None = None,
+    docs: Docs | None = None,
 ) -> dict[str, Handler]:
     voice = speaker or Speaker(VoiceConfig(), keys, lambda: brain.config.local_only)
     lessons = lessons if lessons is not None else Lessons()
+    docs = docs if docs is not None else Docs()
     recorder = Recorder()
 
     async def ping(_: dict[str, Any]) -> dict[str, Any]:
@@ -113,8 +117,11 @@ def build_methods(
             request = PointRequest.from_json(params)
         except RequestError as exc:
             raise RpcError(INVALID_PARAMS, str(exc)) from None
-        # A recorded lesson answers first; with none that fits, the models answer.
+        # A recorded lesson answers first, then the team's docs; with neither, the
+        # models answer from their own knowledge (labelled a best guess).
         answer = await lessons.answer(brain, request)
+        if answer is None:
+            answer = await docs.answer(brain, request)
         if answer is None:
             answer = await decide(brain, request)
         return answer.to_json()
@@ -138,6 +145,23 @@ def build_methods(
             ],
             "errors": [str(e) for e in errors],
             "folder": str(lessons.library.writable_dir()),
+        }
+
+    async def docs_list(_: dict[str, Any]) -> dict[str, Any]:
+        pages, errors = docs.library.scan()
+        return {
+            "pages": [
+                {
+                    "file": p.file,
+                    "title": p.title,
+                    "apps": list(p.apps),
+                    "passages": len(p.passages),
+                }
+                for p in pages
+            ],
+            "errors": [str(e) for e in errors],
+            "folder": str(docs.library.writable_dir()),
+            "folders": [str(d) for d in docs.library.dirs],
         }
 
     def _recording(fn: Callable[[dict[str, Any]], dict[str, Any]]) -> Handler:
@@ -270,6 +294,7 @@ def build_methods(
         "models.ask": models_ask,
         "point.ask": point_ask,
         "lessons.list": lessons_list,
+        "docs.list": docs_list,
         "lessons.record.start": _recording(recorder.start),
         "lessons.record.step": _recording(recorder.add),
         "lessons.record.finish": record_finish,

@@ -73,6 +73,15 @@ pub struct LessonView {
     pub steps: u32,
 }
 
+/// Which of the team's how-to pages an answer came from.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DocView {
+    pub title: String,
+    #[serde(default)]
+    pub section: String,
+}
+
 /// Physical screen pixels.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize)]
 pub struct ScreenPoint {
@@ -110,6 +119,8 @@ pub struct Outcome {
     pub alternatives: Vec<String>,
     /// The recorded lesson this answer came from, if any.
     pub lesson: Option<LessonView>,
+    /// The how-to page this answer came from, if any.
+    pub doc: Option<DocView>,
     /// Where the time went, for tuning. Never holds content.
     pub timings: AskTimings,
 }
@@ -149,6 +160,7 @@ impl Outcome {
             point: None,
             alternatives: Vec::new(),
             lesson: None,
+            doc: None,
             timings: AskTimings::default(),
         }
     }
@@ -438,6 +450,8 @@ struct Decision {
     #[serde(default)]
     lesson: Option<LessonView>,
     #[serde(default)]
+    doc: Option<DocView>,
+    #[serde(default)]
     latency_ms: u64,
 }
 
@@ -491,6 +505,7 @@ impl Decision {
             .flat_map(|r| &r.picks)
             .any(|p| p.error.as_deref() == Some("no_key"));
         o.lesson = self.lesson.clone();
+        o.doc = self.doc.clone();
         o.target = self.target.as_ref().map(|t| TargetView {
             name: t.name.clone(),
             control_type: t.control_type.clone(),
