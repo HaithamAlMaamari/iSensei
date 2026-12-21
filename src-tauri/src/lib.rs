@@ -73,6 +73,7 @@ pub fn run() {
             overlay::commands::hide_pointer,
             overlay::commands::overlay_test_points,
             overlay::commands::hide_question_box,
+            overlay::commands::fit_question_box,
             overlay::commands::overlay_page_report,
             overlay::commands::overlay_diagnostics,
             sidecar::commands::sidecar_ping,

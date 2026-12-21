@@ -115,13 +115,20 @@ body {
 }
 
 /* WP5: working line and the answer when the pointer does not fly. */
-/* Takes the room left in the box, so its button stays in view. */
+/* The window grows to fit the answer (fit.ts). If it is still too long,
+   only the text scrolls: the button under it stays in view. */
 .answer {
   flex: 0 1 auto;
   min-block-size: 0;
-  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
   font-size: 15px;
   color: var(--on-ink);
+}
+
+.answer .lines {
+  min-block-size: 0;
+  overflow-y: auto;
 }
 
 .answer p {
@@ -129,6 +136,8 @@ body {
 }
 
 .answer button {
+  flex: none;
+  align-self: flex-start;
   margin-block-start: 0.2rem;
   padding: 0.3rem 0.8rem;
   border-color: var(--on-ink);
@@ -154,7 +163,7 @@ body {
 }
 
 .answer.working {
-  display: flex;
+  flex-direction: row;
   align-items: center;
   gap: 0.5rem;
   color: var(--on-ink-muted);

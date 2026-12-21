@@ -6,11 +6,16 @@
 
 use super::geometry::MonitorRect;
 use tauri::{
-    AppHandle, Manager, PhysicalPosition, PhysicalSize, WebviewUrl, WebviewWindow,
+    AppHandle, LogicalSize, Manager, PhysicalPosition, PhysicalSize, WebviewUrl, WebviewWindow,
     WebviewWindowBuilder,
 };
 
 pub const QUESTION_LABEL: &str = "question";
+/// Question box size in logical pixels. It starts at the smallest height and grows
+/// to fit a long answer, so a button at the end of it (Open setup) stays in view.
+const QUESTION_WIDTH: f64 = 560.0;
+const QUESTION_MIN_HEIGHT: f64 = 220.0;
+const QUESTION_MAX_HEIGHT: f64 = 440.0;
 const OVERLAY_PREFIX: &str = "overlay-";
 
 pub fn overlay_label(monitor_index: usize) -> String {
@@ -105,7 +110,7 @@ fn place(window: &WebviewWindow, m: &MonitorRect) -> tauri::Result<()> {
 pub fn build_question_box(app: &AppHandle) -> tauri::Result<WebviewWindow> {
     WebviewWindowBuilder::new(app, QUESTION_LABEL, WebviewUrl::App("question.html".into()))
         .title("iSensei")
-        .inner_size(560.0, 220.0)
+        .inner_size(QUESTION_WIDTH, QUESTION_MIN_HEIGHT)
         .decorations(false)
         .always_on_top(true)
         .skip_taskbar(true)
@@ -135,6 +140,25 @@ pub fn show_question_box(app: &AppHandle, on: Option<&MonitorRect>) -> tauri::Re
     Ok(())
 }
 
+/// The height the question box takes when its page needs `wanted` logical pixels.
+fn question_box_height(wanted: f64) -> f64 {
+    if wanted.is_finite() {
+        wanted.clamp(QUESTION_MIN_HEIGHT, QUESTION_MAX_HEIGHT)
+    } else {
+        QUESTION_MIN_HEIGHT
+    }
+}
+
+/// Resize the question box to the height its page asked for, within bounds. It
+/// grows downwards: the top edge, where the question is typed, stays put.
+pub fn fit_question_box(app: &AppHandle, wanted: f64) -> tauri::Result<()> {
+    if let Some(window) = app.get_webview_window(QUESTION_LABEL) {
+        let size = LogicalSize::new(QUESTION_WIDTH, question_box_height(wanted));
+        window.set_size(size)?;
+    }
+    Ok(())
+}
+
 pub fn hide_question_box(app: &AppHandle) -> tauri::Result<()> {
     if let Some(window) = app.get_webview_window(QUESTION_LABEL) {
         if window.is_focused().unwrap_or(false) {
@@ -156,4 +180,18 @@ pub fn question_box_visible(app: &AppHandle) -> bool {
     app.get_webview_window(QUESTION_LABEL)
         .and_then(|w| w.is_visible().ok())
         .unwrap_or(false)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn question_box_grows_within_bounds() {
+        assert_eq!(question_box_height(150.0), QUESTION_MIN_HEIGHT);
+        assert_eq!(question_box_height(305.5), 305.5);
+        assert_eq!(question_box_height(900.0), QUESTION_MAX_HEIGHT);
+        assert_eq!(question_box_height(f64::NAN), QUESTION_MIN_HEIGHT);
+        assert_eq!(question_box_height(f64::INFINITY), QUESTION_MIN_HEIGHT);
+    }
 }

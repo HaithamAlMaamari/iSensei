@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import ReactDOM from "react-dom/client";
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
@@ -15,6 +15,7 @@ import {
   type ProgressEvent,
   type View,
 } from "./outcome";
+import { measureBox, neededHeight } from "./fit";
 import { spokenText } from "./speech";
 import { Mark } from "../../lib/mark";
 import "../../lib/theme.css";
@@ -50,6 +51,23 @@ function QuestionWindow() {
   const [view, setView] = useState<View | null>(null);
   const [last, setLast] = useState<Outcome["timings"]>(undefined);
   const input = useRef<HTMLInputElement>(null);
+  const box = useRef<HTMLElement>(null);
+
+  // Grow the window to fit a long answer (and shrink it back), so the
+  // Open setup button is never cut off. Fonts arriving late can rewrap text.
+  const asked = useRef(0);
+  const fit = () => {
+    if (!box.current) return;
+    const height = neededHeight(measureBox(box.current));
+    if (height === asked.current) return;
+    asked.current = height;
+    invoke("fit_question_box", { height }).catch(() => {});
+  };
+  useLayoutEffect(fit);
+  useEffect(() => {
+    document.fonts.addEventListener("loadingdone", fit);
+    return () => document.fonts.removeEventListener("loadingdone", fit);
+  }, []);
 
   useEffect(() => {
     const un = getCurrentWebviewWindow().listen<ProgressEvent>(
@@ -178,7 +196,7 @@ function QuestionWindow() {
   };
 
   return (
-    <main className="box" lang={lang} dir={dir}>
+    <main ref={box} className="box" lang={lang} dir={dir}>
       <div className="field">
         <Mark size={26} />
         <input
@@ -203,9 +221,11 @@ function QuestionWindow() {
       )}
       {!busy && view && (
         <div className="answer" data-tone={view.tone} role="status">
-          {view.lines.map((line, i) => (
-            <AnswerLine key={i} line={line} />
-          ))}
+          <div className="lines">
+            {view.lines.map((line, i) => (
+              <AnswerLine key={i} line={line} />
+            ))}
+          </div>
           {view.settings && (
             <button
               type="button"
