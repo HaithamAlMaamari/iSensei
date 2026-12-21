@@ -32,7 +32,7 @@ Reads answers aloud, adds recorded lessons and company docs answers as previews,
 
 ### Fixed
 
-- Upgrading now shows the new app icon on the taskbar, desktop and Start menu: the installer rewrites the existing shortcuts and tells Windows the icon changed. The installer's own pages use iSensei artwork.
+- Upgrading now shows the new app icon on the taskbar, desktop and Start menu: the installer rewrites the existing shortcuts and tells Windows the icon changed. On Windows 11 the Start menu can keep the old icon until you sign out once. The installer's own pages use iSensei artwork.
 - "One model has no API key" no longer shows when only the optional fallback model has no key.
 - In the question box, a longer "not sure" answer keeps its Open setup button in view.
 - After an answer that didn't point (for example "not sure"), the question stays in the box but is selected, so the next question typed replaces it instead of being added to the end.
