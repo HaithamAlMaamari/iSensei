@@ -85,6 +85,8 @@ pub struct PointNote {
     pub one_model_only: bool,
     /// The control is greyed out right now.
     pub disabled: bool,
+    /// This answer can't be read aloud: no voice for its language.
+    pub voice_missing: bool,
     /// The recorded lesson the answer came from, and which step.
     pub lesson: Option<crate::ask::flow::LessonView>,
     /// The team's how-to page the answer came from.
@@ -102,6 +104,8 @@ pub fn setup(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
         tauri_plugin_global_shortcut::Builder::new()
             .with_handler(|app, shortcut, event| {
                 if event.state() == ShortcutState::Pressed && *shortcut == question_shortcut() {
+                    // Opening or closing the box ends the last spoken answer.
+                    crate::voice::stop(app);
                     // WP5: remember the app the user is asking about before our box takes focus.
                     if !windows::question_box_focused(app) {
                         crate::ask::remember_foreground(app);
@@ -232,6 +236,7 @@ pub fn current_flight(app: &AppHandle) -> Option<u64> {
 }
 
 pub fn hide_pointer(app: &AppHandle) -> tauri::Result<()> {
+    crate::voice::stop(app);
     let state = app.state::<OverlayState>();
     state
         .inner

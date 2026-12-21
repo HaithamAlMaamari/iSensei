@@ -103,6 +103,7 @@ export function SetupWizard({
   models,
   keys,
   arabicOcrMissing,
+  arabicVoiceMissing,
   onKeys,
   onClose,
   onUseLocal,
@@ -110,6 +111,8 @@ export function SetupWizard({
   models: ModelsInfo;
   keys: KeysStatus;
   arabicOcrMissing: boolean;
+  /** Arabic answers would go unheard: no Arabic voice and no cloud voice. */
+  arabicVoiceMissing: boolean;
   onKeys: (k: KeysStatus) => void;
   /** `finished` is true when both keys passed and the user pressed Finish; setup opens again at the next start otherwise. */
   onClose: (finished: boolean) => void;
@@ -253,6 +256,13 @@ export function SetupWizard({
               {t("wizard.doneOcr")}
             </p>
           )}
+          <p className="muted">
+            {t(
+              arabicVoiceMissing
+                ? "wizard.doneVoiceNoArabic"
+                : "wizard.doneVoice",
+            )}
+          </p>
           <div className="row">
             <button
               type="button"

@@ -7,6 +7,7 @@
 //! - [`sidecar`]: start the Python sidecar and talk to it over stdio JSON-RPC (WP3)
 //! - [`ask`]: the question-to-pointer loop that ties them together (WP5)
 //! - [`settings`]: API keys, model roles and the first-run checks (WP9)
+//! - [`voice`]: say the shown answer aloud (v0.1.3)
 //! - [`record`]: watch the teacher do a task once and save it as a lesson (v0.1.4)
 //!
 //! Rule for every module: iSensei points and explains. It never clicks or types for the user.
@@ -19,6 +20,7 @@ pub mod record;
 pub mod see;
 pub mod settings;
 pub mod sidecar;
+pub mod voice;
 
 use serde::Serialize;
 use tauri::Manager;
@@ -59,6 +61,7 @@ pub fn run() {
             see::setup(app)?;
             sidecar::setup(app)?;
             ask::setup(app)?;
+            voice::setup(app)?;
             record::setup(app)?;
             Ok(())
         })
@@ -93,6 +96,11 @@ pub fn run() {
             settings::commands::open_key_page,
             settings::commands::open_settings,
             settings::commands::quit_app,
+            voice::commands::voice_say,
+            voice::commands::voice_stop,
+            voice::commands::voice_settings,
+            voice::commands::voice_save,
+            voice::commands::voice_test,
         ])
         // Closing the main window or the question box (for example with
         // Alt+F4) hides it instead, so the hotkey can show it again. "Quit"

@@ -45,6 +45,7 @@ pub async fn ask_question(app: AppHandle, text: String) -> Result<Outcome, Strin
     let target = state.target();
     let prefetch = state.take_prefetch(target);
     overlay::hide_pointer(&app).ok();
+    crate::voice::stop(&app);
 
     let worker = app.clone();
     let outcome = tauri::async_runtime::spawn_blocking(move || {
@@ -66,6 +67,11 @@ pub async fn ask_question(app: AppHandle, text: String) -> Result<Outcome, Strin
         };
         let wait = u64::try_from(waited.elapsed().as_millis()).unwrap_or(0);
         let mut out = flow::run(&OsEyes, &SidecarBrain(&sidecar), &q, &mut progress);
+        if matches!(out.kind, Kind::Point | Kind::Answer)
+            && let Some(lang) = out.language.as_deref()
+        {
+            out.voice_missing = crate::voice::warn_missing_voice(&worker, lang);
+        }
         out.timings.read += wait;
         out.timings.total += wait;
         let t = &out.timings;
@@ -101,6 +107,7 @@ pub async fn ask_question(app: AppHandle, text: String) -> Result<Outcome, Strin
             less_sure: outcome.less_sure,
             one_model_only: outcome.one_model_only,
             disabled: outcome.target.as_ref().is_some_and(|t| !t.enabled),
+            voice_missing: outcome.voice_missing,
             lesson: outcome.lesson.clone(),
             doc: outcome.doc.clone(),
         };
@@ -140,6 +147,7 @@ fn watch_pointed_window(app: AppHandle, window: u64) {
             let front = reader.find_window(own).ok().flatten();
             if pointer_should_hide(&pointed, front.as_ref()) {
                 overlay::hide_pointer(&app).ok();
+                crate::voice::stop(&app);
                 return;
             }
         }
@@ -163,6 +171,7 @@ fn pointer_should_hide(
 #[tauri::command]
 pub fn cancel_question(app: AppHandle) {
     app.state::<AskState>().cancel();
+    crate::voice::stop(&app);
 }
 
 #[cfg(test)]

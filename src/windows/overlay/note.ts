@@ -70,5 +70,6 @@ export function noteLines(note: PointNote): NoteLine[] {
     out.push({ kind: "small", key: "answer.sourceGuess" });
   }
   out.push({ kind: "small", key: "answer.youClick" });
+  if (note.voiceMissing) out.push({ kind: "small", key: "answer.noVoice" });
   return out;
 }

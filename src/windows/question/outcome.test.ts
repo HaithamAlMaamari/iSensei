@@ -45,6 +45,19 @@ describe("question box states", () => {
     }
   });
 
+  it("says once when an answer can't be read aloud, with a way to fix it", () => {
+    const v = describeOutcome(
+      outcome({
+        kind: "answer",
+        explanation: "Use Ctrl+B.",
+        voiceMissing: true,
+      }),
+      "ar",
+    );
+    expect(keys(v?.lines)).toContain("answer.noVoice");
+    expect(v?.settings).toBe("voice");
+  });
+
   it("names each working phase", () => {
     expect(phaseKey("reading")).toBe("answer.thinking");
     expect(phaseKey("thinking")).toBe("answer.finding");

@@ -26,6 +26,11 @@ describe("answer bubble", () => {
     ]);
   });
 
+  it("ends with the voice note when the answer can't be read aloud", () => {
+    const lines = noteLines({ ...base, voiceMissing: true }).map(keyOf);
+    expect(lines.at(-1)).toBe("answer.noVoice");
+  });
+
   it("uses its own words when the model's were in the wrong language", () => {
     expect(keyOf(noteLines({ ...base, explanation: " " })[0])).toBe(
       "answer.clickHere",

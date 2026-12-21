@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import ReactDOM from "react-dom/client";
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
-import { initI18n, useLanguage } from "../../i18n";
+import { i18n, initI18n, isLanguage, useLanguage } from "../../i18n";
 import { loadFonts } from "../../i18n/fonts";
 import {
   describeOutcome,
@@ -15,6 +15,7 @@ import {
   type ProgressEvent,
   type View,
 } from "./outcome";
+import { spokenText } from "./speech";
 import "./question.css";
 
 initI18n();
@@ -22,7 +23,8 @@ loadFonts();
 
 // Typed-question box (small, focusable window). Owned by WP1; strings by WP6;
 // the ask loop (Enter → read the window → brain → point or say why not) by WP5.
-// Typed questions only in v1; voice comes later.
+// Typed questions only in v1; spoken questions come later. Answers are read
+// aloud (v0.1.3): the same words the screen shows, in the answer's language.
 
 interface TestPoint {
   x: number;
@@ -57,6 +59,13 @@ function QuestionWindow() {
     };
   }, []);
 
+  const say = (o: Outcome) => {
+    const speechLang = isLanguage(o.language) ? o.language : lang;
+    const speech = spokenText(o, i18n.getFixedT(speechLang));
+    // Voice is a bonus: if it can't speak, the answer is still on screen.
+    if (speech) invoke("voice_say", { ...speech }).catch(() => {});
+  };
+
   const ask = (question: string) => {
     setView(null);
     setStatus("");
@@ -70,6 +79,7 @@ function QuestionWindow() {
         if (next === "clear") setText("");
         if (next === "select") selectQuestion.current = true;
         setView(describeOutcome(o, lang));
+        say(o);
       })
       .catch(() => {
         setBusy(null);
