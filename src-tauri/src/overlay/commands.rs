@@ -52,6 +52,12 @@ pub async fn hide_question_box(app: AppHandle) -> Result<(), String> {
     windows::hide_question_box(&app).map_err(err)
 }
 
+/// The question box page asks for the height its content needs (logical pixels).
+#[tauri::command]
+pub async fn fit_question_box(app: AppHandle, height: f64) -> Result<(), String> {
+    windows::fit_question_box(&app, height).map_err(err)
+}
+
 /// Called by each overlay page on load and resize. The first report is what lets the
 /// window grow to cover its monitor (WP5 safety: a page that never loads stays one pixel).
 #[tauri::command]
