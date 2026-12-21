@@ -183,7 +183,7 @@ function QuestionWindow() {
         <Mark size={26} />
         <input
           ref={input}
-          dir="auto"
+          dir={text ? "auto" : dir}
           value={text}
           placeholder={t("question.placeholder")}
           aria-label={t("question.placeholder")}

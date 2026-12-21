@@ -13,6 +13,8 @@
   font: 16px/1.45 var(--isensei-font);
   white-space: pre-wrap;
   unicode-bidi: plaintext;
+  /* A light edge so the bubble still shows over dark apps. */
+  border: 1px solid rgb(255 255 255 / 22%);
   box-shadow: 0 6px 18px rgb(27 30 63 / 30%);
 }
 

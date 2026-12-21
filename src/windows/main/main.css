@@ -127,6 +127,12 @@ header.row {
   gap: 0.9rem;
 }
 
+header .language {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .grow {
   flex: 1 1 auto;
 }

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import ReactDOM from "react-dom/client";
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
@@ -101,23 +101,36 @@ const SECTIONS = [
 ] as const;
 
 /**
- * The section being read: the last one whose top has scrolled past the upper
- * third of the window. Drives the highlight in the side menu.
+ * The section being read: the last one whose top has reached the top of the
+ * window (within a small band), or the last section once the page can't scroll
+ * further. Drives the highlight in the side menu. A fixed band, not a share of
+ * the window, so a tall maximised window doesn't pick the next section. A menu
+ * click picks its section outright, since a short last section can't scroll
+ * to the top.
  */
-function useCurrentSection(ready: boolean): string {
+const TOP_BAND = 96;
+
+function useCurrentSection(ready: boolean): [string, (id: string) => void] {
   const [current, setCurrent] = useState<string>(SECTIONS[0][0]);
+  // Until this time, scrolling caused by a menu click doesn't move the highlight.
+  const pickedUntil = useRef(0);
+  const pick = useCallback((id: string) => {
+    pickedUntil.current = Date.now() + 400;
+    setCurrent(id);
+  }, []);
   useEffect(() => {
     if (!ready) return;
     const update = () => {
+      if (Date.now() < pickedUntil.current) return;
       let found: string = SECTIONS[0][0];
       for (const [id] of SECTIONS) {
         const el = document.getElementById(`section-${id}`);
-        if (el && el.getBoundingClientRect().top <= window.innerHeight / 3)
-          found = id;
+        if (el && el.getBoundingClientRect().top <= TOP_BAND) found = id;
       }
       const atEnd =
+        window.scrollY > 0 &&
         window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 2;
+          document.documentElement.scrollHeight - 2;
       setCurrent(atEnd ? SECTIONS[SECTIONS.length - 1][0] : found);
     };
     update();
@@ -128,7 +141,7 @@ function useCurrentSection(ready: boolean): string {
       window.removeEventListener("resize", update);
     };
   }, [ready]);
-  return current;
+  return [current, pick];
 }
 
 function MainWindow() {
@@ -144,7 +157,9 @@ function MainWindow() {
   const [keysEpoch, setKeysEpoch] = useState(0);
   // null until settings load; then whether the setup walk-through is open.
   const [wizard, setWizard] = useState<boolean | null>(null);
-  const current = useCurrentSection(models !== null && voice !== null);
+  const [current, pickSection] = useCurrentSection(
+    models !== null && voice !== null,
+  );
 
   const loadSettings = useCallback(() => {
     invoke<VoiceInfo>("voice_settings").then(setVoice, () => setVoice(null));
@@ -208,6 +223,7 @@ function MainWindow() {
             key={id}
             href={`#section-${id}`}
             aria-current={current === id ? "location" : undefined}
+            onClick={() => pickSection(id)}
           >
             {t(key)}
           </a>
@@ -228,8 +244,8 @@ function MainWindow() {
             <h1>{APP_NAME}</h1>
             <p className="muted">{t("main.tagline")}</p>
           </div>
-          <label>
-            {t("language.label")}{" "}
+          <label className="language">
+            {t("language.label")}
             <select
               value={lang}
               onChange={(e) =>
