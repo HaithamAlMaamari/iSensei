@@ -314,8 +314,10 @@ function AzureCard({
   return (
     <div className="card">
       <div className="row">
-        <strong className="grow" lang="en" dir="ltr">
-          {engineName("azure")}
+        <strong className="grow">
+          <span lang="en" dir="ltr">
+            {engineName("azure")}
+          </span>
         </strong>
         <span className="chip" data-on={voice.stored.azure}>
           {t(voice.stored.azure ? "settings.keyStored" : "settings.keyMissing")}
@@ -434,8 +436,10 @@ function ElevenLabsCard({
   return (
     <div className="card">
       <div className="row">
-        <strong className="grow" lang="en" dir="ltr">
-          {engineName("elevenlabs")}
+        <strong className="grow">
+          <span lang="en" dir="ltr">
+            {engineName("elevenlabs")}
+          </span>
         </strong>
         <span className="chip" data-on={voice.stored.elevenlabs}>
           {t(
@@ -611,7 +615,7 @@ function CloudKey({
           {t("wizard.saveTest")}
         </button>
         {stored && (
-          <button type="button" onClick={() => void remove()}>
+          <button type="button" className="quiet" onClick={() => void remove()}>
             {t("settings.remove")}
           </button>
         )}

@@ -27,7 +27,7 @@ Locator order: UI Automation, then on-screen text, then vision. Answer order: re
 | `src/windows/main/`                             | Main window: setup checks, API keys, models                       | WP9          |
 | `src/windows/overlay/`, `src/windows/question/` | Cursor overlay and question box                                   | WP1          |
 | `src/i18n/`                                     | Arabic/English strings, RTL                                       | WP6          |
-| `src/lib/`                                      | Shared TypeScript helpers                                         | shared       |
+| `src/lib/`                                      | Shared helpers, colours (`theme.css`) and the mark (`mark.tsx`)   | shared       |
 | `src-tauri/src/overlay/`                        | Overlay windows, monitors, DPI                                    | WP1          |
 | `src-tauri/src/see/`                            | Window capture, UI Automation, OCR                                | WP2          |
 | `src-tauri/src/sidecar/`                        | Start sidecar, stdio JSON-RPC client                              | WP3          |

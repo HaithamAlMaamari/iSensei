@@ -84,6 +84,7 @@ export const en = {
     openSetup: "Open setup",
   },
   main: {
+    sections: "Sections",
     tagline:
       "An on-screen teacher. It points and explains; you do the clicking.",
     version: "Version {{version}}",

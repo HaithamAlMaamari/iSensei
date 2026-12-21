@@ -5,7 +5,7 @@ import type { DocPage, LessonStep, PointNote } from "./flight";
 export type NoteLine =
   | { kind: "words"; text: string }
   | {
-      kind: "words" | "warn" | "small";
+      kind: "words" | "warn" | "notice" | "small";
       key: string;
       options?: Record<string, unknown>;
     };
@@ -55,7 +55,7 @@ export function noteLines(note: PointNote): NoteLine[] {
     const key = RISK_KEYS[r];
     if (key) out.push({ kind: "warn", key });
   }
-  if (note.disabled) out.push({ kind: "warn", key: "answer.disabled" });
+  if (note.disabled) out.push({ kind: "notice", key: "answer.disabled" });
   if (note.lessSure) out.push({ kind: "small", key: "answer.lessSure" });
   if (note.oneModelOnly) out.push({ kind: "small", key: "answer.oneModel" });
   if (note.lesson) {

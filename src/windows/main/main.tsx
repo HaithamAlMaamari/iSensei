@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import ReactDOM from "react-dom/client";
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
@@ -36,6 +36,8 @@ import { arabicUnheard, type VoiceInfo } from "./voice";
 import { VoiceSection } from "./voicesection";
 import { DocsSection } from "./docs";
 import { LessonsSection } from "./lessons";
+import { Mark } from "../../lib/mark";
+import "../../lib/theme.css";
 import "./main.css";
 
 initI18n();
@@ -88,6 +90,60 @@ function scrollToSection(section: string) {
   );
 }
 
+/** The side menu: each section's id and the key of its heading. */
+const SECTIONS = [
+  ["ocr", "setup.title"],
+  ["keys", "settings.keysTitle"],
+  ["models", "settings.modelsTitle"],
+  ["lessons", "lessons.title"],
+  ["docs", "docs.title"],
+  ["voice", "voice.title"],
+] as const;
+
+/**
+ * The section being read: the last one whose top has reached the top of the
+ * window (within a small band), or the last section once the page can't scroll
+ * further. Drives the highlight in the side menu. A fixed band, not a share of
+ * the window, so a tall maximised window doesn't pick the next section. A menu
+ * click picks its section outright, since a short last section can't scroll
+ * to the top.
+ */
+const TOP_BAND = 96;
+
+function useCurrentSection(ready: boolean): [string, (id: string) => void] {
+  const [current, setCurrent] = useState<string>(SECTIONS[0][0]);
+  // Until this time, scrolling caused by a menu click doesn't move the highlight.
+  const pickedUntil = useRef(0);
+  const pick = useCallback((id: string) => {
+    pickedUntil.current = Date.now() + 400;
+    setCurrent(id);
+  }, []);
+  useEffect(() => {
+    if (!ready) return;
+    const update = () => {
+      if (Date.now() < pickedUntil.current) return;
+      let found: string = SECTIONS[0][0];
+      for (const [id] of SECTIONS) {
+        const el = document.getElementById(`section-${id}`);
+        if (el && el.getBoundingClientRect().top <= TOP_BAND) found = id;
+      }
+      const atEnd =
+        window.scrollY > 0 &&
+        window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 2;
+      setCurrent(atEnd ? SECTIONS[SECTIONS.length - 1][0] : found);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [ready]);
+  return [current, pick];
+}
+
 function MainWindow() {
   const { t, lang, dir, setLanguage } = useLanguage();
   const [info, setInfo] = useState<AppInfo | null>(null);
@@ -101,6 +157,9 @@ function MainWindow() {
   const [keysEpoch, setKeysEpoch] = useState(0);
   // null until settings load; then whether the setup walk-through is open.
   const [wizard, setWizard] = useState<boolean | null>(null);
+  const [current, pickSection] = useCurrentSection(
+    models !== null && voice !== null,
+  );
 
   const loadSettings = useCallback(() => {
     invoke<VoiceInfo>("voice_settings").then(setVoice, () => setVoice(null));
@@ -157,97 +216,115 @@ function MainWindow() {
   }, [loadSettings, openSetup]);
 
   return (
-    <main className="main" lang={lang} dir={dir}>
-      <header className="row">
-        <div className="grow">
-          <h1>{APP_NAME}</h1>
-          <p className="muted">{t("main.tagline")}</p>
-        </div>
-        <label>
-          {t("language.label")}{" "}
-          <select
-            value={lang}
-            onChange={(e) =>
-              isLanguage(e.target.value) && setLanguage(e.target.value)
-            }
+    <div className="shell" lang={lang} dir={dir}>
+      <nav className="sections" aria-label={t("main.sections")}>
+        {SECTIONS.map(([id, key]) => (
+          <a
+            key={id}
+            href={`#section-${id}`}
+            aria-current={current === id ? "location" : undefined}
+            onClick={() => pickSection(id)}
           >
-            {LANGUAGES.map((l) => (
-              <option key={l} value={l} lang={l}>
-                {t("language.name", { lng: l })}
-              </option>
-            ))}
-          </select>
-        </label>
-      </header>
-
-      {wizard && models && keys && (
-        <SetupWizard
-          models={models}
-          keys={keys}
-          arabicOcrMissing={check?.platform === "windows" && !check.arabicOcr}
-          arabicVoiceMissing={voice !== null && arabicUnheard(voice)}
-          onKeys={(k) => {
-            setKeys(k);
-            setKeysEpoch((e) => e + 1);
-          }}
-          onClose={closeSetup}
-          onUseLocal={() => {
-            setWizard(false);
-            scrollToSection("models");
-          }}
-        />
-      )}
-
-      <SetupChecks
-        check={check}
-        models={models}
-        keys={keys}
-        onRecheck={runCheck}
-        onOpenSetup={wizard === false ? openSetup : undefined}
-      />
-
-      {down && (
-        <p className="note" data-tone="error" role="alert">
-          {t("settings.sidecarDown")}
-        </p>
-      )}
-      {models && keys && (
-        <>
-          <KeysSection
-            models={models}
-            keys={keys}
-            epoch={keysEpoch}
-            onChange={setKeys}
-          />
-          {/* Keyed by what was loaded, so a reload resets unsaved edits. */}
-          <ModelsSection
-            key={JSON.stringify(models)}
-            models={models}
-            onSaved={setModels}
-          />
-          <LessonsSection />
-          <DocsSection />
-        </>
-      )}
-      {voice && (
-        <VoiceSection
-          key={JSON.stringify(voice)}
-          voice={voice}
-          canOpenLanguageSettings={check?.canOpenLanguageSettings ?? false}
-          onSaved={setVoice}
-        />
-      )}
-
-      <footer className="row muted">
-        <span className="grow">
-          {info && t("main.version", { version: info.version })} ·{" "}
-          {t("main.closeHint")}
-        </span>
-        <button type="button" onClick={() => void invoke("quit_app")}>
+            {t(key)}
+          </a>
+        ))}
+        <span className="grow" />
+        <button
+          type="button"
+          className="quiet"
+          onClick={() => void invoke("quit_app")}
+        >
           {t("main.quit")}
         </button>
-      </footer>
-    </main>
+      </nav>
+      <main className="main">
+        <header className="row">
+          <Mark size={44} />
+          <div className="grow">
+            <h1>{APP_NAME}</h1>
+            <p className="muted">{t("main.tagline")}</p>
+          </div>
+          <label className="language">
+            {t("language.label")}
+            <select
+              value={lang}
+              onChange={(e) =>
+                isLanguage(e.target.value) && setLanguage(e.target.value)
+              }
+            >
+              {LANGUAGES.map((l) => (
+                <option key={l} value={l} lang={l}>
+                  {t("language.name", { lng: l })}
+                </option>
+              ))}
+            </select>
+          </label>
+        </header>
+
+        {wizard && models && keys && (
+          <SetupWizard
+            models={models}
+            keys={keys}
+            arabicOcrMissing={check?.platform === "windows" && !check.arabicOcr}
+            arabicVoiceMissing={voice !== null && arabicUnheard(voice)}
+            onKeys={(k) => {
+              setKeys(k);
+              setKeysEpoch((e) => e + 1);
+            }}
+            onClose={closeSetup}
+            onUseLocal={() => {
+              setWizard(false);
+              scrollToSection("models");
+            }}
+          />
+        )}
+
+        <SetupChecks
+          check={check}
+          models={models}
+          keys={keys}
+          onRecheck={runCheck}
+          onOpenSetup={wizard === false ? openSetup : undefined}
+        />
+
+        {down && (
+          <p className="note" data-tone="error" role="alert">
+            {t("settings.sidecarDown")}
+          </p>
+        )}
+        {models && keys && (
+          <>
+            <KeysSection
+              models={models}
+              keys={keys}
+              epoch={keysEpoch}
+              onChange={setKeys}
+            />
+            {/* Keyed by what was loaded, so a reload resets unsaved edits. */}
+            <ModelsSection
+              key={JSON.stringify(models)}
+              models={models}
+              onSaved={setModels}
+            />
+            <LessonsSection />
+            <DocsSection />
+          </>
+        )}
+        {voice && (
+          <VoiceSection
+            key={JSON.stringify(voice)}
+            voice={voice}
+            canOpenLanguageSettings={check?.canOpenLanguageSettings ?? false}
+            onSaved={setVoice}
+          />
+        )}
+
+        <footer className="muted">
+          {info && t("main.version", { version: info.version })} ·{" "}
+          {t("main.closeHint")}
+        </footer>
+      </main>
+    </div>
   );
 }
 
@@ -275,8 +352,11 @@ function SetupChecks({
   return (
     <section id="section-ocr" aria-labelledby="setup-title">
       <h2 id="setup-title">{t("setup.title")}</h2>
-      <p>
-        {t("setup.hotkey")} <kbd dir="ltr">Ctrl+Shift+Space</kbd>
+      <p>{t("setup.hotkey")}</p>
+      <p className="hotkey">
+        <span dir="ltr">
+          <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd>
+        </span>
       </p>
       {check && !windows && <p className="note">{t("setup.notWindows")}</p>}
       {check && windows && check.arabicOcr && (
@@ -480,7 +560,7 @@ function KeyRow({
           {t("settings.save")}
         </button>
         {stored && (
-          <button type="button" onClick={() => void remove()}>
+          <button type="button" className="quiet" onClick={() => void remove()}>
             {t("settings.remove")}
           </button>
         )}

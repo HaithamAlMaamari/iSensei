@@ -20,6 +20,7 @@ import { noteLines } from "./note";
 import { bubbleLayout, withHeight } from "../../i18n/bubble";
 import { loadFonts } from "../../i18n/fonts";
 import { directionOf } from "../../lib/app";
+import "../../lib/theme.css";
 import "../../i18n/bubble.css";
 import "./overlay.css";
 
@@ -117,6 +118,7 @@ function OverlayWindow() {
   return (
     <>
       {target && <Target at={target} />}
+      {at && frame.kind === "landed" && <Landing at={at} />}
       {at && <Pointer at={at} />}
       {at && frame.kind === "landed" && event.label && !event.note && (
         <Label at={at} text={event.label} />
@@ -150,10 +152,50 @@ function Pointer({ at }: { at: Point }) {
       >
         <path
           d="M0 0 L0 23 L6.2 17.6 L10.4 27.4 L14.6 25.6 L10.4 16 L18.6 16 Z"
-          fill="#2f7bff"
-          stroke="#fff"
+          style={{ fill: "var(--marker)", stroke: "var(--ink)" }}
           strokeWidth="1.6"
           strokeLinejoin="round"
+        />
+      </svg>
+    </div>
+  );
+}
+
+const LANDING_R = 18;
+
+/**
+ * Where the pointer landed: a soft marker ring around its tip, the same shape
+ * as the app icon. Drawn under the pointer, only once it has landed.
+ */
+function Landing({ at }: { at: Point }) {
+  return (
+    <div
+      className="landing"
+      style={{
+        transform: `translate3d(${at.x - LANDING_R}px, ${at.y - LANDING_R}px, 0)`,
+      }}
+    >
+      <svg
+        width={2 * LANDING_R}
+        height={2 * LANDING_R}
+        viewBox={`0 0 ${2 * LANDING_R} ${2 * LANDING_R}`}
+        aria-hidden="true"
+      >
+        {/* Ink under the yellow, so the ring shows on white and yellow too. */}
+        <circle
+          cx={LANDING_R}
+          cy={LANDING_R}
+          r={LANDING_R - 3}
+          style={{ fill: "var(--marker)", stroke: "var(--ink)" }}
+          fillOpacity="0.16"
+          strokeWidth="5"
+        />
+        <circle
+          cx={LANDING_R}
+          cy={LANDING_R}
+          r={LANDING_R - 3}
+          style={{ fill: "none", stroke: "var(--marker)" }}
+          strokeWidth="2.5"
         />
       </svg>
     </div>
@@ -213,7 +255,7 @@ function NoteBubble({ at, event }: { at: Point; event: FlightEvent }) {
   return (
     <div
       ref={ref}
-      className="bubble answer"
+      className={`bubble answer${note.risk.length > 0 ? " risky" : ""}`}
       lang={lang}
       dir={dir}
       data-dir={dir}

@@ -16,6 +16,8 @@ import {
   type View,
 } from "./outcome";
 import { spokenText } from "./speech";
+import { Mark } from "../../lib/mark";
+import "../../lib/theme.css";
 import "./question.css";
 
 initI18n();
@@ -177,16 +179,19 @@ function QuestionWindow() {
 
   return (
     <main className="box" lang={lang} dir={dir}>
-      <input
-        ref={input}
-        dir="auto"
-        value={text}
-        placeholder={t("question.placeholder")}
-        aria-label={t("question.placeholder")}
-        onChange={(e) => setText(e.target.value)}
-        onKeyDown={onKeyDown}
-        aria-busy={busy !== null}
-      />
+      <div className="field">
+        <Mark size={26} />
+        <input
+          ref={input}
+          dir={text ? "auto" : dir}
+          value={text}
+          placeholder={t("question.placeholder")}
+          aria-label={t("question.placeholder")}
+          onChange={(e) => setText(e.target.value)}
+          onKeyDown={onKeyDown}
+          aria-busy={busy !== null}
+        />
+      </div>
       {busy && (
         <div className="answer working" role="status">
           <span className="spinner" aria-hidden="true" />
@@ -232,7 +237,12 @@ function QuestionWindow() {
         >
           {t("language.switchTo")}
         </button>
-        <button type="button" onClick={() => setShowTests(!showTests)}>
+        <button
+          type="button"
+          className="quiet"
+          aria-expanded={showTests}
+          onClick={() => setShowTests(!showTests)}
+        >
           {t("question.tests")}
         </button>
       </div>

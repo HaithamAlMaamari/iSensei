@@ -37,6 +37,7 @@ export function spokenText(o: Outcome, t: Lookup): Speech | null {
         (l) =>
           l.kind === "words" ||
           l.kind === "warn" ||
+          l.kind === "notice" ||
           ("key" in l && SPOKEN_SMALL.has(l.key)),
       )
       .map((l) => ("text" in l ? l.text : t(l.key)))

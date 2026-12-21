@@ -52,3 +52,16 @@ v0.1 builds are unsigned. Before binaries are published:
 - **Sign the sidecar's own files** in `sidecar-runtime\` (`.pyd` and `.dll` files without a signature) in `build-installer.ps1`, before `tauri build` packs them. Smart App Control on Windows 11 checks DLLs as well as the exe.
 - **Keep secrets out of the repo.** Signing runs in CI from repository secrets (or the signing service's own CI), never from a key file in the tree.
 - Expect SmartScreen warnings to fade only as signed downloads build reputation.
+
+## App icon
+
+The icons in `src-tauri/icons/` are drawn from two sources: `icon.svg` for 48 px and up, and `icon-small.svg`, a bolder drawing that stays legible at 16 to 32 px. To redraw them:
+
+```sh
+npx tauri icon src-tauri/icons/icon.svg -o src-tauri/icons          # all sizes (delete the android/, ios/ and 64x64.png it adds)
+npx tauri icon src-tauri/icons/icon-small.svg -o small -p 16,24,32  # small sizes
+npx tauri icon src-tauri/icons/icon.svg -o big -p 48,64,256
+magick small/16x16.png small/24x24.png small/32x32.png big/48x48.png big/64x64.png big/256x256.png src-tauri/icons/icon.ico
+```
+
+Then copy `small/32x32.png` over `src-tauri/icons/32x32.png`, and use `icon-small.svg` for `Square30x30Logo.png` and `Square44x44Logo.png` (run the first command on it into a scratch folder).

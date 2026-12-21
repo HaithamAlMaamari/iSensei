@@ -1,3 +1,5 @@
+<img src="src-tauri/icons/icon.svg" alt="" width="72">
+
 # Hi, this is iSensei.
 
 An AI teacher for Windows that points at the button you need and tells you what it does, in English or Arabic. It never clicks for you, so you actually learn.
