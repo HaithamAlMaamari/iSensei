@@ -6,9 +6,9 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ## [0.1.3] - not released yet
 
-Reads answers aloud, answers from company docs, and adds recorded lessons as a preview.
+Reads answers aloud, and adds recorded lessons and company docs answers as previews.
 
-<!-- RELEASE TEST: set the release date above, and add the 0.1.3 release test results (live pointing re-run per language, company docs 98 questions on this code) below before publishing. -->
+<!-- RELEASE: set the release date above when publishing. -->
 
 ### Added
 
@@ -18,8 +18,9 @@ Reads answers aloud, answers from company docs, and adds recorded lessons as a p
 - Local models only also keeps answers away from cloud voices.
 - If an answer can't be read aloud (for example Arabic with no Arabic voice on the computer and no cloud key), iSensei says so once, with how to fix it.
 - Recorded lessons (preview): record a task once in the main window, and iSensei answers matching questions from that lesson first, pointing at the step the person is on. Lessons are plain TOML files with small pictures and no screen coordinates; typed text is never recorded. Both models must agree on the lesson and on the step's control before it points. The Lessons section and answers from a lesson are marked preview. Lesson test (275 cases, 5 apps): 0 wrong points; pointed when it should 89.8% in English and 85.1% in Arabic (measured before the lesson output limit fix listed below). A lesson recorded with the app in one language often says "not sure" on the other. Details: [docs/lessons.md](docs/lessons.md).
-- Company docs: put your team's how-to pages (Markdown, text or HTML) in the docs folder, and iSensei answers from them after recorded lessons. The search runs on your computer; only the few passages that fit a question are sent to your models, both models must agree on the passage and then on the control, and the answer names the page it came from. Docs test (98 questions, 5 apps; full run plus a re-ask of 5 after the last fix): 0 wrong answers; right 92% in English and 92% in Arabic on questions that have a page. Details: [docs/company-docs.md](docs/company-docs.md).
+- Company docs (preview): put your team's how-to pages (Markdown, text or HTML) in the docs folder, and iSensei answers from them after recorded lessons. The search runs on your computer; only the few passages that fit a question are sent to your models, both models must agree on the passage and then on the control, and the answer names the page it came from. The Company docs section and answers from a page are marked preview. Docs test on the release code (98 questions, 5 apps): right 35 of 39 in English and 24 of 26 in Arabic on questions that have a page; 1 wrong answer (Arabic); all 33 questions that should get no docs answer got none. Details: [docs/company-docs.md](docs/company-docs.md).
 - Docs search bench (`isensei-bench docs`): sample how-to pages for Calc, Writer, Paint, Calculator and Settings (including an HTML page, an untagged page, an outdated page and one with planted instructions), and 98 questions in English and Arabic, checked without models; a live mode asks both models on captured screens, with a dollar cap, a stop after 2 wrong points and every case saved.
+- Pointing test asked live on 0.1.3: LibreOffice Calc 213 questions in English and 426 in Arabic (Calc in English and in Arabic), right 96.2% in both, wrong 0 and 1; Paint 82 per language, right 98.8% in English and 97.6% in Arabic, wrong 1 and 2. Calculator, Windows Settings and LibreOffice Writer were not re-tested; their latest figures are from the 0.1.2 test.
 - Lesson test bench (`isensei-bench lessons`): 26 lessons and 305 cases, a free check with no models, and a paid live run that saves every case (what each model picked, the decision and its reason) so runs can be scored and reported together again for free.
 
 ### Changed
