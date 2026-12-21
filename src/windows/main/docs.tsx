@@ -27,8 +27,11 @@ export function DocsSection() {
   const pages = list?.pages ?? [];
   return (
     <section>
-      <h2>{t("docs.title")}</h2>
+      <h2>
+        {t("docs.title")} <span className="tag">{t("docs.preview")}</span>
+      </h2>
       <p className="muted">{t("docs.intro")}</p>
+      <p className="muted">{t("docs.previewNote")}</p>
       {list && pages.length === 0 && <p className="muted">{t("docs.none")}</p>}
       {pages.length > 0 && (
         <ul>
