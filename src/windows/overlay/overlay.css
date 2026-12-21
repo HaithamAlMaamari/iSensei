@@ -22,7 +22,33 @@ body,
 
 .pointer svg {
   display: block;
-  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 45%));
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 40%));
+}
+
+/* The highlight ring where the pointer landed. */
+.landing {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  direction: ltr;
+}
+
+.landing svg {
+  display: block;
+  animation: land 180ms ease-out;
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing svg {
+    animation: none;
+  }
 }
 
 /* The explanation bubble is styled in src/i18n/bubble.css. */
@@ -40,13 +66,13 @@ body,
 }
 
 .bubble.answer .line.warn {
-  color: #ffd479;
+  color: var(--careful-on-ink);
   font-weight: 600;
 }
 
 .bubble.answer .line.small {
-  font-size: 12.5px;
-  color: #b9c0d4;
+  font-size: 13px;
+  color: var(--on-ink-muted);
 }
 
 /* Safety: a dev-server error overlay must never cover the user's screen. */

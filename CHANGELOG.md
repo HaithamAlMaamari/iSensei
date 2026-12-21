@@ -4,6 +4,13 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
+### Changed
+
+- New look: an iSensei app icon (the pointer landing inside its highlight ring) in place of the placeholder icon, ink and marker-yellow colours, and IBM Plex Sans for English to match the IBM Plex Sans Arabic already used for Arabic.
+- The pointer is marker yellow, so it stands out from the blue most apps use for links and selections, and a soft ring marks where it lands.
+- The question box shows the mark in the field, larger text, and a quieter Tests button.
+- The main window has a side menu for its sections and is a little wider.
+
 ## [0.1.3] - not released yet
 
 Reads answers aloud, answers from company docs, and adds recorded lessons as a preview.

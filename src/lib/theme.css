@@ -1,0 +1,23 @@
+/* iSensei colours, shared by every window. Marker yellow belongs to the
+   pointer and its highlight only; controls use ink. Text colours pass 4.5:1 on
+   the background they are named for. */
+:root {
+  --ink: #1b1e3f; /* text on light, dark surfaces, the app icon */
+  --ink-raised: #2b2f57; /* borders and raised parts on ink */
+  --ink-deep: #12152e; /* fields on ink */
+  --paper: #f5f6fa; /* window background */
+  --surface: #fff; /* cards and fields on paper */
+  --line: #dde0ea; /* dividers on paper */
+  --line-strong: #b9bed3; /* field borders on paper */
+  --slate: #4a4f72; /* secondary text on paper */
+  --on-ink: #fff; /* text on ink */
+  --on-ink-muted: #a9aecd; /* secondary text on ink */
+  --marker: #ffc933; /* the pointer and its highlight */
+  --agree: #1e7a50; /* ready, saved, both models agree (text on paper) */
+  --agree-soft: #e2f4ea;
+  --careful: #c42b34; /* delete, send, pay; errors (text on paper) */
+  --careful-soft: #fde8e9;
+  --careful-on-ink: #ff9aa0;
+  --notice-soft: #fff3d1; /* something to set up */
+  --notice-text: #6e4a00;
+}

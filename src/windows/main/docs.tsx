@@ -26,8 +26,8 @@ export function DocsSection() {
 
   const pages = list?.pages ?? [];
   return (
-    <section>
-      <h2>{t("docs.title")}</h2>
+    <section id="section-docs" aria-labelledby="docs-title">
+      <h2 id="docs-title">{t("docs.title")}</h2>
       <p className="muted">{t("docs.intro")}</p>
       {list && pages.length === 0 && <p className="muted">{t("docs.none")}</p>}
       {pages.length > 0 && (

@@ -171,6 +171,7 @@ describe("CSS rules for right-to-left", () => {
 
   it("found the stylesheets", () => {
     expect(Object.keys(css).sort()).toEqual([
+      "../lib/theme.css",
       "../windows/main/main.css",
       "../windows/overlay/overlay.css",
       "../windows/question/question.css",

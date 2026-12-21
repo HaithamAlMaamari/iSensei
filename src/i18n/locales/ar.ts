@@ -89,6 +89,7 @@ export const ar = {
     openSetup: "فتح الإعداد",
   },
   main: {
+    sections: "الأقسام",
     tagline: "مدرّب على الشاشة: يشير إلى الخطوات ويشرحها، وأنت تضغط بنفسك.",
     version: "الإصدار {{version}}",
     quit: "إنهاء iSensei",

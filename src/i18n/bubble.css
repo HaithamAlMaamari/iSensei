@@ -6,14 +6,14 @@
   top: 0;
   left: 0; /* screen */
   max-inline-size: 22rem;
-  padding: 0.45rem 0.7rem;
-  border-radius: 0.6rem;
-  background: rgb(20 24 38);
-  color: #fff;
-  font: 15px/1.45 var(--isensei-font);
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.8rem;
+  background: var(--ink);
+  color: var(--on-ink);
+  font: 16px/1.45 var(--isensei-font);
   white-space: pre-wrap;
   unicode-bidi: plaintext;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 35%);
+  box-shadow: 0 6px 18px rgb(27 30 63 / 30%);
 }
 
 .bubble:lang(ar),

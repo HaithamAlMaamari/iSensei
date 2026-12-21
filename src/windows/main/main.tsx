@@ -36,6 +36,8 @@ import { arabicUnheard, type VoiceInfo } from "./voice";
 import { VoiceSection } from "./voicesection";
 import { DocsSection } from "./docs";
 import { LessonsSection } from "./lessons";
+import { Mark } from "../../lib/mark";
+import "../../lib/theme.css";
 import "./main.css";
 
 initI18n();
@@ -87,6 +89,16 @@ function scrollToSection(section: string) {
       ?.scrollIntoView({ block: "start" }),
   );
 }
+
+/** The side menu: each section's id and the key of its heading. */
+const SECTIONS = [
+  ["ocr", "setup.title"],
+  ["keys", "settings.keysTitle"],
+  ["models", "settings.modelsTitle"],
+  ["lessons", "lessons.title"],
+  ["docs", "docs.title"],
+  ["voice", "voice.title"],
+] as const;
 
 function MainWindow() {
   const { t, lang, dir, setLanguage } = useLanguage();
@@ -157,97 +169,107 @@ function MainWindow() {
   }, [loadSettings, openSetup]);
 
   return (
-    <main className="main" lang={lang} dir={dir}>
-      <header className="row">
-        <div className="grow">
-          <h1>{APP_NAME}</h1>
-          <p className="muted">{t("main.tagline")}</p>
-        </div>
-        <label>
-          {t("language.label")}{" "}
-          <select
-            value={lang}
-            onChange={(e) =>
-              isLanguage(e.target.value) && setLanguage(e.target.value)
-            }
-          >
-            {LANGUAGES.map((l) => (
-              <option key={l} value={l} lang={l}>
-                {t("language.name", { lng: l })}
-              </option>
-            ))}
-          </select>
-        </label>
-      </header>
+    <div className="shell" lang={lang} dir={dir}>
+      <nav className="sections" aria-label={t("main.sections")}>
+        {SECTIONS.map(([id, key]) => (
+          <a key={id} href={`#section-${id}`}>
+            {t(key)}
+          </a>
+        ))}
+      </nav>
+      <main className="main">
+        <header className="row">
+          <Mark size={44} />
+          <div className="grow">
+            <h1>{APP_NAME}</h1>
+            <p className="muted">{t("main.tagline")}</p>
+          </div>
+          <label>
+            {t("language.label")}{" "}
+            <select
+              value={lang}
+              onChange={(e) =>
+                isLanguage(e.target.value) && setLanguage(e.target.value)
+              }
+            >
+              {LANGUAGES.map((l) => (
+                <option key={l} value={l} lang={l}>
+                  {t("language.name", { lng: l })}
+                </option>
+              ))}
+            </select>
+          </label>
+        </header>
 
-      {wizard && models && keys && (
-        <SetupWizard
-          models={models}
-          keys={keys}
-          arabicOcrMissing={check?.platform === "windows" && !check.arabicOcr}
-          arabicVoiceMissing={voice !== null && arabicUnheard(voice)}
-          onKeys={(k) => {
-            setKeys(k);
-            setKeysEpoch((e) => e + 1);
-          }}
-          onClose={closeSetup}
-          onUseLocal={() => {
-            setWizard(false);
-            scrollToSection("models");
-          }}
-        />
-      )}
-
-      <SetupChecks
-        check={check}
-        models={models}
-        keys={keys}
-        onRecheck={runCheck}
-        onOpenSetup={wizard === false ? openSetup : undefined}
-      />
-
-      {down && (
-        <p className="note" data-tone="error" role="alert">
-          {t("settings.sidecarDown")}
-        </p>
-      )}
-      {models && keys && (
-        <>
-          <KeysSection
+        {wizard && models && keys && (
+          <SetupWizard
             models={models}
             keys={keys}
-            epoch={keysEpoch}
-            onChange={setKeys}
+            arabicOcrMissing={check?.platform === "windows" && !check.arabicOcr}
+            arabicVoiceMissing={voice !== null && arabicUnheard(voice)}
+            onKeys={(k) => {
+              setKeys(k);
+              setKeysEpoch((e) => e + 1);
+            }}
+            onClose={closeSetup}
+            onUseLocal={() => {
+              setWizard(false);
+              scrollToSection("models");
+            }}
           />
-          {/* Keyed by what was loaded, so a reload resets unsaved edits. */}
-          <ModelsSection
-            key={JSON.stringify(models)}
-            models={models}
-            onSaved={setModels}
-          />
-          <LessonsSection />
-          <DocsSection />
-        </>
-      )}
-      {voice && (
-        <VoiceSection
-          key={JSON.stringify(voice)}
-          voice={voice}
-          canOpenLanguageSettings={check?.canOpenLanguageSettings ?? false}
-          onSaved={setVoice}
-        />
-      )}
+        )}
 
-      <footer className="row muted">
-        <span className="grow">
-          {info && t("main.version", { version: info.version })} ·{" "}
-          {t("main.closeHint")}
-        </span>
-        <button type="button" onClick={() => void invoke("quit_app")}>
-          {t("main.quit")}
-        </button>
-      </footer>
-    </main>
+        <SetupChecks
+          check={check}
+          models={models}
+          keys={keys}
+          onRecheck={runCheck}
+          onOpenSetup={wizard === false ? openSetup : undefined}
+        />
+
+        {down && (
+          <p className="note" data-tone="error" role="alert">
+            {t("settings.sidecarDown")}
+          </p>
+        )}
+        {models && keys && (
+          <>
+            <KeysSection
+              models={models}
+              keys={keys}
+              epoch={keysEpoch}
+              onChange={setKeys}
+            />
+            {/* Keyed by what was loaded, so a reload resets unsaved edits. */}
+            <ModelsSection
+              key={JSON.stringify(models)}
+              models={models}
+              onSaved={setModels}
+            />
+            <LessonsSection />
+            <DocsSection />
+          </>
+        )}
+        {voice && (
+          <VoiceSection
+            key={JSON.stringify(voice)}
+            voice={voice}
+            canOpenLanguageSettings={check?.canOpenLanguageSettings ?? false}
+            onSaved={setVoice}
+          />
+        )}
+
+        <footer className="row muted">
+          <span className="grow">
+            {info && t("main.version", { version: info.version })} ·{" "}
+            {t("main.closeHint")}
+          </span>
+          <button type="button" onClick={() => void invoke("quit_app")}>
+            {t("main.quit")}
+          </button>
+        </footer>
+      </main>
+    </div>
   );
 }
 
