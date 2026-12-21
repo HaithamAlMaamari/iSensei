@@ -8,6 +8,8 @@ An AI teacher for Windows that points at the button you need and tells you what 
 
 ## Test results
 
+<!-- RELEASE TEST: replace the table and note below with the 0.1.3 release test results (live pointing re-run) once it is done. -->
+
 Two models from different companies must agree on the control before iSensei points. If they don't, it says "not sure". The bar, per language: at least 90% right and under 2% wrong. "Not sure" never counts as wrong.
 
 | Apps                                                            | Questions per language | English right | Arabic right | Wrong (EN / AR) |
@@ -30,17 +32,21 @@ Full guide: [docs/installing.md](docs/installing.md).
 - **Windows native.**
 - **English and Arabic**, with a full right-to-left interface.
 - **Says "I'm not sure" instead of guessing** (see [Test results](#test-results)). Test bench details: [bench/](bench/README.md).
+- **Reads answers aloud** in English and Arabic, with the computer's own voice or an Azure or ElevenLabs voice and your own key. Details: [docs/voice.md](docs/voice.md).
+- **Answers from your team's own how-to pages** before falling back to the models' own knowledge, which it labels as a best guess. Details: [docs/company-docs.md](docs/company-docs.md).
 - **Private.** It sees only the window you ask about, hides passwords and card numbers before anything leaves your PC, and uses your own keys. Details: [docs/privacy.md](docs/privacy.md).
 
 ## Limits
 
-v0.1 is Windows 10 and 11 only, takes typed questions only, and can't see apps running as administrator. A question costs about 4 US cents with the default models.
+iSensei is Windows 10 and 11 only, takes typed questions only (it can read its answers aloud), and can't see apps running as administrator. A question costs about 4 US cents with the default models.
 
-Recorded lessons (on `main`, not yet in a release) are a preview: in our lesson test they pointed wrong 0 times in 275 cases, but pointed when they should only 89.8% of the time in English and 85.1% in Arabic, and a lesson recorded with the app in one language often says "not sure" on the other. Details: [docs/lessons.md](docs/lessons.md).
+Recorded lessons are a preview: in our lesson test they pointed wrong 0 times in 275 cases, but pointed when they should only 89.8% of the time in English and 85.1% in Arabic (measured before a later fix to how a lesson is picked), and a lesson recorded with the app in one language often says "not sure" on the other. Details: [docs/lessons.md](docs/lessons.md).
+
+Company docs answers are new. In our docs test (98 questions, 5 apps) they gave 0 wrong answers and were right 36 of 39 times in English and 24 of 26 in Arabic on questions that have a page. Those figures combine a full run with a re-ask of 5 questions after the last fix, not one run of the released code. When a page's next control isn't on screen yet, iSensei answers as a best guess instead of from the page. Details: [docs/company-docs.md](docs/company-docs.md).
 
 ## Roadmap
 
-macOS, voice questions and answers, company docs, better recorded lessons, and an API so other tools can build iSensei in.
+macOS, spoken questions, better recorded lessons, and an API so other tools can build iSensei in.
 
 ## Build from source
 

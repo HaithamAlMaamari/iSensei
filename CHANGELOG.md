@@ -4,6 +4,12 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
+## [0.1.3] - not released yet
+
+Reads answers aloud, answers from company docs, and adds recorded lessons as a preview.
+
+<!-- RELEASE TEST: set the release date above, and add the 0.1.3 release test results (live pointing re-run per language, company docs 98 questions on this code) below before publishing. -->
+
 ### Added
 
 - Spoken explanations: when iSensei points, it reads the answer aloud in the question's language, with the same words the bubble shows (and any delete, send or pay warning, and "less sure"). Plain answers are read too. It only speaks; it still never clicks or types.
@@ -11,7 +17,7 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 - **Voice** settings in the main window: turn reading aloud on or off, choose the voice for each language from a list (Andrew for English and Hamdan for Arabic by default, or type any other Azure voice), add or test a cloud key, and test English and Arabic. Setup mentions the voice and that a key is optional.
 - Local models only also keeps answers away from cloud voices.
 - If an answer can't be read aloud (for example Arabic with no Arabic voice on the computer and no cloud key), iSensei says so once, with how to fix it.
-- Recorded lessons (preview): record a task once in the main window, and iSensei answers matching questions from that lesson first, pointing at the step the person is on. Lessons are plain TOML files with small pictures and no screen coordinates; typed text is never recorded. Both models must agree on the lesson and on the step's control before it points. The Lessons section and answers from a lesson are marked preview. Lesson test (275 cases, 5 apps): 0 wrong points; pointed when it should 89.8% in English and 85.1% in Arabic. A lesson recorded with the app in one language often says "not sure" on the other. Details: [docs/lessons.md](docs/lessons.md).
+- Recorded lessons (preview): record a task once in the main window, and iSensei answers matching questions from that lesson first, pointing at the step the person is on. Lessons are plain TOML files with small pictures and no screen coordinates; typed text is never recorded. Both models must agree on the lesson and on the step's control before it points. The Lessons section and answers from a lesson are marked preview. Lesson test (275 cases, 5 apps): 0 wrong points; pointed when it should 89.8% in English and 85.1% in Arabic (measured before the lesson output limit fix listed below). A lesson recorded with the app in one language often says "not sure" on the other. Details: [docs/lessons.md](docs/lessons.md).
 - Company docs: put your team's how-to pages (Markdown, text or HTML) in the docs folder, and iSensei answers from them after recorded lessons. The search runs on your computer; only the few passages that fit a question are sent to your models, both models must agree on the passage and then on the control, and the answer names the page it came from. Docs test (98 questions, 5 apps; full run plus a re-ask of 5 after the last fix): 0 wrong answers; right 92% in English and 92% in Arabic on questions that have a page. Details: [docs/company-docs.md](docs/company-docs.md).
 - Docs search bench (`isensei-bench docs`): sample how-to pages for Calc, Writer, Paint, Calculator and Settings (including an HTML page, an untagged page, an outdated page and one with planted instructions), and 98 questions in English and Arabic, checked without models; a live mode asks both models on captured screens, with a dollar cap, a stop after 2 wrong points and every case saved.
 - Lesson test bench (`isensei-bench lessons`): 26 lessons and 305 cases, a free check with no models, and a paid live run that saves every case (what each model picked, the decision and its reason) so runs can be scored and reported together again for free.
@@ -76,6 +82,7 @@ First release, for Windows 10 and 11.
 - Per-user installer (no administrator rights), in English and Arabic.
 - Accuracy on the LibreOffice Calc test set (213 questions per language): English 96.7% right and 0% wrong, Arabic 93.9% right and 0.5% wrong.
 
-[Unreleased]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.0...v0.1.2
 [0.1.0]: https://github.com/HaithamAlMaamari/iSensei/releases/tag/v0.1.0
