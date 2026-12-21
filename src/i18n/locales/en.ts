@@ -203,6 +203,9 @@ export const en = {
     azureIntro:
       "Azure's neural voices sound natural in Arabic and English. Its free tier covers 500,000 characters a month (about 2,500 answers); after that you pay Microsoft directly. Enter the region your Speech resource is in.",
     region: "Region",
+    recommended: "recommended",
+    otherVoice: "Other voice…",
+    otherVoiceHint: "Azure voice name, e.g. en-US-BrianNeural",
     regionHint: "For example: uaenorth",
     regionMissing:
       "Enter the region of your Azure Speech resource first, for example uaenorth. It's on the resource's Keys and Endpoint page.",

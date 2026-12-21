@@ -189,7 +189,7 @@ def test_azure_request_and_cache() -> None:
     assert request.headers["Ocp-Apim-Subscription-Key"] == AZURE_KEY
     assert request.headers["Content-Type"] == "application/ssml+xml"
     body = request.content.decode("utf-8")
-    assert "ar-AE-FatimaNeural" in body and "اضغط على زر الخط العريض." in body
+    assert "ar-AE-HamdanNeural" in body and "اضغط على زر الخط العريض." in body
     # The same answer again is served from memory.
     again = run(s.speak("اضغط على زر الخط العريض.", "ar"))
     assert again["audio"] == out["audio"] and len(fake.seen) == 1

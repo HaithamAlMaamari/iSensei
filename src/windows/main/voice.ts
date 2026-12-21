@@ -75,23 +75,23 @@ export function regionProblem(region: string): string | null {
 }
 
 /**
- * Azure voices worth trying, offered as suggestions beside the voice boxes.
- * Any other Azure voice name can still be typed.
+ * Azure voices in the voice dropdowns, the default first. "Other voice" in the
+ * dropdown still takes any Azure voice name.
  */
 export const AZURE_SUGGESTIONS: Record<VoiceLang, string[]> = {
   en: [
-    "en-US-AvaNeural",
+    "en-US-AndrewMultilingualNeural",
+    "en-US-AvaMultilingualNeural",
     "en-US-AndrewNeural",
+    "en-US-AvaNeural",
     "en-US-EmmaNeural",
     "en-US-BrianNeural",
-    "en-US-AvaMultilingualNeural",
-    "en-US-AndrewMultilingualNeural",
     "en-GB-SoniaNeural",
     "en-GB-RyanNeural",
   ],
   ar: [
-    "ar-AE-FatimaNeural",
     "ar-AE-HamdanNeural",
+    "ar-AE-FatimaNeural",
     "ar-SA-ZariyahNeural",
     "ar-SA-HamedNeural",
     "ar-OM-AyshaNeural",
@@ -100,6 +100,21 @@ export const AZURE_SUGGESTIONS: Record<VoiceLang, string[]> = {
     "ar-EG-ShakirNeural",
   ],
 };
+
+/** Marks the "Other voice" choice in a voice dropdown. */
+export const OTHER_VOICE = "__other__";
+
+/**
+ * A readable label for an Azure voice name, the same in every language:
+ * "en-US-AndrewMultilingualNeural" becomes "Andrew (en-US, multilingual)".
+ */
+export function voiceLabel(name: string): string {
+  const m = /^([a-z]{2,3}-[A-Z]{2})-([A-Za-z]+?)(Multilingual)?Neural$/.exec(
+    name,
+  );
+  if (!m) return name;
+  return m[3] ? `${m[2]} (${m[1]}, multilingual)` : `${m[2]} (${m[1]})`;
+}
 
 /** Trim the free-text fields; the region is a lowercase name such as "uaenorth". */
 export function cleanEdits(e: VoiceEdits): VoiceEdits {

@@ -7,11 +7,11 @@ clicks or types.
 
 ## Voices
 
-| Voice                 | Key                         | Notes                                                                                                                                            |
-| --------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| The computer's own    | none                        | Windows voices (WinRT `SpeechSynthesizer`). Works offline. Arabic needs Arabic added in Language & region with its speech feature.               |
-| Azure AI Speech       | `azure-speech` and a region | Default cloud voice. Neural voices; defaults `en-US-AvaNeural` and `ar-AE-FatimaNeural`. Free tier: 500,000 characters a month.                  |
-| ElevenLabs (optional) | `elevenlabs`                | Model `eleven_multilingual_v2`, one voice ID per language. No Arabic default: until an Arabic voice ID is set, Arabic uses the computer's voice. |
+| Voice                 | Key                         | Notes                                                                                                                                                                                  |
+| --------------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The computer's own    | none                        | Windows voices (WinRT `SpeechSynthesizer`). Works offline. Arabic needs Arabic added in Language & region with its speech feature.                                                     |
+| Azure AI Speech       | `azure-speech` and a region | Default cloud voice. Neural voices; defaults `en-US-AndrewMultilingualNeural` and `ar-AE-HamdanNeural`, picked from a dropdown of other voices. Free tier: 500,000 characters a month. |
+| ElevenLabs (optional) | `elevenlabs`                | Model `eleven_multilingual_v2`, one voice ID per language. No Arabic default: until an Arabic voice ID is set, Arabic uses the computer's voice.                                       |
 
 **Automatic** (the default) uses Azure when its key and region are saved, else
 ElevenLabs when its key is saved, else the computer's voice. If a cloud voice

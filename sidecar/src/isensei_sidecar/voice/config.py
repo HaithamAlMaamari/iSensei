@@ -33,7 +33,8 @@ _REGION = re.compile(r"^[a-z][a-z0-9]{1,30}$")
 # Voice names and ids: letters, digits and a few separators, nothing that needs escaping.
 _VOICE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 _.:()\-]{0,99}$")
 
-DEFAULT_AZURE_VOICES = {"en": "en-US-AvaNeural", "ar": "ar-AE-FatimaNeural"}
+# Chosen by ear on 21 Dec 2026 as the least robotic of the Azure voices tried.
+DEFAULT_AZURE_VOICES = {"en": "en-US-AndrewMultilingualNeural", "ar": "ar-AE-HamdanNeural"}
 # ElevenLabs premade voice "George" for English. Its premade voices are English
 # voices, so Arabic has no default: the user picks an Arabic voice ID, and until
 # then Arabic answers use the computer's voice.

@@ -203,6 +203,9 @@ export const ar = {
     azureIntro:
       "أصوات Azure العصبية طبيعية بالعربية والإنجليزية. الباقة المجانية تشمل 500,000 حرف شهريًا (نحو 2,500 إجابة)، وبعدها تدفع لشركة Microsoft مباشرة. أدخل المنطقة التي أنشأت فيها مورد Speech.",
     region: "المنطقة",
+    recommended: "موصى به",
+    otherVoice: "صوت آخر…",
+    otherVoiceHint: "اسم صوت Azure، مثل ar-SA-HamedNeural",
     regionHint: "مثال: uaenorth",
     regionMissing:
       "أدخل أولًا منطقة مورد Azure Speech، مثل uaenorth. تجدها في صفحة Keys and Endpoint الخاصة بالمورد.",

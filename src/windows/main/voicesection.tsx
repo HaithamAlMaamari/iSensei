@@ -24,6 +24,8 @@ import {
   type VoiceEdits,
   type VoiceInfo,
   type VoiceLang,
+  OTHER_VOICE,
+  voiceLabel,
 } from "./voice";
 
 interface CmdError {
@@ -341,23 +343,16 @@ function AzureCard({
           return (
             <label key={l}>
               {t(l === "en" ? "voice.voiceEnglish" : "voice.voiceArabic")}
-              <input
-                dir="ltr"
-                spellCheck={false}
-                list={`azure-voices-${l}`}
+              <AzureVoicePicker
+                lang={l}
                 value={edits.azure[field]}
-                onChange={(e) =>
+                onChange={(v) =>
                   onChange({
                     ...edits,
-                    azure: { ...edits.azure, [field]: e.target.value },
+                    azure: { ...edits.azure, [field]: v },
                   })
                 }
               />
-              <datalist id={`azure-voices-${l}`}>
-                {AZURE_SUGGESTIONS[l].map((name) => (
-                  <option key={name} value={name} />
-                ))}
-              </datalist>
             </label>
           );
         })}
@@ -369,6 +364,58 @@ function AzureCard({
         onStored={onStored}
       />
     </div>
+  );
+}
+
+/**
+ * Pick an Azure voice from a short list, the default first, or choose "Other
+ * voice" and type any Azure voice name.
+ */
+function AzureVoicePicker({
+  lang,
+  value,
+  onChange,
+}: {
+  lang: VoiceLang;
+  value: string;
+  onChange: (v: string) => void;
+}) {
+  const { t } = useLanguage();
+  const listed = AZURE_SUGGESTIONS[lang];
+  const [other, setOther] = useState(!listed.includes(value));
+  return (
+    <>
+      <select
+        dir="ltr"
+        value={other ? OTHER_VOICE : value}
+        onChange={(e) => {
+          if (e.target.value === OTHER_VOICE) {
+            setOther(true);
+          } else {
+            setOther(false);
+            onChange(e.target.value);
+          }
+        }}
+      >
+        {listed.map((name, i) => (
+          <option key={name} value={name}>
+            {voiceLabel(name)}
+            {i === 0 ? ` · ${t("voice.recommended")}` : ""}
+          </option>
+        ))}
+        <option value={OTHER_VOICE}>{t("voice.otherVoice")}</option>
+      </select>
+      {other && (
+        <input
+          dir="ltr"
+          spellCheck={false}
+          placeholder={t("voice.otherVoiceHint")}
+          aria-label={t("voice.otherVoice")}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+        />
+      )}
+    </>
   );
 }
 

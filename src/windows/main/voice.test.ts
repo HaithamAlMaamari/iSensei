@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import { i18n, initI18n } from "../../i18n";
 import {
   ALL_KEYS,
+  AZURE_SUGGESTIONS,
   activeEngine,
+  voiceLabel,
   cleanRegion,
   regionProblem,
   arabicUnheard,
@@ -22,7 +24,10 @@ function info(v: Partial<VoiceInfo> = {}): VoiceInfo {
     engine: "auto",
     azure: {
       region: "",
-      voices: { en: "en-US-AvaNeural", ar: "ar-AE-FatimaNeural" },
+      voices: {
+        en: "en-US-AndrewMultilingualNeural",
+        ar: "ar-AE-HamdanNeural",
+      },
     },
     elevenlabs: {
       model: "eleven_multilingual_v2",
@@ -140,6 +145,18 @@ describe("voice settings", () => {
     expect(
       arabicUnheard(v, { ...e, azure: { ...e.azure, region: "UAE North" } }),
     ).toBe(false);
+  });
+
+  it("labels voices readably and lists the defaults first", () => {
+    expect(voiceLabel("en-US-AndrewMultilingualNeural")).toBe(
+      "Andrew (en-US, multilingual)",
+    );
+    expect(voiceLabel("ar-AE-HamdanNeural")).toBe("Hamdan (ar-AE)");
+    expect(voiceLabel("en-US-Ava:DragonHDLatestNeural")).toBe(
+      "en-US-Ava:DragonHDLatestNeural",
+    );
+    expect(AZURE_SUGGESTIONS.en[0]).toBe("en-US-AndrewMultilingualNeural");
+    expect(AZURE_SUGGESTIONS.ar[0]).toBe("ar-AE-HamdanNeural");
   });
 
   it("voice errors have their own wording, others reuse the key wording", () => {
