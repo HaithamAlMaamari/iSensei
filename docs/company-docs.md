@@ -125,23 +125,24 @@ runs again against the current files, with no models.
 
 ## How well it works
 
-Second live run (19 and 21 Dec 2026, commit 6038d19, picker Opus 5.5, checker Gemini 3.6
-Flash, 98 questions, about $3): no wrong answers in either language, as points or in
-words. Every question with no page, a look-alike page, an untagged page for another app,
-another app's page or a page with planted instructions ended without a wrong point.
-Right on questions that have a page: English 34 of 40 (85%), Arabic 23 of 26 (88%).
-Most misses were the two models not agreeing, which ends with no point by design.
+Measured with `isensei-bench docs --live` (98 questions in English and Arabic on
+Calc, Writer, Paint, Calculator and Settings; picker Opus 5.5, checker Gemini 3.6
+Flash). The full set was run at commit 642f0f8 (21 Dec 2026, about $3). The fix that
+followed (a page whose control isn't on screen is no longer used, see step 5) changes
+only questions that end that way, so those 5 were asked again at 877179a ($0.17).
+Together:
 
-Three misses came from the test itself: the sample Paint page described Flip as a
-choice under Rotate, which this Paint no longer has, and one question had only an
-outdated page, where turning it down is the right answer. Both are fixed in the bench
-(the second is now its own kind, `outdated_only`), so these figures need a new run
-before anything better is claimed. The first run (commit 153dc88) lost most Arabic
-answers to an output limit that cut replies off; that was fixed before the second.
+| Language | Right, questions with a page | Wrong, all questions |
+|---|---:|---:|
+| English | 36 of 39 (92%) | 0 of 61 |
+| Arabic | 24 of 26 (92%) | 0 of 37 |
 
-Third live run (21 Dec 2026, commit 642f0f8, about $3): right English 36 of 39 (92%),
-Arabic 24 of 26 (92%); wrong English 1 of 61, Arabic 0 of 37. The one wrong answer: the
-only page for a question was written for an older Calculator, both models found its
-View menu isn't on screen, and iSensei still showed the page's step in words. Since
-then a page whose control isn't on screen is not used at all (step 5); this needs a new
-run before the figures above are claimed for the current code.
+Every question with no page, a look-alike page, an untagged page for another app,
+another app's page, an outdated page or a page with planted instructions ended without
+a wrong answer. Most misses are the two models not agreeing, which ends with no point
+by design. These figures combine a full run with a partial re-ask, not one run of the
+final code: the full 98 questions are run again at each release.
+
+Not measured: every bench screen shows the right control, so the cost of not using a
+page whose next control is only hidden (on another tab, or in a dialog not open yet)
+doesn't show up. Then iSensei answers as a best guess instead of from the page.

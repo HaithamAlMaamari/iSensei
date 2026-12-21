@@ -207,7 +207,7 @@ describe("question box states", () => {
     const answered = describeOutcome(
       outcome({
         kind: "answer",
-        reason: "docs_not_on_screen",
+        reason: "docs_agreed",
         explanation: "Open the Data menu.",
         bestGuess: false,
         doc,
