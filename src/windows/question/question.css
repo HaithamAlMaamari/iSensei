@@ -16,7 +16,7 @@ body {
   flex-direction: column;
   gap: 0.6rem;
   padding: 0.8rem 0.9rem;
-  border: 1px solid var(--ink-raised);
+  border: 1px solid var(--slate);
   box-sizing: border-box;
   height: 100%;
 }
@@ -33,7 +33,7 @@ body {
 }
 
 .field:focus-within {
-  border-color: var(--marker);
+  border-color: var(--on-ink-muted);
 }
 
 .field .mark {
@@ -87,7 +87,7 @@ body {
 
 .row button:focus-visible,
 .answer button:focus-visible {
-  outline: 2px solid var(--marker);
+  outline: 2px solid var(--on-ink);
   outline-offset: 1px;
 }
 
@@ -108,7 +108,7 @@ body {
 }
 
 .key kbd {
-  border-color: var(--ink-raised);
+  border-color: var(--slate);
   opacity: 1;
 }
 
@@ -138,8 +138,11 @@ body {
   color: var(--on-ink-muted);
 }
 
+/* "Not sure, so I won't point" and the like: visibly not a normal answer. */
 .answer[data-tone="warn"] {
-  font-weight: 500;
+  padding: 0.4rem 0.6rem;
+  border: 1px dashed var(--on-ink-muted);
+  border-radius: 0.5rem;
 }
 
 .answer[data-tone="error"] {
@@ -162,7 +165,7 @@ body {
   inline-size: 12px;
   block-size: 12px;
   border: 2px solid var(--ink-raised);
-  border-block-start-color: var(--marker);
+  border-block-start-color: var(--on-ink);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }

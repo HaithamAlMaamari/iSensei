@@ -100,6 +100,37 @@ const SECTIONS = [
   ["voice", "voice.title"],
 ] as const;
 
+/**
+ * The section being read: the last one whose top has scrolled past the upper
+ * third of the window. Drives the highlight in the side menu.
+ */
+function useCurrentSection(ready: boolean): string {
+  const [current, setCurrent] = useState<string>(SECTIONS[0][0]);
+  useEffect(() => {
+    if (!ready) return;
+    const update = () => {
+      let found: string = SECTIONS[0][0];
+      for (const [id] of SECTIONS) {
+        const el = document.getElementById(`section-${id}`);
+        if (el && el.getBoundingClientRect().top <= window.innerHeight / 3)
+          found = id;
+      }
+      const atEnd =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+      setCurrent(atEnd ? SECTIONS[SECTIONS.length - 1][0] : found);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [ready]);
+  return current;
+}
+
 function MainWindow() {
   const { t, lang, dir, setLanguage } = useLanguage();
   const [info, setInfo] = useState<AppInfo | null>(null);
@@ -113,6 +144,7 @@ function MainWindow() {
   const [keysEpoch, setKeysEpoch] = useState(0);
   // null until settings load; then whether the setup walk-through is open.
   const [wizard, setWizard] = useState<boolean | null>(null);
+  const current = useCurrentSection(models !== null && voice !== null);
 
   const loadSettings = useCallback(() => {
     invoke<VoiceInfo>("voice_settings").then(setVoice, () => setVoice(null));
@@ -172,10 +204,22 @@ function MainWindow() {
     <div className="shell" lang={lang} dir={dir}>
       <nav className="sections" aria-label={t("main.sections")}>
         {SECTIONS.map(([id, key]) => (
-          <a key={id} href={`#section-${id}`}>
+          <a
+            key={id}
+            href={`#section-${id}`}
+            aria-current={current === id ? "location" : undefined}
+          >
             {t(key)}
           </a>
         ))}
+        <span className="grow" />
+        <button
+          type="button"
+          className="quiet"
+          onClick={() => void invoke("quit_app")}
+        >
+          {t("main.quit")}
+        </button>
       </nav>
       <main className="main">
         <header className="row">
@@ -259,14 +303,9 @@ function MainWindow() {
           />
         )}
 
-        <footer className="row muted">
-          <span className="grow">
-            {info && t("main.version", { version: info.version })} ·{" "}
-            {t("main.closeHint")}
-          </span>
-          <button type="button" onClick={() => void invoke("quit_app")}>
-            {t("main.quit")}
-          </button>
+        <footer className="muted">
+          {info && t("main.version", { version: info.version })} ·{" "}
+          {t("main.closeHint")}
         </footer>
       </main>
     </div>
@@ -297,8 +336,11 @@ function SetupChecks({
   return (
     <section id="section-ocr" aria-labelledby="setup-title">
       <h2 id="setup-title">{t("setup.title")}</h2>
-      <p>
-        {t("setup.hotkey")} <kbd dir="ltr">Ctrl+Shift+Space</kbd>
+      <p>{t("setup.hotkey")}</p>
+      <p className="hotkey">
+        <span dir="ltr">
+          <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd>
+        </span>
       </p>
       {check && !windows && <p className="note">{t("setup.notWindows")}</p>}
       {check && windows && check.arabicOcr && (
@@ -502,7 +544,7 @@ function KeyRow({
           {t("settings.save")}
         </button>
         {stored && (
-          <button type="button" onClick={() => void remove()}>
+          <button type="button" className="quiet" onClick={() => void remove()}>
             {t("settings.remove")}
           </button>
         )}

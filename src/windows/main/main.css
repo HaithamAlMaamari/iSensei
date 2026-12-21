@@ -42,9 +42,18 @@ body {
   text-decoration: none;
 }
 
-.sections a:hover {
+.sections a[aria-current] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.sections a:hover:not([aria-current]) {
   background: var(--paper);
   color: var(--ink);
+}
+
+.sections .grow {
+  flex: 1;
 }
 
 .sections a:focus-visible {
@@ -272,6 +281,27 @@ kbd {
   border-radius: 0.35rem;
   background: var(--surface);
   opacity: 1;
+}
+
+/* The shortcut, as big keys on the first screen. */
+.hotkey {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.hotkey span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hotkey kbd {
+  padding: 0.2rem 0.8rem;
+  border: 2px solid var(--ink);
+  border-block-end-width: 4px;
+  border-radius: 0.6rem;
+  font-size: 1.3rem;
 }
 
 footer {

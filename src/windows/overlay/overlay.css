@@ -61,12 +61,23 @@ body,
 }
 
 /* WP5: the answer bubble's lines. */
+/* A delete, send or pay step: a careful border as well as the warning line. */
+.bubble.answer.risky {
+  outline: 2px solid var(--careful-on-ink);
+  outline-offset: -2px;
+}
+
 .bubble.answer .line + .line {
   margin-block-start: 0.2rem;
 }
 
 .bubble.answer .line.warn {
   color: var(--careful-on-ink);
+  font-weight: 600;
+}
+
+/* Not a danger, but worth reading (the control is greyed out). */
+.bubble.answer .line.notice {
   font-weight: 600;
 }
 

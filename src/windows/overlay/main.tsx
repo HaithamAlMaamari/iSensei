@@ -181,12 +181,20 @@ function Landing({ at }: { at: Point }) {
         viewBox={`0 0 ${2 * LANDING_R} ${2 * LANDING_R}`}
         aria-hidden="true"
       >
+        {/* Ink under the yellow, so the ring shows on white and yellow too. */}
         <circle
           cx={LANDING_R}
           cy={LANDING_R}
-          r={LANDING_R - 2}
-          style={{ fill: "var(--marker)", stroke: "var(--marker)" }}
-          fillOpacity="0.18"
+          r={LANDING_R - 3}
+          style={{ fill: "var(--marker)", stroke: "var(--ink)" }}
+          fillOpacity="0.16"
+          strokeWidth="5"
+        />
+        <circle
+          cx={LANDING_R}
+          cy={LANDING_R}
+          r={LANDING_R - 3}
+          style={{ fill: "none", stroke: "var(--marker)" }}
           strokeWidth="2.5"
         />
       </svg>
@@ -247,7 +255,7 @@ function NoteBubble({ at, event }: { at: Point; event: FlightEvent }) {
   return (
     <div
       ref={ref}
-      className="bubble answer"
+      className={`bubble answer${note.risk.length > 0 ? " risky" : ""}`}
       lang={lang}
       dir={dir}
       data-dir={dir}

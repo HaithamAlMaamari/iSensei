@@ -8,7 +8,7 @@
   --paper: #f5f6fa; /* window background */
   --surface: #fff; /* cards and fields on paper */
   --line: #dde0ea; /* dividers on paper */
-  --line-strong: #b9bed3; /* field borders on paper */
+  --line-strong: #8a90b0; /* field borders on paper (3:1 on white) */
   --slate: #4a4f72; /* secondary text on paper */
   --on-ink: #fff; /* text on ink */
   --on-ink-muted: #a9aecd; /* secondary text on ink */
