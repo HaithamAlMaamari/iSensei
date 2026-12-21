@@ -4,17 +4,9 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
-### Changed
-
-- New look: an iSensei app icon (the pointer landing inside its highlight ring) in place of the placeholder icon, ink and marker-yellow colours, and IBM Plex Sans for English to match the IBM Plex Sans Arabic already used for Arabic.
-- The pointer is marker yellow, so it stands out from the blue most apps use for links and selections, and a ring with an ink edge marks where it lands, on white and yellow too. A delete, send or pay step gets a careful-red border on its bubble.
-- The question box shows the mark in the field, larger text, and a quieter Tests button. "Not sure, so I won't point" sits in a dashed box so it can't be mistaken for an answer.
-- The main window has a side menu that highlights the section you're in, with Quit at its foot, shows the shortcut as large keys, and is a little wider. Remove on a key card is now a quiet button.
-- The app icon has a bolder drawing for 16 to 32 px, so it reads in the taskbar, including a dark one.
-
 ## [0.1.3] - 2026-12-21
 
-Reads answers aloud, and adds recorded lessons and company docs answers as previews.
+Reads answers aloud, adds recorded lessons and company docs answers as previews, and gives iSensei a new look and icon.
 
 ### Added
 
@@ -31,6 +23,11 @@ Reads answers aloud, and adds recorded lessons and company docs answers as previ
 
 ### Changed
 
+- New look: an iSensei app icon (the pointer landing inside its highlight ring) in place of the placeholder icon, ink and marker-yellow colours, and IBM Plex Sans for English to match the IBM Plex Sans Arabic already used for Arabic.
+- The pointer is marker yellow, so it stands out from the blue most apps use for links and selections, and a ring with an ink edge marks where it lands, on white and yellow too. A delete, send or pay step gets a careful-red border on its bubble.
+- The question box shows the mark in the field, larger text, and a quieter Tests button. "Not sure, so I won't point" sits in a dashed box so it can't be mistaken for an answer.
+- The main window has a side menu that highlights the section you're in, with Quit at its foot, shows the shortcut as large keys, and is a little wider. Remove on a key card is now a quiet button.
+- The app icon has a bolder drawing for 16 to 32 px, so it reads in the taskbar, including a dark one.
 - Releases stay unsigned for now: the SignPath Foundation application was not accepted. The code signing policy and README say so, and show how to check a download's SHA-256 checksum.
 
 ### Fixed
