@@ -133,9 +133,9 @@ only questions that end that way, so those 5 were asked again at 877179a ($0.17)
 Together:
 
 | Language | Right, questions with a page | Wrong, all questions |
-|---|---:|---:|
-| English | 36 of 39 (92%) | 0 of 61 |
-| Arabic | 24 of 26 (92%) | 0 of 37 |
+| -------- | ---------------------------: | -------------------: |
+| English  |               36 of 39 (92%) |              0 of 61 |
+| Arabic   |               24 of 26 (92%) |              0 of 37 |
 
 Every question with no page, a look-alike page, an untagged page for another app,
 another app's page, an outdated page or a page with planted instructions ended without
