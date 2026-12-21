@@ -32,6 +32,9 @@ Reads answers aloud, adds recorded lessons and company docs answers as previews,
 
 ### Fixed
 
+- Upgrading now shows the new app icon on the taskbar, desktop and Start menu: the installer rewrites the existing shortcuts and tells Windows the icon changed. The installer's own pages use iSensei artwork.
+- "One model has no API key" no longer shows when only the optional fallback model has no key.
+- In the question box, a longer "not sure" answer keeps its Open setup button in view.
 - After an answer that didn't point (for example "not sure"), the question stays in the box but is selected, so the next question typed replaces it instead of being added to the end.
 - A long explanation for a control near the bottom of the screen now stays on screen. The bubble is placed by its real height and moved up when needed.
 - Esc closes the question box even after one of its buttons (such as the language switch) was clicked.

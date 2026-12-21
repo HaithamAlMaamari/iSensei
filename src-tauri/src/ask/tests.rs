@@ -327,6 +327,21 @@ fn missing_picker_key_is_its_own_error() {
 }
 
 #[test]
+fn missing_optional_grounder_key_is_not_a_missing_key() {
+    // Only the picker and checker are required; the grounder's key is optional.
+    let mut decision = scenario("checker_no_key")["decision"].clone();
+    for pick in decision["rounds"][0]["picks"].as_array_mut().unwrap() {
+        if pick["error"] == "no_key" {
+            pick["role"] = "grounder".into();
+        }
+    }
+    let eyes = FakeEyes::same();
+    let brain = Replay::ok(decision);
+    let (out, _) = run(&eyes, &brain, "How do I make text bold?");
+    assert!(!out.key_missing);
+}
+
+#[test]
 fn missing_checker_key_never_points_on_one_model() {
     // Two models must agree before it points: no checker answer means not sure.
     let eyes = FakeEyes::same();

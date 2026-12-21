@@ -486,8 +486,15 @@ struct RoundJson {
 #[derive(Debug, Deserialize)]
 struct PickJson {
     #[serde(default)]
+    role: String,
+    #[serde(default)]
     error: Option<String>,
 }
+
+/// The optional raw-vision role. The picker and checker must both answer before
+/// iSensei points, but the grounder's key may be left out, so its missing key
+/// never shows the "no API key" note.
+const OPTIONAL_ROLE: &str = "grounder";
 
 impl Decision {
     fn outcome_base(&self) -> Outcome {
@@ -503,7 +510,7 @@ impl Decision {
             .rounds
             .iter()
             .flat_map(|r| &r.picks)
-            .any(|p| p.error.as_deref() == Some("no_key"));
+            .any(|p| p.error.as_deref() == Some("no_key") && p.role != OPTIONAL_ROLE);
         o.lesson = self.lesson.clone();
         o.doc = self.doc.clone();
         o.target = self.target.as_ref().map(|t| TargetView {
