@@ -273,7 +273,20 @@ def test_one_model_is_never_enough(docs: Docs) -> None:
     assert d is None
 
 
-def test_passage_fits_but_control_not_on_screen_says_the_step(docs: Docs) -> None:
+def test_page_whose_control_is_not_on_screen_is_not_shown_as_the_answer(docs: Docs) -> None:
+    # Both models agree on the page, then find its control isn't on this screen (an
+    # outdated page names a menu this version doesn't have). The page's steps would
+    # send the person to a control that doesn't exist, so there is no docs answer and
+    # the normal path answers instead.
+    brain = ReplayBrain(
+        {
+            "picker": [doc_reply("p1", "Open the Sheet menu."), reply(None, "")],
+            "checker": [doc_reply("p1"), reply(None, "")],
+        }
+    )
+    obj = {"question": "How do I sort my list from A to Z?", "snapshot": snap()}
+    d, why = asyncio.run(docs.trace(brain, PointRequest.from_json(obj)))
+    assert d is None and why == "not_on_screen"
     d, _ = ask(
         docs,
         {
@@ -281,9 +294,7 @@ def test_passage_fits_but_control_not_on_screen_says_the_step(docs: Docs) -> Non
             "checker": [doc_reply("p1"), reply(None, "")],
         },
     )
-    assert d.action == "none" and d.reason == "docs_not_on_screen"
-    assert d.explanation == "Open the Sheet menu." and d.target is None
-    assert d.to_json()["doc"]["section"] == "Sort a list from A to Z"
+    assert d is None
 
 
 def test_disagreement_on_the_control_is_not_sure_with_the_pages_words(docs: Docs) -> None:

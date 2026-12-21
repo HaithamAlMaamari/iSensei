@@ -275,7 +275,9 @@ class Docs:
     async def trace(self, brain: Asker, req: PointRequest) -> tuple[Decision | None, str]:
         """``answer`` plus why there is no docs answer when there is none (for the
         bench and logs): not_readable, no_picker, no_checker, nothing_found,
-        picker_bad_reply, checker_failed, no_passage, disagree, low_confidence."""
+        picker_bad_reply, checker_failed, no_passage, disagree, low_confidence,
+        not_on_screen (both models agreed on a page, but its control is not on this
+        screen: the page is likely for another version, so its steps are not shown)."""
         snap = req.snapshot
         if snap.status not in READABLE:
             return None, "not_readable"
@@ -324,7 +326,7 @@ class Docs:
         words = next(
             (x.answer for x in (p, c) if x.answer and matches_language(x.answer, language)), ""
         )
-        return await self._point(brain, req, passage, language, rounds, words), ""
+        return await self._point(brain, req, passage, language, rounds, words)
 
     async def _point(
         self,
@@ -334,7 +336,7 @@ class Docs:
         language: Language,
         first: tuple[Round, ...],
         words: str,
-    ) -> Decision:
+    ) -> tuple[Decision | None, str]:
         sub = PointRequest(
             question=req.question,
             snapshot=req.snapshot,
@@ -359,10 +361,14 @@ class Docs:
                 risk=d.risk,
                 less_sure=d.less_sure,
                 **common,
-            )
+            ), ""
         if d.action == "none":
-            reason = d.reason if d.reason.startswith("checker") else "docs_not_on_screen"
-            return Decision("none", language, reason, explanation=d.explanation or words, **common)
+            # The page's control isn't on this screen: most often the page is for
+            # another version of the app, so its steps would send the person to
+            # controls that don't exist. Don't answer from the page; the normal path
+            # answers instead, labelled a best guess.
+            log.info("docs: agreed page doesn't fit this screen (%s)", d.reason)
+            return None, "not_on_screen"
         # not_sure, cannot_see, error: keep the reason (it drives the wording and
         # "Open setup"), and still give the page's words when not sure.
         return Decision(
@@ -373,4 +379,4 @@ class Docs:
             risk=d.risk,
             alternatives=d.alternatives,
             **common,
-        )
+        ), ""

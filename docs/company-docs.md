@@ -69,7 +69,9 @@ Good pages say one task per heading and name controls as the app shows them
    with the passage attached, under the usual rule: they must agree before it points.
    They are told pages can be out of date or written for another app, and to answer
    null when the page names a control that isn't on screen or does something else.
-   Then iSensei says the page's step in words and doesn't point.
+   Then the page is not used: its steps would send the person to a control that isn't
+   there (most often the page is for an older version of the app). iSensei answers as
+   it would without docs, labelled a best guess.
 6. The answer says it comes from your docs and names the page and section.
 
 ## What leaves the computer
@@ -136,3 +138,10 @@ outdated page, where turning it down is the right answer. Both are fixed in the 
 (the second is now its own kind, `outdated_only`), so these figures need a new run
 before anything better is claimed. The first run (commit 153dc88) lost most Arabic
 answers to an output limit that cut replies off; that was fixed before the second.
+
+Third live run (21 Dec 2026, commit 642f0f8, about $3): right English 36 of 39 (92%),
+Arabic 24 of 26 (92%); wrong English 1 of 61, Arabic 0 of 37. The one wrong answer: the
+only page for a question was written for an older Calculator, both models found its
+View menu isn't on screen, and iSensei still showed the page's step in words. Since
+then a page whose control isn't on screen is not used at all (step 5); this needs a new
+run before the figures above are claimed for the current code.
