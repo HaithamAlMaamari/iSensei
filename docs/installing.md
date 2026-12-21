@@ -27,9 +27,9 @@ The last step tests both keys again and says you're ready only when both models 
 
 You can choose **Set up later** or **Use local models instead**. Setup opens again at the next start until it is finished, and whenever a required key goes missing. **Run setup again** in the main window reopens it any time.
 
-Below setup, the main window has:
+The main window has a side menu for its sections:
 
-- **Arabic text reading.** iSensei reads Arabic on screen with the Windows OCR language pack. If it is missing, the window says so and offers two ways to add it. Both need administrator rights, so iSensei never does it for you:
+- **Before you start** (Arabic text reading). iSensei reads Arabic on screen with the Windows OCR language pack. If it is missing, the window says so and offers two ways to add it. Both need administrator rights, so iSensei never does it for you:
   - Settings > Time & language > Language & region > Add a language > Arabic (keep its optional features on), or
   - in PowerShell as administrator: `Add-WindowsCapability -Online -Name "Language.OCR~~~ar-SA~0.0.1.0"`
 
@@ -37,10 +37,13 @@ Below setup, the main window has:
 
 - **API keys.** Change or remove a key. A key is tested as soon as it is saved. The H Company key (Fallback) and OpenAI key are optional.
 - **Models.** Change which provider and model plays each role, and turn on **Local models only** if nothing may leave the computer. **Test** checks one role's key, credit and model name.
+- **Recorded lessons** (preview). Record a task once so iSensei can teach it step by step: [lessons.md](lessons.md).
+- **Company docs** (preview). Point iSensei at your team's how-to pages: [company-docs.md](company-docs.md).
+- **Voice.** Turn reading answers aloud on or off and pick a voice for each language: [voice.md](voice.md).
 
 Then press **Ctrl+Shift+Space** in any app and type your question. If a key is missing or rejected, the answer says so and offers **Open setup**; if an account is out of credit or a model name is wrong, it offers **Open Settings**.
 
-Closing the main window keeps iSensei running in the background. Use **Quit iSensei** in the main window to stop it.
+Closing the main window keeps iSensei running in the background. Use **Quit iSensei** at the bottom of the side menu to stop it.
 
 ## Upgrade
 

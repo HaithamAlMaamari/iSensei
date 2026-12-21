@@ -45,7 +45,7 @@ Write the notes in `docs/releases/v<version>.md`, make sure `tauri.conf.json` ha
 
 ## Signing (deferred)
 
-v0.1 builds are unsigned. Before binaries are published:
+Releases are not signed yet. To sign them:
 
 - **Get a certificate.** Options: Azure Artifact Signing (formerly Trusted Signing; low monthly cost, identity validation, only open to some countries and entity types, so check eligibility first), an OV code-signing certificate from a CA (the key must live on a hardware token or cloud HSM), or SignPath Foundation's free signing for open-source projects (applied for in December 2026 and not accepted). EV certificates no longer skip SmartScreen's reputation building, so OV or Artifact Signing is enough.
 - **Sign every executable**, not just the installer: the app, `isensei-sidecar.exe`, the uninstaller and the installer. Tauri does this with `bundle.windows.signCommand` (or `certificateThumbprint` for a local certificate) and always add a timestamp server so signatures outlive the certificate.
