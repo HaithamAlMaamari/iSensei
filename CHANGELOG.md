@@ -4,11 +4,9 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
-## [0.1.3] - not released yet
+## [0.1.3] - 2026-12-21
 
 Reads answers aloud, and adds recorded lessons and company docs answers as previews.
-
-<!-- RELEASE: set the release date above when publishing. -->
 
 ### Added
 
