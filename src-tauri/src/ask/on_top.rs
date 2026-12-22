@@ -5,7 +5,7 @@
 //! page. Pointing at one of those is a wrong point: the press would land on whatever
 //! covers it. So, just before the pointer flies, the spot itself is checked.
 
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use super::flow::ScreenPoint;
 use super::recheck::{Chosen, same_text};
@@ -62,6 +62,8 @@ const TITLE_HEIGHT: f64 = 40.0;
 /// tenth of a second. So it is asked until two answers in a row agree.
 const ANSWER_REST: Duration = Duration::from_millis(120);
 const MAX_ANSWERS: usize = 5;
+/// Longest the whole check may go on. A browser that hangs gets no pointer.
+const MAX_CHECK: Duration = Duration::from_secs(3);
 
 /// Controls that hold others: their name says nothing about what is at the spot.
 const HOLDERS: &[&str] = &["Document", "Window", "Pane", "Group", "List"];
@@ -80,7 +82,11 @@ pub fn on_top(
     // element they belong to. Only another window can be told apart from them.
     let from_tree = chosen.source == Some(Source::Uia);
     let mut behind_us = false;
+    let started = Instant::now();
     for (x, y) in spots(&place.rect) {
+        if started.elapsed() >= MAX_CHECK {
+            break;
+        }
         let look = || element_at(x.round() as i32, y.round() as i32);
         let answer = if place.web && from_tree {
             settled(look)
@@ -114,6 +120,49 @@ pub fn on_top(
     }
 }
 
+/// Controls that take the press for themselves, also inside a bigger control.
+const TAKES_PRESS: &[&str] = &[
+    "Button",
+    "CheckBox",
+    "ComboBox",
+    "Edit",
+    "Hyperlink",
+    "MenuItem",
+    "RadioButton",
+    "SplitButton",
+];
+/// Boxes made of smaller controls that belong to them.
+const MADE_OF_PARTS: &[&str] = &["ComboBox", "Edit", "Spinner"];
+
+/// `at` lies inside the control's box. Is it a part of the control (its text, its
+/// icon), or something small on top of a big one, such as a pop-up over a product card?
+fn is_part(chosen: &Chosen, rect: &Rect, at: &PointedElement, shown: &Rect) -> bool {
+    let share = shown.area() as f64 / rect.area().max(1) as f64;
+    if share >= 0.5 || MADE_OF_PARTS.contains(&chosen.control_type.as_str()) {
+        return true;
+    }
+    let inside_it = at.containers.iter().any(|c| same_text(c, &chosen.name));
+    let kind = at.node.control_type.as_str();
+    if TAKES_PRESS.contains(&kind) {
+        // A link in a row is the row; a button on a card is not the card.
+        return kind == "Hyperlink" && inside_it;
+    }
+    inside_it || share >= 0.25 || rect.height() <= BIG_CONTROL
+}
+
+/// Taller controls than this (pixels) can have something else lying over a part of them.
+const BIG_CONTROL: i32 = 64;
+
+/// A styled check box or radio button: the page draws its label over the real one.
+fn is_its_label(chosen: &Chosen, rect: &Rect, at: &PointedElement) -> bool {
+    let el = &at.node;
+    matches!(chosen.control_type.as_str(), "CheckBox" | "RadioButton")
+        && matches!(el.control_type.as_str(), "Text" | "Group" | "Image")
+        && (el.name.trim().is_empty() || same_text(&el.name, &chosen.name))
+        && rect.fraction_inside(&el.rect) >= 0.9
+        && el.rect.height() <= rect.height() * 3
+}
+
 type Answer = Result<Option<PointedElement>, SeeError>;
 
 /// The browser's answer once it stops changing, or its last one.
@@ -130,6 +179,9 @@ fn settled(look: impl Fn() -> Answer) -> Answer {
     };
     let mut last = look();
     for _ in 1..MAX_ANSWERS {
+        if last.is_err() {
+            break; // it hangs or can't tell; asking again only takes longer
+        }
         std::thread::sleep(ANSWER_REST);
         let next = look();
         let done = same(&last, &next);
@@ -178,7 +230,8 @@ fn is_control(chosen: &Chosen, place: &Place, at: &PointedElement, same_window: 
         } else {
             el.rect.intersection(&place.frame)
         };
-        shown.fraction_inside(rect) >= 0.8
+        shown.fraction_inside(rect) >= 0.8 && is_part(chosen, rect, at, &shown)
+            || is_its_label(chosen, rect, at)
     } else {
         el.control_type == chosen.control_type && el.rect.iou(rect) >= 0.8
     }
@@ -384,5 +437,58 @@ mod tests {
         };
         let picture = el("Image", "", Rect::new(1170, 990, 1423, 1173));
         assert!(matches!(check(&link, &at, picture), OnTop::Clear(_)));
+    }
+
+    #[test]
+    fn something_small_over_a_big_card_is_not_the_card() {
+        let card = Chosen {
+            name: "Clay pot".into(),
+            control_type: "Hyperlink".into(),
+            rect: Rect::new(100, 100, 500, 600),
+            source: Some(Source::Uia),
+        };
+        let at = Place {
+            rect: card.rect,
+            ..place(true)
+        };
+        let button = el("Button", "Accept all", Rect::new(250, 330, 350, 370));
+        assert_eq!(check(&card, &at, button.clone()), OnTop::Covered);
+        let line = el("Text", "We use cookies", Rect::new(200, 340, 400, 360));
+        assert_eq!(check(&card, &at, line.clone()), OnTop::Covered);
+        // The card's own words are the card; its own button is not.
+        let own = |e: PointedElement| PointedElement {
+            containers: vec!["Clay pot".into()],
+            ..e
+        };
+        assert!(matches!(check(&card, &at, own(line)), OnTop::Clear(_)));
+        assert_eq!(check(&card, &at, own(button)), OnTop::Covered);
+    }
+
+    #[test]
+    fn a_styled_check_box_under_its_label_is_clear() {
+        let agree = Chosen {
+            name: "I agree".into(),
+            control_type: "CheckBox".into(),
+            rect: Rect::new(100, 300, 120, 320),
+            source: Some(Source::Uia),
+        };
+        let at = Place {
+            rect: agree.rect,
+            ..place(true)
+        };
+        let label = el("Group", "", Rect::new(96, 296, 300, 324));
+        assert!(matches!(check(&agree, &at, label), OnTop::Clear(_)));
+        let pop_up = el("Group", "", Rect::new(20, 100, 900, 700));
+        assert_eq!(check(&agree, &at, pop_up), OnTop::Covered);
+    }
+
+    #[test]
+    fn a_browser_that_fails_is_asked_once_per_spot() {
+        let asked = std::cell::Cell::new(0);
+        let found = on_top(&cart(), &place(true), US, |_, _| {
+            asked.set(asked.get() + 1);
+            Err(SeeError::Os("timed out".into()))
+        });
+        assert_eq!((found, asked.get()), (OnTop::Covered, 5));
     }
 }
