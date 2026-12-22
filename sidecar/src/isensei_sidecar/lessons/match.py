@@ -310,6 +310,25 @@ def current_step(
     return 0, found
 
 
+def next_step(
+    lesson: Lesson, candidates: tuple[Candidate, ...], done: int
+) -> tuple[int, dict[int, TargetMatch]]:
+    """The step to show in a step-by-step guide, when the person has just done ``done``
+    steps (their press was seen, so nothing needs proving). The step after it, unless its
+    control is missing and a later step proves the person is already past it."""
+    found = {
+        i: find_target(step.target, candidates)
+        for i, step in enumerate(lesson.steps)
+        if step.target is not None
+    }
+    match = found.get(done)
+    if match is not None and match.found == "absent":
+        for i in range(done + 1, len(lesson.steps)):
+            if proves(lesson.steps[i], found.get(i)):
+                return i, found
+    return done, found
+
+
 # Tabs and page lists: a control on a tab only shows once its tab is open, so a later
 # step being on screen means the tab step is done.
 _NAVIGATION = frozenset({"TabItem", "ListItem"})
