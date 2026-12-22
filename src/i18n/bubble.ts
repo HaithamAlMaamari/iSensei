@@ -6,7 +6,8 @@
 // eye starts next to the pointer. It flips to the other side, or above, when
 // it would run off the monitor. A bubble taller than the room on either side
 // is moved up or down to stay on screen, so long explanations never run off
-// the bottom edge.
+// the bottom edge. `beside` names a control whose every part the person needs to
+// see (a grid of squares): the bubble then sits next to all of it.
 
 import type { Point } from "../windows/overlay/flight";
 
@@ -52,9 +53,23 @@ export function bubbleLayout(
   viewport: { width: number; height: number },
   dir: "ltr" | "rtl",
   s: BubbleSize = DEFAULT_BUBBLE,
+  beside?: { left: number; right: number },
 ): BubbleLayout {
-  const fitsRight = at.x + s.pointerW + s.maxW <= viewport.width;
-  const fitsLeft = at.x - s.gap - s.maxW >= 0;
+  let fromRight = at.x + s.pointerW;
+  let fromLeft = at.x - s.gap;
+  let fitsRight = fromRight + s.maxW <= viewport.width;
+  let fitsLeft = fromLeft - s.maxW >= 0;
+  if (beside) {
+    // Beside the whole control, if there is room on either side of it.
+    const right = Math.max(fromRight, beside.right + s.gap);
+    const left = Math.min(fromLeft, beside.left - s.gap);
+    const roomRight = right + s.maxW <= viewport.width;
+    const roomLeft = left - s.maxW >= 0;
+    if (roomRight || roomLeft) {
+      [fromRight, fromLeft] = [right, left];
+      [fitsRight, fitsLeft] = [roomRight, roomLeft];
+    }
+  }
   let side: "left" | "right";
   if (dir === "rtl") side = fitsLeft || !fitsRight ? "left" : "right";
   else side = fitsRight || !fitsLeft ? "right" : "left";
@@ -70,7 +85,7 @@ export function bubbleLayout(
   // Too tall for either side: keep it on screen, top edge first.
   const y = Math.max(0, Math.min(top, viewport.height - s.maxH));
 
-  const x = side === "right" ? at.x + s.pointerW : at.x - s.gap;
+  const x = side === "right" ? fromRight : fromLeft;
   const shift = `${side === "left" ? "-100%" : "0"}, 0`;
   return { x, y, side, vertical, shift };
 }

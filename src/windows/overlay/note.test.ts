@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { en } from "../../i18n/locales/en";
 import { ar } from "../../i18n/locales/ar";
-import { docLine, lookingLines, noteLines } from "./note";
+import { bubbleSide, docLine, lookingLines, noteLines } from "./note";
 import type { PointNote } from "./flight";
 
 const base: PointNote = {
@@ -24,6 +24,14 @@ describe("answer bubble", () => {
       "text:Click Bold on the toolbar.",
       "guide.looking",
     ]);
+  });
+
+  it("makes room for the list a press opens, in both directions", () => {
+    const button = { ...base, opens: true };
+    expect(bubbleSide(button, "ltr", false)).toBe("ltr");
+    expect(bubbleSide(button, "ltr", true)).toBe("rtl");
+    expect(bubbleSide(button, "rtl", true)).toBe("ltr");
+    expect(bubbleSide(base, "ltr", true)).toBe("ltr");
   });
 
   it("leads with the model's words and labels the best guess", () => {

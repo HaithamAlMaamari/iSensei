@@ -153,6 +153,26 @@ describe("bubbleLayout", () => {
     );
   });
 
+  it("stays beside a whole grid of squares, on either side", () => {
+    const grid = { left: 900, right: 1050 };
+    const size = withHeight(100);
+    const r = bubbleLayout(mid, screen, "ltr", size, grid);
+    expect([r.side, r.x]).toEqual(["right", 1062]);
+    const l = bubbleLayout(mid, screen, "rtl", size, grid);
+    expect([l.side, l.x]).toEqual(["left", 888]);
+    // No room to its right: the other side, not over it.
+    const edge = { left: 1600, right: 1760 };
+    const at = { x: 1610, y: 160 };
+    const f = bubbleLayout(at, screen, "ltr", size, edge);
+    expect([f.side, f.x]).toEqual(["left", 1588]);
+    // No room on either side: next to the pointer, as always.
+    const small = { width: 500, height: 400 };
+    const wide = { left: 100, right: 400 };
+    expect(bubbleLayout({ x: 110, y: 90 }, small, "ltr", size, wide)).toEqual(
+      bubbleLayout({ x: 110, y: 90 }, small, "ltr", size),
+    );
+  });
+
   it("never moves the anchor off the pointer's side", () => {
     const l = bubbleLayout(mid, screen, "rtl");
     expect(l.x).toBeLessThan(mid.x);

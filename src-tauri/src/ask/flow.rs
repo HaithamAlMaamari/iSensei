@@ -384,7 +384,9 @@ fn run_timed(
     }
     match verdict {
         Recheck::Here(rect) => {
-            let place = Place::new(rect, after.window.as_ref().unwrap_or(&window), &after.menus);
+            let mut place =
+                Place::new(rect, after.window.as_ref().unwrap_or(&window), &after.menus);
+            place.part = part_of(&chosen.rect, &picked.rect, &rect);
             let look = |x, y| eyes.element_at(x, y);
             let found = on_top(&chosen, &place, std::process::id(), look);
             match found {
@@ -413,6 +415,21 @@ fn run_timed(
     }
     t.recheck = ms(step);
     out
+}
+
+/// The brain can choose a part of a control, such as one square of a size grid. Where that
+/// part is now that the control is at `now`.
+pub(super) fn part_of(control: &Rect, picked: &Rect, now: &Rect) -> Option<Rect> {
+    if picked == control || picked.is_empty() || picked.fraction_inside(control) < 1.0 {
+        return None;
+    }
+    let (dx, dy) = (now.left - control.left, now.top - control.top);
+    Some(Rect::new(
+        picked.left + dx,
+        picked.top + dy,
+        picked.right + dx,
+        picked.bottom + dy,
+    ))
 }
 
 fn status_reason(s: Status) -> String {

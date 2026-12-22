@@ -15,7 +15,7 @@ from typing import Any, Literal
 
 from isensei_sidecar.brain.types import ChatRequest, Message, TextPart
 from isensei_sidecar.lessons.format import Lesson, Step, TargetSpec
-from isensei_sidecar.point.prompt import CONTAINER_TYPES, _clean, _json_object
+from isensei_sidecar.point.prompt import CONTAINER_TYPES, _clean, json_object
 from isensei_sidecar.point.types import Candidate, Language
 
 SHORTLIST = 10
@@ -153,7 +153,7 @@ class LessonPick:
 
 
 def parse_lesson_reply(role: str, text: str, ids: set[str]) -> LessonPick:
-    obj = _json_object(text)
+    obj = json_object(text)
     if obj is None:
         return LessonPick(role, error="bad_reply")
     lesson = obj.get("lesson")
