@@ -475,12 +475,21 @@ pub fn build(window: &WindowInfo, nodes: &[UiNode], ocr: &[OcrLine], opts: &Opti
     // Drop nameless, non-actionable leftovers.
     work.retain(|w| w.c.actionable || !w.c.name.is_empty());
 
-    // 5. Cap.
+    // 5. Cap. An unnamed cell or row says nothing a model could pick it by (tables
+    // on web pages are full of them), so those go first.
+    let blank = |c: &Candidate| {
+        matches!(c.control_type.as_str(), "DataItem" | "ListItem")
+            && c.name.is_empty()
+            && c.value.is_none()
+            && c.ocr_text.is_none()
+            && !c.masked
+    };
     let mut dropped_by_cap = 0;
     if work.len() > opts.max_candidates {
         let mut order: Vec<usize> = (0..work.len()).collect();
         order.sort_by_key(|&i| {
             (
+                blank(&work[i].c),
                 std::cmp::Reverse(work[i].priority),
                 work[i].node.is_none(),
                 i,
@@ -1185,6 +1194,43 @@ mod tests {
         ];
         let b = build(&window(false), &nodes, &[], &Options::default());
         assert_eq!(b.candidates.len(), 1);
+    }
+
+    #[test]
+    fn cap_drops_unnamed_cells_before_anything_with_words() {
+        let mut nodes = vec![node(
+            "Window",
+            "Test",
+            Rect::from_xywh(0, 0, 1000, 800),
+            0,
+            None,
+        )];
+        for i in 0..6 {
+            nodes.push(node(
+                "DataItem",
+                "",
+                Rect::from_xywh(10, 10 + i * 40, 100, 30),
+                1,
+                Some(0),
+            ));
+        }
+        nodes.push(node(
+            "Hyperlink",
+            "Releases",
+            Rect::from_xywh(10, 400, 100, 30),
+            1,
+            Some(0),
+        ));
+        let lines = [ocr("Latest", Rect::from_xywh(500, 400, 80, 20))];
+        let opts = Options {
+            max_candidates: 3,
+            ..Options::default()
+        };
+        let b = build(&window(false), &nodes, &lines, &opts);
+        assert_eq!(b.dropped_by_cap, 5);
+        let kept = names(&b);
+        assert!(kept.contains(&"Releases".to_string()), "{kept:?}");
+        assert!(kept.contains(&"Latest".to_string()), "{kept:?}");
     }
 
     #[test]

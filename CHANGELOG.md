@@ -4,6 +4,13 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
+### Fixed
+
+- Chrome Incognito windows are treated as private, like Edge InPrivate and Firefox private windows: iSensei does not capture or read them. Chrome says a window is Incognito only in the name it gives accessibility tools, so that name is now checked before anything is captured, and again after reading.
+- Open menus are read: iSensei adds an app's open menu and its submenus to the picture of the window and lists their items, including Paint's, which it could not see before. Controls hidden behind an open menu are left out.
+- LibreOffice in Arabic: open submenus get their true place on screen (they were reported on the wrong side), and every other control is placed more exactly (boxes could be about 20 pixels off).
+- Long web pages: the parts of a page scrolled out of view are skipped, so they no longer use up the reading limit before the part on screen is reached. A busy page can list 300 controls instead of 200, and unnamed table cells are dropped before anything with words.
+
 ## [0.1.3] - 2026-12-21
 
 Reads answers aloud, adds recorded lessons and company docs answers as previews, and gives iSensei a new look and icon.

@@ -4,7 +4,8 @@
 //!
 //! 1. **Private apps are not read at all.** Password managers, Windows
 //!    credential prompts and private browser windows: no capture, no tree, no
-//!    OCR ([`blocked_window`], status `private`).
+//!    OCR ([`blocked_window`], status `private`). Chromium browsers name a private
+//!    window only to accessibility tools ([`private_accessible_name`]).
 //! 2. **Password fields** are greyed and emptied by `see` itself (WP2).
 //! 3. **Secret-labelled fields** ("PIN", "CVV", "Card number", "رمز التحقق")
 //!    lose their value and are greyed in the image, like password fields.
@@ -52,6 +53,88 @@ const PRIVATE_TITLES: [&str; 4] = [
     "private browsing",
     "incognito",
 ];
+
+/// Chromium browsers whose window title does not say when a window is private.
+/// They say it only in the name they give accessibility tools.
+const CHROMIUM_BROWSERS: [&str; 6] = [
+    "chrome.exe",
+    "chromium.exe",
+    "msedge.exe",
+    "brave.exe",
+    "vivaldi.exe",
+    "opera.exe",
+];
+
+/// How those names spell the browser, before the private marker.
+const BROWSER_NAMES: [&str; 6] = [
+    "google chrome",
+    "chromium",
+    "microsoft edge",
+    "brave",
+    "vivaldi",
+    "opera",
+];
+
+/// Release channels that may follow the browser's name.
+const CHANNELS: [&str; 4] = ["beta", "dev", "canary", "sxs"];
+
+/// The private marker itself, for windows without the browser's name (web apps).
+const PRIVATE_MARKERS: [&str; 3] = ["incognito", "inprivate", "متخفي"];
+
+/// Whether `w`'s title is not enough to tell if it is private, so its
+/// accessibility names must be checked too, before anything is captured.
+pub fn needs_accessible_name(w: &WindowInfo) -> bool {
+    CHROMIUM_BROWSERS.contains(&w.process_name.to_ascii_lowercase().as_str())
+}
+
+/// Whether a Chromium browser's accessibility name marks a private window:
+/// `Page - Google Chrome (Incognito)`.
+///
+/// The marker follows the browser's language, so any words in brackets straight
+/// after the browser's name count (`(Incognito)`, `(anonym)`, `(التصفح المتخفي)`; a
+/// guest window's too). A profile name comes after a dash instead
+/// (`Page - Google Chrome - Work (new)`) and does not.
+pub fn private_accessible_name(name: &str) -> bool {
+    // Arabic windows wrap parts of the name in invisible direction marks and may
+    // carry short vowels; neither may hide the marker.
+    let clean: String = name
+        .to_lowercase()
+        .chars()
+        .filter(|c| !is_invisible_mark(*c))
+        .collect();
+    let clean = clean.trim();
+    let Some(body) = clean.strip_suffix([')', '）']) else {
+        return false;
+    };
+    let Some(open) = body.rfind(['(', '（']) else {
+        return false;
+    };
+    let before = body[..open].trim_end();
+    let marker = &body[open..];
+    if PRIVATE_MARKERS.iter().any(|m| marker.contains(m)) {
+        return true;
+    }
+    let before = CHANNELS
+        .iter()
+        .find_map(|c| before.strip_suffix(c))
+        .unwrap_or(before)
+        .trim_end();
+    BROWSER_NAMES.iter().any(|b| before.ends_with(b))
+}
+
+/// Direction marks and Arabic short vowels.
+fn is_invisible_mark(c: char) -> bool {
+    matches!(
+        c,
+        '\u{200B}'..='\u{200F}'
+            | '\u{202A}'..='\u{202E}'
+            | '\u{2066}'..='\u{2069}'
+            | '\u{061C}'
+            | '\u{064B}'..='\u{0652}'
+            | '\u{0670}'
+            | '\u{FEFF}'
+    )
+}
 
 /// Why a window must not be read, or `None` if it may be.
 pub fn blocked_window(w: &WindowInfo) -> Option<&'static str> {

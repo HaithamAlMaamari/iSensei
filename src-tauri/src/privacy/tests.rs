@@ -262,6 +262,40 @@ fn private_apps_and_private_browsing_are_blocked() {
 }
 
 #[test]
+fn incognito_is_told_from_the_accessible_name() {
+    for name in [
+        "Example Domain - Google Chrome (Incognito)",
+        "Example Domain - Google Chrome Beta (Incognito)",
+        "Example Domain - Google Chrome (Navigation priv\u{e9}e)",
+        "Example Domain - Google Chrome (anonym)",
+        "Example Domain - Google Chrome (\u{200f}التصفّح المتخفي\u{200f})",
+        "\u{202b}Example Domain - Google Chrome (التصفّح المتخفي)\u{202c}",
+        "Example Domain - Google Chrome (التصفح المتخفي)",
+        "Example Domain - Microsoft Edge (InPrivate)",
+        "Example Domain - Google Chrome（シークレット）",
+        "Example Domain - Brave (Private)",
+        "Notes (Incognito)",
+    ] {
+        assert!(private_accessible_name(name), "{name}");
+    }
+    for name in [
+        "",
+        "Example Domain - Google Chrome",
+        "What is Incognito? (Incognito mode) - Google Chrome",
+        "Example Domain - Google Chrome - Work (new)",
+        "Report (final)",
+        "Google Chrome (a browser) - Wikipedia - Google Chrome",
+    ] {
+        assert!(!private_accessible_name(name), "{name}");
+    }
+    assert!(needs_accessible_name(&win(
+        "Chrome.exe",
+        "Example Domain - Google Chrome"
+    )));
+    assert!(!needs_accessible_name(&win("scalc.exe", "Untitled 1")));
+}
+
+#[test]
 fn shared_cases_match_the_sidecar() {
     let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("src/privacy/vectors.json");
     let data: serde_json::Value =
@@ -281,6 +315,8 @@ fn shared_cases_match_the_sidecar() {
 struct Fake {
     window: WindowInfo,
     allow_capture: bool,
+    /// The name of the pane in the window on the first ask, and in the tree read later.
+    names: (Option<&'static str>, &'static str),
 }
 
 impl WindowReader for Fake {
@@ -289,6 +325,11 @@ impl WindowReader for Fake {
     }
     fn find_window(&self, _t: Target) -> Result<Option<WindowInfo>, SeeError> {
         Ok(Some(self.window.clone()))
+    }
+    fn accessible_names(&self, w: &WindowInfo) -> Vec<String> {
+        // As in Chrome: the window's own name is its title, the pane in it says more.
+        let pane = self.names.0.map(str::to_owned);
+        std::iter::once(w.title.clone()).chain(pane).collect()
     }
     fn capture(&self, _w: &WindowInfo) -> Result<Captured, SeeError> {
         assert!(
@@ -322,10 +363,17 @@ impl WindowReader for Fake {
         Ok(vec![
             node(
                 "Window",
-                "Shop",
+                &self.window.title,
                 Rect::from_xywh(100, 100, 400, 300),
                 0,
                 None,
+            ),
+            node(
+                "Pane",
+                self.names.1,
+                Rect::from_xywh(100, 100, 400, 300),
+                1,
+                Some(0),
             ),
             node(
                 "Button",
@@ -368,6 +416,7 @@ fn read_window_hides_card_numbers_before_returning() {
     let fake = Fake {
         window: win("shop.exe", "Checkout"),
         allow_capture: true,
+        names: (None, "Shop"),
     };
     let s = read_window(&fake, Target::Handle(1), &ReadOptions::default()).unwrap();
     assert!(s.status.can_point(), "{:?}", s.status);
@@ -383,11 +432,43 @@ fn read_window_never_captures_a_private_app() {
     let fake = Fake {
         window: win("1Password.exe", "1Password"),
         allow_capture: false,
+        names: (None, "1Password"),
     };
     let s = read_window(&fake, Target::Handle(1), &ReadOptions::default()).unwrap();
     assert_eq!(s.status, Status::Private);
     assert!(!s.status.can_point());
     assert!(s.image.is_none() && s.candidates.is_empty());
+}
+
+#[test]
+fn read_window_never_captures_an_incognito_window() {
+    let incognito = "Shop - Google Chrome (Incognito)";
+    let fake = Fake {
+        window: win("chrome.exe", "Shop - Google Chrome"),
+        allow_capture: false,
+        names: (Some(incognito), incognito),
+    };
+    let s = read_window(&fake, Target::Handle(1), &ReadOptions::default()).unwrap();
+    assert_eq!(s.status, Status::Private);
+
+    // Named only once the tree was read: what was captured is dropped.
+    let late = Fake {
+        window: win("chrome.exe", "Shop - Google Chrome"),
+        allow_capture: true,
+        names: (Some("Shop - Google Chrome"), incognito),
+    };
+    let s = read_window(&late, Target::Handle(1), &ReadOptions::default()).unwrap();
+    assert_eq!(s.status, Status::Private);
+    assert!(s.image.is_none() && s.nodes.is_empty() && s.candidates.is_empty());
+
+    // An ordinary Chrome window is still read.
+    let normal = Fake {
+        window: win("chrome.exe", "Shop - Google Chrome"),
+        allow_capture: true,
+        names: (Some("Shop - Google Chrome"), "Shop - Google Chrome"),
+    };
+    let s = read_window(&normal, Target::Handle(1), &ReadOptions::default()).unwrap();
+    assert!(s.status.can_point(), "{:?}", s.status);
 }
 
 // ---- Screenshots never touch disk, and the core never calls the network. ----

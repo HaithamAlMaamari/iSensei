@@ -45,15 +45,16 @@ use windows::Win32::UI::HiDpi::{
     DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, GetDpiForWindow, SetThreadDpiAwarenessContext,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
-    EnumChildWindows, GA_ROOT, GW_HWNDNEXT, GW_OWNER, GWL_EXSTYLE, GetAncestor, GetClassNameW,
-    GetForegroundWindow, GetWindow, GetWindowLongW, GetWindowRect, GetWindowTextW,
-    GetWindowThreadProcessId, IsIconic, IsWindow, IsWindowVisible, WS_EX_LAYOUTRTL,
-    WS_EX_TOOLWINDOW, WindowFromPoint,
+    EnumChildWindows, GA_ROOT, GW_HWNDNEXT, GW_HWNDPREV, GW_OWNER, GWL_EXSTYLE, GWL_STYLE,
+    GetAncestor, GetClassNameW, GetForegroundWindow, GetWindow, GetWindowLongW, GetWindowRect,
+    GetWindowTextW, GetWindowThreadProcessId, IsIconic, IsWindow, IsWindowVisible, WS_CAPTION,
+    WS_EX_LAYOUTRTL, WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_EX_TRANSPARENT, WindowFromPoint,
 };
 use windows::core::{BOOL, BSTR, HSTRING, Interface, PWSTR};
 
 use super::{Captured, PointedElement, SeeError, Target, WalkLimits, WindowReader};
 use crate::see::ocr::RawLine;
+use crate::see::popups::Popup;
 use crate::see::types::{Image, OcrWord, Rect, UiNode, WindowInfo};
 
 /// PW_RENDERFULLCONTENT: lets PrintWindow capture GPU-drawn (DirectComposition) windows.
@@ -276,6 +277,66 @@ fn is_app_window(h: HWND, skip_process: u32) -> bool {
         return false;
     }
     process_id(h) != skip_process && !visible_frame(h).is_empty()
+}
+
+/// Class of the menus Windows itself draws. They have no owner.
+const SYSTEM_MENU: &str = "#32768";
+
+/// Whether `h` is a menu or drop-down open over `main`: a visible window of the same
+/// thread, without a caption, owned by `main` directly or through another menu.
+fn is_popup_of(h: HWND, main: HWND, thread: u32) -> bool {
+    if h == main
+        || !unsafe { IsWindowVisible(h) }.as_bool()
+        || unsafe { GetWindowThreadProcessId(h, None) } != thread
+        || is_cloaked(h)
+    {
+        return false;
+    }
+    if class_name(h) == SYSTEM_MENU {
+        return true;
+    }
+    let has_caption =
+        |h: HWND| unsafe { GetWindowLongW(h, GWL_STYLE) } as u32 & WS_CAPTION.0 == WS_CAPTION.0;
+    // Shadows let the mouse through; tooltips stay on top of everything.
+    let ex = unsafe { GetWindowLongW(h, GWL_EXSTYLE) } as u32;
+    if has_caption(h) || ex & (WS_EX_TRANSPARENT.0 | WS_EX_TOPMOST.0) != 0 {
+        return false;
+    }
+    let mut at = h;
+    for _ in 0..6 {
+        match unsafe { GetWindow(at, GW_OWNER) } {
+            Ok(o) if o == main => return true,
+            // A dialog's own menu belongs to the dialog, not to the window behind it.
+            Ok(o) if !o.is_invalid() && !has_caption(o) => at = o,
+            _ => return false,
+        }
+    }
+    false
+}
+
+/// Most menus read at once: a menu and its submenus.
+const MAX_POPUPS: usize = 6;
+
+/// Menus and drop-downs open over `main`, front to back.
+fn popup_windows(main: HWND) -> Vec<HWND> {
+    let thread = unsafe { GetWindowThreadProcessId(main, None) };
+    let mut found = Vec::new();
+    // Going up from the window meets the nearest first; menus are always above it.
+    let mut above = unsafe { GetWindow(main, GW_HWNDPREV) }.ok();
+    for _ in 0..500 {
+        let Some(h) = above.filter(|h| !h.is_invalid()) else {
+            break;
+        };
+        if is_popup_of(h, main, thread) && !visible_frame(h).is_empty() {
+            found.push(h);
+            if found.len() == MAX_POPUPS {
+                break;
+            }
+        }
+        above = unsafe { GetWindow(h, GW_HWNDPREV) }.ok();
+    }
+    found.reverse();
+    found
 }
 
 /// Title of the top window that owns `h` (a dialog's main window), or empty.
@@ -605,15 +666,50 @@ fn node_of(el: &IUIAutomationElement, depth: u32, parent: Option<usize>) -> UiNo
     }
 }
 
-fn walk(h: HWND, limits: &WalkLimits) -> Result<Vec<UiNode>, SeeError> {
+/// Web pages nest their controls deeper than apps do.
+const WEB_DEPTH: u32 = 40;
+
+/// Matches what a person can see now: controls that are not scrolled away.
+fn on_screen(a: &IUIAutomation) -> Option<IUIAutomationCondition> {
+    unsafe {
+        let shown = a
+            .CreatePropertyCondition(UIA_IsOffscreenPropertyId, &VARIANT::from(false))
+            .ok()?;
+        a.CreateAndCondition(&a.ControlViewCondition().ok()?, &shown)
+            .ok()
+    }
+}
+
+/// The on-screen children of a web page element, asked for in one call.
+fn shown_children(
+    el: &IUIAutomationElement,
+    shown: &IUIAutomationCondition,
+    cache: &IUIAutomationCacheRequest,
+) -> Option<Vec<IUIAutomationElement>> {
+    unsafe {
+        let found = el
+            .FindAllBuildCache(TreeScope_Children, shown, cache)
+            .ok()?;
+        let n = found.Length().ok()?;
+        Some((0..n).filter_map(|i| found.GetElement(i).ok()).collect())
+    }
+}
+
+/// Reads the tree breadth first. With `web`, whatever is inside a page
+/// (`Document`) and scrolled out of view is left out at the source: a long article
+/// has thousands of such elements, and they would use up the limits before the
+/// part on screen is reached.
+fn walk(h: HWND, limits: &WalkLimits, web: bool) -> Result<Vec<UiNode>, SeeError> {
     let a = automation()?;
     let cache = cache_request(&a)?;
+    let shown = if web { on_screen(&a) } else { None };
     let walker = unsafe { a.ControlViewWalker() }.map_err(|e| os("ControlViewWalker", e))?;
     let root = unsafe { a.ElementFromHandle(h) }.map_err(|e| os("ElementFromHandle", e))?;
     let root = unsafe { root.BuildUpdatedCache(&cache) }.map_err(|e| os("BuildUpdatedCache", e))?;
     let deadline = Instant::now() + Duration::from_millis(limits.budget_ms);
 
     let mut nodes = vec![node_of(&root, 0, None)];
+    let mut in_page = vec![false];
     let mut queue: VecDeque<(IUIAutomationElement, usize, u32)> = VecDeque::new();
     queue.push_back((root, 0, 0));
     while let Some((el, index, depth)) = queue.pop_front() {
@@ -621,8 +717,28 @@ fn walk(h: HWND, limits: &WalkLimits) -> Result<Vec<UiNode>, SeeError> {
         {
             continue;
         }
-        // Do not descend into hidden, empty subtrees.
-        if index > 0 && nodes[index].offscreen && nodes[index].rect.is_empty() {
+        // Do not descend into hidden, empty subtrees. Paint's open menus sit under a
+        // `Window` that says it is hidden and empty, so those are looked into.
+        if index > 0
+            && nodes[index].offscreen
+            && nodes[index].rect.is_empty()
+            && nodes[index].control_type != "Window"
+        {
+            continue;
+        }
+        let page = in_page[index] || nodes[index].control_type == "Document";
+        if page
+            && let Some(shown) = &shown
+            && let Some(found) = shown_children(&el, shown, &cache)
+        {
+            for c in found.into_iter().take(limits.max_children_per_node) {
+                if nodes.len() >= limits.max_nodes || Instant::now() > deadline {
+                    break;
+                }
+                nodes.push(node_of(&c, depth + 1, Some(index)));
+                in_page.push(true);
+                queue.push_back((c, nodes.len() - 1, depth + 1));
+            }
             continue;
         }
         let mut child = unsafe { walker.GetFirstChildElementBuildCache(&el, &cache) }.ok();
@@ -635,6 +751,7 @@ fn walk(h: HWND, limits: &WalkLimits) -> Result<Vec<UiNode>, SeeError> {
                 break;
             }
             nodes.push(node_of(&c, depth + 1, Some(index)));
+            in_page.push(page);
             let next = unsafe { walker.GetNextSiblingElementBuildCache(&c, &cache) }.ok();
             queue.push_back((c, nodes.len() - 1, depth + 1));
             child = next;
@@ -786,6 +903,33 @@ impl WindowReader for Backend {
         }
     }
 
+    fn accessible_names(&self, window: &WindowInfo) -> Vec<String> {
+        prepare_thread();
+        let limits = WalkLimits {
+            max_nodes: 20,
+            max_depth: 1,
+            ..WalkLimits::default()
+        };
+        walk(hwnd(window.handle), &limits, false)
+            .map(|nodes| nodes.into_iter().map(|n| n.name).collect())
+            .unwrap_or_default()
+    }
+
+    fn popups(&self, window: &WindowInfo) -> Vec<Popup> {
+        prepare_thread();
+        popup_windows(hwnd(window.handle))
+            .into_iter()
+            .map(|h| {
+                let rect = visible_frame(h);
+                let image = print_window(h, rect)
+                    .ok()
+                    .filter(|i| !crate::see::image::is_blank(i))
+                    .or_else(|| screen_copy(rect).ok());
+                Popup { rect, image }
+            })
+            .collect()
+    }
+
     fn capture(&self, window: &WindowInfo) -> Result<Captured, SeeError> {
         prepare_thread();
         let h = hwnd(window.handle);
@@ -818,7 +962,16 @@ impl WindowReader for Backend {
         if !unsafe { IsWindow(Some(h)) }.as_bool() {
             return Err(SeeError::WindowGone);
         }
-        walk(h, limits)
+        let web = crate::see::is_browser(&window.process_name);
+        let limits = WalkLimits {
+            max_depth: if web {
+                limits.max_depth.max(WEB_DEPTH)
+            } else {
+                limits.max_depth
+            },
+            ..limits.clone()
+        };
+        walk(h, &limits, web)
     }
 
     fn ocr_languages(&self) -> Vec<String> {
