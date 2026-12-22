@@ -93,7 +93,8 @@ def test_a_saved_run_is_scored_again(synth: TestSet, tasks: list[gb.Task], tmp_p
 
 def test_bad_tasks_are_found(synth: TestSet, tasks: list[gb.Task], tmp_path: Path) -> None:
     path = tmp_path / "bad.toml"
-    path.write_text(TASK.replace('"italic"', '"no_such"').replace('end = "main"', 'end = "x"'))
+    bad = TASK.replace('"italic"', '"no_such"').replace('end = "main"', 'end = "x"')
+    path.write_text(bad, encoding="utf-8")
     problems = gb.check(synth, gb.load_tasks(path))
     assert any("no_such" in p for p in problems) and any("calc/x" in p for p in problems)
     path.write_text(TASK.replace("goal.ar", "goal.fr"), encoding="utf-8")
