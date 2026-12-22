@@ -357,6 +357,7 @@ impl Guide<'_> {
                 match self.look_for(&pointed) {
                     (Recheck::Here(rect), Some(window)) if rect != pointed.place.rect => {
                         // The window moved or the page scrolled: follow it, for free.
+                        pointed.place.frame = window.rect;
                         pointed.window = window;
                         pointed.chosen.rect = rect;
                         pointed.place.rect = rect;

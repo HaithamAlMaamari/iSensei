@@ -287,4 +287,18 @@ mod tests {
         assert_eq!(key_name(VK_LEFT, false), None);
         assert_eq!(key_name(VK_LEFT, true).as_deref(), Some("Left"));
     }
+
+    #[test]
+    fn one_watcher_at_a_time_and_stopping_frees_it() {
+        let presses = || Backend.watch_presses(Box::new(|_, _| {}));
+        let first = presses().expect("watch presses");
+        assert!(presses().is_err());
+        assert!(Backend.watch(mpsc::channel().0).is_err());
+        drop(first);
+        presses().expect("watch again").stop();
+        Backend
+            .watch(mpsc::channel().0)
+            .expect("record after a guide")
+            .stop();
+    }
 }
