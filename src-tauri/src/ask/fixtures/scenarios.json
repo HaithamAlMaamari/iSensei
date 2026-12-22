@@ -291,9 +291,11 @@
     "replies": {
       "picker": [
         "{\"box\": 1, \"answer\": \"Sum.\", \"risk\": [], \"confidence\": \"high\", \"unmarked_visible\": false}",
+        "{\"box\": 1, \"answer\": \"Sum.\", \"risk\": [], \"confidence\": \"high\", \"unmarked_visible\": false}",
         "{\"box\": 1, \"answer\": \"Sum.\", \"risk\": [], \"confidence\": \"high\", \"unmarked_visible\": false}"
       ],
       "checker": [
+        "{\"box\": 2, \"answer\": \"Bold.\", \"risk\": [], \"confidence\": \"high\", \"unmarked_visible\": false}",
         "{\"box\": 2, \"answer\": \"Bold.\", \"risk\": [], \"confidence\": \"high\", \"unmarked_visible\": false}",
         "{\"box\": 2, \"answer\": \"Bold.\", \"risk\": [], \"confidence\": \"high\", \"unmarked_visible\": false}"
       ]
@@ -405,12 +407,52 @@
             }
           ],
           "candidates_shown": 2
+        },
+        {
+          "kind": "weigh",
+          "picks": [
+            {
+              "role": "picker",
+              "model": "replay-picker",
+              "box": 1,
+              "confidence": "high",
+              "risk": [],
+              "unmarked_visible": false,
+              "also_ok": [],
+              "error": null,
+              "latency_ms": 100,
+              "usage": {
+                "input_tokens": 1000,
+                "output_tokens": 50,
+                "cache_read_tokens": null,
+                "cache_write_tokens": null
+              }
+            },
+            {
+              "role": "checker",
+              "model": "replay-checker",
+              "box": 2,
+              "confidence": "high",
+              "risk": [],
+              "unmarked_visible": false,
+              "also_ok": [],
+              "error": null,
+              "latency_ms": 100,
+              "usage": {
+                "input_tokens": 1000,
+                "output_tokens": 50,
+                "cache_read_tokens": null,
+                "cache_write_tokens": null
+              }
+            }
+          ],
+          "candidates_shown": 2
         }
       ],
-      "latency_ms": 200,
+      "latency_ms": 300,
       "usage": {
-        "input_tokens": 4000,
-        "output_tokens": 200,
+        "input_tokens": 6000,
+        "output_tokens": 300,
         "cache_read_tokens": 0,
         "cache_write_tokens": 0
       }

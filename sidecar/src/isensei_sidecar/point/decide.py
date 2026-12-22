@@ -12,7 +12,10 @@ Accuracy first (a wrong point is far worse than "not sure"):
    and ask each again on its own. Both pick the same one, and it was first proposed
    with high confidence: point. If each keeps its own box but both say the other's
    box also works (same action), point at that box under the same condition.
-   Otherwise say "not sure" and name the boxes, without pointing.
+   If each proposed a box and the picker kept its own, both are asked once more, now
+   with the reasons given in step 1 to check against the screenshot, and it points if
+   both choose the same box with high confidence. Otherwise say "not sure" and name the
+   boxes, without pointing.
 5. The checker failed (no key, no credit, network): never point on the picker
    alone. Say "not sure" so the person can fix the checker. Only with no checker
    configured at all (the person chose one model) may the picker point alone, and
@@ -64,6 +67,7 @@ from isensei_sidecar.point.prompt import (
     parse_point,
     parse_reply,
     question_text,
+    reasons_text,
     risk_from_text,
     system_prompt,
 )
@@ -145,6 +149,7 @@ class _Run:
         zoomed: bool,
         proposed: tuple[int, ...] = (),
         light: bool = False,
+        reasons: Sequence[Pick] = (),
     ) -> dict[str, Pick]:
         # Stable parts first: the instructions, the screenshot and the box list are
         # the same for every question about this screen, so they are cached and
@@ -162,6 +167,8 @@ class _Run:
         if self.req.context:
             parts.append(TextPart(self.req.context))
         parts.append(TextPart(question_text(self.req.question, self.lang, zoomed, proposed)))
+        if reasons:
+            parts.append(TextPart(reasons_text([(r.box, r.answer) for r in reasons])))
         if guide is not None:
             parts.append(TextPart(guide_text(guide)))
         request = ChatRequest(
@@ -173,6 +180,8 @@ class _Run:
         )
         outcomes = await self.brain.ask_roles(roles, request)
         valid = {c.id for c in view.candidates}
+        if reasons:
+            valid &= {r.box for r in reasons}
         picks = tuple(_pick(o, lambda text: parse_reply(text, valid)) for o in outcomes)
         self.rounds.append(
             Round(kind=kind, picks=picks, candidate_ids=tuple(sorted(valid)))  # type: ignore[arg-type]
@@ -414,6 +423,37 @@ class _Run:
             for x in (p2.box, c2.box):  # the picker's choice first
                 if self.endorses(p2, x) and self.endorses(c2, x) and confident(x):
                     return self.point(self.by_id[x], [p2, c2], "agreed_same_action")
+        # With one box proposed there is one reason to show: that would be persuasion.
+        if p.box is not None and c.box is not None and self.kept(p, p2):
+            return await self.weigh(p, c, cands)
+        return self.not_sure("disagree")
+
+    def kept(self, before: Pick, after: Pick) -> bool:
+        """It chose the same control twice, and never as a guess."""
+        return (
+            after.ok
+            and before.box is not None
+            and after.box is not None
+            and "low" not in (before.confidence, after.confidence)
+            and self.same_control(before.box, after.box)
+        )
+
+    async def weigh(self, p: Pick, c: Pick, cands: tuple[Candidate, ...]) -> Decision:
+        """The last look before "not sure": so far neither model has heard why the other
+        chose differently. The order of the reasons says nothing about who gave them."""
+        reasons = sorted((p, c), key=lambda q: (q.box is None, q.box or 0))
+        view = marks.full_view(self.snap, cands)
+        third = await self.ask("weigh", [self.picker, c.role], view, zoomed=False, reasons=reasons)
+        p3, c3 = third[self.picker], third[c.role]
+        if (
+            p3.ok
+            and c3.ok
+            and p3.box is not None
+            and c3.box is not None
+            and p3.confidence == c3.confidence == "high"
+            and self.same_control(p3.box, c3.box)
+        ):
+            return self.point(self.by_id[p3.box], [p3, c3], "agreed_after_reasons")
         return self.not_sure("disagree")
 
     def agree(self, p: Pick, c: Pick) -> bool:

@@ -11,6 +11,10 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 - In a guide, Gemini checks each next step with less thinking first, and is asked again with its usual thinking when the two models don't agree. Both must still agree before iSensei points.
 - Ask a guide where something is ("where do I change my phone number?") and it ends at the form with "You're there" and the name of the field to start with. When it reaches a field you haven't typed in, both models are asked, in text only, whether you just wanted to get there. If they don't both say so within 5 seconds, it points at the field and goes on.
 
+### Changed
+
+- When the two models still choose different controls after the second look, both now get one last question with the reasons given for each control. iSensei points only if both then choose the same one with high confidence. Otherwise it says it isn't sure, as before.
+
 ### Fixed
 
 - LibreOffice Calc names its sheet area after the open file's full address, so the folder path, often with the Windows user name in it, was sent to your models although it isn't on screen, and was saved in a lesson when you recorded a click on a cell. Now only the file's name is read. If you recorded a lesson on Calc with an earlier version, open its file and look for `file://` before you share it.

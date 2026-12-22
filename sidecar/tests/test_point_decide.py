@@ -106,6 +106,55 @@ def test_runoff_cannot_settle_on_a_shaky_first_proposal() -> None:
     assert d.action == "point" and d.target is not None and d.target.id == 8
 
 
+def test_a_last_look_with_the_reasons_can_settle_a_disagreement() -> None:
+    # Writer's "Make the top margin 3 cm": the picker keeps the right button with medium
+    # confidence, the checker first proposed a list that doesn't offer 3 cm.
+    first = [reply(7, "Opens every margin.", confidence="medium"), reply(7, confidence="medium")]
+    d, brain = run(
+        {
+            "picker": [*first, reply(7, "Press Bold.")],
+            "checker": [reply(8, "Pick a margin."), reply(7), reply(7)],
+        }
+    )
+    assert d.action == "point" and d.reason == "agreed_after_reasons"
+    assert d.target is not None and d.target.id == 7 and d.explanation == "Press Bold."
+    assert [r.kind for r in d.rounds] == ["full", "runoff", "weigh"]
+    text = text_of(brain, 2)
+    assert '{"box": 7, "reason": "Opens every margin."}' in text
+    assert '{"box": 8, "reason": "Pick a margin."}' in text
+    assert '"box": 9' in text  # the whole window again, not only the proposed boxes
+    # Anything short of both being sure of the same box stays "not sure".
+    for p3, c3 in (
+        (reply(7, confidence="medium"), reply(7)),
+        (reply(7), reply(7, confidence="medium")),
+        (reply(7), reply(8)),
+        (reply(7), reply(None)),
+        (reply(9), reply(9)),  # neither was proposed
+    ):
+        d, _ = run({"picker": [*first, p3], "checker": [reply(8), reply(7), c3]})
+        assert d.action == "not_sure" and d.reason == "disagree"
+
+
+def test_no_last_look_for_a_picker_that_guessed_or_changed_its_mind() -> None:
+    for picker in (
+        [reply(7, confidence="low"), reply(7)],
+        [reply(7, confidence="medium"), reply(None)],
+        [reply(None), reply(8, confidence="medium")],
+    ):
+        d, _ = run({"picker": picker, "checker": [reply(8, confidence="medium"), reply(None)]})
+        assert d.action == "not_sure" and len(d.rounds) == 2
+
+
+def test_no_last_look_when_only_one_box_was_proposed() -> None:
+    d, _ = run(
+        {
+            "picker": [reply(7, confidence="medium"), reply(7)],
+            "checker": [reply(None, "It isn't here."), reply(None)],
+        }
+    )
+    assert d.action == "not_sure" and [r.kind for r in d.rounds] == ["full", "runoff"]
+
+
 def test_same_action_twins_point_when_both_endorse_the_box() -> None:
     # Each keeps its own box in the runoff, but both say the other also works.
     d, _ = run(

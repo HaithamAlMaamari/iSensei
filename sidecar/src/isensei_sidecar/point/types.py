@@ -367,7 +367,16 @@ class Pick:
 @dataclass(frozen=True)
 class Round:
     kind: Literal[
-        "lesson", "docs_search", "docs", "full", "zoom", "runoff", "ground", "verify", "arrival"
+        "lesson",
+        "docs_search",
+        "docs",
+        "full",
+        "zoom",
+        "runoff",
+        "weigh",
+        "ground",
+        "verify",
+        "arrival",
     ]
     picks: tuple[Pick, ...]
     candidate_ids: tuple[int, ...] = ()
