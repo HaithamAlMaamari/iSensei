@@ -738,7 +738,7 @@ ui = ["en", "ar"]
 steps = [
   { state = "main", target = "menu_sheet", also = ["add_sheet"] },
   { state = "sheet_menu", target = "mi_sheet_end", also = ["mi_insert_sheet", "add_sheet"] },
-  { state = "sheet_dialog", target = "dlg_ok" },
+  { state = "sheet_dialog", target = "dlg_ok", also = ["sheet_name"] },
 ]
 end = "sheet_done"
 
@@ -750,7 +750,7 @@ goal.ar = "غيّر كل 1500 في هالورقة إلى 1600"
 ui = ["en", "ar"]
 steps = [
   { state = "main", target = "find_replace", also = ["menu_edit"] },
-  { state = "replace_empty", target = "fr_find", typed = true },
+  { state = "replace_empty", target = "fr_find", also = ["fr_replace_box"], typed = true },
   { state = "replace_find", target = "fr_replace_box", typed = true },
   { state = "replace_both", target = "fr_replace_all" },
 ]
@@ -764,7 +764,7 @@ goal.ar = "اعرض لي هذي الأرقام كرسم بياني"
 ui = ["en", "ar"]
 steps = [
   { state = "main", target = "insert_chart", also = ["menu_insert"] },
-  { state = "chart_wizard", target = "cw_finish", also = ["cw_next"] },
+  { state = "chart_wizard", target = "cw_finish", also = ["cw_next", "cw_type"] },
 ]
 end = "chart_done"
 
@@ -776,7 +776,7 @@ goal.ar = "خلّ المسافة بين السطور مضاعفة في الرس�
 ui = ["en", "ar"]
 steps = [
   { state = "main", target = "w_line_spacing", also = ["menu_format", "menu_edit", "w_sb_properties"] },
-  { state = "spacing_list", target = "ls_double", also = ["ls_custom"] },
+  { state = "spacing_list", target = "ls_double", also = ["ls_custom", "menu_format", "w_sb_properties"] },
 ]
 end = "spacing_done"
 
