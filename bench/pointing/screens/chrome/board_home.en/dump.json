@@ -6,7 +6,7 @@
   "handle": 0,
   "process_id": 0,
   "process_name": "chrome.exe",
-  "title": "Teamboard - Google Chrome",
+  "title": "Demo Projects - Google Chrome",
   "class_name": "Chrome_WidgetWin_1",
   "owner_title": "",
   "rect": {
@@ -34,15 +34,15 @@
  ],
  "timings_ms": {
   "find_window": 0,
-  "capture": 14,
-  "accessibility": 369,
-  "ocr": 353,
+  "capture": 15,
+  "accessibility": 370,
+  "ocr": 359,
   "candidates": 0,
-  "total": 768
+  "total": 775
  },
  "counts": {
   "accessibility_nodes": 60,
-  "ocr_lines": 13,
+  "ocr_lines": 12,
   "candidates": 28,
   "from_accessibility": 28,
   "from_ocr": 0,
@@ -55,7 +55,7 @@
    "control_type": "Button",
    "name": "Tab search",
    "containers": [
-    "Teamboard - Google Chrome"
+    "Demo Projects - Google Chrome"
    ],
    "rect": {
     "left": 6,
@@ -72,9 +72,9 @@
    "id": 2,
    "source": "uia",
    "control_type": "TabItem",
-   "name": "Teamboard",
+   "name": "Demo Projects",
    "containers": [
-    "Teamboard - Google Chrome"
+    "Demo Projects - Google Chrome"
    ],
    "automation_id": "view_20",
    "rect": {
@@ -94,7 +94,7 @@
    "control_type": "Button",
    "name": "Close",
    "containers": [
-    "Teamboard - Google Chrome"
+    "Demo Projects - Google Chrome"
    ],
    "rect": {
     "left": 244,
@@ -113,7 +113,7 @@
    "control_type": "Button",
    "name": "New Tab",
    "containers": [
-    "Teamboard - Google Chrome"
+    "Demo Projects - Google Chrome"
    ],
    "rect": {
     "left": 278,
@@ -132,7 +132,7 @@
    "control_type": "Button",
    "name": "Minimize",
    "containers": [
-    "Teamboard - Google Chrome"
+    "Demo Projects - Google Chrome"
    ],
    "automation_id": "view_1",
    "rect": {
@@ -152,7 +152,7 @@
    "control_type": "Button",
    "name": "Restore",
    "containers": [
-    "Teamboard - Google Chrome"
+    "Demo Projects - Google Chrome"
    ],
    "automation_id": "view_3",
    "rect": {
@@ -172,7 +172,7 @@
    "control_type": "Button",
    "name": "Close",
    "containers": [
-    "Teamboard - Google Chrome"
+    "Demo Projects - Google Chrome"
    ],
    "automation_id": "view_4",
    "rect": {
@@ -192,7 +192,7 @@
    "control_type": "Button",
    "name": "Back",
    "containers": [
-    "Teamboard - Google Chrome"
+    "Demo Projects - Google Chrome"
    ],
    "automation_id": "view_1001",
    "rect": {
@@ -212,7 +212,7 @@
    "control_type": "Button",
    "name": "Forward",
    "containers": [
-    "Teamboard - Google Chrome"
+    "Demo Projects - Google Chrome"
    ],
    "automation_id": "view_1002",
    "rect": {
@@ -232,7 +232,7 @@
    "control_type": "Button",
    "name": "Reload",
    "containers": [
-    "Teamboard - Google Chrome"
+    "Demo Projects - Google Chrome"
    ],
    "automation_id": "view_1003",
    "rect": {
@@ -252,7 +252,7 @@
    "control_type": "Button",
    "name": "File",
    "containers": [
-    "Teamboard - Google Chrome"
+    "Demo Projects - Google Chrome"
    ],
    "automation_id": "view_1011",
    "rect": {
@@ -272,9 +272,8 @@
    "control_type": "Edit",
    "name": "Address and search bar",
    "containers": [
-    "Teamboard - Google Chrome"
+    "Demo Projects - Google Chrome"
    ],
-   "ocr_text": "=en",
    "value": "C:/isensei-demo/guide-sites.html?lang=en",
    "automation_id": "view_1012",
    "rect": {
@@ -294,7 +293,7 @@
    "control_type": "Button",
    "name": "Bookmark this tab",
    "containers": [
-    "Teamboard - Google Chrome"
+    "Demo Projects - Google Chrome"
    ],
    "rect": {
     "left": 1799,
@@ -313,7 +312,7 @@
    "control_type": "Button",
    "name": "You",
    "containers": [
-    "Teamboard - Google Chrome"
+    "Demo Projects - Google Chrome"
    ],
    "automation_id": "view_1018",
    "rect": {
@@ -333,7 +332,7 @@
    "control_type": "Button",
    "name": "Chrome",
    "containers": [
-    "Teamboard - Google Chrome"
+    "Demo Projects - Google Chrome"
    ],
    "automation_id": "view_1007",
    "rect": {
@@ -353,12 +352,12 @@
    "control_type": "Hyperlink",
    "name": "Projects",
    "containers": [
-    "Teamboard - Google Chrome"
+    "Demo Projects - Google Chrome"
    ],
    "rect": {
-    "left": 183,
+    "left": 218,
     "top": 110,
-    "right": 244,
+    "right": 278,
     "bottom": 136
    },
    "enabled": true,
@@ -372,12 +371,12 @@
    "control_type": "Hyperlink",
    "name": "Calendar",
    "containers": [
-    "Teamboard - Google Chrome"
+    "Demo Projects - Google Chrome"
    ],
    "rect": {
-    "left": 271,
+    "left": 305,
     "top": 110,
-    "right": 338,
+    "right": 372,
     "bottom": 136
    },
    "enabled": true,
@@ -391,12 +390,12 @@
    "control_type": "Hyperlink",
    "name": "Reports",
    "containers": [
-    "Teamboard - Google Chrome"
+    "Demo Projects - Google Chrome"
    ],
    "rect": {
-    "left": 365,
+    "left": 399,
     "top": 110,
-    "right": 423,
+    "right": 458,
     "bottom": 136
    },
    "enabled": true,
@@ -410,7 +409,7 @@
    "control_type": "Button",
    "name": "Search",
    "containers": [
-    "Teamboard - Google Chrome"
+    "Demo Projects - Google Chrome"
    ],
    "rect": {
     "left": 1767,
@@ -429,7 +428,7 @@
    "control_type": "Button",
    "name": "Account",
    "containers": [
-    "Teamboard - Google Chrome"
+    "Demo Projects - Google Chrome"
    ],
    "rect": {
     "left": 1832,
@@ -448,7 +447,7 @@
    "control_type": "Button",
    "name": "New project",
    "containers": [
-    "Teamboard - Google Chrome"
+    "Demo Projects - Google Chrome"
    ],
    "rect": {
     "left": 410,
@@ -468,7 +467,7 @@
    "name": "Open",
    "containers": [
     "Website",
-    "Teamboard - Google Chrome"
+    "Demo Projects - Google Chrome"
    ],
    "rect": {
     "left": 1354,
@@ -488,7 +487,7 @@
    "name": "More options",
    "containers": [
     "Website",
-    "Teamboard - Google Chrome"
+    "Demo Projects - Google Chrome"
    ],
    "rect": {
     "left": 1447,
@@ -508,7 +507,7 @@
    "name": "Open",
    "containers": [
     "Old kitchen",
-    "Teamboard - Google Chrome"
+    "Demo Projects - Google Chrome"
    ],
    "rect": {
     "left": 1354,
@@ -528,7 +527,7 @@
    "name": "More options",
    "containers": [
     "Old kitchen",
-    "Teamboard - Google Chrome"
+    "Demo Projects - Google Chrome"
    ],
    "rect": {
     "left": 1447,
@@ -545,7 +544,7 @@
    "id": 26,
    "source": "uia",
    "control_type": "Document",
-   "name": "Teamboard",
+   "name": "Demo Projects",
    "nearby_text": [
     "Projects",
     "Website",
@@ -553,9 +552,9 @@
     "Budget"
    ],
    "containers": [
-    "Teamboard - Google Chrome"
+    "Demo Projects - Google Chrome"
    ],
-   "ocr_text": "Projects Calendar Reports | Projects | Website | Old kitchen | Budget",
+   "ocr_text": "Projects Calendar Reports | Website | Old kitchen | Budget",
    "automation_id": "RootWebArea",
    "rect": {
     "left": 0,
@@ -575,7 +574,7 @@
    "name": "Open",
    "containers": [
     "Budget",
-    "Teamboard - Google Chrome"
+    "Demo Projects - Google Chrome"
    ],
    "rect": {
     "left": 1354,
@@ -595,7 +594,7 @@
    "name": "More options",
    "containers": [
     "Budget",
-    "Teamboard - Google Chrome"
+    "Demo Projects - Google Chrome"
    ],
    "rect": {
     "left": 1447,
@@ -611,12 +610,12 @@
  ],
  "ocr_lines": [
   {
-   "text": "e Teamboard",
+   "text": "e Demo Projects",
    "rect": {
     "left": 49,
     "top": 13,
-    "right": 131,
-    "bottom": 27
+    "right": 149,
+    "bottom": 29
    },
    "words": [
     {
@@ -629,12 +628,21 @@
      }
     },
     {
-     "text": "Teamboard",
+     "text": "Demo",
      "rect": {
-      "left": 72,
+      "left": 73,
       "top": 16,
-      "right": 131,
+      "right": 104,
       "bottom": 26
+     }
+    },
+    {
+     "text": "Projects",
+     "rect": {
+      "left": 108,
+      "top": 16,
+      "right": 149,
+      "bottom": 29
      }
     }
    ],
@@ -682,43 +690,30 @@
    "rtl": false
   },
   {
-   "text": "=en",
+   "text": "Demo Projects",
    "rect": {
-    "left": 424,
-    "top": 61,
-    "right": 447,
-    "bottom": 69
-   },
-   "words": [
-    {
-     "text": "=en",
-     "rect": {
-      "left": 424,
-      "top": 61,
-      "right": 447,
-      "bottom": 69
-     }
-    }
-   ],
-   "engine": "en-GB",
-   "rtl": false
-  },
-  {
-   "text": "Teamboard",
-   "rect": {
-    "left": 40,
+    "left": 42,
     "top": 115,
-    "right": 155,
-    "bottom": 133
+    "right": 191,
+    "bottom": 137
    },
    "words": [
     {
-     "text": "Teamboard",
+     "text": "Demo",
      "rect": {
-      "left": 40,
-      "top": 115,
-      "right": 155,
+      "left": 42,
+      "top": 116,
+      "right": 101,
       "bottom": 133
+     }
+    },
+    {
+     "text": "Projects",
+     "rect": {
+      "left": 109,
+      "top": 115,
+      "right": 191,
+      "bottom": 137
      }
     }
    ],
@@ -728,36 +723,36 @@
   {
    "text": "Projects Calendar Reports",
    "rect": {
-    "left": 185,
+    "left": 220,
     "top": 116,
-    "right": 423,
+    "right": 457,
     "bottom": 133
    },
    "words": [
     {
      "text": "Projects",
      "rect": {
-      "left": 185,
+      "left": 220,
       "top": 116,
-      "right": 243,
+      "right": 277,
       "bottom": 133
      }
     },
     {
      "text": "Calendar",
      "rect": {
-      "left": 272,
+      "left": 306,
       "top": 116,
-      "right": 338,
-      "bottom": 131
+      "right": 372,
+      "bottom": 129
      }
     },
     {
      "text": "Reports",
      "rect": {
-      "left": 365,
+      "left": 400,
       "top": 117,
-      "right": 423,
+      "right": 457,
       "bottom": 133
      }
     }

@@ -6,7 +6,7 @@
   "handle": 0,
   "process_id": 0,
   "process_name": "chrome.exe",
-  "title": "‫لوحة الفريق - Google Chrome‬",
+  "title": "‫مشاريع تجريبية - Google Chrome‬",
   "class_name": "Chrome_WidgetWin_1",
   "owner_title": "",
   "rect": {
@@ -36,9 +36,9 @@
   "find_window": 0,
   "capture": 11,
   "accessibility": 371,
-  "ocr": 370,
+  "ocr": 376,
   "candidates": 0,
-  "total": 786
+  "total": 793
  },
  "counts": {
   "accessibility_nodes": 64,
@@ -55,7 +55,7 @@
    "control_type": "Button",
    "name": "علامة تبويب البحث",
    "containers": [
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "rect": {
     "left": 1886,
@@ -72,9 +72,9 @@
    "id": 2,
    "source": "uia",
    "control_type": "TabItem",
-   "name": "لوحة الفريق",
+   "name": "مشاريع تجريبية",
    "containers": [
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "automation_id": "view_20",
    "rect": {
@@ -94,7 +94,7 @@
    "control_type": "Button",
    "name": "إغلاق",
    "containers": [
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "rect": {
     "left": 1650,
@@ -113,7 +113,7 @@
    "control_type": "Button",
    "name": "علامة تبويب جديدة",
    "containers": [
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "rect": {
     "left": 1614,
@@ -132,7 +132,7 @@
    "control_type": "Button",
    "name": "تصغير",
    "containers": [
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "automation_id": "view_1",
    "rect": {
@@ -152,7 +152,7 @@
    "control_type": "Button",
    "name": "استعادة",
    "containers": [
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "automation_id": "view_3",
    "rect": {
@@ -172,7 +172,7 @@
    "control_type": "Button",
    "name": "إغلاق",
    "containers": [
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "ocr_text": "X",
    "automation_id": "view_4",
@@ -193,7 +193,7 @@
    "control_type": "Button",
    "name": "رجوع",
    "containers": [
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "automation_id": "view_1001",
    "rect": {
@@ -213,7 +213,7 @@
    "control_type": "Button",
    "name": "إلى الأمام",
    "containers": [
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "automation_id": "view_1002",
    "rect": {
@@ -233,7 +233,7 @@
    "control_type": "Button",
    "name": "إعادة التحميل",
    "containers": [
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "automation_id": "view_1003",
    "rect": {
@@ -253,7 +253,7 @@
    "control_type": "Button",
    "name": "ملف",
    "containers": [
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "automation_id": "view_1011",
    "rect": {
@@ -273,7 +273,7 @@
    "control_type": "Edit",
    "name": "شريط العناوين والبحث",
    "containers": [
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "value": "C:/isensei-demo/guide-sites.html?lang=ar",
    "automation_id": "view_1012",
@@ -294,7 +294,7 @@
    "control_type": "Button",
    "name": "وضع إشارة مرجعية لعلامة التبويب هذه",
    "containers": [
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "rect": {
     "left": 97,
@@ -313,7 +313,7 @@
    "control_type": "Button",
    "name": "أنت",
    "containers": [
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "automation_id": "view_1018",
    "rect": {
@@ -333,7 +333,7 @@
    "control_type": "Button",
    "name": "Chrome",
    "containers": [
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "automation_id": "view_1007",
    "rect": {
@@ -353,12 +353,12 @@
    "control_type": "Hyperlink",
    "name": "المشاريع",
    "containers": [
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "rect": {
-    "left": 1682,
+    "left": 1651,
     "top": 110,
-    "right": 1745,
+    "right": 1714,
     "bottom": 136
    },
    "enabled": true,
@@ -372,12 +372,12 @@
    "control_type": "Hyperlink",
    "name": "التقويم",
    "containers": [
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "rect": {
-    "left": 1604,
+    "left": 1573,
     "top": 110,
-    "right": 1655,
+    "right": 1624,
     "bottom": 136
    },
    "enabled": true,
@@ -391,12 +391,12 @@
    "control_type": "Hyperlink",
    "name": "التقارير",
    "containers": [
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "rect": {
-    "left": 1527,
+    "left": 1495,
     "top": 110,
-    "right": 1577,
+    "right": 1546,
     "bottom": 136
    },
    "enabled": true,
@@ -410,7 +410,7 @@
    "control_type": "Button",
    "name": "بحث",
    "containers": [
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "rect": {
     "left": 115,
@@ -429,7 +429,7 @@
    "control_type": "Button",
    "name": "الحساب",
    "containers": [
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "rect": {
     "left": 40,
@@ -449,7 +449,7 @@
    "name": "الملف الشخصي",
    "containers": [
     "الحساب",
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "rect": {
     "left": 41,
@@ -469,7 +469,7 @@
    "name": "المظهر",
    "containers": [
     "الحساب",
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "rect": {
     "left": 41,
@@ -488,7 +488,7 @@
    "control_type": "Button",
    "name": "مشروع جديد",
    "containers": [
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "rect": {
     "left": 1387,
@@ -508,7 +508,7 @@
    "name": "تسجيل الخروج",
    "containers": [
     "الحساب",
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "rect": {
     "left": 41,
@@ -528,7 +528,7 @@
    "name": "فتح",
    "containers": [
     "الموقع الإلكتروني",
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "rect": {
     "left": 486,
@@ -548,7 +548,7 @@
    "name": "خيارات أخرى",
    "containers": [
     "الموقع الإلكتروني",
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "rect": {
     "left": 429,
@@ -568,7 +568,7 @@
    "name": "فتح",
    "containers": [
     "المطبخ القديم",
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "rect": {
     "left": 486,
@@ -588,7 +588,7 @@
    "name": "خيارات أخرى",
    "containers": [
     "المطبخ القديم",
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "rect": {
     "left": 429,
@@ -605,7 +605,7 @@
    "id": 29,
    "source": "uia",
    "control_type": "Document",
-   "name": "لوحة الفريق",
+   "name": "مشاريع تجريبية",
    "nearby_text": [
     "المشاريع",
     "الموقع الإلكتروني",
@@ -613,7 +613,7 @@
     "الميزانية"
    ],
    "containers": [
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "ocr_text": "المشاريع التقويم إلتقارير | المشاريع | الموقع الإلكتروني | المطبخ القديم | الميزانية",
    "automation_id": "RootWebArea",
@@ -635,7 +635,7 @@
    "name": "فتح",
    "containers": [
     "الميزانية",
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "rect": {
     "left": 486,
@@ -655,7 +655,7 @@
    "name": "خيارات أخرى",
    "containers": [
     "الميزانية",
-    "لوحة الفريق - Google Chrome"
+    "مشاريع تجريبية - Google Chrome"
    ],
    "rect": {
     "left": 429,
@@ -671,30 +671,30 @@
  ],
  "ocr_lines": [
   {
-   "text": "لوحة الفريق",
+   "text": "مشاريع تجريبية",
    "rect": {
-    "left": 1790,
+    "left": 1773,
     "top": 13,
     "right": 1871,
     "bottom": 29
    },
    "words": [
     {
-     "text": "لوحة",
+     "text": "مشاريع",
      "rect": {
-      "left": 1825,
+      "left": 1811,
       "top": 13,
       "right": 1871,
-      "bottom": 29
+      "bottom": 28
      }
     },
     {
-     "text": "الفريق",
+     "text": "تجريبية",
      "rect": {
-      "left": 1790,
-      "top": 16,
-      "right": 1821,
-      "bottom": 28
+      "left": 1773,
+      "top": 17,
+      "right": 1807,
+      "bottom": 29
      }
     }
    ],
@@ -775,36 +775,36 @@
   {
    "text": "المشاريع التقويم إلتقارير",
    "rect": {
-    "left": 1527,
+    "left": 1496,
     "top": 116,
-    "right": 1744,
+    "right": 1713,
     "bottom": 134
    },
    "words": [
     {
      "text": "المشاريع",
      "rect": {
-      "left": 1683,
+      "left": 1652,
       "top": 116,
-      "right": 1744,
+      "right": 1713,
       "bottom": 134
      }
     },
     {
      "text": "التقويم",
      "rect": {
-      "left": 1606,
-      "top": 116,
-      "right": 1654,
+      "left": 1573,
+      "top": 117,
+      "right": 1622,
       "bottom": 134
      }
     },
     {
      "text": "إلتقارير",
      "rect": {
-      "left": 1527,
+      "left": 1496,
       "top": 116,
-      "right": 1577,
+      "right": 1546,
       "bottom": 134
      }
     }
@@ -813,30 +813,30 @@
    "rtl": true
   },
   {
-   "text": "لوحة الفريق",
+   "text": "مشاريع تجريبية",
    "rect": {
-    "left": 1774,
+    "left": 1743,
     "top": 116,
     "right": 1879,
-    "bottom": 138
+    "bottom": 139
    },
    "words": [
     {
-     "text": "لوحة",
+     "text": "مشاريع",
      "rect": {
-      "left": 1839,
+      "left": 1812,
       "top": 116,
       "right": 1879,
-      "bottom": 138
+      "bottom": 139
      }
     },
     {
-     "text": "الفريق",
+     "text": "تجريبية",
      "rect": {
-      "left": 1774,
+      "left": 1743,
       "top": 116,
-      "right": 1831,
-      "bottom": 138
+      "right": 1806,
+      "bottom": 139
      }
     }
    ],
