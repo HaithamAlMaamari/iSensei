@@ -342,7 +342,14 @@ impl Guide<'_> {
         // Fields answer with their text, and twins with the same name.
         let mut named = is_it(&first, &pointed.chosen);
         let must_read = |named: bool| typing || twins || !named;
-        let mut field = Field::new(text_at(first));
+        // Some apps don't tell what is in a field at its spot, only in the whole read.
+        let secret = matches!(&first, Ok(Some(e)) if e.node.is_password);
+        let mut text = text_at(first);
+        let by_read = typing && !secret && text.is_none();
+        if by_read {
+            text = Some(hash(&pointed.around.value.clone().unwrap_or_default()));
+        }
+        let mut field = Field::new(text);
         let (mut away, mut missing, mut pressed) = (0, 0, false);
         let mut last = self.stage.clock();
         let mut next_look = last + LOOK_EVERY;
@@ -426,7 +433,7 @@ impl Guide<'_> {
             let there = still_there(&pointed, look)
                 && (!named || passing || typing || is_it(&at, &pointed.chosen));
             missing = if there { 0 } else { missing + 1 };
-            let text = text_at(at);
+            let mut text = if by_read { None } else { text_at(at) };
             let read = field.differs(text) || (must_read(named) && now >= next_read);
             if check || read || missing >= SURE || lost.is_some() {
                 next_read = now + READ_EVERY;
@@ -454,7 +461,9 @@ impl Guide<'_> {
                         missing = 0;
                         // The app's own word for it: a hint such as "Search" that shows
                         // in an empty field is not something the person typed.
-                        if typing && *value == pointed.around.value && !field.changed() {
+                        if by_read {
+                            text = Some(hash(&value.clone().unwrap_or_default()));
+                        } else if typing && *value == pointed.around.value && !field.changed() {
                             field = Field::new(text);
                         }
                         None

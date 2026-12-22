@@ -32,6 +32,8 @@ struct Fake {
     nodes: RefCell<Vec<UiNode>>,
     running: Cell<bool>,
     shown: RefCell<Vec<Shown>>,
+    /// The spot does not say what kind of control is there, as in LibreOffice's boxes.
+    vague: bool,
 }
 
 impl Fake {
@@ -47,6 +49,7 @@ impl Fake {
             nodes: RefCell::new(nodes()),
             running: Cell::new(true),
             shown: RefCell::default(),
+            vague: false,
         }
     }
 
@@ -76,10 +79,14 @@ impl Eyes for Fake {
     }
     fn element_at(&self, x: i32, y: i32) -> Result<Option<PointedElement>, SeeError> {
         let w = self.window.borrow();
-        let hit = self.nodes.borrow().iter().rev().find_map(|n| {
+        let mut hit = self.nodes.borrow().iter().rev().find_map(|n| {
             let r = &n.rect;
             (x >= r.left && x < r.right && y >= r.top && y < r.bottom).then(|| n.clone())
         });
+        if let Some(n) = hit.as_mut().filter(|n| self.vague && n.depth > 0) {
+            n.control_type = "Custom".into();
+            n.value = None;
+        }
         Ok(hit.map(|node| PointedElement {
             node,
             containers: vec![],
@@ -828,4 +835,27 @@ fn a_page_that_keeps_moving_gets_one_extra_look_in_the_whole_guide() {
     let brain = Carousel(&fake, Replies::new(vec![none; 3]));
     guide::run(&fake, &brain, "x", &window(), out, true);
     assert_eq!(brain.1.count(), 3); // two, then one after "next"
+}
+
+fn number_box(value: Option<&str>) -> Vec<UiNode> {
+    let mut all = with_field(value);
+    all.last_mut().unwrap().control_type = "Spinner".into();
+    all
+}
+
+#[test]
+fn a_number_box_counts_as_typing_also_when_only_the_whole_read_tells() {
+    for vague in [false, true] {
+        let mut fake = Fake::new(vec![
+            (4.0, press((120, 130))),
+            (5.0, Act::Screen(window(), number_box(Some("6")))),
+        ]);
+        fake.vague = vague;
+        fake.nodes.replace(number_box(Some("5")));
+        let first = point(4, "Name", "Spinner", Rect::from_xywh(104, 124, 60, 16));
+        let brain = guide(&fake, vec![first, done()]);
+        assert_eq!(brain.guide(0)["steps"][0]["typed"], true);
+        assert!(fake.clock() < Duration::from_secs(14), "{vague}");
+        assert_eq!(fake.last().state, State::Done);
+    }
 }
