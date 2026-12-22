@@ -966,3 +966,37 @@ fn a_press_on_words_inside_the_row_is_the_step() {
         assert!(fake.clock() < Duration::from_secs(10));
     }
 }
+
+#[test]
+fn a_press_on_a_button_inside_the_row_is_not_the_step() {
+    for (inside, kind) in [
+        (vec!["Red"], "Button"),
+        (vec![], "Button"),
+        (vec!["Red"], "CheckBox"),
+    ] {
+        let mut rows = list(["Red", "Blue", "Green"]);
+        rows.push(node(kind, "Remove", Rect::from_xywh(140, 114, 20, 8), 2));
+        let mut fake = Fake::new(vec![(5.0, press((150, 118))), (20.0, Act::Stop)]);
+        fake.nodes.replace(rows);
+        fake.inside = inside;
+        let brain = guide(&fake, vec![red()]);
+        assert_eq!(brain.count(), 0);
+        assert!(fake.states().is_empty()); // still pointing at the row
+    }
+}
+
+#[test]
+fn a_press_on_the_arrow_of_a_number_box_is_in_the_box() {
+    let mut with_arrow = number_box(Some("5"));
+    with_arrow.push(node("Button", "Up", Rect::from_xywh(154, 124, 10, 8), 2));
+    let mut after = number_box(Some("6"));
+    after.push(node("Button", "Up", Rect::from_xywh(154, 124, 10, 8), 2));
+    let fake = Fake::new(vec![
+        (4.0, press((158, 127))),
+        (4.2, Act::Screen(window(), after)),
+    ]);
+    fake.nodes.replace(with_arrow);
+    let first = point(4, "Name", "Spinner", Rect::from_xywh(104, 124, 60, 16));
+    let brain = guide(&fake, vec![first, done()]);
+    assert_eq!(brain.guide(0)["steps"][0]["name"], "Name");
+}

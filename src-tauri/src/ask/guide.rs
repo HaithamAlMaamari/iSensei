@@ -17,7 +17,7 @@ use serde_json::{Value, json};
 
 use super::again::{self, Place, value_at};
 use super::flow::{self, Brain, Eyes, Kind, Outcome, Question, recheck_options};
-use super::on_top::{OnTop, on_top};
+use super::on_top::{OnTop, has_own_press, on_top};
 use super::recheck::{Chosen, Recheck, recheck, same_text};
 use crate::see::is_browser;
 use crate::see::platform::{PointedElement, SeeError, Target};
@@ -378,7 +378,7 @@ impl Guide<'_> {
                     last = now;
                     if lost.is_none()
                         && self.hits(&pointed.window, &pointed.place.rect, x, y)
-                        && !self.scrolled_under(&pointed, named, x, y)
+                        && !self.on_something_else(&pointed, named, x, y)
                     {
                         let greyed = out.target.as_ref().is_some_and(|t| !t.enabled)
                             && !matches!(look(x, y), Ok(Some(e)) if e.node.enabled);
@@ -578,9 +578,10 @@ impl Guide<'_> {
             ))
     }
 
-    /// The page scrolled and this press was on what is at the control's old place now.
+    /// The press was in the control's place but not on it: on a button inside it, or on
+    /// what a scroll has brought there.
     /// `named`: the spot gave the control's own name before.
-    fn scrolled_under(&self, p: &flow::Pointed, named: bool, x: i32, y: i32) -> bool {
+    fn on_something_else(&self, p: &flow::Pointed, named: bool, x: i32, y: i32) -> bool {
         // On another page the press has already done its work.
         let same_page = |w: &WindowInfo| w.handle == p.window.handle && w.title == p.window.title;
         if !self.stage.front().as_ref().is_some_and(same_page) {
@@ -588,6 +589,9 @@ impl Guide<'_> {
         }
         match self.stage.element_at(x, y) {
             Ok(Some(e)) if !same_text(&e.node.name, &p.chosen.name) => {
+                if has_own_press(&p.chosen, &e.node) {
+                    return true;
+                }
                 // Words inside the control are the control.
                 if e.containers.iter().any(|c| same_text(c, &p.chosen.name)) {
                     return false;

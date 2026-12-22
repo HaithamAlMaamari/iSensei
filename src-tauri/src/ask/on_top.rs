@@ -11,7 +11,7 @@ use super::flow::ScreenPoint;
 use super::recheck::{Chosen, same_text};
 use crate::see::is_browser;
 use crate::see::platform::{PointedElement, SeeError};
-use crate::see::types::{Rect, Source, WindowInfo};
+use crate::see::types::{Rect, Source, UiNode, WindowInfo};
 
 /// What was found at the control's place.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -133,6 +133,15 @@ const TAKES_PRESS: &[&str] = &[
 ];
 /// Boxes made of smaller controls that belong to them.
 const MADE_OF_PARTS: &[&str] = &["ComboBox", "Edit", "Spinner"];
+
+/// `at`, inside the control, does something of its own when pressed, such as "Remove" in
+/// a row. Not the arrow of a drop-down, nor a link that fills the row.
+pub(super) fn has_own_press(chosen: &Chosen, at: &UiNode) -> bool {
+    let share = at.rect.area() as f64 / chosen.rect.area().max(1) as f64;
+    TAKES_PRESS.contains(&at.control_type.as_str())
+        && !MADE_OF_PARTS.contains(&chosen.control_type.as_str())
+        && share < 0.5
+}
 
 /// `at` lies inside the control's box. Is it a part of the control (its text, its
 /// icon), or something small on top of a big one, such as a pop-up over a product card?
@@ -259,7 +268,6 @@ fn is_control(chosen: &Chosen, place: &Place, at: &PointedElement, same_window: 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::see::types::UiNode;
 
     const APP: u64 = 7;
     const US: u32 = 1;
