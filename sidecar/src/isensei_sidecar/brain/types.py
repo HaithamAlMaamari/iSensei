@@ -81,6 +81,9 @@ class ChatRequest:
     # caching (Anthropic) mark those points; the others cache matching prefixes on
     # their own. Neither changes what the model reads.
     cache_system: bool = False
+    # Roles that may think less for this request, to answer sooner, where the model can
+    # (``brain.config.can_think_less``).
+    light: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)

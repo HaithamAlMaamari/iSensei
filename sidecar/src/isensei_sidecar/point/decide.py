@@ -23,6 +23,9 @@ Accuracy first (a wrong point is far worse than "not sure"):
 
 While guiding step by step (``req.guide``) both models also say whether the task is
 finished. "Done" needs both to say it; if only one does, the answer is "not sure".
+A person is waiting between two steps, so the checker first thinks less, where it can.
+If it then agrees with the picker, that stands. If not, it is asked again with its usual
+thinking, and the steps above go on from that reply.
 """
 
 from __future__ import annotations
@@ -32,6 +35,7 @@ from collections.abc import Sequence
 from typing import Any, Protocol
 
 from isensei_sidecar.brain.adapter import RoleOutcome
+from isensei_sidecar.brain.config import can_think_less
 from isensei_sidecar.brain.types import ChatRequest, ImagePart, Message, TextPart
 from isensei_sidecar.point import marks
 from isensei_sidecar.point.geometry import Rect
@@ -126,6 +130,7 @@ class _Run:
         view: marks.View,
         zoomed: bool,
         proposed: tuple[int, ...] = (),
+        light: bool = False,
     ) -> dict[str, Pick]:
         # Stable parts first: the instructions, the screenshot and the box list are
         # the same for every question about this screen, so they are cached and
@@ -133,7 +138,9 @@ class _Run:
         parts: list[ImagePart | TextPart] = []
         if view.png_base64 is not None:
             parts.append(ImagePart(view.png_base64))
-        parts.append(TextPart(boxes_text(view.candidates), cache=True))
+        # A guide's step is asked once: storing its screen would cost more than it saves.
+        guide = self.req.guide
+        parts.append(TextPart(boxes_text(view.candidates), cache=guide is None))
         if self.req.reference is not None:
             # A lesson step: how its control looked when the lesson was recorded.
             parts.append(TextPart(REFERENCE_TEXT))
@@ -141,7 +148,6 @@ class _Run:
         if self.req.context:
             parts.append(TextPart(self.req.context))
         parts.append(TextPart(question_text(self.req.question, self.lang, zoomed, proposed)))
-        guide = self.req.guide
         if guide is not None:
             parts.append(TextPart(guide_text(guide)))
         request = ChatRequest(
@@ -149,6 +155,7 @@ class _Run:
             messages=(Message(role="user", parts=tuple(parts)),),
             json_schema=REPLY_SCHEMA if guide is None else GUIDE_SCHEMA,
             cache_system=True,
+            light=(self.checker,) if light and self.checker else (),
         )
         outcomes = await self.brain.ask_roles(roles, request)
         valid = {c.id for c in view.candidates}
@@ -268,9 +275,17 @@ class _Run:
             return await self.ground("no_candidates")
 
         roles = [self.picker] + ([self.checker] if self.checker else [])
-        first = await self.ask("full", roles, marks.full_view(self.snap, cands), zoomed=False)
+        view = marks.full_view(self.snap, cands)
+        light = (
+            self.req.guide is not None
+            and self.checker is not None
+            and can_think_less(self.brain.config.roles[self.checker])
+        )
+        first = await self.ask("full", roles, view, zoomed=False, light=light)
         p = first[self.picker]
         c = first.get(self.checker) if self.checker else None
+        if light and c is not None and p.ok and c.ok and not self.agree(p, c):
+            c = (await self.ask("full", [c.role], view, zoomed=False))[c.role]
 
         if not p.ok:
             # Never fall back to the checker alone: it is the weaker model by design.
@@ -334,6 +349,14 @@ class _Run:
                 if self.endorses(p2, x) and self.endorses(c2, x) and confident(x):
                     return self.point(self.by_id[x], [p2, c2], "agreed_same_action")
         return self.not_sure("disagree")
+
+    def agree(self, p: Pick, c: Pick) -> bool:
+        """Both say the same: finished, no box, or the same control."""
+        if p.done != c.done:
+            return False
+        if p.box is None or c.box is None:
+            return p.box == c.box
+        return self.same_control(p.box, c.box)
 
     def finished(self, p: Pick, c: Pick | None) -> Decision:
         """At least one model says the task is done. Telling someone they have finished

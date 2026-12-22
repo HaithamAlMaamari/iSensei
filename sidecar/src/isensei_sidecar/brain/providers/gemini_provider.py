@@ -9,7 +9,7 @@ from google import genai
 from google.genai import errors as genai_errors
 from google.genai import types
 
-from isensei_sidecar.brain.config import ProviderConfig, RoleConfig
+from isensei_sidecar.brain.config import ProviderConfig, RoleConfig, can_think_less
 from isensei_sidecar.brain.providers import error_from_status
 from isensei_sidecar.brain.types import (
     AdapterError,
@@ -61,6 +61,8 @@ class GeminiProvider:
             config["system_instruction"] = request.system
         if role.temperature is not None:
             config["temperature"] = role.temperature
+        if role.name in request.light and can_think_less(role):
+            config["thinking_config"] = types.ThinkingConfig(thinking_level=types.ThinkingLevel.LOW)
         if request.json_schema is not None:
             config["response_mime_type"] = "application/json"
             config["response_json_schema"] = request.json_schema
