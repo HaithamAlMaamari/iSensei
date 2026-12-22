@@ -125,6 +125,7 @@ class Decision:
     action: Action
     candidate_id: int | None = None
     point: tuple[float, float] | None = None  # physical screen px, raw-vision fallback only
+    rect: dict[str, int] | None = None  # box pointed at, a part of the control if only that
     risk: str | None = None
     explanation: str = ""
     latency_ms: int = 0
@@ -142,6 +143,7 @@ class Decision:
             "action": self.action,
             "candidate_id": self.candidate_id,
             "point": list(self.point) if self.point else None,
+            "rect": self.rect,
             "risk": self.risk,
             "explanation": self.explanation[:600],
             "latency_ms": self.latency_ms,
@@ -160,6 +162,7 @@ class Decision:
             action=obj["action"],
             candidate_id=obj.get("candidate_id"),
             point=(float(point[0]), float(point[1])) if point else None,
+            rect=obj.get("rect"),
             risk=obj.get("risk"),
             explanation=obj.get("explanation") or "",
             latency_ms=int(obj.get("latency_ms") or 0),

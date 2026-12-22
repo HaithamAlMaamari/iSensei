@@ -39,7 +39,7 @@ from isensei_sidecar.point.decide import Asker
 from isensei_sidecar.point.geometry import Rect
 from isensei_sidecar.point.image import Bitmap, ImageError
 from isensei_sidecar.point.image import from_json as image_from_json
-from isensei_sidecar.point.prompt import _clean, _json_object, risk_from_text
+from isensei_sidecar.point.prompt import _clean, json_object, risk_from_text
 from isensei_sidecar.point.types import RISK_KINDS, Candidate, RequestError, RiskKind
 
 log = logging.getLogger(__name__)
@@ -311,7 +311,7 @@ def _lang_texts(obj: Any, limit: int) -> dict[str, str]:
 
 
 def parse_wording(text: str, n: int) -> Wording | None:
-    obj = _json_object(text)
+    obj = json_object(text)
     if obj is None:
         return None
     steps = obj.get("steps")

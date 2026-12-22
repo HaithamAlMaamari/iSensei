@@ -27,6 +27,9 @@ A person is waiting between two steps, so the checker first thinks less, where i
 If it then agrees with the picker, that stands. If not, it is asked again with its usual
 thinking, and the steps above go on from that reply.
 
+In the grid of table sizes under Writer's Table button the pointer has to go to one square,
+so both are also asked how many columns and rows the person wants (`size_grid.py`).
+
 "Where do I change my phone number?" ends at the form, but both models tend to go on to its
 first field. So when a guide is about to point at a field the person hasn't typed in, both
 are asked, without a picture, whether they only wanted to get here. If both say so, the guide
@@ -66,6 +69,15 @@ from isensei_sidecar.point.prompt import (
     question_text,
     risk_from_text,
     system_prompt,
+)
+from isensei_sidecar.point.size_grid import (
+    SIZE_SCHEMA,
+    SIZE_SYSTEM,
+    UNSAID,
+    SizeGrid,
+    parse_size,
+    size_text,
+    size_words,
 )
 from isensei_sidecar.point.types import (
     READABLE,
@@ -219,12 +231,16 @@ class _Run:
             # said "none" can give way to the checker's proposal with low confidence
             # ("translate this cell to Japanese" -> Tools). Low is not agreement.
             return self.not_sure("picker_unsure")
-        if c.control_type in CONTAINER_TYPES and not any(
-            q.role == self.picker
-            and q.box is not None
-            and q.confidence == "high"
-            and self.same_control(q.box, c.id)
-            for q in self.all_picks()
+        if (
+            c.control_type in CONTAINER_TYPES
+            and not SizeGrid.of(c)
+            and not any(
+                q.role == self.picker
+                and q.box is not None
+                and q.confidence == "high"
+                and self.same_control(q.box, c.id)
+                for q in self.all_picks()
+            )
         ):
             # A container (the sheet, a pane, a list) is rarely the control itself:
             # both models settling on one usually means neither found the real
@@ -281,8 +297,41 @@ class _Run:
 
     async def run(self) -> Decision:
         decision = await self.answer()
+        grid = self.by_id.get(decision.target.id) if decision.target else None
+        if decision.action == "point" and grid is not None and (sizes := SizeGrid.of(grid)):
+            return await self.square(decision, grid, sizes)
         field = self.new_field(decision)
         return decision if field is None else await self.arrival(decision, field)
+
+    async def square(self, decision: Decision, grid: Candidate, sizes: SizeGrid) -> Decision:
+        """The one square to press in a grid of table sizes. Both must read the same size
+        in the question; a size that isn't on the grid can't be pointed at."""
+        roles = [self.picker] + ([self.checker] if self.checker else [])
+        request = ChatRequest(
+            system=SIZE_SYSTEM,
+            messages=(Message(role="user", parts=(TextPart(size_text(self.req.question)),)),),
+            json_schema=SIZE_SCHEMA,
+        )
+        outcomes = await self.brain.ask_roles(roles, request)
+        picks = tuple(_pick(o, parse_size) for o in outcomes)
+        self.rounds.append(Round(kind="size", picks=picks))
+        size = picks[0].size
+        # Both saying that no number was given leaves no doubt about a number.
+        unsaid = size == (None, None)
+        if size is None or any(
+            q.size != size or (q.confidence == "low" and not unsaid) for q in picks
+        ):
+            return self.not_sure("size_unclear")
+        columns, rows = (n or UNSAID for n in size)
+        if columns > sizes.columns or rows > sizes.rows:
+            return self.not_sure("size_too_big")
+        assert decision.target is not None  # noqa: S101 - the grid itself
+        return replace(
+            decision,
+            target=replace(decision.target, rect=sizes.square(grid.rect, columns, rows)),
+            explanation=size_words(self.lang, columns, rows, None not in size),
+            rounds=tuple(self.rounds),
+        )
 
     def new_field(self, decision: Decision) -> Candidate | None:
         """The field a guide is about to point at, if the person hasn't typed in it. What it

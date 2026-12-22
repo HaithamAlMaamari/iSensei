@@ -181,6 +181,7 @@ pub async fn ask_question(
 
 /// The bubble beside the pointer. `guide`: the person asked to be guided step by step.
 fn note_for(outcome: &Outcome, guide: bool, next: &str) -> PointNote {
+    let pointed = outcome.pointed.as_ref();
     PointNote {
         language: outcome.language.clone().unwrap_or_default(),
         explanation: outcome.explanation.clone(),
@@ -189,18 +190,22 @@ fn note_for(outcome: &Outcome, guide: bool, next: &str) -> PointNote {
         less_sure: outcome.less_sure,
         one_model_only: outcome.one_model_only,
         disabled: outcome.target.as_ref().is_some_and(|t| !t.enabled),
+        beside: pointed.and_then(|p| p.place.part.map(|_| p.place.rect)),
+        opens: pointed.is_some_and(|p| opens_a_list(&p.chosen.control_type)),
         voice_missing: outcome.voice_missing,
         lesson: outcome.lesson.clone(),
         doc: outcome.doc.clone(),
         guide: guide.then(|| GuideNote {
-            typing: outcome
-                .pointed
-                .as_ref()
-                .is_some_and(|p| guide::takes_text(&p.chosen.control_type)),
+            typing: pointed.is_some_and(|p| guide::takes_text(&p.chosen.control_type)),
             next: next.to_owned(),
             unavailable: !outcome.guiding,
         }),
     }
+}
+
+/// Controls that open a list or a menu under them, or beside them.
+fn opens_a_list(control_type: &str) -> bool {
+    matches!(control_type, "SplitButton" | "MenuItem" | "ComboBox")
 }
 
 /// Event sent to the question box page for each thing a guide shows after its first

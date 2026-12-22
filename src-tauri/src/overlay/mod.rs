@@ -85,6 +85,11 @@ pub struct PointNote {
     pub one_model_only: bool,
     /// The control is greyed out right now.
     pub disabled: bool,
+    /// The control's box, when the pointer is on one square of it: the person needs to
+    /// see the squares around that one too, so the bubble stays beside the box.
+    pub beside: Option<crate::see::types::Rect>,
+    /// Pressing the control opens a list or a menu next to it.
+    pub opens: bool,
     /// This answer can't be read aloud: no voice for its language.
     pub voice_missing: bool,
     /// The recorded lesson the answer came from, and which step.

@@ -331,6 +331,8 @@ pub fn read_window<R: WindowReader>(
 
     popups::place(&mut nodes, &popups, window.scale, mirrored);
     popups::hide_covered(&mut nodes, &popups);
+    popups::hide_behind_drop_downs(&mut nodes, &popups);
+    popups::name_table_grid(&mut nodes, &popups);
 
     // Candidates.
     let t = Instant::now();

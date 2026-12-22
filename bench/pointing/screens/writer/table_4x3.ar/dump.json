@@ -1,0 +1,3336 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "soffice.bin",
+  "title": "غير معنون 1 ‏ — LibreOffice Writer",
+  "class_name": "SALFRAME",
+  "owner_title": "",
+  "rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  1920,
+  1032
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 0 mirrored 11",
+  "geometry_mirrored_fixed"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 15,
+  "accessibility": 312,
+  "ocr": 471,
+  "candidates": 0,
+  "total": 872
+ },
+ "counts": {
+  "accessibility_nodes": 237,
+  "ocr_lines": 13,
+  "candidates": 144,
+  "from_accessibility": 136,
+  "from_ocr": 8,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "rect": {
+    "left": 1872,
+    "top": 0,
+    "right": 1920,
+    "bottom": 22
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Restore",
+   "rect": {
+    "left": 1826,
+    "top": 0,
+    "right": 1872,
+    "bottom": 22
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimise",
+   "rect": {
+    "left": 1779,
+    "top": 0,
+    "right": 1826,
+    "bottom": 22
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "LibreOfficeWriter— غير معنون",
+   "rect": {
+    "left": 3,
+    "top": 3,
+    "right": 197,
+    "bottom": 19
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "System",
+   "containers": [
+    "System"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 0,
+    "right": 22,
+    "bottom": 22
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "ملف",
+   "rect": {
+    "left": 1881,
+    "top": 23,
+    "right": 1920,
+    "bottom": 43
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "تحرير",
+   "rect": {
+    "left": 1839,
+    "top": 23,
+    "right": 1881,
+    "bottom": 43
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "معاينة",
+   "rect": {
+    "left": 1792,
+    "top": 23,
+    "right": 1839,
+    "bottom": 43
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "أدرج",
+   "rect": {
+    "left": 1754,
+    "top": 23,
+    "right": 1792,
+    "bottom": 43
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "تنسيق",
+   "rect": {
+    "left": 1707,
+    "top": 23,
+    "right": 1754,
+    "bottom": 43
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "الأنماط",
+   "rect": {
+    "left": 1657,
+    "top": 23,
+    "right": 1707,
+    "bottom": 43
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "جدول",
+   "rect": {
+    "left": 1614,
+    "top": 23,
+    "right": 1657,
+    "bottom": 43
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "استمارة",
+   "rect": {
+    "left": 1561,
+    "top": 23,
+    "right": 1614,
+    "bottom": 43
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "أدوات",
+   "rect": {
+    "left": 1516,
+    "top": 23,
+    "right": 1561,
+    "bottom": 43
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "نافذة",
+   "rect": {
+    "left": 1475,
+    "top": 23,
+    "right": 1516,
+    "bottom": 43
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "مساعدة",
+   "rect": {
+    "left": 1420,
+    "top": 23,
+    "right": 1475,
+    "bottom": 43
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "ToolBar",
+   "name": "قياسي",
+   "ocr_text": "■ ها tzp | • Q • Old • Ad • O I",
+   "rect": {
+    "left": 666,
+    "top": 46,
+    "right": 1920,
+    "bottom": 85
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "New Document",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 1872,
+    "top": 48,
+    "right": 1916,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "افتح",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 1828,
+    "top": 48,
+    "right": 1872,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "احفظ",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 1784,
+    "top": 48,
+    "right": 1828,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "صدّر مباشرة بنسق بي دي أف",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 1743,
+    "top": 48,
+    "right": 1776,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "اطبع",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 1710,
+    "top": 48,
+    "right": 1743,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "معاينة الطباعة",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 1677,
+    "top": 48,
+    "right": 1710,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "قص",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 1636,
+    "top": 48,
+    "right": 1669,
+    "bottom": 83
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "انسخ",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 1603,
+    "top": 48,
+    "right": 1636,
+    "bottom": 83
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "ألصق",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 1559,
+    "top": 48,
+    "right": 1603,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Clone Formatting",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 1518,
+    "top": 48,
+    "right": 1551,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "تراجع",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 1466,
+    "top": 48,
+    "right": 1510,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "أعد",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 1422,
+    "top": 48,
+    "right": 1466,
+    "bottom": 83
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "جِد واستبدل",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 1381,
+    "top": 48,
+    "right": 1414,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 31,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "الإملاء",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 1348,
+    "top": 48,
+    "right": 1381,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 32,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "علامات التنسيق",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 1315,
+    "top": 48,
+    "right": 1348,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 33,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "جدول",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 1263,
+    "top": 48,
+    "right": 1307,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 34,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "صورة",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 1230,
+    "top": 48,
+    "right": 1263,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 35,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "رسم بياني",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 1197,
+    "top": 48,
+    "right": 1230,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 36,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "صندوق نص",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 1164,
+    "top": 48,
+    "right": 1197,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 37,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "فاصل صفحات",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 1123,
+    "top": 48,
+    "right": 1156,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 38,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "حقل",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 1079,
+    "top": 48,
+    "right": 1123,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 39,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "Symbol",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 1035,
+    "top": 48,
+    "right": 1079,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 40,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "رابط",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 994,
+    "top": 48,
+    "right": 1027,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 41,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "حاشية",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 961,
+    "top": 48,
+    "right": 994,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 42,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "حاشية ختامية",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 928,
+    "top": 48,
+    "right": 961,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 43,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "علامة",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 895,
+    "top": 48,
+    "right": 928,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 44,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إسناد ترافقي",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 862,
+    "top": 48,
+    "right": 895,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 45,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "تعليق",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 821,
+    "top": 48,
+    "right": 854,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 46,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Change-Tracking Functions",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 788,
+    "top": 48,
+    "right": 821,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 47,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "الخط",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 747,
+    "top": 48,
+    "right": 780,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 48,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "أشكال أساسية",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 703,
+    "top": 48,
+    "right": 747,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 49,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "وظائف الرسم",
+   "containers": [
+    "قياسي"
+   ],
+   "rect": {
+    "left": 670,
+    "top": 48,
+    "right": 703,
+    "bottom": 83
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 50,
+   "source": "uia",
+   "control_type": "ToolBar",
+   "name": "التنسيق",
+   "rect": {
+    "left": 493,
+    "top": 85,
+    "right": 1920,
+    "bottom": 124
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 51,
+   "source": "uia",
+   "control_type": "ComboBox",
+   "name": "Paragraph style",
+   "containers": [
+    "طراز الفقرة",
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 1748,
+    "top": 92,
+    "right": 1916,
+    "bottom": 116
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 52,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Paragraph style",
+   "nearby_text": [
+    "طراز الفقرة"
+   ],
+   "containers": [
+    "طراز الفقرة",
+    "التنسيق"
+   ],
+   "value": "محتويات الجدول",
+   "rect": {
+    "left": 1766,
+    "top": 93,
+    "right": 1915,
+    "bottom": 115
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 53,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "حدّث",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 1715,
+    "top": 87,
+    "right": 1748,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 54,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "New Style from Selection",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 1682,
+    "top": 87,
+    "right": 1715,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 55,
+   "source": "uia",
+   "control_type": "ComboBox",
+   "name": "Font Name",
+   "containers": [
+    "اسم الخط",
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 1490,
+    "top": 92,
+    "right": 1674,
+    "bottom": 116
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 56,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Font Name",
+   "nearby_text": [
+    "اسم الخط"
+   ],
+   "containers": [
+    "اسم الخط",
+    "التنسيق"
+   ],
+   "value": "Liberation Serif",
+   "rect": {
+    "left": 1508,
+    "top": 93,
+    "right": 1673,
+    "bottom": 115
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 57,
+   "source": "uia",
+   "control_type": "ComboBox",
+   "name": "Font Size",
+   "nearby_text": [
+    "حجم الخط"
+   ],
+   "containers": [
+    "حجم الخط",
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 1405,
+    "top": 92,
+    "right": 1482,
+    "bottom": 116
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 58,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Font Size",
+   "containers": [
+    "حجم الخط",
+    "التنسيق"
+   ],
+   "value": "12 نقطة",
+   "rect": {
+    "left": 1423,
+    "top": 93,
+    "right": 1481,
+    "bottom": 115
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 59,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "ثخين",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 1364,
+    "top": 87,
+    "right": 1397,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 60,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "مائل",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 1331,
+    "top": 87,
+    "right": 1364,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 61,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "تسطير",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 1287,
+    "top": 87,
+    "right": 1331,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 62,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "شطب",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 1254,
+    "top": 87,
+    "right": 1287,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 63,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "مرتفع",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 1213,
+    "top": 87,
+    "right": 1246,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 64,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "منخفض",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 1180,
+    "top": 87,
+    "right": 1213,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 65,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "فرّغ",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 1139,
+    "top": 87,
+    "right": 1172,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 66,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "لون الخط",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 1087,
+    "top": 87,
+    "right": 1131,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 67,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "لون تمييز المحارف",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 1043,
+    "top": 87,
+    "right": 1087,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 68,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Start",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 1002,
+    "top": 87,
+    "right": 1035,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 69,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "وسط",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 969,
+    "top": 87,
+    "right": 1002,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 70,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "End",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 936,
+    "top": 87,
+    "right": 969,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 71,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "مساوً",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 903,
+    "top": 87,
+    "right": 936,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 72,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "قائمة غير مرتّبة",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 851,
+    "top": 87,
+    "right": 895,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 73,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "قائمة مرتّبة",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 807,
+    "top": 87,
+    "right": 851,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 74,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "Outline Format",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 763,
+    "top": 87,
+    "right": 807,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 75,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "زِد",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 722,
+    "top": 87,
+    "right": 755,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 76,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "أنقص",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 689,
+    "top": 87,
+    "right": 722,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 77,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "تباعد الأسطر",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 637,
+    "top": 87,
+    "right": 681,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 78,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "زِد",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 604,
+    "top": 87,
+    "right": 637,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 79,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "قلل",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 571,
+    "top": 87,
+    "right": 604,
+    "bottom": 122
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 80,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "من اليمين إلى اليسار",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 530,
+    "top": 87,
+    "right": 563,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 81,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "من اليسار إلى اليمين",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 497,
+    "top": 87,
+    "right": 530,
+    "bottom": 122
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 82,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "",
+   "containers": [
+    "الخصائص"
+   ],
+   "rect": {
+    "left": 11,
+    "top": 128,
+    "right": 31,
+    "bottom": 147
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 83,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "الخصائص",
+   "containers": [
+    "الخصائص"
+   ],
+   "rect": {
+    "left": 4,
+    "top": 152,
+    "right": 37,
+    "bottom": 187
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 84,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "الطُرُز",
+   "containers": [
+    "الخصائص"
+   ],
+   "rect": {
+    "left": 4,
+    "top": 187,
+    "right": 37,
+    "bottom": 222
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 85,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "المعرض",
+   "containers": [
+    "الخصائص"
+   ],
+   "rect": {
+    "left": 4,
+    "top": 222,
+    "right": 37,
+    "bottom": 257
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 86,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "A1",
+   "containers": [
+    "جدول1-1"
+   ],
+   "rect": {
+    "left": 1153,
+    "top": 245,
+    "right": 1314,
+    "bottom": 271
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 87,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "B1",
+   "containers": [
+    "جدول1-1"
+   ],
+   "rect": {
+    "left": 993,
+    "top": 245,
+    "right": 1153,
+    "bottom": 271
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 88,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "C1",
+   "containers": [
+    "جدول1-1"
+   ],
+   "rect": {
+    "left": 832,
+    "top": 245,
+    "right": 993,
+    "bottom": 271
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 89,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "D1",
+   "containers": [
+    "جدول1-1"
+   ],
+   "rect": {
+    "left": 671,
+    "top": 245,
+    "right": 832,
+    "bottom": 271
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 90,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "A2",
+   "containers": [
+    "جدول1-1"
+   ],
+   "rect": {
+    "left": 1153,
+    "top": 271,
+    "right": 1314,
+    "bottom": 298
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 91,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "B2",
+   "containers": [
+    "جدول1-1"
+   ],
+   "rect": {
+    "left": 993,
+    "top": 271,
+    "right": 1153,
+    "bottom": 298
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 92,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "C2",
+   "containers": [
+    "جدول1-1"
+   ],
+   "rect": {
+    "left": 832,
+    "top": 271,
+    "right": 993,
+    "bottom": 298
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 93,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "D2",
+   "containers": [
+    "جدول1-1"
+   ],
+   "rect": {
+    "left": 671,
+    "top": 271,
+    "right": 832,
+    "bottom": 298
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 94,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "الملاح",
+   "containers": [
+    "الخصائص"
+   ],
+   "rect": {
+    "left": 4,
+    "top": 257,
+    "right": 37,
+    "bottom": 292
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 95,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "A3",
+   "containers": [
+    "جدول1-1"
+   ],
+   "rect": {
+    "left": 1153,
+    "top": 298,
+    "right": 1314,
+    "bottom": 324
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 96,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "B3",
+   "containers": [
+    "جدول1-1"
+   ],
+   "rect": {
+    "left": 993,
+    "top": 298,
+    "right": 1153,
+    "bottom": 324
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 97,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "C3",
+   "containers": [
+    "جدول1-1"
+   ],
+   "rect": {
+    "left": 832,
+    "top": 298,
+    "right": 993,
+    "bottom": 324
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 98,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "D3",
+   "containers": [
+    "جدول1-1"
+   ],
+   "rect": {
+    "left": 671,
+    "top": 298,
+    "right": 832,
+    "bottom": 324
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 99,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "الصفحة",
+   "containers": [
+    "الخصائص"
+   ],
+   "rect": {
+    "left": 4,
+    "top": 292,
+    "right": 37,
+    "bottom": 327
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 100,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "متفحص الطراز",
+   "containers": [
+    "الخصائص"
+   ],
+   "rect": {
+    "left": 4,
+    "top": 327,
+    "right": 37,
+    "bottom": 362
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 101,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إدارة التّغييرات",
+   "containers": [
+    "الخصائص"
+   ],
+   "rect": {
+    "left": 4,
+    "top": 362,
+    "right": 37,
+    "bottom": 397
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 102,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Accessibility Check",
+   "containers": [
+    "الخصائص"
+   ],
+   "rect": {
+    "left": 4,
+    "top": 397,
+    "right": 37,
+    "bottom": 432
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 103,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Find",
+   "containers": [
+    "الخصائص"
+   ],
+   "rect": {
+    "left": 4,
+    "top": 432,
+    "right": 37,
+    "bottom": 467
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 104,
+   "source": "uia",
+   "control_type": "Document",
+   "name": "بلا عنوان 1 - مستند LibreOffice",
+   "rect": {
+    "left": 65,
+    "top": 150,
+    "right": 1920,
+    "bottom": 971
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 105,
+   "source": "uia",
+   "control_type": "ToolBar",
+   "name": "جدول",
+   "ocr_text": "fx a",
+   "rect": {
+    "left": 705,
+    "top": 971,
+    "right": 1920,
+    "bottom": 1010
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 106,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "أدرج الصّفوف فوق",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 1883,
+    "top": 973,
+    "right": 1916,
+    "bottom": 1008
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 107,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "أدرج الصّفوف تحت",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 1850,
+    "top": 973,
+    "right": 1883,
+    "bottom": 1008
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 108,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "أدرج أعمدة قبل",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 1817,
+    "top": 973,
+    "right": 1850,
+    "bottom": 1008
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 109,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "أدرج أعمدة بعد",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 1784,
+    "top": 973,
+    "right": 1817,
+    "bottom": 1008
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 110,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "احذف الصفوف",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 1743,
+    "top": 973,
+    "right": 1776,
+    "bottom": 1008
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 111,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "احذف الأعمدة",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 1710,
+    "top": 973,
+    "right": 1743,
+    "bottom": 1008
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 112,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "احذف الجدول",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 1677,
+    "top": 973,
+    "right": 1710,
+    "bottom": 1008
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 113,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "حدد الخلية",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 1636,
+    "top": 973,
+    "right": 1669,
+    "bottom": 1008
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 114,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "حدد الجدول",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 1603,
+    "top": 973,
+    "right": 1636,
+    "bottom": 1008
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 115,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "ادمج الخلايا",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 1562,
+    "top": 973,
+    "right": 1595,
+    "bottom": 1008
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 116,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "اقسم الخلايا",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 1529,
+    "top": 973,
+    "right": 1562,
+    "bottom": 1008
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 117,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "اقسم الجدول",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 1496,
+    "top": 973,
+    "right": 1529,
+    "bottom": 1008
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 118,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "حسّن الحجم",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 1444,
+    "top": 973,
+    "right": 1488,
+    "bottom": 1008
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 119,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "أعلى",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 1403,
+    "top": 973,
+    "right": 1436,
+    "bottom": 1008
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 120,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "وسط",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 1370,
+    "top": 973,
+    "right": 1403,
+    "bottom": 1008
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 121,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "أسفل",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 1337,
+    "top": 973,
+    "right": 1370,
+    "bottom": 1008
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 122,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "لون خلفية خلية الجدول",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 1285,
+    "top": 973,
+    "right": 1329,
+    "bottom": 1008
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 123,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "طُرُز الجداول",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 1252,
+    "top": 973,
+    "right": 1285,
+    "bottom": 1008
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 124,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "الحدود (Shift لاستبدالها)",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 1200,
+    "top": 973,
+    "right": 1244,
+    "bottom": 1008
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 125,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "نمط الحدّ",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 1156,
+    "top": 973,
+    "right": 1200,
+    "bottom": 1008
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 126,
+   "source": "uia",
+   "control_type": "SplitButton",
+   "name": "لون الحدّ",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 1112,
+    "top": 973,
+    "right": 1156,
+    "bottom": 1008
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 127,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "تنسيق الأرقام: عملة",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 1071,
+    "top": 973,
+    "right": 1104,
+    "bottom": 1008
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 128,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "تنسيق الأرقام: نسبة مئوية",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 1038,
+    "top": 973,
+    "right": 1071,
+    "bottom": 1008
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 129,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "تنسيق الأرقام: عشري",
+   "containers": [
+    "جدول"
+   ],
+   "ocr_text": "0.0",
+   "rect": {
+    "left": 1005,
+    "top": 973,
+    "right": 1038,
+    "bottom": 1008
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 130,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "تنسيق الأرقام",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 972,
+    "top": 973,
+    "right": 1005,
+    "bottom": 1008
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 131,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "واصفة",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 931,
+    "top": 973,
+    "right": 964,
+    "bottom": 1008
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 132,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "رتب",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 898,
+    "top": 973,
+    "right": 931,
+    "bottom": 1008
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 133,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "احمِ الخلايا",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 857,
+    "top": 973,
+    "right": 890,
+    "bottom": 1008
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 134,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "أزل حماية الخلايا",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 824,
+    "top": 973,
+    "right": 857,
+    "bottom": 1008
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 135,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "المجموع",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 783,
+    "top": 973,
+    "right": 816,
+    "bottom": 1008
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 136,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "حرّر المعادلة",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 750,
+    "top": 973,
+    "right": 783,
+    "bottom": 1008
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 137,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "خصائص الجدول",
+   "containers": [
+    "جدول"
+   ],
+   "rect": {
+    "left": 709,
+    "top": 973,
+    "right": 742,
+    "bottom": 1008
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 138,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "لا الصفحة 1 من 1",
+   "rect": {
+    "left": 1806,
+    "top": 1013,
+    "right": 1911,
+    "bottom": 1031
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 139,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "لا كلمات، لا أحرف",
+   "rect": {
+    "left": 1524,
+    "top": 1014,
+    "right": 1606,
+    "bottom": 1031
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 140,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "طراز الفقرة المبدئى",
+   "rect": {
+    "left": 1184,
+    "top": 1018,
+    "right": 1278,
+    "bottom": 1031
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 141,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "الإنجليزية (المملكة المتحدة)",
+   "rect": {
+    "left": 761,
+    "top": 1018,
+    "right": 894,
+    "bottom": 1031
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 142,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "c:jl",
+   "rect": {
+    "left": 556,
+    "top": 1014,
+    "right": 584,
+    "bottom": 1031
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 143,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "AI:IJ+?",
+   "rect": {
+    "left": 368,
+    "top": 1018,
+    "right": 419,
+    "bottom": 1031
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 144,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "•dlått -سه",
+   "rect": {
+    "left": 45,
+    "top": 1014,
+    "right": 262,
+    "bottom": 1031
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "LibreOfficeWriter— غير معنون",
+   "rect": {
+    "left": 3,
+    "top": 3,
+    "right": 197,
+    "bottom": 19
+   },
+   "words": [
+    {
+     "text": "LibreOfficeWriter—",
+     "rect": {
+      "left": 88,
+      "top": 7,
+      "right": 197,
+      "bottom": 17
+     }
+    },
+    {
+     "text": "غير",
+     "rect": {
+      "left": 69,
+      "top": 9,
+      "right": 84,
+      "bottom": 19
+     }
+    },
+    {
+     "text": "معنون",
+     "rect": {
+      "left": 3,
+      "top": 3,
+      "right": 64,
+      "bottom": 19
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "ملف تحرير معاينة أدرج تنسيق الأنماط جدول استمارة أدوات نافذة مساعدة",
+   "rect": {
+    "left": 1429,
+    "top": 26,
+    "right": 1912,
+    "bottom": 43
+   },
+   "words": [
+    {
+     "text": "ملف",
+     "rect": {
+      "left": 1890,
+      "top": 30,
+      "right": 1912,
+      "bottom": 40
+     }
+    },
+    {
+     "text": "تحرير",
+     "rect": {
+      "left": 1847,
+      "top": 32,
+      "right": 1874,
+      "bottom": 43
+     }
+    },
+    {
+     "text": "معاينة",
+     "rect": {
+      "left": 1801,
+      "top": 30,
+      "right": 1830,
+      "bottom": 41
+     }
+    },
+    {
+     "text": "أدرج",
+     "rect": {
+      "left": 1762,
+      "top": 26,
+      "right": 1784,
+      "bottom": 43
+     }
+    },
+    {
+     "text": "تنسيق",
+     "rect": {
+      "left": 1716,
+      "top": 32,
+      "right": 1747,
+      "bottom": 43
+     }
+    },
+    {
+     "text": "الأنماط",
+     "rect": {
+      "left": 1665,
+      "top": 27,
+      "right": 1699,
+      "bottom": 40
+     }
+    },
+    {
+     "text": "جدول",
+     "rect": {
+      "left": 1623,
+      "top": 30,
+      "right": 1650,
+      "bottom": 43
+     }
+    },
+    {
+     "text": "استمارة",
+     "rect": {
+      "left": 1569,
+      "top": 30,
+      "right": 1606,
+      "bottom": 43
+     }
+    },
+    {
+     "text": "أدوات",
+     "rect": {
+      "left": 1525,
+      "top": 26,
+      "right": 1553,
+      "bottom": 43
+     }
+    },
+    {
+     "text": "نافذة",
+     "rect": {
+      "left": 1483,
+      "top": 30,
+      "right": 1507,
+      "bottom": 40
+     }
+    },
+    {
+     "text": "مساعدة",
+     "rect": {
+      "left": 1429,
+      "top": 30,
+      "right": 1467,
+      "bottom": 40
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "■ ها tzp",
+   "rect": {
+    "left": 796,
+    "top": 55,
+    "right": 922,
+    "bottom": 76
+   },
+   "words": [
+    {
+     "text": "■",
+     "rect": {
+      "left": 895,
+      "top": 55,
+      "right": 922,
+      "bottom": 76
+     }
+    },
+    {
+     "text": "ها",
+     "rect": {
+      "left": 854,
+      "top": 55,
+      "right": 892,
+      "bottom": 76
+     }
+    },
+    {
+     "text": "tzp",
+     "rect": {
+      "left": 796,
+      "top": 55,
+      "right": 848,
+      "bottom": 76
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "• Q • Old • Ad • O I",
+   "rect": {
+    "left": 1038,
+    "top": 55,
+    "right": 1556,
+    "bottom": 76
+   },
+   "words": [
+    {
+     "text": "•",
+     "rect": {
+      "left": 1038,
+      "top": 65,
+      "right": 1045,
+      "bottom": 70
+     }
+    },
+    {
+     "text": "Q",
+     "rect": {
+      "left": 1054,
+      "top": 55,
+      "right": 1075,
+      "bottom": 76
+     }
+    },
+    {
+     "text": "•",
+     "rect": {
+      "left": 1082,
+      "top": 65,
+      "right": 1089,
+      "bottom": 70
+     }
+    },
+    {
+     "text": "Old",
+     "rect": {
+      "left": 1203,
+      "top": 55,
+      "right": 1223,
+      "bottom": 76
+     }
+    },
+    {
+     "text": "•",
+     "rect": {
+      "left": 1266,
+      "top": 65,
+      "right": 1273,
+      "bottom": 70
+     }
+    },
+    {
+     "text": "Ad",
+     "rect": {
+      "left": 1387,
+      "top": 55,
+      "right": 1409,
+      "bottom": 76
+     }
+    },
+    {
+     "text": "•",
+     "rect": {
+      "left": 1425,
+      "top": 65,
+      "right": 1432,
+      "bottom": 70
+     }
+    },
+    {
+     "text": "O",
+     "rect": {
+      "left": 1442,
+      "top": 56,
+      "right": 1461,
+      "bottom": 74
+     }
+    },
+    {
+     "text": "I",
+     "rect": {
+      "left": 1555,
+      "top": 58,
+      "right": 1556,
+      "bottom": 74
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "fx a",
+   "rect": {
+    "left": 758,
+    "top": 980,
+    "right": 881,
+    "bottom": 1000
+   },
+   "words": [
+    {
+     "text": "fx",
+     "rect": {
+      "left": 758,
+      "top": 980,
+      "right": 776,
+      "bottom": 1000
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 865,
+      "top": 980,
+      "right": 881,
+      "bottom": 1000
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "0.0",
+   "rect": {
+    "left": 1010,
+    "top": 982,
+    "right": 1033,
+    "bottom": 1000
+   },
+   "words": [
+    {
+     "text": "0.0",
+     "rect": {
+      "left": 1010,
+      "top": 982,
+      "right": 1033,
+      "bottom": 1000
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "لا الصفحة 1 من 1",
+   "rect": {
+    "left": 1806,
+    "top": 1013,
+    "right": 1911,
+    "bottom": 1031
+   },
+   "words": [
+    {
+     "text": "لا",
+     "rect": {
+      "left": 1888,
+      "top": 1013,
+      "right": 1911,
+      "bottom": 1030
+     }
+    },
+    {
+     "text": "الصفحة",
+     "rect": {
+      "left": 1842,
+      "top": 1018,
+      "right": 1879,
+      "bottom": 1028
+     }
+    },
+    {
+     "text": "1",
+     "rect": {
+      "left": 1833,
+      "top": 1018,
+      "right": 1838,
+      "bottom": 1028
+     }
+    },
+    {
+     "text": "من",
+     "rect": {
+      "left": 1815,
+      "top": 1021,
+      "right": 1830,
+      "bottom": 1031
+     }
+    },
+    {
+     "text": "1",
+     "rect": {
+      "left": 1806,
+      "top": 1018,
+      "right": 1811,
+      "bottom": 1028
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "•dlått -سه",
+   "rect": {
+    "left": 45,
+    "top": 1014,
+    "right": 262,
+    "bottom": 1031
+   },
+   "words": [
+    {
+     "text": "•dlått",
+     "rect": {
+      "left": 189,
+      "top": 1014,
+      "right": 262,
+      "bottom": 1031
+     }
+    },
+    {
+     "text": "-سه",
+     "rect": {
+      "left": 45,
+      "top": 1017,
+      "right": 174,
+      "bottom": 1027
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "c:jl",
+   "rect": {
+    "left": 556,
+    "top": 1014,
+    "right": 584,
+    "bottom": 1031
+   },
+   "words": [
+    {
+     "text": "c:jl",
+     "rect": {
+      "left": 556,
+      "top": 1014,
+      "right": 584,
+      "bottom": 1031
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "لا كلمات، لا أحرف",
+   "rect": {
+    "left": 1524,
+    "top": 1014,
+    "right": 1606,
+    "bottom": 1031
+   },
+   "words": [
+    {
+     "text": "لا",
+     "rect": {
+      "left": 1600,
+      "top": 1018,
+      "right": 1606,
+      "bottom": 1028
+     }
+    },
+    {
+     "text": "كلمات،",
+     "rect": {
+      "left": 1562,
+      "top": 1018,
+      "right": 1596,
+      "bottom": 1028
+     }
+    },
+    {
+     "text": "لا",
+     "rect": {
+      "left": 1552,
+      "top": 1018,
+      "right": 1559,
+      "bottom": 1027
+     }
+    },
+    {
+     "text": "أحرف",
+     "rect": {
+      "left": 1524,
+      "top": 1014,
+      "right": 1549,
+      "bottom": 1031
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "AI:IJ+?",
+   "rect": {
+    "left": 368,
+    "top": 1018,
+    "right": 419,
+    "bottom": 1031
+   },
+   "words": [
+    {
+     "text": "AI:IJ+?",
+     "rect": {
+      "left": 368,
+      "top": 1018,
+      "right": 419,
+      "bottom": 1031
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "الإنجليزية (المملكة المتحدة)",
+   "rect": {
+    "left": 761,
+    "top": 1018,
+    "right": 894,
+    "bottom": 1031
+   },
+   "words": [
+    {
+     "text": "الإنجليزية",
+     "rect": {
+      "left": 850,
+      "top": 1018,
+      "right": 894,
+      "bottom": 1031
+     }
+    },
+    {
+     "text": "(المملكة",
+     "rect": {
+      "left": 806,
+      "top": 1018,
+      "right": 846,
+      "bottom": 1029
+     }
+    },
+    {
+     "text": "المتحدة)",
+     "rect": {
+      "left": 761,
+      "top": 1018,
+      "right": 802,
+      "bottom": 1030
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "طراز الفقرة المبدئى",
+   "rect": {
+    "left": 1184,
+    "top": 1018,
+    "right": 1278,
+    "bottom": 1031
+   },
+   "words": [
+    {
+     "text": "طراز",
+     "rect": {
+      "left": 1256,
+      "top": 1018,
+      "right": 1278,
+      "bottom": 1031
+     }
+    },
+    {
+     "text": "الفقرة",
+     "rect": {
+      "left": 1225,
+      "top": 1018,
+      "right": 1252,
+      "bottom": 1031
+     }
+    },
+    {
+     "text": "المبدئى",
+     "rect": {
+      "left": 1184,
+      "top": 1018,
+      "right": 1221,
+      "bottom": 1031
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  }
+ ]
+}
