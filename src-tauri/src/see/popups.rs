@@ -81,26 +81,30 @@ fn paste(out: &mut Image, view: Rect, at: Rect, img: &Image) {
 
 /// Matches each open LibreOffice menu to its window. In a `mirrored` window the rows
 /// move onto it, and a menu with no window of its own is hidden, because its place
-/// is not known. The row under the mouse, reported as `Custom`, becomes a menu item
+/// is not known. Rows past the edge of the app window are reported as off screen
+/// although the menu shows them, so they count too. The row under the mouse, reported as `Custom`, becomes a menu item
 /// like the others.
 pub fn place(nodes: &mut [UiNode], popups: &[Popup], scale: f64, mirrored: bool) {
     let scale = if scale > 0.0 { scale } else { 1.0 };
+    let mut menus: Vec<Vec<usize>> = (1..nodes.len())
+        .filter(|&parent| nodes[parent].control_type == "MenuItem")
+        .map(|parent| {
+            (parent + 1..nodes.len())
+                .filter(|&i| {
+                    nodes[i].parent == Some(parent)
+                        && !nodes[i].rect.is_empty()
+                        && nodes[i].control_type != "Text"
+                })
+                .collect()
+        })
+        .filter(|rows: &Vec<usize>| !rows.is_empty())
+        .collect();
+    // Menus with a row in view choose their window first. One with none is either
+    // closed, or open entirely past the window's edge.
+    menus.sort_by_key(|rows| rows.iter().all(|&i| nodes[i].offscreen));
+
     let mut taken = vec![false; popups.len()];
-    for parent in 1..nodes.len() {
-        if nodes[parent].control_type != "MenuItem" {
-            continue;
-        }
-        let rows: Vec<usize> = (parent + 1..nodes.len())
-            .filter(|&i| {
-                nodes[i].parent == Some(parent)
-                    && !nodes[i].offscreen
-                    && !nodes[i].rect.is_empty()
-                    && nodes[i].control_type != "Text"
-            })
-            .collect();
-        if rows.is_empty() {
-            continue;
-        }
+    for rows in menus {
         let menu = rows
             .iter()
             .fold(Rect::default(), |a, &i| a.union(&nodes[i].rect));
@@ -131,6 +135,7 @@ pub fn place(nodes: &mut [UiNode], popups: &[Popup], scale: f64, mirrored: bool)
         let margin = (popup.width() - menu.width()) / 2;
         for i in rows {
             let n = &mut nodes[i];
+            n.offscreen = false;
             if n.control_type == "Custom" && !n.name.trim().is_empty() {
                 n.control_type = "MenuItem".into();
             }
@@ -238,6 +243,50 @@ mod tests {
         hide_covered(&mut nodes, &popups);
         assert!(nodes[6].offscreen);
         assert!(!nodes[7].offscreen && !nodes[4].offscreen);
+    }
+
+    #[test]
+    fn rows_past_the_windows_edge_are_kept() {
+        // A window 500 px high: the lower rows show in the menu, but are reported off
+        // screen, and the submenu opened entirely past the edge.
+        for hidden in [vec![3, 5], vec![3, 4, 5]] {
+            let (mut nodes, popups) = arabic_calc();
+            for i in hidden {
+                nodes[i].offscreen = true;
+            }
+            place(&mut nodes, &popups, 1.0, true);
+            assert_eq!(nodes[3].rect, Rect::new(985, 651, 1184, 673));
+            assert_eq!(nodes[5].rect, Rect::new(796, 518, 985, 540));
+            assert!(nodes[2..=5].iter().all(|n| !n.offscreen));
+        }
+    }
+
+    #[test]
+    fn a_closed_menu_does_not_take_an_open_ones_window() {
+        let (mut nodes, popups) = arabic_calc();
+        // Closed, earlier in the tree, and reported in the same place.
+        let mut all = nodes[..2].to_vec();
+        all.push(node(
+            "MenuItem",
+            "ملف",
+            Rect::new(1190, 30, 1230, 52),
+            Some(0),
+        ));
+        for y in [55, 651] {
+            let mut row = node("MenuItem", "مغلق", Rect::new(177, y, 376, y + 22), Some(2));
+            row.offscreen = true;
+            all.push(row);
+        }
+        all[1].name = "closed first".into();
+        let format = all.len();
+        all.push(nodes[1].clone());
+        for mut n in nodes.drain(2..4) {
+            n.parent = Some(format);
+            all.push(n);
+        }
+        place(&mut all, &popups[1..], 1.0, true);
+        assert!(all[3].offscreen && all[4].offscreen);
+        assert_eq!(all[format + 1].rect, Rect::new(985, 55, 1184, 77));
     }
 
     #[test]
