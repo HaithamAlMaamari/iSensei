@@ -13,6 +13,7 @@
 use std::cell::Cell;
 use std::ffi::c_void;
 use std::rc::Rc;
+use std::time::Duration;
 
 use windows::Globalization::Language;
 use windows::Graphics::Imaging::{BitmapPixelFormat, SoftwareBitmap};
@@ -55,7 +56,7 @@ use super::{Captured, PointedElement, SeeError, Target, WalkLimits, WindowReader
 use crate::see::ocr::RawLine;
 use crate::see::popups::Popup;
 use crate::see::types::{Image, OcrWord, Rect, UiNode, WindowInfo};
-use crate::see::walk::{Element, walk};
+use crate::see::walk::{Element, has_page, walk};
 
 /// PW_RENDERFULLCONTENT: lets PrintWindow capture GPU-drawn (DirectComposition) windows.
 const PW_RENDERFULLCONTENT: u32 = 0x2;
@@ -666,6 +667,11 @@ fn node_of(el: &IUIAutomationElement, depth: u32, parent: Option<usize>) -> UiNo
     }
 }
 
+/// How often, and how far apart, a browser is asked again for a page it has not built
+/// the tree of yet.
+const PAGE_TRIES: u32 = 5;
+const PAGE_WAIT: Duration = Duration::from_millis(300);
+
 /// What reading elements needs, shared by all elements of one read.
 struct Reading {
     cache: IUIAutomationCacheRequest,
@@ -955,7 +961,16 @@ impl WindowReader for Backend {
         if !unsafe { IsWindow(Some(h)) }.as_bool() {
             return Err(SeeError::WindowGone);
         }
-        read_tree(h, limits, crate::see::is_browser(&window.process_name))
+        let web = crate::see::is_browser(&window.process_name);
+        let mut nodes = read_tree(h, limits, web)?;
+        // The read above made the browser start on its page's tree; give it a moment.
+        let mut tries = 0;
+        while web && !has_page(&nodes) && tries < PAGE_TRIES {
+            std::thread::sleep(PAGE_WAIT);
+            nodes = read_tree(h, limits, web)?;
+            tries += 1;
+        }
+        Ok(nodes)
     }
 
     fn ocr_languages(&self) -> Vec<String> {
@@ -995,7 +1010,6 @@ impl WindowReader for Backend {
 #[cfg(test)]
 mod tests {
     use std::sync::mpsc;
-    use std::time::Duration;
 
     use windows::Win32::Foundation::{LPARAM, WPARAM};
     use windows::Win32::System::LibraryLoader::GetModuleHandleW;

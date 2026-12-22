@@ -106,6 +106,18 @@ fn empty(platform: &'static str, status: Status) -> Snapshot {
     }
 }
 
+/// `snap` for a window that must not be read. Its title goes too: in a browser it is
+/// the page's.
+fn private(mut snap: Snapshot, why: &str) -> Snapshot {
+    snap.status = Status::Private;
+    snap.warnings.push(why.into());
+    if let Some(w) = snap.window.as_mut() {
+        w.title.clear();
+        w.owner_title.clear();
+    }
+    snap
+}
+
 /// Picks the installed tag for each wanted language prefix (`en` → `en-US`).
 pub fn pick_languages(installed: &[String], wanted: &[String]) -> (Vec<String>, Vec<String>) {
     let mut found = Vec::new();
@@ -157,7 +169,7 @@ pub fn read_window<R: WindowReader>(
     }
     // WP7: password managers, credential prompts, private browsing: never read.
     let check_name = crate::privacy::needs_accessible_name(&window);
-    let private = crate::privacy::blocked_window(&window).or_else(|| {
+    let blocked = crate::privacy::blocked_window(&window).or_else(|| {
         (check_name
             && reader
                 .accessible_names(&window)
@@ -165,10 +177,8 @@ pub fn read_window<R: WindowReader>(
                 .any(|n| crate::privacy::private_accessible_name(n)))
         .then_some("private_browsing")
     });
-    if let Some(why) = private {
-        snap.status = Status::Private;
-        snap.warnings.push(why.into());
-        return Ok(snap);
+    if let Some(why) = blocked {
+        return Ok(private(snap, why));
     }
 
     // Capture.
@@ -232,9 +242,7 @@ pub fn read_window<R: WindowReader>(
             .any(|n| crate::privacy::private_accessible_name(&n.name))
         {
             // The browser had not named its window yet a moment ago.
-            snap.status = Status::Private;
-            snap.warnings.push("private_browsing".into());
-            return Ok(snap);
+            return Ok(private(snap, "private_browsing"));
         }
     }
     if nodes.len() >= opts.walk.max_nodes {

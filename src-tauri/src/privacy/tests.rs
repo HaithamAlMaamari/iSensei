@@ -520,6 +520,7 @@ fn read_window_never_captures_an_incognito_window() {
     let s = read_window(&late, Target::Handle(1), &ReadOptions::default()).unwrap();
     assert_eq!(s.status, Status::Private);
     assert!(s.image.is_none() && s.nodes.is_empty() && s.candidates.is_empty());
+    assert_eq!(s.window.unwrap().title, "");
 
     // An ordinary Chrome window is still read.
     let normal = Fake {

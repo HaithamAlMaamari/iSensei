@@ -116,6 +116,16 @@ pub fn walk<E: Element>(root: E, limits: &WalkLimits, web: bool) -> Vec<UiNode> 
     nodes
 }
 
+/// Whether anything inside a web page was read. A browser builds its page's tree only
+/// once something asks for it, so the first read after it starts has the toolbar alone.
+pub fn has_page(nodes: &[UiNode]) -> bool {
+    nodes.iter().any(|n| {
+        n.parent
+            .and_then(|p| nodes.get(p))
+            .is_some_and(|p| p.control_type == "Document")
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -231,6 +241,17 @@ mod tests {
         assert_eq!(names(&read), ["Paint", "Pop-up", "Save as"]);
         let read = walk(host("Pane"), &limits, false);
         assert_eq!(names(&read), ["Paint", "Pop-up"]);
+    }
+
+    #[test]
+    fn a_page_counts_once_it_has_content() {
+        let limits = WalkLimits::default();
+        let bar = || el("ToolBar", "bar", vec![el("Button", "Back", vec![])]);
+        let read = |parts| walk(el("Window", "Browser", parts), &limits, true);
+        assert!(!has_page(&read(vec![bar()])));
+        assert!(!has_page(&read(vec![bar(), el("Document", "", vec![])])));
+        let page = el("Document", "Shop", vec![el("Button", "Buy", vec![])]);
+        assert!(has_page(&read(vec![bar(), page])));
     }
 
     #[test]
