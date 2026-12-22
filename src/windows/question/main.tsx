@@ -16,7 +16,8 @@ import {
   type View,
 } from "./outcome";
 import { measureBox, neededHeight } from "./fit";
-import { spokenText } from "./speech";
+import { spokenText, type Speech } from "./speech";
+import { guideSpeech, type GuideCard } from "../overlay/guide";
 import { Mark } from "../../lib/mark";
 import "../../lib/theme.css";
 import "./question.css";
@@ -40,6 +41,11 @@ interface Diagnostics {
   overlays: { coversMonitor: boolean }[];
 }
 
+/** Voice is a bonus: if it can't speak, the answer is still on screen. */
+function speak(speech: Speech | null) {
+  if (speech) invoke("voice_say", { ...speech }).catch(() => {});
+}
+
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 function QuestionWindow() {
@@ -50,6 +56,7 @@ function QuestionWindow() {
   const [busy, setBusy] = useState<Phase | null>(null);
   const [view, setView] = useState<View | null>(null);
   const [last, setLast] = useState<Outcome["timings"]>(undefined);
+  const [guide, setGuide] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const box = useRef<HTMLElement>(null);
 
@@ -81,24 +88,39 @@ function QuestionWindow() {
 
   const say = (o: Outcome) => {
     const speechLang = isLanguage(o.language) ? o.language : lang;
-    const speech = spokenText(o, i18n.getFixedT(speechLang));
-    // Voice is a bonus: if it can't speak, the answer is still on screen.
-    if (speech) invoke("voice_say", { ...speech }).catch(() => {});
+    speak(spokenText(o, i18n.getFixedT(speechLang)));
   };
+
+  // While a guide runs this box is hidden, but its page still reads each step aloud.
+  useEffect(() => {
+    const un = getCurrentWebviewWindow().listen<GuideCard>(
+      "isensei://guide",
+      ({ payload }) => {
+        const speechLang = isLanguage(payload.language)
+          ? payload.language
+          : lang;
+        speak(guideSpeech(payload, speechLang, i18n.getFixedT(speechLang)));
+        if (payload.state === "done") setText("");
+      },
+    );
+    return () => {
+      un.then((f) => f());
+    };
+  }, [lang]);
 
   const ask = (question: string) => {
     setView(null);
     setStatus("");
     setBusy("reading");
-    invoke<Outcome>("ask_question", { text: question })
+    invoke<Outcome>("ask_question", { text: question, guide })
       .then((o) => {
         if (o.kind === "cancelled") return;
         setBusy(null);
         setLast(o.timings);
-        const next = questionAfter(o.kind);
+        const next = questionAfter(o.kind, o.guiding);
         if (next === "clear") setText("");
         if (next === "select") selectQuestion.current = true;
-        setView(describeOutcome(o, lang));
+        setView(o.guiding ? null : describeOutcome(o, lang));
         say(o);
       })
       .catch(() => {
@@ -210,6 +232,18 @@ function QuestionWindow() {
           aria-busy={busy !== null}
         />
       </div>
+      <label className="guide">
+        <input
+          type="checkbox"
+          checked={guide}
+          disabled={busy !== null}
+          onChange={(e) => setGuide(e.target.checked)}
+        />
+        {t("guide.option")}
+      </label>
+      {guide && !busy && !view && (
+        <p className="guide-note">{t("guide.optionNote")}</p>
+      )}
       {busy && (
         <div className="answer working" role="status">
           <span className="spinner" aria-hidden="true" />

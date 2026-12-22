@@ -99,6 +99,30 @@ body {
   color: var(--on-ink-muted);
 }
 
+/* The step-by-step choice, under the question. */
+.guide {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  inline-size: fit-content;
+  font-size: 14px;
+  color: var(--on-ink);
+  cursor: pointer;
+}
+
+.guide input {
+  inline-size: 16px;
+  block-size: 16px;
+  margin: 0;
+  accent-color: var(--marker);
+}
+
+.guide-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--on-ink-muted);
+}
+
 .hint {
   display: flex;
   flex-wrap: wrap;

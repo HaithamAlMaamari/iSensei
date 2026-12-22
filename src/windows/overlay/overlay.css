@@ -86,6 +86,24 @@ body,
   color: var(--on-ink-muted);
 }
 
+/* A guide's message without the pointer. */
+.card-place {
+  position: fixed;
+  inset-block-end: 12%;
+  inset-inline: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.bubble.card {
+  position: static;
+  max-inline-size: 28rem;
+}
+
+.bubble.card::before {
+  display: none;
+}
+
 /* Safety: a dev-server error overlay must never cover the user's screen. */
 vite-error-overlay {
   display: none !important;

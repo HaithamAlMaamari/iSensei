@@ -1,5 +1,6 @@
 // Lines of the answer bubble beside the pointer (WP5). Pure, tested in note.test.ts.
 
+import { NEXT_KEY, STOP_KEY } from "./keys";
 import type { DocPage, LessonStep, PointNote } from "./flight";
 
 export type NoteLine =
@@ -69,7 +70,17 @@ export function noteLines(note: PointNote): NoteLine[] {
   } else if (note.bestGuess) {
     out.push({ kind: "small", key: "answer.sourceGuess" });
   }
-  out.push({ kind: "small", key: "answer.youClick" });
+  if (note.guide && !note.guide.unavailable) {
+    if (note.guide.typing) out.push({ kind: "notice", key: "guide.typing" });
+    out.push({
+      kind: "small",
+      key: "guide.keys",
+      options: { next: NEXT_KEY, stop: STOP_KEY },
+    });
+  } else {
+    if (note.guide) out.push({ kind: "notice", key: "guide.unavailable" });
+    out.push({ kind: "small", key: "answer.youClick" });
+  }
   if (note.voiceMissing) out.push({ kind: "small", key: "answer.noVoice" });
   return out;
 }

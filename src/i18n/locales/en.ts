@@ -85,6 +85,28 @@ export const en = {
     openSettings: "Open Settings",
     openSetup: "Open setup",
   },
+  guide: {
+    option: "Guide me step by step",
+    optionNote:
+      "After each step I look again and point at the next one. Every step is another paid question with a new screenshot. While I guide you, I notice where you click, and nothing you type.",
+    keys: "Next step: {{next}} · Stop: {{stop}}",
+    typing: "I'll go on when you've finished typing.",
+    looking: "Looking for the next step…",
+    nextWhenDone: "Press {{next}} when it's done, or {{stop}} to stop.",
+    lookAgain: "Press {{next}} and I'll look again, or {{stop}} to stop.",
+    maybeDone: "This may already be finished. Check the result.",
+    covered:
+      "Something is covering the next control, so I won't point. Close the pop-up or list on top of it.",
+    moved: "The window changed while I was looking, so I won't point.",
+    done: "All done.",
+    stopped: "I've stopped guiding you.",
+    stoppedOtherApp:
+      "You switched to another app, so I've stopped guiding you.",
+    stoppedIdle: "Nothing happened for 5 minutes, so I've stopped guiding you.",
+    stoppedSteps:
+      "That was 15 questions, my limit for one guide. Ask again to go on.",
+    unavailable: "I can't guide you step by step right now, only this step.",
+  },
   main: {
     sections: "Sections",
     tagline:
