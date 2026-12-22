@@ -12,6 +12,9 @@
 //! cargo run --example see_dump -- --delay 5 --image   # public demo apps only
 //! ```
 //!
+//! `--on-top` also asks what is on top at each control, as the check before pointing
+//! does, and lists the controls something covers.
+//!
 //! `--image` puts the screenshot under the boxes. It is refused unless the window
 //! belongs to a public demo app (Notepad, Paint, Settings, Calculator, LibreOffice),
 //! password fields are painted over first, and files go to `debug-captures/`,
@@ -21,10 +24,12 @@ use std::io::Write as _;
 use std::path::PathBuf;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
+use isensei_lib::ask::on_top::{OnTop, Place, on_top};
+use isensei_lib::ask::recheck::Chosen;
 use isensei_lib::see::dump::{DebugDump, svg};
-use isensei_lib::see::platform::Target;
-use isensei_lib::see::types::Image;
-use isensei_lib::see::{ReadOptions, read_window_blocking};
+use isensei_lib::see::platform::{Target, WindowReader, backend};
+use isensei_lib::see::types::{Image, Snapshot};
+use isensei_lib::see::{ReadOptions, is_browser, read_window_blocking};
 
 /// Apps whose screenshots may go into a dump: public apps only.
 const PUBLIC_DEMO_APPS: &[&str] = &[
@@ -49,6 +54,7 @@ struct Args {
     public_page: bool,
     handle: Option<u64>,
     no_ocr: bool,
+    on_top: bool,
 }
 
 fn parse() -> Result<Args, String> {
@@ -59,6 +65,7 @@ fn parse() -> Result<Args, String> {
         public_page: false,
         handle: None,
         no_ocr: false,
+        on_top: false,
     };
     let mut it = std::env::args().skip(1);
     while let Some(arg) = it.next() {
@@ -73,6 +80,7 @@ fn parse() -> Result<Args, String> {
             "--image" => a.image = true,
             "--public-page" => a.public_page = true,
             "--no-ocr" => a.no_ocr = true,
+            "--on-top" => a.on_top = true,
             "--handle" => {
                 a.handle = Some(
                     it.next()
@@ -82,7 +90,7 @@ fn parse() -> Result<Args, String> {
             }
             "-h" | "--help" => {
                 return Err(
-                    "usage: see_dump [--delay SECONDS] [--out FOLDER] [--image] [--public-page] [--no-ocr] [--handle HWND]"
+                    "usage: see_dump [--delay SECONDS] [--out FOLDER] [--image] [--public-page] [--no-ocr] [--on-top] [--handle HWND]"
                         .into(),
                 );
             }
@@ -132,6 +140,56 @@ fn png_data_uri(img: &Image) -> Result<String, String> {
         w.write_image_data(&rgba).map_err(|e| e.to_string())?;
     }
     Ok(format!("data:image/png;base64,{}", base64(&bytes)))
+}
+
+/// Runs the check before pointing on every control and prints what it says.
+fn print_on_top(snap: &Snapshot) {
+    let Some(w) = snap.window.as_ref() else {
+        return;
+    };
+    let started = std::time::Instant::now();
+    let (mut covered, mut moved, mut ours) = (0, 0, 0);
+    for c in &snap.candidates {
+        let place = Place {
+            rect: c.rect,
+            window: w.handle,
+            in_menu: snap.menus.iter().any(|m| c.rect.fraction_inside(m) >= 0.5),
+            web: is_browser(&w.process_name),
+        };
+        let (cx, cy) = c.rect.center();
+        let look = |x, y| backend().element_at(x, y);
+        match on_top(&Chosen::from_candidate(c), &place, std::process::id(), look) {
+            OnTop::Clear(p) if (p.x, p.y) == (cx, cy) => {}
+            OnTop::Clear(p) => {
+                moved += 1;
+                println!("  off centre #{} {} -> ({}, {})", c.id, c.name, p.x, p.y);
+            }
+            OnTop::BehindUs(_) => ours += 1,
+            OnTop::Covered => {
+                covered += 1;
+                let at = match look(cx as i32, cy as i32) {
+                    Ok(Some(e)) => format!(
+                        "{} \"{}\" {:?} window {}",
+                        e.node.control_type,
+                        e.node.name.chars().take(60).collect::<String>(),
+                        e.node.rect,
+                        e.window
+                    ),
+                    Ok(None) => "nothing".into(),
+                    Err(e) => e.to_string(),
+                };
+                println!(
+                    "  covered #{} {} \"{}\" {:?}; on top: {at}",
+                    c.id, c.control_type, c.name, c.rect
+                );
+            }
+        }
+    }
+    println!(
+        "on top: {} controls, {covered} covered, {moved} off centre, {ours} behind iSensei, {} ms",
+        snap.candidates.len(),
+        started.elapsed().as_millis()
+    );
 }
 
 fn main() {
@@ -217,6 +275,10 @@ fn main() {
             svg(&snap.view(), &snap.candidates, background.as_deref()),
         )
         .expect("write svg");
+    }
+
+    if args.on_top {
+        print_on_top(&snap);
     }
 
     // Summary on the console.

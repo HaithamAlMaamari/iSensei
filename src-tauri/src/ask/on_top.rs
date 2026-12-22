@@ -1,0 +1,251 @@
+//! Is the control the brain chose really what the person would press? Pure functions
+//! over one question to the OS ("what is at this spot?"), tested anywhere.
+//!
+//! The accessibility tree also lists controls behind a pop-up or an open list on a web
+//! page. Pointing at one of those is a wrong point: the press would land on whatever
+//! covers it. So, just before the pointer flies, the spot itself is checked.
+
+use super::flow::ScreenPoint;
+use super::recheck::{Chosen, same_text};
+use crate::see::platform::{PointedElement, SeeError};
+use crate::see::types::{Rect, Source};
+
+/// What was found at the control's place.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum OnTop {
+    /// The control is there. Point here: its centre, or a part of it that shows.
+    Clear(ScreenPoint),
+    /// Something else would take the press.
+    Covered,
+    /// iSensei's own question box is over it. Check again once the box is hidden.
+    BehindUs(ScreenPoint),
+}
+
+/// Where the control is, as the re-check before pointing found it.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Place {
+    pub rect: Rect,
+    /// The app window that holds it.
+    pub window: u64,
+    /// It is in an open menu or drop-down, which is a window of its own.
+    pub in_menu: bool,
+    /// A browser window: its page is one OS window, so covers inside it only show in
+    /// what is at the spot.
+    pub web: bool,
+}
+
+/// Controls that hold others: their name says nothing about what is at the spot.
+const HOLDERS: &[&str] = &["Document", "Window", "Pane", "Group", "List"];
+
+/// Looks at the control's centre, then at its quarter points: a link that wraps over
+/// two lines, or a control partly covered, may not have itself at its centre.
+pub fn on_top(
+    chosen: &Chosen,
+    place: &Place,
+    own_process: u32,
+    element_at: impl Fn(i32, i32) -> Result<Option<PointedElement>, SeeError>,
+) -> OnTop {
+    let (cx, cy) = place.rect.center();
+    let centre = ScreenPoint { x: cx, y: cy };
+    // Words read from the picture were visible in it, and say nothing about which
+    // element they belong to. Only another window can be told apart from them.
+    let from_tree = chosen.source == Some(Source::Uia);
+    let mut behind_us = false;
+    for (x, y) in spots(&place.rect) {
+        let at = match element_at(x.round() as i32, y.round() as i32) {
+            Ok(Some(el)) => el,
+            // Nothing told. A page needs an answer to be sure; an app does not.
+            Ok(None) | Err(_) if place.web && from_tree => continue,
+            Ok(None) | Err(_) => return OnTop::Clear(centre),
+        };
+        if at.process_id == own_process {
+            behind_us = true;
+            continue;
+        }
+        let same_window = at.window == place.window || place.in_menu;
+        let clear = if place.web && from_tree {
+            is_control(chosen, &place.rect, &at, same_window)
+        } else {
+            same_window || is_control(chosen, &place.rect, &at, false)
+        };
+        if clear {
+            return OnTop::Clear(ScreenPoint { x, y });
+        }
+    }
+    if behind_us {
+        OnTop::BehindUs(centre)
+    } else {
+        OnTop::Covered
+    }
+}
+
+/// The spots to look at, best first.
+fn spots(r: &Rect) -> [(f64, f64); 5] {
+    let (w, h) = (f64::from(r.width()), f64::from(r.height()));
+    let at = |fx: f64, fy: f64| (f64::from(r.left) + w * fx, f64::from(r.top) + h * fy);
+    [
+        r.center(),
+        at(0.25, 0.25),
+        at(0.75, 0.25),
+        at(0.25, 0.75),
+        at(0.75, 0.75),
+    ]
+}
+
+/// What is at the spot is the control, a part of it, or the control its label is on.
+fn is_control(chosen: &Chosen, rect: &Rect, at: &PointedElement, same_window: bool) -> bool {
+    let el = &at.node;
+    if same_text(&el.name, &chosen.name) && !HOLDERS.contains(&el.control_type.as_str()) {
+        return el.rect.iou(rect) >= 0.5 || rect.fraction_inside(&el.rect) >= 0.9;
+    }
+    if el.rect.is_empty() {
+        return false;
+    }
+    if same_window {
+        // Its icon or text, or the control itself under another name.
+        el.rect.fraction_inside(rect) >= 0.8
+    } else {
+        el.control_type == chosen.control_type && el.rect.iou(rect) >= 0.8
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::see::types::UiNode;
+
+    const APP: u64 = 7;
+    const US: u32 = 1;
+
+    fn el(t: &str, name: &str, rect: Rect) -> PointedElement {
+        PointedElement {
+            node: UiNode {
+                control_type: t.into(),
+                name: name.into(),
+                rect,
+                ..Default::default()
+            },
+            containers: vec![],
+            window: APP,
+            process_id: 50,
+        }
+    }
+
+    fn cart() -> Chosen {
+        Chosen {
+            name: "Add to cart".into(),
+            control_type: "Button".into(),
+            rect: Rect::new(49, 362, 161, 404),
+            source: Some(Source::Uia),
+        }
+    }
+
+    fn place(web: bool) -> Place {
+        Place {
+            rect: cart().rect,
+            window: APP,
+            in_menu: false,
+            web,
+        }
+    }
+
+    fn check(chosen: &Chosen, place: &Place, at: PointedElement) -> OnTop {
+        on_top(chosen, place, US, |_, _| Ok(Some(at.clone())))
+    }
+
+    #[test]
+    fn a_button_in_the_open_is_pointed_at_in_its_centre() {
+        let at = el("Button", "Add to cart", cart().rect);
+        let centre = ScreenPoint { x: 105.0, y: 383.0 };
+        assert_eq!(check(&cart(), &place(true), at), OnTop::Clear(centre));
+        // Or its label or icon.
+        let label = el("Text", "", Rect::new(65, 370, 145, 396));
+        assert_eq!(check(&cart(), &place(true), label), OnTop::Clear(centre));
+    }
+
+    #[test]
+    fn a_button_under_an_open_list_or_a_page_pop_up_is_covered() {
+        let row = el("ListItem", "Newest first", Rect::new(33, 367, 333, 416));
+        assert_eq!(check(&cart(), &place(true), row), OnTop::Covered);
+        // Dimmed behind a pop-up: the page itself answers.
+        let page = el("Document", "Add to cart", Rect::new(0, 87, 1920, 1032));
+        assert_eq!(check(&cart(), &place(true), page), OnTop::Covered);
+    }
+
+    #[test]
+    fn the_same_name_on_another_product_does_not_count() {
+        let other = el("Button", "Add to cart", Rect::new(423, 362, 535, 404));
+        assert_eq!(check(&cart(), &place(true), other), OnTop::Covered);
+    }
+
+    #[test]
+    fn a_partly_covered_button_is_pointed_at_where_it_shows() {
+        let found = on_top(&cart(), &place(true), US, |x, _| {
+            Ok(Some(if x < 100 {
+                el("Button", "Add to cart", cart().rect)
+            } else {
+                el("Group", "Cookies", Rect::new(90, 257, 1335, 567))
+            }))
+        });
+        assert_eq!(found, OnTop::Clear(ScreenPoint { x: 77.0, y: 372.5 }));
+    }
+
+    #[test]
+    fn behind_the_question_box_is_told_apart() {
+        let mut ours = el("Edit", "", Rect::new(0, 300, 560, 520));
+        ours.process_id = US;
+        assert!(matches!(
+            check(&cart(), &place(true), ours),
+            OnTop::BehindUs(_)
+        ));
+    }
+
+    #[test]
+    fn a_page_that_does_not_answer_is_not_pointed_at_but_an_app_is() {
+        let none = |web| on_top(&cart(), &place(web), US, |_, _| Ok(None));
+        assert_eq!(none(true), OnTop::Covered);
+        assert!(matches!(none(false), OnTop::Clear(_)));
+        let failed = |web| on_top(&cart(), &place(web), US, |_, _| Err(SeeError::NotSupported));
+        assert_eq!(failed(true), OnTop::Covered);
+        assert!(matches!(failed(false), OnTop::Clear(_)));
+    }
+
+    #[test]
+    fn in_an_app_only_another_window_covers() {
+        // Some apps answer with a box that is off, so the element is not compared.
+        let odd = el("ToolBar", "Formatting", Rect::new(0, 0, 900, 40));
+        assert!(matches!(
+            check(&cart(), &place(false), odd.clone()),
+            OnTop::Clear(_)
+        ));
+        let dialog = PointedElement { window: 8, ..odd };
+        assert_eq!(
+            check(&cart(), &place(false), dialog.clone()),
+            OnTop::Covered
+        );
+        // A control in an open menu is in the menu's own window.
+        let menu = Place {
+            in_menu: true,
+            ..place(false)
+        };
+        assert!(matches!(check(&cart(), &menu, dialog), OnTop::Clear(_)));
+        // A floating bar of the app that holds the control itself.
+        let mut bar = el("Button", "Add to cart", cart().rect);
+        bar.window = 8;
+        assert!(matches!(
+            check(&cart(), &place(false), bar),
+            OnTop::Clear(_)
+        ));
+    }
+
+    #[test]
+    fn words_read_from_the_picture_are_only_checked_for_other_windows() {
+        let words = Chosen {
+            source: Some(Source::Ocr),
+            control_type: "Text".into(),
+            ..cart()
+        };
+        let page = el("Document", "Map", Rect::new(0, 87, 1920, 1032));
+        assert!(matches!(check(&words, &place(true), page), OnTop::Clear(_)));
+    }
+}

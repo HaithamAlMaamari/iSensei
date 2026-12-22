@@ -149,7 +149,8 @@ pub trait WindowReader {
     fn ocr(&self, image: &Image, language: &str) -> Result<Vec<RawLine>, SeeError>;
 
     /// The control under screen point (`x`, `y`) in physical pixels, or `Ok(None)`
-    /// when there is none. Used only while the person records a lesson.
+    /// when there is none. Used while the person records a lesson, and to check that
+    /// nothing covers a control before pointing at it.
     fn element_at(&self, x: i32, y: i32) -> Result<Option<PointedElement>, SeeError> {
         let _ = (x, y);
         Err(SeeError::NotSupported)

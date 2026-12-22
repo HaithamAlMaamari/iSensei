@@ -13,7 +13,7 @@ use serde_json::{Value, json};
 use super::flow::{self, Brain, Eyes, Kind, Outcome, Phase, Question};
 use crate::see::ReadOptions;
 use crate::see::ocr::RawLine;
-use crate::see::platform::{Captured, SeeError, Target, WalkLimits, WindowReader};
+use crate::see::platform::{Captured, PointedElement, SeeError, Target, WalkLimits, WindowReader};
 use crate::see::read_window;
 use crate::see::types::{Image, Rect, Snapshot, Status, UiNode, WindowInfo};
 use crate::sidecar::SidecarError;
@@ -120,6 +120,8 @@ impl WindowReader for FakeOs {
 struct FakeEyes {
     reads: RefCell<VecDeque<FakeOs>>,
     foreground: Option<u64>,
+    /// What is on top at any spot; `None` when the OS can't say.
+    on_top: Option<PointedElement>,
 }
 
 impl FakeEyes {
@@ -127,6 +129,7 @@ impl FakeEyes {
         Self {
             reads: RefCell::new(VecDeque::from([first, then])),
             foreground: Some(7),
+            on_top: None,
         }
     }
     fn same() -> Self {
@@ -149,6 +152,9 @@ impl Eyes for FakeEyes {
     }
     fn foreground(&self) -> Option<u64> {
         self.foreground
+    }
+    fn element_at(&self, _x: i32, _y: i32) -> Result<Option<PointedElement>, SeeError> {
+        self.on_top.clone().map(Some).ok_or(SeeError::NotSupported)
     }
 }
 
@@ -485,6 +491,37 @@ fn user_switched_app_is_refused() {
 }
 
 #[test]
+fn a_covered_control_is_refused() {
+    let mut eyes = FakeEyes::same();
+    let dialog = PointedElement {
+        node: node(
+            "Window",
+            "Save changes?",
+            Rect::from_xywh(90, 90, 80, 60),
+            0,
+        ),
+        containers: vec![],
+        window: 8,
+        process_id: 1,
+    };
+    eyes.on_top = Some(dialog.clone());
+    let brain = Replay::ok(scenario("point_en")["decision"].clone());
+    let (out, _) = run(&eyes, &brain, "How do I make text bold?");
+    assert_eq!((out.kind, out.reason.as_str()), (Kind::Changed, "covered"));
+    assert!(out.point.is_none());
+
+    // Only iSensei's own box is over it: point, once the box is out of the way.
+    let mut eyes = FakeEyes::same();
+    eyes.on_top = Some(PointedElement {
+        process_id: std::process::id(),
+        ..dialog
+    });
+    let (out, _) = run(&eyes, &brain, "How do I make text bold?");
+    assert_eq!(out.kind, Kind::Point);
+    assert!(out.look_again.is_some());
+}
+
+#[test]
 fn outcome_json_is_camel_case_for_the_ui() {
     let mut o = Outcome::new(Kind::NotSure, "disagree");
     o.one_model_only = true;
@@ -542,6 +579,7 @@ fn a_window_read_while_typing_is_used_instead_of_a_new_read() {
     let eyes = FakeEyes {
         reads: RefCell::new(VecDeque::from([os])),
         foreground: Some(7),
+        on_top: None,
     };
     let brain = Replay::ok(scenario("point_en")["decision"].clone());
     let mut q = question("How do I make text bold?");

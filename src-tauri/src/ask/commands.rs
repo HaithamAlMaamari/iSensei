@@ -6,9 +6,12 @@ use serde_json::Value;
 use tauri::{AppHandle, Emitter, Manager};
 
 use super::flow::{self, Brain, Eyes, Kind, Outcome, Phase, Question};
-use super::{AskState, PROGRESS_EVENT, ProgressEvent, READ_TIMEOUT, other_app_in_front};
+use super::on_top::{OnTop, on_top};
+use super::{
+    AskState, PROGRESS_EVENT, ProgressEvent, READ_TIMEOUT, element_at_within, other_app_in_front,
+};
 use crate::overlay::{self, PointNote, geometry::Point, windows::QUESTION_LABEL};
-use crate::see::platform::{SeeError, Target, WindowReader, backend};
+use crate::see::platform::{PointedElement, SeeError, Target, WindowReader, backend};
 use crate::see::types::{Snapshot, WindowInfo};
 use crate::see::{ReadOptions, read_window_blocking};
 use crate::sidecar::{ASK_TIMEOUT, SidecarError, SidecarState};
@@ -22,6 +25,10 @@ impl Eyes for OsEyes {
 
     fn foreground(&self) -> Option<u64> {
         other_app_in_front(Duration::from_secs(2))
+    }
+
+    fn element_at(&self, x: i32, y: i32) -> Result<Option<PointedElement>, SeeError> {
+        element_at_within(x, y, Duration::from_secs(2))
     }
 }
 
@@ -48,7 +55,7 @@ pub async fn ask_question(app: AppHandle, text: String) -> Result<Outcome, Strin
     crate::voice::stop(&app);
 
     let worker = app.clone();
-    let outcome = tauri::async_runtime::spawn_blocking(move || {
+    let mut outcome = tauri::async_runtime::spawn_blocking(move || {
         // The window read started when the hotkey opened the box; wait for it here.
         let waited = std::time::Instant::now();
         let prefetched = prefetch
@@ -99,6 +106,29 @@ pub async fn ask_question(app: AppHandle, text: String) -> Result<Outcome, Strin
         && let Some(p) = outcome.point
     {
         overlay::windows::hide_question_box(&app).map_err(|e| e.to_string())?;
+        let mut p = p;
+        if let Some((chosen, place)) = outcome.look_again.take() {
+            // The box was over the control; now that it is hidden, look again.
+            let found = tauri::async_runtime::spawn_blocking(move || {
+                std::thread::sleep(BOX_GONE);
+                on_top(&chosen, &place, std::process::id(), |x, y| {
+                    OsEyes.element_at(x, y)
+                })
+            })
+            .await
+            .unwrap_or(OnTop::Covered);
+            if !state.is_current(id) {
+                return Ok(Outcome::new(Kind::Cancelled, "cancelled"));
+            }
+            match found {
+                OnTop::Clear(at) => p = at,
+                OnTop::Covered | OnTop::BehindUs(_) => {
+                    outcome.cover();
+                    overlay::windows::show_question_box(&app, None).map_err(|e| e.to_string())?;
+                    return Ok(outcome);
+                }
+            }
+        }
         let note = PointNote {
             language: outcome.language.clone().unwrap_or_default(),
             explanation: outcome.explanation.clone(),
@@ -118,6 +148,9 @@ pub async fn ask_question(app: AppHandle, text: String) -> Result<Outcome, Strin
     }
     Ok(outcome)
 }
+
+/// Time for a hidden question box to leave the screen.
+const BOX_GONE: Duration = Duration::from_millis(80);
 
 /// How often, and for how long, the pointed-at window is watched. Matches the
 /// overlay's own 60 s before it hides a landed answer.
