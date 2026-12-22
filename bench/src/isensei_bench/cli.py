@@ -504,6 +504,46 @@ def cmd_guide(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_arrival(args: argparse.Namespace) -> int:
+    from isensei_bench import arrival as ab
+    from isensei_bench.guide import header
+
+    cases = ab.load_cases(_ts(args))
+    if args.results:
+        head, outcomes = ab.read_results(args.results, cases)
+        print(ab.report(outcomes, head, len(cases)))
+        return 0
+    waiting = sum(not c.want for c in cases)
+    print(f"{len(cases)} questions, {waiting} without an answer to score against")
+    print(f"live run: about ${len(cases) * ab.FIRST_CENTS / 100:.2f}; stops at ${args.cap:.2f}")
+    if not (args.live and args.yes) or waiting:
+        print("add --live --yes to spend it, once every question has its answer")
+        return 2 if args.live else 0
+    from isensei_sidecar.brain import Brain, load_config
+    from isensei_sidecar.keys import KeyringStore
+
+    from isensei_bench.lessons import describe_brain
+
+    brain = Brain(load_config(args.config), KeyringStore())
+    label = args.label or f"arrival-{dt.datetime.now():%Y%m%d-%H%M}"
+    out = args.out or RESULTS_DIR / f"{_slug(label)}.jsonl"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    head = header(label, describe_brain(brain), args.cap, ab.MAX_FALSE + 1) | {"schema": ab.SCHEMA}
+    with out.open("w", encoding="utf-8", newline="\n") as f:
+
+        def save(obj: dict[str, object]) -> None:
+            f.write(json.dumps(obj, ensure_ascii=False) + "\n")
+            f.flush()  # a paid answer is never lost
+
+        save(head)
+        run = ab.run_live(brain, cases, args.cap, sink=lambda o: save(o.to_json()))
+    md = ab.report(run.outcomes, head, len(cases), run.stopped)
+    out.with_suffix(".md").write_text(md + "\n", encoding="utf-8", newline="\n")
+    print(md)
+    print(f"wrote {out}\nwrote {out.with_suffix('.md')}")
+    return 0
+
+
 def cmd_report(args: argparse.Namespace) -> int:
     ts = _ts(args)
     runs = [read_results(p) for p in args.results]
@@ -714,6 +754,16 @@ def parser() -> argparse.ArgumentParser:
         "--results", type=Path, nargs="+", metavar="JSONL", help="score saved runs again, free"
     )
     gui.set_defaults(func=cmd_guide)
+
+    arr = sub.add_parser("arrival", help="does a guide know when getting there was all, (live)")
+    arr.add_argument("--live", action="store_true", help="use both models (costs money)")
+    arr.add_argument("--yes", action="store_true", help="confirm the live cost")
+    arr.add_argument("--cap", type=float, default=1.20, help="live: stop before spending more")
+    arr.add_argument("--config", type=Path, help="models config (live)")
+    arr.add_argument("--label", help="live: run name (default arrival-<time>)")
+    arr.add_argument("--out", type=Path, help="live: results file")
+    arr.add_argument("--results", type=Path, metavar="JSONL", help="score a saved run again, free")
+    arr.set_defaults(func=cmd_arrival)
 
     rep = sub.add_parser("report", help="report one results file, or compare several")
     rep.add_argument("results", type=Path, nargs="+")
