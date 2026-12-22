@@ -49,3 +49,37 @@ setup = [
   "From main: right-click the sheet tab, choose Delete Sheet. Leave the question box open.",
   "Do NOT answer it during capture. Afterwards press No.",
 ]
+
+# Guide test: the screens between the others.
+
+[states.menu_data]
+title = "Data menu open"
+setup = ["From main: press Data."]
+
+[states.sort_desc]
+title = "Sort dialog, Descending chosen for the first key"
+setup = ["From sort: press Descending under Sort Key 1."]
+
+[states.sorted]
+title = "Main window, the table sorted from Z to A"
+setup = ["From sort_desc: press OK."]
+
+[states.menu_format]
+title = "Format menu open"
+setup = ["From main: press Format."]
+
+[states.fc_box]
+title = "Format Cells dialog, Borders tab with a box around the cell"
+setup = ["From fc_borders: press the preset that draws only the outer border."]
+
+[states.boxed]
+title = "Main window, B2 with a border around it"
+setup = ["From fc_box: press OK."]
+
+[states.fc_currency]
+title = "Format Cells dialog, Numbers tab with Currency chosen"
+setup = ["From fc_numbers: press Currency."]
+
+[states.as_currency]
+title = "Main window, B2 shown as money"
+setup = ["From fc_currency: press OK."]

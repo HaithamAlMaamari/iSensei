@@ -1,0 +1,5792 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "chrome.exe",
+  "title": "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google Chrome",
+  "class_name": "Chrome_WidgetWin_1",
+  "owner_title": "",
+  "rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  1920,
+  1032
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 97 mirrored 0"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 14,
+  "accessibility": 602,
+  "ocr": 892,
+  "candidates": 0,
+  "total": 1846
+ },
+ "counts": {
+  "accessibility_nodes": 263,
+  "ocr_lines": 69,
+  "candidates": 106,
+  "from_accessibility": 106,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Tab search",
+   "containers": [
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 6,
+    "top": 6,
+    "right": 34,
+    "bottom": 34
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "TabItem",
+   "name": "Pull requests · HaithamAlMaamari/iSensei · GitHub",
+   "containers": [
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "ocr_text": "Pu I requests • HaithamAlMaaryv X +",
+   "automation_id": "view_20",
+   "rect": {
+    "left": 28,
+    "top": 0,
+    "right": 284,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 244,
+    "top": 7,
+    "right": 270,
+    "bottom": 33
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "New Tab",
+   "containers": [
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 278,
+    "top": 0,
+    "right": 306,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimize",
+   "containers": [
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "automation_id": "view_1",
+   "rect": {
+    "left": 1783,
+    "top": 0,
+    "right": 1828,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Restore",
+   "containers": [
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "automation_id": "view_3",
+   "rect": {
+    "left": 1828,
+    "top": 0,
+    "right": 1874,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "ocr_text": "x",
+   "automation_id": "view_4",
+   "rect": {
+    "left": 1874,
+    "top": 0,
+    "right": 1920,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Back",
+   "containers": [
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "automation_id": "view_1001",
+   "rect": {
+    "left": 0,
+    "top": 46,
+    "right": 40,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Forward",
+   "containers": [
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "automation_id": "view_1002",
+   "rect": {
+    "left": 42,
+    "top": 46,
+    "right": 76,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Reload",
+   "containers": [
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "ocr_text": "c",
+   "automation_id": "view_1003",
+   "rect": {
+    "left": 78,
+    "top": 46,
+    "right": 112,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "View site information",
+   "containers": [
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "ocr_text": "0-",
+   "automation_id": "view_1011",
+   "rect": {
+    "left": 126,
+    "top": 51,
+    "right": 150,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Address and search bar",
+   "containers": [
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "value": "github.com/HaithamAlMaamari/iSensei/pulls?q=is%3Apr+is%3Acl…",
+   "automation_id": "view_1012",
+   "rect": {
+    "left": 158,
+    "top": 51,
+    "right": 1759,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Install GitHub",
+   "containers": [
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 1767,
+    "top": 51,
+    "right": 1791,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Bookmark this tab",
+   "containers": [
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 1799,
+    "top": 51,
+    "right": 1823,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "You",
+   "containers": [
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "automation_id": "view_1018",
+   "rect": {
+    "left": 1844,
+    "top": 46,
+    "right": 1878,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Chrome",
+   "containers": [
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "automation_id": "view_1007",
+   "rect": {
+    "left": 1880,
+    "top": 46,
+    "right": 1920,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Homepage",
+   "containers": [
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "ocr_text": "o",
+   "rect": {
+    "left": 16,
+    "top": 105,
+    "right": 48,
+    "bottom": 137
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Products",
+   "containers": [
+    "Global",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 64,
+    "top": 107,
+    "right": 157,
+    "bottom": 135
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Developers",
+   "containers": [
+    "Global",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 156,
+    "top": 107,
+    "right": 264,
+    "bottom": 135
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Businesses",
+   "containers": [
+    "Global",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 263,
+    "top": 107,
+    "right": 368,
+    "bottom": 135
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Resources",
+   "containers": [
+    "Global",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 367,
+    "top": 107,
+    "right": 468,
+    "bottom": 135
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Pricing",
+   "containers": [
+    "Global",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 467,
+    "top": 107,
+    "right": 526,
+    "bottom": 135
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Search or jump to, type / to search",
+   "containers": [
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 1486,
+    "top": 103,
+    "right": 1687,
+    "bottom": 139
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Sign in",
+   "containers": [
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 1694,
+    "top": 105,
+    "right": 1766,
+    "bottom": 137
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Sign up",
+   "containers": [
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 1773,
+    "top": 105,
+    "right": 1849,
+    "bottom": 137
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Appearance settings",
+   "containers": [
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 1857,
+    "top": 105,
+    "right": 1889,
+    "bottom": 137
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "HaithamAlMaamari",
+   "containers": [
+    "Breadcrumbs",
+    "Global navigation menu",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 171,
+    "right": 162,
+    "bottom": 203
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "HaithamAlMaamari",
+   "containers": [
+    "Breadcrumbs",
+    "Global navigation menu",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 171,
+    "right": 147,
+    "bottom": 203
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "iSensei",
+   "containers": [
+    "Breadcrumbs",
+    "Global navigation menu",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 161,
+    "top": 171,
+    "right": 219,
+    "bottom": 203
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Code",
+   "containers": [
+    "Repository",
+    "Global navigation menu",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 215,
+    "right": 89,
+    "bottom": 247
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 31,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Code",
+   "containers": [
+    "Repository",
+    "Global navigation menu",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 215,
+    "right": 89,
+    "bottom": 255
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 32,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Issues",
+   "containers": [
+    "Repository",
+    "Global navigation menu",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 96,
+    "top": 215,
+    "right": 175,
+    "bottom": 247
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 33,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Issues",
+   "containers": [
+    "Repository",
+    "Global navigation menu",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 96,
+    "top": 215,
+    "right": 175,
+    "bottom": 255
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 34,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Pull requests",
+   "containers": [
+    "Repository",
+    "Global navigation menu",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 182,
+    "top": 215,
+    "right": 304,
+    "bottom": 247
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 35,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Pull requests",
+   "containers": [
+    "Repository",
+    "Global navigation menu",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 182,
+    "top": 215,
+    "right": 304,
+    "bottom": 255
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 36,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Actions",
+   "containers": [
+    "Repository",
+    "Global navigation menu",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 311,
+    "top": 215,
+    "right": 400,
+    "bottom": 247
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 37,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Actions",
+   "containers": [
+    "Repository",
+    "Global navigation menu",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 311,
+    "top": 215,
+    "right": 400,
+    "bottom": 255
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 38,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Projects",
+   "containers": [
+    "Repository",
+    "Global navigation menu",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 407,
+    "top": 215,
+    "right": 498,
+    "bottom": 247
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 39,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Projects",
+   "containers": [
+    "Repository",
+    "Global navigation menu",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 407,
+    "top": 215,
+    "right": 498,
+    "bottom": 255
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 40,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Security and quality",
+   "containers": [
+    "Repository",
+    "Global navigation menu",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 505,
+    "top": 215,
+    "right": 672,
+    "bottom": 247
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 41,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Security and quality",
+   "containers": [
+    "Repository",
+    "Global navigation menu",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 505,
+    "top": 215,
+    "right": 672,
+    "bottom": 255
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 42,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Insights",
+   "containers": [
+    "Repository",
+    "Global navigation menu",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "ocr_text": "ns ثا",
+   "rect": {
+    "left": 679,
+    "top": 215,
+    "right": 770,
+    "bottom": 247
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 43,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Insights",
+   "containers": [
+    "Repository",
+    "Global navigation menu",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 679,
+    "top": 215,
+    "right": 770,
+    "bottom": 255
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 44,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Labels (14)",
+   "containers": [
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 1155,
+    "top": 279,
+    "right": 1276,
+    "bottom": 311
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 45,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Milestones (0)",
+   "containers": [
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 1283,
+    "top": 279,
+    "right": 1427,
+    "bottom": 311
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 46,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "New pull request",
+   "containers": [
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 1434,
+    "top": 279,
+    "right": 1569,
+    "bottom": 311
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 47,
+   "source": "uia",
+   "control_type": "ComboBox",
+   "name": "Search pull requests",
+   "nearby_text": [
+    "Pull requests"
+   ],
+   "containers": [
+    "Search pull requests",
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "value": "is:pr is:closed",
+   "automation_id": "repo-pulls-dashboard-filter-input",
+   "rect": {
+    "left": 349,
+    "top": 328,
+    "right": 1508,
+    "bottom": 358
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 48,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Clear filter",
+   "containers": [
+    "Search pull requests",
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 1507,
+    "top": 329,
+    "right": 1536,
+    "bottom": 357
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 49,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Search",
+   "containers": [
+    "Search pull requests",
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 1536,
+    "top": 327,
+    "right": 1569,
+    "bottom": 359
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 50,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Open (0)",
+   "containers": [
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 345,
+    "top": 384,
+    "right": 436,
+    "bottom": 415
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 51,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Closed (87)",
+   "containers": [
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 435,
+    "top": 384,
+    "right": 535,
+    "bottom": 415
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 52,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Filter by author",
+   "containers": [
+    "Pull request filters",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 779,
+    "top": 384,
+    "right": 869,
+    "bottom": 416
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 53,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Filter by label",
+   "containers": [
+    "Pull request filters",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 872,
+    "top": 384,
+    "right": 952,
+    "bottom": 416
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 54,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Filter by projects",
+   "containers": [
+    "Pull request filters",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 955,
+    "top": 384,
+    "right": 1050,
+    "bottom": 416
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 55,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Filter by milestones",
+   "containers": [
+    "Pull request filters",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 1053,
+    "top": 384,
+    "right": 1167,
+    "bottom": 416
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 56,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Filter by reviews",
+   "containers": [
+    "Pull request filters",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "automation_id": "_R_2mblpl5m5_",
+   "rect": {
+    "left": 1170,
+    "top": 384,
+    "right": 1266,
+    "bottom": 416
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 57,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Filter by assignee",
+   "containers": [
+    "Pull request filters",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 1269,
+    "top": 384,
+    "right": 1371,
+    "bottom": 416
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 58,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Sort by Newest descending",
+   "nearby_text": [
+    "Sort by",
+    "Newest"
+   ],
+   "containers": [
+    "Pull request filters",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "automation_id": "_R_ablpl5m5_",
+   "rect": {
+    "left": 1374,
+    "top": 384,
+    "right": 1491,
+    "bottom": 416
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 59,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Comfortable display density",
+   "containers": [
+    "Pull requests display density",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 1494,
+    "top": 383,
+    "right": 1527,
+    "bottom": 416
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 60,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Compact display density",
+   "containers": [
+    "Pull requests display density",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 1527,
+    "top": 383,
+    "right": 1560,
+    "bottom": 416
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 61,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Go by the control's own name after a scroll, and see pop-ups over fields",
+   "containers": [
+    "Go by the control's own name after a scroll, and see pop-up…",
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 377,
+    "top": 433,
+    "right": 899,
+    "bottom": 454
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 62,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Go by the control's own name after a scroll, and see pop-ups over fields. More information available below.",
+   "nearby_text": [
+    "Merged pull request",
+    "Dec 22, 2026, 3:17 PM GMT+4",
+    "This user is the owner of the iSensei repository.",
+    "21 minutes ago",
+    "Owner"
+   ],
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "ocr_text": "#87 • by was merged 21 minutes ago Owner • @ 5 tasks done • 6/6",
+   "automation_id": "_R_pl5m5_-list-view-node-_R_vpl5m5_",
+   "rect": {
+    "left": 337,
+    "top": 424,
+    "right": 1568,
+    "bottom": 491
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 63,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Filter by assignee HaithamAlMaamari",
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 1527,
+    "top": 447,
+    "right": 1548,
+    "bottom": 467
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 64,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Filter by author HaithamAlMaamari",
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 424,
+    "top": 462,
+    "right": 527,
+    "bottom": 478
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 65,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "6/6 checks passing",
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 838,
+    "top": 460,
+    "right": 877,
+    "bottom": 480
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 66,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Guide me step by step",
+   "containers": [
+    "Guide me step by step",
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 377,
+    "top": 500,
+    "right": 540,
+    "bottom": 521
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 67,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Guide me step by step. More information available below.",
+   "nearby_text": [
+    "Merged pull request",
+    "Dec 22, 2026, 3:06 PM GMT+4",
+    "This user is the owner of the iSensei repository.",
+    "33 minutes ago",
+    "Owner"
+   ],
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "ocr_text": "#86 • by was merged 33 minutes ago Owner • @ 5 tasks done • 6/6",
+   "automation_id": "_R_pl5m5_-list-view-node-_R_1fpl5m5_",
+   "rect": {
+    "left": 337,
+    "top": 491,
+    "right": 1568,
+    "bottom": 558
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 68,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Filter by assignee HaithamAlMaamari",
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 1527,
+    "top": 514,
+    "right": 1548,
+    "bottom": 534
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 69,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Filter by author HaithamAlMaamari",
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 424,
+    "top": 529,
+    "right": 527,
+    "bottom": 545
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 70,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "6/6 checks passing",
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 838,
+    "top": 527,
+    "right": 877,
+    "bottom": 547
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 71,
+   "source": "uia",
+   "control_type": "Document",
+   "name": "Pull requests · HaithamAlMaamari/iSensei · GitHub",
+   "nearby_text": [
+    "Global",
+    "Global navigation menu",
+    "Breadcrumbs",
+    "Repository",
+    "Pull request filters",
+    "Pull requests display density",
+    "All pull requests",
+    "descending"
+   ],
+   "containers": [
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "ocr_text": "@ Actions Projects | All pull requests",
+   "automation_id": "RootWebArea",
+   "rect": {
+    "left": 0,
+    "top": 87,
+    "right": 1920,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 72,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Never point at a covered control",
+   "containers": [
+    "Never point at a covered control",
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 377,
+    "top": 567,
+    "right": 613,
+    "bottom": 588
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 73,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Never point at a covered control. More information available below.",
+   "nearby_text": [
+    "Merged pull request",
+    "Dec 22, 2026, 2:39 PM GMT+4",
+    "This user is the owner of the iSensei repository.",
+    "1 hour ago",
+    "Owner"
+   ],
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "ocr_text": "#85 • by was merged 1 hour ago Owner • @ 5 tasks done • 6/6",
+   "automation_id": "_R_pl5m5_-list-view-node-_R_1vpl5m5_",
+   "rect": {
+    "left": 337,
+    "top": 558,
+    "right": 1568,
+    "bottom": 625
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 74,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Filter by assignee HaithamAlMaamari",
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 1527,
+    "top": 581,
+    "right": 1548,
+    "bottom": 601
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 75,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Filter by author HaithamAlMaamari",
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 424,
+    "top": 596,
+    "right": 527,
+    "bottom": 612
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 76,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "6/6 checks passing",
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 814,
+    "top": 594,
+    "right": 853,
+    "bottom": 614
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 77,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Bench: test pointing on websites in Chrome",
+   "containers": [
+    "Bench: test pointing on websites in Chrome",
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 377,
+    "top": 634,
+    "right": 693,
+    "bottom": 655
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 78,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Bench: test pointing on websites in Chrome. More information available below.",
+   "nearby_text": [
+    "Merged pull request",
+    "Dec 22, 2026, 1:14 PM GMT+4",
+    "This user is the owner of the iSensei repository.",
+    "2 hours ago",
+    "Owner"
+   ],
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "ocr_text": "#84 • by was merged 2 hours ago Owner • @ 5 tasks done • s/ 6/6",
+   "automation_id": "_R_pl5m5_-list-view-node-_R_2fpl5m5_",
+   "rect": {
+    "left": 337,
+    "top": 625,
+    "right": 1568,
+    "bottom": 692
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 79,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Filter by assignee HaithamAlMaamari",
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 1527,
+    "top": 648,
+    "right": 1548,
+    "bottom": 668
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 80,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Filter by author HaithamAlMaamari",
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 424,
+    "top": 663,
+    "right": 527,
+    "bottom": 679
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 81,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "6/6 checks passing",
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 820,
+    "top": 661,
+    "right": 858,
+    "bottom": 681
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 82,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Read open menus, treat Incognito as private, handle long pages",
+   "containers": [
+    "Read open menus, treat Incognito as private, handle long pa…",
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 377,
+    "top": 701,
+    "right": 841,
+    "bottom": 722
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 83,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Read open menus, treat Incognito as private, handle long pages. More information available below.",
+   "nearby_text": [
+    "Merged pull request",
+    "Dec 22, 2026, 12:46 PM GMT+4",
+    "This user is the owner of the iSensei repository.",
+    "2 hours ago",
+    "Owner"
+   ],
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "ocr_text": "#83 • by was merged 2 hours ago Owner • @ 5 tasks done • s/ 6/6",
+   "automation_id": "_R_pl5m5_-list-view-node-_R_2vpl5m5_",
+   "rect": {
+    "left": 337,
+    "top": 692,
+    "right": 1568,
+    "bottom": 759
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 84,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Filter by assignee HaithamAlMaamari",
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 1527,
+    "top": 715,
+    "right": 1548,
+    "bottom": 735
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 85,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Filter by author HaithamAlMaamari",
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 424,
+    "top": 730,
+    "right": 527,
+    "bottom": 746
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 86,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "6/6 checks passing",
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 820,
+    "top": 728,
+    "right": 858,
+    "bottom": 748
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 87,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Update the README demo to the 0.1.3 look",
+   "containers": [
+    "Update the README demo to the 0.1.3 look",
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 377,
+    "top": 768,
+    "right": 693,
+    "bottom": 789
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 88,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Update the README demo to the 0.1.3 look. More information available below.",
+   "nearby_text": [
+    "Merged pull request",
+    "Dec 21, 2026, 2:44 PM GMT+4",
+    "This user is the owner of the iSensei repository.",
+    "yesterday",
+    "Owner"
+   ],
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "ocr_text": "#82 • by was merged yesterday Owner • @ 5 tasks done",
+   "automation_id": "_R_pl5m5_-list-view-node-_R_3fpl5m5_",
+   "rect": {
+    "left": 337,
+    "top": 759,
+    "right": 1568,
+    "bottom": 826
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 89,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Filter by assignee HaithamAlMaamari",
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 1527,
+    "top": 782,
+    "right": 1548,
+    "bottom": 802
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 90,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Filter by author HaithamAlMaamari",
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 424,
+    "top": 797,
+    "right": 527,
+    "bottom": 813
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 91,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "6/6 checks passing",
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "ocr_text": ". ...z 6/6",
+   "rect": {
+    "left": 807,
+    "top": 795,
+    "right": 846,
+    "bottom": 815
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 92,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Describe the side menu and signing state in the docs",
+   "containers": [
+    "Describe the side menu and signing state in the docs",
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 377,
+    "top": 835,
+    "right": 761,
+    "bottom": 856
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 93,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Describe the side menu and signing state in the docs. More information available below.",
+   "nearby_text": [
+    "Merged pull request",
+    "Dec 21, 2026, 2:13 PM GMT+4",
+    "This user is the owner of the iSensei repository.",
+    "yesterday",
+    "Owner"
+   ],
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "ocr_text": "#81 • by was merged yesterday Owner • @ 5 tasks done",
+   "automation_id": "_R_pl5m5_-list-view-node-_R_3vpl5m5_",
+   "rect": {
+    "left": 337,
+    "top": 826,
+    "right": 1568,
+    "bottom": 893
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 94,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Filter by assignee HaithamAlMaamari",
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 1527,
+    "top": 849,
+    "right": 1548,
+    "bottom": 869
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 95,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Filter by author HaithamAlMaamari",
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 424,
+    "top": 864,
+    "right": 527,
+    "bottom": 880
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 96,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "6/6 checks passing",
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "ocr_text": ". ...z 6/6",
+   "rect": {
+    "left": 807,
+    "top": 862,
+    "right": 846,
+    "bottom": 882
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 97,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Mention the growing question box in the 0.1.3 notes",
+   "containers": [
+    "Mention the growing question box in the 0.1.3 notes",
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 377,
+    "top": 902,
+    "right": 758,
+    "bottom": 923
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 98,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Mention the growing question box in the 0.1.3 notes. More information available below.",
+   "nearby_text": [
+    "Merged pull request",
+    "Dec 21, 2026, 1:36 PM GMT+4",
+    "This user is the owner of the iSensei repository.",
+    "yesterday",
+    "Owner"
+   ],
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "ocr_text": "• @ 5 tasks done | #80 • by was merged yesterday Owner",
+   "automation_id": "_R_pl5m5_-list-view-node-_R_4fpl5m5_",
+   "rect": {
+    "left": 337,
+    "top": 893,
+    "right": 1568,
+    "bottom": 960
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 99,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Filter by assignee HaithamAlMaamari",
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 1527,
+    "top": 916,
+    "right": 1548,
+    "bottom": 936
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 100,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Filter by author HaithamAlMaamari",
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 424,
+    "top": 931,
+    "right": 527,
+    "bottom": 947
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 101,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "6/6 checks passing",
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 807,
+    "top": 929,
+    "right": 846,
+    "bottom": 949
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 102,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Grow the question box to fit a long answer. More information available below.",
+   "nearby_text": [
+    "Merged pull request",
+    "Dec 21, 2026, 1:29 PM GMT+4",
+    "This user is the owner of the iSensei repository.",
+    "yesterday",
+    "Owner"
+   ],
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "ocr_text": "• @ 5 tasks done | #79 • by was merged yesterday Owner",
+   "automation_id": "_R_pl5m5_-list-view-node-_R_4vpl5m5_",
+   "rect": {
+    "left": 337,
+    "top": 960,
+    "right": 1568,
+    "bottom": 1027
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 103,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Grow the question box to fit a long answer",
+   "containers": [
+    "Grow the question box to fit a long answer",
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 377,
+    "top": 969,
+    "right": 688,
+    "bottom": 990
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 104,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Filter by author HaithamAlMaamari",
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "rect": {
+    "left": 424,
+    "top": 998,
+    "right": 527,
+    "bottom": 1014
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 105,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "6/6 checks passing",
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "ocr_text": ". ...z 6/6",
+   "rect": {
+    "left": 807,
+    "top": 996,
+    "right": 846,
+    "bottom": 1016
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 106,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Note the icon upgrade and its Start menu limit in the 0.1.3 notes. More information available below.",
+   "containers": [
+    "Pull requests",
+    "Pull requests · HaithamAlMaamari/iSensei · GitHub - Google…"
+   ],
+   "automation_id": "_R_pl5m5_-list-view-node-_R_5fpl5m5_",
+   "rect": {
+    "left": 337,
+    "top": 1027,
+    "right": 1568,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "Pu I requests • HaithamAlMaaryv X +",
+   "rect": {
+    "left": 73,
+    "top": 15,
+    "right": 297,
+    "bottom": 28
+   },
+   "words": [
+    {
+     "text": "Pu",
+     "rect": {
+      "left": 73,
+      "top": 16,
+      "right": 85,
+      "bottom": 25
+     }
+    },
+    {
+     "text": "I",
+     "rect": {
+      "left": 89,
+      "top": 16,
+      "right": 91,
+      "bottom": 25
+     }
+    },
+    {
+     "text": "requests",
+     "rect": {
+      "left": 95,
+      "top": 17,
+      "right": 140,
+      "bottom": 28
+     }
+    },
+    {
+     "text": "•",
+     "rect": {
+      "left": 143,
+      "top": 21,
+      "right": 146,
+      "bottom": 24
+     }
+    },
+    {
+     "text": "HaithamAlMaaryv",
+     "rect": {
+      "left": 149,
+      "top": 16,
+      "right": 239,
+      "bottom": 26
+     }
+    },
+    {
+     "text": "X",
+     "rect": {
+      "left": 253,
+      "top": 16,
+      "right": 261,
+      "bottom": 24
+     }
+    },
+    {
+     "text": "+",
+     "rect": {
+      "left": 287,
+      "top": 15,
+      "right": 297,
+      "bottom": 25
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "x",
+   "rect": {
+    "left": 1892,
+    "top": 15,
+    "right": 1903,
+    "bottom": 26
+   },
+   "words": [
+    {
+     "text": "x",
+     "rect": {
+      "left": 1892,
+      "top": 15,
+      "right": 1903,
+      "bottom": 26
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "c",
+   "rect": {
+    "left": 88,
+    "top": 56,
+    "right": 102,
+    "bottom": 70
+   },
+   "words": [
+    {
+     "text": "c",
+     "rect": {
+      "left": 88,
+      "top": 56,
+      "right": 102,
+      "bottom": 70
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "0-",
+   "rect": {
+    "left": 131,
+    "top": 57,
+    "right": 144,
+    "bottom": 63
+   },
+   "words": [
+    {
+     "text": "0-",
+     "rect": {
+      "left": 131,
+      "top": 57,
+      "right": 144,
+      "bottom": 63
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "github.com/HaithamAlMaamariTlSensei/pulls?q=is%3Apr+is%3Aclosed",
+   "rect": {
+    "left": 158,
+    "top": 58,
+    "right": 596,
+    "bottom": 72
+   },
+   "words": [
+    {
+     "text": "github.com/HaithamAlMaamariTlSensei/pulls?q=is%3Apr+is%3Aclosed",
+     "rect": {
+      "left": 158,
+      "top": 58,
+      "right": 596,
+      "bottom": 72
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "o",
+   "rect": {
+    "left": 17,
+    "top": 106,
+    "right": 48,
+    "bottom": 137
+   },
+   "words": [
+    {
+     "text": "o",
+     "rect": {
+      "left": 17,
+      "top": 106,
+      "right": 48,
+      "bottom": 137
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Products",
+   "rect": {
+    "left": 73,
+    "top": 117,
+    "right": 129,
+    "bottom": 128
+   },
+   "words": [
+    {
+     "text": "Products",
+     "rect": {
+      "left": 73,
+      "top": 117,
+      "right": 129,
+      "bottom": 128
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Developers",
+   "rect": {
+    "left": 165,
+    "top": 117,
+    "right": 236,
+    "bottom": 131
+   },
+   "words": [
+    {
+     "text": "Developers",
+     "rect": {
+      "left": 165,
+      "top": 117,
+      "right": 236,
+      "bottom": 131
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Businesses",
+   "rect": {
+    "left": 273,
+    "top": 117,
+    "right": 340,
+    "bottom": 128
+   },
+   "words": [
+    {
+     "text": "Businesses",
+     "rect": {
+      "left": 273,
+      "top": 117,
+      "right": 340,
+      "bottom": 128
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Resources",
+   "rect": {
+    "left": 377,
+    "top": 117,
+    "right": 440,
+    "bottom": 128
+   },
+   "words": [
+    {
+     "text": "Resources",
+     "rect": {
+      "left": 377,
+      "top": 117,
+      "right": 440,
+      "bottom": 128
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Pricing",
+   "rect": {
+    "left": 477,
+    "top": 117,
+    "right": 518,
+    "bottom": 131
+   },
+   "words": [
+    {
+     "text": "Pricing",
+     "rect": {
+      "left": 477,
+      "top": 117,
+      "right": 518,
+      "bottom": 131
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Search",
+   "rect": {
+    "left": 1500,
+    "top": 117,
+    "right": 1542,
+    "bottom": 128
+   },
+   "words": [
+    {
+     "text": "Search",
+     "rect": {
+      "left": 1500,
+      "top": 117,
+      "right": 1542,
+      "bottom": 128
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Sign in",
+   "rect": {
+    "left": 1707,
+    "top": 117,
+    "right": 1752,
+    "bottom": 131
+   },
+   "words": [
+    {
+     "text": "Sign",
+     "rect": {
+      "left": 1707,
+      "top": 117,
+      "right": 1736,
+      "bottom": 131
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 1740,
+      "top": 117,
+      "right": 1752,
+      "bottom": 128
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Sign up",
+   "rect": {
+    "left": 1787,
+    "top": 117,
+    "right": 1836,
+    "bottom": 130
+   },
+   "words": [
+    {
+     "text": "Sign",
+     "rect": {
+      "left": 1787,
+      "top": 117,
+      "right": 1815,
+      "bottom": 130
+     }
+    },
+    {
+     "text": "up",
+     "rect": {
+      "left": 1820,
+      "top": 120,
+      "right": 1836,
+      "bottom": 130
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "HaithamAlMaamari",
+   "rect": {
+    "left": 23,
+    "top": 182,
+    "right": 141,
+    "bottom": 193
+   },
+   "words": [
+    {
+     "text": "HaithamAlMaamari",
+     "rect": {
+      "left": 23,
+      "top": 182,
+      "right": 141,
+      "bottom": 193
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "iSensei",
+   "rect": {
+    "left": 168,
+    "top": 182,
+    "right": 212,
+    "bottom": 193
+   },
+   "words": [
+    {
+     "text": "iSensei",
+     "rect": {
+      "left": 168,
+      "top": 182,
+      "right": 212,
+      "bottom": 193
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "@ Issues",
+   "rect": {
+    "left": 105,
+    "top": 223,
+    "right": 167,
+    "bottom": 240
+   },
+   "words": [
+    {
+     "text": "@",
+     "rect": {
+      "left": 105,
+      "top": 223,
+      "right": 121,
+      "bottom": 240
+     }
+    },
+    {
+     "text": "Issues",
+     "rect": {
+      "left": 130,
+      "top": 227,
+      "right": 167,
+      "bottom": 238
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "@ Actions Projects",
+   "rect": {
+    "left": 320,
+    "top": 223,
+    "right": 489,
+    "bottom": 241
+   },
+   "words": [
+    {
+     "text": "@",
+     "rect": {
+      "left": 320,
+      "top": 223,
+      "right": 336,
+      "bottom": 240
+     }
+    },
+    {
+     "text": "Actions",
+     "rect": {
+      "left": 345,
+      "top": 227,
+      "right": 391,
+      "bottom": 238
+     }
+    },
+    {
+     "text": "Projects",
+     "rect": {
+      "left": 441,
+      "top": 227,
+      "right": 489,
+      "bottom": 241
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "ns ثا",
+   "rect": {
+    "left": 687,
+    "top": 224,
+    "right": 730,
+    "bottom": 239
+   },
+   "words": [
+    {
+     "text": "ns",
+     "rect": {
+      "left": 717,
+      "top": 230,
+      "right": 730,
+      "bottom": 238
+     }
+    },
+    {
+     "text": "ثا",
+     "rect": {
+      "left": 687,
+      "top": 224,
+      "right": 703,
+      "bottom": 239
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Code",
+   "rect": {
+    "left": 49,
+    "top": 227,
+    "right": 81,
+    "bottom": 238
+   },
+   "words": [
+    {
+     "text": "Code",
+     "rect": {
+      "left": 49,
+      "top": 227,
+      "right": 81,
+      "bottom": 238
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Pull requests",
+   "rect": {
+    "left": 216,
+    "top": 227,
+    "right": 297,
+    "bottom": 240
+   },
+   "words": [
+    {
+     "text": "Pull",
+     "rect": {
+      "left": 216,
+      "top": 227,
+      "right": 238,
+      "bottom": 238
+     }
+    },
+    {
+     "text": "requests",
+     "rect": {
+      "left": 243,
+      "top": 228,
+      "right": 297,
+      "bottom": 240
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Security and quality",
+   "rect": {
+    "left": 540,
+    "top": 227,
+    "right": 662,
+    "bottom": 241
+   },
+   "words": [
+    {
+     "text": "Security",
+     "rect": {
+      "left": 540,
+      "top": 227,
+      "right": 589,
+      "bottom": 241
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 593,
+      "top": 227,
+      "right": 616,
+      "bottom": 238
+     }
+    },
+    {
+     "text": "quality",
+     "rect": {
+      "left": 620,
+      "top": 227,
+      "right": 662,
+      "bottom": 241
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Insights",
+   "rect": {
+    "left": 713,
+    "top": 227,
+    "right": 761,
+    "bottom": 241
+   },
+   "words": [
+    {
+     "text": "Insights",
+     "rect": {
+      "left": 713,
+      "top": 227,
+      "right": 761,
+      "bottom": 241
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "All pull requests",
+   "rect": {
+    "left": 336,
+    "top": 288,
+    "right": 482,
+    "bottom": 309
+   },
+   "words": [
+    {
+     "text": "All",
+     "rect": {
+      "left": 336,
+      "top": 288,
+      "right": 360,
+      "bottom": 304
+     }
+    },
+    {
+     "text": "pull",
+     "rect": {
+      "left": 367,
+      "top": 288,
+      "right": 400,
+      "bottom": 309
+     }
+    },
+    {
+     "text": "requests",
+     "rect": {
+      "left": 407,
+      "top": 290,
+      "right": 482,
+      "bottom": 309
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Labels 14",
+   "rect": {
+    "left": 1194,
+    "top": 291,
+    "right": 1256,
+    "bottom": 302
+   },
+   "words": [
+    {
+     "text": "Labels",
+     "rect": {
+      "left": 1194,
+      "top": 291,
+      "right": 1233,
+      "bottom": 302
+     }
+    },
+    {
+     "text": "14",
+     "rect": {
+      "left": 1244,
+      "top": 292,
+      "right": 1256,
+      "bottom": 301
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Milestones O",
+   "rect": {
+    "left": 1321,
+    "top": 291,
+    "right": 1407,
+    "bottom": 302
+   },
+   "words": [
+    {
+     "text": "Milestones",
+     "rect": {
+      "left": 1321,
+      "top": 291,
+      "right": 1389,
+      "bottom": 302
+     }
+    },
+    {
+     "text": "O",
+     "rect": {
+      "left": 1400,
+      "top": 292,
+      "right": 1407,
+      "bottom": 302
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "New pull request",
+   "rect": {
+    "left": 1448,
+    "top": 291,
+    "right": 1556,
+    "bottom": 305
+   },
+   "words": [
+    {
+     "text": "New",
+     "rect": {
+      "left": 1448,
+      "top": 291,
+      "right": 1477,
+      "bottom": 301
+     }
+    },
+    {
+     "text": "pull",
+     "rect": {
+      "left": 1481,
+      "top": 291,
+      "right": 1504,
+      "bottom": 305
+     }
+    },
+    {
+     "text": "request",
+     "rect": {
+      "left": 1508,
+      "top": 292,
+      "right": 1556,
+      "bottom": 304
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "is:pr is:closed",
+   "rect": {
+    "left": 350,
+    "top": 339,
+    "right": 430,
+    "bottom": 352
+   },
+   "words": [
+    {
+     "text": "is:pr",
+     "rect": {
+      "left": 350,
+      "top": 339,
+      "right": 375,
+      "bottom": 352
+     }
+    },
+    {
+     "text": "is:closed",
+     "rect": {
+      "left": 379,
+      "top": 339,
+      "right": 430,
+      "bottom": 350
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Open",
+   "rect": {
+    "left": 354,
+    "top": 395,
+    "right": 387,
+    "bottom": 408
+   },
+   "words": [
+    {
+     "text": "Open",
+     "rect": {
+      "left": 354,
+      "top": 395,
+      "right": 387,
+      "bottom": 408
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "O Closed 87",
+   "rect": {
+    "left": 408,
+    "top": 395,
+    "right": 517,
+    "bottom": 406
+   },
+   "words": [
+    {
+     "text": "O",
+     "rect": {
+      "left": 408,
+      "top": 396,
+      "right": 416,
+      "bottom": 406
+     }
+    },
+    {
+     "text": "Closed",
+     "rect": {
+      "left": 444,
+      "top": 395,
+      "right": 486,
+      "bottom": 406
+     }
+    },
+    {
+     "text": "87",
+     "rect": {
+      "left": 504,
+      "top": 396,
+      "right": 517,
+      "bottom": 406
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Author",
+   "rect": {
+    "left": 793,
+    "top": 396,
+    "right": 836,
+    "bottom": 406
+   },
+   "words": [
+    {
+     "text": "Author",
+     "rect": {
+      "left": 793,
+      "top": 396,
+      "right": 836,
+      "bottom": 406
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Label",
+   "rect": {
+    "left": 887,
+    "top": 396,
+    "right": 918,
+    "bottom": 407
+   },
+   "words": [
+    {
+     "text": "Label",
+     "rect": {
+      "left": 887,
+      "top": 396,
+      "right": 918,
+      "bottom": 407
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Projects",
+   "rect": {
+    "left": 969,
+    "top": 396,
+    "right": 1017,
+    "bottom": 409
+   },
+   "words": [
+    {
+     "text": "Projects",
+     "rect": {
+      "left": 969,
+      "top": 396,
+      "right": 1017,
+      "bottom": 409
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Milestones",
+   "rect": {
+    "left": 1068,
+    "top": 396,
+    "right": 1134,
+    "bottom": 406
+   },
+   "words": [
+    {
+     "text": "Milestones",
+     "rect": {
+      "left": 1068,
+      "top": 396,
+      "right": 1134,
+      "bottom": 406
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Reviews",
+   "rect": {
+    "left": 1185,
+    "top": 396,
+    "right": 1233,
+    "bottom": 406
+   },
+   "words": [
+    {
+     "text": "Reviews",
+     "rect": {
+      "left": 1185,
+      "top": 396,
+      "right": 1233,
+      "bottom": 406
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Assignee",
+   "rect": {
+    "left": 1283,
+    "top": 396,
+    "right": 1338,
+    "bottom": 409
+   },
+   "words": [
+    {
+     "text": "Assignee",
+     "rect": {
+      "left": 1283,
+      "top": 396,
+      "right": 1338,
+      "bottom": 409
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Newest",
+   "rect": {
+    "left": 1413,
+    "top": 396,
+    "right": 1458,
+    "bottom": 406
+   },
+   "words": [
+    {
+     "text": "Newest",
+     "rect": {
+      "left": 1413,
+      "top": 396,
+      "right": 1458,
+      "bottom": 406
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Go by the control's own name after a scroll, and see pop-ups over fields",
+   "rect": {
+    "left": 378,
+    "top": 438,
+    "right": 899,
+    "bottom": 455
+   },
+   "words": [
+    {
+     "text": "Go",
+     "rect": {
+      "left": 378,
+      "top": 439,
+      "right": 399,
+      "bottom": 451
+     }
+    },
+    {
+     "text": "by",
+     "rect": {
+      "left": 404,
+      "top": 438,
+      "right": 422,
+      "bottom": 455
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 425,
+      "top": 438,
+      "right": 449,
+      "bottom": 451
+     }
+    },
+    {
+     "text": "control's",
+     "rect": {
+      "left": 454,
+      "top": 438,
+      "right": 516,
+      "bottom": 451
+     }
+    },
+    {
+     "text": "own",
+     "rect": {
+      "left": 520,
+      "top": 442,
+      "right": 551,
+      "bottom": 451
+     }
+    },
+    {
+     "text": "name",
+     "rect": {
+      "left": 556,
+      "top": 442,
+      "right": 596,
+      "bottom": 451
+     }
+    },
+    {
+     "text": "after",
+     "rect": {
+      "left": 600,
+      "top": 438,
+      "right": 635,
+      "bottom": 451
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 639,
+      "top": 442,
+      "right": 647,
+      "bottom": 451
+     }
+    },
+    {
+     "text": "scroll,",
+     "rect": {
+      "left": 652,
+      "top": 438,
+      "right": 693,
+      "bottom": 453
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 698,
+      "top": 438,
+      "right": 725,
+      "bottom": 451
+     }
+    },
+    {
+     "text": "see",
+     "rect": {
+      "left": 730,
+      "top": 442,
+      "right": 754,
+      "bottom": 451
+     }
+    },
+    {
+     "text": "pop-ups",
+     "rect": {
+      "left": 759,
+      "top": 442,
+      "right": 819,
+      "bottom": 455
+     }
+    },
+    {
+     "text": "over",
+     "rect": {
+      "left": 824,
+      "top": 442,
+      "right": 856,
+      "bottom": 451
+     }
+    },
+    {
+     "text": "fields",
+     "rect": {
+      "left": 860,
+      "top": 438,
+      "right": 899,
+      "bottom": 451
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "#87 • by was merged 21 minutes ago Owner • @ 5 tasks done • 6/6",
+   "rect": {
+    "left": 378,
+    "top": 464,
+    "right": 877,
+    "bottom": 479
+   },
+   "words": [
+    {
+     "text": "#87",
+     "rect": {
+      "left": 378,
+      "top": 466,
+      "right": 398,
+      "bottom": 475
+     }
+    },
+    {
+     "text": "•",
+     "rect": {
+      "left": 403,
+      "top": 471,
+      "right": 405,
+      "bottom": 473
+     }
+    },
+    {
+     "text": "by",
+     "rect": {
+      "left": 410,
+      "top": 466,
+      "right": 422,
+      "bottom": 479
+     }
+    },
+    {
+     "text": "was",
+     "rect": {
+      "left": 530,
+      "top": 469,
+      "right": 550,
+      "bottom": 475
+     }
+    },
+    {
+     "text": "merged",
+     "rect": {
+      "left": 554,
+      "top": 466,
+      "right": 594,
+      "bottom": 479
+     }
+    },
+    {
+     "text": "21",
+     "rect": {
+      "left": 598,
+      "top": 466,
+      "right": 609,
+      "bottom": 476
+     }
+    },
+    {
+     "text": "minutes",
+     "rect": {
+      "left": 615,
+      "top": 466,
+      "right": 656,
+      "bottom": 475
+     }
+    },
+    {
+     "text": "ago",
+     "rect": {
+      "left": 660,
+      "top": 469,
+      "right": 680,
+      "bottom": 479
+     }
+    },
+    {
+     "text": "Owner",
+     "rect": {
+      "left": 691,
+      "top": 466,
+      "right": 727,
+      "bottom": 475
+     }
+    },
+    {
+     "text": "•",
+     "rect": {
+      "left": 738,
+      "top": 471,
+      "right": 740,
+      "bottom": 473
+     }
+    },
+    {
+     "text": "@",
+     "rect": {
+      "left": 745,
+      "top": 464,
+      "right": 757,
+      "bottom": 476
+     }
+    },
+    {
+     "text": "5",
+     "rect": {
+      "left": 763,
+      "top": 466,
+      "right": 769,
+      "bottom": 476
+     }
+    },
+    {
+     "text": "tasks",
+     "rect": {
+      "left": 772,
+      "top": 466,
+      "right": 799,
+      "bottom": 475
+     }
+    },
+    {
+     "text": "done",
+     "rect": {
+      "left": 802,
+      "top": 466,
+      "right": 829,
+      "bottom": 476
+     }
+    },
+    {
+     "text": "•",
+     "rect": {
+      "left": 833,
+      "top": 471,
+      "right": 835,
+      "bottom": 473
+     }
+    },
+    {
+     "text": "6/6",
+     "rect": {
+      "left": 860,
+      "top": 465,
+      "right": 877,
+      "bottom": 475
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": ".",
+   "rect": {
+    "left": 1562,
+    "top": 482,
+    "right": 1569,
+    "bottom": 498
+   },
+   "words": [
+    {
+     "text": ".",
+     "rect": {
+      "left": 1562,
+      "top": 482,
+      "right": 1569,
+      "bottom": 498
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "Guide me step by step",
+   "rect": {
+    "left": 378,
+    "top": 505,
+    "right": 541,
+    "bottom": 522
+   },
+   "words": [
+    {
+     "text": "Guide",
+     "rect": {
+      "left": 378,
+      "top": 505,
+      "right": 421,
+      "bottom": 517
+     }
+    },
+    {
+     "text": "me",
+     "rect": {
+      "left": 426,
+      "top": 509,
+      "right": 448,
+      "bottom": 518
+     }
+    },
+    {
+     "text": "step",
+     "rect": {
+      "left": 453,
+      "top": 507,
+      "right": 483,
+      "bottom": 521
+     }
+    },
+    {
+     "text": "by",
+     "rect": {
+      "left": 488,
+      "top": 505,
+      "right": 506,
+      "bottom": 522
+     }
+    },
+    {
+     "text": "step",
+     "rect": {
+      "left": 510,
+      "top": 507,
+      "right": 541,
+      "bottom": 521
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "#86 • by was merged 33 minutes ago Owner • @ 5 tasks done • 6/6",
+   "rect": {
+    "left": 378,
+    "top": 531,
+    "right": 877,
+    "bottom": 545
+   },
+   "words": [
+    {
+     "text": "#86",
+     "rect": {
+      "left": 378,
+      "top": 533,
+      "right": 398,
+      "bottom": 543
+     }
+    },
+    {
+     "text": "•",
+     "rect": {
+      "left": 403,
+      "top": 538,
+      "right": 405,
+      "bottom": 540
+     }
+    },
+    {
+     "text": "by",
+     "rect": {
+      "left": 410,
+      "top": 533,
+      "right": 422,
+      "bottom": 545
+     }
+    },
+    {
+     "text": "was",
+     "rect": {
+      "left": 530,
+      "top": 536,
+      "right": 550,
+      "bottom": 542
+     }
+    },
+    {
+     "text": "merged",
+     "rect": {
+      "left": 554,
+      "top": 533,
+      "right": 594,
+      "bottom": 545
+     }
+    },
+    {
+     "text": "33",
+     "rect": {
+      "left": 598,
+      "top": 533,
+      "right": 611,
+      "bottom": 543
+     }
+    },
+    {
+     "text": "minutes",
+     "rect": {
+      "left": 615,
+      "top": 533,
+      "right": 656,
+      "bottom": 543
+     }
+    },
+    {
+     "text": "ago",
+     "rect": {
+      "left": 660,
+      "top": 536,
+      "right": 680,
+      "bottom": 545
+     }
+    },
+    {
+     "text": "Owner",
+     "rect": {
+      "left": 691,
+      "top": 533,
+      "right": 727,
+      "bottom": 542
+     }
+    },
+    {
+     "text": "•",
+     "rect": {
+      "left": 738,
+      "top": 538,
+      "right": 740,
+      "bottom": 540
+     }
+    },
+    {
+     "text": "@",
+     "rect": {
+      "left": 745,
+      "top": 531,
+      "right": 757,
+      "bottom": 543
+     }
+    },
+    {
+     "text": "5",
+     "rect": {
+      "left": 763,
+      "top": 533,
+      "right": 769,
+      "bottom": 543
+     }
+    },
+    {
+     "text": "tasks",
+     "rect": {
+      "left": 772,
+      "top": 533,
+      "right": 799,
+      "bottom": 542
+     }
+    },
+    {
+     "text": "done",
+     "rect": {
+      "left": 802,
+      "top": 533,
+      "right": 829,
+      "bottom": 543
+     }
+    },
+    {
+     "text": "•",
+     "rect": {
+      "left": 833,
+      "top": 538,
+      "right": 835,
+      "bottom": 540
+     }
+    },
+    {
+     "text": "6/6",
+     "rect": {
+      "left": 860,
+      "top": 532,
+      "right": 877,
+      "bottom": 542
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": ".",
+   "rect": {
+    "left": 1562,
+    "top": 550,
+    "right": 1569,
+    "bottom": 566
+   },
+   "words": [
+    {
+     "text": ".",
+     "rect": {
+      "left": 1562,
+      "top": 550,
+      "right": 1569,
+      "bottom": 566
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "Never point at a covered control",
+   "rect": {
+    "left": 379,
+    "top": 572,
+    "right": 613,
+    "bottom": 589
+   },
+   "words": [
+    {
+     "text": "Never",
+     "rect": {
+      "left": 379,
+      "top": 573,
+      "right": 422,
+      "bottom": 585
+     }
+    },
+    {
+     "text": "point",
+     "rect": {
+      "left": 426,
+      "top": 572,
+      "right": 465,
+      "bottom": 589
+     }
+    },
+    {
+     "text": "at",
+     "rect": {
+      "left": 469,
+      "top": 574,
+      "right": 483,
+      "bottom": 585
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 487,
+      "top": 576,
+      "right": 495,
+      "bottom": 585
+     }
+    },
+    {
+     "text": "covered",
+     "rect": {
+      "left": 500,
+      "top": 572,
+      "right": 557,
+      "bottom": 585
+     }
+    },
+    {
+     "text": "control",
+     "rect": {
+      "left": 562,
+      "top": 572,
+      "right": 613,
+      "bottom": 585
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "#85 • by was merged 1 hour ago Owner • @ 5 tasks done • 6/6",
+   "rect": {
+    "left": 378,
+    "top": 598,
+    "right": 853,
+    "bottom": 612
+   },
+   "words": [
+    {
+     "text": "#85",
+     "rect": {
+      "left": 378,
+      "top": 600,
+      "right": 398,
+      "bottom": 609
+     }
+    },
+    {
+     "text": "•",
+     "rect": {
+      "left": 403,
+      "top": 605,
+      "right": 405,
+      "bottom": 607
+     }
+    },
+    {
+     "text": "by",
+     "rect": {
+      "left": 410,
+      "top": 600,
+      "right": 422,
+      "bottom": 612
+     }
+    },
+    {
+     "text": "was",
+     "rect": {
+      "left": 530,
+      "top": 603,
+      "right": 550,
+      "bottom": 609
+     }
+    },
+    {
+     "text": "merged",
+     "rect": {
+      "left": 554,
+      "top": 600,
+      "right": 594,
+      "bottom": 612
+     }
+    },
+    {
+     "text": "1",
+     "rect": {
+      "left": 599,
+      "top": 600,
+      "right": 603,
+      "bottom": 609
+     }
+    },
+    {
+     "text": "hour",
+     "rect": {
+      "left": 608,
+      "top": 600,
+      "right": 633,
+      "bottom": 609
+     }
+    },
+    {
+     "text": "ago",
+     "rect": {
+      "left": 636,
+      "top": 603,
+      "right": 656,
+      "bottom": 612
+     }
+    },
+    {
+     "text": "Owner",
+     "rect": {
+      "left": 667,
+      "top": 600,
+      "right": 703,
+      "bottom": 609
+     }
+    },
+    {
+     "text": "•",
+     "rect": {
+      "left": 714,
+      "top": 605,
+      "right": 716,
+      "bottom": 607
+     }
+    },
+    {
+     "text": "@",
+     "rect": {
+      "left": 721,
+      "top": 598,
+      "right": 733,
+      "bottom": 611
+     }
+    },
+    {
+     "text": "5",
+     "rect": {
+      "left": 739,
+      "top": 600,
+      "right": 745,
+      "bottom": 610
+     }
+    },
+    {
+     "text": "tasks",
+     "rect": {
+      "left": 748,
+      "top": 600,
+      "right": 775,
+      "bottom": 609
+     }
+    },
+    {
+     "text": "done",
+     "rect": {
+      "left": 778,
+      "top": 600,
+      "right": 805,
+      "bottom": 610
+     }
+    },
+    {
+     "text": "•",
+     "rect": {
+      "left": 809,
+      "top": 605,
+      "right": 811,
+      "bottom": 607
+     }
+    },
+    {
+     "text": "6/6",
+     "rect": {
+      "left": 836,
+      "top": 599,
+      "right": 853,
+      "bottom": 609
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "،",
+   "rect": {
+    "left": 1562,
+    "top": 618,
+    "right": 1569,
+    "bottom": 634
+   },
+   "words": [
+    {
+     "text": "،",
+     "rect": {
+      "left": 1562,
+      "top": 618,
+      "right": 1569,
+      "bottom": 634
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "Bench: test pointing on websites in Chrome",
+   "rect": {
+    "left": 379,
+    "top": 639,
+    "right": 693,
+    "bottom": 656
+   },
+   "words": [
+    {
+     "text": "Bench:",
+     "rect": {
+      "left": 379,
+      "top": 639,
+      "right": 426,
+      "bottom": 652
+     }
+    },
+    {
+     "text": "test",
+     "rect": {
+      "left": 430,
+      "top": 641,
+      "right": 458,
+      "bottom": 652
+     }
+    },
+    {
+     "text": "pointing",
+     "rect": {
+      "left": 463,
+      "top": 639,
+      "right": 523,
+      "bottom": 656
+     }
+    },
+    {
+     "text": "on",
+     "rect": {
+      "left": 528,
+      "top": 643,
+      "right": 547,
+      "bottom": 652
+     }
+    },
+    {
+     "text": "websites",
+     "rect": {
+      "left": 551,
+      "top": 639,
+      "right": 614,
+      "bottom": 652
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 619,
+      "top": 639,
+      "right": 631,
+      "bottom": 652
+     }
+    },
+    {
+     "text": "Chrome",
+     "rect": {
+      "left": 636,
+      "top": 639,
+      "right": 693,
+      "bottom": 652
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "#84 • by was merged 2 hours ago Owner • @ 5 tasks done • s/ 6/6",
+   "rect": {
+    "left": 378,
+    "top": 665,
+    "right": 859,
+    "bottom": 680
+   },
+   "words": [
+    {
+     "text": "#84",
+     "rect": {
+      "left": 378,
+      "top": 667,
+      "right": 398,
+      "bottom": 676
+     }
+    },
+    {
+     "text": "•",
+     "rect": {
+      "left": 403,
+      "top": 672,
+      "right": 405,
+      "bottom": 674
+     }
+    },
+    {
+     "text": "by",
+     "rect": {
+      "left": 410,
+      "top": 667,
+      "right": 422,
+      "bottom": 679
+     }
+    },
+    {
+     "text": "was",
+     "rect": {
+      "left": 530,
+      "top": 670,
+      "right": 550,
+      "bottom": 676
+     }
+    },
+    {
+     "text": "merged",
+     "rect": {
+      "left": 554,
+      "top": 667,
+      "right": 594,
+      "bottom": 680
+     }
+    },
+    {
+     "text": "2",
+     "rect": {
+      "left": 598,
+      "top": 667,
+      "right": 604,
+      "bottom": 677
+     }
+    },
+    {
+     "text": "hours",
+     "rect": {
+      "left": 608,
+      "top": 667,
+      "right": 638,
+      "bottom": 677
+     }
+    },
+    {
+     "text": "ago",
+     "rect": {
+      "left": 641,
+      "top": 670,
+      "right": 661,
+      "bottom": 679
+     }
+    },
+    {
+     "text": "Owner",
+     "rect": {
+      "left": 672,
+      "top": 667,
+      "right": 708,
+      "bottom": 676
+     }
+    },
+    {
+     "text": "•",
+     "rect": {
+      "left": 719,
+      "top": 672,
+      "right": 721,
+      "bottom": 674
+     }
+    },
+    {
+     "text": "@",
+     "rect": {
+      "left": 726,
+      "top": 665,
+      "right": 738,
+      "bottom": 677
+     }
+    },
+    {
+     "text": "5",
+     "rect": {
+      "left": 744,
+      "top": 667,
+      "right": 750,
+      "bottom": 677
+     }
+    },
+    {
+     "text": "tasks",
+     "rect": {
+      "left": 754,
+      "top": 667,
+      "right": 780,
+      "bottom": 676
+     }
+    },
+    {
+     "text": "done",
+     "rect": {
+      "left": 783,
+      "top": 667,
+      "right": 810,
+      "bottom": 677
+     }
+    },
+    {
+     "text": "•",
+     "rect": {
+      "left": 815,
+      "top": 672,
+      "right": 817,
+      "bottom": 674
+     }
+    },
+    {
+     "text": "s/",
+     "rect": {
+      "left": 823,
+      "top": 667,
+      "right": 835,
+      "bottom": 676
+     }
+    },
+    {
+     "text": "6/6",
+     "rect": {
+      "left": 841,
+      "top": 666,
+      "right": 859,
+      "bottom": 676
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": ".",
+   "rect": {
+    "left": 1562,
+    "top": 682,
+    "right": 1569,
+    "bottom": 698
+   },
+   "words": [
+    {
+     "text": ".",
+     "rect": {
+      "left": 1562,
+      "top": 682,
+      "right": 1569,
+      "bottom": 698
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "Read open menus, treat Incognito as private, handle long pages",
+   "rect": {
+    "left": 379,
+    "top": 706,
+    "right": 841,
+    "bottom": 723
+   },
+   "words": [
+    {
+     "text": "Read",
+     "rect": {
+      "left": 379,
+      "top": 706,
+      "right": 414,
+      "bottom": 719
+     }
+    },
+    {
+     "text": "open",
+     "rect": {
+      "left": 419,
+      "top": 710,
+      "right": 455,
+      "bottom": 723
+     }
+    },
+    {
+     "text": "menus,",
+     "rect": {
+      "left": 461,
+      "top": 710,
+      "right": 512,
+      "bottom": 721
+     }
+    },
+    {
+     "text": "treat",
+     "rect": {
+      "left": 516,
+      "top": 708,
+      "right": 551,
+      "bottom": 719
+     }
+    },
+    {
+     "text": "Incognito",
+     "rect": {
+      "left": 556,
+      "top": 706,
+      "right": 625,
+      "bottom": 723
+     }
+    },
+    {
+     "text": "as",
+     "rect": {
+      "left": 629,
+      "top": 710,
+      "right": 644,
+      "bottom": 719
+     }
+    },
+    {
+     "text": "private,",
+     "rect": {
+      "left": 649,
+      "top": 706,
+      "right": 702,
+      "bottom": 723
+     }
+    },
+    {
+     "text": "handle",
+     "rect": {
+      "left": 708,
+      "top": 706,
+      "right": 757,
+      "bottom": 719
+     }
+    },
+    {
+     "text": "long",
+     "rect": {
+      "left": 761,
+      "top": 706,
+      "right": 793,
+      "bottom": 723
+     }
+    },
+    {
+     "text": "pages",
+     "rect": {
+      "left": 799,
+      "top": 710,
+      "right": 841,
+      "bottom": 723
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "#83 • by was merged 2 hours ago Owner • @ 5 tasks done • s/ 6/6",
+   "rect": {
+    "left": 378,
+    "top": 732,
+    "right": 859,
+    "bottom": 747
+   },
+   "words": [
+    {
+     "text": "#83",
+     "rect": {
+      "left": 378,
+      "top": 734,
+      "right": 398,
+      "bottom": 744
+     }
+    },
+    {
+     "text": "•",
+     "rect": {
+      "left": 403,
+      "top": 739,
+      "right": 405,
+      "bottom": 741
+     }
+    },
+    {
+     "text": "by",
+     "rect": {
+      "left": 410,
+      "top": 734,
+      "right": 422,
+      "bottom": 747
+     }
+    },
+    {
+     "text": "was",
+     "rect": {
+      "left": 530,
+      "top": 737,
+      "right": 550,
+      "bottom": 743
+     }
+    },
+    {
+     "text": "merged",
+     "rect": {
+      "left": 554,
+      "top": 734,
+      "right": 594,
+      "bottom": 747
+     }
+    },
+    {
+     "text": "2",
+     "rect": {
+      "left": 598,
+      "top": 734,
+      "right": 604,
+      "bottom": 744
+     }
+    },
+    {
+     "text": "hours",
+     "rect": {
+      "left": 608,
+      "top": 734,
+      "right": 638,
+      "bottom": 744
+     }
+    },
+    {
+     "text": "ago",
+     "rect": {
+      "left": 641,
+      "top": 737,
+      "right": 661,
+      "bottom": 747
+     }
+    },
+    {
+     "text": "Owner",
+     "rect": {
+      "left": 672,
+      "top": 734,
+      "right": 708,
+      "bottom": 743
+     }
+    },
+    {
+     "text": "•",
+     "rect": {
+      "left": 719,
+      "top": 739,
+      "right": 721,
+      "bottom": 741
+     }
+    },
+    {
+     "text": "@",
+     "rect": {
+      "left": 726,
+      "top": 732,
+      "right": 738,
+      "bottom": 744
+     }
+    },
+    {
+     "text": "5",
+     "rect": {
+      "left": 744,
+      "top": 734,
+      "right": 750,
+      "bottom": 744
+     }
+    },
+    {
+     "text": "tasks",
+     "rect": {
+      "left": 754,
+      "top": 734,
+      "right": 780,
+      "bottom": 743
+     }
+    },
+    {
+     "text": "done",
+     "rect": {
+      "left": 783,
+      "top": 734,
+      "right": 810,
+      "bottom": 744
+     }
+    },
+    {
+     "text": "•",
+     "rect": {
+      "left": 815,
+      "top": 739,
+      "right": 817,
+      "bottom": 741
+     }
+    },
+    {
+     "text": "s/",
+     "rect": {
+      "left": 823,
+      "top": 734,
+      "right": 835,
+      "bottom": 743
+     }
+    },
+    {
+     "text": "6/6",
+     "rect": {
+      "left": 841,
+      "top": 733,
+      "right": 859,
+      "bottom": 743
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": ".",
+   "rect": {
+    "left": 1562,
+    "top": 750,
+    "right": 1569,
+    "bottom": 766
+   },
+   "words": [
+    {
+     "text": ".",
+     "rect": {
+      "left": 1562,
+      "top": 750,
+      "right": 1569,
+      "bottom": 766
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "Update the README demo to the 0.1.3 look",
+   "rect": {
+    "left": 379,
+    "top": 773,
+    "right": 694,
+    "bottom": 789
+   },
+   "words": [
+    {
+     "text": "Update",
+     "rect": {
+      "left": 379,
+      "top": 773,
+      "right": 431,
+      "bottom": 789
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 435,
+      "top": 773,
+      "right": 459,
+      "bottom": 786
+     }
+    },
+    {
+     "text": "README",
+     "rect": {
+      "left": 464,
+      "top": 774,
+      "right": 527,
+      "bottom": 786
+     }
+    },
+    {
+     "text": "demo",
+     "rect": {
+      "left": 532,
+      "top": 773,
+      "right": 573,
+      "bottom": 785
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 578,
+      "top": 775,
+      "right": 593,
+      "bottom": 786
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 597,
+      "top": 773,
+      "right": 621,
+      "bottom": 785
+     }
+    },
+    {
+     "text": "0.1.3",
+     "rect": {
+      "left": 626,
+      "top": 774,
+      "right": 657,
+      "bottom": 786
+     }
+    },
+    {
+     "text": "look",
+     "rect": {
+      "left": 663,
+      "top": 773,
+      "right": 694,
+      "bottom": 786
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "#82 • by was merged yesterday Owner • @ 5 tasks done",
+   "rect": {
+    "left": 378,
+    "top": 799,
+    "right": 798,
+    "bottom": 813
+   },
+   "words": [
+    {
+     "text": "#82",
+     "rect": {
+      "left": 378,
+      "top": 801,
+      "right": 398,
+      "bottom": 811
+     }
+    },
+    {
+     "text": "•",
+     "rect": {
+      "left": 403,
+      "top": 806,
+      "right": 405,
+      "bottom": 808
+     }
+    },
+    {
+     "text": "by",
+     "rect": {
+      "left": 410,
+      "top": 801,
+      "right": 422,
+      "bottom": 813
+     }
+    },
+    {
+     "text": "was",
+     "rect": {
+      "left": 530,
+      "top": 804,
+      "right": 550,
+      "bottom": 810
+     }
+    },
+    {
+     "text": "merged",
+     "rect": {
+      "left": 554,
+      "top": 801,
+      "right": 594,
+      "bottom": 813
+     }
+    },
+    {
+     "text": "yesterday",
+     "rect": {
+      "left": 598,
+      "top": 801,
+      "right": 649,
+      "bottom": 813
+     }
+    },
+    {
+     "text": "Owner",
+     "rect": {
+      "left": 660,
+      "top": 801,
+      "right": 696,
+      "bottom": 810
+     }
+    },
+    {
+     "text": "•",
+     "rect": {
+      "left": 707,
+      "top": 806,
+      "right": 709,
+      "bottom": 808
+     }
+    },
+    {
+     "text": "@",
+     "rect": {
+      "left": 714,
+      "top": 799,
+      "right": 726,
+      "bottom": 811
+     }
+    },
+    {
+     "text": "5",
+     "rect": {
+      "left": 732,
+      "top": 801,
+      "right": 737,
+      "bottom": 811
+     }
+    },
+    {
+     "text": "tasks",
+     "rect": {
+      "left": 741,
+      "top": 801,
+      "right": 767,
+      "bottom": 811
+     }
+    },
+    {
+     "text": "done",
+     "rect": {
+      "left": 771,
+      "top": 801,
+      "right": 798,
+      "bottom": 811
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": ". ...z 6/6",
+   "rect": {
+    "left": 802,
+    "top": 800,
+    "right": 846,
+    "bottom": 810
+   },
+   "words": [
+    {
+     "text": ".",
+     "rect": {
+      "left": 802,
+      "top": 806,
+      "right": 804,
+      "bottom": 808
+     }
+    },
+    {
+     "text": "...z",
+     "rect": {
+      "left": 810,
+      "top": 801,
+      "right": 822,
+      "bottom": 810
+     }
+    },
+    {
+     "text": "6/6",
+     "rect": {
+      "left": 828,
+      "top": 800,
+      "right": 846,
+      "bottom": 810
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": ".",
+   "rect": {
+    "left": 1562,
+    "top": 818,
+    "right": 1569,
+    "bottom": 834
+   },
+   "words": [
+    {
+     "text": ".",
+     "rect": {
+      "left": 1562,
+      "top": 818,
+      "right": 1569,
+      "bottom": 834
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "Describe the side menu and signing state in the docs",
+   "rect": {
+    "left": 379,
+    "top": 840,
+    "right": 761,
+    "bottom": 857
+   },
+   "words": [
+    {
+     "text": "Describe",
+     "rect": {
+      "left": 379,
+      "top": 840,
+      "right": 441,
+      "bottom": 853
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 445,
+      "top": 840,
+      "right": 469,
+      "bottom": 853
+     }
+    },
+    {
+     "text": "side",
+     "rect": {
+      "left": 473,
+      "top": 840,
+      "right": 503,
+      "bottom": 853
+     }
+    },
+    {
+     "text": "menu",
+     "rect": {
+      "left": 508,
+      "top": 844,
+      "right": 548,
+      "bottom": 853
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 553,
+      "top": 840,
+      "right": 579,
+      "bottom": 852
+     }
+    },
+    {
+     "text": "signing",
+     "rect": {
+      "left": 584,
+      "top": 840,
+      "right": 637,
+      "bottom": 857
+     }
+    },
+    {
+     "text": "state",
+     "rect": {
+      "left": 642,
+      "top": 842,
+      "right": 677,
+      "bottom": 853
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 682,
+      "top": 840,
+      "right": 695,
+      "bottom": 853
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 699,
+      "top": 840,
+      "right": 723,
+      "bottom": 853
+     }
+    },
+    {
+     "text": "docs",
+     "rect": {
+      "left": 728,
+      "top": 840,
+      "right": 761,
+      "bottom": 853
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "#81 • by was merged yesterday Owner • @ 5 tasks done",
+   "rect": {
+    "left": 378,
+    "top": 866,
+    "right": 798,
+    "bottom": 880
+   },
+   "words": [
+    {
+     "text": "#81",
+     "rect": {
+      "left": 378,
+      "top": 868,
+      "right": 397,
+      "bottom": 877
+     }
+    },
+    {
+     "text": "•",
+     "rect": {
+      "left": 403,
+      "top": 873,
+      "right": 404,
+      "bottom": 875
+     }
+    },
+    {
+     "text": "by",
+     "rect": {
+      "left": 410,
+      "top": 868,
+      "right": 422,
+      "bottom": 880
+     }
+    },
+    {
+     "text": "was",
+     "rect": {
+      "left": 530,
+      "top": 871,
+      "right": 550,
+      "bottom": 877
+     }
+    },
+    {
+     "text": "merged",
+     "rect": {
+      "left": 554,
+      "top": 868,
+      "right": 594,
+      "bottom": 880
+     }
+    },
+    {
+     "text": "yesterday",
+     "rect": {
+      "left": 598,
+      "top": 868,
+      "right": 649,
+      "bottom": 880
+     }
+    },
+    {
+     "text": "Owner",
+     "rect": {
+      "left": 660,
+      "top": 868,
+      "right": 696,
+      "bottom": 877
+     }
+    },
+    {
+     "text": "•",
+     "rect": {
+      "left": 707,
+      "top": 873,
+      "right": 709,
+      "bottom": 875
+     }
+    },
+    {
+     "text": "@",
+     "rect": {
+      "left": 714,
+      "top": 866,
+      "right": 726,
+      "bottom": 879
+     }
+    },
+    {
+     "text": "5",
+     "rect": {
+      "left": 732,
+      "top": 868,
+      "right": 737,
+      "bottom": 878
+     }
+    },
+    {
+     "text": "tasks",
+     "rect": {
+      "left": 741,
+      "top": 868,
+      "right": 767,
+      "bottom": 877
+     }
+    },
+    {
+     "text": "done",
+     "rect": {
+      "left": 771,
+      "top": 868,
+      "right": 798,
+      "bottom": 878
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": ". ...z 6/6",
+   "rect": {
+    "left": 802,
+    "top": 867,
+    "right": 846,
+    "bottom": 877
+   },
+   "words": [
+    {
+     "text": ".",
+     "rect": {
+      "left": 802,
+      "top": 873,
+      "right": 804,
+      "bottom": 875
+     }
+    },
+    {
+     "text": "...z",
+     "rect": {
+      "left": 810,
+      "top": 868,
+      "right": 822,
+      "bottom": 877
+     }
+    },
+    {
+     "text": "6/6",
+     "rect": {
+      "left": 828,
+      "top": 867,
+      "right": 846,
+      "bottom": 877
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "،",
+   "rect": {
+    "left": 1562,
+    "top": 886,
+    "right": 1569,
+    "bottom": 902
+   },
+   "words": [
+    {
+     "text": "،",
+     "rect": {
+      "left": 1562,
+      "top": 886,
+      "right": 1569,
+      "bottom": 902
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "Mention the growing question box in the 0.1.3 notes",
+   "rect": {
+    "left": 379,
+    "top": 907,
+    "right": 758,
+    "bottom": 924
+   },
+   "words": [
+    {
+     "text": "Mention",
+     "rect": {
+      "left": 379,
+      "top": 907,
+      "right": 439,
+      "bottom": 920
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 444,
+      "top": 907,
+      "right": 468,
+      "bottom": 920
+     }
+    },
+    {
+     "text": "growing",
+     "rect": {
+      "left": 472,
+      "top": 907,
+      "right": 532,
+      "bottom": 924
+     }
+    },
+    {
+     "text": "question",
+     "rect": {
+      "left": 537,
+      "top": 907,
+      "right": 600,
+      "bottom": 924
+     }
+    },
+    {
+     "text": "box",
+     "rect": {
+      "left": 605,
+      "top": 907,
+      "right": 631,
+      "bottom": 920
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 636,
+      "top": 907,
+      "right": 649,
+      "bottom": 920
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 653,
+      "top": 907,
+      "right": 677,
+      "bottom": 920
+     }
+    },
+    {
+     "text": "0.1.3",
+     "rect": {
+      "left": 682,
+      "top": 908,
+      "right": 713,
+      "bottom": 920
+     }
+    },
+    {
+     "text": "notes",
+     "rect": {
+      "left": 719,
+      "top": 909,
+      "right": 758,
+      "bottom": 920
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "• @ 5 tasks done",
+   "rect": {
+    "left": 707,
+    "top": 933,
+    "right": 798,
+    "bottom": 945
+   },
+   "words": [
+    {
+     "text": "•",
+     "rect": {
+      "left": 707,
+      "top": 940,
+      "right": 709,
+      "bottom": 942
+     }
+    },
+    {
+     "text": "@",
+     "rect": {
+      "left": 714,
+      "top": 933,
+      "right": 726,
+      "bottom": 945
+     }
+    },
+    {
+     "text": "5",
+     "rect": {
+      "left": 732,
+      "top": 935,
+      "right": 737,
+      "bottom": 945
+     }
+    },
+    {
+     "text": "tasks",
+     "rect": {
+      "left": 741,
+      "top": 935,
+      "right": 767,
+      "bottom": 944
+     }
+    },
+    {
+     "text": "done",
+     "rect": {
+      "left": 771,
+      "top": 935,
+      "right": 798,
+      "bottom": 945
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": ". 6/6",
+   "rect": {
+    "left": 802,
+    "top": 934,
+    "right": 846,
+    "bottom": 944
+   },
+   "words": [
+    {
+     "text": ".",
+     "rect": {
+      "left": 802,
+      "top": 940,
+      "right": 804,
+      "bottom": 942
+     }
+    },
+    {
+     "text": "6/6",
+     "rect": {
+      "left": 828,
+      "top": 934,
+      "right": 846,
+      "bottom": 944
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "#80 • by was merged yesterday Owner",
+   "rect": {
+    "left": 378,
+    "top": 935,
+    "right": 696,
+    "bottom": 948
+   },
+   "words": [
+    {
+     "text": "#80",
+     "rect": {
+      "left": 378,
+      "top": 935,
+      "right": 398,
+      "bottom": 944
+     }
+    },
+    {
+     "text": "•",
+     "rect": {
+      "left": 403,
+      "top": 940,
+      "right": 405,
+      "bottom": 942
+     }
+    },
+    {
+     "text": "by",
+     "rect": {
+      "left": 410,
+      "top": 935,
+      "right": 422,
+      "bottom": 947
+     }
+    },
+    {
+     "text": "was",
+     "rect": {
+      "left": 530,
+      "top": 938,
+      "right": 550,
+      "bottom": 944
+     }
+    },
+    {
+     "text": "merged",
+     "rect": {
+      "left": 554,
+      "top": 935,
+      "right": 594,
+      "bottom": 948
+     }
+    },
+    {
+     "text": "yesterday",
+     "rect": {
+      "left": 598,
+      "top": 935,
+      "right": 649,
+      "bottom": 947
+     }
+    },
+    {
+     "text": "Owner",
+     "rect": {
+      "left": 660,
+      "top": 935,
+      "right": 696,
+      "bottom": 944
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": ".",
+   "rect": {
+    "left": 1562,
+    "top": 950,
+    "right": 1569,
+    "bottom": 966
+   },
+   "words": [
+    {
+     "text": ".",
+     "rect": {
+      "left": 1562,
+      "top": 950,
+      "right": 1569,
+      "bottom": 966
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "Grow the question box to fit a long answer",
+   "rect": {
+    "left": 378,
+    "top": 974,
+    "right": 689,
+    "bottom": 991
+   },
+   "words": [
+    {
+     "text": "Grow",
+     "rect": {
+      "left": 378,
+      "top": 975,
+      "right": 417,
+      "bottom": 987
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 421,
+      "top": 974,
+      "right": 445,
+      "bottom": 987
+     }
+    },
+    {
+     "text": "question",
+     "rect": {
+      "left": 449,
+      "top": 974,
+      "right": 512,
+      "bottom": 991
+     }
+    },
+    {
+     "text": "box",
+     "rect": {
+      "left": 517,
+      "top": 974,
+      "right": 544,
+      "bottom": 987
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 548,
+      "top": 976,
+      "right": 563,
+      "bottom": 987
+     }
+    },
+    {
+     "text": "fit",
+     "rect": {
+      "left": 568,
+      "top": 974,
+      "right": 584,
+      "bottom": 987
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 588,
+      "top": 978,
+      "right": 596,
+      "bottom": 987
+     }
+    },
+    {
+     "text": "long",
+     "rect": {
+      "left": 601,
+      "top": 974,
+      "right": 633,
+      "bottom": 991
+     }
+    },
+    {
+     "text": "answer",
+     "rect": {
+      "left": 638,
+      "top": 978,
+      "right": 689,
+      "bottom": 987
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "• @ 5 tasks done",
+   "rect": {
+    "left": 707,
+    "top": 1000,
+    "right": 798,
+    "bottom": 1012
+   },
+   "words": [
+    {
+     "text": "•",
+     "rect": {
+      "left": 707,
+      "top": 1007,
+      "right": 709,
+      "bottom": 1009
+     }
+    },
+    {
+     "text": "@",
+     "rect": {
+      "left": 714,
+      "top": 1000,
+      "right": 726,
+      "bottom": 1012
+     }
+    },
+    {
+     "text": "5",
+     "rect": {
+      "left": 732,
+      "top": 1002,
+      "right": 737,
+      "bottom": 1012
+     }
+    },
+    {
+     "text": "tasks",
+     "rect": {
+      "left": 741,
+      "top": 1002,
+      "right": 767,
+      "bottom": 1011
+     }
+    },
+    {
+     "text": "done",
+     "rect": {
+      "left": 771,
+      "top": 1002,
+      "right": 798,
+      "bottom": 1012
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": ". ...z 6/6",
+   "rect": {
+    "left": 802,
+    "top": 1001,
+    "right": 846,
+    "bottom": 1011
+   },
+   "words": [
+    {
+     "text": ".",
+     "rect": {
+      "left": 802,
+      "top": 1007,
+      "right": 804,
+      "bottom": 1009
+     }
+    },
+    {
+     "text": "...z",
+     "rect": {
+      "left": 810,
+      "top": 1002,
+      "right": 822,
+      "bottom": 1011
+     }
+    },
+    {
+     "text": "6/6",
+     "rect": {
+      "left": 828,
+      "top": 1001,
+      "right": 846,
+      "bottom": 1011
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "#79 • by was merged yesterday Owner",
+   "rect": {
+    "left": 378,
+    "top": 1002,
+    "right": 696,
+    "bottom": 1015
+   },
+   "words": [
+    {
+     "text": "#79",
+     "rect": {
+      "left": 378,
+      "top": 1002,
+      "right": 398,
+      "bottom": 1012
+     }
+    },
+    {
+     "text": "•",
+     "rect": {
+      "left": 403,
+      "top": 1007,
+      "right": 405,
+      "bottom": 1009
+     }
+    },
+    {
+     "text": "by",
+     "rect": {
+      "left": 410,
+      "top": 1002,
+      "right": 422,
+      "bottom": 1015
+     }
+    },
+    {
+     "text": "was",
+     "rect": {
+      "left": 530,
+      "top": 1005,
+      "right": 550,
+      "bottom": 1011
+     }
+    },
+    {
+     "text": "merged",
+     "rect": {
+      "left": 554,
+      "top": 1002,
+      "right": 594,
+      "bottom": 1015
+     }
+    },
+    {
+     "text": "yesterday",
+     "rect": {
+      "left": 598,
+      "top": 1002,
+      "right": 649,
+      "bottom": 1015
+     }
+    },
+    {
+     "text": "Owner",
+     "rect": {
+      "left": 660,
+      "top": 1002,
+      "right": 696,
+      "bottom": 1011
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}

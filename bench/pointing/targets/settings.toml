@@ -397,3 +397,15 @@ where = "Navigation pane"
 types = ["ListItem"]
 en = ["Accounts"]
 ar = ["الحسابات"]
+
+# Guide test.
+
+[targets.bt_mouse]
+where = "Bluetooth & devices page"
+types = ["Button", "ListItem", "Group"]
+en = ["Mouse"]
+
+[targets.tl_language]
+where = "Time & language page"
+types = ["Button", "ListItem", "Group"]
+en = ["Language & region"]

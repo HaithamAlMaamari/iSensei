@@ -20,3 +20,25 @@ setup = [
   "From main: choose the Text tool (A), drag a text box on the canvas and type Hello.",
   "Keep the text box open. During the capture delay click the Paint title bar, not the canvas.",
 ]
+
+# Guide test: the screens between the others.
+
+[states.resize_half]
+title = "Resize and Skew dialog, 50 typed"
+setup = ["From resize: type 50 in Horizontal."]
+
+[states.halved]
+title = "Paint, the canvas half its size"
+setup = ["From resize_half: press OK."]
+
+[states.menu_file]
+title = "File menu open"
+setup = ["From main: press File. The list of recent pictures must be empty."]
+
+[states.properties_800]
+title = "Image properties dialog, width 800 typed"
+setup = ["From properties: type 800 in Width."]
+
+[states.width_800]
+title = "Paint, the canvas 800 pixels wide"
+setup = ["From properties_800: press OK."]

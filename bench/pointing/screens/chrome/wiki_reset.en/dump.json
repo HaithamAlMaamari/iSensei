@@ -1,0 +1,2621 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "chrome.exe",
+  "title": "Reset password - Wikipedia - Google Chrome",
+  "class_name": "Chrome_WidgetWin_1",
+  "owner_title": "",
+  "rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  1920,
+  1032
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 61 mirrored 0"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 17,
+  "accessibility": 407,
+  "ocr": 553,
+  "candidates": 0,
+  "total": 1036
+ },
+ "counts": {
+  "accessibility_nodes": 124,
+  "ocr_lines": 36,
+  "candidates": 62,
+  "from_accessibility": 62,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Tab search",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 6,
+    "top": 6,
+    "right": 34,
+    "bottom": 34
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "TabItem",
+   "name": "Reset password - Wikipedia",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "view_20",
+   "rect": {
+    "left": 28,
+    "top": 0,
+    "right": 284,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 244,
+    "top": 7,
+    "right": 270,
+    "bottom": 33
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "New Tab",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 278,
+    "top": 0,
+    "right": 306,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimize",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "view_1",
+   "rect": {
+    "left": 1783,
+    "top": 0,
+    "right": 1828,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Restore",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "view_3",
+   "rect": {
+    "left": 1828,
+    "top": 0,
+    "right": 1874,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "view_4",
+   "rect": {
+    "left": 1874,
+    "top": 0,
+    "right": 1920,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Back",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "view_1001",
+   "rect": {
+    "left": 0,
+    "top": 46,
+    "right": 40,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Forward",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "view_1002",
+   "rect": {
+    "left": 42,
+    "top": 46,
+    "right": 76,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Reload",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "view_1003",
+   "rect": {
+    "left": 78,
+    "top": 46,
+    "right": 112,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "View site information",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "view_1011",
+   "rect": {
+    "left": 126,
+    "top": 51,
+    "right": 150,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Address and search bar",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "value": "auth.wikimedia.org/enwiki/wiki/Special:PasswordReset?usefor…",
+   "automation_id": "view_1012",
+   "rect": {
+    "left": 158,
+    "top": 51,
+    "right": 1791,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Bookmark this tab",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 1799,
+    "top": 51,
+    "right": 1823,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "You",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "view_1018",
+   "rect": {
+    "left": 1844,
+    "top": 46,
+    "right": 1878,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Chrome",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "view_1007",
+   "rect": {
+    "left": 1880,
+    "top": 46,
+    "right": 1920,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Main menu",
+   "nearby_text": [
+    "Site"
+   ],
+   "containers": [
+    "Site",
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "vector-main-menu-dropdown-checkbox",
+   "rect": {
+    "left": 208,
+    "top": 104,
+    "right": 240,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Wikipedia The Free Encyclopedia",
+   "nearby_text": [
+    "Wikipedia",
+    "The Free Encyclopedia"
+   ],
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "ocr_text": "25 years of the free encyclopedia",
+   "rect": {
+    "left": 254,
+    "top": 95,
+    "right": 454,
+    "bottom": 145
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Donate",
+   "containers": [
+    "Personal tools",
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 1483,
+    "top": 112,
+    "right": 1537,
+    "bottom": 128
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Create account",
+   "containers": [
+    "Personal tools",
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 1544,
+    "top": 112,
+    "right": 1648,
+    "bottom": 128
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Log in",
+   "containers": [
+    "Personal tools",
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 1655,
+    "top": 112,
+    "right": 1702,
+    "bottom": 128
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "347 languages",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "p-lang-btn-checkbox",
+   "rect": {
+    "left": 1281,
+    "top": 156,
+    "right": 1446,
+    "bottom": 189
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Tools",
+   "nearby_text": [
+    "Page tools"
+   ],
+   "containers": [
+    "Page tools",
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "vector-page-tools-dropdown-checkbox",
+   "rect": {
+    "left": 1410,
+    "top": 192,
+    "right": 1442,
+    "bottom": 225
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Hide Appearance",
+   "containers": [
+    "Appearance",
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 1566,
+    "top": 199,
+    "right": 1605,
+    "bottom": 222
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Small",
+   "containers": [
+    "Appearance",
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-vector-feature-custom-font-size-value-0",
+   "rect": {
+    "left": 1474,
+    "top": 277,
+    "right": 1494,
+    "bottom": 298
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Username:",
+   "containers": [
+    "Reset password",
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "mw-input-wpUsername",
+   "rect": {
+    "left": 214,
+    "top": 313,
+    "right": 854,
+    "bottom": 346
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Standard",
+   "containers": [
+    "Appearance",
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-vector-feature-custom-font-size-value-1",
+   "rect": {
+    "left": 1474,
+    "top": 309,
+    "right": 1494,
+    "bottom": 330
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "SmallStandardLargeThis page always uses small font size.",
+   "nearby_text": [
+    "Small",
+    "Standard",
+    "Large",
+    "This page always uses small font size."
+   ],
+   "containers": [
+    "Appearance",
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 1474,
+    "top": 270,
+    "right": 1690,
+    "bottom": 412
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Large",
+   "containers": [
+    "Appearance",
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-vector-feature-custom-font-size-value-2",
+   "rect": {
+    "left": 1474,
+    "top": 341,
+    "right": 1494,
+    "bottom": 362
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Email address:",
+   "containers": [
+    "Reset password",
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "mw-input-wpEmail",
+   "rect": {
+    "left": 214,
+    "top": 387,
+    "right": 854,
+    "bottom": 420
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Reset password",
+   "containers": [
+    "Reset password",
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 214,
+    "top": 435,
+    "right": 346,
+    "bottom": 468
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 31,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Standard",
+   "containers": [
+    "Appearance",
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-vector-feature-limited-width-value-1",
+   "rect": {
+    "left": 1474,
+    "top": 467,
+    "right": 1494,
+    "bottom": 488
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 32,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "StandardWide",
+   "nearby_text": [
+    "Standard",
+    "Wide"
+   ],
+   "containers": [
+    "Appearance",
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "ocr_text": "O Standard",
+   "rect": {
+    "left": 1474,
+    "top": 460,
+    "right": 1690,
+    "bottom": 531
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 33,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Wide",
+   "containers": [
+    "Appearance",
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "ocr_text": "O",
+   "automation_id": "skin-client-pref-vector-feature-limited-width-value-0",
+   "rect": {
+    "left": 1474,
+    "top": 499,
+    "right": 1494,
+    "bottom": 520
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 34,
+   "source": "uia",
+   "control_type": "Document",
+   "name": "Reset password - Wikipedia",
+   "nearby_text": [
+    "Personal tools",
+    "Appearance",
+    "Reset password",
+    "Text",
+    "Width",
+    "Color",
+    "Fill in one of the fields to receive a temporary password via email.",
+    "Username:",
+    "Email address:"
+   ],
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "ocr_text": "Appearance | Text | Fill in one of the fields to receive a temporary password via email. | Usemame: | Email address: | Width | Color | Privacy policy About Wik…",
+   "automation_id": "RootWebArea",
+   "rect": {
+    "left": 0,
+    "top": 87,
+    "right": 1920,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 35,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Automatic",
+   "containers": [
+    "Appearance",
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "ocr_text": "O",
+   "automation_id": "skin-client-pref-skin-theme-value-os",
+   "rect": {
+    "left": 1474,
+    "top": 578,
+    "right": 1494,
+    "bottom": 599
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 36,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Light",
+   "containers": [
+    "Appearance",
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-skin-theme-value-day",
+   "rect": {
+    "left": 1474,
+    "top": 610,
+    "right": 1494,
+    "bottom": 631
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 37,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "AutomaticLightDark",
+   "nearby_text": [
+    "Automatic",
+    "Light",
+    "Dark"
+   ],
+   "containers": [
+    "Appearance",
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "ocr_text": "Automatic | «وu | وم",
+   "rect": {
+    "left": 1474,
+    "top": 571,
+    "right": 1690,
+    "bottom": 674
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 38,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Dark",
+   "containers": [
+    "Appearance",
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-skin-theme-value-night",
+   "rect": {
+    "left": 1474,
+    "top": 642,
+    "right": 1494,
+    "bottom": 663
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 39,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Privacy policy",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "footer-places-privacy",
+   "rect": {
+    "left": 214,
+    "top": 830,
+    "right": 288,
+    "bottom": 867
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 40,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Privacy policy",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 214,
+    "top": 841,
+    "right": 288,
+    "bottom": 856
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 41,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "About Wikipedia",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "footer-places-about",
+   "rect": {
+    "left": 299,
+    "top": 830,
+    "right": 387,
+    "bottom": 867
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 42,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "About Wikipedia",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 299,
+    "top": 841,
+    "right": 387,
+    "bottom": 856
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 43,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Disclaimers",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "footer-places-disclaimers",
+   "rect": {
+    "left": 398,
+    "top": 830,
+    "right": 461,
+    "bottom": 867
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 44,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Disclaimers",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 398,
+    "top": 841,
+    "right": 461,
+    "bottom": 856
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 45,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Contact Wikipedia",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "footer-places-contact",
+   "rect": {
+    "left": 472,
+    "top": 830,
+    "right": 569,
+    "bottom": 867
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 46,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Contact Wikipedia",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 472,
+    "top": 841,
+    "right": 569,
+    "bottom": 856
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 47,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Legal & safety contacts",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "footer-places-legal-safety-contacts",
+   "rect": {
+    "left": 580,
+    "top": 830,
+    "right": 705,
+    "bottom": 867
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 48,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Legal & safety contacts",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 580,
+    "top": 841,
+    "right": 705,
+    "bottom": 856
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 49,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Code of Conduct",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "footer-places-wm-codeofconduct",
+   "rect": {
+    "left": 716,
+    "top": 830,
+    "right": 807,
+    "bottom": 867
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 50,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Code of Conduct",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 716,
+    "top": 841,
+    "right": 807,
+    "bottom": 856
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 51,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Developers",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "footer-places-developers",
+   "rect": {
+    "left": 818,
+    "top": 830,
+    "right": 880,
+    "bottom": 867
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 52,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Developers",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 818,
+    "top": 841,
+    "right": 880,
+    "bottom": 856
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 53,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Statistics",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "footer-places-statslink",
+   "rect": {
+    "left": 891,
+    "top": 830,
+    "right": 940,
+    "bottom": 867
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 54,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Statistics",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 891,
+    "top": 841,
+    "right": 940,
+    "bottom": 856
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 55,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Cookie statement",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "footer-places-cookiestatement",
+   "rect": {
+    "left": 951,
+    "top": 830,
+    "right": 1046,
+    "bottom": 867
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 56,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Cookie statement",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 951,
+    "top": 841,
+    "right": 1046,
+    "bottom": 856
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 57,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Mobile view",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "footer-places-mobileview",
+   "rect": {
+    "left": 1057,
+    "top": 830,
+    "right": 1120,
+    "bottom": 867
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 58,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Mobile view",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 1057,
+    "top": 841,
+    "right": 1120,
+    "bottom": 856
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 59,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Wikimedia Foundation",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "footer-copyrightico",
+   "rect": {
+    "left": 1492,
+    "top": 830,
+    "right": 1594,
+    "bottom": 887
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 60,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Wikimedia Foundation",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "ocr_text": "p'0'ec.t",
+   "rect": {
+    "left": 1492,
+    "top": 836,
+    "right": 1594,
+    "bottom": 881
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 61,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Powered by MediaWiki",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "footer-poweredbyico",
+   "rect": {
+    "left": 1600,
+    "top": 830,
+    "right": 1706,
+    "bottom": 887
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 62,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Powered by MediaWiki",
+   "containers": [
+    "Reset password - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 1600,
+    "top": 836,
+    "right": 1706,
+    "bottom": 881
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "Reset password - Wikipedia",
+   "rect": {
+    "left": 73,
+    "top": 16,
+    "right": 218,
+    "bottom": 28
+   },
+   "words": [
+    {
+     "text": "Reset",
+     "rect": {
+      "left": 73,
+      "top": 16,
+      "right": 101,
+      "bottom": 26
+     }
+    },
+    {
+     "text": "password",
+     "rect": {
+      "left": 104,
+      "top": 16,
+      "right": 154,
+      "bottom": 28
+     }
+    },
+    {
+     "text": "-",
+     "rect": {
+      "left": 158,
+      "top": 21,
+      "right": 162,
+      "bottom": 23
+     }
+    },
+    {
+     "text": "Wikipedia",
+     "rect": {
+      "left": 165,
+      "top": 16,
+      "right": 218,
+      "bottom": 28
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "2; auth.wikimedia.org/enwiki/wiki/Special:PasswordReset?useformat=desktop",
+   "rect": {
+    "left": 131,
+    "top": 57,
+    "right": 620,
+    "bottom": 72
+   },
+   "words": [
+    {
+     "text": "2;",
+     "rect": {
+      "left": 131,
+      "top": 57,
+      "right": 145,
+      "bottom": 69
+     }
+    },
+    {
+     "text": "auth.wikimedia.org/enwiki/wiki/Special:PasswordReset?useformat=desktop",
+     "rect": {
+      "left": 158,
+      "top": 58,
+      "right": 620,
+      "bottom": 72
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "WIKIPEDIA*",
+   "rect": {
+    "left": 314,
+    "top": 101,
+    "right": 454,
+    "bottom": 122
+   },
+   "words": [
+    {
+     "text": "WIKIPEDIA*",
+     "rect": {
+      "left": 314,
+      "top": 101,
+      "right": 454,
+      "bottom": 122
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Donate",
+   "rect": {
+    "left": 1489,
+    "top": 115,
+    "right": 1533,
+    "bottom": 126
+   },
+   "words": [
+    {
+     "text": "Donate",
+     "rect": {
+      "left": 1489,
+      "top": 115,
+      "right": 1533,
+      "bottom": 126
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Create account",
+   "rect": {
+    "left": 1550,
+    "top": 115,
+    "right": 1644,
+    "bottom": 126
+   },
+   "words": [
+    {
+     "text": "Create",
+     "rect": {
+      "left": 1550,
+      "top": 115,
+      "right": 1591,
+      "bottom": 126
+     }
+    },
+    {
+     "text": "account",
+     "rect": {
+      "left": 1595,
+      "top": 115,
+      "right": 1644,
+      "bottom": 125
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Log in",
+   "rect": {
+    "left": 1661,
+    "top": 115,
+    "right": 1698,
+    "bottom": 129
+   },
+   "words": [
+    {
+     "text": "Log",
+     "rect": {
+      "left": 1661,
+      "top": 115,
+      "right": 1683,
+      "bottom": 129
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 1688,
+      "top": 115,
+      "right": 1698,
+      "bottom": 125
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "25 years of the free encyclopedia",
+   "rect": {
+    "left": 315,
+    "top": 129,
+    "right": 454,
+    "bottom": 139
+   },
+   "words": [
+    {
+     "text": "25",
+     "rect": {
+      "left": 315,
+      "top": 129,
+      "right": 324,
+      "bottom": 137
+     }
+    },
+    {
+     "text": "years",
+     "rect": {
+      "left": 327,
+      "top": 131,
+      "right": 350,
+      "bottom": 138
+     }
+    },
+    {
+     "text": "of",
+     "rect": {
+      "left": 352,
+      "top": 129,
+      "right": 362,
+      "bottom": 137
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 364,
+      "top": 129,
+      "right": 376,
+      "bottom": 137
+     }
+    },
+    {
+     "text": "free",
+     "rect": {
+      "left": 380,
+      "top": 129,
+      "right": 395,
+      "bottom": 137
+     }
+    },
+    {
+     "text": "encyclopedia",
+     "rect": {
+      "left": 398,
+      "top": 129,
+      "right": 454,
+      "bottom": 139
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Reset password",
+   "rect": {
+    "left": 215,
+    "top": 160,
+    "right": 413,
+    "bottom": 189
+   },
+   "words": [
+    {
+     "text": "Reset",
+     "rect": {
+      "left": 215,
+      "top": 161,
+      "right": 285,
+      "bottom": 183
+     }
+    },
+    {
+     "text": "password",
+     "rect": {
+      "left": 292,
+      "top": 160,
+      "right": 413,
+      "bottom": 189
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "347 languages v",
+   "rect": {
+    "left": 1320,
+    "top": 168,
+    "right": 1433,
+    "bottom": 181
+   },
+   "words": [
+    {
+     "text": "347",
+     "rect": {
+      "left": 1320,
+      "top": 168,
+      "right": 1343,
+      "bottom": 179
+     }
+    },
+    {
+     "text": "languages",
+     "rect": {
+      "left": 1348,
+      "top": 168,
+      "right": 1416,
+      "bottom": 181
+     }
+    },
+    {
+     "text": "v",
+     "rect": {
+      "left": 1424,
+      "top": 171,
+      "right": 1433,
+      "bottom": 176
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Appearance",
+   "rect": {
+    "left": 1474,
+    "top": 206,
+    "right": 1554,
+    "bottom": 220
+   },
+   "words": [
+    {
+     "text": "Appearance",
+     "rect": {
+      "left": 1474,
+      "top": 206,
+      "right": 1554,
+      "bottom": 220
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "hide",
+   "rect": {
+    "left": 1575,
+    "top": 206,
+    "right": 1597,
+    "bottom": 216
+   },
+   "words": [
+    {
+     "text": "hide",
+     "rect": {
+      "left": 1575,
+      "top": 206,
+      "right": 1597,
+      "bottom": 216
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Text",
+   "rect": {
+    "left": 1474,
+    "top": 245,
+    "right": 1500,
+    "bottom": 256
+   },
+   "words": [
+    {
+     "text": "Text",
+     "rect": {
+      "left": 1474,
+      "top": 245,
+      "right": 1500,
+      "bottom": 256
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Fill in one of the fields to receive a temporary password via email.",
+   "rect": {
+    "left": 215,
+    "top": 256,
+    "right": 619,
+    "bottom": 270
+   },
+   "words": [
+    {
+     "text": "Fill",
+     "rect": {
+      "left": 215,
+      "top": 256,
+      "right": 232,
+      "bottom": 267
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 237,
+      "top": 256,
+      "right": 247,
+      "bottom": 267
+     }
+    },
+    {
+     "text": "one",
+     "rect": {
+      "left": 251,
+      "top": 258,
+      "right": 274,
+      "bottom": 267
+     }
+    },
+    {
+     "text": "of",
+     "rect": {
+      "left": 278,
+      "top": 256,
+      "right": 291,
+      "bottom": 267
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 294,
+      "top": 256,
+      "right": 313,
+      "bottom": 267
+     }
+    },
+    {
+     "text": "fields",
+     "rect": {
+      "left": 317,
+      "top": 256,
+      "right": 350,
+      "bottom": 267
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 353,
+      "top": 256,
+      "right": 365,
+      "bottom": 267
+     }
+    },
+    {
+     "text": "receive",
+     "rect": {
+      "left": 370,
+      "top": 256,
+      "right": 414,
+      "bottom": 267
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 419,
+      "top": 258,
+      "right": 426,
+      "bottom": 267
+     }
+    },
+    {
+     "text": "temporary",
+     "rect": {
+      "left": 430,
+      "top": 256,
+      "right": 493,
+      "bottom": 270
+     }
+    },
+    {
+     "text": "password",
+     "rect": {
+      "left": 497,
+      "top": 256,
+      "right": 556,
+      "bottom": 269
+     }
+    },
+    {
+     "text": "via",
+     "rect": {
+      "left": 561,
+      "top": 256,
+      "right": 578,
+      "bottom": 267
+     }
+    },
+    {
+     "text": "email.",
+     "rect": {
+      "left": 582,
+      "top": 256,
+      "right": 619,
+      "bottom": 267
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "' Small",
+   "rect": {
+    "left": 1491,
+    "top": 283,
+    "right": 1533,
+    "bottom": 293
+   },
+   "words": [
+    {
+     "text": "'",
+     "rect": {
+      "left": 1491,
+      "top": 285,
+      "right": 1492,
+      "bottom": 290
+     }
+    },
+    {
+     "text": "Small",
+     "rect": {
+      "left": 1499,
+      "top": 283,
+      "right": 1533,
+      "bottom": 293
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Usemame:",
+   "rect": {
+    "left": 215,
+    "top": 294,
+    "right": 286,
+    "bottom": 305
+   },
+   "words": [
+    {
+     "text": "Usemame:",
+     "rect": {
+      "left": 215,
+      "top": 294,
+      "right": 286,
+      "bottom": 305
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "' Standard",
+   "rect": {
+    "left": 1491,
+    "top": 315,
+    "right": 1554,
+    "bottom": 325
+   },
+   "words": [
+    {
+     "text": "'",
+     "rect": {
+      "left": 1491,
+      "top": 317,
+      "right": 1492,
+      "bottom": 322
+     }
+    },
+    {
+     "text": "Standard",
+     "rect": {
+      "left": 1499,
+      "top": 315,
+      "right": 1554,
+      "bottom": 325
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Large",
+   "rect": {
+    "left": 1499,
+    "top": 347,
+    "right": 1534,
+    "bottom": 360
+   },
+   "words": [
+    {
+     "text": "Large",
+     "rect": {
+      "left": 1499,
+      "top": 347,
+      "right": 1534,
+      "bottom": 360
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Email address:",
+   "rect": {
+    "left": 215,
+    "top": 368,
+    "right": 313,
+    "bottom": 379
+   },
+   "words": [
+    {
+     "text": "Email",
+     "rect": {
+      "left": 215,
+      "top": 368,
+      "right": 251,
+      "bottom": 379
+     }
+    },
+    {
+     "text": "address:",
+     "rect": {
+      "left": 256,
+      "top": 368,
+      "right": 313,
+      "bottom": 379
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "This page always uses small font",
+   "rect": {
+    "left": 1474,
+    "top": 383,
+    "right": 1680,
+    "bottom": 397
+   },
+   "words": [
+    {
+     "text": "This",
+     "rect": {
+      "left": 1474,
+      "top": 383,
+      "right": 1501,
+      "bottom": 394
+     }
+    },
+    {
+     "text": "page",
+     "rect": {
+      "left": 1505,
+      "top": 385,
+      "right": 1536,
+      "bottom": 397
+     }
+    },
+    {
+     "text": "always",
+     "rect": {
+      "left": 1540,
+      "top": 383,
+      "right": 1582,
+      "bottom": 397
+     }
+    },
+    {
+     "text": "uses",
+     "rect": {
+      "left": 1587,
+      "top": 385,
+      "right": 1616,
+      "bottom": 394
+     }
+    },
+    {
+     "text": "small",
+     "rect": {
+      "left": 1620,
+      "top": 383,
+      "right": 1652,
+      "bottom": 394
+     }
+    },
+    {
+     "text": "font",
+     "rect": {
+      "left": 1656,
+      "top": 383,
+      "right": 1680,
+      "bottom": 394
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "size.",
+   "rect": {
+    "left": 1475,
+    "top": 399,
+    "right": 1502,
+    "bottom": 410
+   },
+   "words": [
+    {
+     "text": "size.",
+     "rect": {
+      "left": 1475,
+      "top": 399,
+      "right": 1502,
+      "bottom": 410
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Width",
+   "rect": {
+    "left": 1474,
+    "top": 435,
+    "right": 1510,
+    "bottom": 445
+   },
+   "words": [
+    {
+     "text": "Width",
+     "rect": {
+      "left": 1474,
+      "top": 435,
+      "right": 1510,
+      "bottom": 445
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Reset password",
+   "rect": {
+    "left": 227,
+    "top": 447,
+    "right": 333,
+    "bottom": 460
+   },
+   "words": [
+    {
+     "text": "Reset",
+     "rect": {
+      "left": 227,
+      "top": 447,
+      "right": 265,
+      "bottom": 457
+     }
+    },
+    {
+     "text": "password",
+     "rect": {
+      "left": 269,
+      "top": 447,
+      "right": 333,
+      "bottom": 460
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "O Standard",
+   "rect": {
+    "left": 1474,
+    "top": 468,
+    "right": 1555,
+    "bottom": 486
+   },
+   "words": [
+    {
+     "text": "O",
+     "rect": {
+      "left": 1474,
+      "top": 468,
+      "right": 1492,
+      "bottom": 486
+     }
+    },
+    {
+     "text": "Standard",
+     "rect": {
+      "left": 1499,
+      "top": 473,
+      "right": 1555,
+      "bottom": 484
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "O",
+   "rect": {
+    "left": 1474,
+    "top": 500,
+    "right": 1492,
+    "bottom": 519
+   },
+   "words": [
+    {
+     "text": "O",
+     "rect": {
+      "left": 1474,
+      "top": 500,
+      "right": 1492,
+      "bottom": 519
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Wide",
+   "rect": {
+    "left": 1498,
+    "top": 505,
+    "right": 1530,
+    "bottom": 516
+   },
+   "words": [
+    {
+     "text": "Wide",
+     "rect": {
+      "left": 1498,
+      "top": 505,
+      "right": 1530,
+      "bottom": 516
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Color",
+   "rect": {
+    "left": 1475,
+    "top": 546,
+    "right": 1508,
+    "bottom": 557
+   },
+   "words": [
+    {
+     "text": "Color",
+     "rect": {
+      "left": 1475,
+      "top": 546,
+      "right": 1508,
+      "bottom": 557
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "O",
+   "rect": {
+    "left": 1474,
+    "top": 579,
+    "right": 1492,
+    "bottom": 598
+   },
+   "words": [
+    {
+     "text": "O",
+     "rect": {
+      "left": 1474,
+      "top": 579,
+      "right": 1492,
+      "bottom": 598
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Automatic",
+   "rect": {
+    "left": 1498,
+    "top": 584,
+    "right": 1561,
+    "bottom": 595
+   },
+   "words": [
+    {
+     "text": "Automatic",
+     "rect": {
+      "left": 1498,
+      "top": 584,
+      "right": 1561,
+      "bottom": 595
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "«وu",
+   "rect": {
+    "left": 1499,
+    "top": 616,
+    "right": 1529,
+    "bottom": 630
+   },
+   "words": [
+    {
+     "text": "«وu",
+     "rect": {
+      "left": 1499,
+      "top": 616,
+      "right": 1529,
+      "bottom": 630
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "وم",
+   "rect": {
+    "left": 1499,
+    "top": 647,
+    "right": 1528,
+    "bottom": 658
+   },
+   "words": [
+    {
+     "text": "وم",
+     "rect": {
+      "left": 1499,
+      "top": 647,
+      "right": 1528,
+      "bottom": 658
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Privacy policy About Wikipedia Disclaimers Contact Wikipedia Legal & safety contacts Code of Conduct Developers Statistics",
+   "rect": {
+    "left": 215,
+    "top": 843,
+    "right": 940,
+    "bottom": 855
+   },
+   "words": [
+    {
+     "text": "Privacy",
+     "rect": {
+      "left": 215,
+      "top": 843,
+      "right": 253,
+      "bottom": 854
+     }
+    },
+    {
+     "text": "policy",
+     "rect": {
+      "left": 258,
+      "top": 843,
+      "right": 288,
+      "bottom": 855
+     }
+    },
+    {
+     "text": "About",
+     "rect": {
+      "left": 300,
+      "top": 843,
+      "right": 331,
+      "bottom": 852
+     }
+    },
+    {
+     "text": "Wikipedia",
+     "rect": {
+      "left": 334,
+      "top": 843,
+      "right": 386,
+      "bottom": 854
+     }
+    },
+    {
+     "text": "Disclaimers",
+     "rect": {
+      "left": 399,
+      "top": 843,
+      "right": 460,
+      "bottom": 853
+     }
+    },
+    {
+     "text": "Contact",
+     "rect": {
+      "left": 473,
+      "top": 843,
+      "right": 514,
+      "bottom": 853
+     }
+    },
+    {
+     "text": "Wikipedia",
+     "rect": {
+      "left": 517,
+      "top": 843,
+      "right": 569,
+      "bottom": 854
+     }
+    },
+    {
+     "text": "Legal",
+     "rect": {
+      "left": 582,
+      "top": 843,
+      "right": 610,
+      "bottom": 855
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 614,
+      "top": 843,
+      "right": 621,
+      "bottom": 853
+     }
+    },
+    {
+     "text": "safety",
+     "rect": {
+      "left": 625,
+      "top": 843,
+      "right": 657,
+      "bottom": 854
+     }
+    },
+    {
+     "text": "contacts",
+     "rect": {
+      "left": 661,
+      "top": 843,
+      "right": 705,
+      "bottom": 853
+     }
+    },
+    {
+     "text": "Code",
+     "rect": {
+      "left": 718,
+      "top": 843,
+      "right": 746,
+      "bottom": 853
+     }
+    },
+    {
+     "text": "of",
+     "rect": {
+      "left": 750,
+      "top": 843,
+      "right": 760,
+      "bottom": 853
+     }
+    },
+    {
+     "text": "Conduct",
+     "rect": {
+      "left": 763,
+      "top": 843,
+      "right": 807,
+      "bottom": 853
+     }
+    },
+    {
+     "text": "Developers",
+     "rect": {
+      "left": 820,
+      "top": 843,
+      "right": 880,
+      "bottom": 854
+     }
+    },
+    {
+     "text": "Statistics",
+     "rect": {
+      "left": 892,
+      "top": 843,
+      "right": 940,
+      "bottom": 853
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Cookie statement Mobile view",
+   "rect": {
+    "left": 953,
+    "top": 843,
+    "right": 1120,
+    "bottom": 853
+   },
+   "words": [
+    {
+     "text": "Cookie",
+     "rect": {
+      "left": 953,
+      "top": 843,
+      "right": 989,
+      "bottom": 853
+     }
+    },
+    {
+     "text": "statement",
+     "rect": {
+      "left": 993,
+      "top": 843,
+      "right": 1045,
+      "bottom": 853
+     }
+    },
+    {
+     "text": "Mobile",
+     "rect": {
+      "left": 1058,
+      "top": 843,
+      "right": 1093,
+      "bottom": 852
+     }
+    },
+    {
+     "text": "view",
+     "rect": {
+      "left": 1096,
+      "top": 843,
+      "right": 1120,
+      "bottom": 852
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Powered by",
+   "rect": {
+    "left": 1642,
+    "top": 848,
+    "right": 1696,
+    "bottom": 858
+   },
+   "words": [
+    {
+     "text": "Powered",
+     "rect": {
+      "left": 1642,
+      "top": 848,
+      "right": 1682,
+      "bottom": 856
+     }
+    },
+    {
+     "text": "by",
+     "rect": {
+      "left": 1685,
+      "top": 848,
+      "right": 1696,
+      "bottom": 858
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "WIKIMEDIA",
+   "rect": {
+    "left": 1528,
+    "top": 854,
+    "right": 1585,
+    "bottom": 861
+   },
+   "words": [
+    {
+     "text": "WIKIMEDIA",
+     "rect": {
+      "left": 1528,
+      "top": 854,
+      "right": 1585,
+      "bottom": 861
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "MediaWiki",
+   "rect": {
+    "left": 1642,
+    "top": 859,
+    "right": 1697,
+    "bottom": 868
+   },
+   "words": [
+    {
+     "text": "MediaWiki",
+     "rect": {
+      "left": 1642,
+      "top": 859,
+      "right": 1697,
+      "bottom": 868
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "p'0'ec.t",
+   "rect": {
+    "left": 1542,
+    "top": 864,
+    "right": 1570,
+    "bottom": 871
+   },
+   "words": [
+    {
+     "text": "p'0'ec.t",
+     "rect": {
+      "left": 1542,
+      "top": 864,
+      "right": 1570,
+      "bottom": 871
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}

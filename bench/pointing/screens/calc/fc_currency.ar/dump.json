@@ -1,0 +1,2173 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "soffice.bin",
+  "title": "تنسيق الخلايا",
+  "class_name": "SALSUBFRAME",
+  "owner_title": "budget-ar.fods ‏ — LibreOffice Calc",
+  "rect": {
+   "left": 580,
+   "top": 234,
+   "right": 1340,
+   "bottom": 791
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  760,
+  557
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 0 mirrored 10",
+  "geometry_mirrored_fixed"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 6,
+  "accessibility": 122,
+  "ocr": 238,
+  "candidates": 0,
+  "total": 399
+ },
+ "counts": {
+  "accessibility_nodes": 86,
+  "ocr_lines": 32,
+  "candidates": 58,
+  "from_accessibility": 57,
+  "from_ocr": 1,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "ocr_text": "x",
+   "rect": {
+    "left": 1293,
+    "top": 235,
+    "right": 1340,
+    "bottom": 265
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Maximise",
+   "ocr_text": "o",
+   "rect": {
+    "left": 1247,
+    "top": 235,
+    "right": 1293,
+    "bottom": 265
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimise",
+   "rect": {
+    "left": 1200,
+    "top": 235,
+    "right": 1247,
+    "bottom": 265
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Numbers",
+   "ocr_text": "Nurntrrs O.",
+   "rect": {
+    "left": 1192,
+    "top": 277,
+    "right": 1327,
+    "bottom": 309
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "الصنف",
+   "containers": [
+    "الصنف"
+   ],
+   "rect": {
+    "left": 1146,
+    "top": 279,
+    "right": 1182,
+    "bottom": 295
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "التنسيق",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 999,
+    "top": 279,
+    "right": 1038,
+    "bottom": 295
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Locale",
+   "containers": [
+    "Locale"
+   ],
+   "rect": {
+    "left": 765,
+    "top": 279,
+    "right": 800,
+    "bottom": 295
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "الكل",
+   "containers": [
+    "الصنف",
+    "الصنف"
+   ],
+   "rect": {
+    "left": 1052,
+    "top": 295,
+    "right": 1182,
+    "bottom": 314
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "E GBP الإنجليزية (المملكة المتحدة)",
+   "nearby_text": [
+    "التنسيق"
+   ],
+   "containers": [
+    "التنسيق"
+   ],
+   "value": "‪GBP‬ £ ‫الإنجليزية (المملكة المتحدة)‬",
+   "rect": {
+    "left": 812,
+    "top": 301,
+    "right": 1038,
+    "bottom": 324
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Locale",
+   "containers": [
+    "Locale"
+   ],
+   "ocr_text": "المدلي - الإنحلنربة المملكه المحده)ح",
+   "value": "المبدئيّ - الإنجليزية (المملكة المتحدة)",
+   "rect": {
+    "left": 595,
+    "top": 301,
+    "right": 800,
+    "bottom": 324
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Font",
+   "ocr_text": "م ،د",
+   "rect": {
+    "left": 1192,
+    "top": 309,
+    "right": 1327,
+    "bottom": 341
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "معرف من قبل المستخدم",
+   "containers": [
+    "الصنف",
+    "الصنف"
+   ],
+   "rect": {
+    "left": 1052,
+    "top": 314,
+    "right": 1182,
+    "bottom": 333
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "عدد",
+   "containers": [
+    "الصنف",
+    "الصنف"
+   ],
+   "rect": {
+    "left": 1052,
+    "top": 333,
+    "right": 1182,
+    "bottom": 352
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "-£1,234",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 831,
+    "top": 330,
+    "right": 1038,
+    "bottom": 349
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Font Effects",
+   "rect": {
+    "left": 1192,
+    "top": 341,
+    "right": 1327,
+    "bottom": 373
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "نسبة مئوية",
+   "containers": [
+    "الصنف",
+    "الصنف"
+   ],
+   "rect": {
+    "left": 1052,
+    "top": 352,
+    "right": 1182,
+    "bottom": 371
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "-£1,234.00",
+   "containers": [
+    "التنسيق"
+   ],
+   "ocr_text": "El,23400-",
+   "rect": {
+    "left": 831,
+    "top": 349,
+    "right": 1038,
+    "bottom": 368
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Alignment",
+   "rect": {
+    "left": 1192,
+    "top": 373,
+    "right": 1327,
+    "bottom": 405
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "عملة",
+   "containers": [
+    "الصنف",
+    "الصنف"
+   ],
+   "rect": {
+    "left": 1052,
+    "top": 371,
+    "right": 1182,
+    "bottom": 390
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "-£1,234",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 831,
+    "top": 368,
+    "right": 1038,
+    "bottom": 387
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "التاريخ",
+   "containers": [
+    "الصنف",
+    "الصنف"
+   ],
+   "rect": {
+    "left": 1052,
+    "top": 390,
+    "right": 1182,
+    "bottom": 409
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "-£1,234.00",
+   "containers": [
+    "التنسيق"
+   ],
+   "ocr_text": "٤",
+   "rect": {
+    "left": 831,
+    "top": 387,
+    "right": 1038,
+    "bottom": 406
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Asian Typography",
+   "ocr_text": "Asim Typcyaphy A",
+   "rect": {
+    "left": 1192,
+    "top": 405,
+    "right": 1327,
+    "bottom": 437
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "وقت",
+   "containers": [
+    "الصنف",
+    "الصنف"
+   ],
+   "ocr_text": "وق",
+   "rect": {
+    "left": 1052,
+    "top": 409,
+    "right": 1182,
+    "bottom": 428
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "List",
+   "name": "الصنف",
+   "containers": [
+    "الصنف"
+   ],
+   "rect": {
+    "left": 1050,
+    "top": 295,
+    "right": 1182,
+    "bottom": 568
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "-£1,234.--",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 831,
+    "top": 406,
+    "right": 1038,
+    "bottom": 425
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "علمي",
+   "containers": [
+    "الصنف",
+    "الصنف"
+   ],
+   "rect": {
+    "left": 1052,
+    "top": 428,
+    "right": 1182,
+    "bottom": 447
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "-1,234.00 GBP",
+   "containers": [
+    "التنسيق"
+   ],
+   "ocr_text": "GBP 1,23400-",
+   "rect": {
+    "left": 831,
+    "top": 425,
+    "right": 1038,
+    "bottom": 444
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Border",
+   "rect": {
+    "left": 1192,
+    "top": 437,
+    "right": 1327,
+    "bottom": 469
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "كسر",
+   "containers": [
+    "الصنف",
+    "الصنف"
+   ],
+   "rect": {
+    "left": 1052,
+    "top": 447,
+    "right": 1182,
+    "bottom": 466
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 31,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "-1,234.00 GBP",
+   "containers": [
+    "التنسيق"
+   ],
+   "ocr_text": "G8P 1 -234.00",
+   "rect": {
+    "left": 831,
+    "top": 444,
+    "right": 1038,
+    "bottom": 463
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 32,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Background",
+   "rect": {
+    "left": 1192,
+    "top": 469,
+    "right": 1327,
+    "bottom": 501
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 33,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "قيمة منطقية",
+   "containers": [
+    "الصنف",
+    "الصنف"
+   ],
+   "rect": {
+    "left": 1052,
+    "top": 466,
+    "right": 1182,
+    "bottom": 485
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 34,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "-£1,234",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 831,
+    "top": 463,
+    "right": 1038,
+    "bottom": 482
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 35,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "النص",
+   "containers": [
+    "الصنف",
+    "الصنف"
+   ],
+   "rect": {
+    "left": 1052,
+    "top": 485,
+    "right": 1182,
+    "bottom": 504
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 36,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "-£1,234.00",
+   "containers": [
+    "التنسيق"
+   ],
+   "ocr_text": "El,23400-",
+   "rect": {
+    "left": 831,
+    "top": 482,
+    "right": 1038,
+    "bottom": 501
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 37,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Cell Protection",
+   "ocr_text": "ك مرحاسم",
+   "rect": {
+    "left": 1192,
+    "top": 501,
+    "right": 1327,
+    "bottom": 533
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 38,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "One Pound Sterling",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 831,
+    "top": 501,
+    "right": 1038,
+    "bottom": 520
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 39,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "One Pound Sterling and Twenty Pence",
+   "containers": [
+    "التنسيق"
+   ],
+   "ocr_text": "One %und Sterling and Twenty",
+   "rect": {
+    "left": 831,
+    "top": 520,
+    "right": 1038,
+    "bottom": 539
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 40,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "ONE POUND STERLING",
+   "containers": [
+    "التنسيق"
+   ],
+   "ocr_text": "nn CTED'",
+   "rect": {
+    "left": 831,
+    "top": 539,
+    "right": 1038,
+    "bottom": 558
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 41,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "{420000",
+   "rect": {
+    "left": 675,
+    "top": 539,
+    "right": 723,
+    "bottom": 550
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 42,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "ONE POUND STERLING AND TWENTY PENCE",
+   "containers": [
+    "التنسيق"
+   ],
+   "rect": {
+    "left": 831,
+    "top": 558,
+    "right": 1038,
+    "bottom": 577
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 43,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "خيارات",
+   "containers": [
+    "خيارات"
+   ],
+   "rect": {
+    "left": 1149,
+    "top": 574,
+    "right": 1182,
+    "bottom": 590
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 44,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "المنازل العشرية:",
+   "containers": [
+    "خيارات"
+   ],
+   "rect": {
+    "left": 1090,
+    "top": 599,
+    "right": 1170,
+    "bottom": 615
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 45,
+   "source": "uia",
+   "control_type": "Spinner",
+   "name": "المنازل العشرية:",
+   "containers": [
+    "خيارات"
+   ],
+   "rect": {
+    "left": 1016,
+    "top": 596,
+    "right": 1078,
+    "bottom": 618
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 46,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "الأرقام السلبية باللون الأحمر",
+   "containers": [
+    "خيارات"
+   ],
+   "ocr_text": "اسسه باللور الأحمر",
+   "rect": {
+    "left": 852,
+    "top": 596,
+    "right": 1004,
+    "bottom": 618
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 47,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "الأصفار البادئة:",
+   "containers": [
+    "خيارات"
+   ],
+   "rect": {
+    "left": 1090,
+    "top": 624,
+    "right": 1170,
+    "bottom": 646
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 48,
+   "source": "uia",
+   "control_type": "Spinner",
+   "name": "الأصفار البادئة:",
+   "containers": [
+    "خيارات"
+   ],
+   "ocr_text": "سلوم",
+   "value": "1",
+   "rect": {
+    "left": 1016,
+    "top": 624,
+    "right": 1078,
+    "bottom": 646
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 49,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "فاصل الألوف",
+   "containers": [
+    "خيارات"
+   ],
+   "rect": {
+    "left": 852,
+    "top": 624,
+    "right": 1004,
+    "bottom": 640
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 50,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "شفرة النسق",
+   "containers": [
+    "شفرة النسق"
+   ],
+   "rect": {
+    "left": 1122,
+    "top": 652,
+    "right": 1182,
+    "bottom": 668
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 51,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "شفرة النسق",
+   "containers": [
+    "شفرة النسق"
+   ],
+   "value": "[$£-809]#,##0.00;[RED]-[$£-809]#,##0.00",
+   "rect": {
+    "left": 733,
+    "top": 677,
+    "right": 1170,
+    "bottom": 699
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 52,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "أضِف",
+   "containers": [
+    "شفرة النسق"
+   ],
+   "rect": {
+    "left": 687,
+    "top": 674,
+    "right": 727,
+    "bottom": 702
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 53,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "تحرير التعليق",
+   "containers": [
+    "شفرة النسق"
+   ],
+   "rect": {
+    "left": 641,
+    "top": 674,
+    "right": 681,
+    "bottom": 702
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 54,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "أزِل",
+   "containers": [
+    "شفرة النسق"
+   ],
+   "rect": {
+    "left": 595,
+    "top": 674,
+    "right": 635,
+    "bottom": 702
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 55,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "مساعدة",
+   "rect": {
+    "left": 1241,
+    "top": 747,
+    "right": 1326,
+    "bottom": 777
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 56,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "صفّر",
+   "rect": {
+    "left": 776,
+    "top": 747,
+    "right": 861,
+    "bottom": 777
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 57,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "حسنا",
+   "rect": {
+    "left": 685,
+    "top": 747,
+    "right": 770,
+    "bottom": 777
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 58,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "ألغ",
+   "rect": {
+    "left": 594,
+    "top": 747,
+    "right": 679,
+    "bottom": 777
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "o",
+   "rect": {
+    "left": 1265,
+    "top": 244,
+    "right": 1276,
+    "bottom": 255
+   },
+   "words": [
+    {
+     "text": "o",
+     "rect": {
+      "left": 1265,
+      "top": 244,
+      "right": 1276,
+      "bottom": 255
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "x",
+   "rect": {
+    "left": 1311,
+    "top": 244,
+    "right": 1322,
+    "bottom": 255
+   },
+   "words": [
+    {
+     "text": "x",
+     "rect": {
+      "left": 1311,
+      "top": 244,
+      "right": 1322,
+      "bottom": 255
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "تنسيق الخلايا",
+   "rect": {
+    "left": 590,
+    "top": 245,
+    "right": 652,
+    "bottom": 258
+   },
+   "words": [
+    {
+     "text": "تنسيق",
+     "rect": {
+      "left": 621,
+      "top": 247,
+      "right": 652,
+      "bottom": 258
+     }
+    },
+    {
+     "text": "الخلايا",
+     "rect": {
+      "left": 590,
+      "top": 245,
+      "right": 617,
+      "bottom": 256
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Nurntrrs O.",
+   "rect": {
+    "left": 1244,
+    "top": 286,
+    "right": 1313,
+    "bottom": 304
+   },
+   "words": [
+    {
+     "text": "Nurntrrs",
+     "rect": {
+      "left": 1244,
+      "top": 290,
+      "right": 1291,
+      "bottom": 300
+     }
+    },
+    {
+     "text": "O.",
+     "rect": {
+      "left": 1300,
+      "top": 286,
+      "right": 1313,
+      "bottom": 304
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "المدلي - الإنحلنربة المملكه المحده)ح",
+   "rect": {
+    "left": 595,
+    "top": 301,
+    "right": 800,
+    "bottom": 325
+   },
+   "words": [
+    {
+     "text": "المدلي",
+     "rect": {
+      "left": 760,
+      "top": 301,
+      "right": 800,
+      "bottom": 325
+     }
+    },
+    {
+     "text": "-",
+     "rect": {
+      "left": 753,
+      "top": 301,
+      "right": 758,
+      "bottom": 325
+     }
+    },
+    {
+     "text": "الإنحلنربة",
+     "rect": {
+      "left": 703,
+      "top": 301,
+      "right": 750,
+      "bottom": 325
+     }
+    },
+    {
+     "text": "المملكه",
+     "rect": {
+      "left": 659,
+      "top": 301,
+      "right": 701,
+      "bottom": 325
+     }
+    },
+    {
+     "text": "المحده)ح",
+     "rect": {
+      "left": 595,
+      "top": 301,
+      "right": 657,
+      "bottom": 325
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "E GBP الإنجليزية (المملكة المتحدة)",
+   "rect": {
+    "left": 863,
+    "top": 308,
+    "right": 1036,
+    "bottom": 321
+   },
+   "words": [
+    {
+     "text": "E",
+     "rect": {
+      "left": 1002,
+      "top": 308,
+      "right": 1009,
+      "bottom": 318
+     }
+    },
+    {
+     "text": "GBP",
+     "rect": {
+      "left": 1014,
+      "top": 308,
+      "right": 1036,
+      "bottom": 318
+     }
+    },
+    {
+     "text": "الإنجليزية",
+     "rect": {
+      "left": 951,
+      "top": 308,
+      "right": 996,
+      "bottom": 321
+     }
+    },
+    {
+     "text": "(المملكة",
+     "rect": {
+      "left": 907,
+      "top": 308,
+      "right": 948,
+      "bottom": 319
+     }
+    },
+    {
+     "text": "المتحدة)",
+     "rect": {
+      "left": 863,
+      "top": 308,
+      "right": 904,
+      "bottom": 320
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "م ،د",
+   "rect": {
+    "left": 1267,
+    "top": 316,
+    "right": 1322,
+    "bottom": 337
+   },
+   "words": [
+    {
+     "text": "م",
+     "rect": {
+      "left": 1302,
+      "top": 316,
+      "right": 1322,
+      "bottom": 337
+     }
+    },
+    {
+     "text": "،د",
+     "rect": {
+      "left": 1267,
+      "top": 321,
+      "right": 1292,
+      "bottom": 331
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "معرف من قبل المستخدم",
+   "rect": {
+    "left": 1059,
+    "top": 320,
+    "right": 1179,
+    "bottom": 333
+   },
+   "words": [
+    {
+     "text": "معرف",
+     "rect": {
+      "left": 1149,
+      "top": 321,
+      "right": 1179,
+      "bottom": 333
+     }
+    },
+    {
+     "text": "من",
+     "rect": {
+      "left": 1131,
+      "top": 324,
+      "right": 1146,
+      "bottom": 333
+     }
+    },
+    {
+     "text": "قبل",
+     "rect": {
+      "left": 1110,
+      "top": 320,
+      "right": 1128,
+      "bottom": 332
+     }
+    },
+    {
+     "text": "المستخدم",
+     "rect": {
+      "left": 1059,
+      "top": 320,
+      "right": 1107,
+      "bottom": 333
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "El,234-",
+   "rect": {
+    "left": 997,
+    "top": 336,
+    "right": 1035,
+    "bottom": 348
+   },
+   "words": [
+    {
+     "text": "El,234-",
+     "rect": {
+      "left": 997,
+      "top": 336,
+      "right": 1035,
+      "bottom": 348
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Font Effects A",
+   "rect": {
+    "left": 1229,
+    "top": 349,
+    "right": 1318,
+    "bottom": 364
+   },
+   "words": [
+    {
+     "text": "Font",
+     "rect": {
+      "left": 1229,
+      "top": 354,
+      "right": 1254,
+      "bottom": 364
+     }
+    },
+    {
+     "text": "Effects",
+     "rect": {
+      "left": 1257,
+      "top": 354,
+      "right": 1292,
+      "bottom": 364
+     }
+    },
+    {
+     "text": "A",
+     "rect": {
+      "left": 1305,
+      "top": 349,
+      "right": 1318,
+      "bottom": 364
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "El,23400-",
+   "rect": {
+    "left": 982,
+    "top": 355,
+    "right": 1035,
+    "bottom": 367
+   },
+   "words": [
+    {
+     "text": "El,23400-",
+     "rect": {
+      "left": 982,
+      "top": 355,
+      "right": 1035,
+      "bottom": 367
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "نسبة منوية",
+   "rect": {
+    "left": 1124,
+    "top": 358,
+    "right": 1179,
+    "bottom": 370
+   },
+   "words": [
+    {
+     "text": "نسبة",
+     "rect": {
+      "left": 1155,
+      "top": 359,
+      "right": 1179,
+      "bottom": 369
+     }
+    },
+    {
+     "text": "منوية",
+     "rect": {
+      "left": 1124,
+      "top": 358,
+      "right": 1152,
+      "bottom": 370
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "٤",
+   "rect": {
+    "left": 982,
+    "top": 393,
+    "right": 989,
+    "bottom": 403
+   },
+   "words": [
+    {
+     "text": "٤",
+     "rect": {
+      "left": 982,
+      "top": 393,
+      "right": 989,
+      "bottom": 403
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "Asim Typcyaphy A",
+   "rect": {
+    "left": 1196,
+    "top": 415,
+    "right": 1317,
+    "bottom": 431
+   },
+   "words": [
+    {
+     "text": "Asim",
+     "rect": {
+      "left": 1196,
+      "top": 418,
+      "right": 1225,
+      "bottom": 427
+     }
+    },
+    {
+     "text": "Typcyaphy",
+     "rect": {
+      "left": 1228,
+      "top": 418,
+      "right": 1292,
+      "bottom": 431
+     }
+    },
+    {
+     "text": "A",
+     "rect": {
+      "left": 1305,
+      "top": 415,
+      "right": 1317,
+      "bottom": 430
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "وق",
+   "rect": {
+    "left": 1156,
+    "top": 416,
+    "right": 1179,
+    "bottom": 428
+   },
+   "words": [
+    {
+     "text": "وق",
+     "rect": {
+      "left": 1156,
+      "top": 416,
+      "right": 1179,
+      "bottom": 428
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "GBP 1,23400-",
+   "rect": {
+    "left": 963,
+    "top": 431,
+    "right": 1035,
+    "bottom": 443
+   },
+   "words": [
+    {
+     "text": "GBP",
+     "rect": {
+      "left": 963,
+      "top": 431,
+      "right": 985,
+      "bottom": 441
+     }
+    },
+    {
+     "text": "1,23400-",
+     "rect": {
+      "left": 989,
+      "top": 431,
+      "right": 1035,
+      "bottom": 443
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "G8P 1 -234.00",
+   "rect": {
+    "left": 964,
+    "top": 450,
+    "right": 1034,
+    "bottom": 459
+   },
+   "words": [
+    {
+     "text": "G8P",
+     "rect": {
+      "left": 964,
+      "top": 450,
+      "right": 984,
+      "bottom": 459
+     }
+    },
+    {
+     "text": "1",
+     "rect": {
+      "left": 990,
+      "top": 450,
+      "right": 993,
+      "bottom": 459
+     }
+    },
+    {
+     "text": "-234.00",
+     "rect": {
+      "left": 998,
+      "top": 450,
+      "right": 1034,
+      "bottom": 459
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "El.234-",
+   "rect": {
+    "left": 997,
+    "top": 469,
+    "right": 1035,
+    "bottom": 480
+   },
+   "words": [
+    {
+     "text": "El.234-",
+     "rect": {
+      "left": 997,
+      "top": 469,
+      "right": 1035,
+      "bottom": 480
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "قيمة منطقية",
+   "rect": {
+    "left": 1116,
+    "top": 472,
+    "right": 1179,
+    "bottom": 483
+   },
+   "words": [
+    {
+     "text": "قيمة",
+     "rect": {
+      "left": 1156,
+      "top": 473,
+      "right": 1179,
+      "bottom": 483
+     }
+    },
+    {
+     "text": "منطقية",
+     "rect": {
+      "left": 1116,
+      "top": 472,
+      "right": 1153,
+      "bottom": 483
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Background",
+   "rect": {
+    "left": 1227,
+    "top": 482,
+    "right": 1291,
+    "bottom": 495
+   },
+   "words": [
+    {
+     "text": "Background",
+     "rect": {
+      "left": 1227,
+      "top": 482,
+      "right": 1291,
+      "bottom": 495
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "El,23400-",
+   "rect": {
+    "left": 982,
+    "top": 488,
+    "right": 1035,
+    "bottom": 500
+   },
+   "words": [
+    {
+     "text": "El,23400-",
+     "rect": {
+      "left": 982,
+      "top": 488,
+      "right": 1035,
+      "bottom": 500
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "One %und Sterling",
+   "rect": {
+    "left": 933,
+    "top": 507,
+    "right": 1035,
+    "bottom": 520
+   },
+   "words": [
+    {
+     "text": "One",
+     "rect": {
+      "left": 933,
+      "top": 507,
+      "right": 956,
+      "bottom": 517
+     }
+    },
+    {
+     "text": "%und",
+     "rect": {
+      "left": 959,
+      "top": 507,
+      "right": 992,
+      "bottom": 517
+     }
+    },
+    {
+     "text": "Sterling",
+     "rect": {
+      "left": 995,
+      "top": 507,
+      "right": 1035,
+      "bottom": 520
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "ك مرحاسم",
+   "rect": {
+    "left": 1236,
+    "top": 508,
+    "right": 1319,
+    "bottom": 528
+   },
+   "words": [
+    {
+     "text": "ك",
+     "rect": {
+      "left": 1304,
+      "top": 508,
+      "right": 1319,
+      "bottom": 528
+     }
+    },
+    {
+     "text": "مرحاسم",
+     "rect": {
+      "left": 1236,
+      "top": 514,
+      "right": 1291,
+      "bottom": 525
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "One %und Sterling and Twenty",
+   "rect": {
+    "left": 835,
+    "top": 526,
+    "right": 1001,
+    "bottom": 539
+   },
+   "words": [
+    {
+     "text": "One",
+     "rect": {
+      "left": 835,
+      "top": 526,
+      "right": 858,
+      "bottom": 536
+     }
+    },
+    {
+     "text": "%und",
+     "rect": {
+      "left": 861,
+      "top": 526,
+      "right": 894,
+      "bottom": 536
+     }
+    },
+    {
+     "text": "Sterling",
+     "rect": {
+      "left": 897,
+      "top": 526,
+      "right": 937,
+      "bottom": 539
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 940,
+      "top": 526,
+      "right": 960,
+      "bottom": 536
+     }
+    },
+    {
+     "text": "Twenty",
+     "rect": {
+      "left": 963,
+      "top": 526,
+      "right": 1001,
+      "bottom": 538
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "{420000",
+   "rect": {
+    "left": 675,
+    "top": 539,
+    "right": 723,
+    "bottom": 550
+   },
+   "words": [
+    {
+     "text": "{420000",
+     "rect": {
+      "left": 675,
+      "top": 539,
+      "right": 723,
+      "bottom": 550
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "nn CTED'",
+   "rect": {
+    "left": 940,
+    "top": 545,
+    "right": 1012,
+    "bottom": 551
+   },
+   "words": [
+    {
+     "text": "nn",
+     "rect": {
+      "left": 940,
+      "top": 545,
+      "right": 959,
+      "bottom": 551
+     }
+    },
+    {
+     "text": "CTED'",
+     "rect": {
+      "left": 984,
+      "top": 545,
+      "right": 1012,
+      "bottom": 551
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "حيارات",
+   "rect": {
+    "left": 1150,
+    "top": 578,
+    "right": 1183,
+    "bottom": 590
+   },
+   "words": [
+    {
+     "text": "حيارات",
+     "rect": {
+      "left": 1150,
+      "top": 578,
+      "right": 1183,
+      "bottom": 590
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "اسسه باللور الأحمر",
+   "rect": {
+    "left": 854,
+    "top": 600,
+    "right": 954,
+    "bottom": 616
+   },
+   "words": [
+    {
+     "text": "اسسه",
+     "rect": {
+      "left": 919,
+      "top": 600,
+      "right": 954,
+      "bottom": 616
+     }
+    },
+    {
+     "text": "باللور",
+     "rect": {
+      "left": 888,
+      "top": 603,
+      "right": 917,
+      "bottom": 615
+     }
+    },
+    {
+     "text": "الأحمر",
+     "rect": {
+      "left": 854,
+      "top": 600,
+      "right": 883,
+      "bottom": 616
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "المنازل العشرية:",
+   "rect": {
+    "left": 1090,
+    "top": 603,
+    "right": 1169,
+    "bottom": 616
+   },
+   "words": [
+    {
+     "text": "المنازل",
+     "rect": {
+      "left": 1135,
+      "top": 603,
+      "right": 1169,
+      "bottom": 616
+     }
+    },
+    {
+     "text": "العشرية:",
+     "rect": {
+      "left": 1090,
+      "top": 603,
+      "right": 1132,
+      "bottom": 616
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "سلوم",
+   "rect": {
+    "left": 923,
+    "top": 624,
+    "right": 1079,
+    "bottom": 646
+   },
+   "words": [
+    {
+     "text": "سلوم",
+     "rect": {
+      "left": 923,
+      "top": 624,
+      "right": 1079,
+      "bottom": 646
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الأصفار البادئة:",
+   "rect": {
+    "left": 1090,
+    "top": 628,
+    "right": 1162,
+    "bottom": 644
+   },
+   "words": [
+    {
+     "text": "الأصفار",
+     "rect": {
+      "left": 1125,
+      "top": 628,
+      "right": 1162,
+      "bottom": 644
+     }
+    },
+    {
+     "text": "البادئة:",
+     "rect": {
+      "left": 1090,
+      "top": 631,
+      "right": 1123,
+      "bottom": 642
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "شفرة النسق",
+   "rect": {
+    "left": 1123,
+    "top": 656,
+    "right": 1182,
+    "bottom": 668
+   },
+   "words": [
+    {
+     "text": "شفرة",
+     "rect": {
+      "left": 1156,
+      "top": 656,
+      "right": 1182,
+      "bottom": 668
+     }
+    },
+    {
+     "text": "النسق",
+     "rect": {
+      "left": 1123,
+      "top": 656,
+      "right": 1153,
+      "bottom": 668
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  }
+ ]
+}

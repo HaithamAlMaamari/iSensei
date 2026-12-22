@@ -1,0 +1,2435 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "chrome.exe",
+  "title": "‫إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome‬",
+  "class_name": "Chrome_WidgetWin_1",
+  "owner_title": "",
+  "rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  1920,
+  1032
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 36 mirrored 0"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 12,
+  "accessibility": 406,
+  "ocr": 522,
+  "candidates": 0,
+  "total": 1021
+ },
+ "counts": {
+  "accessibility_nodes": 122,
+  "ocr_lines": 28,
+  "candidates": 60,
+  "from_accessibility": 60,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "علامة تبويب البحث",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1886,
+    "top": 6,
+    "right": 1914,
+    "bottom": 34
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "TabItem",
+   "name": "إعادة ضبط كلمة السر - ويكيبيديا",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "view_20",
+   "rect": {
+    "left": 1636,
+    "top": 0,
+    "right": 1892,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إغلاق",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1650,
+    "top": 7,
+    "right": 1676,
+    "bottom": 33
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "علامة تبويب جديدة",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1614,
+    "top": 0,
+    "right": 1642,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "تصغير",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "view_1",
+   "rect": {
+    "left": 91,
+    "top": 0,
+    "right": 137,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "استعادة",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "view_3",
+   "rect": {
+    "left": 45,
+    "top": 0,
+    "right": 91,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إغلاق",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "X",
+   "automation_id": "view_4",
+   "rect": {
+    "left": 0,
+    "top": 0,
+    "right": 45,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "رجوع",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "ي",
+   "automation_id": "view_1001",
+   "rect": {
+    "left": 1880,
+    "top": 46,
+    "right": 1920,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إلى الأمام",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "view_1002",
+   "rect": {
+    "left": 1844,
+    "top": 46,
+    "right": 1878,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إعادة التحميل",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "view_1003",
+   "rect": {
+    "left": 1808,
+    "top": 46,
+    "right": 1842,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "عرض معلومات الموقع",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "view_1011",
+   "rect": {
+    "left": 1770,
+    "top": 51,
+    "right": 1794,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "شريط العناوين والبحث",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "auth.wikimedia.org/arwiki/wiki/,u.dl G.IS_h",
+   "value": "auth.wikimedia.org/arwiki/wiki/خاص:إعادة_ضبط_كلمة_السر?usef…",
+   "automation_id": "view_1012",
+   "rect": {
+    "left": 129,
+    "top": 51,
+    "right": 1762,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "وضع إشارة مرجعية لعلامة التبويب هذه",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 97,
+    "top": 51,
+    "right": 121,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "أنت",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "view_1018",
+   "rect": {
+    "left": 42,
+    "top": 46,
+    "right": 76,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Chrome",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "view_1007",
+   "rect": {
+    "left": 0,
+    "top": 46,
+    "right": 40,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "القائمة الرئيسة",
+   "nearby_text": [
+    "الموقع"
+   ],
+   "containers": [
+    "الموقع",
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "vector-main-menu-dropdown-checkbox",
+   "rect": {
+    "left": 1680,
+    "top": 112,
+    "right": 1712,
+    "bottom": 144
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "ويكيبيديا",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "الموسوعة الحرة",
+   "rect": {
+    "left": 1494,
+    "top": 95,
+    "right": 1666,
+    "bottom": 161
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "تبرع",
+   "containers": [
+    "أدوات شخصية",
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "يبرع",
+   "rect": {
+    "left": 329,
+    "top": 120,
+    "right": 360,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "إنشاء حساب",
+   "containers": [
+    "أدوات شخصية",
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "الشاء حسرا",
+   "rect": {
+    "left": 259,
+    "top": 120,
+    "right": 322,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "دخول",
+   "containers": [
+    "أدوات شخصية",
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 218,
+    "top": 120,
+    "right": 252,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "347 لغة",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "347 A* لعة .",
+   "automation_id": "p-lang-btn-checkbox",
+   "rect": {
+    "left": 474,
+    "top": 172,
+    "right": 584,
+    "bottom": 205
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "أدوات",
+   "nearby_text": [
+    "أدوات الصفحة"
+   ],
+   "containers": [
+    "أدوات الصفحة",
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "vector-page-tools-dropdown-checkbox",
+   "rect": {
+    "left": 478,
+    "top": 208,
+    "right": 510,
+    "bottom": 241
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إخفاء المظهر",
+   "containers": [
+    "المظهر",
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 367,
+    "top": 215,
+    "right": 403,
+    "bottom": 238
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "صغير",
+   "containers": [
+    "المظهر",
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-vector-feature-custom-font-size-value-0",
+   "rect": {
+    "left": 426,
+    "top": 293,
+    "right": 446,
+    "bottom": 314
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "اسم المستخدم:",
+   "containers": [
+    "إعادة ضبط كلمة السر",
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "mw-input-wpUsername",
+   "rect": {
+    "left": 1066,
+    "top": 329,
+    "right": 1706,
+    "bottom": 362
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "قياسي",
+   "containers": [
+    "المظهر",
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-vector-feature-custom-font-size-value-1",
+   "rect": {
+    "left": 426,
+    "top": 325,
+    "right": 446,
+    "bottom": 346
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "صغيرقياسيكبيرتستخدم هذه الصفحة دائمًا حجم خط صغير.",
+   "nearby_text": [
+    "صغير",
+    "قياسي",
+    "كبير",
+    "تستخدم هذه الصفحة دائمًا حجم خط صغير."
+   ],
+   "containers": [
+    "المظهر",
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "صعير | ستخدم هذه الصفحة دالقا ححم خط صغير.",
+   "rect": {
+    "left": 230,
+    "top": 286,
+    "right": 446,
+    "bottom": 412
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "كبير",
+   "containers": [
+    "المظهر",
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-vector-feature-custom-font-size-value-2",
+   "rect": {
+    "left": 426,
+    "top": 357,
+    "right": 446,
+    "bottom": 378
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "عنوان البريد الإلكتروني:",
+   "containers": [
+    "إعادة ضبط كلمة السر",
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "mw-input-wpEmail",
+   "rect": {
+    "left": 1066,
+    "top": 403,
+    "right": 1706,
+    "bottom": 436
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "أعد تعيين كلمة السر",
+   "containers": [
+    "إعادة ضبط كلمة السر",
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1590,
+    "top": 451,
+    "right": 1706,
+    "bottom": 484
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 31,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "قياسي",
+   "containers": [
+    "المظهر",
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-vector-feature-limited-width-value-1",
+   "rect": {
+    "left": 426,
+    "top": 467,
+    "right": 446,
+    "bottom": 488
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 32,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "قياسيعريض",
+   "nearby_text": [
+    "قياسي",
+    "عريض"
+   ],
+   "containers": [
+    "المظهر",
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "ين | O ربص",
+   "rect": {
+    "left": 230,
+    "top": 460,
+    "right": 446,
+    "bottom": 531
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 33,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "عريض",
+   "containers": [
+    "المظهر",
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-vector-feature-limited-width-value-0",
+   "rect": {
+    "left": 426,
+    "top": 499,
+    "right": 446,
+    "bottom": 520
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 34,
+   "source": "uia",
+   "control_type": "Document",
+   "name": "إعادة ضبط كلمة السر - ويكيبيديا",
+   "nearby_text": [
+    "أدوات شخصية",
+    "المظهر",
+    "إعادة ضبط كلمة السر",
+    "النص",
+    "العرض",
+    "اللون",
+    "(تجريبية)",
+    "املأ أحد الحقلين لتستعيد كلمة السر.",
+    "اسم المستخدم:",
+    "عنوان البريد الإلكتروني:"
+   ],
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "المطمر | ام أحد الحقلين لصتعيد كلمة السر. | اسم المستخدم: | عنوان اليريد الإلكتروني: | العر ض | اللون (تجريبية) | سيئة الخصوصية حول ويكيبيديا إخلاء مؤولية جهك…",
+   "automation_id": "RootWebArea",
+   "rect": {
+    "left": 0,
+    "top": 87,
+    "right": 1920,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 35,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "تلقائي",
+   "containers": [
+    "المظهر",
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-skin-theme-value-os",
+   "rect": {
+    "left": 426,
+    "top": 578,
+    "right": 446,
+    "bottom": 599
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 36,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "فاتح",
+   "containers": [
+    "المظهر",
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-skin-theme-value-day",
+   "rect": {
+    "left": 426,
+    "top": 610,
+    "right": 446,
+    "bottom": 631
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 37,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "تلقائيفاتحداكن",
+   "nearby_text": [
+    "تلقائي",
+    "فاتح",
+    "داكن"
+   ],
+   "containers": [
+    "المظهر",
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "في",
+   "rect": {
+    "left": 230,
+    "top": 571,
+    "right": 446,
+    "bottom": 674
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 38,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "داكن",
+   "containers": [
+    "المظهر",
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-skin-theme-value-night",
+   "rect": {
+    "left": 426,
+    "top": 642,
+    "right": 446,
+    "bottom": 663
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 39,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "سياسة الخصوصية",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "footer-places-privacy",
+   "rect": {
+    "left": 1635,
+    "top": 830,
+    "right": 1706,
+    "bottom": 867
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 40,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "سياسة الخصوصية",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1635,
+    "top": 841,
+    "right": 1706,
+    "bottom": 856
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 41,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "حول ويكيبيديا",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "footer-places-about",
+   "rect": {
+    "left": 1571,
+    "top": 830,
+    "right": 1624,
+    "bottom": 867
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 42,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "حول ويكيبيديا",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1571,
+    "top": 841,
+    "right": 1624,
+    "bottom": 856
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 43,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "إخلاء مسؤولية",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "footer-places-disclaimers",
+   "rect": {
+    "left": 1503,
+    "top": 830,
+    "right": 1560,
+    "bottom": 867
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 44,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "إخلاء مسؤولية",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1503,
+    "top": 841,
+    "right": 1560,
+    "bottom": 856
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 45,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "جهات الاتصال المخصصة للأغراض القانونية وللسلامة",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "footer-places-legal-safety-contacts",
+   "rect": {
+    "left": 1280,
+    "top": 830,
+    "right": 1492,
+    "bottom": 867
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 46,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "جهات الاتصال المخصصة للأغراض القانونية وللسلامة",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1280,
+    "top": 841,
+    "right": 1492,
+    "bottom": 856
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 47,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "القواعد السلوكية",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "footer-places-wm-codeofconduct",
+   "rect": {
+    "left": 1208,
+    "top": 830,
+    "right": 1269,
+    "bottom": 867
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 48,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "القواعد السلوكية",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1208,
+    "top": 841,
+    "right": 1269,
+    "bottom": 856
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 49,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "المطورون",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "footer-places-developers",
+   "rect": {
+    "left": 1156,
+    "top": 830,
+    "right": 1197,
+    "bottom": 867
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 50,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "المطورون",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1156,
+    "top": 841,
+    "right": 1197,
+    "bottom": 856
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 51,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "إحصائيات",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "footer-places-statslink",
+   "rect": {
+    "left": 1105,
+    "top": 830,
+    "right": 1145,
+    "bottom": 867
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 52,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "إحصائيات",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1105,
+    "top": 841,
+    "right": 1145,
+    "bottom": 856
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 53,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "بيان تعريف الارتباطات",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "footer-places-cookiestatement",
+   "rect": {
+    "left": 1004,
+    "top": 830,
+    "right": 1094,
+    "bottom": 867
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 54,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "بيان تعريف الارتباطات",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1004,
+    "top": 841,
+    "right": 1094,
+    "bottom": 856
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 55,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "نسخة للأجهزة المحمولة",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "footer-places-mobileview",
+   "rect": {
+    "left": 902,
+    "top": 830,
+    "right": 993,
+    "bottom": 867
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 56,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "نسخة للأجهزة المحمولة",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 902,
+    "top": 841,
+    "right": 993,
+    "bottom": 856
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 57,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Wikimedia Foundation",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "footer-copyrightico",
+   "rect": {
+    "left": 326,
+    "top": 830,
+    "right": 428,
+    "bottom": 887
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 58,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Wikimedia Foundation",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "'P A.\"eC.t",
+   "rect": {
+    "left": 326,
+    "top": 836,
+    "right": 428,
+    "bottom": 881
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 59,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Powered by MediaWiki",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "footer-poweredbyico",
+   "rect": {
+    "left": 214,
+    "top": 830,
+    "right": 320,
+    "bottom": 887
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 60,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Powered by MediaWiki",
+   "containers": [
+    "إعادة ضبط كلمة السر - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 214,
+    "top": 836,
+    "right": 320,
+    "bottom": 881
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "X",
+   "rect": {
+    "left": 17,
+    "top": 15,
+    "right": 28,
+    "bottom": 26
+   },
+   "words": [
+    {
+     "text": "X",
+     "rect": {
+      "left": 17,
+      "top": 15,
+      "right": 28,
+      "bottom": 26
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "إعادة ضبط كلمة السر - ويكيبيديا",
+   "rect": {
+    "left": 1623,
+    "top": 15,
+    "right": 1848,
+    "bottom": 29
+   },
+   "words": [
+    {
+     "text": "إعادة",
+     "rect": {
+      "left": 1823,
+      "top": 16,
+      "right": 1848,
+      "bottom": 29
+     }
+    },
+    {
+     "text": "ضبط",
+     "rect": {
+      "left": 1793,
+      "top": 16,
+      "right": 1819,
+      "bottom": 27
+     }
+    },
+    {
+     "text": "كلمة",
+     "rect": {
+      "left": 1767,
+      "top": 16,
+      "right": 1789,
+      "bottom": 26
+     }
+    },
+    {
+     "text": "السر",
+     "rect": {
+      "left": 1742,
+      "top": 16,
+      "right": 1763,
+      "bottom": 29
+     }
+    },
+    {
+     "text": "-",
+     "rect": {
+      "left": 1735,
+      "top": 21,
+      "right": 1739,
+      "bottom": 23
+     }
+    },
+    {
+     "text": "ويكيبيديا",
+     "rect": {
+      "left": 1623,
+      "top": 15,
+      "right": 1731,
+      "bottom": 29
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "ي",
+   "rect": {
+    "left": 1860,
+    "top": 54,
+    "right": 1906,
+    "bottom": 70
+   },
+   "words": [
+    {
+     "text": "ي",
+     "rect": {
+      "left": 1860,
+      "top": 54,
+      "right": 1906,
+      "bottom": 70
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "auth.wikimedia.org/arwiki/wiki/,u.dl G.IS_h",
+   "rect": {
+    "left": 1277,
+    "top": 57,
+    "right": 1544,
+    "bottom": 73
+   },
+   "words": [
+    {
+     "text": "auth.wikimedia.org/arwiki/wiki/,u.dl",
+     "rect": {
+      "left": 1277,
+      "top": 58,
+      "right": 1494,
+      "bottom": 73
+     }
+    },
+    {
+     "text": "G.IS_h",
+     "rect": {
+      "left": 1501,
+      "top": 57,
+      "right": 1544,
+      "bottom": 71
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "ويكبيديا",
+   "rect": {
+    "left": 1494,
+    "top": 95,
+    "right": 1607,
+    "bottom": 134
+   },
+   "words": [
+    {
+     "text": "ويكبيديا",
+     "rect": {
+      "left": 1494,
+      "top": 95,
+      "right": 1607,
+      "bottom": 134
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "دخول",
+   "rect": {
+    "left": 222,
+    "top": 122,
+    "right": 248,
+    "bottom": 135
+   },
+   "words": [
+    {
+     "text": "دخول",
+     "rect": {
+      "left": 222,
+      "top": 122,
+      "right": 248,
+      "bottom": 135
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الشاء حسرا",
+   "rect": {
+    "left": 264,
+    "top": 123,
+    "right": 318,
+    "bottom": 132
+   },
+   "words": [
+    {
+     "text": "الشاء",
+     "rect": {
+      "left": 296,
+      "top": 123,
+      "right": 318,
+      "bottom": 132
+     }
+    },
+    {
+     "text": "حسرا",
+     "rect": {
+      "left": 264,
+      "top": 123,
+      "right": 292,
+      "bottom": 132
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "يبرع",
+   "rect": {
+    "left": 334,
+    "top": 125,
+    "right": 356,
+    "bottom": 136
+   },
+   "words": [
+    {
+     "text": "يبرع",
+     "rect": {
+      "left": 334,
+      "top": 125,
+      "right": 356,
+      "bottom": 136
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الموسوعة الحرة",
+   "rect": {
+    "left": 1499,
+    "top": 139,
+    "right": 1603,
+    "bottom": 161
+   },
+   "words": [
+    {
+     "text": "الموسوعة",
+     "rect": {
+      "left": 1544,
+      "top": 140,
+      "right": 1603,
+      "bottom": 161
+     }
+    },
+    {
+     "text": "الحرة",
+     "rect": {
+      "left": 1499,
+      "top": 139,
+      "right": 1540,
+      "bottom": 160
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "إعادة ضبط كلمة السر",
+   "rect": {
+    "left": 1512,
+    "top": 175,
+    "right": 1706,
+    "bottom": 202
+   },
+   "words": [
+    {
+     "text": "إعادة",
+     "rect": {
+      "left": 1660,
+      "top": 178,
+      "right": 1706,
+      "bottom": 201
+     }
+    },
+    {
+     "text": "ضبط",
+     "rect": {
+      "left": 1604,
+      "top": 175,
+      "right": 1655,
+      "bottom": 199
+     }
+    },
+    {
+     "text": "كلمة",
+     "rect": {
+      "left": 1558,
+      "top": 175,
+      "right": 1599,
+      "bottom": 195
+     }
+    },
+    {
+     "text": "السر",
+     "rect": {
+      "left": 1512,
+      "top": 175,
+      "right": 1551,
+      "bottom": 202
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "347 A* لعة .",
+   "rect": {
+    "left": 488,
+    "top": 180,
+    "right": 571,
+    "bottom": 199
+   },
+   "words": [
+    {
+     "text": "347",
+     "rect": {
+      "left": 523,
+      "top": 184,
+      "right": 545,
+      "bottom": 195
+     }
+    },
+    {
+     "text": "A*",
+     "rect": {
+      "left": 551,
+      "top": 180,
+      "right": 571,
+      "bottom": 199
+     }
+    },
+    {
+     "text": "لعة",
+     "rect": {
+      "left": 505,
+      "top": 182,
+      "right": 519,
+      "bottom": 195
+     }
+    },
+    {
+     "text": ".",
+     "rect": {
+      "left": 488,
+      "top": 187,
+      "right": 496,
+      "bottom": 192
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "المطمر",
+   "rect": {
+    "left": 414,
+    "top": 221,
+    "right": 446,
+    "bottom": 234
+   },
+   "words": [
+    {
+     "text": "المطمر",
+     "rect": {
+      "left": 414,
+      "top": 221,
+      "right": 446,
+      "bottom": 234
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "ام أحد الحقلين لصتعيد كلمة السر.",
+   "rect": {
+    "left": 1551,
+    "top": 270,
+    "right": 1706,
+    "bottom": 284
+   },
+   "words": [
+    {
+     "text": "ام",
+     "rect": {
+      "left": 1690,
+      "top": 270,
+      "right": 1706,
+      "bottom": 281
+     }
+    },
+    {
+     "text": "أحد",
+     "rect": {
+      "left": 1671,
+      "top": 270,
+      "right": 1686,
+      "bottom": 280
+     }
+    },
+    {
+     "text": "الحقلين",
+     "rect": {
+      "left": 1636,
+      "top": 271,
+      "right": 1666,
+      "bottom": 284
+     }
+    },
+    {
+     "text": "لصتعيد",
+     "rect": {
+      "left": 1602,
+      "top": 271,
+      "right": 1633,
+      "bottom": 284
+     }
+    },
+    {
+     "text": "كلمة",
+     "rect": {
+      "left": 1578,
+      "top": 271,
+      "right": 1599,
+      "bottom": 281
+     }
+    },
+    {
+     "text": "السر.",
+     "rect": {
+      "left": 1551,
+      "top": 271,
+      "right": 1575,
+      "bottom": 284
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "صعير",
+   "rect": {
+    "left": 395,
+    "top": 301,
+    "right": 446,
+    "bottom": 312
+   },
+   "words": [
+    {
+     "text": "صعير",
+     "rect": {
+      "left": 395,
+      "top": 301,
+      "right": 446,
+      "bottom": 312
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "اسم المستخدم:",
+   "rect": {
+    "left": 1640,
+    "top": 309,
+    "right": 1706,
+    "bottom": 323
+   },
+   "words": [
+    {
+     "text": "اسم",
+     "rect": {
+      "left": 1690,
+      "top": 311,
+      "right": 1706,
+      "bottom": 323
+     }
+    },
+    {
+     "text": "المستخدم:",
+     "rect": {
+      "left": 1640,
+      "top": 309,
+      "right": 1686,
+      "bottom": 323
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "عنوان اليريد الإلكتروني:",
+   "rect": {
+    "left": 1595,
+    "top": 383,
+    "right": 1706,
+    "bottom": 398
+   },
+   "words": [
+    {
+     "text": "عنوان",
+     "rect": {
+      "left": 1678,
+      "top": 384,
+      "right": 1706,
+      "bottom": 396
+     }
+    },
+    {
+     "text": "اليريد",
+     "rect": {
+      "left": 1650,
+      "top": 383,
+      "right": 1675,
+      "bottom": 396
+     }
+    },
+    {
+     "text": "الإلكتروني:",
+     "rect": {
+      "left": 1595,
+      "top": 384,
+      "right": 1645,
+      "bottom": 398
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "ستخدم هذه الصفحة دالقا ححم خط صغير.",
+   "rect": {
+    "left": 257,
+    "top": 398,
+    "right": 447,
+    "bottom": 412
+   },
+   "words": [
+    {
+     "text": "ستخدم",
+     "rect": {
+      "left": 415,
+      "top": 401,
+      "right": 447,
+      "bottom": 412
+     }
+    },
+    {
+     "text": "هذه",
+     "rect": {
+      "left": 396,
+      "top": 399,
+      "right": 411,
+      "bottom": 408
+     }
+    },
+    {
+     "text": "الصفحة",
+     "rect": {
+      "left": 358,
+      "top": 398,
+      "right": 392,
+      "bottom": 408
+     }
+    },
+    {
+     "text": "دالقا",
+     "rect": {
+      "left": 335,
+      "top": 398,
+      "right": 355,
+      "bottom": 408
+     }
+    },
+    {
+     "text": "ححم",
+     "rect": {
+      "left": 311,
+      "top": 403,
+      "right": 332,
+      "bottom": 412
+     }
+    },
+    {
+     "text": "خط",
+     "rect": {
+      "left": 291,
+      "top": 399,
+      "right": 308,
+      "bottom": 408
+     }
+    },
+    {
+     "text": "صغير.",
+     "rect": {
+      "left": 257,
+      "top": 401,
+      "right": 289,
+      "bottom": 412
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "العر ض",
+   "rect": {
+    "left": 413,
+    "top": 434,
+    "right": 446,
+    "bottom": 447
+   },
+   "words": [
+    {
+     "text": "العر",
+     "rect": {
+      "left": 430,
+      "top": 434,
+      "right": 446,
+      "bottom": 447
+     }
+    },
+    {
+     "text": "ض",
+     "rect": {
+      "left": 413,
+      "top": 434,
+      "right": 429,
+      "bottom": 447
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "أعد تعين كلمة السر",
+   "rect": {
+    "left": 1602,
+    "top": 460,
+    "right": 1695,
+    "bottom": 475
+   },
+   "words": [
+    {
+     "text": "أعد",
+     "rect": {
+      "left": 1679,
+      "top": 460,
+      "right": 1695,
+      "bottom": 472
+     }
+    },
+    {
+     "text": "تعين",
+     "rect": {
+      "left": 1651,
+      "top": 463,
+      "right": 1676,
+      "bottom": 475
+     }
+    },
+    {
+     "text": "كلمة",
+     "rect": {
+      "left": 1627,
+      "top": 460,
+      "right": 1648,
+      "bottom": 471
+     }
+    },
+    {
+     "text": "السر",
+     "rect": {
+      "left": 1602,
+      "top": 463,
+      "right": 1623,
+      "bottom": 475
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "ين",
+   "rect": {
+    "left": 396,
+    "top": 468,
+    "right": 446,
+    "bottom": 486
+   },
+   "words": [
+    {
+     "text": "ين",
+     "rect": {
+      "left": 396,
+      "top": 468,
+      "right": 446,
+      "bottom": 486
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "O ربص",
+   "rect": {
+    "left": 389,
+    "top": 500,
+    "right": 447,
+    "bottom": 519
+   },
+   "words": [
+    {
+     "text": "O",
+     "rect": {
+      "left": 428,
+      "top": 500,
+      "right": 447,
+      "bottom": 519
+     }
+    },
+    {
+     "text": "ربص",
+     "rect": {
+      "left": 389,
+      "top": 507,
+      "right": 422,
+      "bottom": 517
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "اللون (تجريبية)",
+   "rect": {
+    "left": 378,
+    "top": 545,
+    "right": 446,
+    "bottom": 559
+   },
+   "words": [
+    {
+     "text": "اللون",
+     "rect": {
+      "left": 424,
+      "top": 545,
+      "right": 446,
+      "bottom": 558
+     }
+    },
+    {
+     "text": "(تجريبية)",
+     "rect": {
+      "left": 378,
+      "top": 546,
+      "right": 421,
+      "bottom": 559
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "في",
+   "rect": {
+    "left": 397,
+    "top": 579,
+    "right": 447,
+    "bottom": 598
+   },
+   "words": [
+    {
+     "text": "في",
+     "rect": {
+      "left": 397,
+      "top": 579,
+      "right": 447,
+      "bottom": 598
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "سيئة الخصوصية حول ويكيبيديا إخلاء مؤولية جهك الأصل المخصصة للأعراض القلونية وللنمة القواع اللوكيد المطورون إحصقيك بين تعري الارم طات نفة لتجهز؛ المحمونه",
+   "rect": {
+    "left": 903,
+    "top": 841,
+    "right": 1707,
+    "bottom": 855
+   },
+   "words": [
+    {
+     "text": "سيئة",
+     "rect": {
+      "left": 1682,
+      "top": 842,
+      "right": 1707,
+      "bottom": 854
+     }
+    },
+    {
+     "text": "الخصوصية",
+     "rect": {
+      "left": 1635,
+      "top": 842,
+      "right": 1681,
+      "bottom": 854
+     }
+    },
+    {
+     "text": "حول",
+     "rect": {
+      "left": 1606,
+      "top": 843,
+      "right": 1625,
+      "bottom": 854
+     }
+    },
+    {
+     "text": "ويكيبيديا",
+     "rect": {
+      "left": 1572,
+      "top": 843,
+      "right": 1605,
+      "bottom": 854
+     }
+    },
+    {
+     "text": "إخلاء",
+     "rect": {
+      "left": 1537,
+      "top": 843,
+      "right": 1559,
+      "bottom": 855
+     }
+    },
+    {
+     "text": "مؤولية",
+     "rect": {
+      "left": 1503,
+      "top": 843,
+      "right": 1536,
+      "bottom": 855
+     }
+    },
+    {
+     "text": "جهك",
+     "rect": {
+      "left": 1467,
+      "top": 843,
+      "right": 1492,
+      "bottom": 853
+     }
+    },
+    {
+     "text": "الأصل",
+     "rect": {
+      "left": 1435,
+      "top": 843,
+      "right": 1467,
+      "bottom": 853
+     }
+    },
+    {
+     "text": "المخصصة",
+     "rect": {
+      "left": 1389,
+      "top": 841,
+      "right": 1431,
+      "bottom": 853
+     }
+    },
+    {
+     "text": "للأعراض",
+     "rect": {
+      "left": 1350,
+      "top": 841,
+      "right": 1389,
+      "bottom": 853
+     }
+    },
+    {
+     "text": "القلونية",
+     "rect": {
+      "left": 1316,
+      "top": 842,
+      "right": 1346,
+      "bottom": 854
+     }
+    },
+    {
+     "text": "وللنمة",
+     "rect": {
+      "left": 1281,
+      "top": 842,
+      "right": 1315,
+      "bottom": 854
+     }
+    },
+    {
+     "text": "القواع",
+     "rect": {
+      "left": 1243,
+      "top": 843,
+      "right": 1269,
+      "bottom": 854
+     }
+    },
+    {
+     "text": "اللوكيد",
+     "rect": {
+      "left": 1208,
+      "top": 842,
+      "right": 1239,
+      "bottom": 854
+     }
+    },
+    {
+     "text": "المطورون",
+     "rect": {
+      "left": 1157,
+      "top": 842,
+      "right": 1196,
+      "bottom": 854
+     }
+    },
+    {
+     "text": "إحصقيك",
+     "rect": {
+      "left": 1106,
+      "top": 843,
+      "right": 1145,
+      "bottom": 855
+     }
+    },
+    {
+     "text": "بين",
+     "rect": {
+      "left": 1078,
+      "top": 843,
+      "right": 1095,
+      "bottom": 854
+     }
+    },
+    {
+     "text": "تعري",
+     "rect": {
+      "left": 1050,
+      "top": 843,
+      "right": 1077,
+      "bottom": 854
+     }
+    },
+    {
+     "text": "الارم",
+     "rect": {
+      "left": 1024,
+      "top": 843,
+      "right": 1047,
+      "bottom": 854
+     }
+    },
+    {
+     "text": "طات",
+     "rect": {
+      "left": 1005,
+      "top": 843,
+      "right": 1023,
+      "bottom": 854
+     }
+    },
+    {
+     "text": "نفة",
+     "rect": {
+      "left": 971,
+      "top": 841,
+      "right": 994,
+      "bottom": 853
+     }
+    },
+    {
+     "text": "لتجهز؛",
+     "rect": {
+      "left": 936,
+      "top": 841,
+      "right": 970,
+      "bottom": 853
+     }
+    },
+    {
+     "text": "المحمونه",
+     "rect": {
+      "left": 903,
+      "top": 841,
+      "right": 935,
+      "bottom": 853
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Powered by",
+   "rect": {
+    "left": 256,
+    "top": 848,
+    "right": 310,
+    "bottom": 858
+   },
+   "words": [
+    {
+     "text": "Powered",
+     "rect": {
+      "left": 256,
+      "top": 848,
+      "right": 296,
+      "bottom": 856
+     }
+    },
+    {
+     "text": "by",
+     "rect": {
+      "left": 299,
+      "top": 848,
+      "right": 310,
+      "bottom": 858
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "WIKIMEDIA",
+   "rect": {
+    "left": 362,
+    "top": 854,
+    "right": 419,
+    "bottom": 861
+   },
+   "words": [
+    {
+     "text": "WIKIMEDIA",
+     "rect": {
+      "left": 362,
+      "top": 854,
+      "right": 419,
+      "bottom": 861
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "MediaWiki",
+   "rect": {
+    "left": 256,
+    "top": 859,
+    "right": 311,
+    "bottom": 868
+   },
+   "words": [
+    {
+     "text": "MediaWiki",
+     "rect": {
+      "left": 256,
+      "top": 859,
+      "right": 311,
+      "bottom": 868
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "'P A.\"eC.t",
+   "rect": {
+    "left": 376,
+    "top": 864,
+    "right": 404,
+    "bottom": 871
+   },
+   "words": [
+    {
+     "text": "'P",
+     "rect": {
+      "left": 376,
+      "top": 864,
+      "right": 383,
+      "bottom": 871
+     }
+    },
+    {
+     "text": "A.\"eC.t",
+     "rect": {
+      "left": 383,
+      "top": 864,
+      "right": 404,
+      "bottom": 871
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  }
+ ]
+}

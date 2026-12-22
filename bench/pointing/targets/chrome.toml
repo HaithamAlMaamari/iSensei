@@ -188,3 +188,373 @@ where = "Sample shop, cookie pop-up"
 types = ["Button"]
 en = ["Cookie settings"]
 ar = ["إعدادات ملفات الارتباط"]
+
+# The made-up sites of the step-by-step guide test (sample/guide-sites.html). Each is
+# named after the screen it opens.
+
+[targets.to_clinic_type]
+where = "Palm Clinic"
+types = ["Hyperlink"]
+en = ["Book a visit"]
+ar = ["احجز زيارة"]
+
+[targets.to_clinic_day]
+where = "Palm Clinic"
+types = ["Button"]
+en = ["Skin"]
+ar = ["الجلدية"]
+
+[targets.to_clinic_time]
+where = "Palm Clinic"
+types = ["Button"]
+en = ["Tuesday 14 May"]
+ar = ["الثلاثاء 14 مايو"]
+
+[targets.to_clinic_confirm]
+where = "Palm Clinic"
+types = ["Button"]
+en = ["10:30"]
+ar = ["10:30"]
+
+[targets.to_clinic_booked]
+where = "Palm Clinic"
+types = ["Button"]
+en = ["Confirm booking"]
+ar = ["تأكيد الحجز"]
+
+[targets.to_clinic_menu]
+where = "Palm Clinic"
+types = ["Button"]
+en = ["My account"]
+ar = ["حسابي"]
+
+[targets.to_clinic_details]
+where = "Palm Clinic"
+types = ["MenuItem"]
+en = ["Personal details"]
+ar = ["البيانات الشخصية"]
+
+[targets.to_clinic_phone]
+where = "Palm Clinic"
+types = ["Button"]
+en = ["Edit"]
+ar = ["تعديل"]
+in_en = ["Phone"]
+in_ar = ["الهاتف"]
+
+[targets.to_clinic_typed]
+where = "Palm Clinic"
+types = ["Edit"]
+en = ["New phone number"]
+ar = ["رقم الهاتف الجديد"]
+
+[targets.to_clinic_changed]
+where = "Palm Clinic"
+types = ["Button"]
+en = ["Save"]
+ar = ["حفظ"]
+
+[targets.to_clinic_results]
+where = "Palm Clinic"
+types = ["Hyperlink"]
+en = ["Test results"]
+ar = ["نتائج الفحوصات"]
+
+[targets.to_clinic_blood]
+where = "Palm Clinic"
+types = ["Button"]
+en = ["Open"]
+ar = ["فتح"]
+in_en = ["Blood test, 12 March"]
+in_ar = ["فحص الدم، 12 مارس"]
+
+[targets.to_clinic_format]
+where = "Palm Clinic"
+types = ["Button"]
+en = ["Download"]
+ar = ["تنزيل"]
+
+[targets.to_clinic_saved]
+where = "Palm Clinic"
+types = ["MenuItem"]
+en = ["As a PDF"]
+ar = ["بصيغة PDF"]
+
+[targets.to_library_loans]
+where = "City Library"
+types = ["Hyperlink"]
+en = ["My loans"]
+ar = ["كتبي المستعارة"]
+
+[targets.to_library_renew]
+where = "City Library"
+types = ["Button"]
+en = ["Renew"]
+ar = ["تمديد"]
+in_en = ["Desert Gardens"]
+in_ar = ["حدائق الصحراء"]
+
+[targets.to_library_renewed]
+where = "City Library"
+types = ["Button"]
+en = ["Yes, renew"]
+ar = ["نعم، مدّد"]
+
+[targets.to_library_rooms]
+where = "City Library"
+types = ["Hyperlink"]
+en = ["Rooms"]
+ar = ["القاعات"]
+
+[targets.to_library_day]
+where = "City Library"
+types = ["Button"]
+en = ["Reserve"]
+ar = ["حجز"]
+in_en = ["Room 2"]
+in_ar = ["القاعة 2"]
+
+[targets.to_library_check]
+where = "City Library"
+types = ["Button"]
+en = ["Tomorrow"]
+ar = ["غداً"]
+
+[targets.to_library_reserved]
+where = "City Library"
+types = ["Button"]
+en = ["Reserve this room"]
+ar = ["احجز هذه القاعة"]
+
+[targets.to_library_settings]
+where = "City Library"
+types = ["Button"]
+en = ["Settings"]
+ar = ["الإعدادات"]
+
+[targets.to_library_notify]
+where = "City Library"
+types = ["TabItem"]
+en = ["Notifications"]
+ar = ["الإشعارات"]
+
+[targets.to_library_unticked]
+where = "City Library"
+types = ["CheckBox"]
+en = ["Library news by email"]
+ar = ["أخبار المكتبة بالبريد الإلكتروني"]
+
+[targets.to_library_saved]
+where = "City Library"
+types = ["Button"]
+en = ["Save changes"]
+ar = ["حفظ التغييرات"]
+
+[targets.to_store_orders]
+where = "Blue Door Home"
+types = ["Hyperlink"]
+en = ["My orders"]
+ar = ["طلباتي"]
+
+[targets.to_store_reason]
+where = "Blue Door Home"
+types = ["Button"]
+en = ["Return or replace"]
+ar = ["إرجاع أو استبدال"]
+in_en = ["Blue lamp"]
+in_ar = ["مصباح أزرق"]
+
+[targets.to_store_broken]
+where = "Blue Door Home"
+types = ["RadioButton"]
+en = ["It arrived broken"]
+ar = ["وصل مكسوراً"]
+
+[targets.to_store_check]
+where = "Blue Door Home"
+types = ["Button"]
+en = ["Continue"]
+ar = ["متابعة"]
+
+[targets.to_store_returned]
+where = "Blue Door Home"
+types = ["Button"]
+en = ["Send return request"]
+ar = ["إرسال طلب الإرجاع"]
+
+[targets.to_store_track]
+where = "Blue Door Home"
+types = ["Button"]
+en = ["Track parcel"]
+ar = ["تتبع الشحنة"]
+in_en = ["Garden chair"]
+in_ar = ["كرسي حديقة"]
+
+[targets.to_store_gifts]
+where = "Blue Door Home"
+types = ["Hyperlink"]
+en = ["Gift cards"]
+ar = ["بطاقات الهدايا"]
+
+[targets.to_store_gift50]
+where = "Blue Door Home"
+types = ["RadioButton"]
+en = ["50 dirhams"]
+ar = ["50 درهم"]
+
+[targets.to_store_incart]
+where = "Blue Door Home"
+types = ["Button"]
+en = ["Add to cart"]
+ar = ["أضف إلى السلة"]
+
+[targets.to_board_new]
+where = "Demo Projects"
+types = ["Button"]
+en = ["New project"]
+ar = ["مشروع جديد"]
+
+[targets.to_board_named]
+where = "Demo Projects"
+types = ["Edit"]
+en = ["Project name"]
+ar = ["اسم المشروع"]
+
+[targets.to_board_created]
+where = "Demo Projects"
+types = ["Button"]
+en = ["Create"]
+ar = ["إنشاء"]
+
+[targets.to_board_web]
+where = "Demo Projects"
+types = ["Button"]
+en = ["More options"]
+ar = ["خيارات أخرى"]
+in_en = ["Website"]
+in_ar = ["الموقع الإلكتروني"]
+
+[targets.to_board_invite]
+where = "Demo Projects"
+types = ["MenuItem"]
+en = ["Invite people"]
+ar = ["دعوة أشخاص"]
+in_en = ["Website"]
+in_ar = ["الموقع الإلكتروني"]
+
+[targets.to_board_address]
+where = "Demo Projects"
+types = ["Edit"]
+en = ["Email address"]
+ar = ["البريد الإلكتروني"]
+
+[targets.to_board_invited]
+where = "Demo Projects"
+types = ["Button"]
+en = ["Send invitation"]
+ar = ["إرسال الدعوة"]
+
+[targets.to_board_kitchen]
+where = "Demo Projects"
+types = ["Button"]
+en = ["More options"]
+ar = ["خيارات أخرى"]
+in_en = ["Old kitchen"]
+in_ar = ["المطبخ القديم"]
+
+[targets.to_board_delete]
+where = "Demo Projects"
+types = ["MenuItem"]
+en = ["Delete project"]
+ar = ["حذف المشروع"]
+in_en = ["Old kitchen"]
+in_ar = ["المطبخ القديم"]
+
+[targets.to_board_deleted]
+where = "Demo Projects"
+types = ["Button"]
+en = ["Delete"]
+ar = ["حذف"]
+
+[targets.to_board_account]
+where = "Demo Projects"
+types = ["Button"]
+en = ["Account"]
+ar = ["الحساب"]
+
+[targets.to_board_look]
+where = "Demo Projects"
+types = ["MenuItem"]
+en = ["Appearance"]
+ar = ["المظهر"]
+
+[targets.to_board_dark]
+where = "Demo Projects"
+types = ["RadioButton"]
+en = ["Dark"]
+ar = ["داكن"]
+
+# Guide test.
+
+[targets.wiki_forgot]
+where = "Wikipedia log-in form"
+types = ["Hyperlink"]
+en = ["Forgot your password?"]
+ar = ["أنسيت كلمة السر؟", "نسيت كلمة السر؟", "هل نسيت كلمة السر؟"]
+
+[targets.gh_releases]
+where = "GitHub repository page: Releases, or the tags beside the branch"
+types = ["Hyperlink"]
+en = ["Releases*", "3 Tags"]
+
+[targets.gh_v012]
+where = "GitHub releases page, title of 0.1.2"
+types = ["Hyperlink"]
+en = ["iSensei 0.1.2*", "iSensei v0.1.2*", "v0.1.2*"]
+
+[targets.gh_closed]
+where = "GitHub pull requests page, above the list"
+types = ["Hyperlink", "TabItem", "Button"]
+en = ["Closed*"]
+
+[targets.osm_from]
+where = "OpenStreetMap, directions panel"
+types = ["Edit"]
+en = ["From"]
+ar = ["من"]
+
+[targets.osm_to]
+where = "OpenStreetMap, directions panel"
+types = ["Edit"]
+en = ["To"]
+ar = ["إلى", "الى"]
+
+[targets.gh_pulls]
+where = "GitHub repository page, tabs"
+types = ["Hyperlink", "ListItem"]
+en = ["Pull requests"]
+
+[targets.wiki_create_account]
+where = "Wikipedia, top links"
+types = ["Hyperlink"]
+en = ["Create account"]
+ar = ["إنشاء حساب"]
+
+[targets.osm_export]
+where = "OpenStreetMap, top bar"
+types = ["Hyperlink"]
+en = ["Export"]
+ar = ["صدِّر"]
+
+[targets.mdn_properties]
+where = "MDN page, path above the article"
+types = ["Hyperlink", "ListItem"]
+en = ["Properties"]
+
+[targets.board_open_web]
+where = "Demo Projects, the Website row"
+types = ["Button"]
+en = ["Open"]
+ar = ["فتح"]
+in_en = ["Website"]
+in_ar = ["الموقع الإلكتروني"]

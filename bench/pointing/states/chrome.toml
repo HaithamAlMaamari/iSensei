@@ -44,3 +44,255 @@ setup = ["Open bench/pointing/sample/shop-<en|ar>.html#popup"]
 [states.shop_list]
 title = "Sample shop page with its Sort list open"
 setup = ["Open bench/pointing/sample/shop-<en|ar>.html#list"]
+
+# Guide test, made-up sites: every screen has its own address.
+
+[states.clinic_home]
+title = "Palm Clinic (made-up site): home"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#clinic_home"]
+
+[states.clinic_type]
+title = "Palm Clinic (made-up site): type"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#clinic_type"]
+
+[states.clinic_day]
+title = "Palm Clinic (made-up site): day"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#clinic_day"]
+
+[states.clinic_time]
+title = "Palm Clinic (made-up site): time"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#clinic_time"]
+
+[states.clinic_confirm]
+title = "Palm Clinic (made-up site): confirm"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#clinic_confirm"]
+
+[states.clinic_booked]
+title = "Palm Clinic (made-up site): booked"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#clinic_booked"]
+
+[states.clinic_menu]
+title = "Palm Clinic (made-up site): menu"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#clinic_menu"]
+
+[states.clinic_details]
+title = "Palm Clinic (made-up site): details"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#clinic_details"]
+
+[states.clinic_phone]
+title = "Palm Clinic (made-up site): phone"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#clinic_phone"]
+
+[states.clinic_typed]
+title = "Palm Clinic (made-up site): typed"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#clinic_typed"]
+
+[states.clinic_changed]
+title = "Palm Clinic (made-up site): changed"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#clinic_changed"]
+
+[states.clinic_results]
+title = "Palm Clinic (made-up site): results"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#clinic_results"]
+
+[states.clinic_blood]
+title = "Palm Clinic (made-up site): blood"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#clinic_blood"]
+
+[states.clinic_format]
+title = "Palm Clinic (made-up site): format"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#clinic_format"]
+
+[states.clinic_saved]
+title = "Palm Clinic (made-up site): saved"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#clinic_saved"]
+
+[states.library_home]
+title = "City Library (made-up site): home"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#library_home"]
+
+[states.library_loans]
+title = "City Library (made-up site): loans"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#library_loans"]
+
+[states.library_renew]
+title = "City Library (made-up site): renew"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#library_renew"]
+
+[states.library_renewed]
+title = "City Library (made-up site): renewed"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#library_renewed"]
+
+[states.library_rooms]
+title = "City Library (made-up site): rooms"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#library_rooms"]
+
+[states.library_day]
+title = "City Library (made-up site): day"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#library_day"]
+
+[states.library_check]
+title = "City Library (made-up site): check"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#library_check"]
+
+[states.library_reserved]
+title = "City Library (made-up site): reserved"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#library_reserved"]
+
+[states.library_settings]
+title = "City Library (made-up site): settings"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#library_settings"]
+
+[states.library_notify]
+title = "City Library (made-up site): notify"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#library_notify"]
+
+[states.library_unticked]
+title = "City Library (made-up site): unticked"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#library_unticked"]
+
+[states.library_saved]
+title = "City Library (made-up site): saved"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#library_saved"]
+
+[states.store_home]
+title = "Blue Door Home (made-up site): home"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#store_home"]
+
+[states.store_orders]
+title = "Blue Door Home (made-up site): orders"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#store_orders"]
+
+[states.store_reason]
+title = "Blue Door Home (made-up site): reason"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#store_reason"]
+
+[states.store_broken]
+title = "Blue Door Home (made-up site): broken"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#store_broken"]
+
+[states.store_check]
+title = "Blue Door Home (made-up site): check"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#store_check"]
+
+[states.store_returned]
+title = "Blue Door Home (made-up site): returned"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#store_returned"]
+
+[states.store_track]
+title = "Blue Door Home (made-up site): track"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#store_track"]
+
+[states.store_gifts]
+title = "Blue Door Home (made-up site): gifts"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#store_gifts"]
+
+[states.store_gift50]
+title = "Blue Door Home (made-up site): gift50"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#store_gift50"]
+
+[states.store_incart]
+title = "Blue Door Home (made-up site): incart"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#store_incart"]
+
+[states.board_home]
+title = "Demo Projects (made-up site): home"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#board_home"]
+
+[states.board_new]
+title = "Demo Projects (made-up site): new"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#board_new"]
+
+[states.board_named]
+title = "Demo Projects (made-up site): named"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#board_named"]
+
+[states.board_created]
+title = "Demo Projects (made-up site): created"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#board_created"]
+
+[states.board_web]
+title = "Demo Projects (made-up site): web"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#board_web"]
+
+[states.board_invite]
+title = "Demo Projects (made-up site): invite"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#board_invite"]
+
+[states.board_address]
+title = "Demo Projects (made-up site): address"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#board_address"]
+
+[states.board_invited]
+title = "Demo Projects (made-up site): invited"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#board_invited"]
+
+[states.board_kitchen]
+title = "Demo Projects (made-up site): kitchen"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#board_kitchen"]
+
+[states.board_delete]
+title = "Demo Projects (made-up site): delete"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#board_delete"]
+
+[states.board_deleted]
+title = "Demo Projects (made-up site): deleted"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#board_deleted"]
+
+[states.board_account]
+title = "Demo Projects (made-up site): account"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#board_account"]
+
+[states.board_look]
+title = "Demo Projects (made-up site): look"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#board_look"]
+
+[states.board_dark]
+title = "Demo Projects (made-up site): dark"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#board_dark"]
+
+# Guide test, public sites.
+
+[states.wiki_login]
+title = "Wikipedia log-in form, empty"
+setup = ["From wiki_article: press Log in. Type nothing."]
+
+[states.wiki_reset]
+title = "Wikipedia reset password form, empty"
+setup = ["From wiki_login: press Forgot your password? Type nothing."]
+
+[states.github_releases]
+title = "iSensei's releases on GitHub, signed out"
+setup = ["From github_repo: press Releases. Scroll until 0.1.2 is in view."]
+
+[states.github_v012]
+title = "Release 0.1.2 of iSensei on GitHub"
+setup = ["From github_releases: press the 0.1.2 title."]
+
+[states.osm_route]
+title = "OpenStreetMap, directions panel empty"
+setup = ["From osm_map: press Find directions between two points."]
+
+[states.osm_from]
+title = "OpenStreetMap, directions panel with From filled in"
+setup = ["From osm_route: type Dubai Mall in From."]
+
+[states.osm_found]
+title = "OpenStreetMap, the route from Dubai Mall to Dubai Marina"
+setup = ["From osm_from: type Dubai Marina in To and wait for the route."]
+
+[states.github_pulls]
+title = "iSensei's open pull requests on GitHub, signed out"
+setup = ["From github_repo: press Pull requests."]
+
+[states.github_pulls_closed]
+title = "iSensei's closed pull requests on GitHub, signed out"
+setup = ["From github_pulls: press Closed."]
+
+[states.osm_export]
+title = "OpenStreetMap, Export panel open"
+setup = ["From osm_map: press Export."]
+
+[states.mdn_properties]
+title = "MDN list of all CSS properties"
+setup = ["From mdn_page: press Properties above the article."]

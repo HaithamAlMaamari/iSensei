@@ -31,3 +31,33 @@ setup = ["From main: Format > Page Style, click the Page tab."]
 [states.insert_table]
 title = "Insert Table dialog"
 setup = ["From main: click in an empty line at the end, then Table > Insert Table (Ctrl+F12)."]
+
+# Guide test: the screens between the others.
+
+[states.menu_table]
+title = "Table menu open"
+setup = ["From main: press Table."]
+
+[states.table_added]
+title = "Main window with a new 2 by 2 table"
+setup = ["From insert_table: press Insert."]
+
+[states.menu_format]
+title = "Format menu open"
+setup = ["From main: press Format."]
+
+[states.page_landscape]
+title = "Page Style dialog, Landscape chosen"
+setup = ["From page: press Landscape."]
+
+[states.landscape]
+title = "Main window, the page sideways"
+setup = ["From page_landscape: press OK."]
+
+[states.font_shadow]
+title = "Character dialog, Font Effects tab with Shadow ticked"
+setup = ["From font_effects: tick Shadow."]
+
+[states.shadowed]
+title = "Main window, the word with a shadow"
+setup = ["From font_shadow: press OK."]

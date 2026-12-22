@@ -1,0 +1,838 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "chrome.exe",
+  "title": "Demo Projects - Google Chrome",
+  "class_name": "Chrome_WidgetWin_1",
+  "owner_title": "",
+  "rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  1920,
+  1032
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 10 mirrored 0"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 11,
+  "accessibility": 366,
+  "ocr": 353,
+  "candidates": 0,
+  "total": 760
+ },
+ "counts": {
+  "accessibility_nodes": 53,
+  "ocr_lines": 9,
+  "candidates": 24,
+  "from_accessibility": 24,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Tab search",
+   "containers": [
+    "Demo Projects - Google Chrome"
+   ],
+   "rect": {
+    "left": 6,
+    "top": 6,
+    "right": 34,
+    "bottom": 34
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "TabItem",
+   "name": "Demo Projects",
+   "containers": [
+    "Demo Projects - Google Chrome"
+   ],
+   "automation_id": "view_20",
+   "rect": {
+    "left": 28,
+    "top": 0,
+    "right": 284,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "Demo Projects - Google Chrome"
+   ],
+   "rect": {
+    "left": 244,
+    "top": 7,
+    "right": 270,
+    "bottom": 33
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "New Tab",
+   "containers": [
+    "Demo Projects - Google Chrome"
+   ],
+   "rect": {
+    "left": 278,
+    "top": 0,
+    "right": 306,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimize",
+   "containers": [
+    "Demo Projects - Google Chrome"
+   ],
+   "automation_id": "view_1",
+   "rect": {
+    "left": 1783,
+    "top": 0,
+    "right": 1828,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Restore",
+   "containers": [
+    "Demo Projects - Google Chrome"
+   ],
+   "automation_id": "view_3",
+   "rect": {
+    "left": 1828,
+    "top": 0,
+    "right": 1874,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "Demo Projects - Google Chrome"
+   ],
+   "automation_id": "view_4",
+   "rect": {
+    "left": 1874,
+    "top": 0,
+    "right": 1920,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Back",
+   "containers": [
+    "Demo Projects - Google Chrome"
+   ],
+   "automation_id": "view_1001",
+   "rect": {
+    "left": 0,
+    "top": 46,
+    "right": 40,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Forward",
+   "containers": [
+    "Demo Projects - Google Chrome"
+   ],
+   "automation_id": "view_1002",
+   "rect": {
+    "left": 42,
+    "top": 46,
+    "right": 76,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Reload",
+   "containers": [
+    "Demo Projects - Google Chrome"
+   ],
+   "automation_id": "view_1003",
+   "rect": {
+    "left": 78,
+    "top": 46,
+    "right": 112,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "File",
+   "containers": [
+    "Demo Projects - Google Chrome"
+   ],
+   "automation_id": "view_1011",
+   "rect": {
+    "left": 126,
+    "top": 51,
+    "right": 177,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Address and search bar",
+   "containers": [
+    "Demo Projects - Google Chrome"
+   ],
+   "value": "C:/isensei-demo/guide-sites.html?lang=en",
+   "automation_id": "view_1012",
+   "rect": {
+    "left": 185,
+    "top": 51,
+    "right": 1791,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Bookmark this tab",
+   "containers": [
+    "Demo Projects - Google Chrome"
+   ],
+   "rect": {
+    "left": 1799,
+    "top": 51,
+    "right": 1823,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "You",
+   "containers": [
+    "Demo Projects - Google Chrome"
+   ],
+   "automation_id": "view_1018",
+   "rect": {
+    "left": 1844,
+    "top": 46,
+    "right": 1878,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Chrome",
+   "containers": [
+    "Demo Projects - Google Chrome"
+   ],
+   "automation_id": "view_1007",
+   "rect": {
+    "left": 1880,
+    "top": 46,
+    "right": 1920,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Projects",
+   "containers": [
+    "Demo Projects - Google Chrome"
+   ],
+   "rect": {
+    "left": 218,
+    "top": 110,
+    "right": 278,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Calendar",
+   "containers": [
+    "Demo Projects - Google Chrome"
+   ],
+   "rect": {
+    "left": 305,
+    "top": 110,
+    "right": 372,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Reports",
+   "containers": [
+    "Demo Projects - Google Chrome"
+   ],
+   "rect": {
+    "left": 399,
+    "top": 110,
+    "right": 458,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Search",
+   "containers": [
+    "Demo Projects - Google Chrome"
+   ],
+   "rect": {
+    "left": 1767,
+    "top": 101,
+    "right": 1805,
+    "bottom": 145
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Account",
+   "containers": [
+    "Demo Projects - Google Chrome"
+   ],
+   "rect": {
+    "left": 1832,
+    "top": 101,
+    "right": 1880,
+    "bottom": 145
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Light",
+   "containers": [
+    "Demo Projects - Google Chrome"
+   ],
+   "rect": {
+    "left": 415,
+    "top": 268,
+    "right": 433,
+    "bottom": 287
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Dark",
+   "containers": [
+    "Demo Projects - Google Chrome"
+   ],
+   "ocr_text": "O",
+   "rect": {
+    "left": 415,
+    "top": 310,
+    "right": 433,
+    "bottom": 329
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Same as my computer",
+   "containers": [
+    "Demo Projects - Google Chrome"
+   ],
+   "rect": {
+    "left": 415,
+    "top": 351,
+    "right": 433,
+    "bottom": 370
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "Document",
+   "name": "Demo Projects",
+   "nearby_text": [
+    "Appearance",
+    "Light",
+    "Dark",
+    "Same as my computer"
+   ],
+   "containers": [
+    "Demo Projects - Google Chrome"
+   ],
+   "ocr_text": "Projects Calendar Reports | Appearance | @ Light | Dark | C) Same as my computer",
+   "automation_id": "RootWebArea",
+   "rect": {
+    "left": 0,
+    "top": 87,
+    "right": 1920,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "e Demo Projects",
+   "rect": {
+    "left": 49,
+    "top": 13,
+    "right": 149,
+    "bottom": 29
+   },
+   "words": [
+    {
+     "text": "e",
+     "rect": {
+      "left": 49,
+      "top": 13,
+      "right": 63,
+      "bottom": 27
+     }
+    },
+    {
+     "text": "Demo",
+     "rect": {
+      "left": 73,
+      "top": 16,
+      "right": 104,
+      "bottom": 26
+     }
+    },
+    {
+     "text": "Projects",
+     "rect": {
+      "left": 108,
+      "top": 16,
+      "right": 149,
+      "bottom": 29
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "C @ File",
+   "rect": {
+    "left": 88,
+    "top": 56,
+    "right": 169,
+    "bottom": 71
+   },
+   "words": [
+    {
+     "text": "C",
+     "rect": {
+      "left": 88,
+      "top": 56,
+      "right": 102,
+      "bottom": 70
+     }
+    },
+    {
+     "text": "@",
+     "rect": {
+      "left": 131,
+      "top": 56,
+      "right": 145,
+      "bottom": 71
+     }
+    },
+    {
+     "text": "File",
+     "rect": {
+      "left": 151,
+      "top": 58,
+      "right": 169,
+      "bottom": 68
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Demo Projects",
+   "rect": {
+    "left": 42,
+    "top": 115,
+    "right": 191,
+    "bottom": 137
+   },
+   "words": [
+    {
+     "text": "Demo",
+     "rect": {
+      "left": 42,
+      "top": 116,
+      "right": 101,
+      "bottom": 133
+     }
+    },
+    {
+     "text": "Projects",
+     "rect": {
+      "left": 109,
+      "top": 115,
+      "right": 191,
+      "bottom": 137
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Projects Calendar Reports",
+   "rect": {
+    "left": 220,
+    "top": 116,
+    "right": 457,
+    "bottom": 133
+   },
+   "words": [
+    {
+     "text": "Projects",
+     "rect": {
+      "left": 220,
+      "top": 116,
+      "right": 277,
+      "bottom": 133
+     }
+    },
+    {
+     "text": "Calendar",
+     "rect": {
+      "left": 306,
+      "top": 116,
+      "right": 372,
+      "bottom": 129
+     }
+    },
+    {
+     "text": "Reports",
+     "rect": {
+      "left": 400,
+      "top": 117,
+      "right": 457,
+      "bottom": 133
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Appearance",
+   "rect": {
+    "left": 410,
+    "top": 207,
+    "right": 599,
+    "bottom": 240
+   },
+   "words": [
+    {
+     "text": "Appearance",
+     "rect": {
+      "left": 410,
+      "top": 207,
+      "right": 599,
+      "bottom": 240
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "@ Light",
+   "rect": {
+    "left": 415,
+    "top": 269,
+    "right": 479,
+    "bottom": 292
+   },
+   "words": [
+    {
+     "text": "@",
+     "rect": {
+      "left": 415,
+      "top": 269,
+      "right": 433,
+      "bottom": 287
+     }
+    },
+    {
+     "text": "Light",
+     "rect": {
+      "left": 442,
+      "top": 274,
+      "right": 479,
+      "bottom": 292
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "O",
+   "rect": {
+    "left": 415,
+    "top": 310,
+    "right": 434,
+    "bottom": 329
+   },
+   "words": [
+    {
+     "text": "O",
+     "rect": {
+      "left": 415,
+      "top": 310,
+      "right": 434,
+      "bottom": 329
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Dark",
+   "rect": {
+    "left": 442,
+    "top": 315,
+    "right": 476,
+    "bottom": 329
+   },
+   "words": [
+    {
+     "text": "Dark",
+     "rect": {
+      "left": 442,
+      "top": 315,
+      "right": 476,
+      "bottom": 329
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "C) Same as my computer",
+   "rect": {
+    "left": 415,
+    "top": 352,
+    "right": 608,
+    "bottom": 375
+   },
+   "words": [
+    {
+     "text": "C)",
+     "rect": {
+      "left": 415,
+      "top": 352,
+      "right": 434,
+      "bottom": 371
+     }
+    },
+    {
+     "text": "Same",
+     "rect": {
+      "left": 442,
+      "top": 358,
+      "right": 482,
+      "bottom": 371
+     }
+    },
+    {
+     "text": "as",
+     "rect": {
+      "left": 487,
+      "top": 361,
+      "right": 503,
+      "bottom": 371
+     }
+    },
+    {
+     "text": "my",
+     "rect": {
+      "left": 508,
+      "top": 361,
+      "right": 531,
+      "bottom": 375
+     }
+    },
+    {
+     "text": "computer",
+     "rect": {
+      "left": 535,
+      "top": 358,
+      "right": 608,
+      "bottom": 375
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}

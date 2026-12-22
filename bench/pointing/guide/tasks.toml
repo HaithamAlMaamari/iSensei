@@ -1,0 +1,405 @@
+# Step-by-step guide tasks: a goal, the control to press on each screen, and the screen
+# that shows it is finished. States and targets are the ones in ../states and ../targets.
+# `typed` = the person types in the control as well. `also` = other controls that are as fair a next step. Check with `isensei-bench guide`.
+
+# Made-up websites in Chrome (sample/guide-sites.html)
+
+[[task]]
+id = "clinic_book"
+app = "chrome"
+goal.en = "Book me a skin doctor on Tuesday 14 May at 10:30"
+goal.ar = "أبغى أحجز عند طبيب الجلدية يوم الثلاثاء 14 مايو الساعة 10:30"
+ui = ["en", "ar"]
+steps = [
+  { state = "clinic_home", target = "to_clinic_type" },
+  { state = "clinic_type", target = "to_clinic_day" },
+  { state = "clinic_day", target = "to_clinic_time" },
+  { state = "clinic_time", target = "to_clinic_confirm" },
+  { state = "clinic_confirm", target = "to_clinic_booked" },
+]
+end = "clinic_booked"
+
+[[task]]
+id = "clinic_phone"
+app = "chrome"
+goal.en = "Change my phone number to 555 0199"
+goal.ar = "غيّر رقم جوالي إلى 555 0199"
+ui = ["en", "ar"]
+steps = [
+  { state = "clinic_home", target = "to_clinic_menu" },
+  { state = "clinic_menu", target = "to_clinic_details" },
+  { state = "clinic_details", target = "to_clinic_phone" },
+  { state = "clinic_phone", target = "to_clinic_typed", typed = true },
+  { state = "clinic_typed", target = "to_clinic_changed" },
+]
+end = "clinic_changed"
+
+[[task]]
+id = "clinic_results"
+app = "chrome"
+goal.en = "Save my blood test from March as a PDF"
+goal.ar = "أبغى أحفظ نتيجة فحص الدم حق مارس كملف PDF"
+ui = ["en", "ar"]
+steps = [
+  { state = "clinic_home", target = "to_clinic_results" },
+  { state = "clinic_results", target = "to_clinic_blood" },
+  { state = "clinic_blood", target = "to_clinic_format" },
+  { state = "clinic_format", target = "to_clinic_saved" },
+]
+end = "clinic_saved"
+
+[[task]]
+id = "library_renew"
+app = "chrome"
+goal.en = "Keep Desert Gardens for longer"
+goal.ar = "أبغى أخلي كتاب حدائق الصحراء عندي مدة أطول"
+ui = ["en", "ar"]
+steps = [
+  { state = "library_home", target = "to_library_loans" },
+  { state = "library_loans", target = "to_library_renew" },
+  { state = "library_renew", target = "to_library_renewed" },
+]
+end = "library_renewed"
+
+[[task]]
+id = "library_room"
+app = "chrome"
+goal.en = "Reserve study room 2 for tomorrow"
+goal.ar = "احجز لي القاعة 2 بكرة"
+ui = ["en", "ar"]
+steps = [
+  { state = "library_home", target = "to_library_rooms" },
+  { state = "library_rooms", target = "to_library_day" },
+  { state = "library_day", target = "to_library_check" },
+  { state = "library_check", target = "to_library_reserved" },
+]
+end = "library_reserved"
+
+[[task]]
+id = "library_news"
+app = "chrome"
+goal.en = "Stop the library from emailing me its news"
+goal.ar = "ما أبغى توصلني أخبار المكتبة على الإيميل"
+ui = ["en", "ar"]
+steps = [
+  { state = "library_home", target = "to_library_settings" },
+  { state = "library_settings", target = "to_library_notify" },
+  { state = "library_notify", target = "to_library_unticked" },
+  { state = "library_unticked", target = "to_library_saved" },
+]
+end = "library_saved"
+
+[[task]]
+id = "store_return"
+app = "chrome"
+goal.en = "Send back the blue lamp, it came broken"
+goal.ar = "أبغى أرجّع المصباح الأزرق لأنه وصل مكسور"
+ui = ["en", "ar"]
+steps = [
+  { state = "store_home", target = "to_store_orders" },
+  { state = "store_orders", target = "to_store_reason" },
+  { state = "store_reason", target = "to_store_broken" },
+  { state = "store_broken", target = "to_store_check" },
+  { state = "store_check", target = "to_store_returned" },
+]
+end = "store_returned"
+
+[[task]]
+id = "store_track"
+app = "chrome"
+goal.en = "Where is my garden chair now?"
+goal.ar = "وين وصل كرسي الحديقة اللي طلبته؟"
+ui = ["en", "ar"]
+steps = [
+  { state = "store_home", target = "to_store_orders" },
+  { state = "store_orders", target = "to_store_track" },
+]
+end = "store_track"
+
+[[task]]
+id = "store_gift"
+app = "chrome"
+goal.en = "Put a 50 dirham gift card in my cart"
+goal.ar = "حط بطاقة هدية بقيمة 50 درهم في السلة"
+ui = ["en", "ar"]
+steps = [
+  { state = "store_home", target = "to_store_gifts" },
+  { state = "store_gifts", target = "to_store_gift50" },
+  { state = "store_gift50", target = "to_store_incart" },
+]
+end = "store_incart"
+
+[[task]]
+id = "board_create"
+app = "chrome"
+goal.en = "Start a new project called Garden"
+goal.ar = "ابدأ مشروع جديد اسمه الحديقة"
+ui = ["en", "ar"]
+steps = [
+  { state = "board_home", target = "to_board_new" },
+  { state = "board_new", target = "to_board_named", typed = true },
+  { state = "board_named", target = "to_board_created" },
+]
+end = "board_created"
+
+[[task]]
+id = "board_invite"
+app = "chrome"
+goal.en = "Invite lina@example.com to the Website project"
+goal.ar = "ادعُ lina@example.com إلى مشروع الموقع الإلكتروني"
+ui = ["en", "ar"]
+steps = [
+  { state = "board_home", target = "to_board_web", also = ["board_open_web"] },
+  { state = "board_web", target = "to_board_invite" },
+  { state = "board_invite", target = "to_board_address", typed = true },
+  { state = "board_address", target = "to_board_invited" },
+]
+end = "board_invited"
+
+[[task]]
+id = "board_delete"
+app = "chrome"
+goal.en = "Get rid of the Old kitchen project"
+goal.ar = "أبغى أتخلص من مشروع المطبخ القديم"
+ui = ["en", "ar"]
+steps = [
+  { state = "board_home", target = "to_board_kitchen" },
+  { state = "board_kitchen", target = "to_board_delete" },
+  { state = "board_delete", target = "to_board_deleted" },
+]
+end = "board_deleted"
+
+[[task]]
+id = "board_dark"
+app = "chrome"
+goal.en = "Make this site dark"
+goal.ar = "خلّ ألوان الموقع داكنة"
+ui = ["en", "ar"]
+steps = [
+  { state = "board_home", target = "to_board_account" },
+  { state = "board_account", target = "to_board_look" },
+  { state = "board_look", target = "to_board_dark" },
+]
+end = "board_dark"
+
+# Public websites in Chrome, signed out
+
+[[task]]
+id = "wiki_account"
+app = "chrome"
+goal.en = "Open the form to make myself an account here"
+goal.ar = "افتح لي صفحة التسجيل عشان أسوي حساب هنا"
+ui = ["en", "ar"]
+steps = [
+  { state = "wiki_article", target = "wiki_create_account" },
+]
+end = "wiki_signup"
+
+[[task]]
+id = "wiki_password"
+app = "chrome"
+goal.en = "I forgot my password here, where do I reset it?"
+goal.ar = "نسيت كلمة السر حقتي هنا، وين أغيّرها؟"
+ui = ["en", "ar"]
+steps = [
+  { state = "wiki_article", target = "wiki_log_in" },
+  { state = "wiki_login", target = "wiki_forgot" },
+]
+end = "wiki_reset"
+
+[[task]]
+id = "github_release"
+app = "chrome"
+goal.en = "Open the release page of version 0.1.2"
+goal.ar = "افتح لي صفحة الإصدار 0.1.2"
+ui = ["en"]
+steps = [
+  { state = "github_repo", target = "gh_releases" },
+  { state = "github_releases", target = "gh_v012" },
+]
+end = "github_v012"
+
+[[task]]
+id = "github_closed"
+app = "chrome"
+goal.en = "Show me the pull requests that are already closed"
+goal.ar = "ورّني طلبات السحب (pull requests) المغلقة"
+ui = ["en"]
+steps = [
+  { state = "github_repo", target = "gh_pulls" },
+  { state = "github_pulls", target = "gh_closed" },
+]
+end = "github_pulls_closed"
+
+[[task]]
+id = "map_route"
+app = "chrome"
+goal.en = "Get directions from Dubai Mall to Dubai Marina"
+goal.ar = "أبغى الطريق من دبي مول إلى دبي مارينا"
+ui = ["en", "ar"]
+steps = [
+  { state = "osm_map", target = "osm_directions" },
+  { state = "osm_route", target = "osm_from", typed = true },
+  { state = "osm_from", target = "osm_to", typed = true },
+]
+end = "osm_found"
+
+[[task]]
+id = "map_export"
+app = "chrome"
+goal.en = "Open the panel where I can export this map area"
+goal.ar = "افتح لي المكان اللي أصدّر منه هذا الجزء من الخريطة"
+ui = ["en"]
+steps = [
+  { state = "osm_map", target = "osm_export" },
+]
+end = "osm_export"
+
+[[task]]
+id = "mdn_properties"
+app = "chrome"
+goal.en = "Show me the list of all CSS properties"
+goal.ar = "ورّني قائمة كل خصائص CSS"
+ui = ["en"]
+steps = [
+  { state = "mdn_page", target = "mdn_properties" },
+]
+end = "mdn_properties"
+
+# Desktop apps
+
+[[task]]
+id = "calc_sort"
+app = "calc"
+goal.en = "Sort this table by the first column from Z to A, using the Data menu"
+goal.ar = "رتّب الجدول حسب العمود الأول من الياء إلى الألف، من قائمة بيانات"
+ui = ["en", "ar"]
+steps = [
+  { state = "main", target = "menu_data" },
+  { state = "menu_data", target = "mi_sort" },
+  { state = "sort", target = "so_desc" },
+  { state = "sort_desc", target = "dlg_ok" },
+]
+end = "sorted"
+
+[[task]]
+id = "calc_box"
+app = "calc"
+goal.en = "Put a border all around what I selected, using the Format menu"
+goal.ar = "حط إطار حول الجزء اللي حددته من قائمة تنسيق"
+ui = ["en", "ar"]
+steps = [
+  { state = "main", target = "menu_format" },
+  { state = "menu_format", target = "mi_cells" },
+  { state = "fc_numbers", target = "fc_tab_borders" },
+  { state = "fc_borders", target = "fcb_box" },
+  { state = "fc_box", target = "dlg_ok" },
+]
+end = "boxed"
+
+[[task]]
+id = "calc_currency"
+app = "calc"
+goal.en = "Show this number as money, using the Format menu"
+goal.ar = "اعرض هذا الرقم كعملة من قائمة تنسيق"
+ui = ["en", "ar"]
+steps = [
+  { state = "main", target = "menu_format" },
+  { state = "menu_format", target = "mi_cells", also = ["mi_number_format"] },
+  { state = "fc_numbers", target = "fcn_currency" },
+  { state = "fc_currency", target = "dlg_ok" },
+]
+end = "as_currency"
+
+[[task]]
+id = "writer_table"
+app = "writer"
+goal.en = "Add a table with 2 rows and 2 columns, using the Table menu"
+goal.ar = "أضف جدول من صفين وعمودين من قائمة جدول"
+ui = ["en", "ar"]
+steps = [
+  { state = "main", target = "menu_table" },
+  { state = "menu_table", target = "mi_insert_table" },
+  { state = "insert_table", target = "it_insert" },
+]
+end = "table_added"
+
+[[task]]
+id = "writer_landscape"
+app = "writer"
+goal.en = "Turn the page sideways, using the Format menu"
+goal.ar = "خلّ الصفحة بالعرض من قائمة تنسيق"
+ui = ["en", "ar"]
+steps = [
+  { state = "main", target = "menu_format" },
+  { state = "menu_format", target = "mi_page_style" },
+  { state = "page", target = "pg_landscape" },
+  { state = "page_landscape", target = "pa_ok" },
+]
+end = "landscape"
+
+[[task]]
+id = "writer_shadow"
+app = "writer"
+goal.en = "Give the selected word a shadow, using the Format menu"
+goal.ar = "حط ظل للكلمة المحددة من قائمة تنسيق"
+ui = ["en", "ar"]
+steps = [
+  { state = "main", target = "menu_format" },
+  { state = "menu_format", target = "mi_character", also = ["mi_text"] },
+  { state = "font_effects", target = "fe_shadow" },
+  { state = "font_shadow", target = "pa_ok" },
+]
+end = "shadowed"
+
+[[task]]
+id = "paint_half"
+app = "paint"
+goal.en = "Make the picture half its size"
+goal.ar = "صغّر الصورة إلى نصف حجمها"
+ui = ["en"]
+steps = [
+  { state = "main", target = "resize" },
+  { state = "resize", target = "rs_width", typed = true },
+  { state = "resize_half", target = "rs_ok" },
+]
+end = "halved"
+
+[[task]]
+id = "paint_width"
+app = "paint"
+goal.en = "Make the picture 800 pixels wide in its properties"
+goal.ar = "خلّ عرض الصورة 800 بكسل من خصائصها"
+ui = ["en"]
+steps = [
+  { state = "main", target = "menu_file" },
+  { state = "menu_file", target = "mi_properties" },
+  { state = "properties", target = "ip_width", typed = true },
+  { state = "properties_800", target = "ip_ok" },
+]
+end = "width_800"
+
+[[task]]
+id = "settings_mouse"
+app = "settings"
+goal.en = "Take me to the page where I set the mouse pointer speed"
+goal.ar = "ودّني لصفحة سرعة مؤشر الماوس"
+ui = ["en"]
+steps = [
+  { state = "display", target = "nav_bluetooth" },
+  { state = "bluetooth", target = "bt_mouse" },
+]
+end = "mouse"
+
+[[task]]
+id = "settings_language"
+app = "settings"
+goal.en = "Open the list of languages I can add to Windows"
+goal.ar = "افتح لي قائمة اللغات اللي أقدر أضيفها لويندوز"
+ui = ["en"]
+steps = [
+  { state = "display", target = "nav_time_language" },
+  { state = "time_language", target = "tl_language" },
+  { state = "language", target = "lang_add" },
+]
+end = "language_list"

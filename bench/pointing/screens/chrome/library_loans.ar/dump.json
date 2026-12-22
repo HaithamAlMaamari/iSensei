@@ -1,0 +1,1089 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "chrome.exe",
+  "title": "‫مكتبة المدينة - Google Chrome‬",
+  "class_name": "Chrome_WidgetWin_1",
+  "owner_title": "",
+  "rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  1920,
+  1032
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 13 mirrored 0"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 12,
+  "accessibility": 370,
+  "ocr": 388,
+  "candidates": 0,
+  "total": 806
+ },
+ "counts": {
+  "accessibility_nodes": 60,
+  "ocr_lines": 16,
+  "candidates": 25,
+  "from_accessibility": 25,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "علامة تبويب البحث",
+   "containers": [
+    "مكتبة المدينة - Google Chrome"
+   ],
+   "rect": {
+    "left": 1886,
+    "top": 6,
+    "right": 1914,
+    "bottom": 34
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "TabItem",
+   "name": "مكتبة المدينة",
+   "containers": [
+    "مكتبة المدينة - Google Chrome"
+   ],
+   "automation_id": "view_20",
+   "rect": {
+    "left": 1636,
+    "top": 0,
+    "right": 1892,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إغلاق",
+   "containers": [
+    "مكتبة المدينة - Google Chrome"
+   ],
+   "rect": {
+    "left": 1650,
+    "top": 7,
+    "right": 1676,
+    "bottom": 33
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "علامة تبويب جديدة",
+   "containers": [
+    "مكتبة المدينة - Google Chrome"
+   ],
+   "rect": {
+    "left": 1614,
+    "top": 0,
+    "right": 1642,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "تصغير",
+   "containers": [
+    "مكتبة المدينة - Google Chrome"
+   ],
+   "automation_id": "view_1",
+   "rect": {
+    "left": 91,
+    "top": 0,
+    "right": 137,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "استعادة",
+   "containers": [
+    "مكتبة المدينة - Google Chrome"
+   ],
+   "automation_id": "view_3",
+   "rect": {
+    "left": 45,
+    "top": 0,
+    "right": 91,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إغلاق",
+   "containers": [
+    "مكتبة المدينة - Google Chrome"
+   ],
+   "ocr_text": "X",
+   "automation_id": "view_4",
+   "rect": {
+    "left": 0,
+    "top": 0,
+    "right": 45,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "رجوع",
+   "containers": [
+    "مكتبة المدينة - Google Chrome"
+   ],
+   "automation_id": "view_1001",
+   "rect": {
+    "left": 1880,
+    "top": 46,
+    "right": 1920,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إلى الأمام",
+   "containers": [
+    "مكتبة المدينة - Google Chrome"
+   ],
+   "automation_id": "view_1002",
+   "rect": {
+    "left": 1844,
+    "top": 46,
+    "right": 1878,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إعادة التحميل",
+   "containers": [
+    "مكتبة المدينة - Google Chrome"
+   ],
+   "automation_id": "view_1003",
+   "rect": {
+    "left": 1808,
+    "top": 46,
+    "right": 1842,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "ملف",
+   "containers": [
+    "مكتبة المدينة - Google Chrome"
+   ],
+   "automation_id": "view_1011",
+   "rect": {
+    "left": 1738,
+    "top": 51,
+    "right": 1794,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "شريط العناوين والبحث",
+   "containers": [
+    "مكتبة المدينة - Google Chrome"
+   ],
+   "value": "C:/isensei-demo/guide-sites.html?lang=ar",
+   "automation_id": "view_1012",
+   "rect": {
+    "left": 129,
+    "top": 51,
+    "right": 1730,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "وضع إشارة مرجعية لعلامة التبويب هذه",
+   "containers": [
+    "مكتبة المدينة - Google Chrome"
+   ],
+   "rect": {
+    "left": 97,
+    "top": 51,
+    "right": 121,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "أنت",
+   "containers": [
+    "مكتبة المدينة - Google Chrome"
+   ],
+   "automation_id": "view_1018",
+   "rect": {
+    "left": 42,
+    "top": 46,
+    "right": 76,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Chrome",
+   "containers": [
+    "مكتبة المدينة - Google Chrome"
+   ],
+   "automation_id": "view_1007",
+   "rect": {
+    "left": 0,
+    "top": 46,
+    "right": 40,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "الفهرس",
+   "containers": [
+    "مكتبة المدينة - Google Chrome"
+   ],
+   "rect": {
+    "left": 1681,
+    "top": 110,
+    "right": 1734,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "كتبي المستعارة",
+   "containers": [
+    "مكتبة المدينة - Google Chrome"
+   ],
+   "rect": {
+    "left": 1546,
+    "top": 110,
+    "right": 1654,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "القاعات",
+   "containers": [
+    "مكتبة المدينة - Google Chrome"
+   ],
+   "rect": {
+    "left": 1465,
+    "top": 110,
+    "right": 1519,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "الفعاليات",
+   "containers": [
+    "مكتبة المدينة - Google Chrome"
+   ],
+   "rect": {
+    "left": 1374,
+    "top": 110,
+    "right": 1438,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "مساعدة",
+   "containers": [
+    "مكتبة المدينة - Google Chrome"
+   ],
+   "rect": {
+    "left": 110,
+    "top": 101,
+    "right": 146,
+    "bottom": 145
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "الإعدادات",
+   "containers": [
+    "مكتبة المدينة - Google Chrome"
+   ],
+   "rect": {
+    "left": 40,
+    "top": 101,
+    "right": 83,
+    "bottom": 145
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "تمديد",
+   "containers": [
+    "طريق البحر",
+    "مكتبة المدينة - Google Chrome"
+   ],
+   "rect": {
+    "left": 429,
+    "top": 284,
+    "right": 506,
+    "bottom": 331
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "تمديد",
+   "containers": [
+    "حدائق الصحراء",
+    "مكتبة المدينة - Google Chrome"
+   ],
+   "rect": {
+    "left": 429,
+    "top": 378,
+    "right": 506,
+    "bottom": 424
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "تمديد",
+   "containers": [
+    "رياضيات سهلة",
+    "مكتبة المدينة - Google Chrome"
+   ],
+   "rect": {
+    "left": 429,
+    "top": 471,
+    "right": 506,
+    "bottom": 518
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "Document",
+   "name": "مكتبة المدينة",
+   "nearby_text": [
+    "كتبي المستعارة",
+    "طريق البحر",
+    "حدائق الصحراء",
+    "رياضيات سهلة",
+    "موعد الإرجاع 4 مايو",
+    "موعد الإرجاع 6 مايو",
+    "موعد الإرجاع 9 مايو"
+   ],
+   "containers": [
+    "مكتبة المدينة - Google Chrome"
+   ],
+   "ocr_text": "العهري كتيللمستعارة للقلعلت | كتبي المستعارة | موعد الإرجاع 4 مايو | طريق البحر | موعد الإرجاع 6 مايو | حدائق الصحراء | موعد الإرجاع 9 مايو | رياصيات سهلة",
+   "automation_id": "RootWebArea",
+   "rect": {
+    "left": 0,
+    "top": 87,
+    "right": 1920,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "مكتبة المدينة",
+   "rect": {
+    "left": 1784,
+    "top": 13,
+    "right": 1871,
+    "bottom": 28
+   },
+   "words": [
+    {
+     "text": "مكتبة",
+     "rect": {
+      "left": 1821,
+      "top": 13,
+      "right": 1871,
+      "bottom": 28
+     }
+    },
+    {
+     "text": "المدينة",
+     "rect": {
+      "left": 1784,
+      "top": 16,
+      "right": 1817,
+      "bottom": 27
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "X",
+   "rect": {
+    "left": 17,
+    "top": 15,
+    "right": 28,
+    "bottom": 26
+   },
+   "words": [
+    {
+     "text": "X",
+     "rect": {
+      "left": 17,
+      "top": 15,
+      "right": 28,
+      "bottom": 26
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "ي @ ملف C:ftsensei-demo/guide-sites.html?lang=ar",
+   "rect": {
+    "left": 1470,
+    "top": 56,
+    "right": 1903,
+    "bottom": 72
+   },
+   "words": [
+    {
+     "text": "ي",
+     "rect": {
+      "left": 1818,
+      "top": 56,
+      "right": 1903,
+      "bottom": 70
+     }
+    },
+    {
+     "text": "@",
+     "rect": {
+      "left": 1775,
+      "top": 56,
+      "right": 1789,
+      "bottom": 71
+     }
+    },
+    {
+     "text": "ملف",
+     "rect": {
+      "left": 1746,
+      "top": 58,
+      "right": 1768,
+      "bottom": 68
+     }
+    },
+    {
+     "text": "C:ftsensei-demo/guide-sites.html?lang=ar",
+     "rect": {
+      "left": 1470,
+      "top": 58,
+      "right": 1730,
+      "bottom": 72
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "مكتبة المدينة",
+   "rect": {
+    "left": 1763,
+    "top": 114,
+    "right": 1879,
+    "bottom": 137
+   },
+   "words": [
+    {
+     "text": "مكتبة",
+     "rect": {
+      "left": 1832,
+      "top": 114,
+      "right": 1879,
+      "bottom": 137
+     }
+    },
+    {
+     "text": "المدينة",
+     "rect": {
+      "left": 1763,
+      "top": 115,
+      "right": 1823,
+      "bottom": 137
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الفعاليات",
+   "rect": {
+    "left": 1374,
+    "top": 116,
+    "right": 1437,
+    "bottom": 132
+   },
+   "words": [
+    {
+     "text": "الفعاليات",
+     "rect": {
+      "left": 1374,
+      "top": 116,
+      "right": 1437,
+      "bottom": 132
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "العهري كتيللمستعارة للقلعلت",
+   "rect": {
+    "left": 1466,
+    "top": 116,
+    "right": 1735,
+    "bottom": 135
+   },
+   "words": [
+    {
+     "text": "العهري",
+     "rect": {
+      "left": 1682,
+      "top": 116,
+      "right": 1735,
+      "bottom": 134
+     }
+    },
+    {
+     "text": "كتيللمستعارة",
+     "rect": {
+      "left": 1547,
+      "top": 116,
+      "right": 1655,
+      "bottom": 135
+     }
+    },
+    {
+     "text": "للقلعلت",
+     "rect": {
+      "left": 1466,
+      "top": 116,
+      "right": 1519,
+      "bottom": 132
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "كتبي المستعارة",
+   "rect": {
+    "left": 1299,
+    "top": 204,
+    "right": 1508,
+    "bottom": 241
+   },
+   "words": [
+    {
+     "text": "كتبي",
+     "rect": {
+      "left": 1443,
+      "top": 204,
+      "right": 1508,
+      "bottom": 241
+     }
+    },
+    {
+     "text": "المستعارة",
+     "rect": {
+      "left": 1299,
+      "top": 206,
+      "right": 1430,
+      "bottom": 241
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "موعد الإرجاع 4 مايو",
+   "rect": {
+    "left": 519,
+    "top": 301,
+    "right": 651,
+    "bottom": 319
+   },
+   "words": [
+    {
+     "text": "موعد",
+     "rect": {
+      "left": 615,
+      "top": 306,
+      "right": 651,
+      "bottom": 319
+     }
+    },
+    {
+     "text": "الإرجاع",
+     "rect": {
+      "left": 567,
+      "top": 301,
+      "right": 610,
+      "bottom": 319
+     }
+    },
+    {
+     "text": "4",
+     "rect": {
+      "left": 553,
+      "top": 302,
+      "right": 562,
+      "bottom": 315
+     }
+    },
+    {
+     "text": "مايو",
+     "rect": {
+      "left": 519,
+      "top": 301,
+      "right": 547,
+      "bottom": 319
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "طريق البحر",
+   "rect": {
+    "left": 1412,
+    "top": 301,
+    "right": 1490,
+    "bottom": 319
+   },
+   "words": [
+    {
+     "text": "طريق",
+     "rect": {
+      "left": 1450,
+      "top": 301,
+      "right": 1490,
+      "bottom": 319
+     }
+    },
+    {
+     "text": "البحر",
+     "rect": {
+      "left": 1412,
+      "top": 301,
+      "right": 1445,
+      "bottom": 319
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "تمديد",
+   "rect": {
+    "left": 449,
+    "top": 303,
+    "right": 487,
+    "bottom": 318
+   },
+   "words": [
+    {
+     "text": "تمديد",
+     "rect": {
+      "left": 449,
+      "top": 303,
+      "right": 487,
+      "bottom": 318
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "موعد الإرجاع 6 مايو",
+   "rect": {
+    "left": 519,
+    "top": 394,
+    "right": 651,
+    "bottom": 412
+   },
+   "words": [
+    {
+     "text": "موعد",
+     "rect": {
+      "left": 615,
+      "top": 399,
+      "right": 651,
+      "bottom": 412
+     }
+    },
+    {
+     "text": "الإرجاع",
+     "rect": {
+      "left": 567,
+      "top": 394,
+      "right": 610,
+      "bottom": 412
+     }
+    },
+    {
+     "text": "6",
+     "rect": {
+      "left": 553,
+      "top": 395,
+      "right": 562,
+      "bottom": 408
+     }
+    },
+    {
+     "text": "مايو",
+     "rect": {
+      "left": 519,
+      "top": 394,
+      "right": 547,
+      "bottom": 412
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "حدائق الصحراء",
+   "rect": {
+    "left": 1392,
+    "top": 394,
+    "right": 1491,
+    "bottom": 411
+   },
+   "words": [
+    {
+     "text": "حدائق",
+     "rect": {
+      "left": 1451,
+      "top": 394,
+      "right": 1491,
+      "bottom": 411
+     }
+    },
+    {
+     "text": "الصحراء",
+     "rect": {
+      "left": 1392,
+      "top": 394,
+      "right": 1445,
+      "bottom": 411
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "تمديد",
+   "rect": {
+    "left": 449,
+    "top": 396,
+    "right": 487,
+    "bottom": 411
+   },
+   "words": [
+    {
+     "text": "تمديد",
+     "rect": {
+      "left": 449,
+      "top": 396,
+      "right": 487,
+      "bottom": 411
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "موعد الإرجاع 9 مايو",
+   "rect": {
+    "left": 519,
+    "top": 488,
+    "right": 651,
+    "bottom": 506
+   },
+   "words": [
+    {
+     "text": "موعد",
+     "rect": {
+      "left": 615,
+      "top": 493,
+      "right": 651,
+      "bottom": 506
+     }
+    },
+    {
+     "text": "الإرجاع",
+     "rect": {
+      "left": 567,
+      "top": 488,
+      "right": 610,
+      "bottom": 506
+     }
+    },
+    {
+     "text": "9",
+     "rect": {
+      "left": 553,
+      "top": 489,
+      "right": 562,
+      "bottom": 502
+     }
+    },
+    {
+     "text": "مايو",
+     "rect": {
+      "left": 519,
+      "top": 488,
+      "right": 547,
+      "bottom": 506
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "رياصيات سهلة",
+   "rect": {
+    "left": 1390,
+    "top": 488,
+    "right": 1490,
+    "bottom": 506
+   },
+   "words": [
+    {
+     "text": "رياصيات",
+     "rect": {
+      "left": 1431,
+      "top": 488,
+      "right": 1490,
+      "bottom": 506
+     }
+    },
+    {
+     "text": "سهلة",
+     "rect": {
+      "left": 1390,
+      "top": 488,
+      "right": 1424,
+      "bottom": 506
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "تمديد",
+   "rect": {
+    "left": 449,
+    "top": 490,
+    "right": 487,
+    "bottom": 505
+   },
+   "words": [
+    {
+     "text": "تمديد",
+     "rect": {
+      "left": 449,
+      "top": 490,
+      "right": 487,
+      "bottom": 505
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  }
+ ]
+}

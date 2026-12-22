@@ -1,0 +1,1099 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "chrome.exe",
+  "title": "City Library - Google Chrome",
+  "class_name": "Chrome_WidgetWin_1",
+  "owner_title": "",
+  "rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  1920,
+  1032
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 12 mirrored 0"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 11,
+  "accessibility": 372,
+  "ocr": 382,
+  "candidates": 0,
+  "total": 798
+ },
+ "counts": {
+  "accessibility_nodes": 62,
+  "ocr_lines": 16,
+  "candidates": 25,
+  "from_accessibility": 25,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Tab search",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "rect": {
+    "left": 6,
+    "top": 6,
+    "right": 34,
+    "bottom": 34
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "TabItem",
+   "name": "City Library",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "automation_id": "view_20",
+   "rect": {
+    "left": 28,
+    "top": 0,
+    "right": 284,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "rect": {
+    "left": 244,
+    "top": 7,
+    "right": 270,
+    "bottom": 33
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "New Tab",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "rect": {
+    "left": 278,
+    "top": 0,
+    "right": 306,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimize",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "automation_id": "view_1",
+   "rect": {
+    "left": 1783,
+    "top": 0,
+    "right": 1828,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Restore",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "automation_id": "view_3",
+   "rect": {
+    "left": 1828,
+    "top": 0,
+    "right": 1874,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "automation_id": "view_4",
+   "rect": {
+    "left": 1874,
+    "top": 0,
+    "right": 1920,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Back",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "automation_id": "view_1001",
+   "rect": {
+    "left": 0,
+    "top": 46,
+    "right": 40,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Forward",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "automation_id": "view_1002",
+   "rect": {
+    "left": 42,
+    "top": 46,
+    "right": 76,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Reload",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "automation_id": "view_1003",
+   "rect": {
+    "left": 78,
+    "top": 46,
+    "right": 112,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "File",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "automation_id": "view_1011",
+   "rect": {
+    "left": 126,
+    "top": 51,
+    "right": 177,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Address and search bar",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "value": "C:/isensei-demo/guide-sites.html?lang=en",
+   "automation_id": "view_1012",
+   "rect": {
+    "left": 185,
+    "top": 51,
+    "right": 1791,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Bookmark this tab",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "rect": {
+    "left": 1799,
+    "top": 51,
+    "right": 1823,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "You",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "automation_id": "view_1018",
+   "rect": {
+    "left": 1844,
+    "top": 46,
+    "right": 1878,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Chrome",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "automation_id": "view_1007",
+   "rect": {
+    "left": 1880,
+    "top": 46,
+    "right": 1920,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Catalogue",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "rect": {
+    "left": 187,
+    "top": 110,
+    "right": 264,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "My loans",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "rect": {
+    "left": 291,
+    "top": 110,
+    "right": 360,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Rooms",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "rect": {
+    "left": 387,
+    "top": 110,
+    "right": 440,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Events",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "ocr_text": "كلمعي",
+   "rect": {
+    "left": 467,
+    "top": 110,
+    "right": 516,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Help",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "rect": {
+    "left": 1774,
+    "top": 101,
+    "right": 1810,
+    "bottom": 145
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Settings",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "rect": {
+    "left": 1837,
+    "top": 101,
+    "right": 1880,
+    "bottom": 145
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Reserve",
+   "containers": [
+    "Room 1",
+    "City Library - Google Chrome"
+   ],
+   "rect": {
+    "left": 429,
+    "top": 477,
+    "right": 525,
+    "bottom": 523
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Reserve",
+   "containers": [
+    "Room 2",
+    "City Library - Google Chrome"
+   ],
+   "rect": {
+    "left": 802,
+    "top": 477,
+    "right": 898,
+    "bottom": 523
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Reserve",
+   "containers": [
+    "Room 3",
+    "City Library - Google Chrome"
+   ],
+   "rect": {
+    "left": 1175,
+    "top": 477,
+    "right": 1272,
+    "bottom": 523
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "Document",
+   "name": "City Library",
+   "nearby_text": [
+    "Study rooms",
+    "Room 1",
+    "Room 2",
+    "Room 3",
+    "Room 2 is reserved for you tomorrow.",
+    "2 seats",
+    "4 seats",
+    "6 seats"
+   ],
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "ocr_text": "My loans Rooms علاوعلقلق | Room 2 is reserved for you tomorrow. | Study rooms | Room 1 | Room 2 | Room 3 | 2 seats | 4 seats | 6 seats",
+   "automation_id": "RootWebArea",
+   "rect": {
+    "left": 0,
+    "top": 87,
+    "right": 1920,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "e City Library",
+   "rect": {
+    "left": 49,
+    "top": 13,
+    "right": 132,
+    "bottom": 29
+   },
+   "words": [
+    {
+     "text": "e",
+     "rect": {
+      "left": 49,
+      "top": 13,
+      "right": 63,
+      "bottom": 27
+     }
+    },
+    {
+     "text": "City",
+     "rect": {
+      "left": 72,
+      "top": 16,
+      "right": 93,
+      "bottom": 29
+     }
+    },
+    {
+     "text": "Library",
+     "rect": {
+      "left": 96,
+      "top": 16,
+      "right": 132,
+      "bottom": 29
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "C @ File",
+   "rect": {
+    "left": 88,
+    "top": 56,
+    "right": 169,
+    "bottom": 71
+   },
+   "words": [
+    {
+     "text": "C",
+     "rect": {
+      "left": 88,
+      "top": 56,
+      "right": 102,
+      "bottom": 70
+     }
+    },
+    {
+     "text": "@",
+     "rect": {
+      "left": 131,
+      "top": 56,
+      "right": 145,
+      "bottom": 71
+     }
+    },
+    {
+     "text": "File",
+     "rect": {
+      "left": 151,
+      "top": 58,
+      "right": 169,
+      "bottom": 68
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "City Library",
+   "rect": {
+    "left": 41,
+    "top": 115,
+    "right": 160,
+    "bottom": 138
+   },
+   "words": [
+    {
+     "text": "City",
+     "rect": {
+      "left": 41,
+      "top": 115,
+      "right": 81,
+      "bottom": 137
+     }
+    },
+    {
+     "text": "Library",
+     "rect": {
+      "left": 88,
+      "top": 115,
+      "right": 160,
+      "bottom": 138
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "My loans Rooms علاوعلقلق",
+   "rect": {
+    "left": 187,
+    "top": 116,
+    "right": 439,
+    "bottom": 134
+   },
+   "words": [
+    {
+     "text": "My",
+     "rect": {
+      "left": 292,
+      "top": 117,
+      "right": 316,
+      "bottom": 134
+     }
+    },
+    {
+     "text": "loans",
+     "rect": {
+      "left": 321,
+      "top": 116,
+      "right": 360,
+      "bottom": 129
+     }
+    },
+    {
+     "text": "Rooms",
+     "rect": {
+      "left": 389,
+      "top": 117,
+      "right": 439,
+      "bottom": 129
+     }
+    },
+    {
+     "text": "علاوعلقلق",
+     "rect": {
+      "left": 187,
+      "top": 116,
+      "right": 264,
+      "bottom": 133
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "كلمعي",
+   "rect": {
+    "left": 467,
+    "top": 117,
+    "right": 516,
+    "bottom": 132
+   },
+   "words": [
+    {
+     "text": "كلمعي",
+     "rect": {
+      "left": 467,
+      "top": 117,
+      "right": 516,
+      "bottom": 132
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Room 2 is reserved for you tomorrow.",
+   "rect": {
+    "left": 431,
+    "top": 214,
+    "right": 714,
+    "bottom": 232
+   },
+   "words": [
+    {
+     "text": "Room",
+     "rect": {
+      "left": 431,
+      "top": 215,
+      "right": 474,
+      "bottom": 228
+     }
+    },
+    {
+     "text": "2",
+     "rect": {
+      "left": 480,
+      "top": 215,
+      "right": 488,
+      "bottom": 228
+     }
+    },
+    {
+     "text": "is",
+     "rect": {
+      "left": 494,
+      "top": 214,
+      "right": 504,
+      "bottom": 228
+     }
+    },
+    {
+     "text": "reserved",
+     "rect": {
+      "left": 510,
+      "top": 214,
+      "right": 572,
+      "bottom": 228
+     }
+    },
+    {
+     "text": "for",
+     "rect": {
+      "left": 578,
+      "top": 214,
+      "right": 599,
+      "bottom": 228
+     }
+    },
+    {
+     "text": "you",
+     "rect": {
+      "left": 603,
+      "top": 218,
+      "right": 630,
+      "bottom": 232
+     }
+    },
+    {
+     "text": "tomorrow.",
+     "rect": {
+      "left": 636,
+      "top": 215,
+      "right": 714,
+      "bottom": 228
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Study rooms",
+   "rect": {
+    "left": 412,
+    "top": 285,
+    "right": 612,
+    "bottom": 320
+   },
+   "words": [
+    {
+     "text": "Study",
+     "rect": {
+      "left": 412,
+      "top": 285,
+      "right": 502,
+      "bottom": 320
+     }
+    },
+    {
+     "text": "rooms",
+     "rect": {
+      "left": 513,
+      "top": 294,
+      "right": 612,
+      "bottom": 312
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Room 1",
+   "rect": {
+    "left": 431,
+    "top": 393,
+    "right": 498,
+    "bottom": 408
+   },
+   "words": [
+    {
+     "text": "Room",
+     "rect": {
+      "left": 431,
+      "top": 393,
+      "right": 484,
+      "bottom": 408
+     }
+    },
+    {
+     "text": "1",
+     "rect": {
+      "left": 492,
+      "top": 393,
+      "right": 498,
+      "bottom": 408
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Room 2",
+   "rect": {
+    "left": 804,
+    "top": 393,
+    "right": 874,
+    "bottom": 408
+   },
+   "words": [
+    {
+     "text": "Room",
+     "rect": {
+      "left": 804,
+      "top": 393,
+      "right": 857,
+      "bottom": 408
+     }
+    },
+    {
+     "text": "2",
+     "rect": {
+      "left": 864,
+      "top": 393,
+      "right": 874,
+      "bottom": 408
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Room 3",
+   "rect": {
+    "left": 1177,
+    "top": 393,
+    "right": 1247,
+    "bottom": 408
+   },
+   "words": [
+    {
+     "text": "Room",
+     "rect": {
+      "left": 1177,
+      "top": 393,
+      "right": 1230,
+      "bottom": 408
+     }
+    },
+    {
+     "text": "3",
+     "rect": {
+      "left": 1237,
+      "top": 393,
+      "right": 1247,
+      "bottom": 408
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "2 seats",
+   "rect": {
+    "left": 430,
+    "top": 442,
+    "right": 481,
+    "bottom": 455
+   },
+   "words": [
+    {
+     "text": "2",
+     "rect": {
+      "left": 430,
+      "top": 442,
+      "right": 438,
+      "bottom": 455
+     }
+    },
+    {
+     "text": "seats",
+     "rect": {
+      "left": 444,
+      "top": 442,
+      "right": 481,
+      "bottom": 455
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "4 seats",
+   "rect": {
+    "left": 802,
+    "top": 442,
+    "right": 854,
+    "bottom": 455
+   },
+   "words": [
+    {
+     "text": "4",
+     "rect": {
+      "left": 802,
+      "top": 442,
+      "right": 812,
+      "bottom": 455
+     }
+    },
+    {
+     "text": "seats",
+     "rect": {
+      "left": 817,
+      "top": 442,
+      "right": 854,
+      "bottom": 455
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "6 seats",
+   "rect": {
+    "left": 1177,
+    "top": 442,
+    "right": 1227,
+    "bottom": 455
+   },
+   "words": [
+    {
+     "text": "6",
+     "rect": {
+      "left": 1177,
+      "top": 442,
+      "right": 1185,
+      "bottom": 455
+     }
+    },
+    {
+     "text": "seats",
+     "rect": {
+      "left": 1190,
+      "top": 442,
+      "right": 1227,
+      "bottom": 455
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Reserve",
+   "rect": {
+    "left": 449,
+    "top": 494,
+    "right": 506,
+    "bottom": 507
+   },
+   "words": [
+    {
+     "text": "Reserve",
+     "rect": {
+      "left": 449,
+      "top": 494,
+      "right": 506,
+      "bottom": 507
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Reserve",
+   "rect": {
+    "left": 823,
+    "top": 494,
+    "right": 879,
+    "bottom": 507
+   },
+   "words": [
+    {
+     "text": "Reserve",
+     "rect": {
+      "left": 823,
+      "top": 494,
+      "right": 879,
+      "bottom": 507
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Reserve",
+   "rect": {
+    "left": 1196,
+    "top": 494,
+    "right": 1252,
+    "bottom": 507
+   },
+   "words": [
+    {
+     "text": "Reserve",
+     "rect": {
+      "left": 1196,
+      "top": 494,
+      "right": 1252,
+      "bottom": 507
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}

@@ -1,0 +1,1108 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "chrome.exe",
+  "title": "City Library - Google Chrome",
+  "class_name": "Chrome_WidgetWin_1",
+  "owner_title": "",
+  "rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  1920,
+  1032
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 15 mirrored 0"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 10,
+  "accessibility": 370,
+  "ocr": 378,
+  "candidates": 0,
+  "total": 792
+ },
+ "counts": {
+  "accessibility_nodes": 62,
+  "ocr_lines": 16,
+  "candidates": 25,
+  "from_accessibility": 25,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Tab search",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "rect": {
+    "left": 6,
+    "top": 6,
+    "right": 34,
+    "bottom": 34
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "TabItem",
+   "name": "City Library",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "automation_id": "view_20",
+   "rect": {
+    "left": 28,
+    "top": 0,
+    "right": 284,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "rect": {
+    "left": 244,
+    "top": 7,
+    "right": 270,
+    "bottom": 33
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "New Tab",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "rect": {
+    "left": 278,
+    "top": 0,
+    "right": 306,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimize",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "automation_id": "view_1",
+   "rect": {
+    "left": 1783,
+    "top": 0,
+    "right": 1828,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Restore",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "automation_id": "view_3",
+   "rect": {
+    "left": 1828,
+    "top": 0,
+    "right": 1874,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "automation_id": "view_4",
+   "rect": {
+    "left": 1874,
+    "top": 0,
+    "right": 1920,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Back",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "automation_id": "view_1001",
+   "rect": {
+    "left": 0,
+    "top": 46,
+    "right": 40,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Forward",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "automation_id": "view_1002",
+   "rect": {
+    "left": 42,
+    "top": 46,
+    "right": 76,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Reload",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "automation_id": "view_1003",
+   "rect": {
+    "left": 78,
+    "top": 46,
+    "right": 112,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "File",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "automation_id": "view_1011",
+   "rect": {
+    "left": 126,
+    "top": 51,
+    "right": 177,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Address and search bar",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "value": "C:/isensei-demo/guide-sites.html?lang=en",
+   "automation_id": "view_1012",
+   "rect": {
+    "left": 185,
+    "top": 51,
+    "right": 1791,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Bookmark this tab",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "rect": {
+    "left": 1799,
+    "top": 51,
+    "right": 1823,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "You",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "automation_id": "view_1018",
+   "rect": {
+    "left": 1844,
+    "top": 46,
+    "right": 1878,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Chrome",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "automation_id": "view_1007",
+   "rect": {
+    "left": 1880,
+    "top": 46,
+    "right": 1920,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Catalogue",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "rect": {
+    "left": 187,
+    "top": 110,
+    "right": 264,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "My loans",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "rect": {
+    "left": 291,
+    "top": 110,
+    "right": 360,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Rooms",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "rect": {
+    "left": 387,
+    "top": 110,
+    "right": 440,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Events",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "ocr_text": "كلمعي",
+   "rect": {
+    "left": 467,
+    "top": 110,
+    "right": 516,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Help",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "rect": {
+    "left": 1774,
+    "top": 101,
+    "right": 1810,
+    "bottom": 145
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Settings",
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "rect": {
+    "left": 1837,
+    "top": 101,
+    "right": 1880,
+    "bottom": 145
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Renew",
+   "containers": [
+    "The Sea Road",
+    "City Library - Google Chrome"
+   ],
+   "rect": {
+    "left": 1403,
+    "top": 359,
+    "right": 1491,
+    "bottom": 405
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Renew",
+   "containers": [
+    "Desert Gardens",
+    "City Library - Google Chrome"
+   ],
+   "rect": {
+    "left": 1403,
+    "top": 452,
+    "right": 1491,
+    "bottom": 499
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "Document",
+   "name": "City Library",
+   "nearby_text": [
+    "My loans",
+    "The Sea Road",
+    "Desert Gardens",
+    "Easy Maths",
+    "Desert Gardens was renewed.",
+    "Due 4 May",
+    "Due 20 May",
+    "Due 9 May"
+   ],
+   "containers": [
+    "City Library - Google Chrome"
+   ],
+   "ocr_text": "My loans Rooms علاوعلقلق | My loans | Desert Gardens was renewed. | The Sea Road | Due 4 May | Desert Gardens | Due 20 May | Easy Maths | Due 9 May",
+   "automation_id": "RootWebArea",
+   "rect": {
+    "left": 0,
+    "top": 87,
+    "right": 1920,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Renew",
+   "containers": [
+    "Easy Maths",
+    "City Library - Google Chrome"
+   ],
+   "rect": {
+    "left": 1403,
+    "top": 546,
+    "right": 1491,
+    "bottom": 592
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "e City Library",
+   "rect": {
+    "left": 49,
+    "top": 13,
+    "right": 132,
+    "bottom": 29
+   },
+   "words": [
+    {
+     "text": "e",
+     "rect": {
+      "left": 49,
+      "top": 13,
+      "right": 63,
+      "bottom": 27
+     }
+    },
+    {
+     "text": "City",
+     "rect": {
+      "left": 72,
+      "top": 16,
+      "right": 93,
+      "bottom": 29
+     }
+    },
+    {
+     "text": "Library",
+     "rect": {
+      "left": 96,
+      "top": 16,
+      "right": 132,
+      "bottom": 29
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "C @ File",
+   "rect": {
+    "left": 88,
+    "top": 56,
+    "right": 169,
+    "bottom": 71
+   },
+   "words": [
+    {
+     "text": "C",
+     "rect": {
+      "left": 88,
+      "top": 56,
+      "right": 102,
+      "bottom": 70
+     }
+    },
+    {
+     "text": "@",
+     "rect": {
+      "left": 131,
+      "top": 56,
+      "right": 145,
+      "bottom": 71
+     }
+    },
+    {
+     "text": "File",
+     "rect": {
+      "left": 151,
+      "top": 58,
+      "right": 169,
+      "bottom": 68
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "City Library",
+   "rect": {
+    "left": 41,
+    "top": 115,
+    "right": 160,
+    "bottom": 138
+   },
+   "words": [
+    {
+     "text": "City",
+     "rect": {
+      "left": 41,
+      "top": 115,
+      "right": 81,
+      "bottom": 137
+     }
+    },
+    {
+     "text": "Library",
+     "rect": {
+      "left": 88,
+      "top": 115,
+      "right": 160,
+      "bottom": 138
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "My loans Rooms علاوعلقلق",
+   "rect": {
+    "left": 187,
+    "top": 116,
+    "right": 439,
+    "bottom": 134
+   },
+   "words": [
+    {
+     "text": "My",
+     "rect": {
+      "left": 292,
+      "top": 117,
+      "right": 316,
+      "bottom": 134
+     }
+    },
+    {
+     "text": "loans",
+     "rect": {
+      "left": 321,
+      "top": 116,
+      "right": 360,
+      "bottom": 129
+     }
+    },
+    {
+     "text": "Rooms",
+     "rect": {
+      "left": 389,
+      "top": 117,
+      "right": 439,
+      "bottom": 129
+     }
+    },
+    {
+     "text": "علاوعلقلق",
+     "rect": {
+      "left": 187,
+      "top": 116,
+      "right": 264,
+      "bottom": 133
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "كلمعي",
+   "rect": {
+    "left": 467,
+    "top": 117,
+    "right": 516,
+    "bottom": 132
+   },
+   "words": [
+    {
+     "text": "كلمعي",
+     "rect": {
+      "left": 467,
+      "top": 117,
+      "right": 516,
+      "bottom": 132
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "My loans",
+   "rect": {
+    "left": 413,
+    "top": 205,
+    "right": 554,
+    "bottom": 240
+   },
+   "words": [
+    {
+     "text": "My",
+     "rect": {
+      "left": 413,
+      "top": 207,
+      "right": 461,
+      "bottom": 240
+     }
+    },
+    {
+     "text": "loans",
+     "rect": {
+      "left": 472,
+      "top": 205,
+      "right": 554,
+      "bottom": 232
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Desert Gardens was renewed.",
+   "rect": {
+    "left": 431,
+    "top": 288,
+    "right": 651,
+    "bottom": 302
+   },
+   "words": [
+    {
+     "text": "Desert",
+     "rect": {
+      "left": 431,
+      "top": 289,
+      "right": 479,
+      "bottom": 302
+     }
+    },
+    {
+     "text": "Gardens",
+     "rect": {
+      "left": 484,
+      "top": 288,
+      "right": 545,
+      "bottom": 302
+     }
+    },
+    {
+     "text": "was",
+     "rect": {
+      "left": 550,
+      "top": 292,
+      "right": 578,
+      "bottom": 302
+     }
+    },
+    {
+     "text": "renewed.",
+     "rect": {
+      "left": 584,
+      "top": 288,
+      "right": 651,
+      "bottom": 302
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "The Sea Road",
+   "rect": {
+    "left": 429,
+    "top": 375,
+    "right": 530,
+    "bottom": 389
+   },
+   "words": [
+    {
+     "text": "The",
+     "rect": {
+      "left": 429,
+      "top": 375,
+      "right": 456,
+      "bottom": 389
+     }
+    },
+    {
+     "text": "Sea",
+     "rect": {
+      "left": 462,
+      "top": 376,
+      "right": 487,
+      "bottom": 389
+     }
+    },
+    {
+     "text": "Road",
+     "rect": {
+      "left": 494,
+      "top": 375,
+      "right": 530,
+      "bottom": 389
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Due 4 May",
+   "rect": {
+    "left": 1310,
+    "top": 376,
+    "right": 1390,
+    "bottom": 393
+   },
+   "words": [
+    {
+     "text": "Due",
+     "rect": {
+      "left": 1310,
+      "top": 376,
+      "right": 1339,
+      "bottom": 389
+     }
+    },
+    {
+     "text": "4",
+     "rect": {
+      "left": 1344,
+      "top": 376,
+      "right": 1353,
+      "bottom": 389
+     }
+    },
+    {
+     "text": "May",
+     "rect": {
+      "left": 1359,
+      "top": 376,
+      "right": 1390,
+      "bottom": 393
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Renew",
+   "rect": {
+    "left": 1424,
+    "top": 376,
+    "right": 1473,
+    "bottom": 389
+   },
+   "words": [
+    {
+     "text": "Renew",
+     "rect": {
+      "left": 1424,
+      "top": 376,
+      "right": 1473,
+      "bottom": 389
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Desert Gardens",
+   "rect": {
+    "left": 430,
+    "top": 469,
+    "right": 544,
+    "bottom": 483
+   },
+   "words": [
+    {
+     "text": "Desert",
+     "rect": {
+      "left": 430,
+      "top": 470,
+      "right": 478,
+      "bottom": 483
+     }
+    },
+    {
+     "text": "Gardens",
+     "rect": {
+      "left": 483,
+      "top": 469,
+      "right": 544,
+      "bottom": 483
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Due 20 May",
+   "rect": {
+    "left": 1301,
+    "top": 470,
+    "right": 1390,
+    "bottom": 487
+   },
+   "words": [
+    {
+     "text": "Due",
+     "rect": {
+      "left": 1301,
+      "top": 470,
+      "right": 1330,
+      "bottom": 483
+     }
+    },
+    {
+     "text": "20",
+     "rect": {
+      "left": 1335,
+      "top": 470,
+      "right": 1353,
+      "bottom": 483
+     }
+    },
+    {
+     "text": "May",
+     "rect": {
+      "left": 1359,
+      "top": 470,
+      "right": 1390,
+      "bottom": 487
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Renew",
+   "rect": {
+    "left": 1424,
+    "top": 470,
+    "right": 1473,
+    "bottom": 483
+   },
+   "words": [
+    {
+     "text": "Renew",
+     "rect": {
+      "left": 1424,
+      "top": 470,
+      "right": 1473,
+      "bottom": 483
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Easy Maths",
+   "rect": {
+    "left": 430,
+    "top": 562,
+    "right": 513,
+    "bottom": 580
+   },
+   "words": [
+    {
+     "text": "Easy",
+     "rect": {
+      "left": 430,
+      "top": 563,
+      "right": 462,
+      "bottom": 580
+     }
+    },
+    {
+     "text": "Maths",
+     "rect": {
+      "left": 468,
+      "top": 562,
+      "right": 513,
+      "bottom": 576
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Due 9 May",
+   "rect": {
+    "left": 1310,
+    "top": 563,
+    "right": 1390,
+    "bottom": 580
+   },
+   "words": [
+    {
+     "text": "Due",
+     "rect": {
+      "left": 1310,
+      "top": 563,
+      "right": 1339,
+      "bottom": 576
+     }
+    },
+    {
+     "text": "9",
+     "rect": {
+      "left": 1345,
+      "top": 563,
+      "right": 1353,
+      "bottom": 576
+     }
+    },
+    {
+     "text": "May",
+     "rect": {
+      "left": 1359,
+      "top": 563,
+      "right": 1390,
+      "bottom": 580
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Renew",
+   "rect": {
+    "left": 1424,
+    "top": 563,
+    "right": 1473,
+    "bottom": 576
+   },
+   "words": [
+    {
+     "text": "Renew",
+     "rect": {
+      "left": 1424,
+      "top": 563,
+      "right": 1473,
+      "bottom": 576
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}

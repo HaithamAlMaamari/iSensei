@@ -415,3 +415,10 @@ where = "Brush settings"
 types = ["Slider"]
 en = ["Opacity"]
 ar = ["العتامة"]
+
+# Guide test.
+
+[targets.mi_properties]
+where = "File menu"
+types = ["MenuItem"]
+en = ["Image properties"]
