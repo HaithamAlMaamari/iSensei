@@ -117,7 +117,10 @@ pub fn place(nodes: &mut [UiNode], popups: &[Popup], scale: f64, mirrored: bool)
                 let width = (menu.width() - p.rect.width()).abs();
                 let fits = f64::from((menu.top - p.rect.top).abs()) <= EDGE_SLACK * scale
                     && f64::from((menu.bottom - p.rect.bottom).abs()) <= EDGE_SLACK * scale
-                    && f64::from(width) <= WIDTH_SLACK * scale;
+                    && f64::from(width) <= WIDTH_SLACK * scale
+                    // A mirrored menu's own side-to-side place says nothing.
+                    && (mirrored
+                        || f64::from((menu.left - p.rect.left).abs()) <= WIDTH_SLACK * scale);
                 fits.then_some((edges + width, k))
             })
             .min();
@@ -308,6 +311,23 @@ mod tests {
         let before = nodes.clone();
         place(&mut nodes, &[popup(164, 53, 389, 677)], 1.0, false);
         assert_eq!(nodes, before);
+    }
+
+    #[test]
+    fn a_closed_english_menu_is_not_opened_by_a_list_of_the_same_size() {
+        let mut row = node("MenuItem", "Closed", Rect::new(166, 55, 389, 77), Some(1));
+        row.offscreen = true;
+        let mut nodes = vec![
+            node("Window", "Calc", Rect::new(0, 0, 1360, 1000), None),
+            node("MenuItem", "File", Rect::new(166, 30, 213, 52), Some(0)),
+            row,
+        ];
+        let before = nodes.clone();
+        place(&mut nodes, &[popup(600, 53, 825, 81)], 1.0, false);
+        assert_eq!(nodes, before);
+        // Where the menu says it is, the same window is the menu's.
+        place(&mut nodes, &[popup(164, 53, 389, 81)], 1.0, false);
+        assert!(!nodes[2].offscreen);
     }
 
     #[test]

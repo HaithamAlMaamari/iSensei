@@ -73,6 +73,15 @@ pub fn is_browser(process_name: &str) -> bool {
     BROWSERS.contains(&process_name.to_ascii_lowercase().as_str())
 }
 
+/// Windows whose pop-ups are never captured: browsers, and other programs built on
+/// the same engines, known by the class of their windows. Theirs also hold saved
+/// addresses, cards and passwords offered for a form, and password managers.
+fn has_web_popups(window: &WindowInfo) -> bool {
+    is_browser(&window.process_name)
+        || window.class_name.starts_with("Chrome_WidgetWin")
+        || window.class_name == "MozillaWindowClass"
+}
+
 /// Most candidates listed for a browser window. A busy page has more controls in
 /// view than the default cap allows for an app.
 const MAX_WEB_CANDIDATES: usize = 300;
@@ -178,9 +187,7 @@ pub fn read_window<R: WindowReader>(
         }
     };
     // Menus open over the window are windows of their own; add them to the picture.
-    // Not in browsers: theirs also hold saved addresses, cards and passwords offered
-    // for a form, and extensions such as password managers.
-    let popups = if is_browser(&window.process_name) {
+    let popups = if has_web_popups(&window) {
         Vec::new()
     } else {
         reader.popups(&window)

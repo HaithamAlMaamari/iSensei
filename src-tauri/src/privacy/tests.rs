@@ -335,8 +335,8 @@ impl WindowReader for Fake {
         std::iter::once(w.title.clone()).chain(pane).collect()
     }
     fn popups(&self, w: &WindowInfo) -> Vec<Popup> {
-        assert_ne!(
-            w.process_name, "chrome.exe",
+        assert!(
+            w.process_name != "chrome.exe" && w.class_name != "Chrome_WidgetWin_1",
             "a browser's pop-ups hold saved addresses, cards and passwords"
         );
         if !self.menu_open {
@@ -468,6 +468,20 @@ fn secrets_are_painted_over_with_a_menu_open_past_the_edge() {
     assert_eq!(at(115, 205), &GREY[..3]);
     let all = format!("{:?} {:?}", s.candidates, s.ocr_lines);
     assert!(!all.contains("4111"), "{all}");
+}
+
+#[test]
+fn popups_of_an_unlisted_browser_are_not_captured() {
+    let mut window = win("arc.exe", "Shop");
+    window.class_name = "Chrome_WidgetWin_1".into();
+    let fake = Fake {
+        window,
+        allow_capture: true,
+        names: (None, "Shop"),
+        menu_open: true,
+    };
+    let s = read_window(&fake, Target::Handle(1), &ReadOptions::default()).unwrap();
+    assert!(s.menus.is_empty());
 }
 
 #[test]
