@@ -303,3 +303,20 @@ Decided before any answer of that test, by the rule of 2026-12-11.
 - `writer.page.*.013` "Use A4 paper": the page is A4 already, so OK is right too.
 - `calc.fc_borders.*.010` "Set the same padding on all sides": Synchronize is ticked
   already, so any of the four padding boxes sets all four. They are right too.
+
+## 2026-12-23: guide steps whose screen another button opens
+
+Two guide tasks told the models that a toolbar button had been pressed, while the next
+screen showed a menu that button doesn't open: `calc_currency_open` (Currency, then the
+Format menu) and `writer_table_open` (Table, then the Table menu). Step 1 now names the
+menu; the button stays fair. Answers to their second step from before this day don't count.
+A screen now says which control opens it (`opened_by`), and `isensei-bench guide` checks it.
+
+`calc_box_open`, step 2: the Borders button beside the open menu is fair as well.
+
+## 2026-12-23: eight more goals that don't name a menu
+
+Fourteen goals were written before any was tried, and 4 per app drawn by a hash. Two Calc
+goals that were drawn (a wider column, hiding a column) could not be used: on their screens
+iSensei misses the entries of Format > Columns in English and the whole Column Width window
+in Arabic. The next in the draw, a chart, took the place.
