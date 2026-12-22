@@ -5,10 +5,13 @@
 //! page. Pointing at one of those is a wrong point: the press would land on whatever
 //! covers it. So, just before the pointer flies, the spot itself is checked.
 
+use std::time::Duration;
+
 use super::flow::ScreenPoint;
 use super::recheck::{Chosen, same_text};
+use crate::see::is_browser;
 use crate::see::platform::{PointedElement, SeeError};
-use crate::see::types::{Rect, Source};
+use crate::see::types::{Rect, Source, WindowInfo};
 
 /// What was found at the control's place.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -32,7 +35,33 @@ pub struct Place {
     /// A browser window: its page is one OS window, so covers inside it only show in
     /// what is at the spot.
     pub web: bool,
+    /// The window's frame, and how tall its title strip is, in pixels.
+    pub frame: Rect,
+    pub title_height: i32,
 }
+
+impl Place {
+    /// `menus`: the menus and drop-downs open over the window.
+    pub fn new(rect: Rect, window: &WindowInfo, menus: &[Rect]) -> Self {
+        Self {
+            rect,
+            window: window.handle,
+            in_menu: menus.iter().any(|m| rect.fraction_inside(m) >= 0.5),
+            web: is_browser(&window.process_name),
+            frame: window.rect,
+            title_height: (TITLE_HEIGHT * window.scale).round() as i32,
+        }
+    }
+}
+
+/// Height of a browser's tab strip, with its window buttons, before scaling.
+const TITLE_HEIGHT: f64 = 40.0;
+
+/// A browser's first answer about a spot can be a rough one (the pane around it, or a
+/// control hidden behind the real one) while it works out the right one, within about a
+/// tenth of a second. So it is asked until two answers in a row agree.
+const ANSWER_REST: Duration = Duration::from_millis(120);
+const MAX_ANSWERS: usize = 5;
 
 /// Controls that hold others: their name says nothing about what is at the spot.
 const HOLDERS: &[&str] = &["Document", "Window", "Pane", "Group", "List"];
@@ -52,7 +81,13 @@ pub fn on_top(
     let from_tree = chosen.source == Some(Source::Uia);
     let mut behind_us = false;
     for (x, y) in spots(&place.rect) {
-        let at = match element_at(x.round() as i32, y.round() as i32) {
+        let look = || element_at(x.round() as i32, y.round() as i32);
+        let answer = if place.web && from_tree {
+            settled(look)
+        } else {
+            look()
+        };
+        let at = match answer {
             Ok(Some(el)) => el,
             // Nothing told. A page needs an answer to be sure; an app does not.
             Ok(None) | Err(_) if place.web && from_tree => continue,
@@ -64,9 +99,9 @@ pub fn on_top(
         }
         let same_window = at.window == place.window || place.in_menu;
         let clear = if place.web && from_tree {
-            is_control(chosen, &place.rect, &at, same_window)
+            is_control(chosen, place, &at, same_window) || is_window_button(place, &at)
         } else {
-            same_window || is_control(chosen, &place.rect, &at, false)
+            same_window || is_control(chosen, place, &at, false)
         };
         if clear {
             return OnTop::Clear(ScreenPoint { x, y });
@@ -77,6 +112,43 @@ pub fn on_top(
     } else {
         OnTop::Covered
     }
+}
+
+type Answer = Result<Option<PointedElement>, SeeError>;
+
+/// The browser's answer once it stops changing, or its last one.
+fn settled(look: impl Fn() -> Answer) -> Answer {
+    let same = |a: &Answer, b: &Answer| match (a, b) {
+        (Ok(Some(a)), Ok(Some(b))) => {
+            a.window == b.window
+                && a.node.control_type == b.node.control_type
+                && a.node.name == b.node.name
+                && a.node.rect == b.node.rect
+        }
+        (Ok(None), Ok(None)) => true,
+        _ => false,
+    };
+    let mut last = look();
+    for _ in 1..MAX_ANSWERS {
+        std::thread::sleep(ANSWER_REST);
+        let next = look();
+        let done = same(&last, &next);
+        last = next;
+        if done {
+            break;
+        }
+    }
+    last
+}
+
+/// Minimize, Restore and Close of a browser: it always answers there with one nameless
+/// pane as big as the window.
+fn is_window_button(place: &Place, at: &PointedElement) -> bool {
+    at.window == place.window
+        && at.node.control_type == "Pane"
+        && at.node.name.trim().is_empty()
+        && place.frame.fraction_inside(&at.node.rect) >= 0.95
+        && place.rect.bottom <= place.frame.top + place.title_height
 }
 
 /// The spots to look at, best first.
@@ -93,17 +165,20 @@ fn spots(r: &Rect) -> [(f64, f64); 5] {
 }
 
 /// What is at the spot is the control, a part of it, or the control its label is on.
-fn is_control(chosen: &Chosen, rect: &Rect, at: &PointedElement, same_window: bool) -> bool {
-    let el = &at.node;
+fn is_control(chosen: &Chosen, place: &Place, at: &PointedElement, same_window: bool) -> bool {
+    let (el, rect) = (&at.node, &place.rect);
     if same_text(&el.name, &chosen.name) && !HOLDERS.contains(&el.control_type.as_str()) {
         return el.rect.iou(rect) >= 0.5 || rect.fraction_inside(&el.rect) >= 0.9;
     }
-    if el.rect.is_empty() {
-        return false;
-    }
     if same_window {
-        // Its icon or text, or the control itself under another name.
-        el.rect.fraction_inside(rect) >= 0.8
+        // Its icon or text, or the control itself under another name. A picture can run
+        // past the window's edge, where the control's box ends.
+        let shown = if place.in_menu {
+            el.rect
+        } else {
+            el.rect.intersection(&place.frame)
+        };
+        shown.fraction_inside(rect) >= 0.8
     } else {
         el.control_type == chosen.control_type && el.rect.iou(rect) >= 0.8
     }
@@ -146,6 +221,8 @@ mod tests {
             window: APP,
             in_menu: false,
             web,
+            frame: Rect::new(0, 0, 1920, 1032),
+            title_height: 40,
         }
     }
 
@@ -247,5 +324,65 @@ mod tests {
         };
         let page = el("Document", "Map", Rect::new(0, 87, 1920, 1032));
         assert!(matches!(check(&words, &place(true), page), OnTop::Clear(_)));
+    }
+
+    #[test]
+    fn a_browsers_first_rough_answer_is_not_trusted() {
+        // A hidden button first says it is on top itself, then the pop-up answers.
+        let asked = std::cell::Cell::new(0);
+        let found = on_top(&cart(), &place(true), US, |_, _| {
+            asked.set(asked.get() + 1);
+            Ok(Some(if asked.get() == 1 {
+                el("Button", "Add to cart", cart().rect)
+            } else {
+                el("Window", "Cookies", Rect::new(20, 257, 1335, 567))
+            }))
+        });
+        assert_eq!(found, OnTop::Covered);
+
+        // And the other way round: a pane first, then the button. Point at its centre.
+        let asked = std::cell::Cell::new(0);
+        let found = on_top(&cart(), &place(true), US, |_, _| {
+            asked.set(asked.get() + 1);
+            Ok(Some(match asked.get() {
+                1 => el("Pane", "", Rect::new(0, 0, 1920, 1032)),
+                2 => el("Group", "", Rect::new(0, 87, 1920, 1032)),
+                _ => el("Button", "Add to cart", cart().rect),
+            }))
+        });
+        assert_eq!(found, OnTop::Clear(ScreenPoint { x: 105.0, y: 383.0 }));
+    }
+
+    #[test]
+    fn a_browsers_own_window_buttons_are_clear() {
+        let close = Chosen {
+            name: "Close".into(),
+            rect: Rect::new(1874, 0, 1920, 40),
+            ..cart()
+        };
+        let at = Place {
+            rect: close.rect,
+            ..place(true)
+        };
+        let pane = el("Pane", "", Rect::new(0, 0, 1920, 1032));
+        assert!(matches!(check(&close, &at, pane.clone()), OnTop::Clear(_)));
+        // The same answer lower down, over the page, says nothing good.
+        assert_eq!(check(&cart(), &place(true), pane), OnTop::Covered);
+    }
+
+    #[test]
+    fn a_link_whose_picture_runs_past_the_window_is_clear() {
+        let link = Chosen {
+            name: String::new(),
+            control_type: "Hyperlink".into(),
+            rect: Rect::new(1167, 987, 1426, 1032),
+            source: Some(Source::Uia),
+        };
+        let at = Place {
+            rect: link.rect,
+            ..place(true)
+        };
+        let picture = el("Image", "", Rect::new(1170, 990, 1423, 1173));
+        assert!(matches!(check(&link, &at, picture), OnTop::Clear(_)));
     }
 }

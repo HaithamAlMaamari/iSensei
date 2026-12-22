@@ -11,9 +11,9 @@ use serde_json::{Value, json};
 
 use super::on_top::{OnTop, Place, on_top};
 use super::recheck::{Chosen, Recheck, recheck};
+use crate::see::ReadOptions;
 use crate::see::platform::{PointedElement, SeeError, Target, WalkLimits};
 use crate::see::types::{Image, Rect, Snapshot, Status, WindowInfo};
-use crate::see::{ReadOptions, is_browser};
 use crate::sidecar::SidecarError;
 
 /// Reads app windows. The real one wraps `see`; tests use a fake.
@@ -336,12 +336,7 @@ fn run_timed(
     let verdict = recheck(&window, &snap.menus, &chosen, &after, eyes.foreground());
     match verdict {
         Recheck::Here(rect) => {
-            let place = Place {
-                rect,
-                window: window.handle,
-                in_menu: after.menus.iter().any(|m| rect.fraction_inside(m) >= 0.5),
-                web: is_browser(&window.process_name),
-            };
+            let place = Place::new(rect, after.window.as_ref().unwrap_or(&window), &after.menus);
             let look = |x, y| eyes.element_at(x, y);
             match on_top(&chosen, &place, std::process::id(), look) {
                 OnTop::Clear(p) => {
