@@ -163,6 +163,8 @@ def test_the_real_tasks_are_complete(real: TestSet) -> None:
     tasks = gb.load_tasks()
     assert gb.check(real, tasks) == []
     assert Counter(t.app == "chrome" for t in tasks) == {True: 24, False: 10}
+    # Decided after answers had been seen, so it must stay out of the main score.
+    assert {t.id for t in tasks if t.end_reviewed} == {"wiki_password", "mdn_properties"}
     # Every made-up screen a task needs exists on the sample page.
     page = (DATA_DIR / "sample" / "guide-sites.html").read_text(encoding="utf-8")
     for t in tasks:

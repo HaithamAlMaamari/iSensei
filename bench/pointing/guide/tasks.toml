@@ -196,6 +196,7 @@ steps = [
   { state = "clinic_details", target = "to_clinic_phone" },
 ]
 end = "clinic_phone"
+end_also = ["to_clinic_typed"]
 
 [[task]]
 id = "clinic_times"
@@ -214,7 +215,7 @@ end = "clinic_time"
 id = "library_hours"
 app = "chrome"
 goal.en = "What hours can I have study room 2 tomorrow?"
-goal.ar = "من كم لكم أقدر آخذ القاعة 2 بكرة؟"
+goal.ar = "من أي ساعة إلى أي ساعة أقدر آخذ القاعة 2 بكرة؟"
 ui = ["en", "ar"]
 steps = [
   { state = "library_home", target = "to_library_rooms" },
@@ -234,6 +235,7 @@ steps = [
   { state = "board_web", target = "to_board_invite" },
 ]
 end = "board_invite"
+end_also = ["to_board_address"]
 
 # Public websites in Chrome, signed out
 
