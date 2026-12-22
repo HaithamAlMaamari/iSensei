@@ -5,7 +5,8 @@ controls that lead to it, one screen per step, then the screen that shows it is 
 Every step is asked as the product asks it: the goal, that step's screen, and the names
 of the controls pressed so far (the right ones, so one mistake is counted once). The
 last question of a task must be answered "done" by both models. Where the last screen is
-a form or an index, ``end_also`` lists controls that are as fair an answer as "done".
+an index, ``end_also`` lists controls that are as fair an answer as "done". Where it is a
+form, "You're there" must name one of its fields, listed in ``end_fields``.
 
 - right: pointed at the step's control, or said done on the last screen.
 - wrong: pointed at anything else, or said done too early. A false "done" ends a guide
@@ -30,6 +31,7 @@ from typing import Any, Literal
 from isensei_sidecar.brain.adapter import RoleOutcome
 from isensei_sidecar.brain.types import ChatResult, Usage
 from isensei_sidecar.point import PointRequest, decide
+from isensei_sidecar.point.decide import FIELD_TYPES
 
 from isensei_bench.docs import Meter
 from isensei_bench.load import DATA_DIR, DataError, TestSet
@@ -71,6 +73,7 @@ class Task:
     # end_also was added after answers had been seen: the main score leaves it out, and
     # the report shows what it would change.
     end_reviewed: bool = False
+    end_fields: tuple[str, ...] = ()  # fields of the form at the end, for "You're there"
 
     @property
     def states(self) -> tuple[str, ...]:
@@ -122,6 +125,7 @@ def load_tasks(path: Path | None = None) -> list[Task]:
                 end=raw["end"],
                 end_also=tuple(raw.get("end_also", ())),
                 end_reviewed=bool(raw.get("end_reviewed", False)),
+                end_fields=tuple(raw.get("end_fields", ())),
             )
         except (KeyError, TypeError) as exc:
             raise DataError(f"{where}: missing or bad field {exc}") from None
@@ -143,7 +147,7 @@ def check(ts: TestSet, tasks: Iterable[Task]) -> list[str]:
             f"{t.id}: unknown state {t.app}/{s}" for s in t.states if (t.app, s) not in ts.states
         ]
         presses = [(f"step {n}", s.state, (s.target, *s.also)) for n, s in enumerate(t.steps, 1)]
-        for at, state, fair in (*presses, ("end", t.end, t.end_also)):
+        for at, state, fair in (*presses, ("end", t.end, (*t.end_also, *t.end_fields))):
             for tid in fair:
                 target = ts.targets.get((t.app, tid))
                 if target is None:
@@ -225,7 +229,16 @@ def score(
     if action == "error":
         return "error", str(decision.get("reason", ""))
     if decision.get("done"):
-        return ("right", "done") if case.last else ("wrong", "said done too early")
+        if not case.last:
+            return "wrong", "said done too early"
+        if decision.get("reason") != "arrived":
+            return "right", "done"
+        at = picked(screen_of(ts, case), decision)
+        name = f"{at.get('control_type')} {at.get('name')!r}" if at else "nothing"
+        fields = [ts.target(case.task.app, t) for t in case.task.end_fields]
+        if at and any(target_matches(t, at, case.ui, screen_of(ts, case)) for t in fields):
+            return "right", f"there, at {name}"
+        return "wrong", f"said there, at {name}"
     if action != "point":
         return "refused", str(decision.get("reason", ""))
     screen = screen_of(ts, case)
@@ -279,6 +292,54 @@ async def ask(meter: Meter, ts: TestSet, case: GuideCase) -> Outcome:
     return Outcome(case, verdict, why, decision, digest, meter.spent - before, after)
 
 
+def at_new_field(ts: TestSet, case: GuideCase, decision: dict[str, Any]) -> bool:
+    """Whether a saved step pointed at a field not typed in yet, where the product now asks
+    one more question: was getting here all the person wanted?"""
+    if case.at == 0 or decision.get("action") != "point":
+        return False
+    c = picked(screen_of(ts, case), decision)
+    if c is None or c.get("control_type") not in FIELD_TYPES:
+        return False
+    done = request_json(ts, case)["guide"]["steps"]
+    typed_in = {(s["control_type"], s["name"]) for s in done if s["typed"]}
+    return (c["control_type"], c["name"]) not in typed_in
+
+
+class SavedRounds:
+    """Plays back every reply of a saved run in order, so that a question the product asks
+    after them can be tested without paying for them again."""
+
+    def __init__(self, brain: Any, decisions: Mapping[str, dict[str, Any]]) -> None:
+        self.brain, self.decisions = brain, decisions
+        self.left: list[dict[str, Any]] = []
+
+    @property
+    def config(self) -> Any:
+        return self.brain.config
+
+    def begin(self, case_id: str) -> None:
+        self.left = list(self.decisions.get(case_id, {}).get("rounds") or ())
+
+    async def ask_roles(self, roles: Sequence[str], request: Any) -> list[Any]:
+        if not self.left:
+            return list(await self.brain.ask_roles(roles, request))
+        picks = {p["role"]: p for p in self.left.pop(0)["picks"]}
+        if set(picks) != set(roles) or any(p["error"] for p in picks.values()):
+            raise DataError("the saved run went another way")
+        return [_saved_reply(picks[r]) for r in roles]
+
+
+def _saved_reply(pick: dict[str, Any]) -> RoleOutcome:
+    reply = ChatResult(
+        text=json.dumps({"answer": "", **pick}),
+        provider="saved",
+        model=pick["model"],
+        usage=Usage(input_tokens=0, output_tokens=0),
+        latency_ms=pick["latency_ms"],
+    )
+    return RoleOutcome(pick["role"], result=reply)
+
+
 class SavedPicker:
     """Plays back the picker's first reply of a saved run, so that a change to the checker
     alone can be tested without paying for the picker again. Later rounds are asked live."""
@@ -303,15 +364,8 @@ class SavedPicker:
         pick, self.saved = self.saved, None
         if pick is None or "picker" not in roles:
             return list(await self.brain.ask_roles(roles, request))
-        reply = ChatResult(
-            text=json.dumps({"answer": "", **pick}),
-            provider="saved",
-            model=pick["model"],
-            usage=Usage(input_tokens=0, output_tokens=0),
-            latency_ms=pick["latency_ms"],
-        )
         live = await self.brain.ask_roles([r for r in roles if r != "picker"], request)
-        by_role = {o.role: o for o in live} | {"picker": RoleOutcome("picker", result=reply)}
+        by_role = {o.role: o for o in live} | {"picker": _saved_reply(pick)}
         return [by_role[r] for r in roles]
 
 
@@ -341,7 +395,7 @@ def run_live(
             if meter.spent + dearest > cap:
                 run.stopped = f"dollar cap: ${meter.spent:.2f} spent of ${cap:.2f}"
                 return
-            if isinstance(brain, SavedPicker):
+            if isinstance(brain, SavedPicker | SavedRounds):
                 brain.begin(case.id)
             o = await ask(meter, ts, case)
             run.outcomes.append(o)
@@ -493,6 +547,12 @@ def report(
                         f"{_share(marks.count('wrong'), n)} wrong"
                     )
     lines.append(f"\nThese answers cost about ${sum(o.dollars for o in outcomes):.2f}.")
+    asked = [r for o in outcomes for r in o.decision.get("rounds", ()) if r["kind"] == "arrival"]
+    if asked:
+        slow = sum(any(p["error"] == "timeout" for p in r["picks"]) for r in asked)
+        lines.append(
+            f"\nAsked whether the person was there: {len(asked)}, no reply in time: {slow}."
+        )
     if stopped:
         lines.append(f"\nStopped early: {stopped}.")
     for title, verdicts in (("Wrong", ("wrong",)), ("Refused or failed", ("refused", "error"))):

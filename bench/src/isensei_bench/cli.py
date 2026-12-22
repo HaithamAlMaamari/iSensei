@@ -452,6 +452,15 @@ def cmd_guide(args: argparse.Namespace) -> int:
         earlier += [o for o in got if o.case.at == 0]
         saved = {o.case.id: o.decision for o in got if o.case.at > 0 and o.verdict != "error"}
         cases = [c for c in cases if c.id in saved]
+    if args.fields_from:
+        got = []
+        for path in args.fields_from:
+            before, answers = gb.read_results(path, ts, every)
+            heads_before.append(before)
+            got += answers
+        got = [o for o in gb.latest(got) if gb.at_new_field(ts, o.case, o.decision)]
+        saved = {o.case.id: o.decision for o in got}
+        cases = [c for c in cases if c.id in saved]
     waiting = gb.missing(ts, tasks)
     print(f"{len(tasks)} tasks, {len({c.run_id for c in cases})} guides ready to ask")
     if waiting:
@@ -470,7 +479,8 @@ def cmd_guide(args: argparse.Namespace) -> int:
     from isensei_bench.lessons import describe_brain
 
     brain = Brain(load_config(args.config), KeyringStore())
-    asker = gb.SavedPicker(brain, saved) if saved else brain
+    replay = gb.SavedRounds if args.fields_from else gb.SavedPicker
+    asker = replay(brain, saved) if saved else brain
     label = args.label or f"guide-{dt.datetime.now():%Y%m%d-%H%M}"
     out = args.out or RESULTS_DIR / f"{_slug(label)}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -488,6 +498,59 @@ def cmd_guide(args: argparse.Namespace) -> int:
     new = {o.case.id for o in run.outcomes}
     everything = [o for o in earlier if o.case.id not in new] + run.outcomes
     md = gb.report(everything, [*heads_before, head], gb.cases_of(ts, every), run.stopped)
+    out.with_suffix(".md").write_text(md + "\n", encoding="utf-8", newline="\n")
+    print(md)
+    print(f"wrote {out}\nwrote {out.with_suffix('.md')}")
+    return 0
+
+
+def cmd_arrival(args: argparse.Namespace) -> int:
+    from isensei_bench import arrival as ab
+    from isensei_bench.guide import header
+
+    cases = ab.load_cases(_ts(args))
+    if args.results:
+        outcomes: list[ab.Outcome] = []
+        for path in args.results:
+            head, got = ab.read_results(path, cases)
+            outcomes += got
+        answers = ab.answered(outcomes)
+        print(ab.report(answers, head, len(cases)))
+        return 0
+    earlier: list[ab.Outcome] = []
+    for path in args.after or ():
+        earlier += ab.read_results(path, cases)[1]
+    earlier = ab.answered(earlier)
+    asked = {o.case.id for o in earlier}
+    left = [c for c in cases if c.id not in asked]
+    waiting = sum(not c.want for c in cases)
+    print(f"{len(cases)} questions, {waiting} without an answer to score against")
+    print(
+        f"live run: {len(left)} questions, at most about ${len(left) * ab.FIRST_CENTS / 100:.2f}; "
+        f"stops at ${args.cap:.2f}"
+    )
+    if not (args.live and args.yes) or waiting:
+        print("add --live --yes to spend it, once every question has its answer")
+        return 2 if args.live else 0
+    from isensei_sidecar.brain import Brain, load_config
+    from isensei_sidecar.keys import KeyringStore
+
+    from isensei_bench.lessons import describe_brain
+
+    brain = Brain(load_config(args.config), KeyringStore())
+    label = args.label or f"arrival-{dt.datetime.now():%Y%m%d-%H%M}"
+    out = args.out or RESULTS_DIR / f"{_slug(label)}.jsonl"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    head = header(label, describe_brain(brain), args.cap, ab.MAX_FALSE + 1) | {"schema": ab.SCHEMA}
+    with out.open("w", encoding="utf-8", newline="\n") as f:
+
+        def save(obj: dict[str, object]) -> None:
+            f.write(json.dumps(obj, ensure_ascii=False) + "\n")
+            f.flush()  # a paid answer is never lost
+
+        save(head)
+        run = ab.run_live(brain, left, args.cap, sink=lambda o: save(o.to_json()), earlier=earlier)
+    md = ab.report([*earlier, *run.outcomes], head, len(cases), run.stopped)
     out.with_suffix(".md").write_text(md + "\n", encoding="utf-8", newline="\n")
     print(md)
     print(f"wrote {out}\nwrote {out.with_suffix('.md')}")
@@ -686,6 +749,14 @@ def parser() -> argparse.ArgumentParser:
         metavar="JSONL",
         help="live: ask the checker again, with the picker's first replies of this saved run",
     )
+    gui.add_argument(
+        "--fields-from",
+        type=Path,
+        nargs="+",
+        metavar="JSONL",
+        help="live: for steps of these saved runs that pointed at a field not typed in yet, "
+        "play the replies back and ask only whether the guide is finished there",
+    )
     gui.add_argument("--app", help="comma-separated app ids")
     gui.add_argument("--id", help="comma-separated task ids")
     gui.add_argument("--lang", choices=["en", "ar"], help="only questions in this language")
@@ -696,6 +767,21 @@ def parser() -> argparse.ArgumentParser:
         "--results", type=Path, nargs="+", metavar="JSONL", help="score saved runs again, free"
     )
     gui.set_defaults(func=cmd_guide)
+
+    arr = sub.add_parser("arrival", help="does a guide know when getting there was all, (live)")
+    arr.add_argument("--live", action="store_true", help="use both models (costs money)")
+    arr.add_argument("--yes", action="store_true", help="confirm the live cost")
+    arr.add_argument("--cap", type=float, default=1.80, help="live: stop before spending more")
+    arr.add_argument(
+        "--after", type=Path, nargs="+", metavar="JSONL", help="live: go on after these saved runs"
+    )
+    arr.add_argument("--config", type=Path, help="models config (live)")
+    arr.add_argument("--label", help="live: run name (default arrival-<time>)")
+    arr.add_argument("--out", type=Path, help="live: results file")
+    arr.add_argument(
+        "--results", type=Path, nargs="+", metavar="JSONL", help="score saved runs again, free"
+    )
+    arr.set_defaults(func=cmd_arrival)
 
     rep = sub.add_parser("report", help="report one results file, or compare several")
     rep.add_argument("results", type=Path, nargs="+")

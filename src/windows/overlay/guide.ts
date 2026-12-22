@@ -3,6 +3,7 @@
 
 import type { Monitor } from "./flight";
 import { guideKeys } from "./keys";
+import { isolate } from "./note";
 import { describeOutcome, type Line, type Outcome } from "../question/outcome";
 import { spokenText, type Lookup, type Speech } from "../question/speech";
 
@@ -43,6 +44,7 @@ export function cardLines(card: GuideCard, lang: "ar" | "en"): Line[] {
     case "looking":
       return [{ key: "guide.looking" }];
     case "done":
+      if (arrived(card)) return [arrivedLine(o)];
       return [
         { key: "guide.done" },
         ...(o?.explanation ? [{ text: o.explanation, lang: o.language }] : []),
@@ -78,6 +80,28 @@ export function cardLines(card: GuideCard, lang: "ar" | "en"): Line[] {
   }
 }
 
+/** The person asked for a place, and its form is open: nothing was done for them yet. */
+function arrived(card: GuideCard): boolean {
+  return card.state === "done" && card.outcome?.reason === "arrived";
+}
+
+function arrivedLine(o: Outcome | null): Line {
+  // Some apps put a colon in the field's name.
+  const field = (o?.target?.name ?? "").replace(/[\s:：*]+$/, "");
+  return field
+    ? { key: "guide.arrived", options: { field: isolate(field) } }
+    : { key: "guide.arrivedHere" };
+}
+
+/** How long "done" or "stopped" stays. */
+const CARD_MS = 15_000;
+/** The person still has to find the field it names, and read what to fill in. */
+const ARRIVED_MS = 60_000;
+
+export function cardStays(card: GuideCard): number {
+  return arrived(card) ? ARRIVED_MS : CARD_MS;
+}
+
 /** Cards that say the guide is over go away on their own; the others wait. */
 export function cardFades(state: GuideState): boolean {
   return state === "done" || state === "stopped";
@@ -99,7 +123,7 @@ export function guideSpeech(
     case "stopped": {
       const first = cardLines(card, lang)
         .slice(0, card.state === "done" ? 2 : 1)
-        .map((l) => ("text" in l ? l.text : t(l.key)))
+        .map((l) => ("text" in l ? l.text : t(l.key, l.options ?? {})))
         .join(" ");
       return { text: first, language: lang };
     }
@@ -113,6 +137,8 @@ export function guideSpeech(
 export const GUIDE_KEYS: string[] = [
   "guide.looking",
   "guide.done",
+  "guide.arrived",
+  "guide.arrivedHere",
   "guide.stopped",
   "guide.nextWhenDone",
   "guide.lookAgain",

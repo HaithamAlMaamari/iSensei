@@ -26,12 +26,19 @@ finished. "Done" needs both to say it; if only one does, the answer is "not sure
 A person is waiting between two steps, so the checker first thinks less, where it can.
 If it then agrees with the picker, that stands. If not, it is asked again with its usual
 thinking, and the steps above go on from that reply.
+
+"Where do I change my phone number?" ends at the form, but both models tend to go on to its
+first field. So when a guide is about to point at a field the person hasn't typed in, both
+are asked, without a picture, whether they only wanted to get here. If both say so, the guide
+is done. Otherwise, or if a reply fails or takes too long, it points at the field.
 """
 
 from __future__ import annotations
 
+import asyncio
 import logging
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
+from dataclasses import replace
 from typing import Any, Protocol
 
 from isensei_sidecar.brain.adapter import RoleOutcome
@@ -40,16 +47,20 @@ from isensei_sidecar.brain.types import ChatRequest, ImagePart, Message, TextPar
 from isensei_sidecar.point import marks
 from isensei_sidecar.point.geometry import Rect
 from isensei_sidecar.point.prompt import (
+    ARRIVAL_SCHEMA,
+    ARRIVAL_SYSTEM,
     CONTAINER_TYPES,
     GROUND_SYSTEM,
     GUIDE_SCHEMA,
     REPLY_SCHEMA,
     BadReplyError,
+    arrival_text,
     boxes_text,
     detect_language,
     ground_text,
     guide_text,
     matches_language,
+    parse_arrival,
     parse_point,
     parse_reply,
     question_text,
@@ -71,6 +82,9 @@ from isensei_sidecar.point.types import (
 
 log = logging.getLogger(__name__)
 
+# A person is waiting: after this long, point at the field as if it had not been asked.
+ARRIVAL_SECONDS = 5.0
+
 
 class _Roles(Protocol):
     @property
@@ -86,7 +100,7 @@ class Asker(Protocol):
     async def ask_roles(self, roles: Sequence[str], request: ChatRequest) -> list[RoleOutcome]: ...
 
 
-def _pick(outcome: RoleOutcome, valid_ids: set[int]) -> Pick:
+def _pick(outcome: RoleOutcome, parse: Callable[[str], dict[str, Any]]) -> Pick:
     if outcome.result is None:
         code = outcome.error.code if outcome.error else "bad_response"
         return Pick(role=outcome.role, error=code)
@@ -101,7 +115,7 @@ def _pick(outcome: RoleOutcome, valid_ids: set[int]) -> Pick:
         "cache_write_tokens": res.usage.cache_write_tokens,
     }
     try:
-        reply = parse_reply(res.text, valid_ids)
+        reply = parse(res.text)
     except BadReplyError:
         return Pick(error="bad_reply", **meta)
     return Pick(**reply, **meta)
@@ -159,7 +173,7 @@ class _Run:
         )
         outcomes = await self.brain.ask_roles(roles, request)
         valid = {c.id for c in view.candidates}
-        picks = tuple(_pick(o, valid) for o in outcomes)
+        picks = tuple(_pick(o, lambda text: parse_reply(text, valid)) for o in outcomes)
         self.rounds.append(
             Round(kind=kind, picks=picks, candidate_ids=tuple(sorted(valid)))  # type: ignore[arg-type]
         )
@@ -266,6 +280,58 @@ class _Run:
     # --- the flow ---
 
     async def run(self) -> Decision:
+        decision = await self.answer()
+        field = self.new_field(decision)
+        return decision if field is None else await self.arrival(decision, field)
+
+    def new_field(self, decision: Decision) -> Candidate | None:
+        """The field a guide is about to point at, if the person hasn't typed in it. What it
+        holds says nothing: a form can open filled in. A recorded lesson or a page says
+        itself where it ends, and the first question of a guide has no guide yet."""
+        guide = self.req.guide
+        if guide is None or guide.is_task or guide.lesson or guide.doc_file:
+            return None
+        if self.checker is None or decision.action != "point" or decision.target is None:
+            return None
+        c = self.by_id.get(decision.target.id)
+        if c is None:
+            return None  # found by the grounder on a control without a number
+        typed_in = {(s.control_type, _norm(s.name)) for s in guide.steps if s.typed}
+        if c.control_type not in FIELD_TYPES or not c.enabled:
+            return None
+        return None if (c.control_type, _norm(c.name)) in typed_in else c
+
+    async def arrival(self, decision: Decision, field: Candidate) -> Decision:
+        """Whether getting to this field was all the person asked for."""
+        guide = self.req.guide
+        assert guide is not None and self.checker is not None  # noqa: S101 - see new_field
+        around = tuple(c for c in self.snap.candidates if marks.visible(self.snap, c))
+        text = arrival_text(self.req.question, guide, field, around)
+        request = ChatRequest(
+            system=ARRIVAL_SYSTEM,
+            messages=(Message(role="user", parts=(TextPart(text),)),),
+            json_schema=ARRIVAL_SCHEMA,
+            light=(self.checker,) if can_think_less(self.brain.config.roles[self.checker]) else (),
+        )
+        try:
+            async with asyncio.timeout(ARRIVAL_SECONDS):
+                outcomes = await self.brain.ask_roles([self.picker, self.checker], request)
+        except TimeoutError:
+            waited = round(ARRIVAL_SECONDS * 1000)
+            picks = tuple(
+                Pick(role=r, error="timeout", latency_ms=waited)
+                for r in (self.picker, self.checker)
+            )
+        else:
+            picks = tuple(_pick(o, parse_arrival) for o in outcomes)
+        self.rounds.append(Round(kind="arrival", picks=picks))
+        if all(q.ok and q.done and q.confidence != "low" for q in picks):
+            # The app names the field in its own words, so it needs none from the models.
+            return self.decision("none", "arrived", target=decision.target, done=True)
+        is_task = all(q.goal == "task" for q in picks)
+        return replace(decision, rounds=tuple(self.rounds), is_task=is_task)
+
+    async def answer(self) -> Decision:
         if self.snap.status not in READABLE:
             return self.decision("cannot_see", f"window_{self.snap.status}")
         if self.picker not in self.brain.config.roles:

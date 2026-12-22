@@ -230,6 +230,36 @@ fn a_press_on_the_control_leads_to_the_next_step_and_then_done() {
 }
 
 #[test]
+fn a_goal_known_to_be_a_task_is_told_with_every_later_step() {
+    let mut task = sum();
+    task["is_task"] = json!(true);
+    let fake = Fake::new(vec![
+        (3.0, press(BOLD)),
+        (12.0, press(SUM)),
+        (21.0, press(BOLD)),
+    ]);
+    let brain = guide(&fake, vec![bold(), task, bold(), done()]);
+    assert!(brain.guide(0).get("is_task").is_none());
+    assert_eq!(brain.guide(1)["is_task"], json!(true));
+    assert_eq!(brain.guide(2)["is_task"], json!(true));
+}
+
+#[test]
+fn arriving_at_a_field_ends_the_guide_and_names_it() {
+    let there = json!({
+        "action": "none", "language": "en", "reason": "arrived", "done": true,
+        "target": {"id": 2, "name": "Phone", "control_type": "Edit",
+                   "rect": Rect::from_xywh(124, 104, 16, 16), "enabled": true},
+    });
+    let fake = Fake::new(vec![(3.0, press(SUM))]);
+    guide(&fake, vec![sum(), there]);
+    let out = fake.last().outcome.expect("no outcome");
+    assert_eq!(fake.last().state, State::Done);
+    assert_eq!((out.reason.as_str(), out.point), ("arrived", None));
+    assert_eq!(out.target.expect("no field").name, "Phone");
+}
+
+#[test]
 fn a_press_somewhere_else_asks_nothing() {
     let fake = Fake::new(vec![(3.0, press((160, 140))), (20.0, Act::Stop)]);
     let brain = guide(&fake, vec![sum()]);

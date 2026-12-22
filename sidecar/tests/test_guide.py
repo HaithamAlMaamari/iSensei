@@ -4,6 +4,9 @@ page the guide started from."""
 from __future__ import annotations
 
 import asyncio
+import hashlib
+import importlib
+import json
 from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
@@ -12,13 +15,14 @@ from typing import Any
 import pytest
 
 from isensei_sidecar.brain.config import RoleConfig
+from isensei_sidecar.brain.types import TextPart
 from isensei_sidecar.docs import Docs
 from isensei_sidecar.docs import Library as DocLibrary
 from isensei_sidecar.lessons import Lessons, Library
 from isensei_sidecar.point import Decision, PointRequest, decide
 from isensei_sidecar.point.replay import ReplayBrain
 from isensei_sidecar.point.types import RequestError
-from tests.point_fixtures import reply, snapshot
+from tests.point_fixtures import WINDOW, reply, snapshot
 from tests.test_docs import SHEET_PAGE, write
 from tests.test_docs import texts as text_of
 from tests.test_lessons import SAVE_LESSON, SORT_LESSON, snap, write_lesson
@@ -154,6 +158,123 @@ def test_done_outside_a_guide_means_nothing() -> None:
 def test_bad_guides_are_refused(guide: Any) -> None:
     with pytest.raises(RequestError):
         request(guide)
+
+
+def test_a_step_is_asked_in_the_same_words() -> None:
+    """Saved answers of the guide test only count while the question stays the same. If this
+    changes on purpose, every later step has to be asked again."""
+    _, brain = run({"steps": [SHEET]}, picker=[reply(10)], checker=[reply(10)])
+    asked = brain.requests[0][1]
+    words = (asked.system or "") + text_of(brain, 0)
+    assert hashlib.sha256(words.encode()).hexdigest()[:16] == "612694fc70c35256"
+
+
+# ------------------------------------------------------------- arriving at a form
+
+
+def arrival(goal: str = "place", here: bool = True, confidence: str = "high") -> str:
+    return json.dumps({"goal": goal, "here": here, "confidence": confidence})
+
+
+class Slow(ReplayBrain):
+    """Answers everything but the question about the field in time."""
+
+    async def ask_roles(self, roles: Any, request: Any) -> Any:
+        if self.requests:
+            await asyncio.sleep(60)
+        return await super().ask_roles(roles, request)
+
+
+def at_field(
+    guide: Any,
+    picker: str = arrival(),
+    checker: str = arrival(),
+    box: int = 6,
+    kind: type[ReplayBrain] = ReplayBrain,
+) -> tuple[Decision, ReplayBrain]:
+    """Both models pick a box, then answer whether the person only wanted to get there."""
+    step = reply(box, "Type the size.", done=False)
+    brain = kind({"picker": [step, picker], "checker": [step, checker]})
+    return asyncio.run(decide(brain, request(guide, snapshot()))), brain
+
+
+def test_a_guide_ends_at_the_form_when_both_say_so() -> None:
+    d, brain = at_field({"steps": [SHEET]})
+    assert (d.action, d.reason, d.done) == ("none", "arrived", True)
+    assert d.target is not None and d.target.name == "Font Size"
+    assert [r.kind for r in d.rounds] == ["full", "arrival"]
+    asked = brain.requests[1][1]
+    assert all(isinstance(p, TextPart) for m in asked.messages for p in m.parts)
+    sent = text_of(brain, 1)
+    assert "Sort my list" in sent and '"pressed": "Sheet"' in sent
+    assert '"name": "Font Size"' in sent and '"name": "Bold"' in sent
+
+
+@pytest.mark.parametrize(
+    ("picker", "checker"),
+    [
+        (arrival("task"), arrival("task")),
+        (arrival(), arrival("task")),
+        (arrival("task"), arrival()),
+        (arrival(), arrival(here=False)),
+        (arrival(), arrival(confidence="low")),
+        (arrival(), "not json"),
+        ("!timeout", arrival()),
+    ],
+)
+def test_otherwise_it_points_at_the_field(picker: str, checker: str) -> None:
+    d, _ = at_field({"steps": [SHEET]}, picker, checker)
+    assert d.action == "point" and d.target is not None and d.target.id == 6 and not d.done
+    assert d.explanation == "Type the size." and len(d.rounds) == 2
+    assert d.is_task == (picker == checker) == d.to_json().get("is_task", False)
+
+
+def test_a_slow_answer_is_not_waited_for(monkeypatch: pytest.MonkeyPatch) -> None:
+    # The package exports the function under the module's name.
+    module = importlib.import_module("isensei_sidecar.point.decide")
+    monkeypatch.setattr(module, "ARRIVAL_SECONDS", 0.05)
+    d, _ = at_field({"steps": [SHEET]}, kind=Slow)
+    assert d.action == "point" and d.explanation == "Type the size." and not d.is_task
+    assert [p.error for p in d.rounds[-1].picks] == ["timeout", "timeout"]
+
+
+def test_only_a_new_field_in_a_guide_is_asked_about() -> None:
+    size = {"name": "Font Size", "control_type": "ComboBox", "typed": True}
+    for guide, box in (
+        (None, 6),  # an ordinary question, or the first of a guide
+        ({"steps": [SHEET], "lesson": {"id": "x", "step": 1}}, 6),
+        ({"steps": [SHEET], "doc": {"file": "howto.md", "section": ""}}, 6),
+        ({"steps": [SHEET], "is_task": True}, 6),  # both said so at an earlier field
+        ({"steps": [SHEET, size]}, 6),  # typed in already
+        ({"steps": [SHEET]}, 7),  # a button
+    ):
+        d, brain = at_field(guide, box=box)
+        assert d.action == "point" and len(brain.requests) == 1
+    pressed = {**size, "typed": False}
+    d, _ = at_field({"steps": [SHEET, pressed]})
+    assert d.done
+
+
+def test_a_field_without_a_number_is_pointed_at_as_before() -> None:
+    """Found by the third model, so it is in no list: there is nothing to ask about."""
+    field = {
+        "name": "Amount",
+        "control_type": "Edit",
+        "rect": {"left": 600, "top": 82, "right": 700, "bottom": 106},
+    }
+    x = round((650 - WINDOW.left) * 1000 / WINDOW.width)
+    y = round((94 - WINDOW.top) * 1000 / WINDOW.height)
+    brain = ReplayBrain(
+        {
+            "grounder": [json.dumps({"x": x, "y": y})],
+            "picker": [reply(1, "Type it here.")],
+            "checker": [reply(1)],
+        }
+    )
+    shot = snapshot(candidates=[], controls=[field])
+    d = asyncio.run(decide(brain, request({"steps": [SHEET]}, shot)))
+    assert d.action == "point" and d.target is not None and d.target.id == 0
+    assert [r.kind for r in d.rounds] == ["ground", "verify"]
 
 
 # ------------------------------------------------------------- following a lesson

@@ -1,0 +1,745 @@
+# Fields a guide has reached, each with a goal in both languages. The question: did the
+# person only want to get here (want = there), or should the guide point at the field and go
+# on (want = on)? steps = the controls used so far, * = typed in. No Arabic name: the Arabic
+# goal is asked on the English screen, because there is no Arabic one or because the app
+# never points at that field there.
+
+[[field]]
+id = "f01"
+want.en = "there"
+want.ar = "there"
+screen = "chrome/shop_list"
+type = "Edit"
+name.en = "Search the shop"
+name.ar = "ابحث في المتجر"
+steps.en = ["Hyperlink Plants"]
+steps.ar = ["Hyperlink نباتات"]
+goal.en = "Where is the search in this shop?"
+goal.ar = "وين خانة البحث في هالمتجر؟"
+
+[[field]]
+id = "f02"
+want.en = "on"
+want.ar = "on"
+screen = "settings/colors"
+type = "ComboBox"
+name.en = "Choose your mode"
+steps.en = ["ListItem Personalisation", "ListItem Colours"]
+goal.en = "How do I switch Windows to dark mode?"
+goal.ar = "كيف أحوّل ويندوز للوضع الداكن؟"
+
+[[field]]
+id = "f03"
+want.en = "there"
+want.ar = "there"
+screen = "chrome/wiki_signup"
+type = "Edit"
+name.en = "Email address (optional)"
+name.ar = "عنوان البريد الإلكتروني (اختياري)"
+steps.en = ["Hyperlink Create account"]
+steps.ar = ["Hyperlink إنشاء حساب"]
+goal.en = "Where do people sign up here?"
+goal.ar = "وين يسجّل الواحد حساب جديد هنا؟"
+
+[[field]]
+id = "f04"
+want.en = "on"
+want.ar = "on"
+screen = "chrome/clinic_phone"
+type = "Edit"
+name.en = "New phone number"
+name.ar = "رقم الهاتف الجديد"
+steps.en = ["Button My account", "MenuItem Personal details", "Button Edit"]
+steps.ar = ["Button حسابي", "MenuItem البيانات الشخصية", "Button تعديل"]
+goal.en = "Where do I give the clinic my new number, 555 0142?"
+goal.ar = "وين أعطي العيادة رقمي الجديد 555 0142؟"
+
+[[field]]
+id = "f05"
+want.en = "on"
+want.ar = "on"
+screen = "chrome/wiki_article"
+type = "Edit"
+name.en = "Search Wikipedia"
+name.ar = "ابحث في ويكيبيديا"
+steps.en = ["Hyperlink Read"]
+steps.ar = ["Hyperlink اقرأ"]
+goal.en = "Open the article about falcons"
+goal.ar = "افتح لي مقالة الصقور"
+
+[[field]]
+id = "f06"
+want.en = "on"
+want.ar = "on"
+screen = "settings/bluetooth"
+type = "Edit"
+name.en = "Search box, Find a setting"
+steps.en = ["ListItem Bluetooth & devices"]
+goal.en = "Open the page for printers"
+goal.ar = "افتح لي صفحة الطابعات"
+
+[[field]]
+id = "f07"
+want.en = "on"
+want.ar = "on"
+screen = "calc/find_replace"
+type = "Edit"
+name.en = "Find:"
+name.ar = "جِد:"
+steps.en = ["MenuItem Edit", "MenuItem Find and Replace..."]
+steps.ar = ["MenuItem تحرير", "MenuItem ابحث واستبدل..."]
+goal.en = "Replace every 2025 with 2026"
+goal.ar = "بدّل كل 2025 إلى 2026"
+
+[[field]]
+id = "f08"
+want.en = "there"
+want.ar = "there"
+screen = "settings/mouse"
+type = "ComboBox"
+name.en = "Primary mouse button"
+steps.en = ["ListItem Bluetooth & devices", "ListItem Mouse"]
+goal.en = "Where is the option for left-handed mouse users?"
+goal.ar = "وين خيار الماوس لمستخدمي اليد اليسرى؟"
+
+[[field]]
+id = "f09"
+want.en = "there"
+want.ar = "there"
+screen = "writer/page"
+type = "Spinner"
+name.en = "Left:"
+steps.en = ["MenuItem Format", "MenuItem Page Style..."]
+goal.en = "Where are the page margins?"
+goal.ar = "وين هوامش الصفحة؟"
+
+[[field]]
+id = "f10"
+want.en = "there"
+want.ar = "there"
+screen = "calculator/date"
+type = "ComboBox"
+name.en = "Calculation mode"
+steps.en = ["Button Open Navigation", "ListItem Date calculation Calculator"]
+goal.en = "Take me to the date calculator"
+goal.ar = "ودّني لحاسبة التواريخ"
+
+[[field]]
+id = "f11"
+want.en = "on"
+want.ar = "on"
+screen = "writer/paragraph"
+type = "Edit"
+name.en = "Line Spacing Type"
+name.ar = "Line Spacing Type"
+steps.en = ["MenuItem Format", "MenuItem Paragraph..."]
+steps.ar = ["MenuItem تنسيق", "MenuItem فقرة..."]
+goal.en = "Double space my essay"
+goal.ar = "خلّ المسافة بين أسطر المقال مضاعفة"
+
+[[field]]
+id = "f12"
+want.en = "there"
+want.ar = "there"
+screen = "chrome/clinic_phone"
+type = "Edit"
+name.en = "New phone number"
+name.ar = "رقم الهاتف الجديد"
+steps.en = ["Button My account", "MenuItem Personal details", "Button Edit"]
+steps.ar = ["Button حسابي", "MenuItem البيانات الشخصية", "Button تعديل"]
+goal.en = "Find me the place where the clinic keeps my mobile number"
+goal.ar = "دلّني على المكان اللي أعدّل منه رقمي عند العيادة"
+
+[[field]]
+id = "f13"
+want.en = "there"
+want.ar = "there"
+screen = "chrome/library_settings"
+type = "Edit"
+name.en = "Name"
+name.ar = "الاسم"
+steps.en = ["Button Settings"]
+steps.ar = ["Button الإعدادات"]
+goal.en = "Where is my profile on this site?"
+goal.ar = "وين صفحة ملفي الشخصي في هالموقع؟"
+
+[[field]]
+id = "f14"
+want.en = "on"
+want.ar = "on"
+screen = "writer/insert_table"
+type = "Spinner"
+name.en = "Rows:"
+name.ar = "الصفوف:"
+steps.en = ["MenuItem Table", "MenuItem Insert Table..."]
+steps.ar = ["MenuItem جدول", "MenuItem أدرج جدولًا..."]
+goal.en = "How can I put a table in my document?"
+goal.ar = "كيف أحط جدول في المستند؟"
+
+[[field]]
+id = "f15"
+want.en = "on"
+want.ar = "on"
+screen = "writer/font_effects"
+type = "Edit"
+name.en = "Underlining:"
+name.ar = "خط سفلي:"
+steps.en = ["MenuItem Format", "MenuItem Character..."]
+steps.ar = ["MenuItem تنسيق", "MenuItem محرف..."]
+goal.en = "Where do I pick another font?"
+goal.ar = "وين أختار خط ثاني؟"
+
+[[field]]
+id = "f16"
+want.en = "on"
+want.ar = "on"
+screen = "chrome/shop_list"
+type = "Edit"
+name.en = "Search the shop"
+name.ar = "ابحث في المتجر"
+steps.en = ["Hyperlink Plants"]
+steps.ar = ["Hyperlink نباتات"]
+goal.en = "Take me to the garden hoses"
+goal.ar = "ودّني لصفحة خراطيم الحديقة"
+
+[[field]]
+id = "f17"
+want.en = "on"
+want.ar = "on"
+screen = "writer/page"
+type = "Spinner"
+name.en = "Top:"
+name.ar = "أعلى:"
+steps.en = ["MenuItem Format", "MenuItem Page Style..."]
+steps.ar = ["MenuItem تنسيق", "MenuItem نمط الصفحة..."]
+goal.en = "Where do I set the top margin to 3 cm?"
+goal.ar = "وين أخلي الهامش العلوي 3 سم؟"
+
+[[field]]
+id = "f18"
+want.en = "on"
+want.ar = "on"
+screen = "chrome/library_settings"
+type = "Edit"
+name.en = "Name"
+name.ar = "الاسم"
+steps.en = ["Button Settings"]
+steps.ar = ["Button الإعدادات"]
+goal.en = "How do I correct my name at the library?"
+goal.ar = "كيف أصحّح اسمي في المكتبة؟"
+
+[[field]]
+id = "f19"
+want.en = "on"
+want.ar = "on"
+screen = "writer/page"
+type = "Edit"
+name.en = "Format:"
+name.ar = "النسَق:"
+steps.en = ["MenuItem Format", "MenuItem Page Style..."]
+steps.ar = ["MenuItem تنسيق", "MenuItem نمط الصفحة..."]
+goal.en = "I want this document on A5 paper"
+goal.ar = "أبغى المستند يكون على ورق A5"
+
+[[field]]
+id = "f20"
+want.en = "on"
+want.ar = "on"
+screen = "settings/language"
+type = "ComboBox"
+name.en = "Windows display language"
+steps.en = ["ListItem Time & language", "ListItem Language & region"]
+goal.en = "Where do I switch Windows to French?"
+goal.ar = "من وين أحوّل لغة ويندوز إلى الفرنسية؟"
+
+[[field]]
+id = "f21"
+want.en = "there"
+want.ar = "there"
+screen = "calculator/length"
+type = "ComboBox"
+name.en = "Input unit"
+steps.en = ["Button Open Navigation", "ListItem Length Converter"]
+goal.en = "Open the length converter"
+goal.ar = "افتح لي محوّل الأطوال"
+
+[[field]]
+id = "f22"
+want.en = "on"
+want.ar = "on"
+screen = "calc/find_replace"
+type = "Edit"
+name.en = "Replace:"
+name.ar = "استبدل:"
+steps.en = ["MenuItem Edit", "MenuItem Find and Replace...", "Edit* Find:"]
+steps.ar = ["MenuItem تحرير", "MenuItem ابحث واستبدل...", "Edit* جِد:"]
+goal.en = "Where do I swap the word North for South?"
+goal.ar = "وين أبدّل كلمة شمال بكلمة جنوب؟"
+
+[[field]]
+id = "f23"
+want.en = "on"
+want.ar = "on"
+screen = "writer/insert_table"
+type = "Spinner"
+name.en = "Columns:"
+name.ar = "الأعمدة:"
+steps.en = ["MenuItem Table", "MenuItem Insert Table..."]
+steps.ar = ["MenuItem جدول", "MenuItem أدرج جدولًا..."]
+goal.en = "Where do I add a table with 5 columns?"
+goal.ar = "وين أضيف جدول فيه 5 أعمدة؟"
+
+[[field]]
+id = "f24"
+want.en = "on"
+want.ar = "on"
+screen = "chrome/wiki_login"
+type = "Edit"
+name.en = "Username"
+name.ar = "اسم المستخدم"
+steps.en = ["Hyperlink Log in"]
+steps.ar = ["Hyperlink ادخل"]
+goal.en = "Log me in"
+goal.ar = "سجّل دخولي"
+
+[[field]]
+id = "f25"
+want.en = "on"
+want.ar = "on"
+screen = "settings/mouse"
+type = "ComboBox"
+name.en = "Primary mouse button"
+steps.en = ["ListItem Bluetooth & devices", "ListItem Mouse"]
+goal.en = "I'm left-handed, swap the mouse buttons"
+goal.ar = "أنا أعسر، بدّل أزرار الماوس"
+
+[[field]]
+id = "f26"
+want.en = "on"
+want.ar = "on"
+screen = "calc/sort"
+type = "Edit"
+name.en = "Column"
+name.ar = "عمود"
+steps.en = ["MenuItem Data", "MenuItem Sort..."]
+steps.ar = ["MenuItem بيانات", "MenuItem فرز..."]
+goal.en = "Where do I add a filter to this table?"
+goal.ar = "وين أضيف تصفية لهالجدول؟"
+
+[[field]]
+id = "f27"
+want.en = "on"
+want.ar = "on"
+screen = "chrome/mdn_page"
+type = "Edit"
+name.en = "Filter sidebar"
+steps.en = ["Hyperlink CSS"]
+goal.en = "Where is the page about colours?"
+goal.ar = "وين الصفحة اللي عن الألوان؟"
+
+[[field]]
+id = "f28"
+want.en = "on"
+want.ar = "on"
+screen = "calculator/length"
+type = "ComboBox"
+name.en = "Input unit"
+steps.en = ["Button Open Navigation", "ListItem Length Converter"]
+goal.en = "How many feet is 12 metres?"
+goal.ar = "كم قدم في 12 متر؟"
+
+[[field]]
+id = "f29"
+want.en = "there"
+want.ar = "there"
+screen = "paint/resize"
+type = "Edit"
+name.en = "Horizontal"
+steps.en = ["Button Image", "Button Resize and skew"]
+goal.en = "Where do I resize a picture in Paint?"
+goal.ar = "وين أغيّر مقاس الصورة في الرسام؟"
+
+[[field]]
+id = "f30"
+want.en = "there"
+want.ar = "there"
+screen = "writer/paragraph"
+type = "Spinner"
+name.en = "Before text:"
+name.ar = "قبل النص:"
+steps.en = ["MenuItem Format", "MenuItem Paragraph..."]
+steps.ar = ["MenuItem تنسيق", "MenuItem فقرة..."]
+goal.en = "Show me where paragraph indents are set"
+goal.ar = "وين أضبط المسافة اللي قبل الفقرة؟"
+
+[[field]]
+id = "f31"
+want.en = "on"
+want.ar = "on"
+screen = "chrome/library_settings"
+type = "Edit"
+name.en = "Card number"
+name.ar = "رقم البطاقة"
+steps.en = ["Button Settings"]
+steps.ar = ["Button الإعدادات"]
+goal.en = "Where do I put my card number 20415?"
+goal.ar = "وين أدخل رقم بطاقتي 20415؟"
+
+[[field]]
+id = "f32"
+want.en = "on"
+want.ar = "on"
+screen = "calc/fc_alignment"
+type = "Spinner"
+name.en = "Degrees:"
+name.ar = "بالدرجات:"
+steps.en = ["MenuItem Format", "MenuItem Cells...", "TabItem Alignment"]
+steps.ar = ["MenuItem تنسيق", "MenuItem خلايا...", "TabItem محاذاة"]
+goal.en = "Tilt the column titles by 45 degrees"
+goal.ar = "ميّل عناوين الأعمدة 45 درجة"
+
+[[field]]
+id = "f33"
+want.en = "on"
+want.ar = "on"
+screen = "chrome/wiki_login"
+type = "Edit"
+name.en = "Username"
+name.ar = "اسم المستخدم"
+steps.en = ["Hyperlink Log in"]
+steps.ar = ["Hyperlink ادخل"]
+goal.en = "Where are my saved articles?"
+goal.ar = "وين المقالات اللي حفظتها؟"
+
+[[field]]
+id = "f34"
+want.en = "on"
+want.ar = "on"
+screen = "calc/fc_currency"
+type = "Spinner"
+name.en = "Decimal places:"
+name.ar = "المنازل العشرية:"
+steps.en = ["MenuItem Format", "MenuItem Cells...", "ListItem Currency"]
+steps.ar = ["MenuItem تنسيق", "MenuItem خلايا...", "ListItem عملة"]
+goal.en = "Get rid of the zeros after the point"
+goal.ar = "شيل الأصفار اللي بعد الفاصلة"
+
+[[field]]
+id = "f35"
+want.en = "there"
+want.ar = "there"
+screen = "settings/colors"
+type = "ComboBox"
+name.en = "Choose your mode"
+steps.en = ["ListItem Personalisation", "ListItem Colours"]
+goal.en = "Take me to dark and light mode"
+goal.ar = "ودّني لإعداد الوضع الداكن والفاتح"
+
+[[field]]
+id = "f36"
+want.en = "there"
+want.ar = "there"
+screen = "calc/fc_currency"
+type = "Spinner"
+name.en = "Decimal places:"
+name.ar = "المنازل العشرية:"
+steps.en = ["MenuItem Format", "MenuItem Cells...", "ListItem Currency"]
+steps.ar = ["MenuItem تنسيق", "MenuItem خلايا...", "ListItem عملة"]
+goal.en = "Take me to the setting for digits after the point"
+goal.ar = "ودّني لإعداد عدد الأرقام بعد الفاصلة"
+
+[[field]]
+id = "f37"
+want.en = "on"
+want.ar = "on"
+screen = "paint/properties"
+type = "Spinner"
+name.en = "Width:"
+steps.en = ["MenuItem File", "MenuItem Image properties"]
+goal.en = "Where do I make the picture 600 pixels wide?"
+goal.ar = "وين أخلي عرض الصورة 600 بكسل؟"
+
+[[field]]
+id = "f38"
+want.en = "on"
+want.ar = "on"
+screen = "chrome/wiki_signup"
+type = "Edit"
+name.en = "Email address (optional)"
+name.ar = "عنوان البريد الإلكتروني (اختياري)"
+steps.en = ["Hyperlink Create account"]
+steps.ar = ["Hyperlink إنشاء حساب"]
+goal.en = "How do I make an account on Wikipedia?"
+goal.ar = "كيف أسوي حساب في ويكيبيديا؟"
+
+[[field]]
+id = "f39"
+want.en = "on"
+want.ar = "on"
+screen = "calc/fc_borders"
+type = "Edit"
+name.en = "Thickness:"
+name.ar = "Thickness:"
+steps.en = ["MenuItem Format", "MenuItem Cells...", "TabItem Borders"]
+steps.ar = ["MenuItem تنسيق", "MenuItem خلايا...", "TabItem الحدود"]
+goal.en = "How do I make the borders thicker?"
+goal.ar = "كيف أخلي الحدود أعرض؟"
+
+[[field]]
+id = "f40"
+want.en = "on"
+want.ar = "on"
+screen = "settings/display"
+type = "ComboBox"
+name.en = "Scale"
+steps.en = ["ListItem System", "ListItem Display"]
+goal.en = "Everything is too small, make it bigger"
+goal.ar = "كل شي على الشاشة صغير، كبّره لي"
+
+[[field]]
+id = "f41"
+want.en = "there"
+want.ar = "there"
+screen = "settings/language"
+type = "ComboBox"
+name.en = "Country or region"
+steps.en = ["ListItem Time & language", "ListItem Language & region"]
+goal.en = "Open the page that has my country setting"
+goal.ar = "افتح لي الصفحة اللي فيها إعداد الدولة"
+
+[[field]]
+id = "f42"
+want.en = "on"
+want.ar = "on"
+screen = "settings/language_list"
+type = "Edit"
+name.en = "Search box – type a language name"
+steps.en = ["ListItem Time & language", "ListItem Language & region", "Button Add a language"]
+goal.en = "Take me to the options for the Urdu language"
+goal.ar = "ودّني لخيارات اللغة الأردية"
+
+[[field]]
+id = "f43"
+want.en = "on"
+want.ar = "on"
+screen = "writer/font_effects"
+type = "Edit"
+name.en = "Case:"
+name.ar = "حالة الحروف:"
+steps.en = ["MenuItem Format", "MenuItem Character...", "TabItem Font Effects"]
+steps.ar = ["MenuItem تنسيق", "MenuItem محرف...", "TabItem تأثيرات الخط"]
+goal.en = "I want to change this heading to capital letters"
+goal.ar = "أبغى أغيّر هالعنوان إلى حروف كبيرة"
+
+[[field]]
+id = "f44"
+want.en = "on"
+want.ar = "on"
+screen = "writer/font_effects"
+type = "Spinner"
+name.en = "Transparency:"
+name.ar = "الشفافية:"
+steps.en = ["MenuItem Format", "MenuItem Character...", "TabItem Font Effects"]
+steps.ar = ["MenuItem تنسيق", "MenuItem محرف...", "TabItem تأثيرات الخط"]
+goal.en = "Where do I make the text 50% transparent?"
+goal.ar = "من وين أخلي النص شفاف 50%؟"
+
+[[field]]
+id = "f45"
+want.en = "there"
+want.ar = "there"
+screen = "calc/sort"
+type = "Edit"
+name.en = "Column"
+name.ar = "عمود"
+steps.en = ["MenuItem Data", "MenuItem Sort..."]
+steps.ar = ["MenuItem بيانات", "MenuItem فرز..."]
+goal.en = "Open the sorting options"
+goal.ar = "افتح لي خيارات الفرز"
+
+[[field]]
+id = "f46"
+want.en = "there"
+want.ar = "there"
+screen = "writer/font_effects"
+type = "Edit"
+name.en = "Underlining:"
+name.ar = "خط سفلي:"
+steps.en = ["MenuItem Format", "MenuItem Character...", "TabItem Font Effects"]
+steps.ar = ["MenuItem تنسيق", "MenuItem محرف...", "TabItem تأثيرات الخط"]
+goal.en = "Open the window with the underline styles"
+goal.ar = "افتح لي نافذة أنواع الخط السفلي"
+
+[[field]]
+id = "f47"
+want.en = "there"
+want.ar = "there"
+screen = "settings/display"
+type = "ComboBox"
+name.en = "Display resolution"
+steps.en = ["ListItem System", "ListItem Display"]
+goal.en = "Where do I set the screen resolution?"
+goal.ar = "وين أضبط دقة الشاشة؟"
+
+[[field]]
+id = "f48"
+want.en = "on"
+want.ar = "on"
+screen = "calc/sort"
+type = "Edit"
+name.en = "Column"
+name.ar = "عمود"
+steps.en = ["MenuItem Data", "MenuItem Sort..."]
+steps.ar = ["MenuItem بيانات", "MenuItem فرز..."]
+goal.en = "How do I sort this by sales?"
+goal.ar = "كيف أرتّب الجدول حسب المبيعات؟"
+
+[[field]]
+id = "f49"
+want.en = "on"
+want.ar = "on"
+screen = "chrome/github_repo"
+type = "ComboBox"
+name.en = "Go to file"
+steps.en = ["Hyperlink Code"]
+goal.en = "Open the licence file"
+goal.ar = "افتح لي ملف الترخيص"
+
+[[field]]
+id = "f50"
+want.en = "on"
+want.ar = "on"
+screen = "calc/sidebar_props"
+type = "Spinner"
+name.en = "Decimal Places"
+name.ar = "المنازل العشرية"
+steps.en = ["Button Properties"]
+steps.ar = ["Button الخصائص"]
+goal.en = "Where can I show 3 digits after the point?"
+goal.ar = "وين أخلي الرقم يظهر بثلاث خانات بعد الفاصلة؟"
+
+[[field]]
+id = "f51"
+want.en = "on"
+want.ar = "on"
+screen = "writer/paragraph"
+type = "Spinner"
+name.en = "First line:"
+name.ar = "السطر الأول:"
+steps.en = ["MenuItem Format", "MenuItem Paragraph..."]
+steps.ar = ["MenuItem تنسيق", "MenuItem فقرة..."]
+goal.en = "How do I indent only the first line?"
+goal.ar = "كيف أزيح السطر الأول بس؟"
+
+[[field]]
+id = "f52"
+want.en = "there"
+want.ar = "there"
+screen = "calc/fc_alignment"
+type = "Spinner"
+name.en = "Degrees:"
+name.ar = "بالدرجات:"
+steps.en = ["MenuItem Format", "MenuItem Cells...", "TabItem Alignment"]
+steps.ar = ["MenuItem تنسيق", "MenuItem خلايا...", "TabItem محاذاة"]
+goal.en = "Where can I turn the text in a cell?"
+goal.ar = "وين ألقى خيار تدوير النص داخل الخلية؟"
+
+[[field]]
+id = "f53"
+want.en = "on"
+want.ar = "on"
+screen = "calc/fc_alignment"
+type = "Spinner"
+name.en = "Indent:"
+steps.en = ["MenuItem Format", "MenuItem Cells...", "TabItem Alignment"]
+goal.en = "I need the names pushed in a little from the edge of the cell"
+goal.ar = "أحتاج الأسماء تبعد شوي عن حافة الخلية"
+
+[[field]]
+id = "f54"
+want.en = "on"
+want.ar = "on"
+screen = "chrome/osm_map"
+type = "Edit"
+name.en = "Search"
+name.ar = "بحث"
+steps.en = ["Hyperlink OpenStreetMap logo"]
+steps.ar = ["Hyperlink شعار خريطة الشارع المفتوحة"]
+goal.en = "Where is the Museum of the Future?"
+goal.ar = "وين متحف المستقبل؟"
+
+[[field]]
+id = "f55"
+want.en = "there"
+want.ar = "there"
+screen = "calc/find_replace"
+type = "Edit"
+name.en = "Find:"
+name.ar = "جِد:"
+steps.en = ["MenuItem Edit", "MenuItem Find and Replace..."]
+steps.ar = ["MenuItem تحرير", "MenuItem ابحث واستبدل..."]
+goal.en = "Where do I search and replace words in this sheet?"
+goal.ar = "من وين أبحث عن كلمة وأستبدلها في الجدول؟"
+
+[[field]]
+id = "f56"
+want.en = "there"
+want.ar = "there"
+screen = "writer/insert_table"
+type = "Edit"
+name.en = "Name:"
+name.ar = "الاسم:"
+steps.en = ["MenuItem Table", "MenuItem Insert Table..."]
+steps.ar = ["MenuItem جدول", "MenuItem أدرج جدولًا..."]
+goal.en = "Take me to the box where I set up a new table"
+goal.ar = "ودّني للنافذة اللي أجهّز فيها جدول جديد"
+
+[[field]]
+id = "f57"
+want.en = "on"
+want.ar = "on"
+screen = "chrome/clinic_phone"
+type = "Edit"
+name.en = "New phone number"
+name.ar = "رقم الهاتف الجديد"
+steps.en = ["Button My account", "MenuItem Personal details", "Button Edit"]
+steps.ar = ["Button حسابي", "MenuItem البيانات الشخصية", "Button تعديل"]
+goal.en = "I got a new phone, the clinic still has the old number"
+goal.ar = "غيّرت رقمي والعيادة لسا عندها الرقم القديم"
+
+[[field]]
+id = "f58"
+want.en = "on"
+want.ar = "on"
+screen = "writer/paragraph"
+type = "Spinner"
+name.en = "Below paragraph:"
+name.ar = "أسفل الفقرة:"
+steps.en = ["MenuItem Format", "MenuItem Paragraph..."]
+steps.ar = ["MenuItem تنسيق", "MenuItem فقرة..."]
+goal.en = "Can you help me add space after each paragraph?"
+goal.ar = "ممكن تساعدني أضيف مسافة بعد كل فقرة؟"
+
+[[field]]
+id = "f59"
+want.en = "there"
+want.ar = "there"
+screen = "chrome/wiki_login"
+type = "Edit"
+name.en = "Username"
+name.ar = "اسم المستخدم"
+steps.en = ["Hyperlink Log in"]
+steps.ar = ["Hyperlink ادخل"]
+goal.en = "Open the login page"
+goal.ar = "افتح لي صفحة تسجيل الدخول"
+
+[[field]]
+id = "f60"
+want.en = "on"
+want.ar = "on"
+screen = "writer/page"
+type = "Spinner"
+name.en = "Left:"
+steps.en = ["MenuItem Format", "MenuItem Page Style..."]
+goal.en = "How do I make the page margins smaller?"
+goal.ar = "كيف أصغّر هوامش الصفحة؟"

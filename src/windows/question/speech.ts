@@ -10,7 +10,7 @@ export interface Speech {
 }
 
 /** Looks up a fixed string in the answer's language. */
-export type Lookup = (key: string) => string;
+export type Lookup = (key: string, options: Record<string, unknown>) => string;
 
 /** Small print that changes what the answer means, so a listener hears it too. */
 const SPOKEN_SMALL = new Set(["answer.lessSure"]);
@@ -40,7 +40,7 @@ export function spokenText(o: Outcome, t: Lookup): Speech | null {
           l.kind === "notice" ||
           ("key" in l && SPOKEN_SMALL.has(l.key)),
       )
-      .map((l) => ("text" in l ? l.text : t(l.key)))
+      .map((l) => ("text" in l ? l.text : t(l.key, {})))
       .join(" ")
       .trim();
     return text ? { text, language: o.language } : null;

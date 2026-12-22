@@ -121,6 +121,9 @@ pub struct Trail {
     lesson: Option<(String, u32)>,
     /// The how-to page being followed: file and section.
     doc: Option<(String, String)>,
+    /// The person wants something done, not just to get to a place: no need to ask again
+    /// at every field.
+    is_task: bool,
 }
 
 impl Trail {
@@ -137,6 +140,7 @@ impl Trail {
     }
 
     fn push(&mut self, out: &Outcome, typed: bool) {
+        self.is_task |= out.is_task;
         let step = match (&out.pointed, &out.target) {
             (Some(p), target) => DoneStep {
                 name: target
@@ -173,6 +177,9 @@ impl Trail {
         }
         if let Some((file, section)) = &self.doc {
             v["doc"] = json!({"file": file, "section": section});
+        }
+        if self.is_task {
+            v["is_task"] = json!(true);
         }
         Some(v)
     }

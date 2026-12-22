@@ -2,7 +2,13 @@ import { describe, expect, it } from "vitest";
 import { ar } from "../../i18n/locales/ar";
 import { en } from "../../i18n/locales/en";
 import type { Outcome } from "../question/outcome";
-import { cardFades, cardLines, GUIDE_KEYS, guideSpeech } from "./guide";
+import {
+  cardFades,
+  cardLines,
+  cardStays,
+  GUIDE_KEYS,
+  guideSpeech,
+} from "./guide";
 import type { GuideCard, GuideState } from "./guide";
 
 const outcome: Outcome = {
@@ -46,6 +52,19 @@ describe("guide card", () => {
       "guide.done",
       "It is sorted.",
     ]);
+  });
+
+  it("says you're there, with the field to start with, and stays longer", () => {
+    const target = { name: "Username:", controlType: "Edit", enabled: true };
+    const there = card("done", { reason: "arrived", explanation: "", target });
+    expect(cardLines(there, "en")).toEqual([
+      { key: "guide.arrived", options: { field: "\u2068Username\u2069" } },
+    ]);
+    const nameless = card("done", { reason: "arrived", explanation: "" });
+    expect(said(nameless)).toEqual(["guide.arrivedHere"]);
+    expect(cardStays(there)).toBeGreaterThan(cardStays(card("done", {})));
+    const spoken = guideSpeech(there, "en", (k, o) => `${k} ${o?.field}`);
+    expect(spoken?.text).toBe("guide.arrived \u2068Username\u2069");
   });
 
   it("never says done when only one model thinks so", () => {

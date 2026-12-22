@@ -419,6 +419,9 @@ def dollars(model: str, usage: Any, configured: str = "") -> float:
     return (plain * p_in + read * p_read + write * p_write + out * p_out) / 1_000_000
 
 
+CUT_OFF_DOLLARS = 0.02  # a guess, on the high side, for a call given up on while it ran
+
+
 @dataclass
 class Meter:
     """Wraps a brain: passes every call on, and keeps each reply and its cost."""
@@ -432,7 +435,11 @@ class Meter:
         return self.brain.config
 
     async def ask_roles(self, roles: Sequence[str], request: Any) -> list[Any]:
-        outcomes: list[Any] = await self.brain.ask_roles(roles, request)
+        try:
+            outcomes: list[Any] = await self.brain.ask_roles(roles, request)
+        except asyncio.CancelledError:
+            self.spent += CUT_OFF_DOLLARS  # the reply is lost, but may still be charged
+            raise
         for o in outcomes:
             rec: dict[str, Any] = {"role": o.role}
             if o.result is not None:

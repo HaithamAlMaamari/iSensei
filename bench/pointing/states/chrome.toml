@@ -296,3 +296,99 @@ setup = ["From osm_map: press Export."]
 [states.mdn_properties]
 title = "MDN list of all CSS properties"
 setup = ["From mdn_page: press Properties above the article."]
+
+[states.school_home]
+title = "Green Valley School (made-up site): school home"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#school_home"]
+
+[states.school_parents]
+title = "Green Valley School (made-up site): for parents"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#school_parents"]
+
+[states.school_services]
+title = "Green Valley School (made-up site): services"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#school_services"]
+
+[states.school_absence]
+title = "Green Valley School (made-up site): absence form"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#school_absence"]
+
+[states.school_message]
+title = "Green Valley School (made-up site): message, empty"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#school_message"]
+
+[states.school_written]
+title = "Green Valley School (made-up site): message, written"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#school_written"]
+
+[states.school_sent]
+title = "Green Valley School (made-up site): message sent"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#school_sent"]
+
+[states.school_bus]
+title = "Green Valley School (made-up site): bus stop form, filled in"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#school_bus"]
+
+[states.school_lunch]
+title = "Green Valley School (made-up site): lunch card"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#school_lunch"]
+
+[states.school_amount]
+title = "Green Valley School (made-up site): lunch card, amount typed"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#school_amount"]
+
+[states.school_topped]
+title = "Green Valley School (made-up site): lunch card topped up"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#school_topped"]
+
+[states.parcel_home]
+title = "Quick Parcel (made-up site): parcel home"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#parcel_home"]
+
+[states.parcel_track]
+title = "Quick Parcel (made-up site): track, empty"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#parcel_track"]
+
+[states.parcel_number]
+title = "Quick Parcel (made-up site): track, number typed"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#parcel_number"]
+
+[states.parcel_found]
+title = "Quick Parcel (made-up site): parcel found"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#parcel_found"]
+
+[states.parcel_help]
+title = "Quick Parcel (made-up site): help, empty search"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#parcel_help"]
+
+[states.parcel_answers]
+title = "Quick Parcel (made-up site): help, words typed"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#parcel_answers"]
+
+[states.parcel_damage]
+title = "Quick Parcel (made-up site): damaged parcel form"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#parcel_damage"]
+
+[states.parcel_list]
+title = "Quick Parcel (made-up site): my parcels"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#parcel_list"]
+
+[states.parcel_day]
+title = "Quick Parcel (made-up site): change delivery, filled in"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#parcel_day"]
+
+[states.parcel_newday]
+title = "Quick Parcel (made-up site): change delivery, new day typed"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#parcel_newday"]
+
+[states.parcel_moved]
+title = "Quick Parcel (made-up site): delivery changed"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#parcel_moved"]
+
+[states.parcel_account]
+title = "Quick Parcel (made-up site): account"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#parcel_account"]
+
+[states.parcel_address]
+title = "Quick Parcel (made-up site): address form"
+setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#parcel_address"]

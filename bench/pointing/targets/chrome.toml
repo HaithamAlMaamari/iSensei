@@ -575,3 +575,189 @@ ar = ["عنوان البريد الإلكتروني:"]
 where = "MDN page of CSS properties, beside the article"
 types = ["Hyperlink"]
 en = ["Alphabetical index of properties"]
+
+[targets.to_school_parents]
+where = "Green Valley School"
+types = ["Hyperlink"]
+en = ["For parents"]
+ar = ["لأولياء الأمور"]
+
+[targets.to_school_services]
+where = "Green Valley School"
+types = ["Hyperlink"]
+en = ["Services"]
+ar = ["الخدمات"]
+
+[targets.to_school_absence]
+where = "Green Valley School"
+types = ["Button"]
+en = ["Report an absence"]
+ar = ["الإبلاغ عن غياب"]
+
+[targets.to_school_message]
+where = "Green Valley School"
+types = ["Button"]
+en = ["Message Ms Reed, maths"]
+ar = ["مراسلة أ. ريم، الرياضيات"]
+
+[targets.to_school_written]
+where = "Green Valley School"
+types = ["Edit"]
+en = ["Your message"]
+ar = ["رسالتك"]
+
+[targets.to_school_sent]
+where = "Green Valley School"
+types = ["Button"]
+en = ["Send message"]
+ar = ["إرسال الرسالة"]
+
+[targets.to_school_bus]
+where = "Green Valley School"
+types = ["Button"]
+en = ["Change bus stop"]
+ar = ["تغيير موقف الحافلة"]
+
+[targets.to_school_lunch]
+where = "Green Valley School"
+types = ["Button"]
+en = ["Open lunch card"]
+ar = ["فتح بطاقة الغداء"]
+
+[targets.to_school_amount]
+where = "Green Valley School"
+types = ["Edit"]
+en = ["Amount in dirhams"]
+ar = ["المبلغ بالدرهم"]
+
+[targets.to_school_topped]
+where = "Green Valley School"
+types = ["Button"]
+en = ["Top up"]
+ar = ["شحن البطاقة"]
+
+[targets.to_parcel_track]
+where = "Quick Parcel"
+types = ["Hyperlink"]
+en = ["Track"]
+ar = ["التتبع"]
+
+[targets.to_parcel_number]
+where = "Quick Parcel"
+types = ["Edit"]
+en = ["Parcel number"]
+ar = ["رقم الطرد"]
+
+[targets.to_parcel_found]
+where = "Quick Parcel"
+types = ["Button"]
+en = ["Show parcel"]
+ar = ["عرض الطرد"]
+
+[targets.to_parcel_help]
+where = "Quick Parcel"
+types = ["Hyperlink"]
+en = ["Help"]
+ar = ["المساعدة"]
+
+[targets.to_parcel_answers]
+where = "Quick Parcel"
+types = ["Edit"]
+en = ["What do you need help with?"]
+ar = ["بماذا نساعدك؟"]
+
+[targets.to_parcel_damage]
+where = "Quick Parcel"
+types = ["Button"]
+en = ["Open form"]
+ar = ["فتح النموذج"]
+
+[targets.to_parcel_list]
+where = "Quick Parcel"
+types = ["Hyperlink"]
+en = ["My parcels"]
+ar = ["طرودي"]
+
+[targets.to_parcel_day]
+where = "Quick Parcel"
+types = ["Button"]
+en = ["Change delivery"]
+ar = ["تغيير التوصيل"]
+
+[targets.to_parcel_newday]
+where = "Quick Parcel"
+types = ["Edit"]
+en = ["Delivery day"]
+ar = ["يوم التوصيل"]
+
+[targets.to_parcel_moved]
+where = "Quick Parcel"
+types = ["Button"]
+en = ["Save"]
+ar = ["حفظ"]
+
+[targets.to_parcel_account]
+where = "Quick Parcel"
+types = ["Button"]
+en = ["My account"]
+ar = ["حسابي"]
+
+[targets.to_parcel_address]
+where = "Quick Parcel"
+types = ["Button"]
+en = ["Add an address"]
+ar = ["إضافة عنوان"]
+
+[targets.school_student]
+where = "Green Valley School, a field of the form a guide ends at"
+types = ["Edit"]
+en = ["Student name"]
+ar = ["اسم الطالب"]
+
+[targets.school_day]
+where = "Green Valley School, a field of the form a guide ends at"
+types = ["Edit"]
+en = ["Day"]
+ar = ["اليوم"]
+
+[targets.school_reason]
+where = "Green Valley School, a field of the form a guide ends at"
+types = ["Edit"]
+en = ["Reason"]
+ar = ["السبب"]
+
+[targets.school_stop]
+where = "Green Valley School, a field of the form a guide ends at"
+types = ["Edit"]
+en = ["Bus stop"]
+ar = ["موقف الحافلة"]
+
+[targets.school_from]
+where = "Green Valley School, a field of the form a guide ends at"
+types = ["Edit"]
+en = ["From day"]
+ar = ["ابتداءً من يوم"]
+
+[targets.parcel_damaged]
+where = "Quick Parcel, a field of the form a guide ends at"
+types = ["Edit"]
+en = ["Parcel number"]
+ar = ["رقم الطرد"]
+
+[targets.parcel_broken]
+where = "Quick Parcel, a field of the form a guide ends at"
+types = ["Edit"]
+en = ["What is broken?"]
+ar = ["ما الذي تلف؟"]
+
+[targets.parcel_street]
+where = "Quick Parcel, a field of the form a guide ends at"
+types = ["Edit"]
+en = ["Street and building"]
+ar = ["الشارع والمبنى"]
+
+[targets.parcel_city]
+where = "Quick Parcel, a field of the form a guide ends at"
+types = ["Edit"]
+en = ["City"]
+ar = ["المدينة"]
