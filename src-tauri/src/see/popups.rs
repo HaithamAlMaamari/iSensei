@@ -224,6 +224,12 @@ pub fn name_table_grid(nodes: &mut [UiNode], popups: &[Popup]) {
             let rtl = nodes[pane].name.chars().any(is_rtl);
             let sizes = if rtl { TABLE_SIZES_RTL } else { TABLE_SIZES };
             nodes[i].value = Some(sizes.into());
+            // The boxes around it have the same name, and no square to press.
+            let mut around = nodes[i].parent;
+            while let Some(b) = around.filter(|b| *b == pane || within[*b]) {
+                nodes[b].offscreen = true;
+                around = nodes[b].parent;
+            }
         }
     }
 }
@@ -280,6 +286,7 @@ fn holds(p: &Popup, r: &Rect) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::see::candidates;
 
     fn node(t: &str, name: &str, r: Rect, parent: Option<usize>) -> UiNode {
         UiNode {
@@ -505,9 +512,19 @@ mod tests {
             assert_eq!(nodes[4].name, nodes[1].name);
             assert_eq!(nodes[4].value.as_deref(), Some(sizes));
             assert!(nodes[3].name.is_empty());
-            let hidden: Vec<_> = nodes.iter().filter(|n| n.offscreen).collect();
-            assert_eq!(hidden.len(), 1);
-            assert_eq!(hidden[0].name, "Subscript");
+            let hidden: Vec<_> = (0..nodes.len()).filter(|&i| nodes[i].offscreen).collect();
+            assert_eq!(hidden, [1, 2, 3, 6]); // around the grid, and Subscript behind it
+            // In the list the models get, the grid is the only one with its name.
+            for n in &mut nodes[1..] {
+                n.depth = 1;
+            }
+            let mut window = candidates::tests::window(false);
+            window.rect = nodes[0].rect;
+            let list = candidates::build(&window, &nodes, &[], &Default::default()).candidates;
+            let named: Vec<_> = list.iter().filter(|c| c.name == nodes[1].name).collect();
+            assert_eq!(named.len(), 1);
+            assert_eq!(named[0].rect, nodes[4].rect);
+            assert_eq!(list.len(), 3);
         }
     }
 

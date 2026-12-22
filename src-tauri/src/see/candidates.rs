@@ -710,7 +710,7 @@ pub fn order_for_reading(cands: &mut [Candidate], rtl: bool, scale: f64) {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
     use crate::see::types::OcrWord;
 
