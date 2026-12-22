@@ -17,7 +17,7 @@ Adds "Guide me step by step" as a preview, for desktop apps and websites in Chro
 
 ### Fixed
 
-- LibreOffice Calc names its sheet area after the open file's full address, so the folder path, often with the Windows user name in it, was sent to your models although it isn't on screen, and was saved in a lesson when you recorded a click on a cell. Now only the file's name is read. If you recorded a lesson on Calc with an earlier version, open its file and look for `file://` before you share it.
+- LibreOffice Calc names its sheet area after the open file's full address, so the folder path, often with the Windows user name in it, was sent to your models although it isn't on screen, and was saved in a lesson when you recorded a click on a cell. Now only the file's name is read. If you recorded a lesson on Calc with an earlier version, open its file and look for `file://` before you share it. If you find it, record the lesson again, or delete the folders and leave only the file's name.
 - A long answer that has to be cut now ends after a whole sentence where it can, followed by "…".
 - Just before pointing, iSensei looks at what is on top at that spot. If a pop-up, an open list or another window covers the control, it says so and doesn't point. Controls behind a web page's pop-up are still in the list a browser gives, so a wrong point was possible there.
 - Chrome Incognito windows are treated as private, like Edge InPrivate and Firefox private windows: iSensei does not capture or read them. Chrome says a window is Incognito only in the name it gives accessibility tools, so that name is now checked before anything is captured, and again after reading.
