@@ -332,7 +332,7 @@ fn a_typing_step_ends_when_the_field_rests() {
         typing(9.0, "Ha"),
         typing(10.0, "Hall"),
     ]);
-    fake.nodes.replace(with_field(Some("")));
+    fake.nodes.replace(with_field(None)); // Windows reports no value for an empty field
     let brain = guide(&fake, vec![field(), done()]);
     let step = json!({"name": "Name", "control_type": "Edit", "typed": true});
     assert_eq!(brain.guide(0), json!({"steps": [step]}));
@@ -344,7 +344,9 @@ fn a_typing_step_ends_when_the_field_rests() {
 #[test]
 fn a_password_needs_the_next_shortcut() {
     let fake = Fake::new(vec![(2.0, press((120, 130))), (30.0, next())]);
-    fake.nodes.replace(with_field(None));
+    let mut secret = with_field(None);
+    secret.last_mut().unwrap().is_password = true;
+    fake.nodes.replace(secret);
     let brain = guide(&fake, vec![field(), done()]);
     assert_eq!(brain.count(), 1);
     assert!(fake.clock() >= Duration::from_secs(30));
@@ -353,6 +355,7 @@ fn a_password_needs_the_next_shortcut() {
 #[test]
 fn a_step_in_words_waits_for_next_and_is_remembered() {
     let words = json!({"action": "none", "language": "en", "explanation": "Press Ctrl+S.",
+                       "step_in_words": true,
                        "source": "lesson", "best_guess": false,
                        "lesson": {"id": "save", "title": "Save", "step": 1, "steps": 2}});
     let fake = Fake::new(vec![(4.0, press(SUM)), (8.0, next())]);
@@ -421,4 +424,156 @@ fn stopping_while_the_models_think_shows_nothing_more() {
     let out = flow::run(&fake, &Replies::new(vec![sum()]), &q, &mut |_| {});
     guide::run(&fake, &StopsMeanwhile(&fake), "x", &window(), out, true);
     assert_eq!(fake.states(), [State::Looking]);
+}
+
+#[test]
+fn text_pasted_into_an_empty_field_at_once_is_noticed() {
+    let fake = Fake::new(vec![
+        (2.0, press((120, 130))),
+        (2.4, Act::Screen(window(), with_field(Some("12")))),
+    ]);
+    fake.nodes.replace(with_field(None));
+    let brain = guide(&fake, vec![field(), done()]);
+    assert_eq!(brain.guide(0)["steps"][0]["typed"], true);
+    assert!(fake.clock() < Duration::from_secs(10));
+}
+
+fn moved_by(dy: i32) -> Vec<UiNode> {
+    let mut all = nodes();
+    for n in all.iter_mut().skip(1) {
+        n.rect.top += dy;
+        n.rect.bottom += dy;
+    }
+    all
+}
+fn without_sum() -> Vec<UiNode> {
+    nodes().into_iter().filter(|n| n.name != "Sum").collect()
+}
+
+#[test]
+fn scrolling_is_followed_without_a_new_question() {
+    let fake = Fake::new(vec![
+        (3.0, Act::Screen(window(), moved_by(20))),
+        (10.0, Act::Screen(window(), without_sum())), // out of view
+        (20.0, Act::Screen(window(), nodes())),
+        (30.0, press(SUM)),
+    ]);
+    let brain = guide(&fake, vec![sum(), done()]);
+    assert_eq!(brain.count(), 1);
+    assert_eq!(
+        fake.states(),
+        [
+            State::Moved,
+            State::Unsure,
+            State::Moved,
+            State::Looking,
+            State::Done
+        ]
+    );
+    assert_eq!(fake.shown.borrow()[1].reason, "gone");
+}
+
+#[test]
+fn another_window_of_the_app_waits_for_a_press_or_next() {
+    let other = WindowInfo {
+        handle: 8,
+        title: "Another page".into(),
+        ..window()
+    };
+    let fake = Fake::new(vec![
+        (3.0, Act::Screen(other, moved_by(20))),
+        (60.0, next()),
+    ]);
+    let brain = guide(&fake, vec![sum(), done()]);
+    assert_eq!(brain.count(), 1);
+    assert!(fake.clock() >= Duration::from_secs(60));
+    assert!(brain.guide(0).is_null()); // the step was not done
+}
+
+#[test]
+fn a_same_named_control_on_another_page_is_not_followed() {
+    let mut page = window();
+    page.title = "Another page".into();
+    let fake = Fake::new(vec![
+        (3.0, Act::Screen(page, moved_by(20))),
+        (20.0, Act::Stop),
+    ]);
+    guide(&fake, vec![sum()]);
+    assert_eq!(fake.states(), [State::Unsure]);
+}
+
+#[test]
+fn words_that_are_not_a_step_are_never_counted_as_one() {
+    let cannot = json!({"action": "none", "reason": "both_none", "language": "en",
+                        "explanation": "I can't see the next step here."});
+    let fake = Fake::new(vec![(3.0, press(SUM)), (20.0, next())]);
+    let brain = guide(&fake, vec![sum(), cannot, done()]);
+    assert_eq!(fake.shown.borrow()[1].state, State::Unsure);
+    assert_eq!(brain.guide(1), brain.guide(0));
+}
+
+/// Changes the screen while the models think about their first question.
+struct SlowScreen<'a>(&'a Fake, Replies);
+impl Brain for SlowScreen<'_> {
+    fn point_ask(&self, params: Value) -> Result<Value, SidecarError> {
+        if self.1.count() == 0 {
+            self.0.nodes.replace(moved_by(4));
+        }
+        self.1.point_ask(params)
+    }
+}
+
+#[test]
+fn nothing_found_on_a_screen_that_changed_since_is_asked_once_more() {
+    let none = json!({"action": "none", "reason": "both_none", "language": "en"});
+    let fake = Fake::new(vec![(3.0, press(SUM)), (30.0, Act::Stop)]);
+    let q = Question {
+        text: "make it bold".into(),
+        target: Target::Handle(7),
+        prefetched: None,
+        guide: None,
+    };
+    let out = flow::run(&fake, &Replies::new(vec![sum()]), &q, &mut |_| {});
+    let brain = SlowScreen(&fake, Replies::new(vec![none.clone(), none]));
+    guide::run(&fake, &brain, "x", &window(), out, true);
+    assert_eq!(brain.1.count(), 2); // and not a third time
+    assert_eq!(
+        fake.states(),
+        [State::Looking, State::Looking, State::Unsure]
+    );
+}
+
+#[test]
+fn stopping_or_a_new_question_ends_the_running_guide() {
+    use super::{AskState, RunningGuide, next_shortcuts};
+    use crate::record::platform::Watching;
+    use std::sync::Arc;
+    use std::sync::atomic::{AtomicBool, Ordering};
+
+    let state = AskState::default();
+    let start = |id| {
+        let stopped = Arc::new(AtomicBool::new(false));
+        let flag = stopped.clone();
+        *state.guide.lock().unwrap() = Some(RunningGuide {
+            id,
+            events: std::sync::mpsc::channel().0,
+            next: next_shortcuts()[0].0,
+            _watching: Watching::new(move || flag.store(true, Ordering::SeqCst)),
+        });
+        stopped
+    };
+    let first = state.begin();
+    let watching = start(first);
+    assert!(state.is_current(first));
+    // The hotkey, a new question and recording a lesson all take it away like this.
+    drop(state.take_guide(None).expect("a guide was running"));
+    state.cancel();
+    assert!(watching.load(Ordering::SeqCst), "still watching the mouse");
+    assert!(!state.is_current(first));
+
+    // The first guide's thread ends late: the second one keeps running.
+    let second = state.begin();
+    let watching = start(second);
+    assert!(state.take_guide(Some(first)).is_none());
+    assert!(!watching.load(Ordering::SeqCst) && state.is_current(second));
 }

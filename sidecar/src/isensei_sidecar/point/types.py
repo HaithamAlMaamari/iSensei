@@ -318,6 +318,7 @@ class Pick:
     also_ok: tuple[int, ...] = ()  # runoff: other proposed boxes it says would also work
     lesson: str | None = None  # lesson round only: the lesson id it picked, if any
     done: bool = False  # guide only: it says the person has finished the task
+    step_in_words: bool = False  # guide only: its answer is a step without a control
     error: str | None = None  # adapter error code, or "bad_reply"
     model: str = ""
     latency_ms: int = 0
@@ -352,6 +353,8 @@ class Pick:
             out["lesson"] = self.lesson
         if self.done:
             out["done"] = True
+        if self.step_in_words:
+            out["step_in_words"] = True
         return out
 
 
@@ -435,11 +438,15 @@ class Decision:
     lesson: LessonStep | None = None
     doc: DocRef | None = None
     done: bool = False  # guide only: both models say the task is finished
+    # The explanation is a step the person can do (a shortcut key, a lesson's step whose
+    # control isn't on screen), not a reason why there is nothing to point at.
+    step_in_words: bool = False
 
     def to_json(self) -> dict[str, Any]:
         picks = [p for r in self.rounds for p in r.picks]
         return {
             **({"done": True} if self.done else {}),
+            **({"step_in_words": True} if self.step_in_words else {}),
             "action": self.action,
             "language": self.language,
             "reason": self.reason,

@@ -117,6 +117,8 @@ function QuestionWindow() {
         if (o.kind === "cancelled") return;
         setBusy(null);
         setLast(o.timings);
+        // The choice is for this question only.
+        if (o.kind === "point" || o.guiding) setGuide(false);
         const next = questionAfter(o.kind, o.guiding);
         if (next === "clear") setText("");
         if (next === "select") selectQuestion.current = true;

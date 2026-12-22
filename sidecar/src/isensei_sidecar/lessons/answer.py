@@ -221,6 +221,7 @@ class Lessons:
         ref = LessonStep(lesson.id, lesson.title_in(language), idx + 1, len(lesson.steps))
         words = step.text(language)
         common = {"source": "lesson", "best_guess": False, "lesson": ref}
+        in_words = {**common, "step_in_words": bool(words)}
 
         if step.target is None:
             # A shortcut key: nothing to point at, the words are the answer.
@@ -232,7 +233,7 @@ class Lessons:
                 explanation=words,
                 risk=_risk(step, ""),
                 rounds=before,
-                **common,  # type: ignore[arg-type]
+                **in_words,  # type: ignore[arg-type]
             )
 
         match = found[idx]
@@ -280,7 +281,7 @@ class Lessons:
                 explanation=words,
                 risk=_risk(step, ""),
                 rounds=rounds,
-                **common,  # type: ignore[arg-type]
+                **in_words,  # type: ignore[arg-type]
             )
         if d.action == "point" and d.target is not None:
             self.remember(lesson.id, idx, app)
@@ -303,7 +304,7 @@ class Lessons:
                 explanation=words,
                 risk=_risk(step, ""),
                 rounds=rounds,
-                **common,  # type: ignore[arg-type]
+                **in_words,  # type: ignore[arg-type]
             )
         # not_sure, cannot_see, error: keep the reason (it drives the wording and
         # "Open setup"), and still give the step's words.
@@ -315,7 +316,7 @@ class Lessons:
             risk=_risk(step, ""),
             alternatives=d.alternatives,
             rounds=rounds,
-            **common,  # type: ignore[arg-type]
+            **{**common, "step_in_words": bool(words) and d.action == "not_sure"},  # type: ignore[arg-type]
         )
 
 

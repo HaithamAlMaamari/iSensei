@@ -28,6 +28,7 @@ const card = (
   reason,
   language: "en",
   outcome: o && { ...outcome, ...o },
+  next: "Ctrl+Shift+Enter",
 });
 const said = (c: GuideCard) =>
   cardLines(c, "en").map((l) => ("text" in l ? l.text : l.key));
@@ -59,6 +60,20 @@ describe("guide card", () => {
   it("offers to look again when something covers the control", () => {
     const c = card("unsure", { kind: "changed", reason: "covered" });
     expect(said(c)).toEqual(["guide.covered", "guide.lookAgain"]);
+  });
+
+  it("never offers to tick off words that are not a step", () => {
+    const cannot = { explanation: "I can't see the next step." };
+    expect(said(card("unsure", cannot)).at(-1)).toBe("guide.lookAgain");
+    const step = { kind: "not_sure" as const, stepInWords: true };
+    expect(said(card("unsure", step)).at(-1)).toBe("guide.nextWhenDone");
+  });
+
+  it("says when the control went out of view", () => {
+    expect(said(card("unsure", null, "gone"))).toEqual([
+      "guide.gone",
+      "guide.lookAgain",
+    ]);
   });
 
   it("says why it stopped", () => {

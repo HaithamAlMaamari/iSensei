@@ -35,6 +35,8 @@ export interface Outcome {
   lesson?: LessonStep | null;
   /** The team's how-to page the answer came from, if any. */
   doc?: DocPage | null;
+  /** In a guide: the explanation is a step to do, with nothing to point at. */
+  stepInWords?: boolean;
   /** A step-by-step guide goes on from this answer: the box has nothing to show. */
   guiding?: boolean;
   /** Milliseconds per step. Mirrors Rust `AskTimings`. */

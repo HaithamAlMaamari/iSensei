@@ -88,7 +88,7 @@ export const en = {
   guide: {
     option: "Guide me step by step",
     optionNote:
-      "After each step I look again and point at the next one. Every step is another paid question with a new screenshot. While I guide you, I notice where you click, and nothing you type.",
+      "After each step I look again and point at the next one. Every step is another paid question with a new screenshot. While I guide you, I notice where you click. I don't watch your keyboard, but text you've typed shows in the screenshot, except passwords and other secrets I hide.",
     keys: "Next step: {{next}} · Stop: {{stop}}",
     typing: "I'll go on when you've finished typing.",
     looking: "Looking for the next step…",
@@ -98,6 +98,7 @@ export const en = {
     covered:
       "Something is covering the next control, so I won't point. Close the pop-up or list on top of it.",
     moved: "The window changed while I was looking, so I won't point.",
+    gone: "The next control is out of view. Scroll or go back to it.",
     done: "All done.",
     stopped: "I've stopped guiding you.",
     stoppedOtherApp:

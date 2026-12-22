@@ -76,6 +76,17 @@ def test_done_needs_both_models() -> None:
         assert (d.action, d.reason, d.done) == ("not_sure", "done_unsure", False)
 
 
+def test_a_step_in_words_needs_both_models() -> None:
+    step = reply(None, "Press Ctrl+S.", done=False, step=True)
+    lost = reply(None, "I can't see the next step.", done=False, step=False)
+    d, _ = run({"steps": [SHEET]}, picker=[step], checker=[step])
+    assert d.action == "none" and d.step_in_words and d.to_json()["step_in_words"] is True
+    for picker, checker in ((step, lost), (lost, step), (lost, lost)):
+        d, _ = run({"steps": [SHEET]}, picker=[picker], checker=[checker])
+        assert d.action == "none" and not d.step_in_words
+        assert "step_in_words" not in d.to_json()
+
+
 def test_done_outside_a_guide_means_nothing() -> None:
     both = reply(7, done=True)
     d, _ = run(None, picker=[both], checker=[both])
@@ -126,6 +137,7 @@ def test_a_pressed_step_is_not_shown_again(lessons: Lessons) -> None:
     d = asyncio.run(lessons.answer(brain, request(lesson_guide(1))))
     assert d is not None and d.action == "none" and d.lesson is not None
     assert d.lesson.step == 2 and d.explanation == "Choose Sort Ascending."
+    assert d.step_in_words
 
 
 def test_after_the_last_step_both_models_say_done(lessons: Lessons) -> None:

@@ -293,7 +293,12 @@ class _Run:
         if p.box is None and c.box is None:
             if p.unmarked_visible or c.unmarked_visible:
                 return await self.ground("unmarked")
-            return self.decision("none", "both_none", explanation=self.explanation([p, c], None))
+            return self.decision(
+                "none",
+                "both_none",
+                explanation=self.explanation([p, c], None),
+                step_in_words=p.step_in_words and c.step_in_words,
+            )
         if not self.req.settings.zoom:
             return self.not_sure("disagree")
 

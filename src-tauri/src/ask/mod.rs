@@ -62,6 +62,7 @@ pub struct AskState {
 struct RunningGuide {
     id: u64,
     events: mpsc::Sender<guide::Event>,
+    next: Shortcut,
     _watching: Watching,
 }
 
@@ -79,6 +80,16 @@ impl AskState {
     pub fn cancel(&self) {
         self.generation.fetch_add(1, Ordering::SeqCst);
         self.drop_prefetch();
+    }
+
+    /// Takes the running guide away, which stops watching for presses. With `only`, just
+    /// when that guide is still the one running.
+    fn take_guide(&self, only: Option<u64>) -> Option<RunningGuide> {
+        let mut slot = self.guide.lock().unwrap_or_else(|e| e.into_inner());
+        if only.is_some_and(|id| slot.as_ref().is_some_and(|g| g.id != id)) {
+            return None;
+        }
+        slot.take()
     }
 
     /// Start reading `handle` now, so the answer does not wait for it after Enter.
@@ -146,29 +157,44 @@ impl AskState {
     }
 }
 
-/// The "next step" shortcut, Ctrl+Shift+Enter. Registered only while a guide runs.
-pub fn next_shortcut() -> Shortcut {
-    Shortcut::new(Some(Modifiers::CONTROL | Modifiers::SHIFT), Code::Enter)
+/// The "next step" shortcut, registered only while a guide runs: Ctrl+Shift+Enter, or
+/// Ctrl+Shift+F9 when another app owns that.
+fn next_shortcuts() -> [(Shortcut, &'static str); 2] {
+    let with = Some(Modifiers::CONTROL | Modifiers::SHIFT);
+    [
+        (Shortcut::new(with, Code::Enter), "Ctrl+Shift+Enter"),
+        (Shortcut::new(with, Code::F9), "Ctrl+Shift+F9"),
+    ]
 }
 
-/// Starts watching for presses for guide `id`, and returns what the person does.
-fn begin_guide(app: &AppHandle, id: u64) -> Result<Receiver<guide::Event>, WatchError> {
+pub fn is_next_shortcut(shortcut: &Shortcut) -> bool {
+    next_shortcuts().iter().any(|(s, _)| s == shortcut)
+}
+
+/// Starts watching for presses for guide `id`. Returns what the person does, and the name
+/// of the "next step" shortcut.
+fn begin_guide(
+    app: &AppHandle,
+    id: u64,
+) -> Result<(Receiver<guide::Event>, &'static str), WatchError> {
     end_guide(app, None);
     let (tx, rx) = mpsc::channel();
     let presses = tx.clone();
     let watching = crate::record::platform::backend().watch_presses(Box::new(move |x, y| {
         let _ = presses.send(guide::Event::Press { x, y });
     }))?;
-    if let Err(e) = app.global_shortcut().register(next_shortcut()) {
-        eprintln!("iSensei: could not register Ctrl+Shift+Enter: {e}");
-    }
+    let next = next_shortcuts()
+        .into_iter()
+        .find(|(s, _)| app.global_shortcut().register(*s).is_ok())
+        .ok_or_else(|| WatchError::Os("no free shortcut for the next step".into()))?;
     let state = app.state::<AskState>();
     *state.guide.lock().unwrap_or_else(|e| e.into_inner()) = Some(RunningGuide {
         id,
         events: tx,
+        next: next.0,
         _watching: watching,
     });
-    Ok(rx)
+    Ok((rx, next.1))
 }
 
 /// Stops watching for presses. With `only`, just when that guide is still the one
@@ -177,22 +203,17 @@ fn end_guide(app: &AppHandle, only: Option<u64>) -> bool {
     let Some(state) = app.try_state::<AskState>() else {
         return false;
     };
-    let ended = {
-        let mut slot = state.guide.lock().unwrap_or_else(|e| e.into_inner());
-        if only.is_some_and(|id| slot.as_ref().is_some_and(|g| g.id != id)) {
-            return false;
-        }
-        slot.take()
+    let Some(ended) = state.take_guide(only) else {
+        return false;
     };
-    if ended.is_some() {
-        let _ = app.global_shortcut().unregister(next_shortcut());
-    }
-    ended.is_some()
+    let _ = app.global_shortcut().unregister(ended.next);
+    true
 }
 
 /// The person stops the guide: the hotkey, or starting to record a lesson.
 pub fn stop_guide(app: &AppHandle) {
     if end_guide(app, None) {
+        // The guide's thread sees this and shows nothing more.
         app.state::<AskState>().cancel();
         crate::overlay::hide_pointer(app).ok();
     }

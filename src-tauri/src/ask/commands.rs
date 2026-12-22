@@ -120,11 +120,11 @@ pub async fn ask_question(
         && outcome.kind == Kind::Answer
         && outcome.lesson.is_some()
         && let Some(window) = window_of(target)
-        && let Ok(events) = begin_guide(&app, id)
+        && let Ok(guide) = begin_guide(&app, id)
     {
         overlay::windows::hide_question_box(&app).map_err(|e| e.to_string())?;
         outcome.guiding = true;
-        spawn_guide(&app, id, events, goal, window, outcome.clone(), false);
+        spawn_guide(&app, id, guide, goal, window, outcome.clone(), false);
         return Ok(outcome);
     }
     if outcome.kind == Kind::Point
@@ -158,7 +158,7 @@ pub async fn ask_question(
         let window = outcome.pointed.as_ref().map(|p| p.window.clone());
         let started = match window.filter(|_| guide) {
             Some(w) => match begin_guide(&app, id) {
-                Ok(events) => Some((w, events)),
+                Ok(begun) => Some((w, begun)),
                 Err(e) => {
                     eprintln!("[guide] can't watch for presses: {e}");
                     None
@@ -167,10 +167,11 @@ pub async fn ask_question(
             None => None,
         };
         outcome.guiding = started.is_some();
-        let note = note_for(&outcome, guide);
+        let next = started.as_ref().map_or("", |(_, (_, next))| *next);
+        let note = note_for(&outcome, guide, next);
         overlay::point_at_with_note(&app, Point::new(p.x, p.y), note).map_err(|e| e.to_string())?;
-        if let Some((window, events)) = started {
-            spawn_guide(&app, id, events, goal, window, outcome.clone(), true);
+        if let Some((window, begun)) = started {
+            spawn_guide(&app, id, begun, goal, window, outcome.clone(), true);
         } else if let Target::Handle(window) = target {
             watch_pointed_window(app.clone(), window);
         }
@@ -179,7 +180,7 @@ pub async fn ask_question(
 }
 
 /// The bubble beside the pointer. `guide`: the person asked to be guided step by step.
-fn note_for(outcome: &Outcome, guide: bool) -> PointNote {
+fn note_for(outcome: &Outcome, guide: bool, next: &str) -> PointNote {
     PointNote {
         language: outcome.language.clone().unwrap_or_default(),
         explanation: outcome.explanation.clone(),
@@ -196,6 +197,7 @@ fn note_for(outcome: &Outcome, guide: bool) -> PointNote {
                 .pointed
                 .as_ref()
                 .is_some_and(|p| guide::takes_text(&p.chosen.control_type)),
+            next: next.to_owned(),
             unavailable: !outcome.guiding,
         }),
     }
@@ -210,6 +212,8 @@ struct GuideStage {
     app: AppHandle,
     id: u64,
     events: Receiver<Event>,
+    /// Name of the "next step" shortcut.
+    next: &'static str,
     started: Instant,
     /// The app's window, to pick the monitor for the cards.
     near: Mutex<Point>,
@@ -259,7 +263,8 @@ impl Stage for GuideStage {
         self.app.state::<AskState>().is_current(self.id)
     }
 
-    fn show(&self, shown: Shown) {
+    fn show(&self, mut shown: Shown) {
+        shown.next = self.next;
         let drawn = match (&shown.state, &shown.outcome) {
             (State::Step | State::Moved, Some(o)) if o.point.is_some() => {
                 let mut o = o.clone();
@@ -267,7 +272,7 @@ impl Stage for GuideStage {
                 let at = o
                     .point
                     .map_or(Point::new(0.0, 0.0), |p| Point::new(p.x, p.y));
-                overlay::point_at_with_note(&self.app, at, note_for(&o, true))
+                overlay::point_at_with_note(&self.app, at, note_for(&o, true, self.next))
             }
             _ => {
                 let near = *self.near.lock().unwrap_or_else(|e| e.into_inner());
@@ -284,7 +289,7 @@ impl Stage for GuideStage {
 fn spawn_guide(
     app: &AppHandle,
     id: u64,
-    events: Receiver<Event>,
+    (events, next): (Receiver<Event>, &'static str),
     goal: String,
     window: WindowInfo,
     first: Outcome,
@@ -295,6 +300,7 @@ fn spawn_guide(
         app: app.clone(),
         id,
         events,
+        next,
         started: Instant::now(),
         near: Mutex::new(Point::new(x, y)),
     };

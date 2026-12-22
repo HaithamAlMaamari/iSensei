@@ -397,6 +397,7 @@ class Docs:
                 explanation=d.explanation,
                 risk=d.risk,
                 done=d.done,
+                step_in_words=d.step_in_words,
                 **common,
             ), ""
         if d.action == "none":

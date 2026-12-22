@@ -67,6 +67,8 @@ export interface PointNote {
 export interface GuideNote {
   /** The step is typing into a field: the guide goes on when the typing stops. */
   typing: boolean;
+  /** Name of the "next step" shortcut. */
+  next: string;
   /** A guide was asked for but can't run now, so this is one answer. */
   unavailable: boolean;
 }

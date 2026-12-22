@@ -17,7 +17,7 @@ use serde_json::{Value, json};
 
 use super::flow::{self, Brain, Eyes, Kind, Outcome, Question, recheck_options};
 use super::on_top::{OnTop, on_top};
-use super::recheck::{Recheck, recheck};
+use super::recheck::{Chosen, Recheck, recheck, same_text};
 use crate::see::platform::{PointedElement, SeeError, Target};
 use crate::see::types::{Rect, Snapshot, WindowInfo};
 
@@ -36,6 +36,8 @@ const SURE: u32 = 2;
 const TYPING_REST: Duration = Duration::from_secs(2);
 /// After a press somewhere else, when to check that the control is still there.
 const AFTER_OTHER_PRESS: [Duration; 2] = [Duration::from_secs(1), Duration::from_secs(3)];
+/// A press this recent can be why the control went away.
+const RECENT_PRESS: Duration = Duration::from_secs(5);
 /// Waiting for the window after a step: between reads, before believing that nothing
 /// changed, and at most.
 const SETTLE_EVERY: Duration = Duration::from_millis(300);
@@ -63,13 +65,14 @@ pub enum State {
     Moved,
     /// The step has no control to point at: say it.
     Words,
-    /// No step to show (not sure, covered, unreadable). The person can go on alone.
+    /// No step to show (not sure, covered, gone, unreadable). The person can go on alone.
     Unsure,
     Done,
     Stopped,
 }
 
-/// One thing to show. `outcome` has the words; `reason` says why it stopped.
+/// One thing to show. `outcome` has the words; `reason` says why it stopped,
+/// or why the control can't be pointed at any more (`gone`, `covered`).
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Shown {
@@ -78,6 +81,8 @@ pub struct Shown {
     /// Language of the question, for the fixed wording.
     pub language: String,
     pub outcome: Option<Outcome>,
+    /// Name of the "next step" shortcut; the stage knows it.
+    pub next: &'static str,
 }
 
 /// The world the guide runs in. The real one is in `commands`; tests use a fake.
@@ -223,8 +228,11 @@ impl Guide<'_> {
                 }
                 self.wait_for_press(&mut out)
             } else {
-                let words = out.kind == Kind::Answer && !out.explanation.is_empty();
-                let state = if words { State::Words } else { State::Unsure };
+                let state = if out.step_in_words && out.kind == Kind::Answer {
+                    State::Words
+                } else {
+                    State::Unsure
+                };
                 self.show(state, "", Some(&out));
                 self.wait_for_next(&out)
             };
@@ -242,7 +250,7 @@ impl Guide<'_> {
                     return self.show(State::Stopped, "steps", None);
                 }
                 self.show(State::Looking, "", None);
-                let window = match self.settle(if tries == 0 { seen } else { None }) {
+                let (window, before) = match self.settle(if tries == 0 { seen } else { None }) {
                     Ok(w) => w,
                     Err(End::Stop(why)) => return self.show(State::Stopped, why, None),
                     Err(_) => return,
@@ -254,10 +262,18 @@ impl Guide<'_> {
                 }
                 tries += 1;
                 // The window changed while the models looked: ask about the new one, once.
-                if out.kind == Kind::Changed && out.reason != "covered" && tries < 2 {
-                    continue;
+                let look_again = tries < 2
+                    && match out.kind {
+                        Kind::Changed => out.reason != "covered",
+                        Kind::Answer => {
+                            !out.done && !out.step_in_words && self.changed_since(before)
+                        }
+                        Kind::NotSure => self.changed_since(before),
+                        _ => false,
+                    };
+                if !look_again {
+                    break;
                 }
-                break;
             }
             if out.done {
                 return self.show(State::Done, "", Some(&out));
@@ -292,6 +308,7 @@ impl Guide<'_> {
                 reason,
                 language: self.language.clone(),
                 outcome: outcome.cloned(),
+                next: "",
             });
         }
     }
@@ -314,11 +331,17 @@ impl Guide<'_> {
             flow::ScreenPoint { x, y }
         });
         let look = |x: i32, y: i32| self.stage.element_at(x, y);
-        let mut field = Field::new(text_at(look(px(spot.x), px(spot.y))));
+        let first = look(px(spot.x), px(spot.y));
+        // The app names the control at its spot, so another name there means it moved.
+        let mut named = is_it(&first, &pointed.chosen);
+        let mut field = Field::new(text_at(first));
         let (mut away, mut missing, mut pressed) = (0, 0, false);
         let mut last = self.stage.clock();
         let mut next_look = last + LOOK_EVERY;
         let mut checks: Vec<Duration> = Vec::new();
+        let mut other_press: Option<Duration> = None;
+        // Why the pointer is hidden, while the control can't be pointed at.
+        let mut lost: Option<&'static str> = None;
         loop {
             let event = self.stage.wait(POLL);
             if !self.stage.running() {
@@ -326,6 +349,10 @@ impl Guide<'_> {
             }
             let now = self.stage.clock();
             match event {
+                // It may never have been done if it isn't there any more.
+                Some(Event::Next) if lost.is_some() && !pressed && !field.changed() => {
+                    return End::Again;
+                }
                 Some(Event::Next) => {
                     return End::Done {
                         typed: field.changed(),
@@ -333,7 +360,7 @@ impl Guide<'_> {
                 }
                 Some(Event::Press { x, y }) => {
                     last = now;
-                    if self.hits(&pointed.window, &pointed.place.rect, x, y) {
+                    if lost.is_none() && self.hits(&pointed.window, &pointed.place.rect, x, y) {
                         let greyed = out.target.as_ref().is_some_and(|t| !t.enabled)
                             && !matches!(look(x, y), Ok(Some(e)) if e.node.enabled);
                         if greyed {
@@ -344,6 +371,7 @@ impl Guide<'_> {
                         }
                         pressed = true;
                     } else {
+                        other_press = Some(now);
                         checks = AFTER_OTHER_PRESS.iter().map(|d| now + *d).collect();
                     }
                 }
@@ -352,55 +380,91 @@ impl Guide<'_> {
             if now.saturating_sub(last) >= IDLE {
                 return End::Stop("idle");
             }
-            if checks.first().is_some_and(|at| now >= *at) {
+            let check = checks.first().is_some_and(|at| now >= *at);
+            if check {
                 checks.remove(0);
-                match self.look_for(&pointed) {
-                    (Recheck::Here(rect), Some(window)) if rect != pointed.place.rect => {
-                        // The window moved or the page scrolled: follow it, for free.
-                        pointed.place.frame = window.rect;
-                        pointed.window = window;
-                        pointed.chosen.rect = rect;
-                        pointed.place.rect = rect;
-                        match on_top(&pointed.chosen, &pointed.place, std::process::id(), look) {
-                            OnTop::Clear(p) => {
-                                spot = p;
-                                out.point = Some(p);
-                                out.pointed = Some(pointed.clone());
-                                self.show(State::Moved, "", Some(out));
-                            }
-                            _ => return End::Again,
-                        }
-                    }
-                    (Recheck::Changed(code), _) if code != "minimized" => {
-                        return gone(pressed, &field);
-                    }
-                    _ => {}
-                }
             }
-            if now < next_look {
+            let look_now = now >= next_look;
+            if !check && !look_now {
                 continue;
             }
-            next_look = now + LOOK_EVERY;
-            let front = self.stage.front();
-            away = if self.other_app(front.as_ref()) {
-                away + 1
-            } else {
-                0
-            };
-            if away >= SURE {
-                return End::Stop("other_app");
+            if look_now {
+                next_look = now + LOOK_EVERY;
+                let front = self.stage.front();
+                away = if self.other_app(front.as_ref()) {
+                    away + 1
+                } else {
+                    0
+                };
+                if away >= SURE {
+                    return End::Stop("other_app");
+                }
             }
             if away > 0 {
                 continue;
             }
-            let there = still_there(&pointed, look);
+            let at = look(px(spot.x), px(spot.y));
+            let passing = match &at {
+                Ok(Some(e)) => e.node.control_type == "ToolTip",
+                _ => true,
+            };
+            let there = still_there(&pointed, look)
+                && (!named || passing || typing || is_it(&at, &pointed.chosen));
             missing = if there { 0 } else { missing + 1 };
-            if missing >= SURE {
-                return gone(pressed, &field);
+            if check || missing >= SURE || lost.is_some() {
+                let found = self.find(&pointed);
+                if let Found::Moved(rect, window) = &found {
+                    // The window moved or the page scrolled: follow it, for free.
+                    pointed.place.frame = window.rect;
+                    pointed.window = window.clone();
+                    pointed.chosen.rect = *rect;
+                    pointed.place.rect = *rect;
+                }
+                let open = match &found {
+                    Found::Gone => None,
+                    Found::Unknown => continue,
+                    _ => match on_top(&pointed.chosen, &pointed.place, std::process::id(), look) {
+                        OnTop::Clear(p) => Some(p),
+                        _ => None,
+                    },
+                };
+                let trouble = match (&found, open) {
+                    (_, Some(p)) => {
+                        missing = 0;
+                        if lost.take().is_some() || matches!(found, Found::Moved(..)) {
+                            spot = p;
+                            named = is_it(&look(px(p.x), px(p.y)), &pointed.chosen);
+                            out.point = Some(p);
+                            out.pointed = Some(pointed.clone());
+                            self.show(State::Moved, "", Some(out));
+                        }
+                        continue;
+                    }
+                    (Found::Gone, None) => {
+                        // Typing or pressing in it closed it: that was the step.
+                        if pressed || field.changed() {
+                            return End::Done {
+                                typed: field.changed(),
+                            };
+                        }
+                        // A press somewhere else took the person on. Without one (a
+                        // scroll, another tab), a new question is theirs to ask for.
+                        let recent = other_press.is_some_and(|at| now - at <= RECENT_PRESS);
+                        if recent && (check || missing >= SURE) {
+                            return End::Again;
+                        }
+                        "gone"
+                    }
+                    _ => "covered",
+                };
+                if lost != Some(trouble) && (trouble == "gone" || missing >= SURE) {
+                    lost = Some(trouble);
+                    self.show(State::Unsure, trouble, None);
+                }
+                continue;
             }
             if typing && there {
-                let text = text_at(look(px(spot.x), px(spot.y)));
-                if field.look(text, now) {
+                if field.look(text_at(at), now) {
                     last = now;
                 }
                 if field.changed() && now.saturating_sub(field.since) >= TYPING_REST {
@@ -422,11 +486,8 @@ impl Guide<'_> {
             }
             let now = self.stage.clock();
             match event {
-                // A step in words is done; without words there is no step to record.
-                Some(Event::Next)
-                    if matches!(out.kind, Kind::Answer | Kind::NotSure)
-                        && !out.explanation.is_empty() =>
-                {
+                // Only a step can be done. Words that say why there is none are not one.
+                Some(Event::Next) if out.step_in_words => {
                     return End::Done { typed: false };
                 }
                 Some(Event::Next) => return End::Again,
@@ -472,23 +533,48 @@ impl Guide<'_> {
             ))
     }
 
-    /// Looks for the control again: where it is now, and its window.
-    fn look_for(&self, p: &flow::Pointed) -> (Recheck, Option<WindowInfo>) {
+    /// Looks for the control again in the same window.
+    fn find(&self, p: &flow::Pointed) -> Found {
         let after = match self
             .stage
             .read(Target::Handle(p.window.handle), &recheck_options())
         {
             Ok(s) => s,
-            Err(SeeError::WindowGone) => return (Recheck::Changed("window_gone"), None),
-            Err(_) => return (Recheck::Here(p.place.rect), None), // can't tell: leave it
+            Err(SeeError::WindowGone) => return Found::Gone,
+            Err(_) => return Found::Unknown,
         };
-        let found = recheck(&p.window, &p.menus, &p.chosen, &after, None);
-        (found, after.window)
+        let Some(window) = after.window.clone() else {
+            return Found::Gone;
+        };
+        let rect = match recheck(&p.window, &p.menus, &p.chosen, &after, None) {
+            Recheck::Here(rect) => rect,
+            Recheck::Changed("minimized") => return Found::Unknown,
+            Recheck::Changed(_) => match scrolled_to(p, &window, &after) {
+                Some(rect) => rect,
+                None => return Found::Gone,
+            },
+        };
+        if rect == p.place.rect && window.rect == p.window.rect {
+            Found::Same
+        } else {
+            Found::Moved(rect, window)
+        }
+    }
+
+    /// The app shows something else than when the models were asked.
+    fn changed_since(&self, before: Option<u64>) -> bool {
+        let now = self.stage.front().and_then(|w| self.sign(w.handle));
+        before.is_some() && now.is_some() && now != before
+    }
+
+    fn sign(&self, window: u64) -> Option<u64> {
+        let read = self.stage.read(Target::Handle(window), &recheck_options());
+        read.ok().map(|s| signature(&s))
     }
 
     /// Waits until the app has reacted and two looks in a row are the same, and returns
-    /// the window to read (a dialog the step opened is a new one).
-    fn settle(&self, before: Option<u64>) -> Result<u64, End> {
+    /// the window to read (a dialog the step opened is a new one) with its signature.
+    fn settle(&self, before: Option<u64>) -> Result<(u64, Option<u64>), End> {
         let start = self.stage.clock();
         let mut last: Option<u64> = None;
         let mut window = self.app.handle;
@@ -520,32 +606,45 @@ impl Guide<'_> {
             if let Some(w) = front {
                 window = w.handle;
             }
-            let now = self
-                .stage
-                .read(Target::Handle(window), &recheck_options())
-                .ok()
-                .map(|s| signature(&s));
+            let now = self.sign(window);
             let same = now.is_some() && now == last;
             if same && (before.is_some_and(|b| now != Some(b)) || waited >= SETTLE_SAME)
                 || waited >= SETTLE_MAX
             {
-                return Ok(window);
+                return Ok((window, now));
             }
             last = now;
         }
     }
 }
 
-/// The control left the screen. If the person was typing in it, that step is done (Enter
-/// closed the dialog); otherwise look again without counting it as done.
-fn gone(pressed: bool, field: &Field) -> End {
-    if pressed || field.changed() {
-        End::Done {
-            typed: field.changed(),
-        }
-    } else {
-        End::Again
+/// Where the pointed control is now.
+enum Found {
+    Same,
+    Moved(Rect, WindowInfo),
+    Gone,
+    /// It can't be told; try again later.
+    Unknown,
+}
+
+/// The control further up or down the same page: the only one with its name, type and
+/// size. The window's title must be the same, so that a "Next" button on another page
+/// is never taken for this one.
+fn scrolled_to(p: &flow::Pointed, window: &WindowInfo, after: &Snapshot) -> Option<Rect> {
+    let c = &p.chosen;
+    if c.name.trim().is_empty() || window.title != p.window.title {
+        return None;
     }
+    let mut same = after
+        .candidates
+        .iter()
+        .filter(|n| n.control_type == c.control_type && same_text(&n.name, &c.name));
+    let rect = same.next()?.rect;
+    let close = |a: i32, b: i32| (a - b).abs() <= 2;
+    (same.next().is_none()
+        && close(rect.width(), c.rect.width())
+        && close(rect.height(), c.rect.height()))
+    .then_some(rect)
 }
 
 /// A field: the step is typing, not one press.
@@ -560,6 +659,7 @@ fn px(v: f64) -> i32 {
 /// Watches a field for typing. Only a hash of its text is kept, in memory; the keys
 /// themselves are never seen.
 struct Field {
+    /// The text before the person typed, once it could be told.
     first: Option<u64>,
     now: Option<u64>,
     since: Duration,
@@ -574,14 +674,14 @@ impl Field {
         }
     }
 
-    /// Takes a fresh look; true when the text differs from the last look.
+    /// Takes a fresh look; true when the text differs from the last look. `None` when it
+    /// can't be told.
     fn look(&mut self, text: Option<u64>, at: Duration) -> bool {
         if text.is_none() || text == self.now {
             return false;
         }
-        let first_look = self.now.is_none();
         self.now = text;
-        if first_look {
+        if self.first.is_none() {
             self.first = text;
             return false;
         }
@@ -594,16 +694,34 @@ impl Field {
     }
 }
 
-/// A hash of the text in the field at a spot. `None` for passwords and other controls.
+/// A hash of the text in the field at a spot. `None` when it can't be told: a password,
+/// or something else is there. An empty field has no value, which counts as empty text.
 fn text_at(at: Result<Option<PointedElement>, SeeError>) -> Option<u64> {
     let node = at.ok()??.node;
-    node.value.filter(|_| !node.is_password).map(|v| hash(&v))
+    if node.is_password {
+        return None;
+    }
+    match node.control_type.as_str() {
+        "Edit" | "ComboBox" | "Spinner" => Some(hash(&node.value.unwrap_or_default())),
+        // Some browsers answer with the text inside the field. Dots are a password.
+        "Text" if !node.name.chars().all(|c| "\u{2022}\u{25cf}*".contains(c)) => {
+            Some(hash(&node.name))
+        }
+        _ => None,
+    }
 }
 
 fn hash(v: &impl Hash) -> u64 {
     let mut h = DefaultHasher::new();
     v.hash(&mut h);
     h.finish()
+}
+
+/// The app says that this control is at the spot, by name and type.
+fn is_it(at: &Result<Option<PointedElement>, SeeError>, chosen: &Chosen) -> bool {
+    matches!(at, Ok(Some(e)) if e.node.control_type == chosen.control_type
+        && !chosen.name.trim().is_empty()
+        && same_text(&e.node.name, &chosen.name))
 }
 
 /// The pointed control still takes the press. A tooltip or iSensei's own window over it

@@ -126,8 +126,12 @@ REPLY_SCHEMA: dict[str, Any] = {
 # While guiding step by step the models also say whether the task is finished.
 GUIDE_SCHEMA: dict[str, Any] = {
     **REPLY_SCHEMA,
-    "properties": {**REPLY_SCHEMA["properties"], "done": {"type": "boolean"}},
-    "required": [*REPLY_SCHEMA["required"], "done"],
+    "properties": {
+        **REPLY_SCHEMA["properties"],
+        "done": {"type": "boolean"},
+        "step_in_words": {"type": "boolean"},
+    },
+    "required": [*REPLY_SCHEMA["required"], "done", "step_in_words"],
 }
 
 _LANG_NAME = {"ar": "Arabic", "en": "English"}
@@ -291,6 +295,9 @@ def guide_text(guide: Guide) -> str:
         'If the next step is typing into a field, pick the field and say in "answer" what to '
         "type there. If it is a shortcut key or typing where there is no field to pick, reply "
         'with "box": null and say in "answer" exactly what to do.',
+        'Also reply with "step_in_words": true only when "box" is null and "answer" tells the '
+        "person something to do now that carries out the task. Set it to false when you point "
+        "at a box, when the task is done, and when you could not find the next step.",
         'Also reply with "done": true or false. Set it to true, with "box": null, only if '
         "nothing is left to do: the screen shows the result, or the last step done was "
         "clearly the one that finishes the task. A dialog that still has to be confirmed or "
@@ -362,6 +369,7 @@ def parse_reply(text: str, valid_ids: set[int]) -> dict[str, Any]:
         "unmarked_visible": obj.get("unmarked_visible") is True,
         "also_ok": _also_ok(obj.get("also_ok"), valid_ids, box),
         "done": obj.get("done") is True,
+        "step_in_words": obj.get("step_in_words") is True,
     }
 
 

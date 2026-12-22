@@ -101,6 +101,8 @@ pub struct PointNote {
 pub struct GuideNote {
     /// The step is typing into a field: the guide goes on when the typing stops.
     pub typing: bool,
+    /// Name of the "next step" shortcut.
+    pub next: String,
     /// The person asked for a guide but presses can't be watched, so this is one answer.
     pub unavailable: bool,
 }
@@ -146,8 +148,7 @@ pub fn setup(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
     handle.plugin(
         tauri_plugin_global_shortcut::Builder::new()
             .with_handler(|app, shortcut, event| {
-                if event.state() == ShortcutState::Pressed
-                    && *shortcut == crate::ask::next_shortcut()
+                if event.state() == ShortcutState::Pressed && crate::ask::is_next_shortcut(shortcut)
                 {
                     crate::ask::guide_next(app);
                 }

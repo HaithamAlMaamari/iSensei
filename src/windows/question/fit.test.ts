@@ -19,7 +19,11 @@ describe("neededHeight", () => {
     expect(neededHeight({ viewport: 220, free: 0.4, hidden: 12.2 })).toBe(232);
   });
 
-  it("ignores negative readings", () => {
-    expect(neededHeight({ viewport: 220, free: -3, hidden: -1 })).toBe(220);
+  it("grows when rows run past the bottom", () => {
+    expect(neededHeight({ viewport: 220, free: -11, hidden: 0 })).toBe(231);
+  });
+
+  it("ignores a negative scroll reading", () => {
+    expect(neededHeight({ viewport: 220, free: 0, hidden: -1 })).toBe(220);
   });
 });

@@ -2,7 +2,7 @@
 // not sure, done, stopped. Mirrors Rust `ask::guide::Shown`. Pure, tested in guide.test.ts.
 
 import type { Monitor } from "./flight";
-import { NEXT_KEY, STOP_KEY } from "./keys";
+import { guideKeys } from "./keys";
 import { describeOutcome, type Line, type Outcome } from "../question/outcome";
 import { spokenText, type Lookup, type Speech } from "../question/speech";
 
@@ -12,11 +12,14 @@ export type GuideState =
 /** Payload of `isensei://guide`, and the card in `isensei://guide-card`. */
 export interface GuideCard {
   state: GuideState;
-  /** Why it stopped: `other_app`, `idle`, `steps`, or empty (see the outcome). */
+  /** Why it stopped (`other_app`, `idle`, `steps`), why the control can't be pointed at
+   * any more (`gone`, `covered`), or empty (see the outcome). */
   reason: string;
   /** Language of the question; the card's fixed wording follows it. */
   language: string;
   outcome: Outcome | null;
+  /** Name of the "next step" shortcut. */
+  next: string;
 }
 
 export interface GuideCardEvent {
@@ -30,10 +33,9 @@ const STOPPED_KEYS: Record<string, string> = {
   steps: "guide.stoppedSteps",
 };
 
-const keys = { next: NEXT_KEY, stop: STOP_KEY };
-
 export function cardLines(card: GuideCard, lang: "ar" | "en"): Line[] {
   const o = card.outcome;
+  const keys = guideKeys(card.next);
   const said = o ? (describeOutcome(o, lang)?.lines ?? []) : [];
   switch (card.state) {
     case "looking":
@@ -50,20 +52,20 @@ export function cardLines(card: GuideCard, lang: "ar" | "en"): Line[] {
     case "words":
       return [...said, { key: "guide.nextWhenDone", options: keys }];
     case "unsure": {
-      const lines: Line[] =
-        o?.reason === "done_unsure"
-          ? [{ key: "guide.maybeDone" }]
-          : o?.kind === "changed" && o.reason === "covered"
-            ? [{ key: "guide.covered" }]
+      const covered = card.reason === "covered" || o?.reason === "covered";
+      const lines: Line[] = covered
+        ? [{ key: "guide.covered" }]
+        : card.reason === "gone"
+          ? [{ key: "guide.gone" }]
+          : o?.reason === "done_unsure"
+            ? [{ key: "guide.maybeDone" }]
             : o?.kind === "changed"
               ? [{ key: "guide.moved" }]
               : said;
-      // With the lesson's or page's words there is a step to do; without, look again.
-      const step = o?.kind === "not_sure" && o.explanation !== "";
       return [
         ...lines,
         {
-          key: step ? "guide.nextWhenDone" : "guide.lookAgain",
+          key: o?.stepInWords ? "guide.nextWhenDone" : "guide.lookAgain",
           options: keys,
         },
       ];
@@ -114,6 +116,7 @@ export const GUIDE_KEYS: string[] = [
   "guide.lookAgain",
   "guide.maybeDone",
   "guide.covered",
+  "guide.gone",
   "guide.moved",
   ...Object.values(STOPPED_KEYS),
 ];
