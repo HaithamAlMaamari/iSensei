@@ -241,6 +241,32 @@ fn one_square_of_a_grid_is_pointed_at_and_any_press_on_the_grid_counts() {
 }
 
 #[test]
+fn a_press_that_closes_the_grid_at_once_is_the_step() {
+    // By the time the press is looked at, the page behind the grid is at the spot.
+    let after = |name: &str| {
+        let mut all = nodes();
+        for n in all.iter_mut().filter(|n| n.name == name) {
+            n.name = "Page".into();
+            n.control_type = "Document".into();
+        }
+        all
+    };
+    let run = |bold: Value| {
+        let fake = Fake::new(vec![
+            (3.0, press(SUM)),
+            (12.0, Act::Screen(window(), after("Bold"))),
+            (12.0, press(BOLD)),
+        ]);
+        let brain = guide(&fake, vec![sum(), bold, done()]);
+        brain.guide(1)["steps"].as_array().map(Vec::len)
+    };
+    let square = point(2, "Bold", "Button", Rect::from_xywh(124, 104, 4, 4));
+    assert_eq!(run(square), Some(2));
+    // Any other control: not known to be pressed, so it is not told as done.
+    assert_eq!(run(bold()), Some(1));
+}
+
+#[test]
 fn a_goal_known_to_be_a_task_is_told_with_every_later_step() {
     let mut task = sum();
     task["is_task"] = json!(true);

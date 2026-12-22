@@ -54,6 +54,11 @@ export interface PointNote {
   lessSure: boolean;
   oneModelOnly: boolean;
   disabled: boolean;
+  /** The whole control, when the pointer is on one square of it: keep it in view.
+   * Global physical pixels. Mirrors Rust. */
+  beside?: { left: number; top: number; right: number; bottom: number } | null;
+  /** Pressing the control opens a list or a menu next to it. Mirrors Rust. */
+  opens?: boolean;
   /** This answer can't be read aloud: no voice for its language. Mirrors Rust. */
   voiceMissing?: boolean;
   /** The recorded lesson the answer came from, and which step (1-based). */

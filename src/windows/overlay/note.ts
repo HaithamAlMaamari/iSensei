@@ -52,6 +52,19 @@ export function lookingLines(note: PointNote): NoteLine[] {
   ];
 }
 
+/**
+ * The side the bubble opens on. A list opens in the reading direction, so once its
+ * button is pressed the bubble makes room for it on the other side.
+ */
+export function bubbleSide(
+  note: PointNote,
+  dir: "ltr" | "rtl",
+  looking: boolean,
+): "ltr" | "rtl" {
+  if (!looking || !note.opens) return dir;
+  return dir === "ltr" ? "rtl" : "ltr";
+}
+
 /** Words first, then warnings, then how sure, then "you do the clicking". */
 export function noteLines(note: PointNote): NoteLine[] {
   const out: NoteLine[] = [];
