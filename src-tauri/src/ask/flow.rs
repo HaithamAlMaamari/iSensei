@@ -374,7 +374,9 @@ fn run_timed(
     if let (Recheck::Here(_), Some(now)) = (&verdict, &after.window) {
         // Same type and place, but the list has scrolled another row there.
         let around = Around::new(&chosen, &snap.nodes);
-        if around.find(&chosen, &window, now, &after) == Some(again::Place::Gone { scrolled: true })
+        if let Some(again::Place::Gone { scrolled, replaced }) =
+            around.find(&chosen, &window, now, &after)
+            && (scrolled || replaced)
         {
             verdict = Recheck::Changed("control_gone");
         }

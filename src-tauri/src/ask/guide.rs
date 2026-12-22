@@ -383,7 +383,10 @@ impl Guide<'_> {
                         }
                         pressed = true;
                     } else {
-                        other_press = Some((now, x, y));
+                        // A list the browser opened over its page is a window of its own.
+                        let apart = pointed.place.web
+                            && matches!(look(x, y), Ok(Some(e)) if e.window != pointed.window.handle);
+                        other_press = (!apart).then_some((now, x, y));
                         checks = AFTER_OTHER_PRESS.iter().map(|d| now + *d).collect();
                     }
                 }
@@ -466,7 +469,7 @@ impl Guide<'_> {
                         self.show(State::Moved, "", Some(out));
                         continue;
                     }
-                    (Found::Gone { scrolled, page }, None) => {
+                    (Found::Gone { scrolled, page, .. }, None) => {
                         // Typing or pressing in it closed it: that was the step.
                         if field.changed() || pressed && !scrolled {
                             return End::Done {
@@ -576,6 +579,7 @@ impl Guide<'_> {
         match self.stage.element_at(x, y) {
             Ok(Some(e)) if !same_text(&e.node.name, &p.chosen.name) => {
                 p.around.was_elsewhere(&e.node)
+                    || matches!(self.find(p), Found::Gone { replaced: true, .. })
             }
             _ if p.around.twins => match self.find(p) {
                 Found::Moved(rect, ..) => !contains(&rect, x, y),
@@ -603,11 +607,12 @@ impl Guide<'_> {
         if by_place == Recheck::Changed("minimized") {
             return Found::Unknown;
         }
-        let gone = |scrolled| {
+        let gone = |scrolled, replaced| {
             let page =
                 |n: &&UiNode| is_browser(&window.process_name) && n.control_type == "Document";
             Found::Gone {
                 scrolled,
+                replaced,
                 page: after.nodes.iter().filter(page).map(|n| n.rect).collect(),
             }
         };
@@ -616,8 +621,8 @@ impl Guide<'_> {
             by_place,
         ) {
             (Some(Place::At(rect)), _) | (None, Recheck::Here(rect)) => rect,
-            (Some(Place::Gone { scrolled }), _) => return gone(scrolled),
-            (None, Recheck::Changed(_)) => return gone(false),
+            (Some(Place::Gone { scrolled, replaced }), _) => return gone(scrolled, replaced),
+            (None, Recheck::Changed(_)) => return gone(false, false),
         };
         let chosen = Chosen {
             rect,
@@ -695,6 +700,8 @@ enum Found {
     Gone {
         /// What was around it is still there, further up or down.
         scrolled: bool,
+        /// Nothing that was around it is there any more.
+        replaced: bool,
         /// In a browser: where web pages show in its window.
         page: Vec<Rect>,
     },
@@ -707,6 +714,7 @@ impl Found {
     fn closed() -> Self {
         Self::Gone {
             scrolled: false,
+            replaced: false,
             page: vec![],
         }
     }

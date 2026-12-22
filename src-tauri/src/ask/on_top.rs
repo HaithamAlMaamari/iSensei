@@ -138,20 +138,34 @@ const MADE_OF_PARTS: &[&str] = &["ComboBox", "Edit", "Spinner"];
 /// icon), or something small on top of a big one, such as a pop-up over a product card?
 fn is_part(chosen: &Chosen, rect: &Rect, at: &PointedElement, shown: &Rect) -> bool {
     let share = shown.area() as f64 / rect.area().max(1) as f64;
-    if share >= 0.5 || MADE_OF_PARTS.contains(&chosen.control_type.as_str()) {
-        return true;
-    }
     let inside_it = at.containers.iter().any(|c| same_text(c, &chosen.name));
     let kind = at.node.control_type.as_str();
+    if MADE_OF_PARTS.contains(&chosen.control_type.as_str()) {
+        // Its own buttons are inside it. Text can be what is typed in it, so only a big
+        // field needs more to tell it from a pop-up's.
+        let other = TAKES_PRESS.contains(&kind) && kind != chosen.control_type;
+        return inside_it || !other && (share >= 0.25 || rect.height() <= BIG_CONTROL);
+    }
+    if share >= 0.5 {
+        return true;
+    }
     if TAKES_PRESS.contains(&kind) {
         // A link in a row is the row; a button on a card is not the card.
         return kind == "Hyperlink" && inside_it;
     }
-    inside_it || share >= 0.25 || rect.height() <= BIG_CONTROL
+    let named_after = !at.node.name.trim().is_empty()
+        && chosen
+            .name
+            .to_lowercase()
+            .contains(&at.node.name.trim().to_lowercase());
+    let small = rect.height() <= BIG_CONTROL && rect.width() <= WIDE_CONTROL;
+    inside_it || named_after || share >= 0.25 || small
 }
 
 /// Taller controls than this (pixels) can have something else lying over a part of them.
 const BIG_CONTROL: i32 = 64;
+/// So can wider ones, such as a row of a table.
+const WIDE_CONTROL: i32 = 320;
 
 /// A styled check box or radio button: the page draws its label over the real one.
 fn is_its_label(chosen: &Chosen, rect: &Rect, at: &PointedElement) -> bool {
@@ -462,6 +476,37 @@ mod tests {
         };
         assert!(matches!(check(&card, &at, own(line)), OnTop::Clear(_)));
         assert_eq!(check(&card, &at, own(button)), OnTop::Covered);
+    }
+
+    #[test]
+    fn a_pop_up_over_a_field_or_a_wide_row_is_not_part_of_it() {
+        let over = |t: &str, name: &str, control: (&str, Rect), at: Rect, inside: &[&str]| {
+            let chosen = Chosen {
+                control_type: control.0.into(),
+                name: "Message".into(),
+                rect: control.1,
+                source: Some(Source::Uia),
+            };
+            let mut place = place(true);
+            place.rect = control.1;
+            let mut el = el(t, name, at);
+            el.containers = inside.iter().map(|c| (*c).to_owned()).collect();
+            matches!(check(&chosen, &place, el), OnTop::Clear(_))
+        };
+        let field = ("Edit", Rect::new(100, 100, 400, 140));
+        let area = ("Edit", Rect::new(100, 100, 700, 400));
+        let row = ("ListItem", Rect::new(100, 100, 900, 150));
+        let button = Rect::new(200, 105, 300, 135);
+        let words = Rect::new(300, 110, 420, 130);
+        assert!(!over("Button", "Accept", field, button, &[]));
+        assert!(!over("Button", "Accept", area, button, &["Cookies"]));
+        assert!(!over("Text", "We use cookies", area, words, &["Cookies"]));
+        assert!(!over("Text", "We use cookies", row, words, &["Cookies"]));
+        // Their own parts.
+        assert!(over("Button", "Clear", field, button, &["Message"]));
+        assert!(over("Text", "Hello", field, words, &[]));
+        assert!(over("Text", "Hello", area, words, &["Message"]));
+        assert!(over("Text", "From Ali", row, words, &["Message"]));
     }
 
     #[test]

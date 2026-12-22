@@ -748,24 +748,58 @@ fn a_hint_that_shows_in_an_empty_field_is_not_typing() {
     assert!(fake.clock() >= Duration::from_secs(22));
 }
 
+struct ScrollsMeanwhile<'a>(&'a Fake, [&'static str; 3]);
+impl Brain for ScrollsMeanwhile<'_> {
+    fn point_ask(&self, _: Value) -> Result<Value, SidecarError> {
+        self.0.nodes.replace(only_rows(list(self.1)));
+        let mut red = red();
+        red["target"]["id"] = json!(1);
+        Ok(red)
+    }
+}
+/// A list so long that nothing near a row stays in place.
+fn only_rows(mut all: Vec<UiNode>) -> Vec<UiNode> {
+    all.retain(|n| n.name != "Close");
+    all
+}
+
+#[test]
+fn a_press_right_after_a_full_page_scroll_is_not_the_step() {
+    let gone = only_rows(list(["Pink", "Grey", "Brown"]));
+    let fake = Fake::new(vec![
+        (3.1, Act::Screen(window(), gone)),
+        (3.2, press(RED)),
+        (40.0, Act::Stop),
+    ]);
+    fake.nodes
+        .replace(only_rows(list(["Red", "Blue", "Green"])));
+    let mut first = red();
+    first["target"]["id"] = json!(1);
+    let unsure = json!({"action": "not_sure", "reason": "disagree", "language": "en"});
+    let brain = guide(&fake, vec![first, unsure]);
+    assert!(brain.guide(0).is_null()); // "Red" was not done
+}
+
 #[test]
 fn a_list_that_scrolls_while_the_models_think_is_not_pointed_at() {
-    struct ScrollsMeanwhile<'a>(&'a Fake);
-    impl Brain for ScrollsMeanwhile<'_> {
-        fn point_ask(&self, _: Value) -> Result<Value, SidecarError> {
-            self.0.nodes.replace(list(["Blue", "Green", "Black"]));
-            Ok(red())
-        }
+    for (rows, after) in [
+        (["Red", "Blue", "Green"], ["Blue", "Green", "Black"]),
+        (["Red", "Blue", "Green"], ["Pink", "Grey", "Brown"]), // a full page
+    ] {
+        list_scrolls(rows, after);
     }
+}
+
+fn list_scrolls(rows: [&str; 3], after: [&'static str; 3]) {
     let fake = Fake::new(vec![]);
-    fake.nodes.replace(list(["Red", "Blue", "Green"]));
+    fake.nodes.replace(only_rows(list(rows)));
     let q = Question {
         text: "pick red".into(),
         target: Target::Handle(7),
         prefetched: None,
         guide: None,
     };
-    let out = flow::run(&fake, &ScrollsMeanwhile(&fake), &q, &mut |_| {});
+    let out = flow::run(&fake, &ScrollsMeanwhile(&fake, after), &q, &mut |_| {});
     assert_eq!(
         (out.kind, out.reason.as_str()),
         (Kind::Changed, "control_gone")

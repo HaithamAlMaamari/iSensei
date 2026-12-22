@@ -44,8 +44,10 @@ pub struct Around {
 pub enum Place {
     At(Rect),
     /// Not there. `scrolled`: what was around it is still there, further up or down.
+    /// `replaced`: neither is anything that was around it.
     Gone {
         scrolled: bool,
+        replaced: bool,
     },
 }
 
@@ -98,7 +100,10 @@ impl Around {
             window.rect.top - before.rect.top,
         );
         let scrolled = moved.is_some_and(|m| !near(m, with_window));
-        let gone = Some(Place::Gone { scrolled });
+        let gone = Some(Place::Gone {
+            scrolled,
+            replaced: !seen && !self.named.is_empty(),
+        });
         if !self.own_name {
             return if scrolled { gone } else { None };
         }
