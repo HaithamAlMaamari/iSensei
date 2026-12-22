@@ -386,6 +386,11 @@ def read_results(
     return head, out
 
 
+def latest(outcomes: Iterable[Outcome]) -> list[Outcome]:
+    """One answer per question when several runs asked it: the last file's."""
+    return list({o.case.id: o for o in outcomes}.values())
+
+
 def _share(k: int, n: int) -> str:
     return f"{k}/{n} ({100 * k / n:.1f}%)" if n else "-"
 
@@ -439,7 +444,7 @@ def report(
         if rows:
             _, high = wilson(sum(o.verdict == "wrong" for o in rows), len(rows))
             lines.append(f"\n{lang}: with 95% certainty, wrong is under {100 * high:.1f}%.")
-    lines.append(f"\nSpent about ${sum(o.dollars for o in outcomes):.2f}.")
+    lines.append(f"\nThese answers cost about ${sum(o.dollars for o in outcomes):.2f}.")
     if stopped:
         lines.append(f"\nStopped early: {stopped}.")
     for title, verdicts in (("Wrong", ("wrong",)), ("Refused or failed", ("refused", "error"))):

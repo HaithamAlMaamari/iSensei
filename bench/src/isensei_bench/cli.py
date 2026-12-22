@@ -424,6 +424,7 @@ def cmd_guide(args: argparse.Namespace) -> int:
             head, got = gb.read_results(path, ts, every)
             heads.append(head)
             outcomes += got
+        outcomes = gb.latest(outcomes)
         md = gb.report(outcomes, heads, gb.cases_of(ts, every))
         print(md)
         if args.out:
@@ -438,6 +439,7 @@ def cmd_guide(args: argparse.Namespace) -> int:
         before, got = gb.read_results(path, ts, every)
         heads_before.append(before)
         earlier += got
+    earlier = gb.latest(earlier)
     asked = {o.case.id for o in earlier if o.verdict != "error"}
     cases = [c for c in cases if c.id not in asked]
     saved: dict[str, dict[str, object]] = {}

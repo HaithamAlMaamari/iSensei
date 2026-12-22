@@ -98,6 +98,8 @@ def test_the_checker_alone_can_be_asked_again(synth: TestSet, tasks: list[gb.Tas
     cases = [c for c in gb.cases_of(synth, tasks, ("en",)) if c.id in saved]
     live = ReplayBrain({"picker": [], "checker": [good[1], good[1]]})
     again = gb.run_live(gb.SavedPicker(live, saved), synth, cases)
+    both = gb.latest([*first.outcomes, *again.outcomes])
+    assert [o.verdict for o in both] == ["right", "right", "refused"]
     # The checker no longer says it is finished: not both, so not done.
     assert [o.verdict for o in again.outcomes] == ["right", "refused"]
     assert live.calls("picker") == 0 and live.calls("checker") == 2

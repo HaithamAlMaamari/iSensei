@@ -45,7 +45,9 @@ const RECENT_PRESS: Duration = Duration::from_secs(5);
 /// Waiting for the window after a step: between reads, before believing that nothing
 /// changed, and at most.
 const SETTLE_EVERY: Duration = Duration::from_millis(200);
-const SETTLE_SAME: Duration = Duration::from_millis(1000);
+const SETTLE_SAME: Duration = Duration::from_millis(1500);
+/// The same, when there is nothing to compare the window with.
+const SETTLE_BLIND: Duration = Duration::from_millis(1000);
 const SETTLE_MAX: Duration = Duration::from_secs(10);
 
 /// What the person did.
@@ -249,7 +251,10 @@ impl Guide<'_> {
                 End::Stop(why) => return self.show(State::Stopped, why, None),
                 End::Quiet => return,
             }
-            let seen = out.pointed.as_ref().map(|p| p.seen);
+            // After typing, the window differs by the text alone, which says nothing about
+            // whether the app has reacted.
+            let typed = end == End::Done { typed: true };
+            let seen = out.pointed.as_ref().map(|p| p.seen).filter(|_| !typed);
             let mut tries = 0;
             loop {
                 if asked >= MAX_STEPS {
@@ -720,7 +725,12 @@ impl Guide<'_> {
             }
             let now = self.sign(window);
             let same = now.is_some() && now == last;
-            if same && (before.is_some_and(|b| now != Some(b)) || waited >= SETTLE_SAME)
+            let enough = if before.is_some() {
+                SETTLE_SAME
+            } else {
+                SETTLE_BLIND
+            };
+            if same && (before.is_some_and(|b| now != Some(b)) || waited >= enough)
                 || waited >= SETTLE_MAX
             {
                 return Ok((window, now));
