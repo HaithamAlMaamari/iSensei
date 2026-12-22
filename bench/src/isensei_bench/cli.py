@@ -510,12 +510,25 @@ def cmd_arrival(args: argparse.Namespace) -> int:
 
     cases = ab.load_cases(_ts(args))
     if args.results:
-        head, outcomes = ab.read_results(args.results, cases)
-        print(ab.report(outcomes, head, len(cases)))
+        outcomes: list[ab.Outcome] = []
+        for path in args.results:
+            head, got = ab.read_results(path, cases)
+            outcomes += got
+        answers = ab.answered(outcomes)
+        print(ab.report(answers, head, len(cases)))
         return 0
+    earlier: list[ab.Outcome] = []
+    for path in args.after or ():
+        earlier += ab.read_results(path, cases)[1]
+    earlier = ab.answered(earlier)
+    asked = {o.case.id for o in earlier}
+    left = [c for c in cases if c.id not in asked]
     waiting = sum(not c.want for c in cases)
     print(f"{len(cases)} questions, {waiting} without an answer to score against")
-    print(f"live run: about ${len(cases) * ab.FIRST_CENTS / 100:.2f}; stops at ${args.cap:.2f}")
+    print(
+        f"live run: {len(left)} questions, at most about ${len(left) * ab.FIRST_CENTS / 100:.2f}; "
+        f"stops at ${args.cap:.2f}"
+    )
     if not (args.live and args.yes) or waiting:
         print("add --live --yes to spend it, once every question has its answer")
         return 2 if args.live else 0
@@ -536,8 +549,8 @@ def cmd_arrival(args: argparse.Namespace) -> int:
             f.flush()  # a paid answer is never lost
 
         save(head)
-        run = ab.run_live(brain, cases, args.cap, sink=lambda o: save(o.to_json()))
-    md = ab.report(run.outcomes, head, len(cases), run.stopped)
+        run = ab.run_live(brain, left, args.cap, sink=lambda o: save(o.to_json()), earlier=earlier)
+    md = ab.report([*earlier, *run.outcomes], head, len(cases), run.stopped)
     out.with_suffix(".md").write_text(md + "\n", encoding="utf-8", newline="\n")
     print(md)
     print(f"wrote {out}\nwrote {out.with_suffix('.md')}")
@@ -758,11 +771,16 @@ def parser() -> argparse.ArgumentParser:
     arr = sub.add_parser("arrival", help="does a guide know when getting there was all, (live)")
     arr.add_argument("--live", action="store_true", help="use both models (costs money)")
     arr.add_argument("--yes", action="store_true", help="confirm the live cost")
-    arr.add_argument("--cap", type=float, default=1.20, help="live: stop before spending more")
+    arr.add_argument("--cap", type=float, default=1.80, help="live: stop before spending more")
+    arr.add_argument(
+        "--after", type=Path, nargs="+", metavar="JSONL", help="live: go on after these saved runs"
+    )
     arr.add_argument("--config", type=Path, help="models config (live)")
     arr.add_argument("--label", help="live: run name (default arrival-<time>)")
     arr.add_argument("--out", type=Path, help="live: results file")
-    arr.add_argument("--results", type=Path, metavar="JSONL", help="score a saved run again, free")
+    arr.add_argument(
+        "--results", type=Path, nargs="+", metavar="JSONL", help="score saved runs again, free"
+    )
     arr.set_defaults(func=cmd_arrival)
 
     rep = sub.add_parser("report", help="report one results file, or compare several")

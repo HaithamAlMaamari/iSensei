@@ -67,3 +67,15 @@ def test_the_entry_names_a_field_on_its_screen(synth: TestSet, tmp_path) -> None
     )
     with pytest.raises(DataError, match="Nowhere"):
         ab.load_cases(synth, path)
+
+
+def test_a_run_goes_on_without_asking_an_answer_again(cases: list[ab.FieldCase]) -> None:
+    go_on = [replace(c, want="on") for c in cases[:4]]
+    first = run(go_on[:3], [THERE, ON, "!no_credit"])
+    had = ab.answered(first.outcomes)
+    assert [o.verdict for o in had] == ["wrong", "right"]  # the failed one is asked again
+    brain = ReplayBrain({"picker": [THERE, ON], "checker": [THERE, ON]})
+    more = ab.run_live(brain, go_on[2:], earlier=had)
+    # One false "there" before and one now: that is one too many.
+    assert [o.verdict for o in more.outcomes] == ["wrong"] and "too early" in more.stopped
+    assert ab.run_live(brain, go_on, earlier=[*had, *more.outcomes]).outcomes == []

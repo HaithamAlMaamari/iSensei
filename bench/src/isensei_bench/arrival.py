@@ -30,7 +30,7 @@ from isensei_bench.pointers.wp4 import snapshot_json
 
 FIELDS = DATA_DIR / "guide" / "fields.toml"
 SCHEMA = "isensei.bench.arrival.results/1"
-CAP_DOLLARS = 1.20
+CAP_DOLLARS = 1.80
 FIRST_CENTS = 2.0  # rough price of a question before any has run
 MAX_FALSE = 1  # of the goals that go on
 MIN_FOUND = 0.9  # of the places
@@ -160,16 +160,21 @@ def run_live(
     cases: list[FieldCase],
     cap: float = CAP_DOLLARS,
     sink: Callable[[Outcome], None] | None = None,
+    earlier: Iterable[Outcome] = (),
 ) -> Run:
     """Asks every case once. Stops before the spend could pass ``cap``, and as soon as there
-    are more false "you're there" than the test allows."""
+    are more false "you're there" than the test allows, counting those of ``earlier``."""
     if any(not c.want for c in cases):
         raise DataError("some fields have no answer to score against yet")
     saved = SavedRounds(brain, {c.id: reached(c) for c in cases})
     meter, run = Meter(saved), Run()
+    wrong_before = sum(o.verdict == "wrong" for o in earlier)
+    if wrong_before > MAX_FALSE:
+        run.stopped = f"{wrong_before} times it said there too early"
+        return run
 
     async def go() -> None:
-        dearest, false = FIRST_CENTS / 100, 0
+        dearest, false = FIRST_CENTS / 100, wrong_before
         for case in cases:
             if meter.spent + dearest > cap:
                 run.stopped = f"dollar cap: ${meter.spent:.2f} spent of ${cap:.2f}"
@@ -218,6 +223,16 @@ def read_results(path: Path, cases: Iterable[FieldCase]) -> tuple[dict[str, Any]
     if head.get("schema") != SCHEMA:
         raise DataError(f"{path}: not an arrival results file")
     return head, out
+
+
+def answered(outcomes: Iterable[Outcome]) -> list[Outcome]:
+    """The first real answer to each question. One that failed is asked again when a run goes
+    on; an answer never is."""
+    out: dict[str, Outcome] = {}
+    for o in outcomes:
+        if o.verdict != "error":
+            out.setdefault(o.case.id, o)
+    return list(out.values())
 
 
 def report(outcomes: list[Outcome], head: dict[str, Any], planned: int, stopped: str = "") -> str:
