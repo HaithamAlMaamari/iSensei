@@ -375,7 +375,7 @@ def cmd_docs(args: argparse.Namespace) -> int:
     cap = min(args.cap, db.CAP_DOLLARS)
     print(
         f"live run: {len(cases)} cases, about ${db.live_cost(cases):.2f} at most before any "
-        f"has run; stops at ${cap:.2f} or after {args.max_wrong} wrong answers"
+        f"has run; stops at ${cap:.2f} or after {args.max_wrong} wrong answers in one language"
     )
     if not args.yes:
         print("add --yes to spend it")
@@ -424,7 +424,7 @@ def cmd_guide(args: argparse.Namespace) -> int:
             head, got = gb.read_results(path, ts, every)
             heads.append(head)
             outcomes += got
-        md = gb.report(outcomes, heads)
+        md = gb.report(outcomes, heads, gb.cases_of(ts, every))
         print(md)
         if args.out:
             args.out.write_text(md + "\n", encoding="utf-8", newline="\n")
@@ -432,6 +432,14 @@ def cmd_guide(args: argparse.Namespace) -> int:
     apps, ids = (args.app or "").split(","), (args.id or "").split(",")
     tasks = [t for t in every if (not args.app or t.app in apps) and (not args.id or t.id in ids)]
     cases = gb.cases_of(ts, tasks, (args.lang,) if args.lang else ("en", "ar"))
+    earlier: list[gb.Outcome] = []
+    heads_before = []
+    for path in args.after or ():
+        before, got = gb.read_results(path, ts, every)
+        heads_before.append(before)
+        earlier += got
+    asked = {o.case.id for o in earlier if o.verdict != "error"}
+    cases = [c for c in cases if c.id not in asked]
     waiting = gb.missing(ts, tasks)
     print(f"{len(tasks)} tasks, {len({c.run_id for c in cases})} guides ready to ask")
     if waiting:
@@ -439,7 +447,7 @@ def cmd_guide(args: argparse.Namespace) -> int:
     cost = len(cases) * gb.FIRST_CENTS / 100
     print(
         f"live run: {len(cases)} questions, about ${cost:.2f} at most; stops at "
-        f"${args.cap:.2f} or after {args.max_wrong} wrong answers"
+        f"${args.cap:.2f} or after {args.max_wrong} wrong answers in one language"
     )
     if not (args.live and args.yes):
         print("add --live --yes to spend it")
@@ -464,7 +472,9 @@ def cmd_guide(args: argparse.Namespace) -> int:
         run = gb.run_live(
             brain, ts, cases, args.cap, args.max_wrong, sink=lambda o: save(o.to_json())
         )
-    md = gb.report(run.outcomes, [head], run.stopped)
+    new = {o.case.id for o in run.outcomes}
+    everything = [o for o in earlier if o.case.id not in new] + run.outcomes
+    md = gb.report(everything, [*heads_before, head], gb.cases_of(ts, every), run.stopped)
     out.with_suffix(".md").write_text(md + "\n", encoding="utf-8", newline="\n")
     print(md)
     print(f"wrote {out}\nwrote {out.with_suffix('.md')}")
@@ -650,7 +660,12 @@ def parser() -> argparse.ArgumentParser:
     gui.add_argument("--live", action="store_true", help="use both models (costs money)")
     gui.add_argument("--yes", action="store_true", help="confirm the live cost")
     gui.add_argument("--cap", type=float, default=20.0, help="live: stop before spending more")
-    gui.add_argument("--max-wrong", type=int, default=3, help="live: stop at this many wrong")
+    gui.add_argument(
+        "--max-wrong", type=int, default=5, help="live: stop at this many wrong in one language"
+    )
+    gui.add_argument(
+        "--after", type=Path, nargs="+", metavar="JSONL", help="live: go on after these saved runs"
+    )
     gui.add_argument("--app", help="comma-separated app ids")
     gui.add_argument("--id", help="comma-separated task ids")
     gui.add_argument("--lang", choices=["en", "ar"], help="only questions in this language")

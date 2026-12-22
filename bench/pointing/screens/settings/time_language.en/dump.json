@@ -263,14 +263,14 @@
    "id": 11,
    "source": "uia",
    "control_type": "Button",
-   "name": "Region",
+   "name": "[hidden]",
    "nearby_text": [
-    "New Zealand"
+    "[hidden]"
    ],
    "containers": [
-    "Settings"
+    "[hidden]"
    ],
-   "ocr_text": "New Zealand",
+   "ocr_text": "[hidden]",
    "rect": {
     "left": 1473,
     "top": 120,
@@ -279,7 +279,7 @@
    },
    "enabled": true,
    "actionable": true,
-   "masked": false,
+   "masked": true,
    "script": "latin"
   },
   {
@@ -928,33 +928,14 @@
    "rtl": false
   },
   {
-   "text": "New Zealand",
+   "text": "[hidden]",
    "rect": {
     "left": 1521,
     "top": 156,
     "right": 1591,
     "bottom": 166
    },
-   "words": [
-    {
-     "text": "New",
-     "rect": {
-      "left": 1521,
-      "top": 157,
-      "right": 1545,
-      "bottom": 166
-     }
-    },
-    {
-     "text": "Zealand",
-     "rect": {
-      "left": 1548,
-      "top": 156,
-      "right": 1591,
-      "bottom": 166
-     }
-    }
-   ],
+   "words": [],
    "engine": "en-GB",
    "rtl": false
   },

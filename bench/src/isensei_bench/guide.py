@@ -40,7 +40,8 @@ TASKS = DATA_DIR / "guide" / "tasks.toml"
 SCHEMA = "isensei.bench.guide.results/1"
 PASS_FINISHED = 0.70
 CAP_DOLLARS = 20.0
-MAX_WRONG = 3
+# Per question language, of about 226 questions: 5 wrong is past the 2% bar.
+MAX_WRONG = 5
 # Rough price of a question on a screen the models have not seen, before any has run.
 FIRST_CENTS = 6.0
 
@@ -52,6 +53,7 @@ class Step:
     state: str
     target: str
     typed: bool = False  # the person types in it as well
+    also: tuple[str, ...] = ()  # other controls that are as fair a next step
 
 
 @dataclass(frozen=True)
@@ -102,7 +104,13 @@ def load_tasks(path: Path | None = None) -> list[Task]:
                 goal={lang: raw["goal"][lang] for lang in LANGS},
                 ui=tuple(raw["ui"]),
                 steps=tuple(
-                    Step(s["state"], s["target"], bool(s.get("typed", False))) for s in raw["steps"]
+                    Step(
+                        s["state"],
+                        s["target"],
+                        bool(s.get("typed", False)),
+                        tuple(s.get("also", ())),
+                    )
+                    for s in raw["steps"]
                 ),
                 end=raw["end"],
             )
@@ -126,16 +134,17 @@ def check(ts: TestSet, tasks: Iterable[Task]) -> list[str]:
             f"{t.id}: unknown state {t.app}/{s}" for s in t.states if (t.app, s) not in ts.states
         ]
         for n, step in enumerate(t.steps, 1):
-            target = ts.targets.get((t.app, step.target))
-            if target is None:
-                problems.append(f"{t.id}: step {n}: unknown target {step.target}")
-                continue
-            for ui in t.ui:
-                if not target.automation_id and not target.names.get(ui):
-                    problems.append(f"{t.id}: step {n}: {step.target} has no {ui} name")
-                screen = ts.screens.get((t.app, step.state, ui))
-                if screen is not None and not resolve(target, screen):
-                    problems.append(f"{t.id}: step {n}: {step.target} is not on {screen.key}")
+            for tid in (step.target, *step.also):
+                target = ts.targets.get((t.app, tid))
+                if target is None:
+                    problems.append(f"{t.id}: step {n}: unknown target {tid}")
+                    continue
+                for ui in t.ui:
+                    if not target.automation_id and not target.names.get(ui):
+                        problems.append(f"{t.id}: step {n}: {tid} has no {ui} name")
+                    screen = ts.screens.get((t.app, step.state, ui))
+                    if screen is not None and not resolve(target, screen):
+                        problems.append(f"{t.id}: step {n}: {tid} is not on {screen.key}")
     return problems
 
 
@@ -211,8 +220,9 @@ def score(ts: TestSet, case: GuideCase, decision: dict[str, Any]) -> tuple[Verdi
     name = f"{at.get('control_type')} {at.get('name')!r}" if at else "nothing"
     if case.last:
         return "wrong", f"pointed at {name} when it was finished"
-    target = ts.target(case.task.app, case.task.steps[case.at].target)
-    if at is not None and target_matches(target, at, case.ui, screen):
+    step = case.task.steps[case.at]
+    fair = [ts.target(case.task.app, t) for t in (step.target, *step.also)]
+    if at is not None and any(target_matches(t, at, case.ui, screen) for t in fair):
         return "right", name
     return "wrong", f"pointed at {name}"
 
@@ -267,11 +277,12 @@ def run_live(
     sink: Callable[[Outcome], None] | None = None,
 ) -> Run:
     """Asks every case in turn, handing each result to ``sink`` at once. Stops before
-    the spend could pass ``cap``, and once ``max_wrong`` answers are wrong."""
+    the spend could pass ``cap``, and once ``max_wrong`` answers in one language are
+    wrong."""
     meter, run = Meter(brain), Run([])
 
     async def go() -> None:
-        dearest, wrong = FIRST_CENTS / 100, 0
+        dearest, wrong = FIRST_CENTS / 100, dict.fromkeys(LANGS, 0)
         for case in cases:
             if meter.spent + dearest > cap:
                 run.stopped = f"dollar cap: ${meter.spent:.2f} spent of ${cap:.2f}"
@@ -281,9 +292,9 @@ def run_live(
             if sink:
                 sink(o)
             dearest = max(dearest, o.dollars)
-            wrong += o.verdict == "wrong"
-            if wrong >= max_wrong:
-                run.stopped = f"{wrong} wrong answers"
+            wrong[case.lang] += o.verdict == "wrong"
+            if wrong[case.lang] >= max_wrong:
+                run.stopped = f"{max_wrong} wrong answers in {case.lang}"
                 return
 
     try:
@@ -339,7 +350,14 @@ def _share(k: int, n: int) -> str:
     return f"{k}/{n} ({100 * k / n:.1f}%)" if n else "-"
 
 
-def report(outcomes: list[Outcome], heads: list[dict[str, Any]], stopped: str = "") -> str:
+def report(
+    outcomes: list[Outcome],
+    heads: list[dict[str, Any]],
+    planned: list[GuideCase],
+    stopped: str = "",
+) -> str:
+    """``planned`` is every question of the whole test: with fewer answers than that,
+    nothing passes yet."""
     lines = [
         "| Language | Screens | Questions | Right | Wrong | Refused | Tasks finished | Passes |",
         "|---|---|---:|---:|---:|---:|---:|---|",
@@ -354,6 +372,10 @@ def report(outcomes: list[Outcome], heads: list[dict[str, Any]], stopped: str = 
             if not rows:
                 continue
             n = len(rows)
+            plan = {
+                c.id for c in planned if c.lang == lang and (web is None or c.task.app == "chrome")
+            }
+            left = len(plan - {o.case.id for o in rows})
             right = sum(o.verdict == "right" for o in rows)
             wrong = sum(o.verdict == "wrong" for o in rows)
             runs: dict[str, list[Outcome]] = {}
@@ -370,7 +392,7 @@ def report(outcomes: list[Outcome], heads: list[dict[str, Any]], stopped: str = 
             lines.append(
                 f"| {lang} | {name} | {n} | {_share(right, n)} | {_share(wrong, n)} "
                 f"| {n - right - wrong} | {_share(finished, len(whole))} "
-                f"| {'yes' if passes else 'no'} |"
+                f"| {f'not finished, {left} left' if left else 'yes' if passes else 'no'} |"
             )
     for lang in LANGS:
         rows = [o for o in outcomes if o.case.lang == lang]

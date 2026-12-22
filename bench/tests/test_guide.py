@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from collections import Counter
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -63,7 +64,7 @@ def test_a_task_is_finished_when_every_answer_is_right(
     got = run(synth, tasks, good)
     assert [o.verdict for o in got.outcomes] == ["right"] * 3
     assert "| en | all | 3 | 3/3 (100.0%) | 0/3 (0.0%) | 0 | 1/1 (100.0%) | yes |" in gb.report(
-        got.outcomes, []
+        got.outcomes, [], gb.cases_of(synth, tasks, ("en",))
     )
 
 
@@ -72,12 +73,27 @@ def test_a_false_done_and_a_wrong_control_are_wrong(synth: TestSet, tasks: list[
     got = run(synth, tasks, [early, early, reply(synth, "bold")])
     # On the first question there is no guide yet, so nothing can be done.
     assert [o.verdict for o in got.outcomes] == ["refused", "wrong", "wrong"]
-    assert "0/1 (0.0%)" in gb.report(got.outcomes, [])
+    assert "0/1 (0.0%)" in gb.report(got.outcomes, [], [])
+
+
+def test_a_part_of_the_test_never_passes(synth: TestSet, tasks: list[gb.Task]) -> None:
+    good = [reply(synth, "bold"), reply(synth, "italic"), reply(synth, None, done=True)]
+    got = run(synth, tasks, good)
+    whole = gb.cases_of(synth, tasks)
+    assert "| yes |" in gb.report(got.outcomes, [], whole)  # Arabic is reported on its own
+    assert "not finished, 1 left" in gb.report(got.outcomes[:2], [], whole)
+
+
+def test_another_fair_control_is_right(synth: TestSet, tasks: list[gb.Task]) -> None:
+    fair = replace(tasks[0], steps=(gb.Step("main", "bold", also=("italic",)), tasks[0].steps[1]))
+    assert gb.check(synth, [fair]) == []
+    got = run(synth, [fair], [reply(synth, "italic")] * 2 + [reply(synth, None, done=True)])
+    assert [o.verdict for o in got.outcomes] == ["right"] * 3
 
 
 def test_the_run_stops_at_the_wrong_limit_and_the_cap(synth: TestSet, tasks: list[gb.Task]) -> None:
     got = run(synth, tasks, [reply(synth, "italic")] * 3, max_wrong=1)
-    assert len(got.outcomes) == 1 and got.stopped == "1 wrong answers"
+    assert len(got.outcomes) == 1 and got.stopped == "1 wrong answers in en"
     assert run(synth, tasks, [], cap=0.01).outcomes == []
 
 

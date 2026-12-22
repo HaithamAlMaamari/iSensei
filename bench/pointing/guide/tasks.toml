@@ -1,6 +1,6 @@
 # Step-by-step guide tasks: a goal, the control to press on each screen, and the screen
 # that shows it is finished. States and targets are the ones in ../states and ../targets.
-# `typed` = the person types in the control as well. Check with `isensei-bench guide`.
+# `typed` = the person types in the control as well. `also` = other controls that are as fair a next step. Check with `isensei-bench guide`.
 
 # Made-up websites in Chrome (sample/guide-sites.html)
 
@@ -149,7 +149,7 @@ goal.en = "Invite lina@example.com to the Website project"
 goal.ar = "ادعُ lina@example.com إلى مشروع الموقع الإلكتروني"
 ui = ["en", "ar"]
 steps = [
-  { state = "board_home", target = "to_board_web" },
+  { state = "board_home", target = "to_board_web", also = ["board_open_web"] },
   { state = "board_web", target = "to_board_invite" },
   { state = "board_invite", target = "to_board_address", typed = true },
   { state = "board_address", target = "to_board_invited" },
@@ -199,7 +199,7 @@ end = "wiki_signup"
 id = "wiki_password"
 app = "chrome"
 goal.en = "I forgot my password here, where do I reset it?"
-goal.ar = "نسيت كلمة السر حقي هنا، وين أغيّرها؟"
+goal.ar = "نسيت كلمة السر حقتي هنا، وين أغيّرها؟"
 ui = ["en", "ar"]
 steps = [
   { state = "wiki_article", target = "wiki_log_in" },
@@ -208,10 +208,10 @@ steps = [
 end = "wiki_reset"
 
 [[task]]
-id = "github_changes"
+id = "github_release"
 app = "chrome"
-goal.en = "What was new in version 0.1.2 of this app?"
-goal.ar = "إيش الجديد في الإصدار 0.1.2 من هذا البرنامج؟"
+goal.en = "Open the release page of version 0.1.2"
+goal.ar = "افتح لي صفحة الإصدار 0.1.2"
 ui = ["en"]
 steps = [
   { state = "github_repo", target = "gh_releases" },
@@ -272,7 +272,7 @@ end = "mdn_properties"
 id = "calc_sort"
 app = "calc"
 goal.en = "Sort this table by the first column from Z to A, using the Data menu"
-goal.ar = "رتّب الجدول حسب العمود الأول من الأخير للأول، من قائمة بيانات"
+goal.ar = "رتّب الجدول حسب العمود الأول من الياء إلى الألف، من قائمة بيانات"
 ui = ["en", "ar"]
 steps = [
   { state = "main", target = "menu_data" },
@@ -305,7 +305,7 @@ goal.ar = "اعرض هذا الرقم كعملة من قائمة تنسيق"
 ui = ["en", "ar"]
 steps = [
   { state = "main", target = "menu_format" },
-  { state = "menu_format", target = "mi_cells" },
+  { state = "menu_format", target = "mi_cells", also = ["mi_number_format"] },
   { state = "fc_numbers", target = "fcn_currency" },
   { state = "fc_currency", target = "dlg_ok" },
 ]
@@ -346,7 +346,7 @@ goal.ar = "حط ظل للكلمة المحددة من قائمة تنسيق"
 ui = ["en", "ar"]
 steps = [
   { state = "main", target = "menu_format" },
-  { state = "menu_format", target = "mi_character" },
+  { state = "menu_format", target = "mi_character", also = ["mi_text"] },
   { state = "font_effects", target = "fe_shadow" },
   { state = "font_shadow", target = "pa_ok" },
 ]

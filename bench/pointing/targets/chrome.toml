@@ -409,25 +409,25 @@ en = ["Add to cart"]
 ar = ["أضف إلى السلة"]
 
 [targets.to_board_new]
-where = "Teamboard"
+where = "Demo Projects"
 types = ["Button"]
 en = ["New project"]
 ar = ["مشروع جديد"]
 
 [targets.to_board_named]
-where = "Teamboard"
+where = "Demo Projects"
 types = ["Edit"]
 en = ["Project name"]
 ar = ["اسم المشروع"]
 
 [targets.to_board_created]
-where = "Teamboard"
+where = "Demo Projects"
 types = ["Button"]
 en = ["Create"]
 ar = ["إنشاء"]
 
 [targets.to_board_web]
-where = "Teamboard"
+where = "Demo Projects"
 types = ["Button"]
 en = ["More options"]
 ar = ["خيارات أخرى"]
@@ -435,7 +435,7 @@ in_en = ["Website"]
 in_ar = ["الموقع الإلكتروني"]
 
 [targets.to_board_invite]
-where = "Teamboard"
+where = "Demo Projects"
 types = ["MenuItem"]
 en = ["Invite people"]
 ar = ["دعوة أشخاص"]
@@ -443,19 +443,19 @@ in_en = ["Website"]
 in_ar = ["الموقع الإلكتروني"]
 
 [targets.to_board_address]
-where = "Teamboard"
+where = "Demo Projects"
 types = ["Edit"]
 en = ["Email address"]
 ar = ["البريد الإلكتروني"]
 
 [targets.to_board_invited]
-where = "Teamboard"
+where = "Demo Projects"
 types = ["Button"]
 en = ["Send invitation"]
 ar = ["إرسال الدعوة"]
 
 [targets.to_board_kitchen]
-where = "Teamboard"
+where = "Demo Projects"
 types = ["Button"]
 en = ["More options"]
 ar = ["خيارات أخرى"]
@@ -463,7 +463,7 @@ in_en = ["Old kitchen"]
 in_ar = ["المطبخ القديم"]
 
 [targets.to_board_delete]
-where = "Teamboard"
+where = "Demo Projects"
 types = ["MenuItem"]
 en = ["Delete project"]
 ar = ["حذف المشروع"]
@@ -471,25 +471,25 @@ in_en = ["Old kitchen"]
 in_ar = ["المطبخ القديم"]
 
 [targets.to_board_deleted]
-where = "Teamboard"
+where = "Demo Projects"
 types = ["Button"]
 en = ["Delete"]
 ar = ["حذف"]
 
 [targets.to_board_account]
-where = "Teamboard"
+where = "Demo Projects"
 types = ["Button"]
 en = ["Account"]
 ar = ["الحساب"]
 
 [targets.to_board_look]
-where = "Teamboard"
+where = "Demo Projects"
 types = ["MenuItem"]
 en = ["Appearance"]
 ar = ["المظهر"]
 
 [targets.to_board_dark]
-where = "Teamboard"
+where = "Demo Projects"
 types = ["RadioButton"]
 en = ["Dark"]
 ar = ["داكن"]
@@ -550,3 +550,11 @@ ar = ["صدِّر"]
 where = "MDN page, path above the article"
 types = ["Hyperlink", "ListItem"]
 en = ["Properties"]
+
+[targets.board_open_web]
+where = "Demo Projects, the Website row"
+types = ["Button"]
+en = ["Open"]
+ar = ["فتح"]
+in_en = ["Website"]
+in_ar = ["الموقع الإلكتروني"]

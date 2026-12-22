@@ -196,59 +196,59 @@ title = "Blue Door Home (made-up site): incart"
 setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#store_incart"]
 
 [states.board_home]
-title = "Teamboard (made-up site): home"
+title = "Demo Projects (made-up site): home"
 setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#board_home"]
 
 [states.board_new]
-title = "Teamboard (made-up site): new"
+title = "Demo Projects (made-up site): new"
 setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#board_new"]
 
 [states.board_named]
-title = "Teamboard (made-up site): named"
+title = "Demo Projects (made-up site): named"
 setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#board_named"]
 
 [states.board_created]
-title = "Teamboard (made-up site): created"
+title = "Demo Projects (made-up site): created"
 setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#board_created"]
 
 [states.board_web]
-title = "Teamboard (made-up site): web"
+title = "Demo Projects (made-up site): web"
 setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#board_web"]
 
 [states.board_invite]
-title = "Teamboard (made-up site): invite"
+title = "Demo Projects (made-up site): invite"
 setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#board_invite"]
 
 [states.board_address]
-title = "Teamboard (made-up site): address"
+title = "Demo Projects (made-up site): address"
 setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#board_address"]
 
 [states.board_invited]
-title = "Teamboard (made-up site): invited"
+title = "Demo Projects (made-up site): invited"
 setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#board_invited"]
 
 [states.board_kitchen]
-title = "Teamboard (made-up site): kitchen"
+title = "Demo Projects (made-up site): kitchen"
 setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#board_kitchen"]
 
 [states.board_delete]
-title = "Teamboard (made-up site): delete"
+title = "Demo Projects (made-up site): delete"
 setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#board_delete"]
 
 [states.board_deleted]
-title = "Teamboard (made-up site): deleted"
+title = "Demo Projects (made-up site): deleted"
 setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#board_deleted"]
 
 [states.board_account]
-title = "Teamboard (made-up site): account"
+title = "Demo Projects (made-up site): account"
 setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#board_account"]
 
 [states.board_look]
-title = "Teamboard (made-up site): look"
+title = "Demo Projects (made-up site): look"
 setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#board_look"]
 
 [states.board_dark]
-title = "Teamboard (made-up site): dark"
+title = "Demo Projects (made-up site): dark"
 setup = ["Open bench/pointing/sample/guide-sites.html?lang=<en|ar>#board_dark"]
 
 # Guide test, public sites.

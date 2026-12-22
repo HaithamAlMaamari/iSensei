@@ -859,12 +859,12 @@
    "id": 40,
    "source": "uia",
    "control_type": "ListItem",
-   "name": "New Zealand",
+   "name": "[hidden]",
    "containers": [
-    "Region",
-    "Settings"
+    "[hidden]",
+    "[hidden]"
    ],
-   "automation_id": "ContentPresenter",
+   "automation_id": "[hidden]",
    "rect": {
     "left": 1447,
     "top": 436,
@@ -873,7 +873,7 @@
    },
    "enabled": true,
    "actionable": true,
-   "masked": false,
+   "masked": true,
    "script": "latin"
   },
   {
@@ -1167,12 +1167,12 @@
    "id": 55,
    "source": "uia",
    "control_type": "Text",
-   "name": "United Kingdom",
+   "name": "[hidden]",
    "containers": [
-    "Region",
-    "Settings"
+    "[hidden]",
+    "[hidden]"
    ],
-   "automation_id": "SystemSettings_Region_DeviceSetupRegion_ValueTextBlock",
+   "automation_id": "[hidden]",
    "rect": {
     "left": 1464,
     "top": 580,
@@ -1181,7 +1181,7 @@
    },
    "enabled": true,
    "actionable": false,
-   "masked": false,
+   "masked": true,
    "script": "latin"
   },
   {
@@ -2764,33 +2764,14 @@
    "rtl": false
   },
   {
-   "text": "New Zealand",
+   "text": "[hidden]",
    "rect": {
     "left": 1448,
     "top": 441,
     "right": 1527,
     "bottom": 452
    },
-   "words": [
-    {
-     "text": "New",
-     "rect": {
-      "left": 1448,
-      "top": 441,
-      "right": 1475,
-      "bottom": 451
-     }
-    },
-    {
-     "text": "Zealand",
-     "rect": {
-      "left": 1479,
-      "top": 441,
-      "right": 1527,
-      "bottom": 452
-     }
-    }
-   ],
+   "words": [],
    "engine": "en-GB",
    "rtl": false
   },

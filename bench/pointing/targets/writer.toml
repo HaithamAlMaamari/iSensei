@@ -606,3 +606,9 @@ where = "Format menu"
 types = ["MenuItem"]
 en = ["Character"]
 ar = ["محرف", "المحرف", "حرف"]
+
+[targets.mi_text]
+where = "Format menu"
+types = ["MenuItem"]
+en = ["Text"]
+ar = ["النص"]

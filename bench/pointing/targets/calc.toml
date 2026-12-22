@@ -1048,3 +1048,9 @@ where = "Format menu"
 types = ["MenuItem"]
 en = ["Cells"]
 ar = ["خلايا", "الخلايا"]
+
+[targets.mi_number_format]
+where = "Format menu"
+types = ["MenuItem"]
+en = ["Number Format"]
+ar = ["تنسيق الأرقام"]
