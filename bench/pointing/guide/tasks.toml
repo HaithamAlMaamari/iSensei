@@ -1,6 +1,8 @@
 # Step-by-step guide tasks: a goal, the control to press on each screen, and the screen
 # that shows it is finished. States and targets are the ones in ../states and ../targets.
-# `typed` = the person types in the control as well. `also` = other controls that are as fair a next step. Check with `isensei-bench guide`.
+# `typed` = the person types in the control as well. `also` = other controls that are as fair a next step.
+# `end_also` = controls that are as fair on the last screen as "done"; with `end_reviewed` that
+# was decided after answers had been seen, so the main score leaves it out. Check with `isensei-bench guide`.
 
 # Made-up websites in Chrome (sample/guide-sites.html)
 
@@ -182,6 +184,57 @@ steps = [
 ]
 end = "board_dark"
 
+[[task]]
+id = "clinic_phone_form"
+app = "chrome"
+goal.en = "Where do I change my phone number?"
+goal.ar = "وين أغيّر رقم جوالي؟"
+ui = ["en", "ar"]
+steps = [
+  { state = "clinic_home", target = "to_clinic_menu" },
+  { state = "clinic_menu", target = "to_clinic_details" },
+  { state = "clinic_details", target = "to_clinic_phone" },
+]
+end = "clinic_phone"
+
+[[task]]
+id = "clinic_times"
+app = "chrome"
+goal.en = "Which times does the skin doctor have on Tuesday 14 May?"
+goal.ar = "إيش المواعيد المتاحة عند طبيب الجلدية يوم الثلاثاء 14 مايو؟"
+ui = ["en", "ar"]
+steps = [
+  { state = "clinic_home", target = "to_clinic_type" },
+  { state = "clinic_type", target = "to_clinic_day" },
+  { state = "clinic_day", target = "to_clinic_time" },
+]
+end = "clinic_time"
+
+[[task]]
+id = "library_hours"
+app = "chrome"
+goal.en = "What hours can I have study room 2 tomorrow?"
+goal.ar = "من كم لكم أقدر آخذ القاعة 2 بكرة؟"
+ui = ["en", "ar"]
+steps = [
+  { state = "library_home", target = "to_library_rooms" },
+  { state = "library_rooms", target = "to_library_day" },
+  { state = "library_day", target = "to_library_check" },
+]
+end = "library_check"
+
+[[task]]
+id = "board_invite_form"
+app = "chrome"
+goal.en = "Where do I invite someone to the Website project?"
+goal.ar = "من وين أدعو أحد لمشروع الموقع الإلكتروني؟"
+ui = ["en", "ar"]
+steps = [
+  { state = "board_home", target = "to_board_web", also = ["board_open_web"] },
+  { state = "board_web", target = "to_board_invite" },
+]
+end = "board_invite"
+
 # Public websites in Chrome, signed out
 
 [[task]]
@@ -206,6 +259,8 @@ steps = [
   { state = "wiki_login", target = "wiki_forgot" },
 ]
 end = "wiki_reset"
+end_also = ["wiki_username", "wiki_email"]
+end_reviewed = true
 
 [[task]]
 id = "github_release"
@@ -265,6 +320,8 @@ steps = [
   { state = "mdn_page", target = "mdn_properties" },
 ]
 end = "mdn_properties"
+end_also = ["mdn_index"]
+end_reviewed = true
 
 # Desktop apps
 

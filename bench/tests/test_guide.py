@@ -91,6 +91,33 @@ def test_another_fair_control_is_right(synth: TestSet, tasks: list[gb.Task]) -> 
     assert [o.verdict for o in got.outcomes] == ["right"] * 3
 
 
+def test_a_fair_control_on_the_last_screen(synth: TestSet, tasks: list[gb.Task]) -> None:
+    steps = [reply(synth, "bold"), reply(synth, "italic")]
+    fair = replace(tasks[0], end_also=("bold",))
+    assert gb.check(synth, [fair]) == []
+    assert run(synth, [fair], [*steps, reply(synth, "bold")]).outcomes[-1].verdict == "right"
+    # Other controls there stay wrong.
+    got = run(synth, [fair], [*steps, reply(synth, "italic")])
+    assert got.outcomes[-1].verdict == "wrong" and got.outcomes[-1].reviewed is None
+    assert gb.check(synth, [replace(fair, end_also=("no_such",))]) == [
+        "bold_then_italic: end: unknown target no_such"
+    ]
+
+
+def test_a_later_review_is_shown_beside_the_main_score(
+    synth: TestSet, tasks: list[gb.Task]
+) -> None:
+    late = replace(tasks[0], end_also=("bold",), end_reviewed=True)
+    steps = [reply(synth, "bold"), reply(synth, "italic")]
+    got = run(synth, [late], [*steps, reply(synth, "bold")])
+    last = got.outcomes[-1]
+    assert (last.verdict, last.reviewed) == ("wrong", "right")
+    md = gb.report(got.outcomes, [], gb.cases_of(synth, [late], ("en",)))
+    assert "| en | all | 3 | 2/3 (66.7%) | 1/3 (33.3%) |" in md
+    assert "- en, all: 3/3 (100.0%) right, 0/3 (0.0%) wrong" in md
+    assert "en, last screens alone: 0 right, 1 wrong of 1." in md
+
+
 def test_the_checker_alone_can_be_asked_again(synth: TestSet, tasks: list[gb.Task]) -> None:
     good = [reply(synth, "bold"), reply(synth, "italic"), reply(synth, None, done=True)]
     first = run(synth, tasks, good)
@@ -135,7 +162,7 @@ def test_bad_tasks_are_found(synth: TestSet, tasks: list[gb.Task], tmp_path: Pat
 def test_the_real_tasks_are_complete(real: TestSet) -> None:
     tasks = gb.load_tasks()
     assert gb.check(real, tasks) == []
-    assert Counter(t.app == "chrome" for t in tasks) == {True: 20, False: 10}
+    assert Counter(t.app == "chrome" for t in tasks) == {True: 24, False: 10}
     # Every made-up screen a task needs exists on the sample page.
     page = (DATA_DIR / "sample" / "guide-sites.html").read_text(encoding="utf-8")
     for t in tasks:
