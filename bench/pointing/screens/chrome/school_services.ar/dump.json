@@ -1,0 +1,1070 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "chrome.exe",
+  "title": "‫مدرسة الوادي الأخضر - Google Chrome‬",
+  "class_name": "Chrome_WidgetWin_1",
+  "owner_title": "",
+  "rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  1920,
+  1032
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 15 mirrored 0"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 9,
+  "accessibility": 368,
+  "ocr": 389,
+  "candidates": 0,
+  "total": 802
+ },
+ "counts": {
+  "accessibility_nodes": 59,
+  "ocr_lines": 16,
+  "candidates": 24,
+  "from_accessibility": 24,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "علامة تبويب البحث",
+   "containers": [
+    "مدرسة الوادي الأخضر - Google Chrome"
+   ],
+   "rect": {
+    "left": 1886,
+    "top": 6,
+    "right": 1914,
+    "bottom": 34
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "TabItem",
+   "name": "مدرسة الوادي الأخضر",
+   "containers": [
+    "مدرسة الوادي الأخضر - Google Chrome"
+   ],
+   "automation_id": "view_20",
+   "rect": {
+    "left": 1636,
+    "top": 0,
+    "right": 1892,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إغلاق",
+   "containers": [
+    "مدرسة الوادي الأخضر - Google Chrome"
+   ],
+   "rect": {
+    "left": 1650,
+    "top": 7,
+    "right": 1676,
+    "bottom": 33
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "علامة تبويب جديدة",
+   "containers": [
+    "مدرسة الوادي الأخضر - Google Chrome"
+   ],
+   "rect": {
+    "left": 1614,
+    "top": 0,
+    "right": 1642,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "تصغير",
+   "containers": [
+    "مدرسة الوادي الأخضر - Google Chrome"
+   ],
+   "automation_id": "view_1",
+   "rect": {
+    "left": 91,
+    "top": 0,
+    "right": 137,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "استعادة",
+   "containers": [
+    "مدرسة الوادي الأخضر - Google Chrome"
+   ],
+   "automation_id": "view_3",
+   "rect": {
+    "left": 45,
+    "top": 0,
+    "right": 91,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إغلاق",
+   "containers": [
+    "مدرسة الوادي الأخضر - Google Chrome"
+   ],
+   "ocr_text": "X",
+   "automation_id": "view_4",
+   "rect": {
+    "left": 0,
+    "top": 0,
+    "right": 45,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "رجوع",
+   "containers": [
+    "مدرسة الوادي الأخضر - Google Chrome"
+   ],
+   "automation_id": "view_1001",
+   "rect": {
+    "left": 1880,
+    "top": 46,
+    "right": 1920,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إلى الأمام",
+   "containers": [
+    "مدرسة الوادي الأخضر - Google Chrome"
+   ],
+   "automation_id": "view_1002",
+   "rect": {
+    "left": 1844,
+    "top": 46,
+    "right": 1878,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إعادة التحميل",
+   "containers": [
+    "مدرسة الوادي الأخضر - Google Chrome"
+   ],
+   "automation_id": "view_1003",
+   "rect": {
+    "left": 1808,
+    "top": 46,
+    "right": 1842,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "ملف",
+   "containers": [
+    "مدرسة الوادي الأخضر - Google Chrome"
+   ],
+   "automation_id": "view_1011",
+   "rect": {
+    "left": 1738,
+    "top": 51,
+    "right": 1794,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "شريط العناوين والبحث",
+   "containers": [
+    "مدرسة الوادي الأخضر - Google Chrome"
+   ],
+   "value": "C:/isensei-demo/guide-sites.html?lang=ar",
+   "automation_id": "view_1012",
+   "rect": {
+    "left": 129,
+    "top": 51,
+    "right": 1730,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "وضع إشارة مرجعية لعلامة التبويب هذه",
+   "containers": [
+    "مدرسة الوادي الأخضر - Google Chrome"
+   ],
+   "rect": {
+    "left": 97,
+    "top": 51,
+    "right": 121,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "أنت",
+   "containers": [
+    "مدرسة الوادي الأخضر - Google Chrome"
+   ],
+   "automation_id": "view_1018",
+   "rect": {
+    "left": 42,
+    "top": 46,
+    "right": 76,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Chrome",
+   "containers": [
+    "مدرسة الوادي الأخضر - Google Chrome"
+   ],
+   "automation_id": "view_1007",
+   "rect": {
+    "left": 0,
+    "top": 46,
+    "right": 40,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "الصفوف",
+   "containers": [
+    "مدرسة الوادي الأخضر - Google Chrome"
+   ],
+   "rect": {
+    "left": 1600,
+    "top": 110,
+    "right": 1662,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "لأولياء الأمور",
+   "containers": [
+    "مدرسة الوادي الأخضر - Google Chrome"
+   ],
+   "rect": {
+    "left": 1487,
+    "top": 110,
+    "right": 1573,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "الخدمات",
+   "containers": [
+    "مدرسة الوادي الأخضر - Google Chrome"
+   ],
+   "rect": {
+    "left": 1400,
+    "top": 110,
+    "right": 1460,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "التقويم",
+   "containers": [
+    "مدرسة الوادي الأخضر - Google Chrome"
+   ],
+   "rect": {
+    "left": 1323,
+    "top": 110,
+    "right": 1373,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "التنبيهات",
+   "containers": [
+    "مدرسة الوادي الأخضر - Google Chrome"
+   ],
+   "rect": {
+    "left": 40,
+    "top": 101,
+    "right": 94,
+    "bottom": 145
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "تغيير موقف الحافلة",
+   "containers": [
+    "حافلة المدرسة",
+    "مدرسة الوادي الأخضر - Google Chrome"
+   ],
+   "rect": {
+    "left": 1318,
+    "top": 396,
+    "right": 1491,
+    "bottom": 443
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "فتح بطاقة الغداء",
+   "containers": [
+    "الغداء",
+    "مدرسة الوادي الأخضر - Google Chrome"
+   ],
+   "rect": {
+    "left": 965,
+    "top": 396,
+    "right": 1118,
+    "bottom": 443
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "عرض المقاسات",
+   "containers": [
+    "الزي المدرسي",
+    "مدرسة الوادي الأخضر - Google Chrome"
+   ],
+   "rect": {
+    "left": 596,
+    "top": 396,
+    "right": 745,
+    "bottom": 443
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "Document",
+   "name": "مدرسة الوادي الأخضر",
+   "nearby_text": [
+    "الخدمات",
+    "حافلة المدرسة",
+    "الغداء",
+    "الزي المدرسي",
+    "المواقف والمواعيد",
+    "الوجبات والبطاقة",
+    "المقاسات والأسعار"
+   ],
+   "containers": [
+    "مدرسة الوادي الأخضر - Google Chrome"
+   ],
+   "ocr_text": "الصفوف لأوليارازمور إلحرمات | الخدمات | الزي المدرسي | الغداء | حافلة المدرسة | المقاسات والأسعار | الوجبات والبطاقة | المواقف والمواعيد",
+   "automation_id": "RootWebArea",
+   "rect": {
+    "left": 0,
+    "top": 87,
+    "right": 1920,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "مدرسة الوادي الأخضر",
+   "rect": {
+    "left": 1744,
+    "top": 13,
+    "right": 1871,
+    "bottom": 29
+   },
+   "words": [
+    {
+     "text": "مدرسة",
+     "rect": {
+      "left": 1815,
+      "top": 14,
+      "right": 1871,
+      "bottom": 29
+     }
+    },
+    {
+     "text": "الوادي",
+     "rect": {
+      "left": 1782,
+      "top": 16,
+      "right": 1811,
+      "bottom": 29
+     }
+    },
+    {
+     "text": "الأخضر",
+     "rect": {
+      "left": 1744,
+      "top": 13,
+      "right": 1776,
+      "bottom": 29
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "X",
+   "rect": {
+    "left": 17,
+    "top": 15,
+    "right": 28,
+    "bottom": 26
+   },
+   "words": [
+    {
+     "text": "X",
+     "rect": {
+      "left": 17,
+      "top": 15,
+      "right": 28,
+      "bottom": 26
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "ي @ ملف C:ftsensei-demo/guide-sites.html?lang=ar",
+   "rect": {
+    "left": 1470,
+    "top": 56,
+    "right": 1903,
+    "bottom": 72
+   },
+   "words": [
+    {
+     "text": "ي",
+     "rect": {
+      "left": 1818,
+      "top": 56,
+      "right": 1903,
+      "bottom": 70
+     }
+    },
+    {
+     "text": "@",
+     "rect": {
+      "left": 1775,
+      "top": 56,
+      "right": 1789,
+      "bottom": 71
+     }
+    },
+    {
+     "text": "ملف",
+     "rect": {
+      "left": 1746,
+      "top": 58,
+      "right": 1768,
+      "bottom": 68
+     }
+    },
+    {
+     "text": "C:ftsensei-demo/guide-sites.html?lang=ar",
+     "rect": {
+      "left": 1470,
+      "top": 58,
+      "right": 1730,
+      "bottom": 72
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "مدرسة الوادي الأخضر",
+   "rect": {
+    "left": 1690,
+    "top": 111,
+    "right": 1879,
+    "bottom": 139
+   },
+   "words": [
+    {
+     "text": "مدرسة",
+     "rect": {
+      "left": 1820,
+      "top": 116,
+      "right": 1879,
+      "bottom": 139
+     }
+    },
+    {
+     "text": "الوادي",
+     "rect": {
+      "left": 1758,
+      "top": 116,
+      "right": 1812,
+      "bottom": 139
+     }
+    },
+    {
+     "text": "الأخضر",
+     "rect": {
+      "left": 1690,
+      "top": 111,
+      "right": 1749,
+      "bottom": 139
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الصفوف لأوليارازمور إلحرمات",
+   "rect": {
+    "left": 1401,
+    "top": 113,
+    "right": 1661,
+    "bottom": 134
+   },
+   "words": [
+    {
+     "text": "الصفوف",
+     "rect": {
+      "left": 1601,
+      "top": 116,
+      "right": 1661,
+      "bottom": 133
+     }
+    },
+    {
+     "text": "لأوليارازمور",
+     "rect": {
+      "left": 1487,
+      "top": 113,
+      "right": 1574,
+      "bottom": 134
+     }
+    },
+    {
+     "text": "إلحرمات",
+     "rect": {
+      "left": 1401,
+      "top": 116,
+      "right": 1459,
+      "bottom": 132
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "إلتقو يم",
+   "rect": {
+    "left": 1324,
+    "top": 116,
+    "right": 1373,
+    "bottom": 133
+   },
+   "words": [
+    {
+     "text": "إلتقو",
+     "rect": {
+      "left": 1340,
+      "top": 116,
+      "right": 1373,
+      "bottom": 133
+     }
+    },
+    {
+     "text": "يم",
+     "rect": {
+      "left": 1324,
+      "top": 122,
+      "right": 1338,
+      "bottom": 133
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الخدمات",
+   "rect": {
+    "left": 1395,
+    "top": 206,
+    "right": 1508,
+    "bottom": 231
+   },
+   "words": [
+    {
+     "text": "الخدمات",
+     "rect": {
+      "left": 1395,
+      "top": 206,
+      "right": 1508,
+      "bottom": 231
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الزي المدرسي",
+   "rect": {
+    "left": 639,
+    "top": 312,
+    "right": 744,
+    "bottom": 333
+   },
+   "words": [
+    {
+     "text": "الزي",
+     "rect": {
+      "left": 712,
+      "top": 312,
+      "right": 744,
+      "bottom": 333
+     }
+    },
+    {
+     "text": "المدرسي",
+     "rect": {
+      "left": 639,
+      "top": 312,
+      "right": 705,
+      "bottom": 333
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الغداء",
+   "rect": {
+    "left": 1072,
+    "top": 312,
+    "right": 1117,
+    "bottom": 327
+   },
+   "words": [
+    {
+     "text": "الغداء",
+     "rect": {
+      "left": 1072,
+      "top": 312,
+      "right": 1117,
+      "bottom": 327
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "حافلة المدرسة",
+   "rect": {
+    "left": 1377,
+    "top": 312,
+    "right": 1491,
+    "bottom": 333
+   },
+   "words": [
+    {
+     "text": "حافلة",
+     "rect": {
+      "left": 1450,
+      "top": 312,
+      "right": 1491,
+      "bottom": 327
+     }
+    },
+    {
+     "text": "المدرسة",
+     "rect": {
+      "left": 1377,
+      "top": 312,
+      "right": 1441,
+      "bottom": 333
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "المقاسات والأسعار",
+   "rect": {
+    "left": 615,
+    "top": 357,
+    "right": 744,
+    "bottom": 378
+   },
+   "words": [
+    {
+     "text": "المقاسات",
+     "rect": {
+      "left": 679,
+      "top": 360,
+      "right": 744,
+      "bottom": 374
+     }
+    },
+    {
+     "text": "والأسعار",
+     "rect": {
+      "left": 615,
+      "top": 357,
+      "right": 672,
+      "bottom": 378
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الوجبات والبطاقة",
+   "rect": {
+    "left": 1001,
+    "top": 360,
+    "right": 1117,
+    "bottom": 378
+   },
+   "words": [
+    {
+     "text": "الوجبات",
+     "rect": {
+      "left": 1066,
+      "top": 360,
+      "right": 1117,
+      "bottom": 378
+     }
+    },
+    {
+     "text": "والبطاقة",
+     "rect": {
+      "left": 1001,
+      "top": 360,
+      "right": 1058,
+      "bottom": 378
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "المواقف والمواعيد",
+   "rect": {
+    "left": 1364,
+    "top": 360,
+    "right": 1491,
+    "bottom": 378
+   },
+   "words": [
+    {
+     "text": "المواقف",
+     "rect": {
+      "left": 1434,
+      "top": 360,
+      "right": 1491,
+      "bottom": 378
+     }
+    },
+    {
+     "text": "والمواعيد",
+     "rect": {
+      "left": 1364,
+      "top": 360,
+      "right": 1428,
+      "bottom": 378
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "عرض المقاسات",
+   "rect": {
+    "left": 617,
+    "top": 413,
+    "right": 725,
+    "bottom": 431
+   },
+   "words": [
+    {
+     "text": "عرض",
+     "rect": {
+      "left": 688,
+      "top": 416,
+      "right": 725,
+      "bottom": 431
+     }
+    },
+    {
+     "text": "المقاسات",
+     "rect": {
+      "left": 617,
+      "top": 413,
+      "right": 682,
+      "bottom": 427
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "فتح بطاقة الغداء",
+   "rect": {
+    "left": 985,
+    "top": 413,
+    "right": 1098,
+    "bottom": 430
+   },
+   "words": [
+    {
+     "text": "فتح",
+     "rect": {
+      "left": 1075,
+      "top": 414,
+      "right": 1098,
+      "bottom": 430
+     }
+    },
+    {
+     "text": "بطاقة",
+     "rect": {
+      "left": 1030,
+      "top": 413,
+      "right": 1068,
+      "bottom": 430
+     }
+    },
+    {
+     "text": "الغداء",
+     "rect": {
+      "left": 985,
+      "top": 413,
+      "right": 1023,
+      "bottom": 427
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "تغيير موقف الحافلة",
+   "rect": {
+    "left": 1339,
+    "top": 413,
+    "right": 1473,
+    "bottom": 430
+   },
+   "words": [
+    {
+     "text": "تغيير",
+     "rect": {
+      "left": 1438,
+      "top": 414,
+      "right": 1473,
+      "bottom": 430
+     }
+    },
+    {
+     "text": "موقف",
+     "rect": {
+      "left": 1390,
+      "top": 414,
+      "right": 1432,
+      "bottom": 430
+     }
+    },
+    {
+     "text": "الحافلة",
+     "rect": {
+      "left": 1339,
+      "top": 413,
+      "right": 1385,
+      "bottom": 427
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  }
+ ]
+}

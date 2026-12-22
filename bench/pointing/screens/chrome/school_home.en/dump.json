@@ -1,0 +1,1089 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "chrome.exe",
+  "title": "Green Valley School - Google Chrome",
+  "class_name": "Chrome_WidgetWin_1",
+  "owner_title": "",
+  "rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  1920,
+  1032
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 14 mirrored 0"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 10,
+  "accessibility": 370,
+  "ocr": 381,
+  "candidates": 0,
+  "total": 795
+ },
+ "counts": {
+  "accessibility_nodes": 59,
+  "ocr_lines": 16,
+  "candidates": 24,
+  "from_accessibility": 24,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Tab search",
+   "containers": [
+    "Green Valley School - Google Chrome"
+   ],
+   "rect": {
+    "left": 6,
+    "top": 6,
+    "right": 34,
+    "bottom": 34
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "TabItem",
+   "name": "Green Valley School",
+   "containers": [
+    "Green Valley School - Google Chrome"
+   ],
+   "automation_id": "view_20",
+   "rect": {
+    "left": 28,
+    "top": 0,
+    "right": 284,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "Green Valley School - Google Chrome"
+   ],
+   "rect": {
+    "left": 244,
+    "top": 7,
+    "right": 270,
+    "bottom": 33
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "New Tab",
+   "containers": [
+    "Green Valley School - Google Chrome"
+   ],
+   "rect": {
+    "left": 278,
+    "top": 0,
+    "right": 306,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimize",
+   "containers": [
+    "Green Valley School - Google Chrome"
+   ],
+   "automation_id": "view_1",
+   "rect": {
+    "left": 1783,
+    "top": 0,
+    "right": 1828,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Restore",
+   "containers": [
+    "Green Valley School - Google Chrome"
+   ],
+   "automation_id": "view_3",
+   "rect": {
+    "left": 1828,
+    "top": 0,
+    "right": 1874,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "Green Valley School - Google Chrome"
+   ],
+   "automation_id": "view_4",
+   "rect": {
+    "left": 1874,
+    "top": 0,
+    "right": 1920,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Back",
+   "containers": [
+    "Green Valley School - Google Chrome"
+   ],
+   "automation_id": "view_1001",
+   "rect": {
+    "left": 0,
+    "top": 46,
+    "right": 40,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Forward",
+   "containers": [
+    "Green Valley School - Google Chrome"
+   ],
+   "automation_id": "view_1002",
+   "rect": {
+    "left": 42,
+    "top": 46,
+    "right": 76,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Reload",
+   "containers": [
+    "Green Valley School - Google Chrome"
+   ],
+   "automation_id": "view_1003",
+   "rect": {
+    "left": 78,
+    "top": 46,
+    "right": 112,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "File",
+   "containers": [
+    "Green Valley School - Google Chrome"
+   ],
+   "automation_id": "view_1011",
+   "rect": {
+    "left": 126,
+    "top": 51,
+    "right": 177,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Address and search bar",
+   "containers": [
+    "Green Valley School - Google Chrome"
+   ],
+   "value": "C:/isensei-demo/guide-sites.html?lang=en",
+   "automation_id": "view_1012",
+   "rect": {
+    "left": 185,
+    "top": 51,
+    "right": 1791,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Bookmark this tab",
+   "containers": [
+    "Green Valley School - Google Chrome"
+   ],
+   "rect": {
+    "left": 1799,
+    "top": 51,
+    "right": 1823,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "You",
+   "containers": [
+    "Green Valley School - Google Chrome"
+   ],
+   "automation_id": "view_1018",
+   "rect": {
+    "left": 1844,
+    "top": 46,
+    "right": 1878,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Chrome",
+   "containers": [
+    "Green Valley School - Google Chrome"
+   ],
+   "automation_id": "view_1007",
+   "rect": {
+    "left": 1880,
+    "top": 46,
+    "right": 1920,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Classes",
+   "containers": [
+    "Green Valley School - Google Chrome"
+   ],
+   "rect": {
+    "left": 271,
+    "top": 110,
+    "right": 326,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "For parents",
+   "containers": [
+    "Green Valley School - Google Chrome"
+   ],
+   "rect": {
+    "left": 353,
+    "top": 110,
+    "right": 439,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Services",
+   "containers": [
+    "Green Valley School - Google Chrome"
+   ],
+   "ocr_text": "كعكنمعS",
+   "rect": {
+    "left": 466,
+    "top": 110,
+    "right": 527,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Calendar",
+   "containers": [
+    "Green Valley School - Google Chrome"
+   ],
+   "ocr_text": "عقكمعلق",
+   "rect": {
+    "left": 554,
+    "top": 110,
+    "right": 622,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Notices",
+   "containers": [
+    "Green Valley School - Google Chrome"
+   ],
+   "rect": {
+    "left": 1826,
+    "top": 101,
+    "right": 1880,
+    "bottom": 145
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Read more",
+   "containers": [
+    "Sports day",
+    "Green Valley School - Google Chrome"
+   ],
+   "rect": {
+    "left": 429,
+    "top": 396,
+    "right": 549,
+    "bottom": 443
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Read more",
+   "containers": [
+    "New library",
+    "Green Valley School - Google Chrome"
+   ],
+   "rect": {
+    "left": 802,
+    "top": 396,
+    "right": 922,
+    "bottom": 443
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Read more",
+   "containers": [
+    "School play",
+    "Green Valley School - Google Chrome"
+   ],
+   "rect": {
+    "left": 1175,
+    "top": 396,
+    "right": 1295,
+    "bottom": 443
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "Document",
+   "name": "Green Valley School",
+   "nearby_text": [
+    "Welcome back",
+    "Sports day",
+    "New library",
+    "School play",
+    "Thursday 16 May",
+    "Open to all classes",
+    "Tickets are free"
+   ],
+   "containers": [
+    "Green Valley School - Google Chrome"
+   ],
+   "ocr_text": "@r_parents ععككق | Welcome back | Sports day | New library | School play | Thursday 16 May | Open to all classes | Tickets are free",
+   "automation_id": "RootWebArea",
+   "rect": {
+    "left": 0,
+    "top": 87,
+    "right": 1920,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "e Green Valley School",
+   "rect": {
+    "left": 49,
+    "top": 13,
+    "right": 177,
+    "bottom": 29
+   },
+   "words": [
+    {
+     "text": "e",
+     "rect": {
+      "left": 49,
+      "top": 13,
+      "right": 63,
+      "bottom": 27
+     }
+    },
+    {
+     "text": "Green",
+     "rect": {
+      "left": 72,
+      "top": 16,
+      "right": 104,
+      "bottom": 26
+     }
+    },
+    {
+     "text": "Valley",
+     "rect": {
+      "left": 107,
+      "top": 16,
+      "right": 138,
+      "bottom": 29
+     }
+    },
+    {
+     "text": "School",
+     "rect": {
+      "left": 141,
+      "top": 16,
+      "right": 177,
+      "bottom": 26
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "C @ File",
+   "rect": {
+    "left": 88,
+    "top": 56,
+    "right": 169,
+    "bottom": 71
+   },
+   "words": [
+    {
+     "text": "C",
+     "rect": {
+      "left": 88,
+      "top": 56,
+      "right": 102,
+      "bottom": 70
+     }
+    },
+    {
+     "text": "@",
+     "rect": {
+      "left": 131,
+      "top": 56,
+      "right": 145,
+      "bottom": 71
+     }
+    },
+    {
+     "text": "File",
+     "rect": {
+      "left": 151,
+      "top": 58,
+      "right": 169,
+      "bottom": 68
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Green Valley School",
+   "rect": {
+    "left": 41,
+    "top": 115,
+    "right": 243,
+    "bottom": 138
+   },
+   "words": [
+    {
+     "text": "Green",
+     "rect": {
+      "left": 41,
+      "top": 116,
+      "right": 101,
+      "bottom": 133
+     }
+    },
+    {
+     "text": "Valley",
+     "rect": {
+      "left": 108,
+      "top": 115,
+      "right": 169,
+      "bottom": 138
+     }
+    },
+    {
+     "text": "School",
+     "rect": {
+      "left": 176,
+      "top": 115,
+      "right": 243,
+      "bottom": 133
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "@r_parents ععككق",
+   "rect": {
+    "left": 272,
+    "top": 116,
+    "right": 439,
+    "bottom": 133
+   },
+   "words": [
+    {
+     "text": "@r_parents",
+     "rect": {
+      "left": 354,
+      "top": 117,
+      "right": 439,
+      "bottom": 133
+     }
+    },
+    {
+     "text": "ععككق",
+     "rect": {
+      "left": 272,
+      "top": 116,
+      "right": 326,
+      "bottom": 132
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "كعكنمعS",
+   "rect": {
+    "left": 466,
+    "top": 116,
+    "right": 527,
+    "bottom": 132
+   },
+   "words": [
+    {
+     "text": "كعكنمعS",
+     "rect": {
+      "left": 466,
+      "top": 116,
+      "right": 527,
+      "bottom": 132
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "عقكمعلق",
+   "rect": {
+    "left": 555,
+    "top": 116,
+    "right": 622,
+    "bottom": 132
+   },
+   "words": [
+    {
+     "text": "عقكمعلق",
+     "rect": {
+      "left": 555,
+      "top": 116,
+      "right": 622,
+      "bottom": 132
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Welcome back",
+   "rect": {
+    "left": 410,
+    "top": 205,
+    "right": 642,
+    "bottom": 232
+   },
+   "words": [
+    {
+     "text": "Welcome",
+     "rect": {
+      "left": 410,
+      "top": 205,
+      "right": 557,
+      "bottom": 232
+     }
+    },
+    {
+     "text": "back",
+     "rect": {
+      "left": 569,
+      "top": 205,
+      "right": 642,
+      "bottom": 232
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Sports day",
+   "rect": {
+    "left": 430,
+    "top": 312,
+    "right": 530,
+    "bottom": 333
+   },
+   "words": [
+    {
+     "text": "Sports",
+     "rect": {
+      "left": 430,
+      "top": 313,
+      "right": 490,
+      "bottom": 333
+     }
+    },
+    {
+     "text": "day",
+     "rect": {
+      "left": 496,
+      "top": 312,
+      "right": 530,
+      "bottom": 333
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "New library",
+   "rect": {
+    "left": 804,
+    "top": 312,
+    "right": 912,
+    "bottom": 333
+   },
+   "words": [
+    {
+     "text": "New",
+     "rect": {
+      "left": 804,
+      "top": 313,
+      "right": 845,
+      "bottom": 328
+     }
+    },
+    {
+     "text": "library",
+     "rect": {
+      "left": 852,
+      "top": 312,
+      "right": 912,
+      "bottom": 333
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "School play",
+   "rect": {
+    "left": 1177,
+    "top": 312,
+    "right": 1284,
+    "bottom": 333
+   },
+   "words": [
+    {
+     "text": "School",
+     "rect": {
+      "left": 1177,
+      "top": 312,
+      "right": 1238,
+      "bottom": 328
+     }
+    },
+    {
+     "text": "play",
+     "rect": {
+      "left": 1245,
+      "top": 312,
+      "right": 1284,
+      "bottom": 333
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Thursday 16 May",
+   "rect": {
+    "left": 429,
+    "top": 360,
+    "right": 558,
+    "bottom": 378
+   },
+   "words": [
+    {
+     "text": "Thursday",
+     "rect": {
+      "left": 429,
+      "top": 360,
+      "right": 498,
+      "bottom": 378
+     }
+    },
+    {
+     "text": "16",
+     "rect": {
+      "left": 504,
+      "top": 361,
+      "right": 520,
+      "bottom": 374
+     }
+    },
+    {
+     "text": "May",
+     "rect": {
+      "left": 526,
+      "top": 361,
+      "right": 558,
+      "bottom": 378
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Open to all classes",
+   "rect": {
+    "left": 803,
+    "top": 360,
+    "right": 942,
+    "bottom": 378
+   },
+   "words": [
+    {
+     "text": "Open",
+     "rect": {
+      "left": 803,
+      "top": 361,
+      "right": 843,
+      "bottom": 378
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 849,
+      "top": 361,
+      "right": 864,
+      "bottom": 374
+     }
+    },
+    {
+     "text": "all",
+     "rect": {
+      "left": 870,
+      "top": 360,
+      "right": 885,
+      "bottom": 374
+     }
+    },
+    {
+     "text": "classes",
+     "rect": {
+      "left": 891,
+      "top": 360,
+      "right": 942,
+      "bottom": 374
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Tickets are free",
+   "rect": {
+    "left": 1176,
+    "top": 360,
+    "right": 1289,
+    "bottom": 374
+   },
+   "words": [
+    {
+     "text": "Tickets",
+     "rect": {
+      "left": 1176,
+      "top": 360,
+      "right": 1227,
+      "bottom": 374
+     }
+    },
+    {
+     "text": "are",
+     "rect": {
+      "left": 1232,
+      "top": 364,
+      "right": 1255,
+      "bottom": 374
+     }
+    },
+    {
+     "text": "free",
+     "rect": {
+      "left": 1260,
+      "top": 360,
+      "right": 1289,
+      "bottom": 374
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Read more",
+   "rect": {
+    "left": 449,
+    "top": 413,
+    "right": 530,
+    "bottom": 427
+   },
+   "words": [
+    {
+     "text": "Read",
+     "rect": {
+      "left": 449,
+      "top": 413,
+      "right": 485,
+      "bottom": 427
+     }
+    },
+    {
+     "text": "more",
+     "rect": {
+      "left": 491,
+      "top": 417,
+      "right": 530,
+      "bottom": 427
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Read more",
+   "rect": {
+    "left": 823,
+    "top": 413,
+    "right": 903,
+    "bottom": 427
+   },
+   "words": [
+    {
+     "text": "Read",
+     "rect": {
+      "left": 823,
+      "top": 413,
+      "right": 858,
+      "bottom": 427
+     }
+    },
+    {
+     "text": "more",
+     "rect": {
+      "left": 864,
+      "top": 417,
+      "right": 903,
+      "bottom": 427
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Read more",
+   "rect": {
+    "left": 1196,
+    "top": 413,
+    "right": 1276,
+    "bottom": 427
+   },
+   "words": [
+    {
+     "text": "Read",
+     "rect": {
+      "left": 1196,
+      "top": 413,
+      "right": 1231,
+      "bottom": 427
+     }
+    },
+    {
+     "text": "more",
+     "rect": {
+      "left": 1238,
+      "top": 417,
+      "right": 1276,
+      "bottom": 427
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}
