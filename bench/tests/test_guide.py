@@ -197,7 +197,7 @@ def test_bad_tasks_are_found(synth: TestSet, tasks: list[gb.Task], tmp_path: Pat
 def test_the_real_tasks_are_complete(real: TestSet) -> None:
     tasks = gb.load_tasks()
     assert gb.check(real, tasks) == []
-    assert Counter(t.app == "chrome" for t in tasks) == {True: 32, False: 10}
+    assert Counter(t.app == "chrome" for t in tasks) == {True: 32, False: 20}
     # Decided after answers had been seen, so it must stay out of the main score.
     assert {t.id for t in tasks if t.end_reviewed} == {"mdn_properties"}
     # Every made-up screen a task needs exists on the sample page.

@@ -1054,3 +1054,9 @@ where = "Format menu"
 types = ["MenuItem"]
 en = ["Number Format"]
 ar = ["تنسيق الأرقام"]
+
+[targets.fcb_padding]
+where = "Format Cells, Borders tab: the four padding boxes"
+types = ["Spinner", "Edit"]
+en = ["Left*", "Right*", "Top*", "Bottom*"]
+ar = ["اليسار*", "اليمين*", "الأعلى*", "الأسفل*"]

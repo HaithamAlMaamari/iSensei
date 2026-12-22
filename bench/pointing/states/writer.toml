@@ -61,3 +61,39 @@ setup = ["From font_effects: tick Shadow."]
 [states.shadowed]
 title = "Main window, the word with a shadow"
 setup = ["From font_shadow: press OK."]
+
+[states.page_panel]
+title = "New document, the sidebar's Page panel open"
+setup = ["New empty document. Press Page on the sidebar's tab bar."]
+
+[states.page_dialog]
+title = "Page Style dialog, Page tab, new document"
+setup = ["From page_panel: press More Options beside Format, click the Page tab."]
+
+[states.page_bottom_1]
+title = "Page Style dialog, bottom margin typed as 1 cm"
+setup = ["From page_dialog: type 1 in Bottom, leave the cursor there."]
+
+[states.bottom_set]
+title = "Main window, the bottom margin at 1 cm"
+setup = ["From page_bottom_1: press OK."]
+
+[states.page_top_3]
+title = "Page Style dialog, top margin typed as 3 cm"
+setup = ["From page_dialog: type 3 in Top, leave the cursor there."]
+
+[states.top_set]
+title = "Main window, the top margin at 3 cm"
+setup = ["From page_top_3: press OK."]
+
+[states.table_grid]
+title = "The size grid under the Table button open"
+setup = ["New empty document, sidebar collapsed. Press the Table button's arrow, move the mouse away."]
+
+[states.table_4x3]
+title = "Main window with a new table of 4 columns and 3 rows"
+setup = ["From table_grid: press the square in column 4, row 3."]
+
+[states.table_5x2]
+title = "Main window with a new table of 5 columns and 2 rows"
+setup = ["From table_grid: press the square in column 5, row 2."]

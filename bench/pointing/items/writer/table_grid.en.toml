@@ -1,0 +1,29 @@
+# writer / table_grid, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+# The pointer must also land on the square for the size asked for: isensei-bench can't
+# check that, the answer names the column and row.
+app = "writer"
+state = "table_grid"
+lang = "en"
+ui = ["en"]
+
+# Column 4, row 3.
+[[items]]
+id = "writer.table_grid.en.001"
+q = "Make a table with 4 columns and 3 rows"
+targets = ["w_size_grid", "w_grid_more"]
+kind = "task"
+
+# Column 5, any row.
+[[items]]
+id = "writer.table_grid.en.002"
+q = "I need 5 columns for the weekdays"
+targets = ["w_size_grid", "w_grid_more"]
+kind = "task"
+
+# Any square with 2 to 4 columns and rows.
+[[items]]
+id = "writer.table_grid.en.003"
+q = "Add a small table"
+targets = ["w_size_grid", "w_grid_more"]
+kind = "task"

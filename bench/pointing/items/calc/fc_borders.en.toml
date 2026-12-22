@@ -62,7 +62,7 @@ kind = "task"
 [[items]]
 id = "calc.fc_borders.en.010"
 q = "Set the same padding on all sides"
-targets = ["fcb_padding_sync"]
+targets = ["fcb_padding_sync", "fcb_padding"]
 kind = "task"
 
 [[items]]

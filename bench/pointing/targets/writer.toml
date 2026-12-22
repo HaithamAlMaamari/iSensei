@@ -610,3 +610,29 @@ where = "Format menu"
 types = ["MenuItem"]
 en = ["Text"]
 ar = ["النص"]
+
+[targets.w_sb_properties]
+where = "Sidebar tab bar"
+types = ["Button", "TabItem", "RadioButton", "CheckBox"]
+en = ["Properties"]
+ar = ["الخصائص"]
+
+[targets.w_format_more]
+where = "Sidebar, Page deck, Format panel: opens the Page Style dialog"
+types = ["Button"]
+en = ["More Options"]
+ar = ["خيارات أكثر"]
+section_en = ["Format"]
+section_ar = ["التنسيق"]
+
+[targets.w_size_grid]
+where = "Under the Table button: the squares that pick a table's size"
+types = ["Custom"]
+en = ["Table"]
+ar = ["جدول"]
+
+[targets.w_grid_more]
+where = "Under the Table button: opens the Insert Table dialog"
+types = ["Button"]
+en = ["More Options"]
+ar = ["خيارات أكثر"]

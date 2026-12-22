@@ -1,0 +1,29 @@
+# writer / table_grid, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+# The pointer must also land on the square for the size asked for: isensei-bench can't
+# check that, the answer names the column and row.
+app = "writer"
+state = "table_grid"
+lang = "ar"
+ui = ["ar", "en"]
+
+# Column 4 from the right, row 3.
+[[items]]
+id = "writer.table_grid.ar.001"
+q = "حط جدول من 4 أعمدة و3 صفوف"
+targets = ["w_size_grid", "w_grid_more"]
+kind = "task"
+
+# Row 6, any column.
+[[items]]
+id = "writer.table_grid.ar.002"
+q = "أبي جدول فيه 6 صفوف"
+targets = ["w_size_grid", "w_grid_more"]
+kind = "task"
+
+# Any square with 2 to 4 columns and rows.
+[[items]]
+id = "writer.table_grid.ar.003"
+q = "أضف جدول صغير"
+targets = ["w_size_grid", "w_grid_more"]
+kind = "task"
