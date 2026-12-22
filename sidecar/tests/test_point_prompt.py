@@ -52,9 +52,6 @@ def test_other_dots_and_commas_do_not_end_a_sentence(start: str, end: str) -> No
 
 
 def test_a_warning_near_the_end_is_not_dropped_silently() -> None:
-    text = (
-        "Check the name first. " * 10
-        + "Warning: this deletes the sheet for good "
-        + "and more " * 60
-    )
+    warning = "Warning: this deletes the sheet for good"
+    text = "Check the name first. " * 10 + warning + " and more" * 60
     assert warning in cut(text)
