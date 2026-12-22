@@ -102,6 +102,8 @@ export const en = {
     moved: "The window changed while I was looking, so I won't point.",
     gone: "The next control is out of view. Scroll or go back to it.",
     done: "All done.",
+    arrived: "You're there. Start with this field: {{field}}",
+    arrivedHere: "You're there. Fill in the form from here.",
     stopped: "I've stopped guiding you.",
     stoppedOtherApp:
       "You switched to another app, so I've stopped guiding you.",

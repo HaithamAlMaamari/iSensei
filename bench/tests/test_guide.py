@@ -132,6 +132,28 @@ def test_the_checker_alone_can_be_asked_again(synth: TestSet, tasks: list[gb.Tas
     assert live.calls("picker") == 0 and live.calls("checker") == 2
 
 
+def test_only_the_question_at_a_new_field_is_asked_again(
+    synth: TestSet, tasks: list[gb.Task]
+) -> None:
+    screen = synth.screens[("calc", "main", "en")]
+    field = next(c for c in screen.candidates if c["control_type"] in ("Edit", "ComboBox"))
+    point = {"box": field["id"], "answer": "Next.", "confidence": "high", "done": False}
+    # The product asks about the field from the second question on.
+    first = run(synth, tasks, [json.dumps(point)] * 5)
+    assert [gb.at_new_field(synth, o.case, o.decision) for o in first.outcomes] == [
+        False,
+        True,
+        True,
+    ]
+    saved = {o.case.id: {**o.decision, "rounds": o.decision["rounds"][:1]} for o in first.outcomes}
+    there = json.dumps({"goal": "place", "here": True, "confidence": "high"})
+    live = ReplayBrain({"picker": [there], "checker": [there]})
+    last = [c for c in gb.cases_of(synth, tasks, ("en",)) if c.last]
+    again = gb.run_live(gb.SavedRounds(live, saved), synth, last)
+    assert [o.verdict for o in again.outcomes] == ["right"]
+    assert live.calls("picker") == live.calls("checker") == 1
+
+
 def test_the_run_stops_at_the_wrong_limit_and_the_cap(synth: TestSet, tasks: list[gb.Task]) -> None:
     got = run(synth, tasks, [reply(synth, "italic")] * 3, max_wrong=1)
     assert len(got.outcomes) == 1 and got.stopped == "1 wrong answers in en"
@@ -162,11 +184,11 @@ def test_bad_tasks_are_found(synth: TestSet, tasks: list[gb.Task], tmp_path: Pat
 def test_the_real_tasks_are_complete(real: TestSet) -> None:
     tasks = gb.load_tasks()
     assert gb.check(real, tasks) == []
-    assert Counter(t.app == "chrome" for t in tasks) == {True: 24, False: 10}
+    assert Counter(t.app == "chrome" for t in tasks) == {True: 32, False: 10}
     # Decided after answers had been seen, so it must stay out of the main score.
     assert {t.id for t in tasks if t.end_reviewed} == {"wiki_password", "mdn_properties"}
     # Every made-up screen a task needs exists on the sample page.
     page = (DATA_DIR / "sample" / "guide-sites.html").read_text(encoding="utf-8")
     for t in tasks:
-        if t.id.split("_")[0] in ("clinic", "library", "store", "board"):
+        if t.id.split("_")[0] in ("clinic", "library", "store", "board", "school", "parcel"):
             assert [s for s in t.states if f"{s}: () =>" not in page] == []

@@ -139,6 +139,10 @@ pub struct Outcome {
     pub timings: AskTimings,
     /// In a guide: both models say the task is finished.
     pub done: bool,
+    /// In a guide: both models say the person wants something done, not just to get to a
+    /// place.
+    #[serde(skip)]
+    pub is_task: bool,
     /// In a guide: the explanation is a step to do, with nothing to point at. Otherwise
     /// it only says why no step was found.
     pub step_in_words: bool,
@@ -204,6 +208,7 @@ impl Outcome {
             doc: None,
             timings: AskTimings::default(),
             done: false,
+            is_task: false,
             step_in_words: false,
             guiding: false,
             pointed: None,
@@ -540,6 +545,8 @@ struct Decision {
     #[serde(default)]
     done: bool,
     #[serde(default)]
+    is_task: bool,
+    #[serde(default)]
     step_in_words: bool,
     #[serde(default)]
     latency_ms: u64,
@@ -604,6 +611,7 @@ impl Decision {
         o.lesson = self.lesson.clone();
         o.doc = self.doc.clone();
         o.done = self.done;
+        o.is_task = self.is_task;
         o.step_in_words = self.step_in_words && !o.explanation.is_empty();
         o.target = self.target.as_ref().map(|t| TargetView {
             name: t.name.clone(),

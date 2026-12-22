@@ -337,7 +337,144 @@
       ${choice("radio", L("Dark", "داكن"), "board_dark", dark)}
       ${choice("radio", L("Same as my computer", "مثل إعداد الكمبيوتر"))}`;
 
+    // ---------------------------------------------------------------- school
+    const filled = (name, value, go) =>
+      field(name, go).replace("<input", `<input value="${value}"`);
+    const school = (inner) => `<header>
+        <b>${L("Green Valley School", "مدرسة الوادي الأخضر")}</b>
+        ${link(L("Classes", "الصفوف"))} ${link(L("For parents", "لأولياء الأمور"), "school_parents")}
+        ${link(L("Services", "الخدمات"), "school_services")} ${link(L("Calendar", "التقويم"))}
+        <span></span>${icon(L("Notices", "التنبيهات"), "&#128276;")}</header>
+      <main>${inner}</main>`;
+    const lunch = (balance, amount, extra = "") =>
+      school(`<h1>${L("Lunch card", "بطاقة الغداء")}</h1>${extra}
+        <p>${L(`Balance: ${balance} AED`, `الرصيد: ${balance} درهم`)}</p>
+        ${amount ? filled(L("Amount in dirhams", "المبلغ بالدرهم"), amount) : field(L("Amount in dirhams", "المبلغ بالدرهم"), "school_amount")}
+        ${btn(L("See past meals", "عرض الوجبات السابقة"))} ${btn(L("Top up", "شحن البطاقة"), amount ? "school_topped" : "", "main")}`);
+    const message = (text) =>
+      school(`<h1>${L("Message to Ms Reed, maths", "رسالة إلى أ. ريم، الرياضيات")}</h1>
+        ${text ? filled(L("Your message", "رسالتك"), text) : field(L("Your message", "رسالتك"), "school_written")}
+        ${btn(cancel)} ${btn(L("Send message", "إرسال الرسالة"), text ? "school_sent" : "", "main")}`);
+
+    // --------------------------------------------------------------- parcels
+    const parcels = (inner) => `<header>
+        <b>${L("Quick Parcel", "الطرد السريع")}</b>
+        ${link(L("Track", "التتبع"), "parcel_track")} ${link(L("My parcels", "طرودي"), "parcel_list")}
+        ${link(L("Prices", "الأسعار"))} ${link(L("Help", "المساعدة"), "parcel_help")}
+        <span></span>${icon(L("My account", "حسابي"), "&#9787;", "parcel_account")}</header>
+      <main>${inner}</main>`;
+    const track = (number, extra = "") =>
+      parcels(`<h1>${L("Track a parcel", "تتبع طرد")}</h1>
+        ${number ? filled(L("Parcel number", "رقم الطرد"), number) : field(L("Parcel number", "رقم الطرد"), "parcel_number")}
+        ${btn(L("Scan a code", "مسح الرمز"))} ${btn(L("Show parcel", "عرض الطرد"), number && !extra ? "parcel_found" : "", "main")}${extra}`);
+    const help = (words) =>
+      parcels(`<h1>${L("Help", "المساعدة")}</h1>
+        <p>${L("Type a few words to see the help pages and forms.", "اكتب بضع كلمات لتظهر صفحات المساعدة والنماذج.")}</p>
+        ${words ? filled(L("What do you need help with?", "بماذا نساعدك؟"), words) : field(L("What do you need help with?", "بماذا نساعدك؟"), "parcel_answers")}
+        ${
+          words
+            ? row(
+                L("Report a damaged parcel", "الإبلاغ عن طرد تالف"),
+                btn(L("Open form", "فتح النموذج"), "parcel_damage"),
+              ) +
+              row(
+                L("How to pack a parcel", "كيف تغلّف الطرد"),
+                btn(L("Read", "قراءة")),
+              )
+            : btn(L("Call us", "اتصل بنا"))
+        }`);
+    const parcelList = (day, extra = "") =>
+      parcels(`<h1>${L("My parcels", "طرودي")}</h1>${extra}
+        ${row(L("Shoes", "حذاء"), L(`Arrives ${day} May`, `يصل ${day} مايو`), btn(L("Change delivery", "تغيير التوصيل"), "parcel_day"))}
+        ${row(L("Books", "كتب"), L("Delivered 2 May", "وصل في 2 مايو"), btn(L("Get receipt", "عرض الإيصال")))}`);
+    const delivery = (day, go, saveGo) =>
+      parcels(`<h1>${L("Shoes: change delivery", "حذاء: تغيير التوصيل")}</h1>
+        ${filled(L("Delivery day", "يوم التوصيل"), L(`${day} May`, `${day} مايو`), go)}
+        ${filled(L("Leave it with", "تسليم الطرد إلى"), L("Me", "أنا"))}
+        ${btn(cancel)} ${btn(save, saveGo, "main")}`);
+
     const views = {
+      school_home: () =>
+        school(`<h1>${L("Welcome back", "أهلاً بعودتكم")}</h1><div class="cards">
+          ${card(L("Sports day", "يوم الرياضة"), L("Thursday 16 May", "الخميس 16 مايو"), btn(L("Read more", "اقرأ المزيد")))}
+          ${card(L("New library", "المكتبة الجديدة"), L("Open to all classes", "مفتوحة لكل الصفوف"), btn(L("Read more", "اقرأ المزيد")))}
+          ${card(L("School play", "مسرحية المدرسة"), L("Tickets are free", "التذاكر مجانية"), btn(L("Read more", "اقرأ المزيد")))}</div>`),
+      school_parents: () =>
+        school(`<h1>${L("For parents", "لأولياء الأمور")}</h1>
+          ${row(L("Absences", "الغياب"), btn(L("Report an absence", "الإبلاغ عن غياب"), "school_absence"))}
+          ${row(L("Teachers", "المعلمون"), btn(L("Message Ms Reed, maths", "مراسلة أ. ريم، الرياضيات"), "school_message"), btn(L("Message Mr Hill, science", "مراسلة أ. هاني، العلوم")))}
+          ${row(L("Reports", "الشهادات"), btn(L("See reports", "عرض الشهادات")))}`),
+      school_absence: () =>
+        school(`<h1>${L("Report an absence", "الإبلاغ عن غياب")}</h1>
+          ${field(L("Student name", "اسم الطالب"))}${field(L("Day", "اليوم"))}${field(L("Reason", "السبب"))}
+          ${btn(cancel)} ${btn(L("Send report", "إرسال البلاغ"), "", "main")}`),
+      school_services: () =>
+        school(`<h1>${L("Services", "الخدمات")}</h1><div class="cards">
+          ${card(L("School bus", "حافلة المدرسة"), L("Stops and times", "المواقف والمواعيد"), btn(L("Change bus stop", "تغيير موقف الحافلة"), "school_bus"))}
+          ${card(L("Lunch", "الغداء"), L("Meals and card", "الوجبات والبطاقة"), btn(L("Open lunch card", "فتح بطاقة الغداء"), "school_lunch"))}
+          ${card(L("Uniform", "الزي المدرسي"), L("Sizes and prices", "المقاسات والأسعار"), btn(L("See sizes", "عرض المقاسات")))}</div>`),
+      school_bus: () =>
+        school(`<h1>${L("Change bus stop", "تغيير موقف الحافلة")}</h1>
+          ${filled(L("Bus stop", "موقف الحافلة"), L("Palm Street", "شارع النخيل"))}${filled(L("From day", "ابتداءً من يوم"), L("Monday", "الاثنين"))}
+          ${btn(cancel)} ${btn(save, "", "main")}`),
+      school_lunch: () => lunch(12, ""),
+      school_amount: () => lunch(12, "50"),
+      school_topped: () =>
+        lunch(
+          62,
+          "",
+          good(
+            L("50 AED added to the card.", "تمت إضافة 50 درهم إلى البطاقة."),
+          ),
+        ),
+      school_message: () => message(""),
+      school_written: () =>
+        message(L("Hello, can we meet on Sunday?", "مرحباً، هل نلتقي الأحد؟")),
+      school_sent: () =>
+        school(`${good(L("Your message was sent to Ms Reed.", "تم إرسال رسالتك إلى أ. ريم."))}
+          ${btn(L("Back to the school page", "الرجوع إلى صفحة المدرسة"))}`),
+
+      parcel_home: () =>
+        parcels(`<h1>${L("Send and receive with ease", "أرسل واستلم بسهولة")}</h1><div class="cards">
+          ${card(L("Next to you", "بالقرب منك"), L("12 shops", "12 متجراً"), btn(L("Find a shop", "ابحث عن متجر")))}
+          ${card(L("Boxes", "صناديق"), L("From 5 AED", "من 5 دراهم"), btn(L("See sizes", "عرض المقاسات")))}
+          ${card(L("Business", "للشركات"), L("Many parcels a week", "طرود كثيرة كل أسبوع"), btn(L("Read more", "اقرأ المزيد")))}</div>`),
+      parcel_track: () => track(""),
+      parcel_number: () => track("48213"),
+      parcel_found: () =>
+        track(
+          "48213",
+          good(
+            L(
+              "Parcel 48213 is at the Deira shop.",
+              "الطرد 48213 موجود في متجر ديرة.",
+            ),
+          ),
+        ),
+      parcel_help: () => help(""),
+      parcel_answers: () => help(L("damaged parcel", "طرد تالف")),
+      parcel_damage: () =>
+        parcels(`<h1>${L("Report a damaged parcel", "الإبلاغ عن طرد تالف")}</h1>
+          ${field(L("Parcel number", "رقم الطرد"))}${field(L("What is broken?", "ما الذي تلف؟"))}
+          ${btn(cancel)} ${btn(L("Send report", "إرسال البلاغ"), "", "main")}`),
+      parcel_list: () => parcelList(18),
+      parcel_day: () => delivery(18, "parcel_newday", ""),
+      parcel_newday: () => delivery(20, "", "parcel_moved"),
+      parcel_moved: () =>
+        parcelList(
+          20,
+          good(L("The delivery day was changed.", "تم تغيير يوم التوصيل.")),
+        ),
+      parcel_account: () =>
+        parcels(`<h1>${L("My account", "حسابي")}</h1>
+          ${row(L("Addresses", "العناوين"), btn(L("Add an address", "إضافة عنوان"), "parcel_address"))}
+          ${row(L("Password", "كلمة المرور"), btn(L("Change password", "تغيير كلمة المرور")))}
+          ${row(L("Payment cards", "بطاقات الدفع"), btn(L("See cards", "عرض البطاقات")))}`),
+      parcel_address: () =>
+        parcels(`<h1>${L("Add an address", "إضافة عنوان")}</h1>
+          ${field(L("Street and building", "الشارع والمبنى"))}${field(L("City", "المدينة"))}
+          ${btn(cancel)} ${btn(L("Save address", "حفظ العنوان"), "", "main")}`),
+
       clinic_home: () => clinic(clinicHome),
       clinic_type: () =>
         clinic(`<h1>${L("Which doctor do you need?", "أي طبيب تحتاج؟")}</h1><div class="cards">
@@ -592,6 +729,8 @@
           library: L("City Library", "مكتبة المدينة"),
           store: L("Blue Door Home", "بيت الباب الأزرق"),
           board: L("Demo Projects", "مشاريع تجريبية"),
+          school: L("Green Valley School", "مدرسة الوادي الأخضر"),
+          parcel: L("Quick Parcel", "الطرد السريع"),
         }[id.split("_")[0]] ?? "?";
       document.body.innerHTML =
         views[id]?.() ?? Object.keys(views).join("<br />");

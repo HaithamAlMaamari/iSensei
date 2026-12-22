@@ -17,7 +17,7 @@ import {
   currentLanguage,
 } from "../../i18n";
 import { lookingLines, noteLines } from "./note";
-import { cardFades, cardLines, type GuideCardEvent } from "./guide";
+import { cardFades, cardLines, cardStays, type GuideCardEvent } from "./guide";
 import { bubbleLayout, withHeight } from "../../i18n/bubble";
 import { loadFonts } from "../../i18n/fonts";
 import { directionOf } from "../../lib/app";
@@ -35,9 +35,6 @@ loadFonts();
 
 /** How long an answer stays beside the pointer before both fade away. */
 const ANSWER_MS = 60_000;
-
-/** How long "done" or "stopped" stays. */
-const CARD_MS = 15_000;
 
 const POINTER_W = 24;
 const POINTER_H = 30;
@@ -123,7 +120,7 @@ function OverlayWindow() {
 
   useEffect(() => {
     if (!card || !cardFades(card.card.state)) return;
-    const timer = setTimeout(() => setCard(null), CARD_MS);
+    const timer = setTimeout(() => setCard(null), cardStays(card.card));
     return () => clearTimeout(timer);
   }, [card]);
 

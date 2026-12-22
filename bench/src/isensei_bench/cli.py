@@ -452,6 +452,15 @@ def cmd_guide(args: argparse.Namespace) -> int:
         earlier += [o for o in got if o.case.at == 0]
         saved = {o.case.id: o.decision for o in got if o.case.at > 0 and o.verdict != "error"}
         cases = [c for c in cases if c.id in saved]
+    if args.fields_from:
+        got = []
+        for path in args.fields_from:
+            before, answers = gb.read_results(path, ts, every)
+            heads_before.append(before)
+            got += answers
+        got = [o for o in gb.latest(got) if gb.at_new_field(ts, o.case, o.decision)]
+        saved = {o.case.id: o.decision for o in got}
+        cases = [c for c in cases if c.id in saved]
     waiting = gb.missing(ts, tasks)
     print(f"{len(tasks)} tasks, {len({c.run_id for c in cases})} guides ready to ask")
     if waiting:
@@ -470,7 +479,8 @@ def cmd_guide(args: argparse.Namespace) -> int:
     from isensei_bench.lessons import describe_brain
 
     brain = Brain(load_config(args.config), KeyringStore())
-    asker = gb.SavedPicker(brain, saved) if saved else brain
+    replay = gb.SavedRounds if args.fields_from else gb.SavedPicker
+    asker = replay(brain, saved) if saved else brain
     label = args.label or f"guide-{dt.datetime.now():%Y%m%d-%H%M}"
     out = args.out or RESULTS_DIR / f"{_slug(label)}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -685,6 +695,14 @@ def parser() -> argparse.ArgumentParser:
         type=Path,
         metavar="JSONL",
         help="live: ask the checker again, with the picker's first replies of this saved run",
+    )
+    gui.add_argument(
+        "--fields-from",
+        type=Path,
+        nargs="+",
+        metavar="JSONL",
+        help="live: for steps of these saved runs that pointed at a field not typed in yet, "
+        "play the replies back and ask only whether the guide is finished there",
     )
     gui.add_argument("--app", help="comma-separated app ids")
     gui.add_argument("--id", help="comma-separated task ids")

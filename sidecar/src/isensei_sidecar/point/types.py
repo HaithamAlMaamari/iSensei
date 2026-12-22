@@ -241,6 +241,8 @@ class Guide:
     lesson_step: int = 0  # the lesson's step the person did last, 1-based
     doc_file: str = ""  # the how-to page being followed
     doc_section: str = ""
+    # Both models have said that the person wants something done, not just to get to a place.
+    is_task: bool = False
 
     @classmethod
     def from_json(cls, obj: Any) -> Guide | None:
@@ -266,6 +268,7 @@ class Guide:
             lesson_step=at,
             doc_file=_str(doc, "file"),
             doc_section=_str(doc, "section"),
+            is_task=obj.get("is_task") is True,
         )
 
 
@@ -318,6 +321,7 @@ class Pick:
     also_ok: tuple[int, ...] = ()  # runoff: other proposed boxes it says would also work
     lesson: str | None = None  # lesson round only: the lesson id it picked, if any
     done: bool = False  # guide only: it says the person has finished the task
+    goal: str = ""  # arrival round only: "place" or "task"
     step_in_words: bool = False  # guide only: its answer is a step without a control
     error: str | None = None  # adapter error code, or "bad_reply"
     model: str = ""
@@ -353,6 +357,8 @@ class Pick:
             out["lesson"] = self.lesson
         if self.done:
             out["done"] = True
+        if self.goal:
+            out["goal"] = self.goal
         if self.step_in_words:
             out["step_in_words"] = True
         return out
@@ -360,7 +366,9 @@ class Pick:
 
 @dataclass(frozen=True)
 class Round:
-    kind: Literal["lesson", "docs_search", "docs", "full", "zoom", "runoff", "ground", "verify"]
+    kind: Literal[
+        "lesson", "docs_search", "docs", "full", "zoom", "runoff", "ground", "verify", "arrival"
+    ]
     picks: tuple[Pick, ...]
     candidate_ids: tuple[int, ...] = ()
     point: tuple[int, int] | None = None  # grounder only, screen pixels
@@ -441,12 +449,14 @@ class Decision:
     # The explanation is a step the person can do (a shortcut key, a lesson's step whose
     # control isn't on screen), not a reason why there is nothing to point at.
     step_in_words: bool = False
+    is_task: bool = False  # guide only: send it back as `guide.is_task` with the next steps
 
     def to_json(self) -> dict[str, Any]:
         picks = [p for r in self.rounds for p in r.picks]
         return {
             **({"done": True} if self.done else {}),
             **({"step_in_words": True} if self.step_in_words else {}),
+            **({"is_task": True} if self.is_task else {}),
             "action": self.action,
             "language": self.language,
             "reason": self.reason,
