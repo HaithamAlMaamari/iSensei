@@ -145,6 +145,43 @@ struct Work {
     priority: u8,
 }
 
+/// LibreOffice's sidebar puts the same "More Options" button in every section, and the
+/// section's title is a tick box on the same row, not a group around it. Without that
+/// title nothing tells the buttons apart.
+fn name_sections(work: &mut [Work], scale: f64) {
+    let is_button = |c: &Candidate| is_one_of(&c.control_type, &["Button", "SplitButton"]);
+    let titles: Vec<(Rect, String)> = work
+        .iter()
+        .filter(|w| w.c.control_type == "CheckBox" && !w.c.name.is_empty())
+        .map(|w| (w.c.rect, w.c.name.clone()))
+        .collect();
+    let same = |a: &Candidate, b: &Candidate| {
+        a.control_type == b.control_type
+            && same_text(&a.name, &b.name)
+            && a.containers == b.containers
+    };
+    let shared: Vec<usize> = (0..work.len())
+        .filter(|&i| is_button(&work[i].c) && !work[i].c.name.is_empty())
+        .filter(|&i| (0..work.len()).any(|j| j != i && same(&work[i].c, &work[j].c)))
+        .collect();
+    let reach = (400.0 * scale).round() as i32;
+    for i in shared {
+        let r = work[i].c.rect;
+        let title = titles
+            .iter()
+            .filter(|(t, _)| {
+                let overlap = r.bottom.min(t.bottom) - r.top.max(t.top);
+                overlap * 2 >= r.height().min(t.height())
+            })
+            .map(|(t, name)| ((t.left - r.right).max(r.left - t.right), name))
+            .filter(|(gap, _)| (0..=reach).contains(gap))
+            .min_by_key(|(gap, _)| *gap);
+        if let Some((_, name)) = title {
+            push_unique(&mut work[i].c.nearby_text, name.clone());
+        }
+    }
+}
+
 /// Builds the candidate list for one window.
 pub fn build(window: &WindowInfo, nodes: &[UiNode], ocr: &[OcrLine], opts: &Options) -> Built {
     let win = window.rect;
@@ -462,6 +499,9 @@ pub fn build(window: &WindowInfo, nodes: &[UiNode], ocr: &[OcrLine], opts: &Opti
             }
         }
     }
+
+    // Buttons that share a name take the title of the section they sit in.
+    name_sections(&mut work, scale);
 
     // Masking, script.
     for w in work.iter_mut() {
@@ -1000,6 +1040,49 @@ mod tests {
         assert_eq!(b.collapsed_items, 200);
         assert_eq!(b.candidates[1].ocr_text.as_deref(), Some("1234"));
         assert!(b.candidates[1].nearby_text[0].starts_with("200 items"));
+    }
+
+    #[test]
+    fn section_titles_tell_identical_buttons_apart() {
+        let row =
+            |t: &str, name: &str, x, y, w| node(t, name, Rect::from_xywh(x, y, w, 20), 2, Some(1));
+        let nodes = vec![
+            node(
+                "Window",
+                "Letter",
+                Rect::from_xywh(0, 0, 1000, 800),
+                0,
+                None,
+            ),
+            node(
+                "Group",
+                "Page",
+                Rect::from_xywh(700, 0, 290, 700),
+                1,
+                Some(0),
+            ),
+            row("CheckBox", "Format", 720, 100, 60),
+            row("Button", "More Options", 960, 100, 20),
+            row("CheckBox", "Header", 720, 300, 60),
+            row("Button", "More Options", 960, 300, 20),
+            // Only one of these, so its name says enough.
+            row("CheckBox", "Mirrored", 720, 400, 60),
+            row("Button", "Preview", 960, 400, 20),
+            // The same name twice, with no title beside it.
+            row("Button", "Increase", 720, 500, 20),
+            row("Button", "Increase", 760, 500, 20),
+        ];
+        let b = build(&window(false), &nodes, &[], &Options::default());
+        let near = |name: &str| -> Vec<Vec<String>> {
+            b.candidates
+                .iter()
+                .filter(|c| c.name == name)
+                .map(|c| c.nearby_text.clone())
+                .collect()
+        };
+        assert_eq!(near("More Options"), [["Format"], ["Header"]]);
+        assert_eq!(near("Preview"), [Vec::<String>::new()]);
+        assert_eq!(near("Increase"), [Vec::<String>::new(), Vec::new()]);
     }
 
     #[test]
