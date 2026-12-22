@@ -1,0 +1,32 @@
+# writer / page_panel, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "writer"
+state = "page_panel"
+lang = "en"
+ui = ["en"]
+
+# 001 and 002 name a size that the Margins list does not offer, 003 and 004 one that it does.
+
+[[items]]
+id = "writer.page_panel.en.001"
+q = "Set the left margin to 4 cm"
+targets = ["w_format_more", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.en.002"
+q = "Use 1.5 cm margins on all four sides"
+targets = ["w_format_more", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.en.003"
+q = "Give the page narrow margins"
+targets = ["w_sb_margins"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.en.004"
+q = "I want wide margins"
+targets = ["w_sb_margins"]
+kind = "task"

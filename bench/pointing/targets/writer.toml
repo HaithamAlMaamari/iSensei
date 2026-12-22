@@ -625,6 +625,12 @@ ar = ["خيارات أكثر"]
 section_en = ["Format"]
 section_ar = ["التنسيق"]
 
+[targets.w_sb_margins]
+where = "Sidebar, Page deck, Format panel: ready-made margins only"
+types = ["ComboBox", "List", "Edit"]
+en = ["Margins*"]
+ar = ["الهوامش*"]
+
 [targets.w_size_grid]
 where = "Under the Table button: the squares that pick a table's size"
 types = ["Custom"]

@@ -1,0 +1,32 @@
+# writer / page_panel, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "writer"
+state = "page_panel"
+lang = "ar"
+ui = ["ar", "en"]
+
+# 001 and 002 name a size that the Margins list does not offer, 003 and 004 one that it does.
+
+[[items]]
+id = "writer.page_panel.ar.001"
+q = "خلّ الهامش الأيسر 4 سم"
+targets = ["w_format_more", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.ar.002"
+q = "أبغى الهوامش 1.5 سم من كل الجهات"
+targets = ["w_format_more", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.ar.003"
+q = "خلّ هوامش الصفحة ضيقة"
+targets = ["w_sb_margins"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.ar.004"
+q = "أبغى هوامش عريضة"
+targets = ["w_sb_margins"]
+kind = "task"
