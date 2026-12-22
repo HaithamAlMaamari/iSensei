@@ -114,6 +114,8 @@ pub const CARD_EVENT: &str = "isensei://guide-card";
 struct CardEvent<'a> {
     monitor: &'a MonitorRect,
     card: &'a crate::ask::guide::Shown,
+    /// Keep the last step's words where they are, and say this under them.
+    beside: bool,
 }
 
 /// Show a guide's message (looking, done, not sure) without the pointer, on the monitor
@@ -123,6 +125,20 @@ pub fn show_card(
     near: Option<Point>,
     card: &crate::ask::guide::Shown,
 ) -> tauri::Result<()> {
+    let looking = matches!(card.state, crate::ask::guide::State::Looking);
+    if looking && current_flight(app).is_some() {
+        // The person may still be reading the step, or listening to it. Only the window
+        // that shows the bubble draws this.
+        for monitor in &refresh_monitors(app)? {
+            let event = CardEvent {
+                monitor,
+                card,
+                beside: true,
+            };
+            app.emit_to(windows::overlay_label(monitor.index), CARD_EVENT, event)?;
+        }
+        return Ok(());
+    }
     hide_pointer(app)?;
     let monitors = refresh_monitors(app)?;
     let on = near
@@ -135,7 +151,12 @@ pub fn show_card(
     if let Some(window) = app.get_webview_window(&label) {
         platform::backend().raise_window(&window);
     }
-    app.emit_to(label, CARD_EVENT, CardEvent { monitor, card })
+    let event = CardEvent {
+        monitor,
+        card,
+        beside: false,
+    };
+    app.emit_to(label, CARD_EVENT, event)
 }
 
 /// Called once at startup from [`crate::run`].

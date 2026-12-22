@@ -424,6 +424,7 @@ def cmd_guide(args: argparse.Namespace) -> int:
             head, got = gb.read_results(path, ts, every)
             heads.append(head)
             outcomes += got
+        outcomes = gb.latest(outcomes)
         md = gb.report(outcomes, heads, gb.cases_of(ts, every))
         print(md)
         if args.out:
@@ -432,14 +433,25 @@ def cmd_guide(args: argparse.Namespace) -> int:
     apps, ids = (args.app or "").split(","), (args.id or "").split(",")
     tasks = [t for t in every if (not args.app or t.app in apps) and (not args.id or t.id in ids)]
     cases = gb.cases_of(ts, tasks, (args.lang,) if args.lang else ("en", "ar"))
+    if args.case:
+        cases = [c for c in cases if c.id in args.case.split(",")]
     earlier: list[gb.Outcome] = []
     heads_before = []
     for path in args.after or ():
         before, got = gb.read_results(path, ts, every)
         heads_before.append(before)
         earlier += got
+    earlier = gb.latest(earlier)
     asked = {o.case.id for o in earlier if o.verdict != "error"}
     cases = [c for c in cases if c.id not in asked]
+    saved: dict[str, dict[str, object]] = {}
+    if args.picker_from:
+        before, got = gb.read_results(args.picker_from, ts, every)
+        heads_before.append(before)
+        # A first step is asked like an ordinary question, so its saved answer stands.
+        earlier += [o for o in got if o.case.at == 0]
+        saved = {o.case.id: o.decision for o in got if o.case.at > 0 and o.verdict != "error"}
+        cases = [c for c in cases if c.id in saved]
     waiting = gb.missing(ts, tasks)
     print(f"{len(tasks)} tasks, {len({c.run_id for c in cases})} guides ready to ask")
     if waiting:
@@ -458,6 +470,7 @@ def cmd_guide(args: argparse.Namespace) -> int:
     from isensei_bench.lessons import describe_brain
 
     brain = Brain(load_config(args.config), KeyringStore())
+    asker = gb.SavedPicker(brain, saved) if saved else brain
     label = args.label or f"guide-{dt.datetime.now():%Y%m%d-%H%M}"
     out = args.out or RESULTS_DIR / f"{_slug(label)}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -470,7 +483,7 @@ def cmd_guide(args: argparse.Namespace) -> int:
 
         save(head)
         run = gb.run_live(
-            brain, ts, cases, args.cap, args.max_wrong, sink=lambda o: save(o.to_json())
+            asker, ts, cases, args.cap, args.max_wrong, sink=lambda o: save(o.to_json())
         )
     new = {o.case.id for o in run.outcomes}
     everything = [o for o in earlier if o.case.id not in new] + run.outcomes
@@ -665,6 +678,13 @@ def parser() -> argparse.ArgumentParser:
     )
     gui.add_argument(
         "--after", type=Path, nargs="+", metavar="JSONL", help="live: go on after these saved runs"
+    )
+    gui.add_argument("--case", metavar="IDS", help="only these questions, by comma-separated id")
+    gui.add_argument(
+        "--picker-from",
+        type=Path,
+        metavar="JSONL",
+        help="live: ask the checker again, with the picker's first replies of this saved run",
     )
     gui.add_argument("--app", help="comma-separated app ids")
     gui.add_argument("--id", help="comma-separated task ids")

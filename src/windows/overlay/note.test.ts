@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { en } from "../../i18n/locales/en";
 import { ar } from "../../i18n/locales/ar";
-import { docLine, noteLines } from "./note";
+import { docLine, lookingLines, noteLines } from "./note";
 import type { PointNote } from "./flight";
 
 const base: PointNote = {
@@ -18,6 +18,14 @@ const keyOf = (l: ReturnType<typeof noteLines>[number]) =>
   "key" in l ? l.key : `text:${l.text}`;
 
 describe("answer bubble", () => {
+  it("keeps the step's words while the next one is looked for", () => {
+    const step = { ...base, risk: ["delete"] };
+    expect(lookingLines(step).map(keyOf)).toEqual([
+      "text:Click Bold on the toolbar.",
+      "guide.looking",
+    ]);
+  });
+
   it("leads with the model's words and labels the best guess", () => {
     expect(noteLines(base).map(keyOf)).toEqual([
       "text:Click Bold on the toolbar.",

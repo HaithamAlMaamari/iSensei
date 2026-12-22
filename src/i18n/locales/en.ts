@@ -87,6 +87,8 @@ export const en = {
   },
   guide: {
     option: "Guide me step by step",
+    selectFirst:
+      "If your task is about a cell, some text or a picture, select it before you ask.",
     optionNote:
       "After each step I look again and point at the next one. Every step is another paid question with a new screenshot. While I guide you, I notice where you click. I don't watch your keyboard, but text you've typed shows in the screenshot, except passwords and other secrets I hide.",
     keys: "Next step: {{next}} · Stop: {{stop}}",
