@@ -969,13 +969,16 @@ fn a_press_on_words_inside_the_row_is_the_step() {
 
 #[test]
 fn a_press_on_a_button_inside_the_row_is_not_the_step() {
-    for (inside, kind) in [
-        (vec!["Red"], "Button"),
-        (vec![], "Button"),
-        (vec!["Red"], "CheckBox"),
+    let small = Rect::from_xywh(140, 114, 20, 8);
+    let most_of_it = Rect::from_xywh(108, 112, 50, 12);
+    for (inside, kind, place) in [
+        (vec!["Red"], "Button", small),
+        (vec![], "Button", small),
+        (vec!["Red"], "CheckBox", small),
+        (vec!["Red"], "Button", most_of_it),
     ] {
         let mut rows = list(["Red", "Blue", "Green"]);
-        rows.push(node(kind, "Remove", Rect::from_xywh(140, 114, 20, 8), 2));
+        rows.push(node(kind, "Remove", place, 2));
         let mut fake = Fake::new(vec![(5.0, press((150, 118))), (20.0, Act::Stop)]);
         fake.nodes.replace(rows);
         fake.inside = inside;

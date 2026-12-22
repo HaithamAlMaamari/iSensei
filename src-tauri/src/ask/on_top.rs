@@ -140,7 +140,8 @@ pub(super) fn has_own_press(chosen: &Chosen, at: &UiNode) -> bool {
     let share = at.rect.area() as f64 / chosen.rect.area().max(1) as f64;
     TAKES_PRESS.contains(&at.control_type.as_str())
         && !MADE_OF_PARTS.contains(&chosen.control_type.as_str())
-        && share < 0.5
+        && !(share >= 0.5
+            && [chosen.control_type.as_str(), "Hyperlink"].contains(&at.control_type.as_str()))
 }
 
 /// `at` lies inside the control's box. Is it a part of the control (its text, its
