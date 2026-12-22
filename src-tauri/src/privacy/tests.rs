@@ -232,6 +232,23 @@ fn accessibility_nodes_are_scrubbed_too() {
 }
 
 #[test]
+fn a_file_address_keeps_only_the_file_name() {
+    let sheet = "file:///C:/Users/someone/My%20files/budget.ods - LibreOffice Spreadsheets";
+    let rect = Rect::from_xywh(110, 110, 300, 200);
+    let mut c = cand(Source::Uia, "Document", sheet, rect);
+    c.containers = vec!["Sheet".into(), sheet.into()];
+    c.nearby_text = vec!["Income / Costs".into()];
+    let mut s = snap(vec![c], Vec::new());
+    let report = scrub_snapshot(&mut s);
+    let c = &s.candidates[0];
+    assert_eq!(c.name, "budget.ods - LibreOffice Spreadsheets");
+    assert_eq!(c.containers, ["Sheet", c.name.as_str()]);
+    // Not a secret: the control stays usable, and other slashes are left alone.
+    assert_eq!(c.nearby_text, ["Income / Costs"]);
+    assert!(!c.masked && report.hidden == 0);
+}
+
+#[test]
 fn ordinary_office_screen_is_untouched() {
     let l = line(&[
         ("Total", Rect::from_xywh(110, 200, 40, 20)),
