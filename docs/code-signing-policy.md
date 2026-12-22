@@ -23,7 +23,7 @@ Changes reach `main` only through pull requests that pass the required checks. A
 
 This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
 
-iSensei sends a question to an AI model only when the user asks one: a screenshot of the one app window the question is about (with passwords and other secrets hidden), its list of controls and the question, to the model providers the user chose, with the user's own API keys. In local-only mode nothing leaves the computer. Details: [privacy.md](privacy.md).
+iSensei sends a question to an AI model only when the user asks one: a screenshot of the one app window the question is about (with passwords and other secrets hidden), its list of controls and the question, to the model providers the user chose, with the user's own API keys. With "Guide me step by step" ticked, it asks again after each step until the task is done or the user stops it. In local-only mode nothing leaves the computer. Details: [privacy.md](privacy.md).
 
 ## Check a download
 

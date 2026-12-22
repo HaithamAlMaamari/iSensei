@@ -118,7 +118,8 @@ def build_methods(
         except RequestError as exc:
             raise RpcError(INVALID_PARAMS, str(exc)) from None
         # A recorded lesson answers first, then the team's docs; with neither, the
-        # models answer from their own knowledge (labelled a best guess).
+        # models answer from their own knowledge (labelled a best guess). A guide in
+        # progress ("guide" in the params) stays with what its first step used.
         answer = await lessons.answer(brain, request)
         if answer is None:
             answer = await docs.answer(brain, request)

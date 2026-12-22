@@ -619,7 +619,7 @@ fn cache_request(a: &IUIAutomation) -> Result<IUIAutomationCacheRequest, SeeErro
     Ok(c)
 }
 
-/// Value of a box, read live and only for non-password edits and combo boxes.
+/// Value of a box, read live and only for non-password edits, combo and number boxes.
 fn value_of(el: &IUIAutomationElement) -> Option<String> {
     let v: VARIANT = unsafe { el.GetCurrentPropertyValue(UIA_ValueValuePropertyId) }.ok()?;
     let s = BSTR::try_from(&v).ok()?.to_string();
@@ -635,7 +635,8 @@ fn node_of(el: &IUIAutomationElement, depth: u32, parent: Option<usize>) -> UiNo
             .ok()
             .and_then(|v| bool::try_from(&v).ok())
             .unwrap_or(false);
-        let value = if !is_password && has_value && matches!(control_type, "Edit" | "ComboBox") {
+        let holds_text = matches!(control_type, "Edit" | "ComboBox" | "Spinner");
+        let value = if !is_password && has_value && holds_text {
             value_of(el)
         } else {
             None
@@ -1095,8 +1096,15 @@ mod tests {
         .expect("reader thread")
     }
 
+    /// Two of these windows at once can leave one of them with an empty tree.
+    fn one_at_a_time() -> std::sync::MutexGuard<'static, ()> {
+        static TURN: std::sync::Mutex<()> = std::sync::Mutex::new(());
+        TURN.lock().unwrap_or_else(|e| e.into_inner())
+    }
+
     #[test]
     fn reads_an_english_window_end_to_end() {
+        let _turn = one_at_a_time();
         let Some(win) = TestWindow::open("Save report") else {
             eprintln!("skipped: no desktop to open a window on");
             return;
@@ -1142,6 +1150,7 @@ mod tests {
 
     #[test]
     fn reads_an_arabic_window() {
+        let _turn = one_at_a_time();
         let Some(win) = TestWindow::open("حفظ التقرير") else {
             eprintln!("skipped: no desktop to open a window on");
             return;

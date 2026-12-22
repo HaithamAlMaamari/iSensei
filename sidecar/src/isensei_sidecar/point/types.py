@@ -220,6 +220,55 @@ class PointSettings:
         )
 
 
+MAX_GUIDE_STEPS = 30
+
+
+@dataclass(frozen=True)
+class DoneStep:
+    """One step the person has done in a step-by-step guide."""
+
+    name: str  # the control they pressed, or the words of a step that has none
+    control_type: str = ""  # "" for a step in words (a shortcut key, a page's step)
+    typed: bool = False  # they typed into it as well
+
+
+@dataclass(frozen=True)
+class Guide:
+    """Where a step-by-step guide is. Sent from the second step on."""
+
+    steps: tuple[DoneStep, ...]  # oldest first
+    lesson: str = ""  # id of the recorded lesson being followed
+    lesson_step: int = 0  # the lesson's step the person did last, 1-based
+    doc_file: str = ""  # the how-to page being followed
+    doc_section: str = ""
+
+    @classmethod
+    def from_json(cls, obj: Any) -> Guide | None:
+        if obj is None:
+            return None
+        if not isinstance(obj, dict):
+            raise RequestError("'guide' must be an object")
+        raw = obj.get("steps")
+        if not isinstance(raw, list) or not raw or not all(isinstance(s, dict) for s in raw):
+            raise RequestError("'guide.steps' must be a list of the steps done so far")
+        lesson, doc = obj.get("lesson") or {}, obj.get("doc") or {}
+        if not isinstance(lesson, dict) or not isinstance(doc, dict):
+            raise RequestError("'guide.lesson' and 'guide.doc' must be objects")
+        at = lesson.get("step", 0)
+        if not isinstance(at, int) or isinstance(at, bool) or at < 0:
+            raise RequestError("'guide.lesson.step' must be a whole number")
+        return cls(
+            steps=tuple(
+                DoneStep(_str(s, "name"), _str(s, "control_type"), s.get("typed") is True)
+                for s in raw[-MAX_GUIDE_STEPS:]
+            ),
+            lesson=_str(lesson, "id"),
+            lesson_step=at,
+            doc_file=_str(doc, "file"),
+            doc_section=_str(doc, "section"),
+        )
+
+
 @dataclass(frozen=True)
 class PointRequest:
     question: str
@@ -232,6 +281,8 @@ class PointRequest:
     # Text the models read before the question: a passage from the team's how-to pages.
     # Set only when docs answer; never read from JSON.
     context: str = ""
+    # Set while guiding step by step: the models then also say when the task is done.
+    guide: Guide | None = None
 
     @classmethod
     def from_json(cls, obj: Any) -> PointRequest:
@@ -250,6 +301,7 @@ class PointRequest:
             snapshot=Snapshot.from_json(obj.get("snapshot")),
             language=lang,
             settings=PointSettings.from_json(obj.get("settings")),
+            guide=Guide.from_json(obj.get("guide")),
         )
 
 
@@ -265,6 +317,8 @@ class Pick:
     unmarked_visible: bool = False
     also_ok: tuple[int, ...] = ()  # runoff: other proposed boxes it says would also work
     lesson: str | None = None  # lesson round only: the lesson id it picked, if any
+    done: bool = False  # guide only: it says the person has finished the task
+    step_in_words: bool = False  # guide only: its answer is a step without a control
     error: str | None = None  # adapter error code, or "bad_reply"
     model: str = ""
     latency_ms: int = 0
@@ -297,6 +351,10 @@ class Pick:
         }
         if self.lesson is not None:
             out["lesson"] = self.lesson
+        if self.done:
+            out["done"] = True
+        if self.step_in_words:
+            out["step_in_words"] = True
         return out
 
 
@@ -379,10 +437,16 @@ class Decision:
     source: Literal["model", "lesson", "docs"] = "model"
     lesson: LessonStep | None = None
     doc: DocRef | None = None
+    done: bool = False  # guide only: both models say the task is finished
+    # The explanation is a step the person can do (a shortcut key, a lesson's step whose
+    # control isn't on screen), not a reason why there is nothing to point at.
+    step_in_words: bool = False
 
     def to_json(self) -> dict[str, Any]:
         picks = [p for r in self.rounds for p in r.picks]
         return {
+            **({"done": True} if self.done else {}),
+            **({"step_in_words": True} if self.step_in_words else {}),
             "action": self.action,
             "language": self.language,
             "reason": self.reason,

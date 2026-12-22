@@ -35,6 +35,10 @@ export interface Outcome {
   lesson?: LessonStep | null;
   /** The team's how-to page the answer came from, if any. */
   doc?: DocPage | null;
+  /** In a guide: the explanation is a step to do, with nothing to point at. */
+  stepInWords?: boolean;
+  /** A step-by-step guide goes on from this answer: the box has nothing to show. */
+  guiding?: boolean;
   /** Milliseconds per step. Mirrors Rust `AskTimings`. */
   timings?: {
     read: number;
@@ -144,9 +148,14 @@ function notes(o: Outcome): Line[] {
  * What happens to the typed question once an answer comes back. After a point
  * it is cleared. Otherwise it is kept but selected, so the person can edit it,
  * or just type the next question over it instead of onto the end of it.
+ * A guide keeps it until it is done, so a person who stops it can go on from there.
  */
-export function questionAfter(kind: OutcomeKind): "clear" | "select" | "keep" {
+export function questionAfter(
+  kind: OutcomeKind,
+  guiding = false,
+): "clear" | "select" | "keep" {
   if (kind === "cancelled") return "keep";
+  if (guiding) return "select";
   return kind === "point" ? "clear" : "select";
 }
 
@@ -242,3 +251,8 @@ export const ALL_KEYS: string[] = [
   ...Object.values(CANNOT_SEE_KEYS),
   ...Object.values(CHANGED_KEYS),
 ];
+
+/** The guide choice is for one question: it ends once that question points or guides. */
+export function guideStarted(o: Outcome): boolean {
+  return o.kind === "point" || o.guiding === true;
+}

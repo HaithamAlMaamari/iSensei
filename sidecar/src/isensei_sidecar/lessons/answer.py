@@ -13,6 +13,10 @@
    earlier step not done). Pointing at an exact, unique match without the models is a
    setting (``lesson_exact``), off by default, kept so the bench can measure it.
 
+In a step-by-step guide the lesson is chosen once, on the first step. After that each
+request says which of its steps the person has done, and step 4 runs on the next one.
+After the last step both models say whether the task is finished.
+
 Returns ``None`` when no lesson applies, so the caller asks the models as before.
 :meth:`Lessons.trace` gives the same answer plus why no lesson applied and what each
 model picked, for the test bench.
@@ -23,7 +27,7 @@ from __future__ import annotations
 import logging
 import time
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from isensei_sidecar.lessons.format import Lesson, Step
@@ -32,6 +36,7 @@ from isensei_sidecar.lessons.match import (
     LessonPick,
     current_step,
     lesson_request,
+    next_step,
     parse_lesson_reply,
     shortlist,
     step_question,
@@ -96,6 +101,8 @@ class Lessons:
         if snap.status not in READABLE:
             return LessonAnswer(None, "unreadable")
         lessons = self.library.for_app(snap.process, snap.module)
+        if req.guide is not None:
+            return await self._guide(brain, req, lessons)
         if not lessons:
             return LessonAnswer(None, "no_lessons_for_app")
         short = shortlist(req.question, lessons)
@@ -172,16 +179,49 @@ class Lessons:
         lesson = next(x for x in short if x.id == agreed)
         return LessonAnswer(await self._step(brain, req, lesson, language, first), pick=first)
 
+    async def _guide(self, brain: Asker, req: PointRequest, lessons: list[Lesson]) -> LessonAnswer:
+        """The next step of the lesson this guide follows. No lesson search: a guide that
+        started without one goes on without one."""
+        guide = req.guide
+        lesson = next((x for x in lessons if guide and x.id == guide.lesson), None)
+        if guide is None or lesson is None:
+            return LessonAnswer(None, "guide_without_lesson")
+        roles = brain.config.roles
+        if req.settings.picker not in roles:
+            return LessonAnswer(None, "no_picker")
+        if req.settings.checker not in roles:
+            return LessonAnswer(None, "no_checker")
+        language = req.language or detect_language(req.question)
+        if guide.lesson_step < len(lesson.steps):
+            return LessonAnswer(await self._step(brain, req, lesson, language))
+        d = await decide(brain, req)
+        if not d.done:
+            # Something is left that the lesson doesn't have: the models' own answer.
+            return LessonAnswer(d)
+        n = len(lesson.steps)
+        ref = LessonStep(lesson.id, lesson.title_in(language), n, n)
+        return LessonAnswer(replace(d, source="lesson", best_guess=False, lesson=ref))
+
     async def _step(
-        self, brain: Asker, req: PointRequest, lesson: Lesson, language: Language, first: Round
+        self,
+        brain: Asker,
+        req: PointRequest,
+        lesson: Lesson,
+        language: Language,
+        first: Round | None = None,
     ) -> Decision:
         app = req.snapshot.module
+        before = () if first is None else (first,)
         cands = tuple(c for c in req.snapshot.candidates if marks.visible(req.snapshot, c))
-        idx, found = current_step(lesson, cands, self.last_step(lesson.id, app))
+        if req.guide is not None:
+            idx, found = next_step(lesson, cands, req.guide.lesson_step)
+        else:
+            idx, found = current_step(lesson, cands, self.last_step(lesson.id, app))
         step = lesson.steps[idx]
         ref = LessonStep(lesson.id, lesson.title_in(language), idx + 1, len(lesson.steps))
         words = step.text(language)
         common = {"source": "lesson", "best_guess": False, "lesson": ref}
+        in_words = {**common, "step_in_words": bool(words)}
 
         if step.target is None:
             # A shortcut key: nothing to point at, the words are the answer.
@@ -192,8 +232,8 @@ class Lessons:
                 "lesson_say",
                 explanation=words,
                 risk=_risk(step, ""),
-                rounds=(first,),
-                **common,  # type: ignore[arg-type]
+                rounds=before,
+                **in_words,  # type: ignore[arg-type]
             )
 
         match = found[idx]
@@ -208,7 +248,7 @@ class Lessons:
                 target=Target(c.id, c.name, c.control_type, c.rect, c.enabled),
                 explanation=words,
                 risk=_risk(step, c.name),
-                rounds=(first,),
+                rounds=before,
                 **common,  # type: ignore[arg-type]
             )
 
@@ -222,7 +262,7 @@ class Lessons:
             reference=_step_image(lesson, step),
         )
         d = await decide(brain, sub)
-        rounds = (first, *d.rounds)
+        rounds = (*before, *d.rounds)
         if d.action == "point" and d.target is not None and not same_kind(step, d.target):
             # Both models agreed on a control, but not one like the step's (for example
             # a tab when the step is a spinner on that tab). Pointing there while saying
@@ -241,7 +281,7 @@ class Lessons:
                 explanation=words,
                 risk=_risk(step, ""),
                 rounds=rounds,
-                **common,  # type: ignore[arg-type]
+                **in_words,  # type: ignore[arg-type]
             )
         if d.action == "point" and d.target is not None:
             self.remember(lesson.id, idx, app)
@@ -264,7 +304,7 @@ class Lessons:
                 explanation=words,
                 risk=_risk(step, ""),
                 rounds=rounds,
-                **common,  # type: ignore[arg-type]
+                **in_words,  # type: ignore[arg-type]
             )
         # not_sure, cannot_see, error: keep the reason (it drives the wording and
         # "Open setup"), and still give the step's words.
@@ -276,7 +316,7 @@ class Lessons:
             risk=_risk(step, ""),
             alternatives=d.alternatives,
             rounds=rounds,
-            **common,  # type: ignore[arg-type]
+            **{**common, "step_in_words": bool(words) and d.action == "not_sure"},  # type: ignore[arg-type]
         )
 
 

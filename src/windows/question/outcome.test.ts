@@ -4,6 +4,7 @@ import { ar } from "../../i18n/locales/ar";
 import {
   ALL_KEYS,
   describeOutcome,
+  guideStarted,
   phaseKey,
   type Line,
   type Outcome,
@@ -266,5 +267,13 @@ describe("questionAfter", () => {
 
   it("leaves it alone when the question was cancelled", () => {
     expect(questionAfter("cancelled")).toBe("keep");
+  });
+});
+
+describe("guideStarted", () => {
+  it("unticks the guide once the question points or guides, and only then", () => {
+    expect(guideStarted(outcome({}))).toBe(true);
+    expect(guideStarted(outcome({ kind: "answer", guiding: true }))).toBe(true);
+    expect(guideStarted(outcome({ kind: "not_sure" }))).toBe(false);
   });
 });

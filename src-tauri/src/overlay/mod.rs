@@ -91,6 +91,51 @@ pub struct PointNote {
     pub lesson: Option<crate::ask::flow::LessonView>,
     /// The team's how-to page the answer came from.
     pub doc: Option<crate::ask::flow::DocView>,
+    /// Set in a step-by-step guide, where the bubble stays until the step is done.
+    pub guide: Option<GuideNote>,
+}
+
+/// The extra lines of a bubble in a step-by-step guide.
+#[derive(Debug, Clone, Default, Serialize, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct GuideNote {
+    /// The step is typing into a field: the guide goes on when the typing stops.
+    pub typing: bool,
+    /// Name of the "next step" shortcut.
+    pub next: String,
+    /// The person asked for a guide but presses can't be watched, so this is one answer.
+    pub unavailable: bool,
+}
+
+/// Event sent to one overlay window to show a guide's card, with no pointer.
+pub const CARD_EVENT: &str = "isensei://guide-card";
+
+#[derive(Debug, Clone, Serialize)]
+struct CardEvent<'a> {
+    monitor: &'a MonitorRect,
+    card: &'a crate::ask::guide::Shown,
+}
+
+/// Show a guide's message (looking, done, not sure) without the pointer, on the monitor
+/// the person's app is on.
+pub fn show_card(
+    app: &AppHandle,
+    near: Option<Point>,
+    card: &crate::ask::guide::Shown,
+) -> tauri::Result<()> {
+    hide_pointer(app)?;
+    let monitors = refresh_monitors(app)?;
+    let on = near
+        .and_then(|p| geometry::monitor_for(p, &monitors))
+        .or_else(|| monitors.iter().find(|m| m.primary));
+    let Some(monitor) = on else {
+        return Ok(());
+    };
+    let label = windows::overlay_label(monitor.index);
+    if let Some(window) = app.get_webview_window(&label) {
+        platform::backend().raise_window(&window);
+    }
+    app.emit_to(label, CARD_EVENT, CardEvent { monitor, card })
 }
 
 /// Called once at startup from [`crate::run`].
@@ -103,9 +148,15 @@ pub fn setup(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
     handle.plugin(
         tauri_plugin_global_shortcut::Builder::new()
             .with_handler(|app, shortcut, event| {
+                if event.state() == ShortcutState::Pressed && crate::ask::is_next_shortcut(shortcut)
+                {
+                    crate::ask::guide_next(app);
+                }
                 if event.state() == ShortcutState::Pressed && *shortcut == question_shortcut() {
                     // Opening or closing the box ends the last spoken answer.
                     crate::voice::stop(app);
+                    // It also ends a step-by-step guide.
+                    crate::ask::stop_guide(app);
                     // WP5: remember the app the user is asking about before our box takes focus.
                     if !windows::question_box_focused(app) {
                         crate::ask::remember_foreground(app);

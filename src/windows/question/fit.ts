@@ -5,7 +5,7 @@
 export interface BoxMeasure {
   /** The window's current inner height. */
   viewport: number;
-  /** Empty room below the last row, inside the box. */
+  /** Empty room below the last row, inside the box; negative when rows run past it. */
   free: number;
   /** Answer text cut off by its scroll area. */
   hidden: number;
@@ -13,7 +13,7 @@ export interface BoxMeasure {
 
 /** The height that fits the content exactly, in whole CSS pixels. */
 export function neededHeight(m: BoxMeasure): number {
-  return Math.ceil(m.viewport - Math.max(0, m.free) + Math.max(0, m.hidden));
+  return Math.ceil(m.viewport - m.free + Math.max(0, m.hidden));
 }
 
 /** Reads the question box as laid out now. */

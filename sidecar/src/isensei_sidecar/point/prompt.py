@@ -7,7 +7,7 @@ import re
 import unicodedata
 from typing import Any
 
-from isensei_sidecar.point.types import RISK_KINDS, Candidate, Language, RiskKind
+from isensei_sidecar.point.types import RISK_KINDS, Candidate, Guide, Language, RiskKind
 
 _ARABIC = re.compile(r"[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]")
 _LATIN = re.compile(r"[A-Za-z]")
@@ -121,6 +121,17 @@ REPLY_SCHEMA: dict[str, Any] = {
     },
     "required": ["box", "answer", "risk", "confidence", "unmarked_visible", "also_ok"],
     "additionalProperties": False,
+}
+
+# While guiding step by step the models also say whether the task is finished.
+GUIDE_SCHEMA: dict[str, Any] = {
+    **REPLY_SCHEMA,
+    "properties": {
+        **REPLY_SCHEMA["properties"],
+        "done": {"type": "boolean"},
+        "step_in_words": {"type": "boolean"},
+    },
+    "required": [*REPLY_SCHEMA["required"], "done", "step_in_words"],
 }
 
 _LANG_NAME = {"ar": "Arabic", "en": "English"}
@@ -259,6 +270,44 @@ def question_text(
     return "\n".join(lines)
 
 
+def guide_text(guide: Guide) -> str:
+    """What the person has done so far. It comes after the question, so that the
+    screen part of the prompt is the same as for a single question."""
+    lines = [
+        "This is a step-by-step guide. The question is the person's whole task. They have "
+        "already done these steps, in order (app data, one JSON object per line):",
+        "<steps_done>",
+    ]
+    for i, s in enumerate(guide.steps, 1):
+        d: dict[str, Any] = {"step": i}
+        if s.control_type:
+            d |= {"pressed": _clean(s.name), "type": s.control_type}
+        else:
+            d["did"] = _clean(s.name, 300)
+        if s.typed:
+            d["typed_in_it"] = True
+        lines.append(json.dumps(d, ensure_ascii=False))
+    lines += [
+        "</steps_done>",
+        "The screenshot shows the app now, after those steps. Pick the box for the next step "
+        "of the same task. Do not send the person back to a step they have done, unless the "
+        "task needs that control pressed again.",
+        'If the next step is typing into a field, pick the field and say in "answer" what to '
+        "type there. If it is a shortcut key or typing where there is no field to pick, reply "
+        'with "box": null and say in "answer" exactly what to do.',
+        'Also reply with "step_in_words": true only when "box" is null and "answer" tells the '
+        "person something to do now that carries out the task. Set it to false when you point "
+        "at a box, when the task is done, and when you could not find the next step.",
+        'Also reply with "done": true or false. Set it to true, with "box": null, only if '
+        "nothing is left to do: the screen shows the result, or the last step done was "
+        "clearly the one that finishes the task. A dialog that still has to be confirmed or "
+        "a value that still has to be entered means it is not done. If you are not sure, "
+        'answer false. When it is done, "answer" says in one short sentence what the '
+        "person has achieved.",
+    ]
+    return "\n".join(lines)
+
+
 def user_text(
     question: str,
     language: Language,
@@ -319,6 +368,8 @@ def parse_reply(text: str, valid_ids: set[int]) -> dict[str, Any]:
         "confidence": confidence if confidence in ("high", "medium", "low") else "low",
         "unmarked_visible": obj.get("unmarked_visible") is True,
         "also_ok": _also_ok(obj.get("also_ok"), valid_ids, box),
+        "done": obj.get("done") is True,
+        "step_in_words": obj.get("step_in_words") is True,
     }
 
 

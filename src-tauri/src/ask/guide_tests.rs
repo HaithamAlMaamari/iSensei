@@ -1,0 +1,860 @@
+//! The step-by-step guide with a fake window, a fake clock and recorded replies.
+
+use std::cell::{Cell, RefCell};
+use std::collections::VecDeque;
+use std::time::Duration;
+
+use serde_json::{Value, json};
+
+use super::flow::{self, Brain, Eyes, Kind, Outcome, Question};
+use super::guide::{self, Event, IDLE, MAX_STEPS, Shown, Stage, State};
+use super::tests::{FakeOs, node, nodes, window};
+use crate::see::platform::{PointedElement, SeeError, Target};
+use crate::see::types::{Rect, Snapshot, UiNode, WindowInfo};
+use crate::see::{ReadOptions, read_window};
+use crate::sidecar::SidecarError;
+
+const BOLD: (i32, i32) = (132, 112);
+const SUM: (i32, i32) = (112, 112);
+
+/// Something that happens at a moment of the fake clock.
+enum Act {
+    Do(Event),
+    /// The window in front becomes this one.
+    Screen(WindowInfo, Vec<UiNode>),
+    Stop,
+}
+
+struct Fake {
+    now: Cell<Duration>,
+    acts: RefCell<VecDeque<(Duration, Act)>>,
+    window: RefCell<WindowInfo>,
+    nodes: RefCell<Vec<UiNode>>,
+    running: Cell<bool>,
+    shown: RefCell<Vec<Shown>>,
+    /// The spot does not say what kind of control is there, as in LibreOffice's boxes.
+    vague: bool,
+}
+
+impl Fake {
+    fn new(acts: Vec<(f64, Act)>) -> Self {
+        Self {
+            now: Cell::default(),
+            acts: RefCell::new(
+                acts.into_iter()
+                    .map(|(s, a)| (Duration::from_secs_f64(s), a))
+                    .collect(),
+            ),
+            window: RefCell::new(window()),
+            nodes: RefCell::new(nodes()),
+            running: Cell::new(true),
+            shown: RefCell::default(),
+            vague: false,
+        }
+    }
+
+    fn states(&self) -> Vec<State> {
+        self.shown.borrow().iter().map(|s| s.state).collect()
+    }
+
+    fn last(&self) -> Shown {
+        self.shown.borrow().last().cloned().expect("nothing shown")
+    }
+}
+
+impl Eyes for Fake {
+    fn read(&self, target: Target, opts: &ReadOptions) -> Result<Snapshot, SeeError> {
+        let w = self.window.borrow().clone();
+        if target != Target::Handle(w.handle) {
+            return Err(SeeError::WindowGone);
+        }
+        let os = FakeOs {
+            window: Some(w),
+            nodes: self.nodes.borrow().clone(),
+        };
+        read_window(&os, target, opts)
+    }
+    fn foreground(&self) -> Option<u64> {
+        Some(self.window.borrow().handle)
+    }
+    fn element_at(&self, x: i32, y: i32) -> Result<Option<PointedElement>, SeeError> {
+        let w = self.window.borrow();
+        let mut hit = self.nodes.borrow().iter().rev().find_map(|n| {
+            let r = &n.rect;
+            (x >= r.left && x < r.right && y >= r.top && y < r.bottom).then(|| n.clone())
+        });
+        if let Some(n) = hit.as_mut().filter(|n| self.vague && n.depth > 0) {
+            n.control_type = "Custom".into();
+            n.value = None;
+        }
+        Ok(hit.map(|node| PointedElement {
+            node,
+            containers: vec![],
+            window: w.handle,
+            process_id: w.process_id,
+        }))
+    }
+}
+
+impl Stage for Fake {
+    fn front(&self) -> Option<WindowInfo> {
+        Some(self.window.borrow().clone())
+    }
+    fn wait(&self, most: Duration) -> Option<Event> {
+        let until = self.now.get() + most;
+        loop {
+            let due = self
+                .acts
+                .borrow()
+                .front()
+                .is_some_and(|(at, _)| *at <= until);
+            if !due {
+                break;
+            }
+            let (at, act) = self.acts.borrow_mut().pop_front().unwrap();
+            self.now.set(self.now.get().max(at));
+            match act {
+                Act::Do(e) => return Some(e),
+                Act::Screen(w, n) => {
+                    self.window.replace(w);
+                    self.nodes.replace(n);
+                }
+                Act::Stop => {
+                    self.running.set(false);
+                    return None;
+                }
+            }
+        }
+        self.now.set(until);
+        None
+    }
+    fn clock(&self) -> Duration {
+        self.now.get()
+    }
+    fn running(&self) -> bool {
+        self.running.get()
+    }
+    fn show(&self, shown: Shown) {
+        self.shown.borrow_mut().push(shown);
+    }
+}
+
+struct Replies {
+    replies: RefCell<VecDeque<Value>>,
+    asked: RefCell<Vec<Value>>,
+}
+
+impl Replies {
+    fn new(replies: Vec<Value>) -> Self {
+        Self {
+            replies: RefCell::new(replies.into()),
+            asked: RefCell::default(),
+        }
+    }
+    fn guide(&self, n: usize) -> Value {
+        self.asked.borrow()[n]["guide"].clone()
+    }
+    fn count(&self) -> usize {
+        self.asked.borrow().len()
+    }
+}
+
+impl Brain for Replies {
+    fn point_ask(&self, params: Value) -> Result<Value, SidecarError> {
+        self.asked.borrow_mut().push(params);
+        let next = self.replies.borrow_mut().pop_front();
+        Ok(next.expect("asked more often than expected"))
+    }
+}
+
+fn point(id: u32, name: &str, control_type: &str, rect: Rect) -> Value {
+    json!({"action": "point", "language": "en", "explanation": format!("Click {name}."),
+           "target": {"id": id, "name": name, "control_type": control_type, "rect": rect}})
+}
+fn sum() -> Value {
+    point(1, "Sum", "Button", Rect::from_xywh(104, 104, 16, 16))
+}
+fn bold() -> Value {
+    point(2, "Bold", "Button", Rect::from_xywh(124, 104, 16, 16))
+}
+fn done() -> Value {
+    json!({"action": "none", "language": "en", "explanation": "It is bold.", "done": true})
+}
+fn press(at: (i32, i32)) -> Act {
+    Act::Do(Event::Press { x: at.0, y: at.1 })
+}
+fn next() -> Act {
+    Act::Do(Event::Next)
+}
+
+/// Asks the first question as the question box does, then guides.
+fn guide(fake: &Fake, mut replies: Vec<Value>) -> Replies {
+    let first = Replies::new(vec![replies.remove(0)]);
+    let q = Question {
+        text: "make it bold".into(),
+        target: Target::Handle(7),
+        prefetched: None,
+        guide: None,
+    };
+    let out: Outcome = flow::run(fake, &first, &q, &mut |_| {});
+    assert!(matches!(out.kind, Kind::Point | Kind::Answer), "{out:?}");
+    assert!(first.asked.borrow()[0].get("guide").is_none());
+    let brain = Replies::new(replies);
+    let pointed = out.kind == Kind::Point;
+    guide::run(fake, &brain, "make it bold", &window(), out, pointed);
+    brain
+}
+
+#[test]
+fn a_press_on_the_control_leads_to_the_next_step_and_then_done() {
+    let fake = Fake::new(vec![(3.0, press(SUM)), (12.0, press(BOLD))]);
+    let brain = guide(&fake, vec![sum(), bold(), done()]);
+    assert_eq!(
+        fake.states(),
+        [State::Looking, State::Step, State::Looking, State::Done]
+    );
+    let sum = json!({"name": "Sum", "control_type": "Button", "typed": false});
+    let bold = json!({"name": "Bold", "control_type": "Button", "typed": false});
+    assert_eq!(brain.guide(0), json!({"steps": [sum]}));
+    assert_eq!(brain.guide(1), json!({"steps": [sum, bold]}));
+    assert_eq!(fake.last().language, "en");
+}
+
+#[test]
+fn a_press_somewhere_else_asks_nothing() {
+    let fake = Fake::new(vec![(3.0, press((160, 140))), (20.0, Act::Stop)]);
+    let brain = guide(&fake, vec![sum()]);
+    assert_eq!(brain.count(), 0);
+    assert!(fake.states().is_empty()); // stopped by the person: nothing more to say
+}
+
+#[test]
+fn a_dialog_that_opens_is_followed() {
+    let dialog = WindowInfo {
+        handle: 8,
+        ..window()
+    };
+    let fake = Fake::new(vec![
+        (3.0, press(SUM)),
+        (3.5, Act::Screen(dialog, nodes())),
+        (9.0, press(BOLD)),
+    ]);
+    let brain = guide(&fake, vec![sum(), bold(), done()]);
+    assert_eq!(brain.count(), 2);
+    assert_eq!(fake.last().state, State::Done);
+}
+
+#[test]
+fn another_app_in_front_stops_the_guide() {
+    let other = WindowInfo {
+        handle: 9,
+        process_id: 99,
+        process_name: "other.exe".into(),
+        ..window()
+    };
+    let fake = Fake::new(vec![(3.0, Act::Screen(other, nodes()))]);
+    let brain = guide(&fake, vec![sum()]);
+    assert_eq!(brain.count(), 0);
+    let last = fake.last();
+    assert_eq!((last.state, last.reason), (State::Stopped, "other_app"));
+}
+
+#[test]
+fn it_stops_after_five_quiet_minutes() {
+    let fake = Fake::new(vec![]);
+    guide(&fake, vec![sum()]);
+    let last = fake.last();
+    assert_eq!((last.state, last.reason), (State::Stopped, "idle"));
+    assert!(fake.clock() >= IDLE && fake.clock() < IDLE + Duration::from_secs(5));
+}
+
+#[test]
+fn it_stops_after_fifteen_questions() {
+    let acts = (1..100)
+        .map(|i| (f64::from(i) * 5.0, press(SUM)))
+        .collect::<Vec<_>>();
+    let fake = Fake::new(acts);
+    let brain = guide(&fake, vec![sum(); MAX_STEPS as usize]);
+    assert_eq!(brain.count() + 1, MAX_STEPS as usize);
+    let last = fake.last();
+    assert_eq!((last.state, last.reason), (State::Stopped, "steps"));
+}
+
+#[test]
+fn a_control_that_goes_away_unpressed_is_asked_about_again_but_not_counted() {
+    let without_sum: Vec<UiNode> = nodes().into_iter().filter(|n| n.name != "Sum").collect();
+    let fake = Fake::new(vec![
+        (3.0, press((160, 140))),
+        (3.1, Act::Screen(window(), without_sum)),
+        (15.0, Act::Stop),
+    ]);
+    let bold = point(1, "Bold", "Button", Rect::from_xywh(124, 104, 16, 16));
+    let brain = guide(&fake, vec![sum(), bold]);
+    assert_eq!(brain.count(), 1);
+    assert!(brain.guide(0).is_null()); // no step is done yet
+    assert_eq!(fake.states(), [State::Looking, State::Step]);
+}
+
+#[test]
+fn a_window_that_moves_takes_the_pointer_along_for_free() {
+    let mut moved = window();
+    moved.rect = Rect::from_xywh(200, 100, 96, 48);
+    let shifted = nodes()
+        .into_iter()
+        .map(|mut n| {
+            n.rect.left += 100;
+            n.rect.right += 100;
+            n
+        })
+        .collect();
+    let fake = Fake::new(vec![
+        (3.0, press((160, 101))),
+        (3.1, Act::Screen(moved, shifted)),
+        (9.0, press((SUM.0 + 100, SUM.1))),
+    ]);
+    let brain = guide(&fake, vec![sum(), done()]);
+    assert_eq!(fake.states(), [State::Moved, State::Looking, State::Done]);
+    assert_eq!(brain.count(), 1);
+    let at = fake.shown.borrow()[0].outcome.as_ref().unwrap().point;
+    assert_eq!(at.map(|p| p.x), Some(212.0));
+}
+
+fn with_field(text: Option<&str>) -> Vec<UiNode> {
+    let mut all = nodes();
+    let mut edit = node("Edit", "Name", Rect::from_xywh(104, 124, 60, 16), 1);
+    edit.value = text.map(str::to_owned);
+    all.push(edit);
+    all
+}
+fn field() -> Value {
+    point(4, "Name", "Edit", Rect::from_xywh(104, 124, 60, 16))
+}
+
+#[test]
+fn a_typing_step_ends_when_the_field_rests() {
+    let typing = |at: f64, text| (at, Act::Screen(window(), with_field(Some(text))));
+    let fake = Fake::new(vec![
+        (2.0, press((120, 130))), // the press alone is not the step
+        typing(8.0, "H"),
+        typing(9.0, "Ha"),
+        typing(10.0, "Hall"),
+    ]);
+    fake.nodes.replace(with_field(None)); // Windows reports no value for an empty field
+    let brain = guide(&fake, vec![field(), done()]);
+    let step = json!({"name": "Name", "control_type": "Edit", "typed": true});
+    assert_eq!(brain.guide(0), json!({"steps": [step]}));
+    assert!(fake.clock() >= Duration::from_secs(12));
+    // What was typed is not among the steps.
+    assert!(!brain.guide(0).to_string().contains("Hall"));
+}
+
+#[test]
+fn a_password_needs_the_next_shortcut() {
+    let fake = Fake::new(vec![(2.0, press((120, 130))), (30.0, next())]);
+    let mut secret = with_field(None);
+    secret.last_mut().unwrap().is_password = true;
+    fake.nodes.replace(secret);
+    let brain = guide(&fake, vec![field(), done()]);
+    assert_eq!(brain.count(), 1);
+    assert!(fake.clock() >= Duration::from_secs(30));
+}
+
+#[test]
+fn a_step_in_words_waits_for_next_and_is_remembered() {
+    let words = json!({"action": "none", "language": "en", "explanation": "Press Ctrl+S.",
+                       "step_in_words": true,
+                       "source": "lesson", "best_guess": false,
+                       "lesson": {"id": "save", "title": "Save", "step": 1, "steps": 2}});
+    let fake = Fake::new(vec![(4.0, press(SUM)), (8.0, next())]);
+    let brain = guide(&fake, vec![words, done()]);
+    assert_eq!(fake.states(), [State::Words, State::Looking, State::Done]);
+    assert_eq!(
+        brain.guide(0),
+        json!({"steps": [{"name": "Press Ctrl+S.", "control_type": "", "typed": false}],
+               "lesson": {"id": "save", "step": 1}})
+    );
+}
+
+#[test]
+fn not_sure_does_not_point_and_next_looks_again() {
+    let unsure = json!({"action": "not_sure", "reason": "done_unsure", "language": "en"});
+    let fake = Fake::new(vec![(3.0, press(SUM)), (12.0, next())]);
+    let brain = guide(&fake, vec![sum(), unsure, done()]);
+    assert_eq!(
+        fake.states(),
+        [State::Looking, State::Unsure, State::Looking, State::Done]
+    );
+    assert_eq!(brain.guide(1), brain.guide(0)); // nothing new was done for sure
+}
+
+#[test]
+fn it_stops_at_a_private_window_without_asking_a_model() {
+    let private = WindowInfo {
+        process_name: "keepass.exe".into(),
+        ..window()
+    };
+    let fake = Fake::new(vec![(3.0, press(SUM))]);
+    // Same app by name, so only the privacy check can stop it.
+    let app = private.clone();
+    let q = Question {
+        text: "make it bold".into(),
+        target: Target::Handle(7),
+        prefetched: None,
+        guide: None,
+    };
+    let out = flow::run(&fake, &Replies::new(vec![sum()]), &q, &mut |_| {});
+    fake.window.replace(private);
+    let brain = Replies::new(vec![]);
+    guide::run(&fake, &brain, "make it bold", &app, out, true);
+    let last = fake.last();
+    assert_eq!(last.state, State::Stopped);
+    assert_eq!(last.outcome.unwrap().reason, "window_private");
+    assert_eq!(brain.count(), 0);
+}
+
+#[test]
+fn stopping_while_the_models_think_shows_nothing_more() {
+    struct StopsMeanwhile<'a>(&'a Fake);
+    impl Brain for StopsMeanwhile<'_> {
+        fn point_ask(&self, _: Value) -> Result<Value, SidecarError> {
+            self.0.running.set(false);
+            Ok(bold())
+        }
+    }
+    let fake = Fake::new(vec![(3.0, press(SUM))]);
+    let q = Question {
+        text: "make it bold".into(),
+        target: Target::Handle(7),
+        prefetched: None,
+        guide: None,
+    };
+    let out = flow::run(&fake, &Replies::new(vec![sum()]), &q, &mut |_| {});
+    guide::run(&fake, &StopsMeanwhile(&fake), "x", &window(), out, true);
+    assert_eq!(fake.states(), [State::Looking]);
+}
+
+#[test]
+fn text_pasted_into_an_empty_field_at_once_is_noticed() {
+    let fake = Fake::new(vec![
+        (2.0, press((120, 130))),
+        (2.4, Act::Screen(window(), with_field(Some("12")))),
+    ]);
+    fake.nodes.replace(with_field(None));
+    let brain = guide(&fake, vec![field(), done()]);
+    assert_eq!(brain.guide(0)["steps"][0]["typed"], true);
+    assert!(fake.clock() < Duration::from_secs(10));
+}
+
+fn moved_by(dy: i32) -> Vec<UiNode> {
+    let mut all = nodes();
+    for n in all.iter_mut().skip(1) {
+        n.rect.top += dy;
+        n.rect.bottom += dy;
+    }
+    all
+}
+fn without_sum() -> Vec<UiNode> {
+    nodes().into_iter().filter(|n| n.name != "Sum").collect()
+}
+
+#[test]
+fn scrolling_is_followed_without_a_new_question() {
+    let fake = Fake::new(vec![
+        (3.0, Act::Screen(window(), moved_by(20))),
+        (10.0, Act::Screen(window(), without_sum())), // out of view
+        (20.0, Act::Screen(window(), nodes())),
+        (30.0, press(SUM)),
+    ]);
+    let brain = guide(&fake, vec![sum(), done()]);
+    assert_eq!(brain.count(), 1);
+    assert_eq!(
+        fake.states(),
+        [
+            State::Moved,
+            State::Unsure,
+            State::Moved,
+            State::Looking,
+            State::Done
+        ]
+    );
+    assert_eq!(fake.shown.borrow()[1].reason, "gone");
+}
+
+#[test]
+fn another_window_of_the_app_waits_for_a_press_or_next() {
+    let other = WindowInfo {
+        handle: 8,
+        title: "Another page".into(),
+        ..window()
+    };
+    let fake = Fake::new(vec![
+        (3.0, Act::Screen(other, moved_by(20))),
+        (60.0, next()),
+    ]);
+    let brain = guide(&fake, vec![sum(), done()]);
+    assert_eq!(brain.count(), 1);
+    assert!(fake.clock() >= Duration::from_secs(60));
+    assert!(brain.guide(0).is_null()); // the step was not done
+}
+
+#[test]
+fn a_same_named_control_on_another_page_is_not_followed() {
+    let mut page = window();
+    page.title = "Another page".into();
+    let fake = Fake::new(vec![
+        (3.0, Act::Screen(page, moved_by(20))),
+        (20.0, Act::Stop),
+    ]);
+    guide(&fake, vec![sum()]);
+    assert_eq!(fake.states(), [State::Unsure]);
+}
+
+#[test]
+fn words_that_are_not_a_step_are_never_counted_as_one() {
+    let cannot = json!({"action": "none", "reason": "both_none", "language": "en",
+                        "explanation": "I can't see the next step here."});
+    let fake = Fake::new(vec![(3.0, press(SUM)), (20.0, next())]);
+    let brain = guide(&fake, vec![sum(), cannot, done()]);
+    assert_eq!(fake.shown.borrow()[1].state, State::Unsure);
+    assert_eq!(brain.guide(1), brain.guide(0));
+}
+
+/// Changes the screen while the models think about their first question.
+struct SlowScreen<'a>(&'a Fake, Replies);
+impl Brain for SlowScreen<'_> {
+    fn point_ask(&self, params: Value) -> Result<Value, SidecarError> {
+        if self.1.count() == 0 {
+            self.0.nodes.replace(moved_by(4));
+        }
+        self.1.point_ask(params)
+    }
+}
+
+#[test]
+fn nothing_found_on_a_screen_that_changed_since_is_asked_once_more() {
+    let none = json!({"action": "none", "reason": "both_none", "language": "en"});
+    let fake = Fake::new(vec![(3.0, press(SUM)), (30.0, Act::Stop)]);
+    let q = Question {
+        text: "make it bold".into(),
+        target: Target::Handle(7),
+        prefetched: None,
+        guide: None,
+    };
+    let out = flow::run(&fake, &Replies::new(vec![sum()]), &q, &mut |_| {});
+    let brain = SlowScreen(&fake, Replies::new(vec![none.clone(), none]));
+    guide::run(&fake, &brain, "x", &window(), out, true);
+    assert_eq!(brain.1.count(), 2); // and not a third time
+    assert_eq!(
+        fake.states(),
+        [State::Looking, State::Looking, State::Unsure]
+    );
+}
+
+#[test]
+fn stopping_or_a_new_question_ends_the_running_guide() {
+    use super::{AskState, RunningGuide, next_shortcuts};
+    use crate::record::platform::Watching;
+    use std::sync::Arc;
+    use std::sync::atomic::{AtomicBool, Ordering};
+
+    let state = AskState::default();
+    let start = |id| {
+        let stopped = Arc::new(AtomicBool::new(false));
+        let flag = stopped.clone();
+        *state.guide.lock().unwrap() = Some(RunningGuide {
+            id,
+            events: std::sync::mpsc::channel().0,
+            next: next_shortcuts()[0].0,
+            _watching: Watching::new(move || flag.store(true, Ordering::SeqCst)),
+        });
+        stopped
+    };
+    let first = state.begin();
+    let watching = start(first);
+    assert!(state.is_current(first));
+    // The hotkey, a new question and recording a lesson all take it away like this.
+    drop(state.take_guide(None).expect("a guide was running"));
+    state.cancel();
+    assert!(watching.load(Ordering::SeqCst), "still watching the mouse");
+    assert!(!state.is_current(first));
+
+    // The first guide's thread ends late: the second one keeps running.
+    let second = state.begin();
+    let watching = start(second);
+    assert!(state.take_guide(Some(first)).is_none());
+    assert!(!watching.load(Ordering::SeqCst) && state.is_current(second));
+}
+
+const RED: (i32, i32) = (110, 116);
+
+/// A list that shows three rows, scrolled so that `rows[0]` is on top.
+fn list(rows: [&str; 3]) -> Vec<UiNode> {
+    let mut all = vec![
+        node("Window", "Calc", Rect::from_xywh(100, 100, 96, 48), 0),
+        node("Button", "Close", Rect::from_xywh(180, 100, 16, 10), 1),
+    ];
+    for (row, name) in (0..).zip(rows) {
+        let place = Rect::from_xywh(104, 112 + row * 12, 60, 12);
+        all.push(node("ListItem", name, place, 1));
+    }
+    all
+}
+fn red() -> Value {
+    point(2, "Red", "ListItem", Rect::from_xywh(104, 112, 60, 12))
+}
+
+#[test]
+fn a_row_that_scrolls_away_is_not_swapped_for_the_one_in_its_place() {
+    let fake = Fake::new(vec![
+        (3.0, Act::Screen(window(), list(["Blue", "Green", "Black"]))),
+        (10.0, press(RED)), // on Blue
+        (12.0, Act::Stop),
+    ]);
+    fake.nodes.replace(list(["Red", "Blue", "Green"]));
+    let brain = guide(&fake, vec![red()]);
+    assert_eq!(brain.count(), 0);
+    assert_eq!(fake.states(), [State::Unsure]);
+    assert_eq!(fake.last().reason, "gone");
+}
+
+#[test]
+fn a_row_that_scrolls_one_down_is_followed() {
+    let fake = Fake::new(vec![
+        (3.0, Act::Screen(window(), list(["White", "Red", "Blue"]))),
+        (10.0, press((RED.0, RED.1 + 12))),
+    ]);
+    fake.nodes.replace(list(["Red", "Blue", "Green"]));
+    let brain = guide(&fake, vec![red(), done()]);
+    assert_eq!(fake.states(), [State::Moved, State::Looking, State::Done]);
+    assert_eq!(brain.guide(0)["steps"][0]["name"], "Red");
+    let at = fake.shown.borrow()[0].outcome.as_ref().unwrap().point;
+    assert_eq!(at.map(|p| p.y), Some(130.0));
+}
+
+#[test]
+fn a_press_right_after_a_scroll_is_not_taken_for_the_step() {
+    // Both within one look, before the pointer could follow.
+    let fake = Fake::new(vec![
+        (3.1, Act::Screen(window(), list(["White", "Blue", "Red"]))),
+        (3.2, Act::Screen(window(), list(["Blue", "Red", "Green"]))),
+        (3.3, press(RED)),
+        (12.0, Act::Stop),
+    ]);
+    fake.nodes.replace(list(["Red", "Blue", "Green"]));
+    let brain = guide(&fake, vec![red()]);
+    assert_eq!(brain.count(), 0);
+    assert_eq!(fake.states(), [State::Moved]);
+}
+
+/// Product cards, each with its own "Buy" button.
+fn shop(cards: [&str; 2]) -> Vec<UiNode> {
+    let mut all = vec![node("Window", "Calc", Rect::from_xywh(100, 100, 96, 48), 0)];
+    for (i, name) in (0..).zip(cards) {
+        let y = 102 + i * 20;
+        all.push(node("Text", name, Rect::from_xywh(104, y, 30, 12), 1));
+        all.push(node("Button", "Buy", Rect::from_xywh(140, y, 30, 12), 1));
+    }
+    all
+}
+
+#[test]
+fn the_buy_button_of_another_product_is_not_taken_for_this_one() {
+    let buy = point(2, "Buy", "Button", Rect::from_xywh(140, 102, 30, 12));
+    let fake = Fake::new(vec![
+        (3.0, Act::Screen(window(), shop(["Cup", "Pen"]))),
+        (3.2, press((150, 106))), // Buy, of the cup
+        (12.0, Act::Stop),
+    ]);
+    fake.nodes.replace(shop(["Lamp", "Cup"]));
+    let brain = guide(&fake, vec![buy.clone()]);
+    assert_eq!(brain.count(), 0);
+    assert_eq!(fake.shown.borrow()[0].reason, "gone");
+
+    // Further down, the lamp's button is followed.
+    let fake = Fake::new(vec![
+        (3.0, Act::Screen(window(), shop(["Pen", "Lamp"]))),
+        (12.0, press((150, 126))),
+    ]);
+    fake.nodes.replace(shop(["Lamp", "Cup"]));
+    guide(&fake, vec![buy, done()]);
+    assert_eq!(fake.states(), [State::Moved, State::Looking, State::Done]);
+}
+
+/// A browser: a tab strip and, under it, the page.
+fn page(title: &str, link: &str) -> (WindowInfo, Vec<UiNode>) {
+    let w = WindowInfo {
+        process_name: "chrome.exe".into(),
+        class_name: "Chrome_WidgetWin_1".into(),
+        title: format!("{title} - Google Chrome"),
+        ..window()
+    };
+    let all = vec![
+        node("Window", "", w.rect, 0),
+        node("TabItem", "Shop", Rect::from_xywh(100, 100, 40, 10), 1),
+        node("TabItem", "Mail", Rect::from_xywh(142, 100, 40, 10), 1),
+        node("Document", title, Rect::from_xywh(100, 112, 96, 36), 1),
+        node("Hyperlink", link, Rect::from_xywh(104, 116, 30, 10), 1),
+    ];
+    (w, all)
+}
+
+fn on_a_page(at: (i32, i32), stop: Vec<(f64, Act)>, replies: Vec<Value>) -> (Fake, usize) {
+    let (_, mail) = page("Mail", "Inbox");
+    let mail = Act::Screen(page("Mail", "Inbox").0, mail);
+    let mut acts = vec![(3.0, press(at)), (3.1, mail)];
+    acts.extend(stop);
+    let fake = Fake::new(acts);
+    let (shop, nodes) = page("Shop", "Cart");
+    fake.window.replace(shop.clone());
+    fake.nodes.replace(nodes);
+    let q = Question {
+        text: "open the cart".into(),
+        target: Target::Handle(7),
+        prefetched: None,
+        guide: None,
+    };
+    let cart = point(4, "Cart", "Hyperlink", Rect::from_xywh(104, 116, 30, 10));
+    let out = flow::run(&fake, &Replies::new(vec![cart]), &q, &mut |_| {});
+    assert_eq!(out.kind, Kind::Point, "{out:?}");
+    let brain = Replies::new(replies);
+    guide::run(&fake, &brain, "open the cart", &shop, out, true);
+    let asked = brain.count();
+    (fake, asked)
+}
+
+#[test]
+fn a_click_on_another_browser_tab_asks_nothing() {
+    let (w, nodes) = page("Shop", "Cart");
+    let back = vec![(20.0, Act::Screen(w, nodes)), (30.0, Act::Stop)];
+    let (fake, asked) = on_a_page((150, 105), back, vec![]);
+    assert_eq!(asked, 0);
+    assert_eq!(fake.states(), [State::Unsure, State::Moved]); // and back again
+}
+
+#[test]
+fn a_press_on_something_else_in_the_page_goes_on_from_there() {
+    let (fake, asked) = on_a_page((170, 140), vec![], vec![done()]);
+    assert_eq!(asked, 1);
+    assert_eq!(fake.last().state, State::Done);
+}
+
+#[test]
+fn a_hint_that_shows_in_an_empty_field_is_not_typing() {
+    let mut hint = with_field(None);
+    let place = Rect::from_xywh(104, 124, 60, 16);
+    hint.push(node("Text", "Search products", place, 2));
+    let mut typed = with_field(Some("pen"));
+    typed.push(node("Text", "pen", place, 2));
+    let fake = Fake::new(vec![
+        (4.0, Act::Screen(window(), hint)),
+        (20.0, Act::Screen(window(), typed)),
+    ]);
+    fake.nodes.replace(with_field(None));
+    let brain = guide(&fake, vec![field(), done()]);
+    assert_eq!(brain.guide(0)["steps"][0]["typed"], true);
+    assert!(fake.clock() >= Duration::from_secs(22));
+}
+
+#[test]
+fn a_list_that_scrolls_while_the_models_think_is_not_pointed_at() {
+    struct ScrollsMeanwhile<'a>(&'a Fake);
+    impl Brain for ScrollsMeanwhile<'_> {
+        fn point_ask(&self, _: Value) -> Result<Value, SidecarError> {
+            self.0.nodes.replace(list(["Blue", "Green", "Black"]));
+            Ok(red())
+        }
+    }
+    let fake = Fake::new(vec![]);
+    fake.nodes.replace(list(["Red", "Blue", "Green"]));
+    let q = Question {
+        text: "pick red".into(),
+        target: Target::Handle(7),
+        prefetched: None,
+        guide: None,
+    };
+    let out = flow::run(&fake, &ScrollsMeanwhile(&fake), &q, &mut |_| {});
+    assert_eq!(
+        (out.kind, out.reason.as_str()),
+        (Kind::Changed, "control_gone")
+    );
+}
+
+#[test]
+fn a_page_that_keeps_moving_gets_one_extra_look_in_the_whole_guide() {
+    struct Carousel<'a>(&'a Fake, Replies);
+    impl Brain for Carousel<'_> {
+        fn point_ask(&self, params: Value) -> Result<Value, SidecarError> {
+            let dy = i32::try_from(self.1.count()).unwrap() + 3;
+            self.0.nodes.replace(moved_by(dy));
+            self.1.point_ask(params)
+        }
+    }
+    let none = json!({"action": "none", "reason": "both_none", "language": "en"});
+    let fake = Fake::new(vec![(3.0, press(SUM)), (30.0, next()), (60.0, Act::Stop)]);
+    let q = Question {
+        text: "make it bold".into(),
+        target: Target::Handle(7),
+        prefetched: None,
+        guide: None,
+    };
+    let out = flow::run(&fake, &Replies::new(vec![sum()]), &q, &mut |_| {});
+    let brain = Carousel(&fake, Replies::new(vec![none; 3]));
+    guide::run(&fake, &brain, "x", &window(), out, true);
+    assert_eq!(brain.1.count(), 3); // two, then one after "next"
+}
+
+fn number_box(value: Option<&str>) -> Vec<UiNode> {
+    let mut all = with_field(value);
+    all.last_mut().unwrap().control_type = "Spinner".into();
+    all
+}
+
+#[test]
+fn a_number_box_counts_as_typing_also_when_only_the_whole_read_tells() {
+    for vague in [false, true] {
+        let mut fake = Fake::new(vec![
+            (4.0, press((120, 130))),
+            (5.0, Act::Screen(window(), number_box(Some("6")))),
+        ]);
+        fake.vague = vague;
+        fake.nodes.replace(number_box(Some("5")));
+        let first = point(4, "Name", "Spinner", Rect::from_xywh(104, 124, 60, 16));
+        let brain = guide(&fake, vec![first, done()]);
+        assert_eq!(brain.guide(0)["steps"][0]["typed"], true);
+        assert!(fake.clock() < Duration::from_secs(14), "{vague}");
+        assert_eq!(fake.last().state, State::Done);
+    }
+}
+
+/// A window that is too busy to say what is in it.
+fn busy() -> Vec<UiNode> {
+    nodes().into_iter().take(1).collect()
+}
+
+#[test]
+fn a_window_that_does_not_answer_brings_no_pointer_back() {
+    let fake = Fake::new(vec![
+        (3.0, Act::Screen(window(), without_sum())),
+        (10.0, Act::Screen(window(), busy())),
+        (14.0, press(SUM)),
+        (20.0, Act::Stop),
+    ]);
+    let brain = guide(&fake, vec![sum()]);
+    assert_eq!(brain.count(), 0);
+    assert_eq!(fake.states(), [State::Unsure]);
+}
+
+#[test]
+fn a_window_that_does_not_answer_is_not_typing() {
+    let mut fake = Fake::new(vec![
+        (3.0, Act::Screen(window(), busy())),
+        (9.0, Act::Screen(window(), number_box(Some("5")))),
+        (30.0, Act::Stop),
+    ]);
+    fake.vague = true;
+    fake.nodes.replace(number_box(Some("5")));
+    let first = point(4, "Name", "Spinner", Rect::from_xywh(104, 124, 60, 16));
+    let brain = guide(&fake, vec![first]);
+    assert_eq!(brain.count(), 0);
+    assert!(fake.states().is_empty());
+}

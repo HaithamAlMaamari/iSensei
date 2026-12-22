@@ -60,6 +60,17 @@ export interface PointNote {
   lesson?: LessonStep | null;
   /** The team's how-to page the answer came from. */
   doc?: DocPage | null;
+  /** Set in a step-by-step guide. Mirrors Rust `GuideNote`. */
+  guide?: GuideNote | null;
+}
+
+export interface GuideNote {
+  /** The step is typing into a field: the guide goes on when the typing stops. */
+  typing: boolean;
+  /** Name of the "next step" shortcut. */
+  next: string;
+  /** A guide was asked for but can't run now, so this is one answer. */
+  unavailable: boolean;
 }
 
 /** Mirrors Rust `ask::flow::DocView`. */

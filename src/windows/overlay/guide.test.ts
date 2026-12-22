@@ -1,0 +1,107 @@
+import { describe, expect, it } from "vitest";
+import { ar } from "../../i18n/locales/ar";
+import { en } from "../../i18n/locales/en";
+import type { Outcome } from "../question/outcome";
+import { cardFades, cardLines, GUIDE_KEYS, guideSpeech } from "./guide";
+import type { GuideCard, GuideState } from "./guide";
+
+const outcome: Outcome = {
+  kind: "answer",
+  reason: "both_none",
+  language: "en",
+  explanation: "Press Ctrl+S.",
+  risk: [],
+  bestGuess: true,
+  lessSure: false,
+  oneModelOnly: false,
+  keyMissing: false,
+  target: null,
+  point: null,
+  alternatives: [],
+};
+const card = (
+  state: GuideState,
+  o: Partial<Outcome> | null = null,
+  reason = "",
+): GuideCard => ({
+  state,
+  reason,
+  language: "en",
+  outcome: o && { ...outcome, ...o },
+  next: "Ctrl+Shift+Enter",
+});
+const said = (c: GuideCard) =>
+  cardLines(c, "en").map((l) => ("text" in l ? l.text : l.key));
+const t = (key: string) => key;
+
+describe("guide card", () => {
+  it("says a step in words and how to go on", () => {
+    const lines = said(card("words", {}));
+    expect(lines[0]).toBe("Press Ctrl+S.");
+    expect(lines.at(-1)).toBe("guide.nextWhenDone");
+  });
+
+  it("says done with the models' words", () => {
+    expect(said(card("done", { explanation: "It is sorted." }))).toEqual([
+      "guide.done",
+      "It is sorted.",
+    ]);
+  });
+
+  it("never says done when only one model thinks so", () => {
+    const c = card("unsure", {
+      kind: "not_sure",
+      reason: "done_unsure",
+      explanation: "",
+    });
+    expect(said(c)).toEqual(["guide.maybeDone", "guide.lookAgain"]);
+  });
+
+  it("offers to look again when something covers the control", () => {
+    const c = card("unsure", { kind: "changed", reason: "covered" });
+    expect(said(c)).toEqual(["guide.covered", "guide.lookAgain"]);
+  });
+
+  it("never offers to tick off words that are not a step", () => {
+    const cannot = { explanation: "I can't see the next step." };
+    expect(said(card("unsure", cannot)).at(-1)).toBe("guide.lookAgain");
+    const step = { kind: "not_sure" as const, stepInWords: true };
+    expect(said(card("unsure", step)).at(-1)).toBe("guide.nextWhenDone");
+  });
+
+  it("says when the control went out of view", () => {
+    expect(said(card("unsure", null, "gone"))).toEqual([
+      "guide.gone",
+      "guide.lookAgain",
+    ]);
+  });
+
+  it("says why it stopped", () => {
+    expect(said(card("stopped", null, "idle"))).toEqual(["guide.stoppedIdle"]);
+    expect(
+      said(card("stopped", { kind: "cannot_see", reason: "window_private" })),
+    ).toEqual(["answer.privateWindow", "guide.stopped"]);
+  });
+
+  it("only cards that end the guide fade", () => {
+    expect(cardFades("done") && cardFades("stopped")).toBe(true);
+    expect(cardFades("words") || cardFades("looking")).toBe(false);
+  });
+
+  it("reads each new step aloud once", () => {
+    expect(guideSpeech(card("words", {}), "en", t)?.text).toBe("Press Ctrl+S.");
+    expect(guideSpeech(card("moved", {}), "en", t)).toBeNull();
+    expect(guideSpeech(card("looking"), "en", t)).toBeNull();
+    expect(guideSpeech(card("done", {}), "en", t)?.text).toBe(
+      "guide.done Press Ctrl+S.",
+    );
+  });
+
+  it("every key exists in both languages", () => {
+    for (const key of GUIDE_KEYS) {
+      const [ns, name] = key.split(".") as ["guide", keyof typeof en.guide];
+      expect(en[ns][name], key).toBeTruthy();
+      expect(ar[ns][name], key).toBeTruthy();
+    }
+  });
+});

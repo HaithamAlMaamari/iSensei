@@ -31,7 +31,7 @@ One PC and screen size. The 0.1.3 wrong points are listed in the [0.1.3 release 
 
 1. Download `iSensei_<version>_x64-setup.exe` from [Releases](https://github.com/HaithamAlMaamari/iSensei/releases/latest) and run it. No administrator rights needed. The build is not signed yet, so if Windows says "Windows protected your PC", choose **More info**, then **Run anyway**.
 2. Follow the short setup in the window that opens: paste an Anthropic API key and a Google Gemini API key, and iSensei tests each one.
-3. Open any app, press **Ctrl+Shift+Space** and type your question.
+3. Open any app, press **Ctrl+Shift+Space** and type your question. Tick **Guide me step by step** (preview) to be led through the whole task.
 
 Full guide: [docs/installing.md](docs/installing.md).
 

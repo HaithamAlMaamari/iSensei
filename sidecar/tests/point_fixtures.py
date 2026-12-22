@@ -87,9 +87,13 @@ def reply(
     risk: list[str] | None = None,
     unmarked: bool = False,
     also_ok: list[int] | None = None,
+    done: bool | None = None,
+    step: bool | None = None,
 ) -> str:
     return json.dumps(
         {
+            **({} if done is None else {"done": done}),
+            **({} if step is None else {"step_in_words": step}),
             "box": box,
             "answer": answer,
             "risk": risk or [],

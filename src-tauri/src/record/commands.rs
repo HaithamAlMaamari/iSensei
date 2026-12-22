@@ -61,6 +61,8 @@ pub async fn record_start(app: AppHandle, title: String, language: String) -> Re
         .state::<SidecarState>()
         .call("lessons.record.cancel", json!({}), QUICK_TIMEOUT);
 
+    // Only one of them can watch the mouse, and the person is now the teacher.
+    crate::ask::stop_guide(&app);
     let (tx, rx) = mpsc::channel();
     let watching = backend().watch(tx).map_err(|e| match e {
         WatchError::NotSupported => "not_supported".to_owned(),

@@ -17,6 +17,7 @@ import {
   currentLanguage,
 } from "../../i18n";
 import { noteLines } from "./note";
+import { cardFades, cardLines, type GuideCardEvent } from "./guide";
 import { bubbleLayout, withHeight } from "../../i18n/bubble";
 import { loadFonts } from "../../i18n/fonts";
 import { directionOf } from "../../lib/app";
@@ -35,6 +36,9 @@ loadFonts();
 /** How long an answer stays beside the pointer before both fade away. */
 const ANSWER_MS = 60_000;
 
+/** How long "done" or "stopped" stays. */
+const CARD_MS = 15_000;
+
 const POINTER_W = 24;
 const POINTER_H = 30;
 
@@ -48,6 +52,7 @@ function OverlayWindow() {
     frame: { kind: "hidden", done: true },
     event: null,
   });
+  const [card, setCard] = useState<GuideCardEvent | null>(null);
   const raf = useRef(0);
 
   useEffect(() => {
@@ -68,6 +73,7 @@ function OverlayWindow() {
       "isensei://flight",
       ({ payload }) => {
         cancelAnimationFrame(raf.current);
+        setCard(null);
         const start = performance.now();
         const tick = (now: number) => {
           const frame = frameAt(payload.legs, now - start);
@@ -82,18 +88,27 @@ function OverlayWindow() {
     const unHide = win.listen("isensei://hide", () => {
       cancelAnimationFrame(raf.current);
       setView({ frame: { kind: "hidden", done: true }, event: null });
+      setCard(null);
     });
+    const unCard = win.listen<GuideCardEvent>(
+      "isensei://guide-card",
+      ({ payload }) => setCard(payload),
+    );
 
     return () => {
       cancelAnimationFrame(raf.current);
       window.removeEventListener("resize", report);
       unFlight.then((f) => f());
       unHide.then((f) => f());
+      unCard.then((f) => f());
     };
   }, []);
 
   // Hide a landed answer after a while, unless a newer flight replaced it.
-  const landed = view.frame.kind === "landed" ? view.event?.id : undefined;
+  // In a guide it stays until the step is done; the core hides it.
+  const guiding = view.event?.note?.guide?.unavailable === false;
+  const landed =
+    view.frame.kind === "landed" && !guiding ? view.event?.id : undefined;
   useEffect(() => {
     if (landed === undefined) return;
     const timer = setTimeout(() => {
@@ -106,7 +121,14 @@ function OverlayWindow() {
     return () => clearTimeout(timer);
   }, [landed]);
 
+  useEffect(() => {
+    if (!card || !cardFades(card.card.state)) return;
+    const timer = setTimeout(() => setCard(null), CARD_MS);
+    return () => clearTimeout(timer);
+  }, [card]);
+
   const { frame, event } = view;
+  if (card) return <Card event={card} />;
   if (!event) return null;
   const monitor = event.monitor;
   const target =
@@ -270,6 +292,33 @@ function NoteBubble({ at, event }: { at: Point; event: FlightEvent }) {
           {"text" in l ? l.text : t(l.key, l.options ?? {})}
         </div>
       ))}
+    </div>
+  );
+}
+
+/** A guide's message with no pointer, near the bottom of the screen. */
+function Card({ event }: { event: GuideCardEvent }) {
+  const { card } = event;
+  const lang = isLanguage(card.language) ? card.language : currentLanguage();
+  const t = i18n.getFixedT(lang);
+  return (
+    <div className="card-place">
+      <div
+        className="bubble answer card"
+        data-state={card.state}
+        lang={lang}
+        dir={lang === "ar" ? "rtl" : "ltr"}
+      >
+        {cardLines(card, lang).map((l, i) => (
+          <div
+            key={i}
+            className={`line ${i === 0 ? "words" : "small"}`}
+            dir="auto"
+          >
+            {"text" in l ? l.text : t(l.key, l.options ?? {})}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

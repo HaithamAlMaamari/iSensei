@@ -24,12 +24,12 @@ const SCENARIOS: &str = include_str!("fixtures/scenarios.json");
 // ------------------------------------------------------------- fake window
 
 #[derive(Clone)]
-struct FakeOs {
-    window: Option<WindowInfo>,
-    nodes: Vec<UiNode>,
+pub(super) struct FakeOs {
+    pub(super) window: Option<WindowInfo>,
+    pub(super) nodes: Vec<UiNode>,
 }
 
-fn window() -> WindowInfo {
+pub(super) fn window() -> WindowInfo {
     WindowInfo {
         handle: 7,
         process_id: 1,
@@ -45,7 +45,7 @@ fn window() -> WindowInfo {
     }
 }
 
-fn node(t: &str, n: &str, r: Rect, depth: u32) -> UiNode {
+pub(super) fn node(t: &str, n: &str, r: Rect, depth: u32) -> UiNode {
     UiNode {
         control_type: t.into(),
         name: n.into(),
@@ -58,7 +58,7 @@ fn node(t: &str, n: &str, r: Rect, depth: u32) -> UiNode {
     }
 }
 
-fn nodes() -> Vec<UiNode> {
+pub(super) fn nodes() -> Vec<UiNode> {
     vec![
         node("Window", "Calc", Rect::from_xywh(100, 100, 96, 48), 0),
         node("Button", "Sum", Rect::from_xywh(104, 104, 16, 16), 1),
@@ -190,6 +190,7 @@ fn question(text: &str) -> Question {
         text: text.into(),
         target: Target::Handle(7),
         prefetched: None,
+        guide: None,
     }
 }
 
@@ -518,7 +519,7 @@ fn a_covered_control_is_refused() {
     });
     let (out, _) = run(&eyes, &brain, "How do I make text bold?");
     assert_eq!(out.kind, Kind::Point);
-    assert!(out.look_again.is_some());
+    assert!(out.pointed.is_some_and(|p| p.behind_us));
 }
 
 #[test]

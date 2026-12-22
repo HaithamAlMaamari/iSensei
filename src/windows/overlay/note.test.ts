@@ -57,6 +57,21 @@ describe("answer bubble", () => {
     expect(keys).toContain("answer.disabled");
   });
 
+  it("in a guide says how to go on and stop, and what typing does", () => {
+    const guide = {
+      typing: true,
+      next: "Ctrl+Shift+Enter",
+      unavailable: false,
+    };
+    const keys = noteLines({ ...base, guide }).map(keyOf);
+    expect(keys.slice(-2)).toEqual(["guide.typing", "guide.keys"]);
+    expect(keys).not.toContain("answer.youClick");
+    const off = { typing: false, next: "", unavailable: true };
+    expect(noteLines({ ...base, guide: off }).map(keyOf)).toContain(
+      "guide.unavailable",
+    );
+  });
+
   it("every key exists in both languages", () => {
     const all = noteLines({
       ...base,
