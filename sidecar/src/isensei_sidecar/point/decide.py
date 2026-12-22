@@ -316,7 +316,11 @@ class _Run:
         picks = tuple(_pick(o, parse_size) for o in outcomes)
         self.rounds.append(Round(kind="size", picks=picks))
         size = picks[0].size
-        if size is None or any(q.size != size or q.confidence == "low" for q in picks):
+        # Both saying that no number was given leaves no doubt about a number.
+        unsaid = size == (None, None)
+        if size is None or any(
+            q.size != size or (q.confidence == "low" and not unsaid) for q in picks
+        ):
             return self.not_sure("size_unclear")
         columns, rows = (n or UNSAID for n in size)
         if columns > sizes.columns or rows > sizes.rows:

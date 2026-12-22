@@ -79,12 +79,21 @@ def test_a_number_that_was_not_said_becomes_a_small_one() -> None:
     assert "لاحقًا" in d.explanation
 
 
+def test_a_table_with_no_size_given_is_two_by_two_however_sure_they_are() -> None:
+    d, _ = run(size(None, None, "low"), size(None, None), "Put a table here")
+    assert d.action == "point"
+    assert d.explanation.startswith("Press the square in column 2, row 2")
+    assert "add more rows or columns later" in d.explanation
+
+
 @pytest.mark.parametrize(
     ("picker", "checker", "reason"),
     [
         (size(4, 3), size(3, 4), "size_unclear"),
         (size(4, 3), size(4, None), "size_unclear"),
         (size(4, 3, "low"), size(4, 3), "size_unclear"),
+        (size(5, None, "low"), size(5, None), "size_unclear"),
+        (size(None, None, "low"), size(None, 3), "size_unclear"),
         (size(4, 3), "no idea", "size_unclear"),
         (size(0, 3), size(0, 3), "size_unclear"),
         (size(12, 3), size(12, 3), "size_too_big"),
