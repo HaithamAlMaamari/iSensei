@@ -566,3 +566,13 @@ def test_a_field_reported_on_top_of_another_field_is_not_pointed_at() -> None:
     assert d.action == "point" and d.target is not None and d.target.id == 6
     d, _ = run({"picker": [reply(7)], "checker": [reply(7)]}, snap=_shift(snapshot(), 7, -10))
     assert d.action == "point"
+
+
+def test_the_last_look_does_not_make_the_picker_sure_of_a_container() -> None:
+    first = [reply(7, confidence="medium"), reply(7, confidence="medium")]
+    d, _ = run(
+        {"picker": [*first, reply(7)], "checker": [reply(8), reply(7), reply(7)]},
+        snap=_with_document(7),
+    )
+    assert d.action == "not_sure" and d.reason == "container_unsure"
+    assert d.rounds[-1].kind == "weigh"

@@ -233,7 +233,9 @@ class _Run:
             and q.box is not None
             and q.confidence == "high"
             and self.same_control(q.box, c.id)
-            for q in self.all_picks()
+            for r in self.rounds
+            if r.kind != "weigh"  # always high there, so it would say nothing
+            for q in r.picks
         ):
             # A container (the sheet, a pane, a list) is rarely the control itself:
             # both models settling on one usually means neither found the real
