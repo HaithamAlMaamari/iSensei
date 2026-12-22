@@ -4,7 +4,7 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
-## [0.1.4] - not released yet
+## [0.1.4] - 2026-12-23
 
 Adds "Guide me step by step" as a preview, for desktop apps and websites in Chrome, and stops LibreOffice Calc's folder paths from being sent to your models.
 
