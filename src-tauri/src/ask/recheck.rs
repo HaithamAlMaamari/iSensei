@@ -117,7 +117,7 @@ fn inside_window(r: Rect, window: &Rect) -> Recheck {
     }
 }
 
-fn same_text(a: &str, b: &str) -> bool {
+pub(super) fn same_text(a: &str, b: &str) -> bool {
     let norm = |s: &str| {
         s.split_whitespace()
             .collect::<Vec<_>>()

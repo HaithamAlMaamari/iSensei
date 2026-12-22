@@ -9,9 +9,10 @@ use std::time::Instant;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
+use super::on_top::{OnTop, Place, on_top};
 use super::recheck::{Chosen, Recheck, recheck};
 use crate::see::ReadOptions;
-use crate::see::platform::{SeeError, Target, WalkLimits};
+use crate::see::platform::{PointedElement, SeeError, Target, WalkLimits};
 use crate::see::types::{Image, Rect, Snapshot, Status, WindowInfo};
 use crate::sidecar::SidecarError;
 
@@ -20,6 +21,11 @@ pub trait Eyes {
     fn read(&self, target: Target, opts: &ReadOptions) -> Result<Snapshot, SeeError>;
     /// Handle of the app window in front now (iSensei's own windows skipped), if known.
     fn foreground(&self) -> Option<u64>;
+    /// The control at this screen point, in whatever window is on top there.
+    fn element_at(&self, x: i32, y: i32) -> Result<Option<PointedElement>, SeeError> {
+        let _ = (x, y);
+        Err(SeeError::NotSupported)
+    }
 }
 
 /// Asks the sidecar's `point.ask`. The real one wraps the sidecar; tests replay.
@@ -123,6 +129,10 @@ pub struct Outcome {
     pub doc: Option<DocView>,
     /// Where the time went, for tuning. Never holds content.
     pub timings: AskTimings,
+    /// The question box hid the control from the last check, so look again once the
+    /// box is hidden, before pointing.
+    #[serde(skip)]
+    pub look_again: Option<(Chosen, Place)>,
 }
 
 /// Milliseconds per step of one question.
@@ -162,7 +172,17 @@ impl Outcome {
             lesson: None,
             doc: None,
             timings: AskTimings::default(),
+            look_again: None,
         }
+    }
+}
+
+impl Outcome {
+    /// Something else would take the press: say so instead of pointing.
+    pub fn cover(&mut self) {
+        self.kind = Kind::Changed;
+        self.reason = "covered".into();
+        self.point = None;
     }
 }
 
@@ -314,18 +334,29 @@ fn run_timed(
         }
     };
     let verdict = recheck(&window, &snap.menus, &chosen, &after, eyes.foreground());
-    t.recheck = ms(step);
     match verdict {
-        Recheck::Here(r) => {
-            let (x, y) = r.center();
-            out.kind = Kind::Point;
-            out.point = Some(ScreenPoint { x, y });
+        Recheck::Here(rect) => {
+            let place = Place::new(rect, after.window.as_ref().unwrap_or(&window), &after.menus);
+            let look = |x, y| eyes.element_at(x, y);
+            match on_top(&chosen, &place, std::process::id(), look) {
+                OnTop::Clear(p) => {
+                    out.kind = Kind::Point;
+                    out.point = Some(p);
+                }
+                OnTop::BehindUs(p) => {
+                    out.kind = Kind::Point;
+                    out.point = Some(p);
+                    out.look_again = Some((chosen, place));
+                }
+                OnTop::Covered => out.cover(),
+            }
         }
         Recheck::Changed(code) => {
             out.kind = Kind::Changed;
             out.reason = code.into();
         }
     }
+    t.recheck = ms(step);
     out
 }
 

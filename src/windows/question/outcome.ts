@@ -118,6 +118,7 @@ const CANNOT_SEE_KEYS: Record<string, string> = {
 const CHANGED_KEYS: Record<string, string> = {
   not_in_front: "answer.notInFront",
   minimized: "answer.minimized",
+  covered: "answer.covered",
 };
 
 /** Notes that qualify an answer: how sure, and how it was found. */

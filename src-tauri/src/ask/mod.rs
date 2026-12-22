@@ -2,7 +2,7 @@
 //!
 //! Hotkey → remember the app window in front → typed question → read that window
 //! (`see`, with the privacy gate) → `point.ask` in the sidecar (two models must agree)
-//! → re-check the control is still there → fly the pointer with the explanation,
+//! → re-check the control is still there and nothing covers it → fly the pointer with the explanation,
 //! or say plainly why not. iSensei only points; it never clicks or types.
 //!
 //! [`flow`] is plain Rust over two traits and is tested with a fake window and
@@ -10,6 +10,7 @@
 
 pub mod commands;
 pub mod flow;
+pub mod on_top;
 pub mod recheck;
 
 use std::sync::Mutex;
@@ -20,7 +21,7 @@ use std::time::{Duration, Instant};
 use tauri::{App, AppHandle, Manager};
 
 use crate::overlay::platform::OverlayPlatform;
-use crate::see::platform::{SeeError, Target, WindowReader};
+use crate::see::platform::{PointedElement, SeeError, Target, WindowReader};
 use crate::see::types::Snapshot;
 use crate::see::{ReadOptions, read_window_blocking};
 
@@ -177,6 +178,24 @@ pub fn other_app_in_front(timeout: Duration) -> Option<u64> {
         })
         .ok()?;
     rx.recv_timeout(timeout).ok().flatten()
+}
+
+/// The control at a screen point. Gives up after `timeout`, so an app that hangs
+/// while it is asked cannot hang the answer.
+pub fn element_at_within(
+    x: i32,
+    y: i32,
+    timeout: Duration,
+) -> Result<Option<PointedElement>, SeeError> {
+    let (tx, rx) = mpsc::channel();
+    std::thread::Builder::new()
+        .name("isensei-on-top".into())
+        .spawn(move || {
+            let _ = tx.send(crate::see::platform::backend().element_at(x, y));
+        })
+        .map_err(|e| SeeError::Os(e.to_string()))?;
+    rx.recv_timeout(timeout)
+        .unwrap_or_else(|_| Err(SeeError::Os("timed out".into())))
 }
 
 /// Called by the hotkey just before the question box opens: remember which app

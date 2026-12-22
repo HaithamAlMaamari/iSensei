@@ -6,6 +6,7 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ### Fixed
 
+- Just before pointing, iSensei looks at what is on top at that spot. If a pop-up, an open list or another window covers the control, it says so and doesn't point. Controls behind a web page's pop-up are still in the list a browser gives, so a wrong point was possible there.
 - Chrome Incognito windows are treated as private, like Edge InPrivate and Firefox private windows: iSensei does not capture or read them. Chrome says a window is Incognito only in the name it gives accessibility tools, so that name is now checked before anything is captured, and again after reading.
 - Open menus are read: iSensei adds an app's open menu and its submenus to the picture of the window and lists their items, including Paint's, which it could not see before. Controls hidden behind an open menu are left out. A browser's own menus and pop-ups are not captured, because they can hold saved addresses, cards and passwords.
 - LibreOffice in Arabic: open submenus get their true place on screen (they were reported on the wrong side), and every other control is placed more exactly (boxes could be about 20 pixels off).

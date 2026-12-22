@@ -51,6 +51,8 @@ export const en = {
       "The window changed while I was looking, so I won't point. Ask again.",
     notInFront:
       "You switched to another window, so I won't point. Go back to it and ask again.",
+    covered:
+      "Something is covering that control, so I won't point. Close the pop-up or list on top of it, then ask again.",
     noWindow: "Click the app you want help with, then ask again.",
     minimized: "That window is minimized. Open it, then ask again.",
     privateWindow:
