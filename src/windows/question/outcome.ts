@@ -251,3 +251,8 @@ export const ALL_KEYS: string[] = [
   ...Object.values(CANNOT_SEE_KEYS),
   ...Object.values(CHANGED_KEYS),
 ];
+
+/** The guide choice is for one question: it ends once that question points or guides. */
+export function guideStarted(o: Outcome): boolean {
+  return o.kind === "point" || o.guiding === true;
+}

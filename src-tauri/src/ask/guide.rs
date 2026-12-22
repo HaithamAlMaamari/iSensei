@@ -15,11 +15,13 @@ use std::time::Duration;
 use serde::Serialize;
 use serde_json::{Value, json};
 
+use super::again::{self, Place, value_at};
 use super::flow::{self, Brain, Eyes, Kind, Outcome, Question, recheck_options};
 use super::on_top::{OnTop, on_top};
 use super::recheck::{Chosen, Recheck, recheck, same_text};
+use crate::see::is_browser;
 use crate::see::platform::{PointedElement, SeeError, Target};
-use crate::see::types::{Rect, Snapshot, WindowInfo};
+use crate::see::types::{Rect, Snapshot, UiNode, WindowInfo};
 
 /// Most paid questions in one guide, the first included.
 pub const MAX_STEPS: u32 = 15;
@@ -30,6 +32,8 @@ pub const IDLE: Duration = Duration::from_secs(5 * 60);
 const POLL: Duration = Duration::from_millis(200);
 /// How often it looks at the app in front and at the pointed control.
 const LOOK_EVERY: Duration = Duration::from_secs(1);
+/// How often it reads the window when the spot alone can't tell that the page scrolled.
+const READ_EVERY: Duration = Duration::from_secs(2);
 /// Looks in a row that must say the same before the guide acts on them.
 const SURE: u32 = 2;
 /// Typing is over when the field has not changed for this long.
@@ -220,6 +224,8 @@ impl Guide<'_> {
         let mut trail = Trail::default();
         let mut out = first;
         let mut asked = 1;
+        // A second look that found nothing: this page keeps moving, so don't pay for more.
+        let mut in_vain = false;
         loop {
             trail.follow(&out);
             let end = if out.kind == Kind::Point {
@@ -265,12 +271,11 @@ impl Guide<'_> {
                 let look_again = tries < 2
                     && match out.kind {
                         Kind::Changed => out.reason != "covered",
-                        Kind::Answer => {
-                            !out.done && !out.step_in_words && self.changed_since(before)
-                        }
-                        Kind::NotSure => self.changed_since(before),
+                        Kind::Answer if out.done || out.step_in_words => false,
+                        Kind::Answer | Kind::NotSure => !in_vain && self.changed_since(before),
                         _ => false,
                     };
+                in_vain |= tries == 2 && out.kind != Kind::Point && !out.done;
                 if !look_again {
                     break;
                 }
@@ -326,6 +331,7 @@ impl Guide<'_> {
             return End::Again;
         };
         let typing = takes_text(&pointed.chosen.control_type);
+        let twins = pointed.around.twins;
         let mut spot = out.point.unwrap_or_else(|| {
             let (x, y) = pointed.place.rect.center();
             flow::ScreenPoint { x, y }
@@ -333,13 +339,16 @@ impl Guide<'_> {
         let look = |x: i32, y: i32| self.stage.element_at(x, y);
         let first = look(px(spot.x), px(spot.y));
         // The app names the control at its spot, so another name there means it moved.
+        // Fields answer with their text, and twins with the same name.
         let mut named = is_it(&first, &pointed.chosen);
+        let must_read = |named: bool| typing || twins || !named;
         let mut field = Field::new(text_at(first));
         let (mut away, mut missing, mut pressed) = (0, 0, false);
         let mut last = self.stage.clock();
         let mut next_look = last + LOOK_EVERY;
+        let mut next_read = last + READ_EVERY;
         let mut checks: Vec<Duration> = Vec::new();
-        let mut other_press: Option<Duration> = None;
+        let mut other_press: Option<(Duration, i32, i32)> = None;
         // Why the pointer is hidden, while the control can't be pointed at.
         let mut lost: Option<&'static str> = None;
         loop {
@@ -360,7 +369,10 @@ impl Guide<'_> {
                 }
                 Some(Event::Press { x, y }) => {
                     last = now;
-                    if lost.is_none() && self.hits(&pointed.window, &pointed.place.rect, x, y) {
+                    if lost.is_none()
+                        && self.hits(&pointed.window, &pointed.place.rect, x, y)
+                        && !self.scrolled_under(&pointed, x, y)
+                    {
                         let greyed = out.target.as_ref().is_some_and(|t| !t.enabled)
                             && !matches!(look(x, y), Ok(Some(e)) if e.node.enabled);
                         if greyed {
@@ -371,7 +383,7 @@ impl Guide<'_> {
                         }
                         pressed = true;
                     } else {
-                        other_press = Some(now);
+                        other_press = Some((now, x, y));
                         checks = AFTER_OTHER_PRESS.iter().map(|d| now + *d).collect();
                     }
                 }
@@ -411,17 +423,23 @@ impl Guide<'_> {
             let there = still_there(&pointed, look)
                 && (!named || passing || typing || is_it(&at, &pointed.chosen));
             missing = if there { 0 } else { missing + 1 };
-            if check || missing >= SURE || lost.is_some() {
+            let text = text_at(at);
+            let read = field.differs(text) || (must_read(named) && now >= next_read);
+            if check || read || missing >= SURE || lost.is_some() {
+                next_read = now + READ_EVERY;
                 let found = self.find(&pointed);
-                if let Found::Moved(rect, window) = &found {
+                if let Found::Moved(rect, window, around) = &found {
                     // The window moved or the page scrolled: follow it, for free.
+                    let value = pointed.around.value.take();
+                    pointed.around = around.clone();
+                    pointed.around.value = value;
                     pointed.place.frame = window.rect;
                     pointed.window = window.clone();
                     pointed.chosen.rect = *rect;
                     pointed.place.rect = *rect;
                 }
                 let open = match &found {
-                    Found::Gone => None,
+                    Found::Gone { .. } => None,
                     Found::Unknown => continue,
                     _ => match on_top(&pointed.chosen, &pointed.place, std::process::id(), look) {
                         OnTop::Clear(p) => Some(p),
@@ -429,42 +447,57 @@ impl Guide<'_> {
                     },
                 };
                 let trouble = match (&found, open) {
+                    (Found::Same(value), Some(_)) if lost.is_none() => {
+                        missing = 0;
+                        // The app's own word for it: a hint such as "Search" that shows
+                        // in an empty field is not something the person typed.
+                        if typing && *value == pointed.around.value && !field.changed() {
+                            field = Field::new(text);
+                        }
+                        None
+                    }
                     (_, Some(p)) => {
                         missing = 0;
-                        if lost.take().is_some() || matches!(found, Found::Moved(..)) {
-                            spot = p;
-                            named = is_it(&look(px(p.x), px(p.y)), &pointed.chosen);
-                            out.point = Some(p);
-                            out.pointed = Some(pointed.clone());
-                            self.show(State::Moved, "", Some(out));
-                        }
+                        lost = None;
+                        spot = p;
+                        named = is_it(&look(px(p.x), px(p.y)), &pointed.chosen);
+                        out.point = Some(p);
+                        out.pointed = Some(pointed.clone());
+                        self.show(State::Moved, "", Some(out));
                         continue;
                     }
-                    (Found::Gone, None) => {
+                    (Found::Gone { scrolled, page }, None) => {
                         // Typing or pressing in it closed it: that was the step.
-                        if pressed || field.changed() {
+                        if field.changed() || pressed && !scrolled {
                             return End::Done {
                                 typed: field.changed(),
                             };
                         }
                         // A press somewhere else took the person on. Without one (a
                         // scroll, another tab), a new question is theirs to ask for.
-                        let recent = other_press.is_some_and(|at| now - at <= RECENT_PRESS);
-                        if recent && (check || missing >= SURE) {
+                        // In a browser only a press in the page counts: not one on its
+                        // tabs or its address bar.
+                        let recent = other_press.is_some_and(|(at, x, y)| {
+                            now - at <= RECENT_PRESS
+                                && (!pointed.place.web || page.iter().any(|r| contains(r, x, y)))
+                        });
+                        if recent && !scrolled {
                             return End::Again;
                         }
-                        "gone"
+                        Some("gone")
                     }
-                    _ => "covered",
+                    _ => Some("covered"),
                 };
-                if lost != Some(trouble) && (trouble == "gone" || missing >= SURE) {
-                    lost = Some(trouble);
-                    self.show(State::Unsure, trouble, None);
+                if let Some(why) = trouble {
+                    if lost != trouble && (why == "gone" || missing >= SURE) {
+                        lost = trouble;
+                        self.show(State::Unsure, why, None);
+                    }
+                    continue;
                 }
-                continue;
             }
             if typing && there {
-                if field.look(text_at(at), now) {
+                if field.look(text, now) {
                     last = now;
                 }
                 if field.changed() && now.saturating_sub(field.since) >= TYPING_REST {
@@ -513,7 +546,7 @@ impl Guide<'_> {
 
     /// The press is on the control, wherever its window is now.
     fn hits(&self, window: &WindowInfo, rect: &Rect, x: i32, y: i32) -> bool {
-        let inside = |r: &Rect| x >= r.left && x < r.right && y >= r.top && y < r.bottom;
+        let inside = |r: &Rect| contains(r, x, y);
         if inside(rect) {
             return true;
         }
@@ -533,6 +566,26 @@ impl Guide<'_> {
             ))
     }
 
+    /// The page scrolled and this press was on what is at the control's old place now.
+    fn scrolled_under(&self, p: &flow::Pointed, x: i32, y: i32) -> bool {
+        // On another page the press has already done its work.
+        let same_page = |w: &WindowInfo| w.handle == p.window.handle && w.title == p.window.title;
+        if !self.stage.front().as_ref().is_some_and(same_page) {
+            return false;
+        }
+        match self.stage.element_at(x, y) {
+            Ok(Some(e)) if !same_text(&e.node.name, &p.chosen.name) => {
+                p.around.was_elsewhere(&e.node)
+            }
+            _ if p.around.twins => match self.find(p) {
+                Found::Moved(rect, ..) => !contains(&rect, x, y),
+                Found::Gone { scrolled, .. } => scrolled,
+                _ => false,
+            },
+            _ => false,
+        }
+    }
+
     /// Looks for the control again in the same window.
     fn find(&self, p: &flow::Pointed) -> Found {
         let after = match self
@@ -540,24 +593,40 @@ impl Guide<'_> {
             .read(Target::Handle(p.window.handle), &recheck_options())
         {
             Ok(s) => s,
-            Err(SeeError::WindowGone) => return Found::Gone,
+            Err(SeeError::WindowGone) => return Found::closed(),
             Err(_) => return Found::Unknown,
         };
         let Some(window) = after.window.clone() else {
-            return Found::Gone;
+            return Found::closed();
         };
-        let rect = match recheck(&p.window, &p.menus, &p.chosen, &after, None) {
-            Recheck::Here(rect) => rect,
-            Recheck::Changed("minimized") => return Found::Unknown,
-            Recheck::Changed(_) => match scrolled_to(p, &window, &after) {
-                Some(rect) => rect,
-                None => return Found::Gone,
-            },
+        let by_place = recheck(&p.window, &p.menus, &p.chosen, &after, None);
+        if by_place == Recheck::Changed("minimized") {
+            return Found::Unknown;
+        }
+        let gone = |scrolled| {
+            let page =
+                |n: &&UiNode| is_browser(&window.process_name) && n.control_type == "Document";
+            Found::Gone {
+                scrolled,
+                page: after.nodes.iter().filter(page).map(|n| n.rect).collect(),
+            }
+        };
+        let rect = match (
+            p.around.find(&p.chosen, &p.window, &window, &after),
+            by_place,
+        ) {
+            (Some(Place::At(rect)), _) | (None, Recheck::Here(rect)) => rect,
+            (Some(Place::Gone { scrolled }), _) => return gone(scrolled),
+            (None, Recheck::Changed(_)) => return gone(false),
+        };
+        let chosen = Chosen {
+            rect,
+            ..p.chosen.clone()
         };
         if rect == p.place.rect && window.rect == p.window.rect {
-            Found::Same
+            Found::Same(value_at(&chosen, &after.nodes))
         } else {
-            Found::Moved(rect, window)
+            Found::Moved(rect, window, again::Around::new(&chosen, &after.nodes))
         }
     }
 
@@ -620,31 +689,31 @@ impl Guide<'_> {
 
 /// Where the pointed control is now.
 enum Found {
-    Same,
-    Moved(Rect, WindowInfo),
-    Gone,
+    /// Where it was, with the text in it when it is a field.
+    Same(Option<String>),
+    Moved(Rect, WindowInfo, again::Around),
+    Gone {
+        /// What was around it is still there, further up or down.
+        scrolled: bool,
+        /// In a browser: where web pages show in its window.
+        page: Vec<Rect>,
+    },
     /// It can't be told; try again later.
     Unknown,
 }
 
-/// The control further up or down the same page: the only one with its name, type and
-/// size. The window's title must be the same, so that a "Next" button on another page
-/// is never taken for this one.
-fn scrolled_to(p: &flow::Pointed, window: &WindowInfo, after: &Snapshot) -> Option<Rect> {
-    let c = &p.chosen;
-    if c.name.trim().is_empty() || window.title != p.window.title {
-        return None;
+impl Found {
+    /// Its window is gone.
+    fn closed() -> Self {
+        Self::Gone {
+            scrolled: false,
+            page: vec![],
+        }
     }
-    let mut same = after
-        .candidates
-        .iter()
-        .filter(|n| n.control_type == c.control_type && same_text(&n.name, &c.name));
-    let rect = same.next()?.rect;
-    let close = |a: i32, b: i32| (a - b).abs() <= 2;
-    (same.next().is_none()
-        && close(rect.width(), c.rect.width())
-        && close(rect.height(), c.rect.height()))
-    .then_some(rect)
+}
+
+fn contains(r: &Rect, x: i32, y: i32) -> bool {
+    x >= r.left && x < r.right && y >= r.top && y < r.bottom
 }
 
 /// A field: the step is typing, not one press.
@@ -689,6 +758,11 @@ impl Field {
         true
     }
 
+    /// This look says something else than the last one.
+    fn differs(&self, text: Option<u64>) -> bool {
+        text.is_some() && text != self.now
+    }
+
     fn changed(&self) -> bool {
         self.now != self.first
     }
@@ -717,11 +791,9 @@ fn hash(v: &impl Hash) -> u64 {
     h.finish()
 }
 
-/// The app says that this control is at the spot, by name and type.
+/// The app says that this control is at the spot, by name.
 fn is_it(at: &Result<Option<PointedElement>, SeeError>, chosen: &Chosen) -> bool {
-    matches!(at, Ok(Some(e)) if e.node.control_type == chosen.control_type
-        && !chosen.name.trim().is_empty()
-        && same_text(&e.node.name, &chosen.name))
+    matches!(at, Ok(Some(e)) if same_text(&e.node.name, &chosen.name))
 }
 
 /// The pointed control still takes the press. A tooltip or iSensei's own window over it

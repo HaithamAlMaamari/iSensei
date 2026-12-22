@@ -577,3 +577,221 @@ fn stopping_or_a_new_question_ends_the_running_guide() {
     assert!(state.take_guide(Some(first)).is_none());
     assert!(!watching.load(Ordering::SeqCst) && state.is_current(second));
 }
+
+const RED: (i32, i32) = (110, 116);
+
+/// A list that shows three rows, scrolled so that `rows[0]` is on top.
+fn list(rows: [&str; 3]) -> Vec<UiNode> {
+    let mut all = vec![
+        node("Window", "Calc", Rect::from_xywh(100, 100, 96, 48), 0),
+        node("Button", "Close", Rect::from_xywh(180, 100, 16, 10), 1),
+    ];
+    for (row, name) in (0..).zip(rows) {
+        let place = Rect::from_xywh(104, 112 + row * 12, 60, 12);
+        all.push(node("ListItem", name, place, 1));
+    }
+    all
+}
+fn red() -> Value {
+    point(2, "Red", "ListItem", Rect::from_xywh(104, 112, 60, 12))
+}
+
+#[test]
+fn a_row_that_scrolls_away_is_not_swapped_for_the_one_in_its_place() {
+    let fake = Fake::new(vec![
+        (3.0, Act::Screen(window(), list(["Blue", "Green", "Black"]))),
+        (10.0, press(RED)), // on Blue
+        (12.0, Act::Stop),
+    ]);
+    fake.nodes.replace(list(["Red", "Blue", "Green"]));
+    let brain = guide(&fake, vec![red()]);
+    assert_eq!(brain.count(), 0);
+    assert_eq!(fake.states(), [State::Unsure]);
+    assert_eq!(fake.last().reason, "gone");
+}
+
+#[test]
+fn a_row_that_scrolls_one_down_is_followed() {
+    let fake = Fake::new(vec![
+        (3.0, Act::Screen(window(), list(["White", "Red", "Blue"]))),
+        (10.0, press((RED.0, RED.1 + 12))),
+    ]);
+    fake.nodes.replace(list(["Red", "Blue", "Green"]));
+    let brain = guide(&fake, vec![red(), done()]);
+    assert_eq!(fake.states(), [State::Moved, State::Looking, State::Done]);
+    assert_eq!(brain.guide(0)["steps"][0]["name"], "Red");
+    let at = fake.shown.borrow()[0].outcome.as_ref().unwrap().point;
+    assert_eq!(at.map(|p| p.y), Some(130.0));
+}
+
+#[test]
+fn a_press_right_after_a_scroll_is_not_taken_for_the_step() {
+    // Both within one look, before the pointer could follow.
+    let fake = Fake::new(vec![
+        (3.1, Act::Screen(window(), list(["White", "Blue", "Red"]))),
+        (3.2, Act::Screen(window(), list(["Blue", "Red", "Green"]))),
+        (3.3, press(RED)),
+        (12.0, Act::Stop),
+    ]);
+    fake.nodes.replace(list(["Red", "Blue", "Green"]));
+    let brain = guide(&fake, vec![red()]);
+    assert_eq!(brain.count(), 0);
+    assert_eq!(fake.states(), [State::Moved]);
+}
+
+/// Product cards, each with its own "Buy" button.
+fn shop(cards: [&str; 2]) -> Vec<UiNode> {
+    let mut all = vec![node("Window", "Calc", Rect::from_xywh(100, 100, 96, 48), 0)];
+    for (i, name) in (0..).zip(cards) {
+        let y = 102 + i * 20;
+        all.push(node("Text", name, Rect::from_xywh(104, y, 30, 12), 1));
+        all.push(node("Button", "Buy", Rect::from_xywh(140, y, 30, 12), 1));
+    }
+    all
+}
+
+#[test]
+fn the_buy_button_of_another_product_is_not_taken_for_this_one() {
+    let buy = point(2, "Buy", "Button", Rect::from_xywh(140, 102, 30, 12));
+    let fake = Fake::new(vec![
+        (3.0, Act::Screen(window(), shop(["Cup", "Pen"]))),
+        (3.2, press((150, 106))), // Buy, of the cup
+        (12.0, Act::Stop),
+    ]);
+    fake.nodes.replace(shop(["Lamp", "Cup"]));
+    let brain = guide(&fake, vec![buy.clone()]);
+    assert_eq!(brain.count(), 0);
+    assert_eq!(fake.shown.borrow()[0].reason, "gone");
+
+    // Further down, the lamp's button is followed.
+    let fake = Fake::new(vec![
+        (3.0, Act::Screen(window(), shop(["Pen", "Lamp"]))),
+        (12.0, press((150, 126))),
+    ]);
+    fake.nodes.replace(shop(["Lamp", "Cup"]));
+    guide(&fake, vec![buy, done()]);
+    assert_eq!(fake.states(), [State::Moved, State::Looking, State::Done]);
+}
+
+/// A browser: a tab strip and, under it, the page.
+fn page(title: &str, link: &str) -> (WindowInfo, Vec<UiNode>) {
+    let w = WindowInfo {
+        process_name: "chrome.exe".into(),
+        class_name: "Chrome_WidgetWin_1".into(),
+        title: format!("{title} - Google Chrome"),
+        ..window()
+    };
+    let all = vec![
+        node("Window", "", w.rect, 0),
+        node("TabItem", "Shop", Rect::from_xywh(100, 100, 40, 10), 1),
+        node("TabItem", "Mail", Rect::from_xywh(142, 100, 40, 10), 1),
+        node("Document", title, Rect::from_xywh(100, 112, 96, 36), 1),
+        node("Hyperlink", link, Rect::from_xywh(104, 116, 30, 10), 1),
+    ];
+    (w, all)
+}
+
+fn on_a_page(at: (i32, i32), stop: Vec<(f64, Act)>, replies: Vec<Value>) -> (Fake, usize) {
+    let (_, mail) = page("Mail", "Inbox");
+    let mail = Act::Screen(page("Mail", "Inbox").0, mail);
+    let mut acts = vec![(3.0, press(at)), (3.1, mail)];
+    acts.extend(stop);
+    let fake = Fake::new(acts);
+    let (shop, nodes) = page("Shop", "Cart");
+    fake.window.replace(shop.clone());
+    fake.nodes.replace(nodes);
+    let q = Question {
+        text: "open the cart".into(),
+        target: Target::Handle(7),
+        prefetched: None,
+        guide: None,
+    };
+    let cart = point(4, "Cart", "Hyperlink", Rect::from_xywh(104, 116, 30, 10));
+    let out = flow::run(&fake, &Replies::new(vec![cart]), &q, &mut |_| {});
+    assert_eq!(out.kind, Kind::Point, "{out:?}");
+    let brain = Replies::new(replies);
+    guide::run(&fake, &brain, "open the cart", &shop, out, true);
+    let asked = brain.count();
+    (fake, asked)
+}
+
+#[test]
+fn a_click_on_another_browser_tab_asks_nothing() {
+    let (w, nodes) = page("Shop", "Cart");
+    let back = vec![(20.0, Act::Screen(w, nodes)), (30.0, Act::Stop)];
+    let (fake, asked) = on_a_page((150, 105), back, vec![]);
+    assert_eq!(asked, 0);
+    assert_eq!(fake.states(), [State::Unsure, State::Moved]); // and back again
+}
+
+#[test]
+fn a_press_on_something_else_in_the_page_goes_on_from_there() {
+    let (fake, asked) = on_a_page((170, 140), vec![], vec![done()]);
+    assert_eq!(asked, 1);
+    assert_eq!(fake.last().state, State::Done);
+}
+
+#[test]
+fn a_hint_that_shows_in_an_empty_field_is_not_typing() {
+    let mut hint = with_field(None);
+    let place = Rect::from_xywh(104, 124, 60, 16);
+    hint.push(node("Text", "Search products", place, 2));
+    let mut typed = with_field(Some("pen"));
+    typed.push(node("Text", "pen", place, 2));
+    let fake = Fake::new(vec![
+        (4.0, Act::Screen(window(), hint)),
+        (20.0, Act::Screen(window(), typed)),
+    ]);
+    fake.nodes.replace(with_field(None));
+    let brain = guide(&fake, vec![field(), done()]);
+    assert_eq!(brain.guide(0)["steps"][0]["typed"], true);
+    assert!(fake.clock() >= Duration::from_secs(22));
+}
+
+#[test]
+fn a_list_that_scrolls_while_the_models_think_is_not_pointed_at() {
+    struct ScrollsMeanwhile<'a>(&'a Fake);
+    impl Brain for ScrollsMeanwhile<'_> {
+        fn point_ask(&self, _: Value) -> Result<Value, SidecarError> {
+            self.0.nodes.replace(list(["Blue", "Green", "Black"]));
+            Ok(red())
+        }
+    }
+    let fake = Fake::new(vec![]);
+    fake.nodes.replace(list(["Red", "Blue", "Green"]));
+    let q = Question {
+        text: "pick red".into(),
+        target: Target::Handle(7),
+        prefetched: None,
+        guide: None,
+    };
+    let out = flow::run(&fake, &ScrollsMeanwhile(&fake), &q, &mut |_| {});
+    assert_eq!(
+        (out.kind, out.reason.as_str()),
+        (Kind::Changed, "control_gone")
+    );
+}
+
+#[test]
+fn a_page_that_keeps_moving_gets_one_extra_look_in_the_whole_guide() {
+    struct Carousel<'a>(&'a Fake, Replies);
+    impl Brain for Carousel<'_> {
+        fn point_ask(&self, params: Value) -> Result<Value, SidecarError> {
+            let dy = i32::try_from(self.1.count()).unwrap() + 3;
+            self.0.nodes.replace(moved_by(dy));
+            self.1.point_ask(params)
+        }
+    }
+    let none = json!({"action": "none", "reason": "both_none", "language": "en"});
+    let fake = Fake::new(vec![(3.0, press(SUM)), (30.0, next()), (60.0, Act::Stop)]);
+    let q = Question {
+        text: "make it bold".into(),
+        target: Target::Handle(7),
+        prefetched: None,
+        guide: None,
+    };
+    let out = flow::run(&fake, &Replies::new(vec![sum()]), &q, &mut |_| {});
+    let brain = Carousel(&fake, Replies::new(vec![none; 3]));
+    guide::run(&fake, &brain, "x", &window(), out, true);
+    assert_eq!(brain.1.count(), 3); // two, then one after "next"
+}

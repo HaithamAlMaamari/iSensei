@@ -9,6 +9,7 @@ use std::time::Instant;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
+use super::again::{self, Around};
 use super::guide::signature;
 use super::on_top::{OnTop, Place, on_top};
 use super::recheck::{Chosen, Recheck, recheck};
@@ -156,6 +157,8 @@ pub struct Pointed {
     /// Its window when it was last checked, and the menus open over it.
     pub window: WindowInfo,
     pub menus: Vec<Rect>,
+    /// The controls around it, to find it again after a scroll.
+    pub around: Around,
     /// [`super::guide::signature`] of that window, to tell when it changes.
     pub seen: u64,
     /// One of iSensei's own windows hid the control from the check, so look again once
@@ -367,7 +370,15 @@ fn run_timed(
             return out;
         }
     };
-    let verdict = recheck(&window, &snap.menus, &chosen, &after, eyes.foreground());
+    let mut verdict = recheck(&window, &snap.menus, &chosen, &after, eyes.foreground());
+    if let (Recheck::Here(_), Some(now)) = (&verdict, &after.window) {
+        // Same type and place, but the list has scrolled another row there.
+        let around = Around::new(&chosen, &snap.nodes);
+        if around.find(&chosen, &window, now, &after) == Some(again::Place::Gone { scrolled: true })
+        {
+            verdict = Recheck::Changed("control_gone");
+        }
+    }
     match verdict {
         Recheck::Here(rect) => {
             let place = Place::new(rect, after.window.as_ref().unwrap_or(&window), &after.menus);
@@ -377,9 +388,11 @@ fn run_timed(
                 OnTop::Clear(p) | OnTop::BehindUs(p) => {
                     out.kind = Kind::Point;
                     out.point = Some(p);
+                    // Where it is now: the window may have moved since the first read.
+                    let chosen = Chosen { rect, ..chosen };
                     out.pointed = Some(Pointed {
-                        // Where it is now: the window may have moved since the first read.
-                        chosen: Chosen { rect, ..chosen },
+                        around: Around::new(&chosen, &after.nodes),
+                        chosen,
                         place,
                         seen: signature(&after),
                         window: after.window.unwrap_or(window),

@@ -10,6 +10,7 @@
 //! [`flow`] is plain Rust over two traits and is tested with a fake window and
 //! recorded brain replies. [`commands`] wires it to Tauri, the sidecar and the overlay.
 
+mod again;
 pub mod commands;
 pub mod flow;
 pub mod guide;
