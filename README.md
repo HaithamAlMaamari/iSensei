@@ -25,6 +25,8 @@ Calc passes the bar in both languages. Paint is part of a four-app set (Paint, C
 
 Calculator, Windows Settings and LibreOffice Writer were not re-tested for 0.1.3. Their latest result is from the 0.1.2 test, counted together with Paint: 351 questions per language, 97.2% right in English and 95.4% in Arabic, 2 and 4 wrong points. That run replayed earlier answers through the current rules, part of its answer key was fixed after the first run, and Arabic questions on the Windows apps ran with Windows in English: [bench/pointing/CHANGES.md](bench/pointing/CHANGES.md).
 
+For 0.1.4, 100 questions on screens it now reads differently were asked again: 95 right, 1 wrong, 4 "not sure". The full test was not repeated.
+
 One PC and screen size. The 0.1.3 wrong points are listed in the [0.1.3 release notes](docs/releases/v0.1.3.md#test-results).
 
 ## Get started
@@ -42,6 +44,7 @@ Full guide: [docs/installing.md](docs/installing.md).
 - **Says "I'm not sure" instead of guessing** (see [Test results](#test-results)). Test bench details: [bench/](bench/README.md).
 - **Reads answers aloud** in English and Arabic, with the computer's own voice or an Azure or ElevenLabs voice and your own key. Details: [docs/voice.md](docs/voice.md).
 - **Answers from your team's own how-to pages** (preview) before falling back to the models' own knowledge, which it labels as a best guess. Details: [docs/company-docs.md](docs/company-docs.md).
+- **Guides you through a whole task** (preview): tick **Guide me step by step** and it points at each next control after you've pressed the last one, in desktop apps and in Chrome. You still do all the clicking. See [Limits](#limits).
 - **Private.** It sees only the window you ask about, hides passwords and card numbers before anything leaves your PC, and uses your own keys. Details: [docs/privacy.md](docs/privacy.md).
 
 ## Limits
@@ -51,6 +54,8 @@ iSensei is Windows 10 and 11 only, takes typed questions only (it can read its a
 Recorded lessons are a preview: in our lesson test they pointed wrong 0 times in 275 cases, but pointed when they should only 89.8% of the time in English and 85.1% in Arabic (measured before a later fix to how a lesson is picked), and a lesson recorded with the app in one language often says "not sure" on the other. Details: [docs/lessons.md](docs/lessons.md).
 
 Company docs answers are a preview. In the 0.1.3 docs test (98 questions, 5 apps, asked live on the release code) they were right 35 of 39 times in English and 24 of 26 in Arabic on questions that have a page, with 1 wrong answer in Arabic and none in English; all 33 questions that should get no docs answer got none. When a page's next control isn't on screen yet, iSensei answers as a best guess instead of from the page. Details: [docs/company-docs.md](docs/company-docs.md).
+
+Step-by-step guides are a preview. In the main test, 512 questions on saved screens, English was right 247 of 256 times with 2 wrong, and Arabic 246 of 256 with 3 wrong. All 5 wrong answers were on a last screen: it kept pointing when it should have said the task was done. Guides work best when you name the menu or the button: on 76 new Calc and Writer questions that don't, English was right 34 of 38 times with 2 wrong, and Arabic 33 of 38 with 3 wrong, below our bar. On 56 more, English was right 28 of 28 times and Arabic 27 of 28, with none wrong. All figures: [0.1.4 release notes](docs/releases/v0.1.4.md#test-results).
 
 ## Roadmap
 

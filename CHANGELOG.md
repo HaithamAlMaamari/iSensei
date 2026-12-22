@@ -4,6 +4,10 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-23
+
+Adds "Guide me step by step" as a preview, for desktop apps and websites in Chrome, and stops LibreOffice Calc's folder paths from being sent to your models.
+
 ### Added
 
 - **Guide me step by step** (preview): tick it under the question, ask once, and iSensei points at each next control after you've done the step before it. It is off by default, and you still do all the clicking. Both models must agree on every step and on "done"; if only one thinks the task is finished, iSensei says it isn't sure. For typing steps it goes on when the field has not changed for 3 seconds or you press something else, and **Ctrl+Shift+Enter** (or Ctrl+Shift+F9 when another app uses that) says "next" for shortcut keys, passwords and steps with nothing to point at. It follows a recorded lesson or a company page to the end when the first step came from one.
@@ -13,9 +17,9 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ### Fixed
 
-- The grid of squares under Writer's **Table** button: iSensei can now point at it, and points at the one square for the size you asked for, also in Arabic, where the columns start on the right. LibreOffice reports the grid without a name, so it was missing from the list. Both models must read the same size in your question. Buttons behind an open LibreOffice drop-down are left out. The words stay beside the whole grid, so the other squares can be seen.
+- The grid of squares under Writer's **Table** button: iSensei can now point at it, and points at the one square for the size you asked for, also in Arabic, where the columns start on the right. LibreOffice reports the grid without a name, so it was missing from the list. If you give no size, it points at 2 by 2 and says you can add more later. Both models must read the same size in your question. Buttons behind an open LibreOffice drop-down are left out. The words stay beside the whole grid, so the other squares can be seen.
 - In a guide, after you press a button that opens a list or a menu, the words move to its other side, so they don't cover what opened.
-- LibreOffice Calc names its sheet area after the open file's full address, so the folder path, often with the Windows user name in it, was sent to your models although it isn't on screen, and was saved in a lesson when you recorded a click on a cell. Now only the file's name is read. If you recorded a lesson on Calc with an earlier version, open its file and look for `file://` before you share it.
+- LibreOffice Calc names its sheet area after the open file's full address, so the folder path, often with the Windows user name in it, was sent to your models although it isn't on screen, and was saved in a lesson when you recorded a click on a cell. Now only the file's name is read. If you recorded a lesson on Calc with an earlier version, open its file and look for `file://` before you share it. If you find it, record the lesson again, or delete the folders and leave only the file's name.
 - A long answer that has to be cut now ends after a whole sentence where it can, followed by "…".
 - Just before pointing, iSensei looks at what is on top at that spot. If a pop-up, an open list or another window covers the control, it says so and doesn't point. Controls behind a web page's pop-up are still in the list a browser gives, so a wrong point was possible there.
 - Chrome Incognito windows are treated as private, like Edge InPrivate and Firefox private windows: iSensei does not capture or read them. Chrome says a window is Incognito only in the name it gives accessibility tools, so that name is now checked before anything is captured, and again after reading.
@@ -109,7 +113,8 @@ First release, for Windows 10 and 11.
 - Per-user installer (no administrator rights), in English and Arabic.
 - Accuracy on the LibreOffice Calc test set (213 questions per language): English 96.7% right and 0% wrong, Arabic 93.9% right and 0.5% wrong.
 
-[Unreleased]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.0...v0.1.2
 [0.1.0]: https://github.com/HaithamAlMaamari/iSensei/releases/tag/v0.1.0
