@@ -49,9 +49,11 @@ def test_cases_cover_every_screen_of_each_lesson_app(
     real: TestSet, lessons: dict[str, Lesson], cases: list[lb.LessonCase]
 ) -> None:
     assert {c.lesson for c in cases} == set(lessons)
+    # Screens without questions belong to the step-by-step guide tasks.
+    asked = {(i.app, i.state) for i in real.items}
     for lid, lesson in lessons.items():
         app = next(c.screen.split("/")[0] for c in cases if c.lesson == lid)
-        screens = {f"{a}/{s}.{u}" for (a, s, u) in real.screens if a == app}
+        screens = {f"{a}/{s}.{u}" for (a, s, u) in real.screens if a == app and (a, s) in asked}
         if lesson.ui_language == "ar":
             screens = {x for x in screens if x.endswith(".ar")}
         covered = {c.screen for c in cases if c.lesson == lid}

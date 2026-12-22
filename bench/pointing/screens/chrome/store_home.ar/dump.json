@@ -1,0 +1,1117 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "chrome.exe",
+  "title": "‫بيت الباب الأزرق - Google Chrome‬",
+  "class_name": "Chrome_WidgetWin_1",
+  "owner_title": "",
+  "rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  1920,
+  1032
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 14 mirrored 0"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 12,
+  "accessibility": 370,
+  "ocr": 380,
+  "candidates": 0,
+  "total": 799
+ },
+ "counts": {
+  "accessibility_nodes": 60,
+  "ocr_lines": 16,
+  "candidates": 25,
+  "from_accessibility": 25,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "علامة تبويب البحث",
+   "containers": [
+    "بيت الباب الأزرق - Google Chrome"
+   ],
+   "rect": {
+    "left": 1886,
+    "top": 6,
+    "right": 1914,
+    "bottom": 34
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "TabItem",
+   "name": "بيت الباب الأزرق",
+   "containers": [
+    "بيت الباب الأزرق - Google Chrome"
+   ],
+   "automation_id": "view_20",
+   "rect": {
+    "left": 1636,
+    "top": 0,
+    "right": 1892,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إغلاق",
+   "containers": [
+    "بيت الباب الأزرق - Google Chrome"
+   ],
+   "rect": {
+    "left": 1650,
+    "top": 7,
+    "right": 1676,
+    "bottom": 33
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "علامة تبويب جديدة",
+   "containers": [
+    "بيت الباب الأزرق - Google Chrome"
+   ],
+   "rect": {
+    "left": 1614,
+    "top": 0,
+    "right": 1642,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "تصغير",
+   "containers": [
+    "بيت الباب الأزرق - Google Chrome"
+   ],
+   "automation_id": "view_1",
+   "rect": {
+    "left": 91,
+    "top": 0,
+    "right": 137,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "استعادة",
+   "containers": [
+    "بيت الباب الأزرق - Google Chrome"
+   ],
+   "automation_id": "view_3",
+   "rect": {
+    "left": 45,
+    "top": 0,
+    "right": 91,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إغلاق",
+   "containers": [
+    "بيت الباب الأزرق - Google Chrome"
+   ],
+   "ocr_text": "X",
+   "automation_id": "view_4",
+   "rect": {
+    "left": 0,
+    "top": 0,
+    "right": 45,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "رجوع",
+   "containers": [
+    "بيت الباب الأزرق - Google Chrome"
+   ],
+   "automation_id": "view_1001",
+   "rect": {
+    "left": 1880,
+    "top": 46,
+    "right": 1920,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إلى الأمام",
+   "containers": [
+    "بيت الباب الأزرق - Google Chrome"
+   ],
+   "automation_id": "view_1002",
+   "rect": {
+    "left": 1844,
+    "top": 46,
+    "right": 1878,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إعادة التحميل",
+   "containers": [
+    "بيت الباب الأزرق - Google Chrome"
+   ],
+   "automation_id": "view_1003",
+   "rect": {
+    "left": 1808,
+    "top": 46,
+    "right": 1842,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "ملف",
+   "containers": [
+    "بيت الباب الأزرق - Google Chrome"
+   ],
+   "automation_id": "view_1011",
+   "rect": {
+    "left": 1738,
+    "top": 51,
+    "right": 1794,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "شريط العناوين والبحث",
+   "containers": [
+    "بيت الباب الأزرق - Google Chrome"
+   ],
+   "value": "C:/isensei-demo/guide-sites.html?lang=ar",
+   "automation_id": "view_1012",
+   "rect": {
+    "left": 129,
+    "top": 51,
+    "right": 1730,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "وضع إشارة مرجعية لعلامة التبويب هذه",
+   "containers": [
+    "بيت الباب الأزرق - Google Chrome"
+   ],
+   "rect": {
+    "left": 97,
+    "top": 51,
+    "right": 121,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "أنت",
+   "containers": [
+    "بيت الباب الأزرق - Google Chrome"
+   ],
+   "automation_id": "view_1018",
+   "rect": {
+    "left": 42,
+    "top": 46,
+    "right": 76,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Chrome",
+   "containers": [
+    "بيت الباب الأزرق - Google Chrome"
+   ],
+   "automation_id": "view_1007",
+   "rect": {
+    "left": 0,
+    "top": 46,
+    "right": 40,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "أثاث",
+   "containers": [
+    "بيت الباب الأزرق - Google Chrome"
+   ],
+   "rect": {
+    "left": 1677,
+    "top": 110,
+    "right": 1708,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "إضاءة",
+   "containers": [
+    "بيت الباب الأزرق - Google Chrome"
+   ],
+   "rect": {
+    "left": 1608,
+    "top": 110,
+    "right": 1650,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "بطاقات الهدايا",
+   "containers": [
+    "بيت الباب الأزرق - Google Chrome"
+   ],
+   "rect": {
+    "left": 1482,
+    "top": 110,
+    "right": 1581,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "طلباتي",
+   "containers": [
+    "بيت الباب الأزرق - Google Chrome"
+   ],
+   "rect": {
+    "left": 1404,
+    "top": 110,
+    "right": 1455,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "المفضلة",
+   "containers": [
+    "بيت الباب الأزرق - Google Chrome"
+   ],
+   "ocr_text": "0",
+   "rect": {
+    "left": 121,
+    "top": 101,
+    "right": 162,
+    "bottom": 145
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "السلة، المنتجات: 0",
+   "containers": [
+    "بيت الباب الأزرق - Google Chrome"
+   ],
+   "rect": {
+    "left": 40,
+    "top": 101,
+    "right": 94,
+    "bottom": 145
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "أضف إلى السلة",
+   "containers": [
+    "طاولة بلوط",
+    "بيت الباب الأزرق - Google Chrome"
+   ],
+   "rect": {
+    "left": 1342,
+    "top": 396,
+    "right": 1491,
+    "bottom": 443
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "أضف إلى السلة",
+   "containers": [
+    "سجادة صوف",
+    "بيت الباب الأزرق - Google Chrome"
+   ],
+   "rect": {
+    "left": 969,
+    "top": 396,
+    "right": 1118,
+    "bottom": 443
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "أضف إلى السلة",
+   "containers": [
+    "مصباح مكتب",
+    "بيت الباب الأزرق - Google Chrome"
+   ],
+   "rect": {
+    "left": 596,
+    "top": 396,
+    "right": 745,
+    "bottom": 443
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "Document",
+   "name": "بيت الباب الأزرق",
+   "nearby_text": [
+    "عروض الربيع",
+    "طاولة بلوط",
+    "سجادة صوف",
+    "مصباح مكتب",
+    "900 AED",
+    "350 AED",
+    "120 AED"
+   ],
+   "containers": [
+    "بيت الباب الأزرق - Google Chrome"
+   ],
+   "ocr_text": "لثلث إضاعة طلقلتلامدايا طللتي | عروض الربيع | مصباح مكتب | سجادة صوف | طاولة بلوط | AED 120 | AED 350 | AED 900",
+   "automation_id": "RootWebArea",
+   "rect": {
+    "left": 0,
+    "top": 87,
+    "right": 1920,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "بيت الباب الأزرق",
+   "rect": {
+    "left": 1770,
+    "top": 13,
+    "right": 1871,
+    "bottom": 29
+   },
+   "words": [
+    {
+     "text": "بيت",
+     "rect": {
+      "left": 1829,
+      "top": 14,
+      "right": 1871,
+      "bottom": 28
+     }
+    },
+    {
+     "text": "الباب",
+     "rect": {
+      "left": 1801,
+      "top": 15,
+      "right": 1825,
+      "bottom": 27
+     }
+    },
+    {
+     "text": "الأزرق",
+     "rect": {
+      "left": 1770,
+      "top": 13,
+      "right": 1796,
+      "bottom": 29
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "X",
+   "rect": {
+    "left": 17,
+    "top": 15,
+    "right": 28,
+    "bottom": 26
+   },
+   "words": [
+    {
+     "text": "X",
+     "rect": {
+      "left": 17,
+      "top": 15,
+      "right": 28,
+      "bottom": 26
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "ي @ ملف C:ftsensei-demo/guide-sites.html?lang=ar",
+   "rect": {
+    "left": 1470,
+    "top": 56,
+    "right": 1903,
+    "bottom": 72
+   },
+   "words": [
+    {
+     "text": "ي",
+     "rect": {
+      "left": 1818,
+      "top": 56,
+      "right": 1903,
+      "bottom": 70
+     }
+    },
+    {
+     "text": "@",
+     "rect": {
+      "left": 1775,
+      "top": 56,
+      "right": 1789,
+      "bottom": 71
+     }
+    },
+    {
+     "text": "ملف",
+     "rect": {
+      "left": 1746,
+      "top": 58,
+      "right": 1768,
+      "bottom": 68
+     }
+    },
+    {
+     "text": "C:ftsensei-demo/guide-sites.html?lang=ar",
+     "rect": {
+      "left": 1470,
+      "top": 58,
+      "right": 1730,
+      "bottom": 72
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "بيت الباب الأزرق",
+   "rect": {
+    "left": 1737,
+    "top": 111,
+    "right": 1879,
+    "bottom": 139
+   },
+   "words": [
+    {
+     "text": "بيت",
+     "rect": {
+      "left": 1846,
+      "top": 117,
+      "right": 1879,
+      "bottom": 136
+     }
+    },
+    {
+     "text": "الباب",
+     "rect": {
+      "left": 1795,
+      "top": 116,
+      "right": 1838,
+      "bottom": 138
+     }
+    },
+    {
+     "text": "الأزرق",
+     "rect": {
+      "left": 1737,
+      "top": 111,
+      "right": 1785,
+      "bottom": 139
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "لثلث إضاعة طلقلتلامدايا طللتي",
+   "rect": {
+    "left": 1404,
+    "top": 112,
+    "right": 1708,
+    "bottom": 134
+   },
+   "words": [
+    {
+     "text": "لثلث",
+     "rect": {
+      "left": 1678,
+      "top": 112,
+      "right": 1708,
+      "bottom": 132
+     }
+    },
+    {
+     "text": "إضاعة",
+     "rect": {
+      "left": 1608,
+      "top": 115,
+      "right": 1650,
+      "bottom": 133
+     }
+    },
+    {
+     "text": "طلقلتلامدايا",
+     "rect": {
+      "left": 1482,
+      "top": 115,
+      "right": 1579,
+      "bottom": 133
+     }
+    },
+    {
+     "text": "طللتي",
+     "rect": {
+      "left": 1404,
+      "top": 115,
+      "right": 1455,
+      "bottom": 134
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "0",
+   "rect": {
+    "left": 135,
+    "top": 118,
+    "right": 148,
+    "bottom": 131
+   },
+   "words": [
+    {
+     "text": "0",
+     "rect": {
+      "left": 135,
+      "top": 118,
+      "right": 148,
+      "bottom": 131
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "عروض الربيع",
+   "rect": {
+    "left": 1331,
+    "top": 206,
+    "right": 1509,
+    "bottom": 240
+   },
+   "words": [
+    {
+     "text": "عروض",
+     "rect": {
+      "left": 1418,
+      "top": 209,
+      "right": 1509,
+      "bottom": 239
+     }
+    },
+    {
+     "text": "الربيع",
+     "rect": {
+      "left": 1331,
+      "top": 206,
+      "right": 1405,
+      "bottom": 240
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "مصباح مكتب",
+   "rect": {
+    "left": 639,
+    "top": 311,
+    "right": 744,
+    "bottom": 334
+   },
+   "words": [
+    {
+     "text": "مصباح",
+     "rect": {
+      "left": 690,
+      "top": 312,
+      "right": 744,
+      "bottom": 334
+     }
+    },
+    {
+     "text": "مكتب",
+     "rect": {
+      "left": 639,
+      "top": 311,
+      "right": 683,
+      "bottom": 331
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "سجادة صوف",
+   "rect": {
+    "left": 1010,
+    "top": 312,
+    "right": 1117,
+    "bottom": 332
+   },
+   "words": [
+    {
+     "text": "سجادة",
+     "rect": {
+      "left": 1065,
+      "top": 312,
+      "right": 1117,
+      "bottom": 331
+     }
+    },
+    {
+     "text": "صوف",
+     "rect": {
+      "left": 1010,
+      "top": 313,
+      "right": 1058,
+      "bottom": 332
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "طاولة بلوط",
+   "rect": {
+    "left": 1397,
+    "top": 312,
+    "right": 1490,
+    "bottom": 333
+   },
+   "words": [
+    {
+     "text": "طاولة",
+     "rect": {
+      "left": 1445,
+      "top": 312,
+      "right": 1490,
+      "bottom": 333
+     }
+    },
+    {
+     "text": "بلوط",
+     "rect": {
+      "left": 1397,
+      "top": 312,
+      "right": 1437,
+      "bottom": 333
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "AED 120",
+   "rect": {
+    "left": 681,
+    "top": 361,
+    "right": 745,
+    "bottom": 374
+   },
+   "words": [
+    {
+     "text": "AED",
+     "rect": {
+      "left": 681,
+      "top": 361,
+      "right": 712,
+      "bottom": 374
+     }
+    },
+    {
+     "text": "120",
+     "rect": {
+      "left": 719,
+      "top": 361,
+      "right": 745,
+      "bottom": 374
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "AED 350",
+   "rect": {
+    "left": 1054,
+    "top": 361,
+    "right": 1118,
+    "bottom": 374
+   },
+   "words": [
+    {
+     "text": "AED",
+     "rect": {
+      "left": 1054,
+      "top": 361,
+      "right": 1085,
+      "bottom": 374
+     }
+    },
+    {
+     "text": "350",
+     "rect": {
+      "left": 1091,
+      "top": 361,
+      "right": 1118,
+      "bottom": 374
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "AED 900",
+   "rect": {
+    "left": 1428,
+    "top": 361,
+    "right": 1491,
+    "bottom": 374
+   },
+   "words": [
+    {
+     "text": "AED",
+     "rect": {
+      "left": 1428,
+      "top": 361,
+      "right": 1459,
+      "bottom": 374
+     }
+    },
+    {
+     "text": "900",
+     "rect": {
+      "left": 1464,
+      "top": 361,
+      "right": 1491,
+      "bottom": 374
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "أضف إلى السلة",
+   "rect": {
+    "left": 617,
+    "top": 409,
+    "right": 725,
+    "bottom": 431
+   },
+   "words": [
+    {
+     "text": "أضف",
+     "rect": {
+      "left": 688,
+      "top": 409,
+      "right": 725,
+      "bottom": 427
+     }
+    },
+    {
+     "text": "إلى",
+     "rect": {
+      "left": 659,
+      "top": 413,
+      "right": 683,
+      "bottom": 431
+     }
+    },
+    {
+     "text": "السلة",
+     "rect": {
+      "left": 617,
+      "top": 413,
+      "right": 653,
+      "bottom": 427
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "أضف إلى السلة",
+   "rect": {
+    "left": 990,
+    "top": 409,
+    "right": 1099,
+    "bottom": 431
+   },
+   "words": [
+    {
+     "text": "أضف",
+     "rect": {
+      "left": 1061,
+      "top": 409,
+      "right": 1099,
+      "bottom": 427
+     }
+    },
+    {
+     "text": "إلى",
+     "rect": {
+      "left": 1032,
+      "top": 413,
+      "right": 1056,
+      "bottom": 431
+     }
+    },
+    {
+     "text": "السلة",
+     "rect": {
+      "left": 990,
+      "top": 413,
+      "right": 1027,
+      "bottom": 427
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "أضف إلى السلة",
+   "rect": {
+    "left": 1363,
+    "top": 409,
+    "right": 1472,
+    "bottom": 431
+   },
+   "words": [
+    {
+     "text": "أضف",
+     "rect": {
+      "left": 1435,
+      "top": 409,
+      "right": 1472,
+      "bottom": 427
+     }
+    },
+    {
+     "text": "إلى",
+     "rect": {
+      "left": 1406,
+      "top": 413,
+      "right": 1429,
+      "bottom": 431
+     }
+    },
+    {
+     "text": "السلة",
+     "rect": {
+      "left": 1363,
+      "top": 413,
+      "right": 1400,
+      "bottom": 427
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  }
+ ]
+}

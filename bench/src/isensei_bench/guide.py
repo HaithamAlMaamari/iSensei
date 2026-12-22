@@ -1,0 +1,389 @@
+"""Guide bench: step-by-step tasks asked one step at a time on captured screens.
+
+Tasks live in ``pointing/guide/tasks.toml``. Each names a goal in both languages and the
+controls that lead to it, one screen per step, then the screen that shows it is finished.
+Every step is asked as the product asks it: the goal, that step's screen, and the names
+of the controls pressed so far (the right ones, so one mistake is counted once). The
+last question of a task must be answered "done" by both models.
+
+- right: pointed at the step's control, or said done on the last screen.
+- wrong: pointed at anything else, or said done too early. A false "done" ends a guide
+  before the task is finished, so it counts like a wrong point.
+- refused: anything else. The product then says it isn't sure and does not point.
+
+A task is finished when every one of its questions is right. Without ``--live`` nothing
+is asked: the command checks the tasks and shows which screens still need capturing.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import datetime as dt
+import json
+import tomllib
+from collections.abc import Callable, Iterable
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Literal
+
+from isensei_sidecar.point import PointRequest, decide
+
+from isensei_bench.docs import Meter
+from isensei_bench.load import DATA_DIR, DataError, TestSet
+from isensei_bench.match import candidate_at, resolve, screen_digest, target_matches
+from isensei_bench.model import LANGS, Case, Item, Lang, Screen
+from isensei_bench.pointers.wp4 import snapshot_json
+from isensei_bench.run import git_commit
+from isensei_bench.score import PASS_RIGHT, PASS_WRONG, wilson
+
+TASKS = DATA_DIR / "guide" / "tasks.toml"
+SCHEMA = "isensei.bench.guide.results/1"
+PASS_FINISHED = 0.70
+CAP_DOLLARS = 20.0
+MAX_WRONG = 3
+# Rough price of a question on a screen the models have not seen, before any has run.
+FIRST_CENTS = 6.0
+
+Verdict = Literal["right", "wrong", "refused", "error"]
+
+
+@dataclass(frozen=True)
+class Step:
+    state: str
+    target: str
+    typed: bool = False  # the person types in it as well
+
+
+@dataclass(frozen=True)
+class Task:
+    id: str
+    app: str
+    goal: dict[Lang, str]
+    ui: tuple[Lang, ...]  # screens to ask it on
+    steps: tuple[Step, ...]
+    end: str  # state that shows the task is finished
+
+    @property
+    def states(self) -> tuple[str, ...]:
+        return (*(s.state for s in self.steps), self.end)
+
+
+@dataclass(frozen=True)
+class GuideCase:
+    task: Task
+    lang: Lang
+    ui: Lang
+    at: int  # index of the step asked for; len(steps) asks whether it is finished
+
+    @property
+    def id(self) -> str:
+        return f"{self.task.id}.{self.lang}@{self.ui}#{self.at + 1}"
+
+    @property
+    def run_id(self) -> str:
+        """One whole guide: a task in one language on one kind of screen."""
+        return self.id.rpartition("#")[0]
+
+    @property
+    def last(self) -> bool:
+        return self.at == len(self.task.steps)
+
+
+def load_tasks(path: Path | None = None) -> list[Task]:
+    path = path or TASKS
+    data = tomllib.loads(path.read_text(encoding="utf-8"))
+    out: list[Task] = []
+    for i, raw in enumerate(data.get("task") or [], 1):
+        where = f"{path.name}: task {raw.get('id') or i}"
+        try:
+            task = Task(
+                id=raw["id"],
+                app=raw["app"],
+                goal={lang: raw["goal"][lang] for lang in LANGS},
+                ui=tuple(raw["ui"]),
+                steps=tuple(
+                    Step(s["state"], s["target"], bool(s.get("typed", False))) for s in raw["steps"]
+                ),
+                end=raw["end"],
+            )
+        except (KeyError, TypeError) as exc:
+            raise DataError(f"{where}: missing or bad field {exc}") from None
+        if not task.steps or not task.ui or any(u not in LANGS for u in task.ui):
+            raise DataError(f"{where}: needs steps, and ui en or ar")
+        out.append(task)
+    return out
+
+
+def check(ts: TestSet, tasks: Iterable[Task]) -> list[str]:
+    """What is wrong with the tasks. Screens not captured yet are no problem."""
+    problems: list[str] = []
+    seen: set[str] = set()
+    for t in tasks:
+        if t.id in seen:
+            problems.append(f"{t.id}: used twice")
+        seen.add(t.id)
+        problems += [
+            f"{t.id}: unknown state {t.app}/{s}" for s in t.states if (t.app, s) not in ts.states
+        ]
+        for n, step in enumerate(t.steps, 1):
+            target = ts.targets.get((t.app, step.target))
+            if target is None:
+                problems.append(f"{t.id}: step {n}: unknown target {step.target}")
+                continue
+            for ui in t.ui:
+                if not target.automation_id and not target.names.get(ui):
+                    problems.append(f"{t.id}: step {n}: {step.target} has no {ui} name")
+                screen = ts.screens.get((t.app, step.state, ui))
+                if screen is not None and not resolve(target, screen):
+                    problems.append(f"{t.id}: step {n}: {step.target} is not on {screen.key}")
+    return problems
+
+
+def missing(ts: TestSet, tasks: Iterable[Task]) -> list[str]:
+    """Screens the tasks need that are not captured yet."""
+    need = {(t.app, s, ui) for t in tasks for ui in t.ui for s in t.states}
+    return sorted(f"{a}/{s}.{ui}" for a, s, ui in need if (a, s, ui) not in ts.screens)
+
+
+def cases_of(ts: TestSet, tasks: Iterable[Task], langs: Iterable[Lang] = LANGS) -> list[GuideCase]:
+    """Every question of the guides whose screens are all there, one guide after another."""
+    langs = tuple(langs)
+    return [
+        GuideCase(t, lang, ui, at)
+        for t in tasks
+        for ui in t.ui
+        if all((t.app, s, ui) in ts.screens for s in t.states)
+        for lang in langs
+        for at in range(len(t.steps) + 1)
+    ]
+
+
+def screen_of(ts: TestSet, case: GuideCase) -> Screen:
+    return ts.screens[(case.task.app, case.task.states[case.at], case.ui)]
+
+
+def request_json(ts: TestSet, case: GuideCase) -> dict[str, Any]:
+    """What the app sends for this step."""
+    task, screen = case.task, screen_of(ts, case)
+    item = Item(case.id, task.app, screen.state, case.lang, task.goal[case.lang], (), "task", ())
+    obj = {
+        "question": item.question,
+        "language": item.lang,
+        "snapshot": snapshot_json(Case(item, screen)),
+    }
+    done = []
+    for step in task.steps[: case.at]:
+        on = ts.screens[(task.app, step.state, case.ui)]
+        pressed = on.candidate(resolve(ts.target(task.app, step.target), on)[0]) or {}
+        done.append(
+            {
+                "name": pressed.get("name", ""),
+                "control_type": pressed.get("control_type", ""),
+                "typed": step.typed,
+            }
+        )
+    if done:
+        obj["guide"] = {"steps": done}
+    return obj
+
+
+def picked(screen: Screen, decision: dict[str, Any]) -> dict[str, Any] | None:
+    """The control a decision points at."""
+    target = decision.get("target") or {}
+    if target.get("id"):
+        return screen.candidate(int(target["id"]))
+    r = target.get("rect")
+    if not r:
+        return None
+    return candidate_at(screen, (r["left"] + r["right"]) / 2, (r["top"] + r["bottom"]) / 2)
+
+
+def score(ts: TestSet, case: GuideCase, decision: dict[str, Any]) -> tuple[Verdict, str]:
+    action = decision.get("action")
+    if action == "error":
+        return "error", str(decision.get("reason", ""))
+    if decision.get("done"):
+        return ("right", "done") if case.last else ("wrong", "said done too early")
+    if action != "point":
+        return "refused", str(decision.get("reason", ""))
+    screen = screen_of(ts, case)
+    at = picked(screen, decision)
+    name = f"{at.get('control_type')} {at.get('name')!r}" if at else "nothing"
+    if case.last:
+        return "wrong", f"pointed at {name} when it was finished"
+    target = ts.target(case.task.app, case.task.steps[case.at].target)
+    if at is not None and target_matches(target, at, case.ui, screen):
+        return "right", name
+    return "wrong", f"pointed at {name}"
+
+
+@dataclass
+class Outcome:
+    case: GuideCase
+    verdict: Verdict
+    why: str
+    decision: dict[str, Any]
+    digest: str
+    dollars: float = 0.0
+
+    def to_json(self) -> dict[str, Any]:
+        return {
+            "type": "case",
+            "id": self.case.id,
+            "question": self.case.task.goal[self.case.lang],
+            "screen_digest": self.digest,
+            "verdict": self.verdict,
+            "why": self.why,
+            "dollars": round(self.dollars, 5),
+            "decision": self.decision,
+        }
+
+
+async def ask(meter: Meter, ts: TestSet, case: GuideCase) -> Outcome:
+    before = meter.spent
+    try:
+        d = await decide(meter, PointRequest.from_json(request_json(ts, case)))
+        decision = d.to_json()
+    except Exception as exc:  # noqa: BLE001 - one broken case must not lose the run
+        decision = {"action": "error", "reason": f"crashed: {type(exc).__name__}"}
+    verdict, why = score(ts, case, decision)
+    digest = screen_digest(screen_of(ts, case))
+    return Outcome(case, verdict, why, decision, digest, meter.spent - before)
+
+
+@dataclass
+class Run:
+    outcomes: list[Outcome]
+    spent: float = 0.0
+    stopped: str = ""
+
+
+def run_live(
+    brain: Any,
+    ts: TestSet,
+    cases: list[GuideCase],
+    cap: float = CAP_DOLLARS,
+    max_wrong: int = MAX_WRONG,
+    sink: Callable[[Outcome], None] | None = None,
+) -> Run:
+    """Asks every case in turn, handing each result to ``sink`` at once. Stops before
+    the spend could pass ``cap``, and once ``max_wrong`` answers are wrong."""
+    meter, run = Meter(brain), Run([])
+
+    async def go() -> None:
+        dearest, wrong = FIRST_CENTS / 100, 0
+        for case in cases:
+            if meter.spent + dearest > cap:
+                run.stopped = f"dollar cap: ${meter.spent:.2f} spent of ${cap:.2f}"
+                return
+            o = await ask(meter, ts, case)
+            run.outcomes.append(o)
+            if sink:
+                sink(o)
+            dearest = max(dearest, o.dollars)
+            wrong += o.verdict == "wrong"
+            if wrong >= max_wrong:
+                run.stopped = f"{wrong} wrong answers"
+                return
+
+    try:
+        asyncio.run(go())
+    except KeyboardInterrupt:
+        run.stopped = "interrupted"
+    run.spent = meter.spent
+    return run
+
+
+def header(label: str, roles: dict[str, str], cap: float, max_wrong: int) -> dict[str, Any]:
+    return {
+        "type": "run",
+        "schema": SCHEMA,
+        "label": label,
+        "started": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
+        "commit": git_commit(),
+        "roles": roles,
+        "stops": {"dollars": cap, "wrong": max_wrong},
+    }
+
+
+def read_results(
+    path: Path, ts: TestSet, tasks: Iterable[Task]
+) -> tuple[dict[str, Any], list[Outcome]]:
+    """A saved run, scored again with the tasks and targets as they are now. Answers to a
+    question or a screen that has changed since are left out."""
+    now = {c.id: c for c in cases_of(ts, tasks)}
+    head: dict[str, Any] = {}
+    out: list[Outcome] = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        try:
+            obj = json.loads(line)
+        except json.JSONDecodeError:
+            break  # cut off by a crash
+        if obj.get("type") == "run":
+            head = obj
+            continue
+        case = now.get(obj.get("id", ""))
+        if case is None or obj["question"] != case.task.goal[case.lang]:
+            continue
+        digest = screen_digest(screen_of(ts, case))
+        if digest != obj["screen_digest"]:
+            continue
+        verdict, why = score(ts, case, obj["decision"])
+        out.append(Outcome(case, verdict, why, obj["decision"], digest, obj["dollars"]))
+    if head.get("schema") != SCHEMA:
+        raise DataError(f"{path}: not a guide bench results file")
+    return head, out
+
+
+def _share(k: int, n: int) -> str:
+    return f"{k}/{n} ({100 * k / n:.1f}%)" if n else "-"
+
+
+def report(outcomes: list[Outcome], heads: list[dict[str, Any]], stopped: str = "") -> str:
+    lines = [
+        "| Language | Screens | Questions | Right | Wrong | Refused | Tasks finished | Passes |",
+        "|---|---|---:|---:|---:|---:|---:|---|",
+    ]
+    for lang in LANGS:
+        for name, web in (("Chrome", True), ("all", None)):
+            rows = [
+                o
+                for o in outcomes
+                if o.case.lang == lang and (web is None or o.case.task.app == "chrome")
+            ]
+            if not rows:
+                continue
+            n = len(rows)
+            right = sum(o.verdict == "right" for o in rows)
+            wrong = sum(o.verdict == "wrong" for o in rows)
+            runs: dict[str, list[Outcome]] = {}
+            for o in rows:
+                runs.setdefault(o.case.run_id, []).append(o)
+            whole = [r for r in runs.values() if len(r) == len(r[0].case.task.steps) + 1]
+            finished = sum(all(o.verdict == "right" for o in r) for r in whole)
+            passes = (
+                right / n >= PASS_RIGHT
+                and wrong / n < PASS_WRONG
+                and bool(whole)
+                and finished / len(whole) >= PASS_FINISHED
+            )
+            lines.append(
+                f"| {lang} | {name} | {n} | {_share(right, n)} | {_share(wrong, n)} "
+                f"| {n - right - wrong} | {_share(finished, len(whole))} "
+                f"| {'yes' if passes else 'no'} |"
+            )
+    for lang in LANGS:
+        rows = [o for o in outcomes if o.case.lang == lang]
+        if rows:
+            _, high = wilson(sum(o.verdict == "wrong" for o in rows), len(rows))
+            lines.append(f"\n{lang}: with 95% certainty, wrong is under {100 * high:.1f}%.")
+    lines.append(f"\nSpent about ${sum(o.dollars for o in outcomes):.2f}.")
+    if stopped:
+        lines.append(f"\nStopped early: {stopped}.")
+    for title, verdicts in (("Wrong", ("wrong",)), ("Refused or failed", ("refused", "error"))):
+        bad = [o for o in outcomes if o.verdict in verdicts]
+        if bad:
+            lines += [f"\n{title}:\n", *(f"- {o.case.id}: {o.why}" for o in bad)]
+    lines.append("\nRuns:\n")
+    lines += [f"- {h['label']}: {h['started']}, commit {h['commit']}, {h['roles']}" for h in heads]
+    return "\n".join(lines)

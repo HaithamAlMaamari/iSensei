@@ -32,6 +32,7 @@ pointing/
   docs/pages/<app>/           sample how-to pages for the docs bench (shared/: no app)
   docs/cases.toml             docs bench: question -> passage that answers it, or none
   docs/points.toml            docs bench, live: screen per passage and controls that count
+  guide/tasks.toml            step-by-step guide bench: goal, control per step, last screen
   configs/bakeoff.toml        models config for the bake-off (names only, no keys)
   sample/                     public sample files to open while capturing
 results/                      run outputs (git-ignored)
@@ -42,6 +43,8 @@ Today: 213 English and 213 Arabic questions on Calc (about 13% "none"), and 309 
 Recorded lessons: 26 bench lessons in Calc, Writer, Paint, Calculator and Settings. `pointing/lessons/cases.toml` asks each one, in English and Arabic, on every captured screen of its app (right state, other UI language, follow-up after a point, wrong dialog or page, the other LibreOffice app, simulated stale lessons) and says what should be pointed at, or nothing: 305 cases, 88 English and 94 Arabic that should point. `uv run isensei-bench lessons` checks, with no models, the step the product proposes to the models and what the exact-match shortcut (off in the product) would point at; `--live --yes` runs the product path with both models (it prints the cost first, about 4 cents a case at most). Run it in two stages: `--stage risky --max-wrong 1` first (wrong dialog, stale, other UI language, follow-ups; stops at a second wrong point), then `--stage normal`. A live run saves every case to `results/<label>.jsonl` (header with commit and models; per case the lesson each model picked, each pointing round, the decision and its reason, and the score) with a report next to it that lists refusals. `uv run isensei-bench lessons --results a.jsonl b.jsonl` scores saved runs again against the current cases and reports them together, for example both stages in one table per language, with no models. Format and latest figures: [docs/lessons.md](../docs/lessons.md).
 
 Company docs: `uv run isensei-bench docs` checks, with no models, which passages of the sample pages reach the models for 98 questions; `--live --yes` asks both models on captured screens, stops at a dollar cap (`--cap`, at most $5) and after 2 wrong points (`--max-wrong`), and saves every case with each model reply to `results/<label>.jsonl`; `--results` re-scores saved runs for free. Details: [docs/company-docs.md](../docs/company-docs.md#testing).
+
+Step-by-step guide: `pointing/guide/tasks.toml` holds 30 tasks: 20 on websites in Chrome (13 on the made-up sites of `sample/guide-sites.html`, 7 on public ones) and 10 in Calc, Writer, Paint and Settings. Each step has its own screen, and every step is asked with the right steps before it, so one mistake is counted once; the last screen must be answered "done". A wrong control and a "done" too early both count as wrong. `uv run isensei-bench guide` checks the tasks and lists the screens still to capture; `--live --yes` asks both models (it prints the cost first) and stops at `--cap` dollars or after `--max-wrong` wrong answers; `--results` scores saved runs again for free.
 
 Latest result on the four new apps, with method and caveats: [pointing/CHANGES.md](pointing/CHANGES.md).
 

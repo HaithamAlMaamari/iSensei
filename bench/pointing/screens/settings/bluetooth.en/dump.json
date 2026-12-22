@@ -1,0 +1,2085 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "systemsettings.exe",
+  "title": "Settings",
+  "class_name": "ApplicationFrameWindow",
+  "owner_title": "",
+  "rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  1920,
+  1032
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 34 mirrored 4",
+  "privacy_hidden: 5"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 14,
+  "accessibility": 75,
+  "ocr": 553,
+  "candidates": 0,
+  "total": 669
+ },
+ "counts": {
+  "accessibility_nodes": 88,
+  "ocr_lines": 40,
+  "candidates": 30,
+  "from_accessibility": 30,
+  "from_ocr": 0,
+  "masked": 1
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Back",
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "NavigationViewBackButton",
+   "rect": {
+    "left": 4,
+    "top": 6,
+    "right": 44,
+    "bottom": 42
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Settings",
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "SettingsLabel",
+   "rect": {
+    "left": 50,
+    "top": 16,
+    "right": 1732,
+    "bottom": 32
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Search box, Find a setting",
+   "containers": [
+    "Settings"
+   ],
+   "ocr_text": "Q",
+   "automation_id": "CommandSearchTextBox",
+   "rect": {
+    "left": 702,
+    "top": 8,
+    "right": 1218,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimise Settings",
+   "containers": [
+    "Settings"
+   ],
+   "automation_id": "Minimize",
+   "rect": {
+    "left": 1782,
+    "top": 0,
+    "right": 1828,
+    "bottom": 32
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Restore Settings",
+   "containers": [
+    "Settings"
+   ],
+   "ocr_text": "o",
+   "automation_id": "Maximize",
+   "rect": {
+    "left": 1828,
+    "top": 0,
+    "right": 1874,
+    "bottom": 32
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close Settings",
+   "containers": [
+    "Settings"
+   ],
+   "ocr_text": "x",
+   "automation_id": "Close",
+   "rect": {
+    "left": 1874,
+    "top": 0,
+    "right": 1920,
+    "bottom": 32
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "[hidden]",
+   "nearby_text": [
+    "[hidden]",
+    "[hidden]",
+    "[hidden]"
+   ],
+   "containers": [
+    "[hidden]"
+   ],
+   "automation_id": "[hidden]",
+   "rect": {
+    "left": 5,
+    "top": 49,
+    "right": 295,
+    "bottom": 124
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": true,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Bluetooth & devices",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 611,
+    "top": 54,
+    "right": 866,
+    "bottom": 92
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Home",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 143,
+    "right": 296,
+    "bottom": 179
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Devices",
+   "nearby_text": [
+    "Mouse, keyboard, pen, audio, displays and docks, other devices"
+   ],
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 607,
+    "top": 129,
+    "right": 1613,
+    "bottom": 200
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Add device",
+   "containers": [
+    "Devices",
+    "Settings"
+   ],
+   "automation_id": "SystemSettings_Device_Discovery_Button",
+   "rect": {
+    "left": 1435,
+    "top": 149,
+    "right": 1565,
+    "bottom": 181
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "System",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 183,
+    "right": 296,
+    "bottom": 219
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Bluetooth & devices",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 223,
+    "right": 296,
+    "bottom": 259
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Printers & scanners",
+   "nearby_text": [
+    "Preferences"
+   ],
+   "containers": [
+    "Settings"
+   ],
+   "ocr_text": "Preferences",
+   "rect": {
+    "left": 607,
+    "top": 201,
+    "right": 1613,
+    "bottom": 272
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Network & internet",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 263,
+    "right": 296,
+    "bottom": 299
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Personalisation",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 303,
+    "right": 296,
+    "bottom": 339
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Mobile devices",
+   "nearby_text": [
+    "Instantly access your mobile devices from your PC"
+   ],
+   "containers": [
+    "Settings"
+   ],
+   "ocr_text": "لتا",
+   "rect": {
+    "left": 607,
+    "top": 273,
+    "right": 1613,
+    "bottom": 344
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Apps",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 343,
+    "right": 296,
+    "bottom": 379
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Cameras",
+   "nearby_text": [
+    "Connected cameras, default image settings"
+   ],
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 607,
+    "top": 345,
+    "right": 1613,
+    "bottom": 416
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Accounts",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 383,
+    "right": 296,
+    "bottom": 419
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Time & language",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 423,
+    "right": 296,
+    "bottom": 459
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Mouse",
+   "nearby_text": [
+    "Buttons, mouse pointer speed, scrolling"
+   ],
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 607,
+    "top": 417,
+    "right": 1613,
+    "bottom": 488
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Gaming",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 463,
+    "right": 296,
+    "bottom": 499
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Accessibility",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 503,
+    "right": 296,
+    "bottom": 539
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Keyboard",
+   "nearby_text": [
+    "Character repeat, hotkeys"
+   ],
+   "containers": [
+    "Settings"
+   ],
+   "ocr_text": "Character repeat, hotkeys",
+   "rect": {
+    "left": 607,
+    "top": 489,
+    "right": 1613,
+    "bottom": 560
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Privacy & security",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 543,
+    "right": 296,
+    "bottom": 579
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Windows Update",
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 583,
+    "right": 296,
+    "bottom": 619
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Pen & Windows Ink",
+   "nearby_text": [
+    "Right-handed or left-handed, pen button shortcuts, handwriting"
+   ],
+   "containers": [
+    "Settings"
+   ],
+   "ocr_text": "Right-handed or left-handed, pen button shortcuts, handwriting",
+   "rect": {
+    "left": 607,
+    "top": 561,
+    "right": 1613,
+    "bottom": 632
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "AutoPlay",
+   "nearby_text": [
+    "Defaults for removable drives and memory cards"
+   ],
+   "containers": [
+    "Settings"
+   ],
+   "ocr_text": "Defaults for removable drives and memory cards",
+   "rect": {
+    "left": 607,
+    "top": 633,
+    "right": 1613,
+    "bottom": 704
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "USB",
+   "nearby_text": [
+    "Notifications, USB battery saver"
+   ],
+   "containers": [
+    "Settings"
+   ],
+   "rect": {
+    "left": 607,
+    "top": 705,
+    "right": 1613,
+    "bottom": 776
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "o",
+   "rect": {
+    "left": 1846,
+    "top": 11,
+    "right": 1857,
+    "bottom": 22
+   },
+   "words": [
+    {
+     "text": "o",
+     "rect": {
+      "left": 1846,
+      "top": 11,
+      "right": 1857,
+      "bottom": 22
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "x",
+   "rect": {
+    "left": 1892,
+    "top": 11,
+    "right": 1903,
+    "bottom": 22
+   },
+   "words": [
+    {
+     "text": "x",
+     "rect": {
+      "left": 1892,
+      "top": 11,
+      "right": 1903,
+      "bottom": 22
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Q",
+   "rect": {
+    "left": 716,
+    "top": 18,
+    "right": 729,
+    "bottom": 31
+   },
+   "words": [
+    {
+     "text": "Q",
+     "rect": {
+      "left": 716,
+      "top": 18,
+      "right": 729,
+      "bottom": 31
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Find a setting",
+   "rect": {
+    "left": 744,
+    "top": 18,
+    "right": 826,
+    "bottom": 33
+   },
+   "words": [
+    {
+     "text": "Find",
+     "rect": {
+      "left": 744,
+      "top": 18,
+      "right": 769,
+      "bottom": 30
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 774,
+      "top": 22,
+      "right": 780,
+      "bottom": 30
+     }
+    },
+    {
+     "text": "setting",
+     "rect": {
+      "left": 785,
+      "top": 18,
+      "right": 826,
+      "bottom": 33
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Settings",
+   "rect": {
+    "left": 50,
+    "top": 20,
+    "right": 94,
+    "bottom": 33
+   },
+   "words": [
+    {
+     "text": "Settings",
+     "rect": {
+      "left": 50,
+      "top": 20,
+      "right": 94,
+      "bottom": 33
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Bluetooth & devices",
+   "rect": {
+    "left": 611,
+    "top": 64,
+    "right": 863,
+    "bottom": 86
+   },
+   "words": [
+    {
+     "text": "Bluetooth",
+     "rect": {
+      "left": 611,
+      "top": 64,
+      "right": 733,
+      "bottom": 86
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 743,
+      "top": 65,
+      "right": 762,
+      "bottom": 86
+     }
+    },
+    {
+     "text": "devices",
+     "rect": {
+      "left": 770,
+      "top": 64,
+      "right": 863,
+      "bottom": 86
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "[hidden]",
+   "rect": {
+    "left": 89,
+    "top": 74,
+    "right": 219,
+    "bottom": 86
+   },
+   "words": [],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "[hidden email]",
+   "rect": {
+    "left": 88,
+    "top": 93,
+    "right": 216,
+    "bottom": 106
+   },
+   "words": [
+    {
+     "text": "[hidden email]",
+     "rect": {
+      "left": 88,
+      "top": 93,
+      "right": 216,
+      "bottom": 106
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Devices",
+   "rect": {
+    "left": 670,
+    "top": 151,
+    "right": 716,
+    "bottom": 163
+   },
+   "words": [
+    {
+     "text": "Devices",
+     "rect": {
+      "left": 670,
+      "top": 151,
+      "right": 716,
+      "bottom": 163
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Home",
+   "rect": {
+    "left": 61,
+    "top": 157,
+    "right": 98,
+    "bottom": 168
+   },
+   "words": [
+    {
+     "text": "Home",
+     "rect": {
+      "left": 61,
+      "top": 157,
+      "right": 98,
+      "bottom": 168
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Add device",
+   "rect": {
+    "left": 1466,
+    "top": 159,
+    "right": 1535,
+    "bottom": 171
+   },
+   "words": [
+    {
+     "text": "Add",
+     "rect": {
+      "left": 1466,
+      "top": 160,
+      "right": 1491,
+      "bottom": 171
+     }
+    },
+    {
+     "text": "device",
+     "rect": {
+      "left": 1496,
+      "top": 159,
+      "right": 1535,
+      "bottom": 171
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Mouse, keyboard, pen, audio, displays and docks, other devices",
+   "rect": {
+    "left": 670,
+    "top": 170,
+    "right": 1012,
+    "bottom": 183
+   },
+   "words": [
+    {
+     "text": "Mouse,",
+     "rect": {
+      "left": 670,
+      "top": 171,
+      "right": 708,
+      "bottom": 181
+     }
+    },
+    {
+     "text": "keyboard,",
+     "rect": {
+      "left": 712,
+      "top": 170,
+      "right": 765,
+      "bottom": 183
+     }
+    },
+    {
+     "text": "pen,",
+     "rect": {
+      "left": 769,
+      "top": 173,
+      "right": 791,
+      "bottom": 182
+     }
+    },
+    {
+     "text": "audio,",
+     "rect": {
+      "left": 795,
+      "top": 170,
+      "right": 828,
+      "bottom": 181
+     }
+    },
+    {
+     "text": "displays",
+     "rect": {
+      "left": 832,
+      "top": 170,
+      "right": 875,
+      "bottom": 183
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 878,
+      "top": 170,
+      "right": 898,
+      "bottom": 180
+     }
+    },
+    {
+     "text": "docks,",
+     "rect": {
+      "left": 902,
+      "top": 170,
+      "right": 936,
+      "bottom": 181
+     }
+    },
+    {
+     "text": "other",
+     "rect": {
+      "left": 940,
+      "top": 170,
+      "right": 969,
+      "bottom": 180
+     }
+    },
+    {
+     "text": "devices",
+     "rect": {
+      "left": 972,
+      "top": 170,
+      "right": 1012,
+      "bottom": 180
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "System",
+   "rect": {
+    "left": 60,
+    "top": 197,
+    "right": 104,
+    "bottom": 211
+   },
+   "words": [
+    {
+     "text": "System",
+     "rect": {
+      "left": 60,
+      "top": 197,
+      "right": 104,
+      "bottom": 211
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Printers & scanners",
+   "rect": {
+    "left": 670,
+    "top": 223,
+    "right": 789,
+    "bottom": 235
+   },
+   "words": [
+    {
+     "text": "Printers",
+     "rect": {
+      "left": 670,
+      "top": 223,
+      "right": 716,
+      "bottom": 235
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 721,
+      "top": 224,
+      "right": 731,
+      "bottom": 235
+     }
+    },
+    {
+     "text": "scanners",
+     "rect": {
+      "left": 735,
+      "top": 227,
+      "right": 789,
+      "bottom": 235
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Bluetooth & devices",
+   "rect": {
+    "left": 61,
+    "top": 236,
+    "right": 185,
+    "bottom": 248
+   },
+   "words": [
+    {
+     "text": "Bluetooth",
+     "rect": {
+      "left": 61,
+      "top": 237,
+      "right": 120,
+      "bottom": 248
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 125,
+      "top": 237,
+      "right": 135,
+      "bottom": 248
+     }
+    },
+    {
+     "text": "devices",
+     "rect": {
+      "left": 140,
+      "top": 236,
+      "right": 185,
+      "bottom": 248
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Preferences",
+   "rect": {
+    "left": 670,
+    "top": 242,
+    "right": 732,
+    "bottom": 252
+   },
+   "words": [
+    {
+     "text": "Preferences",
+     "rect": {
+      "left": 670,
+      "top": 242,
+      "right": 732,
+      "bottom": 252
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Network & internet",
+   "rect": {
+    "left": 61,
+    "top": 276,
+    "right": 180,
+    "bottom": 288
+   },
+   "words": [
+    {
+     "text": "Network",
+     "rect": {
+      "left": 61,
+      "top": 277,
+      "right": 113,
+      "bottom": 288
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 118,
+      "top": 277,
+      "right": 127,
+      "bottom": 288
+     }
+    },
+    {
+     "text": "internet",
+     "rect": {
+      "left": 132,
+      "top": 276,
+      "right": 180,
+      "bottom": 288
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Mobile devices",
+   "rect": {
+    "left": 670,
+    "top": 295,
+    "right": 762,
+    "bottom": 307
+   },
+   "words": [
+    {
+     "text": "Mobile",
+     "rect": {
+      "left": 670,
+      "top": 295,
+      "right": 712,
+      "bottom": 307
+     }
+    },
+    {
+     "text": "devices",
+     "rect": {
+      "left": 716,
+      "top": 295,
+      "right": 762,
+      "bottom": 307
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "لتا",
+   "rect": {
+    "left": 632,
+    "top": 309,
+    "right": 646,
+    "bottom": 320
+   },
+   "words": [
+    {
+     "text": "لتا",
+     "rect": {
+      "left": 632,
+      "top": 309,
+      "right": 646,
+      "bottom": 320
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Instantly access your mobile devices from your PC",
+   "rect": {
+    "left": 670,
+    "top": 314,
+    "right": 939,
+    "bottom": 327
+   },
+   "words": [
+    {
+     "text": "Instantly",
+     "rect": {
+      "left": 670,
+      "top": 314,
+      "right": 716,
+      "bottom": 327
+     }
+    },
+    {
+     "text": "access",
+     "rect": {
+      "left": 719,
+      "top": 317,
+      "right": 753,
+      "bottom": 324
+     }
+    },
+    {
+     "text": "your",
+     "rect": {
+      "left": 756,
+      "top": 317,
+      "right": 781,
+      "bottom": 327
+     }
+    },
+    {
+     "text": "mobile",
+     "rect": {
+      "left": 785,
+      "top": 314,
+      "right": 822,
+      "bottom": 324
+     }
+    },
+    {
+     "text": "devices",
+     "rect": {
+      "left": 825,
+      "top": 314,
+      "right": 865,
+      "bottom": 324
+     }
+    },
+    {
+     "text": "from",
+     "rect": {
+      "left": 868,
+      "top": 314,
+      "right": 894,
+      "bottom": 324
+     }
+    },
+    {
+     "text": "your",
+     "rect": {
+      "left": 897,
+      "top": 317,
+      "right": 922,
+      "bottom": 327
+     }
+    },
+    {
+     "text": "PC",
+     "rect": {
+      "left": 926,
+      "top": 315,
+      "right": 939,
+      "bottom": 324
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Personalisation",
+   "rect": {
+    "left": 61,
+    "top": 316,
+    "right": 153,
+    "bottom": 328
+   },
+   "words": [
+    {
+     "text": "Personalisation",
+     "rect": {
+      "left": 61,
+      "top": 316,
+      "right": 153,
+      "bottom": 328
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Apps",
+   "rect": {
+    "left": 60,
+    "top": 357,
+    "right": 92,
+    "bottom": 371
+   },
+   "words": [
+    {
+     "text": "Apps",
+     "rect": {
+      "left": 60,
+      "top": 357,
+      "right": 92,
+      "bottom": 371
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Cameras",
+   "rect": {
+    "left": 669,
+    "top": 368,
+    "right": 723,
+    "bottom": 379
+   },
+   "words": [
+    {
+     "text": "Cameras",
+     "rect": {
+      "left": 669,
+      "top": 368,
+      "right": 723,
+      "bottom": 379
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Connected cameras, default image settings",
+   "rect": {
+    "left": 669,
+    "top": 386,
+    "right": 903,
+    "bottom": 399
+   },
+   "words": [
+    {
+     "text": "Connected",
+     "rect": {
+      "left": 669,
+      "top": 386,
+      "right": 727,
+      "bottom": 396
+     }
+    },
+    {
+     "text": "cameras,",
+     "rect": {
+      "left": 731,
+      "top": 389,
+      "right": 778,
+      "bottom": 397
+     }
+    },
+    {
+     "text": "default",
+     "rect": {
+      "left": 782,
+      "top": 386,
+      "right": 820,
+      "bottom": 396
+     }
+    },
+    {
+     "text": "image",
+     "rect": {
+      "left": 824,
+      "top": 386,
+      "right": 856,
+      "bottom": 399
+     }
+    },
+    {
+     "text": "settings",
+     "rect": {
+      "left": 860,
+      "top": 386,
+      "right": 903,
+      "bottom": 399
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Accounts",
+   "rect": {
+    "left": 60,
+    "top": 397,
+    "right": 117,
+    "bottom": 408
+   },
+   "words": [
+    {
+     "text": "Accounts",
+     "rect": {
+      "left": 60,
+      "top": 397,
+      "right": 117,
+      "bottom": 408
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Time & language",
+   "rect": {
+    "left": 60,
+    "top": 436,
+    "right": 167,
+    "bottom": 451
+   },
+   "words": [
+    {
+     "text": "Time",
+     "rect": {
+      "left": 60,
+      "top": 436,
+      "right": 90,
+      "bottom": 448
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 95,
+      "top": 437,
+      "right": 105,
+      "bottom": 448
+     }
+    },
+    {
+     "text": "language",
+     "rect": {
+      "left": 110,
+      "top": 437,
+      "right": 167,
+      "bottom": 451
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Mouse",
+   "rect": {
+    "left": 670,
+    "top": 440,
+    "right": 712,
+    "bottom": 451
+   },
+   "words": [
+    {
+     "text": "Mouse",
+     "rect": {
+      "left": 670,
+      "top": 440,
+      "right": 712,
+      "bottom": 451
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Buttons, mouse pointer speed, scrolling",
+   "rect": {
+    "left": 670,
+    "top": 458,
+    "right": 883,
+    "bottom": 471
+   },
+   "words": [
+    {
+     "text": "Buttons,",
+     "rect": {
+      "left": 670,
+      "top": 459,
+      "right": 713,
+      "bottom": 469
+     }
+    },
+    {
+     "text": "mouse",
+     "rect": {
+      "left": 717,
+      "top": 461,
+      "right": 753,
+      "bottom": 468
+     }
+    },
+    {
+     "text": "pointer",
+     "rect": {
+      "left": 757,
+      "top": 458,
+      "right": 796,
+      "bottom": 470
+     }
+    },
+    {
+     "text": "speed,",
+     "rect": {
+      "left": 799,
+      "top": 458,
+      "right": 834,
+      "bottom": 471
+     }
+    },
+    {
+     "text": "scrolling",
+     "rect": {
+      "left": 838,
+      "top": 458,
+      "right": 883,
+      "bottom": 471
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Gaming",
+   "rect": {
+    "left": 60,
+    "top": 476,
+    "right": 108,
+    "bottom": 491
+   },
+   "words": [
+    {
+     "text": "Gaming",
+     "rect": {
+      "left": 60,
+      "top": 476,
+      "right": 108,
+      "bottom": 491
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Keyboard",
+   "rect": {
+    "left": 670,
+    "top": 512,
+    "right": 728,
+    "bottom": 526
+   },
+   "words": [
+    {
+     "text": "Keyboard",
+     "rect": {
+      "left": 670,
+      "top": 512,
+      "right": 728,
+      "bottom": 526
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Accessibility",
+   "rect": {
+    "left": 60,
+    "top": 516,
+    "right": 135,
+    "bottom": 531
+   },
+   "words": [
+    {
+     "text": "Accessibility",
+     "rect": {
+      "left": 60,
+      "top": 516,
+      "right": 135,
+      "bottom": 531
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Character repeat, hotkeys",
+   "rect": {
+    "left": 669,
+    "top": 530,
+    "right": 808,
+    "bottom": 543
+   },
+   "words": [
+    {
+     "text": "Character",
+     "rect": {
+      "left": 669,
+      "top": 530,
+      "right": 721,
+      "bottom": 540
+     }
+    },
+    {
+     "text": "repeat,",
+     "rect": {
+      "left": 725,
+      "top": 531,
+      "right": 762,
+      "bottom": 542
+     }
+    },
+    {
+     "text": "hotkeys",
+     "rect": {
+      "left": 766,
+      "top": 530,
+      "right": 808,
+      "bottom": 543
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Privacy & security",
+   "rect": {
+    "left": 61,
+    "top": 556,
+    "right": 170,
+    "bottom": 571
+   },
+   "words": [
+    {
+     "text": "Privacy",
+     "rect": {
+      "left": 61,
+      "top": 556,
+      "right": 104,
+      "bottom": 571
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 108,
+      "top": 557,
+      "right": 118,
+      "bottom": 568
+     }
+    },
+    {
+     "text": "security",
+     "rect": {
+      "left": 122,
+      "top": 556,
+      "right": 170,
+      "bottom": 571
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Pen & Windows Ink",
+   "rect": {
+    "left": 670,
+    "top": 583,
+    "right": 790,
+    "bottom": 595
+   },
+   "words": [
+    {
+     "text": "Pen",
+     "rect": {
+      "left": 670,
+      "top": 584,
+      "right": 692,
+      "bottom": 595
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 697,
+      "top": 584,
+      "right": 706,
+      "bottom": 595
+     }
+    },
+    {
+     "text": "Windows",
+     "rect": {
+      "left": 711,
+      "top": 583,
+      "right": 768,
+      "bottom": 595
+     }
+    },
+    {
+     "text": "Ink",
+     "rect": {
+      "left": 772,
+      "top": 584,
+      "right": 790,
+      "bottom": 595
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Windows Update",
+   "rect": {
+    "left": 60,
+    "top": 596,
+    "right": 167,
+    "bottom": 611
+   },
+   "words": [
+    {
+     "text": "Windows",
+     "rect": {
+      "left": 60,
+      "top": 596,
+      "right": 117,
+      "bottom": 608
+     }
+    },
+    {
+     "text": "Update",
+     "rect": {
+      "left": 122,
+      "top": 597,
+      "right": 167,
+      "bottom": 611
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Right-handed or left-handed, pen button shortcuts, handwriting",
+   "rect": {
+    "left": 670,
+    "top": 602,
+    "right": 1016,
+    "bottom": 615
+   },
+   "words": [
+    {
+     "text": "Right-handed",
+     "rect": {
+      "left": 670,
+      "top": 602,
+      "right": 743,
+      "bottom": 615
+     }
+    },
+    {
+     "text": "or",
+     "rect": {
+      "left": 747,
+      "top": 605,
+      "right": 759,
+      "bottom": 612
+     }
+    },
+    {
+     "text": "left-handed,",
+     "rect": {
+      "left": 762,
+      "top": 602,
+      "right": 828,
+      "bottom": 613
+     }
+    },
+    {
+     "text": "pen",
+     "rect": {
+      "left": 832,
+      "top": 605,
+      "right": 851,
+      "bottom": 614
+     }
+    },
+    {
+     "text": "button",
+     "rect": {
+      "left": 856,
+      "top": 602,
+      "right": 891,
+      "bottom": 612
+     }
+    },
+    {
+     "text": "shortcuts,",
+     "rect": {
+      "left": 895,
+      "top": 602,
+      "right": 948,
+      "bottom": 613
+     }
+    },
+    {
+     "text": "handwriting",
+     "rect": {
+      "left": 952,
+      "top": 602,
+      "right": 1016,
+      "bottom": 615
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "AutoPlay",
+   "rect": {
+    "left": 669,
+    "top": 656,
+    "right": 725,
+    "bottom": 670
+   },
+   "words": [
+    {
+     "text": "AutoPlay",
+     "rect": {
+      "left": 669,
+      "top": 656,
+      "right": 725,
+      "bottom": 670
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Defaults for removable drives and memory cards",
+   "rect": {
+    "left": 670,
+    "top": 674,
+    "right": 933,
+    "bottom": 687
+   },
+   "words": [
+    {
+     "text": "Defaults",
+     "rect": {
+      "left": 670,
+      "top": 674,
+      "right": 713,
+      "bottom": 684
+     }
+    },
+    {
+     "text": "for",
+     "rect": {
+      "left": 717,
+      "top": 674,
+      "right": 732,
+      "bottom": 684
+     }
+    },
+    {
+     "text": "removable",
+     "rect": {
+      "left": 736,
+      "top": 674,
+      "right": 793,
+      "bottom": 684
+     }
+    },
+    {
+     "text": "drives",
+     "rect": {
+      "left": 796,
+      "top": 674,
+      "right": 829,
+      "bottom": 684
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 832,
+      "top": 674,
+      "right": 852,
+      "bottom": 684
+     }
+    },
+    {
+     "text": "memory",
+     "rect": {
+      "left": 856,
+      "top": 677,
+      "right": 901,
+      "bottom": 687
+     }
+    },
+    {
+     "text": "cards",
+     "rect": {
+      "left": 904,
+      "top": 674,
+      "right": 933,
+      "bottom": 684
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "USB",
+   "rect": {
+    "left": 670,
+    "top": 728,
+    "right": 694,
+    "bottom": 739
+   },
+   "words": [
+    {
+     "text": "USB",
+     "rect": {
+      "left": 670,
+      "top": 728,
+      "right": 694,
+      "bottom": 739
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Notifications, USB battery saver",
+   "rect": {
+    "left": 670,
+    "top": 746,
+    "right": 840,
+    "bottom": 759
+   },
+   "words": [
+    {
+     "text": "Notifications,",
+     "rect": {
+      "left": 670,
+      "top": 746,
+      "right": 741,
+      "bottom": 757
+     }
+    },
+    {
+     "text": "USB",
+     "rect": {
+      "left": 745,
+      "top": 747,
+      "right": 766,
+      "bottom": 756
+     }
+    },
+    {
+     "text": "battery",
+     "rect": {
+      "left": 770,
+      "top": 746,
+      "right": 808,
+      "bottom": 759
+     }
+    },
+    {
+     "text": "saver",
+     "rect": {
+      "left": 811,
+      "top": 749,
+      "right": 840,
+      "bottom": 756
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}

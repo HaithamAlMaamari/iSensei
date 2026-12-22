@@ -1,0 +1,1080 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "chrome.exe",
+  "title": "Teamboard - Google Chrome",
+  "class_name": "Chrome_WidgetWin_1",
+  "owner_title": "",
+  "rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  1920,
+  1032
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 16 mirrored 0"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 9,
+  "accessibility": 373,
+  "ocr": 364,
+  "candidates": 0,
+  "total": 777
+ },
+ "counts": {
+  "accessibility_nodes": 66,
+  "ocr_lines": 16,
+  "candidates": 30,
+  "from_accessibility": 30,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Tab search",
+   "containers": [
+    "Teamboard - Google Chrome"
+   ],
+   "rect": {
+    "left": 6,
+    "top": 6,
+    "right": 34,
+    "bottom": 34
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "TabItem",
+   "name": "Teamboard",
+   "containers": [
+    "Teamboard - Google Chrome"
+   ],
+   "automation_id": "view_20",
+   "rect": {
+    "left": 28,
+    "top": 0,
+    "right": 284,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "Teamboard - Google Chrome"
+   ],
+   "rect": {
+    "left": 244,
+    "top": 7,
+    "right": 270,
+    "bottom": 33
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "New Tab",
+   "containers": [
+    "Teamboard - Google Chrome"
+   ],
+   "rect": {
+    "left": 278,
+    "top": 0,
+    "right": 306,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimize",
+   "containers": [
+    "Teamboard - Google Chrome"
+   ],
+   "automation_id": "view_1",
+   "rect": {
+    "left": 1783,
+    "top": 0,
+    "right": 1828,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Restore",
+   "containers": [
+    "Teamboard - Google Chrome"
+   ],
+   "automation_id": "view_3",
+   "rect": {
+    "left": 1828,
+    "top": 0,
+    "right": 1874,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "Teamboard - Google Chrome"
+   ],
+   "automation_id": "view_4",
+   "rect": {
+    "left": 1874,
+    "top": 0,
+    "right": 1920,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Back",
+   "containers": [
+    "Teamboard - Google Chrome"
+   ],
+   "automation_id": "view_1001",
+   "rect": {
+    "left": 0,
+    "top": 46,
+    "right": 40,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Forward",
+   "containers": [
+    "Teamboard - Google Chrome"
+   ],
+   "automation_id": "view_1002",
+   "rect": {
+    "left": 42,
+    "top": 46,
+    "right": 76,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Reload",
+   "containers": [
+    "Teamboard - Google Chrome"
+   ],
+   "automation_id": "view_1003",
+   "rect": {
+    "left": 78,
+    "top": 46,
+    "right": 112,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "File",
+   "containers": [
+    "Teamboard - Google Chrome"
+   ],
+   "automation_id": "view_1011",
+   "rect": {
+    "left": 126,
+    "top": 51,
+    "right": 177,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Address and search bar",
+   "containers": [
+    "Teamboard - Google Chrome"
+   ],
+   "ocr_text": "=en",
+   "value": "C:/isensei-demo/guide-sites.html?lang=en",
+   "automation_id": "view_1012",
+   "rect": {
+    "left": 185,
+    "top": 51,
+    "right": 1791,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Bookmark this tab",
+   "containers": [
+    "Teamboard - Google Chrome"
+   ],
+   "rect": {
+    "left": 1799,
+    "top": 51,
+    "right": 1823,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "You",
+   "containers": [
+    "Teamboard - Google Chrome"
+   ],
+   "automation_id": "view_1018",
+   "rect": {
+    "left": 1844,
+    "top": 46,
+    "right": 1878,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Chrome",
+   "containers": [
+    "Teamboard - Google Chrome"
+   ],
+   "automation_id": "view_1007",
+   "rect": {
+    "left": 1880,
+    "top": 46,
+    "right": 1920,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Projects",
+   "containers": [
+    "Teamboard - Google Chrome"
+   ],
+   "rect": {
+    "left": 183,
+    "top": 110,
+    "right": 244,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Calendar",
+   "containers": [
+    "Teamboard - Google Chrome"
+   ],
+   "rect": {
+    "left": 271,
+    "top": 110,
+    "right": 338,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Reports",
+   "containers": [
+    "Teamboard - Google Chrome"
+   ],
+   "rect": {
+    "left": 365,
+    "top": 110,
+    "right": 423,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Search",
+   "containers": [
+    "Teamboard - Google Chrome"
+   ],
+   "rect": {
+    "left": 1767,
+    "top": 101,
+    "right": 1805,
+    "bottom": 145
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Account",
+   "containers": [
+    "Teamboard - Google Chrome"
+   ],
+   "rect": {
+    "left": 1832,
+    "top": 101,
+    "right": 1880,
+    "bottom": 145
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "New project",
+   "containers": [
+    "Teamboard - Google Chrome"
+   ],
+   "rect": {
+    "left": 410,
+    "top": 340,
+    "right": 540,
+    "bottom": 386
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Open",
+   "containers": [
+    "Garden",
+    "Teamboard - Google Chrome"
+   ],
+   "rect": {
+    "left": 1354,
+    "top": 414,
+    "right": 1434,
+    "bottom": 461
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "More options",
+   "containers": [
+    "Garden",
+    "Teamboard - Google Chrome"
+   ],
+   "rect": {
+    "left": 1447,
+    "top": 415,
+    "right": 1491,
+    "bottom": 460
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Open",
+   "containers": [
+    "Website",
+    "Teamboard - Google Chrome"
+   ],
+   "rect": {
+    "left": 1354,
+    "top": 508,
+    "right": 1434,
+    "bottom": 554
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "More options",
+   "containers": [
+    "Website",
+    "Teamboard - Google Chrome"
+   ],
+   "rect": {
+    "left": 1447,
+    "top": 509,
+    "right": 1491,
+    "bottom": 554
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "Document",
+   "name": "Teamboard",
+   "nearby_text": [
+    "Projects",
+    "Garden",
+    "Website",
+    "Old kitchen",
+    "Budget",
+    "Project created."
+   ],
+   "containers": [
+    "Teamboard - Google Chrome"
+   ],
+   "ocr_text": "Projects Calendar Reports | Projects | Project created. | Garden | Website | Old kitchen | Budget",
+   "automation_id": "RootWebArea",
+   "rect": {
+    "left": 0,
+    "top": 87,
+    "right": 1920,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Open",
+   "containers": [
+    "Old kitchen",
+    "Teamboard - Google Chrome"
+   ],
+   "rect": {
+    "left": 1354,
+    "top": 601,
+    "right": 1434,
+    "bottom": 648
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "More options",
+   "containers": [
+    "Old kitchen",
+    "Teamboard - Google Chrome"
+   ],
+   "rect": {
+    "left": 1447,
+    "top": 602,
+    "right": 1491,
+    "bottom": 647
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Open",
+   "containers": [
+    "Budget",
+    "Teamboard - Google Chrome"
+   ],
+   "rect": {
+    "left": 1354,
+    "top": 695,
+    "right": 1434,
+    "bottom": 741
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "More options",
+   "containers": [
+    "Budget",
+    "Teamboard - Google Chrome"
+   ],
+   "rect": {
+    "left": 1447,
+    "top": 696,
+    "right": 1491,
+    "bottom": 741
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "e Teamboard",
+   "rect": {
+    "left": 49,
+    "top": 13,
+    "right": 131,
+    "bottom": 27
+   },
+   "words": [
+    {
+     "text": "e",
+     "rect": {
+      "left": 49,
+      "top": 13,
+      "right": 63,
+      "bottom": 27
+     }
+    },
+    {
+     "text": "Teamboard",
+     "rect": {
+      "left": 72,
+      "top": 16,
+      "right": 131,
+      "bottom": 26
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "C @ File",
+   "rect": {
+    "left": 88,
+    "top": 56,
+    "right": 169,
+    "bottom": 71
+   },
+   "words": [
+    {
+     "text": "C",
+     "rect": {
+      "left": 88,
+      "top": 56,
+      "right": 102,
+      "bottom": 70
+     }
+    },
+    {
+     "text": "@",
+     "rect": {
+      "left": 131,
+      "top": 56,
+      "right": 145,
+      "bottom": 71
+     }
+    },
+    {
+     "text": "File",
+     "rect": {
+      "left": 151,
+      "top": 58,
+      "right": 169,
+      "bottom": 68
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "=en",
+   "rect": {
+    "left": 424,
+    "top": 61,
+    "right": 447,
+    "bottom": 69
+   },
+   "words": [
+    {
+     "text": "=en",
+     "rect": {
+      "left": 424,
+      "top": 61,
+      "right": 447,
+      "bottom": 69
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Teamboard",
+   "rect": {
+    "left": 40,
+    "top": 115,
+    "right": 155,
+    "bottom": 133
+   },
+   "words": [
+    {
+     "text": "Teamboard",
+     "rect": {
+      "left": 40,
+      "top": 115,
+      "right": 155,
+      "bottom": 133
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Projects Calendar Reports",
+   "rect": {
+    "left": 185,
+    "top": 116,
+    "right": 423,
+    "bottom": 133
+   },
+   "words": [
+    {
+     "text": "Projects",
+     "rect": {
+      "left": 185,
+      "top": 116,
+      "right": 243,
+      "bottom": 133
+     }
+    },
+    {
+     "text": "Calendar",
+     "rect": {
+      "left": 272,
+      "top": 116,
+      "right": 338,
+      "bottom": 131
+     }
+    },
+    {
+     "text": "Reports",
+     "rect": {
+      "left": 365,
+      "top": 117,
+      "right": 423,
+      "bottom": 133
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Projects",
+   "rect": {
+    "left": 413,
+    "top": 205,
+    "right": 537,
+    "bottom": 240
+   },
+   "words": [
+    {
+     "text": "Projects",
+     "rect": {
+      "left": 413,
+      "top": 205,
+      "right": 537,
+      "bottom": 240
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Project created.",
+   "rect": {
+    "left": 431,
+    "top": 288,
+    "right": 546,
+    "bottom": 306
+   },
+   "words": [
+    {
+     "text": "Project",
+     "rect": {
+      "left": 431,
+      "top": 288,
+      "right": 482,
+      "bottom": 306
+     }
+    },
+    {
+     "text": "created.",
+     "rect": {
+      "left": 488,
+      "top": 288,
+      "right": 546,
+      "bottom": 302
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "New project",
+   "rect": {
+    "left": 430,
+    "top": 356,
+    "right": 520,
+    "bottom": 374
+   },
+   "words": [
+    {
+     "text": "New",
+     "rect": {
+      "left": 430,
+      "top": 357,
+      "right": 463,
+      "bottom": 369
+     }
+    },
+    {
+     "text": "project",
+     "rect": {
+      "left": 468,
+      "top": 356,
+      "right": 520,
+      "bottom": 374
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Garden",
+   "rect": {
+    "left": 430,
+    "top": 431,
+    "right": 483,
+    "bottom": 445
+   },
+   "words": [
+    {
+     "text": "Garden",
+     "rect": {
+      "left": 430,
+      "top": 431,
+      "right": 483,
+      "bottom": 445
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Open",
+   "rect": {
+    "left": 1374,
+    "top": 432,
+    "right": 1415,
+    "bottom": 449
+   },
+   "words": [
+    {
+     "text": "Open",
+     "rect": {
+      "left": 1374,
+      "top": 432,
+      "right": 1415,
+      "bottom": 449
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Website",
+   "rect": {
+    "left": 429,
+    "top": 524,
+    "right": 489,
+    "bottom": 538
+   },
+   "words": [
+    {
+     "text": "Website",
+     "rect": {
+      "left": 429,
+      "top": 524,
+      "right": 489,
+      "bottom": 538
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Open",
+   "rect": {
+    "left": 1374,
+    "top": 525,
+    "right": 1415,
+    "bottom": 542
+   },
+   "words": [
+    {
+     "text": "Open",
+     "rect": {
+      "left": 1374,
+      "top": 525,
+      "right": 1415,
+      "bottom": 542
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Old kitchen",
+   "rect": {
+    "left": 430,
+    "top": 618,
+    "right": 515,
+    "bottom": 632
+   },
+   "words": [
+    {
+     "text": "Old",
+     "rect": {
+      "left": 430,
+      "top": 618,
+      "right": 455,
+      "bottom": 632
+     }
+    },
+    {
+     "text": "kitchen",
+     "rect": {
+      "left": 462,
+      "top": 618,
+      "right": 515,
+      "bottom": 632
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Open",
+   "rect": {
+    "left": 1374,
+    "top": 619,
+    "right": 1415,
+    "bottom": 636
+   },
+   "words": [
+    {
+     "text": "Open",
+     "rect": {
+      "left": 1374,
+      "top": 619,
+      "right": 1415,
+      "bottom": 636
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Budget",
+   "rect": {
+    "left": 430,
+    "top": 711,
+    "right": 483,
+    "bottom": 729
+   },
+   "words": [
+    {
+     "text": "Budget",
+     "rect": {
+      "left": 430,
+      "top": 711,
+      "right": 483,
+      "bottom": 729
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Open",
+   "rect": {
+    "left": 1374,
+    "top": 712,
+    "right": 1415,
+    "bottom": 729
+   },
+   "words": [
+    {
+     "text": "Open",
+     "rect": {
+      "left": 1374,
+      "top": 712,
+      "right": 1415,
+      "bottom": 729
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}

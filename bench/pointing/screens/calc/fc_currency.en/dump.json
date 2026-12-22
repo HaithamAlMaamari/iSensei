@@ -1,0 +1,2010 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "soffice.bin",
+  "title": "Format Cells",
+  "class_name": "SALSUBFRAME",
+  "owner_title": "budget-en.fods — LibreOffice Calc",
+  "rect": {
+   "left": 582,
+   "top": 234,
+   "right": 1337,
+   "bottom": 791
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  755,
+  557
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 10 mirrored 0"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 5,
+  "accessibility": 123,
+  "ocr": 264,
+  "candidates": 0,
+  "total": 402
+ },
+ "counts": {
+  "accessibility_nodes": 86,
+  "ocr_lines": 31,
+  "candidates": 58,
+  "from_accessibility": 57,
+  "from_ocr": 1,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimise",
+   "rect": {
+    "left": 1197,
+    "top": 235,
+    "right": 1244,
+    "bottom": 265
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Maximise",
+   "rect": {
+    "left": 1244,
+    "top": 235,
+    "right": 1290,
+    "bottom": 265
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "rect": {
+    "left": 1290,
+    "top": 235,
+    "right": 1337,
+    "bottom": 265
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Numbers",
+   "ocr_text": "Nurntkrs",
+   "rect": {
+    "left": 595,
+    "top": 277,
+    "right": 730,
+    "bottom": 309
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Category",
+   "containers": [
+    "Category"
+   ],
+   "rect": {
+    "left": 740,
+    "top": 279,
+    "right": 790,
+    "bottom": 295
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Format",
+   "containers": [
+    "Format"
+   ],
+   "rect": {
+    "left": 884,
+    "top": 279,
+    "right": 925,
+    "bottom": 295
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Locale",
+   "containers": [
+    "Locale"
+   ],
+   "rect": {
+    "left": 1145,
+    "top": 279,
+    "right": 1180,
+    "bottom": 295
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "All",
+   "containers": [
+    "Category",
+    "Category"
+   ],
+   "rect": {
+    "left": 740,
+    "top": 295,
+    "right": 870,
+    "bottom": 314
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Format",
+   "containers": [
+    "Format"
+   ],
+   "value": "‪GBP‬ £ ‪English (UK)‬",
+   "rect": {
+    "left": 884,
+    "top": 301,
+    "right": 1133,
+    "bottom": 324
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Locale",
+   "containers": [
+    "Locale"
+   ],
+   "value": "Default - English (UK)",
+   "rect": {
+    "left": 1145,
+    "top": 301,
+    "right": 1322,
+    "bottom": 324
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Font",
+   "rect": {
+    "left": 595,
+    "top": 309,
+    "right": 730,
+    "bottom": 341
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "User-defined",
+   "containers": [
+    "Category",
+    "Category"
+   ],
+   "rect": {
+    "left": 740,
+    "top": 314,
+    "right": 870,
+    "bottom": 333
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Number",
+   "containers": [
+    "Category",
+    "Category"
+   ],
+   "rect": {
+    "left": 740,
+    "top": 333,
+    "right": 870,
+    "bottom": 352
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "-£1,234",
+   "containers": [
+    "Format"
+   ],
+   "rect": {
+    "left": 884,
+    "top": 330,
+    "right": 1114,
+    "bottom": 349
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Font Effects",
+   "rect": {
+    "left": 595,
+    "top": 341,
+    "right": 730,
+    "bottom": 373
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Percent",
+   "containers": [
+    "Category",
+    "Category"
+   ],
+   "rect": {
+    "left": 740,
+    "top": 352,
+    "right": 870,
+    "bottom": 371
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "-£1,234.00",
+   "containers": [
+    "Format"
+   ],
+   "ocr_text": "-El,23400",
+   "rect": {
+    "left": 884,
+    "top": 349,
+    "right": 1114,
+    "bottom": 368
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Alignment",
+   "ocr_text": "AliYMTE1t",
+   "rect": {
+    "left": 595,
+    "top": 373,
+    "right": 730,
+    "bottom": 405
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Currency",
+   "containers": [
+    "Category",
+    "Category"
+   ],
+   "rect": {
+    "left": 740,
+    "top": 371,
+    "right": 870,
+    "bottom": 390
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "-£1,234",
+   "containers": [
+    "Format"
+   ],
+   "rect": {
+    "left": 884,
+    "top": 368,
+    "right": 1114,
+    "bottom": 387
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Date",
+   "containers": [
+    "Category",
+    "Category"
+   ],
+   "rect": {
+    "left": 740,
+    "top": 390,
+    "right": 870,
+    "bottom": 409
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "-£1,234.00",
+   "containers": [
+    "Format"
+   ],
+   "rect": {
+    "left": 884,
+    "top": 387,
+    "right": 1114,
+    "bottom": 406
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Asian Typography",
+   "ocr_text": "A Asian Typcyaphy",
+   "rect": {
+    "left": 595,
+    "top": 405,
+    "right": 730,
+    "bottom": 437
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Time",
+   "containers": [
+    "Category",
+    "Category"
+   ],
+   "ocr_text": "Ttrre",
+   "rect": {
+    "left": 740,
+    "top": 409,
+    "right": 870,
+    "bottom": 428
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "List",
+   "name": "Category",
+   "containers": [
+    "Category"
+   ],
+   "rect": {
+    "left": 740,
+    "top": 295,
+    "right": 872,
+    "bottom": 568
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "-£1,234.--",
+   "containers": [
+    "Format"
+   ],
+   "rect": {
+    "left": 884,
+    "top": 406,
+    "right": 1114,
+    "bottom": 425
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Scientific",
+   "containers": [
+    "Category",
+    "Category"
+   ],
+   "rect": {
+    "left": 740,
+    "top": 428,
+    "right": 870,
+    "bottom": 447
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "-1,234.00 GBP",
+   "containers": [
+    "Format"
+   ],
+   "rect": {
+    "left": 884,
+    "top": 425,
+    "right": 1114,
+    "bottom": 444
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Border",
+   "rect": {
+    "left": 595,
+    "top": 437,
+    "right": 730,
+    "bottom": 469
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Fraction",
+   "containers": [
+    "Category",
+    "Category"
+   ],
+   "rect": {
+    "left": 740,
+    "top": 447,
+    "right": 870,
+    "bottom": 466
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 31,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "-1,234.00 GBP",
+   "containers": [
+    "Format"
+   ],
+   "ocr_text": "1234.00-",
+   "rect": {
+    "left": 884,
+    "top": 444,
+    "right": 1114,
+    "bottom": 463
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 32,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Background",
+   "ocr_text": "ه",
+   "rect": {
+    "left": 595,
+    "top": 469,
+    "right": 730,
+    "bottom": 501
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 33,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Boolean Value",
+   "containers": [
+    "Category",
+    "Category"
+   ],
+   "rect": {
+    "left": 740,
+    "top": 466,
+    "right": 870,
+    "bottom": 485
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 34,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "-£1,234",
+   "containers": [
+    "Format"
+   ],
+   "rect": {
+    "left": 884,
+    "top": 463,
+    "right": 1114,
+    "bottom": 482
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 35,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Text",
+   "containers": [
+    "Category",
+    "Category"
+   ],
+   "rect": {
+    "left": 740,
+    "top": 485,
+    "right": 870,
+    "bottom": 504
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 36,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "-£1,234.00",
+   "containers": [
+    "Format"
+   ],
+   "ocr_text": "-El,23400",
+   "rect": {
+    "left": 884,
+    "top": 482,
+    "right": 1114,
+    "bottom": 501
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 37,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Cell Protection",
+   "ocr_text": "سراحاسمظ",
+   "rect": {
+    "left": 595,
+    "top": 501,
+    "right": 730,
+    "bottom": 533
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 38,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "One Pound Sterling",
+   "containers": [
+    "Format"
+   ],
+   "rect": {
+    "left": 884,
+    "top": 501,
+    "right": 1114,
+    "bottom": 520
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 39,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "One Pound Sterling and Twenty Pence",
+   "containers": [
+    "Format"
+   ],
+   "ocr_text": "One k)und Sterling and Twenty",
+   "rect": {
+    "left": 884,
+    "top": 520,
+    "right": 1114,
+    "bottom": 539
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 40,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "ONE POUND STERLING",
+   "containers": [
+    "Format"
+   ],
+   "ocr_text": "nru CTED'",
+   "rect": {
+    "left": 884,
+    "top": 539,
+    "right": 1114,
+    "bottom": 558
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 41,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "{420000",
+   "rect": {
+    "left": 1210,
+    "top": 539,
+    "right": 1258,
+    "bottom": 550
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 42,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "ONE POUND STERLING AND TWENTY PENCE",
+   "containers": [
+    "Format"
+   ],
+   "rect": {
+    "left": 884,
+    "top": 558,
+    "right": 1114,
+    "bottom": 577
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 43,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Options",
+   "containers": [
+    "Options"
+   ],
+   "rect": {
+    "left": 740,
+    "top": 574,
+    "right": 784,
+    "bottom": 590
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 44,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Decimal places:",
+   "containers": [
+    "Options"
+   ],
+   "ocr_text": "Ckcirnal places: 2",
+   "rect": {
+    "left": 752,
+    "top": 599,
+    "right": 834,
+    "bottom": 615
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 45,
+   "source": "uia",
+   "control_type": "Spinner",
+   "name": "Decimal places:",
+   "containers": [
+    "Options"
+   ],
+   "rect": {
+    "left": 846,
+    "top": 596,
+    "right": 908,
+    "bottom": 618
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 46,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Negative numbers red",
+   "containers": [
+    "Options"
+   ],
+   "rect": {
+    "left": 920,
+    "top": 596,
+    "right": 1056,
+    "bottom": 618
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 47,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Leading zeroes:",
+   "containers": [
+    "Options"
+   ],
+   "ocr_text": "Leadng I",
+   "rect": {
+    "left": 752,
+    "top": 624,
+    "right": 834,
+    "bottom": 646
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 48,
+   "source": "uia",
+   "control_type": "Spinner",
+   "name": "Leading zeroes:",
+   "containers": [
+    "Options"
+   ],
+   "value": "1",
+   "rect": {
+    "left": 846,
+    "top": 624,
+    "right": 908,
+    "bottom": 646
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 49,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Thousands separator",
+   "containers": [
+    "Options"
+   ],
+   "rect": {
+    "left": 920,
+    "top": 624,
+    "right": 1056,
+    "bottom": 640
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 50,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Format Code",
+   "containers": [
+    "Format Code"
+   ],
+   "ocr_text": "*F»rn &Co",
+   "rect": {
+    "left": 740,
+    "top": 652,
+    "right": 811,
+    "bottom": 668
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 51,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Format Code",
+   "containers": [
+    "Format Code"
+   ],
+   "ocr_text": "8O9l#.##OOQ]REDl-]SE-]SE 000##.#8091-",
+   "value": "[$£-809]#,##0.00;[RED]-[$£-809]#,##0.00",
+   "rect": {
+    "left": 752,
+    "top": 677,
+    "right": 1184,
+    "bottom": 699
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 52,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Add",
+   "containers": [
+    "Format Code"
+   ],
+   "rect": {
+    "left": 1190,
+    "top": 674,
+    "right": 1230,
+    "bottom": 702
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 53,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Edit Comment",
+   "containers": [
+    "Format Code"
+   ],
+   "rect": {
+    "left": 1236,
+    "top": 674,
+    "right": 1276,
+    "bottom": 702
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 54,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Remove",
+   "containers": [
+    "Format Code"
+   ],
+   "rect": {
+    "left": 1282,
+    "top": 674,
+    "right": 1322,
+    "bottom": 702
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 55,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Help",
+   "rect": {
+    "left": 596,
+    "top": 747,
+    "right": 681,
+    "bottom": 777
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 56,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Reset",
+   "rect": {
+    "left": 1056,
+    "top": 747,
+    "right": 1141,
+    "bottom": 777
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 57,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "OK",
+   "rect": {
+    "left": 1147,
+    "top": 747,
+    "right": 1232,
+    "bottom": 777
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 58,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Cancel",
+   "rect": {
+    "left": 1238,
+    "top": 747,
+    "right": 1323,
+    "bottom": 777
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "Format Cells",
+   "rect": {
+    "left": 592,
+    "top": 245,
+    "right": 657,
+    "bottom": 255
+   },
+   "words": [
+    {
+     "text": "Format",
+     "rect": {
+      "left": 592,
+      "top": 245,
+      "right": 629,
+      "bottom": 255
+     }
+    },
+    {
+     "text": "Cells",
+     "rect": {
+      "left": 632,
+      "top": 245,
+      "right": 657,
+      "bottom": 255
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Nurntkrs",
+   "rect": {
+    "left": 632,
+    "top": 290,
+    "right": 679,
+    "bottom": 300
+   },
+   "words": [
+    {
+     "text": "Nurntkrs",
+     "rect": {
+      "left": 632,
+      "top": 290,
+      "right": 679,
+      "bottom": 300
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "User-defined",
+   "rect": {
+    "left": 743,
+    "top": 320,
+    "right": 811,
+    "bottom": 330
+   },
+   "words": [
+    {
+     "text": "User-defined",
+     "rect": {
+      "left": 743,
+      "top": 320,
+      "right": 811,
+      "bottom": 330
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Font",
+   "rect": {
+    "left": 631,
+    "top": 322,
+    "right": 656,
+    "bottom": 332
+   },
+   "words": [
+    {
+     "text": "Font",
+     "rect": {
+      "left": 631,
+      "top": 322,
+      "right": 656,
+      "bottom": 332
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "41,234",
+   "rect": {
+    "left": 887,
+    "top": 336,
+    "right": 926,
+    "bottom": 348
+   },
+   "words": [
+    {
+     "text": "41,234",
+     "rect": {
+      "left": 887,
+      "top": 336,
+      "right": 926,
+      "bottom": 348
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "A Font Effects",
+   "rect": {
+    "left": 605,
+    "top": 349,
+    "right": 694,
+    "bottom": 364
+   },
+   "words": [
+    {
+     "text": "A",
+     "rect": {
+      "left": 605,
+      "top": 349,
+      "right": 618,
+      "bottom": 364
+     }
+    },
+    {
+     "text": "Font",
+     "rect": {
+      "left": 631,
+      "top": 354,
+      "right": 656,
+      "bottom": 364
+     }
+    },
+    {
+     "text": "Effects",
+     "rect": {
+      "left": 659,
+      "top": 354,
+      "right": 694,
+      "bottom": 364
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "-El,23400",
+   "rect": {
+    "left": 887,
+    "top": 355,
+    "right": 941,
+    "bottom": 367
+   },
+   "words": [
+    {
+     "text": "-El,23400",
+     "rect": {
+      "left": 887,
+      "top": 355,
+      "right": 941,
+      "bottom": 367
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Percent",
+   "rect": {
+    "left": 744,
+    "top": 358,
+    "right": 783,
+    "bottom": 368
+   },
+   "words": [
+    {
+     "text": "Percent",
+     "rect": {
+      "left": 744,
+      "top": 358,
+      "right": 783,
+      "bottom": 368
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "AliYMTE1t",
+   "rect": {
+    "left": 631,
+    "top": 386,
+    "right": 687,
+    "bottom": 399
+   },
+   "words": [
+    {
+     "text": "AliYMTE1t",
+     "rect": {
+      "left": 631,
+      "top": 386,
+      "right": 687,
+      "bottom": 399
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "A Asian Typcyaphy",
+   "rect": {
+    "left": 605,
+    "top": 415,
+    "right": 726,
+    "bottom": 431
+   },
+   "words": [
+    {
+     "text": "A",
+     "rect": {
+      "left": 605,
+      "top": 415,
+      "right": 617,
+      "bottom": 430
+     }
+    },
+    {
+     "text": "Asian",
+     "rect": {
+      "left": 631,
+      "top": 418,
+      "right": 660,
+      "bottom": 428
+     }
+    },
+    {
+     "text": "Typcyaphy",
+     "rect": {
+      "left": 663,
+      "top": 418,
+      "right": 726,
+      "bottom": 431
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Ttrre",
+   "rect": {
+    "left": 743,
+    "top": 415,
+    "right": 769,
+    "bottom": 425
+   },
+   "words": [
+    {
+     "text": "Ttrre",
+     "rect": {
+      "left": 743,
+      "top": 415,
+      "right": 769,
+      "bottom": 425
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "-1.23400GBP",
+   "rect": {
+    "left": 887,
+    "top": 431,
+    "right": 959,
+    "bottom": 443
+   },
+   "words": [
+    {
+     "text": "-1.23400GBP",
+     "rect": {
+      "left": 887,
+      "top": 431,
+      "right": 959,
+      "bottom": 443
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Scientific",
+   "rect": {
+    "left": 743,
+    "top": 434,
+    "right": 791,
+    "bottom": 444
+   },
+   "words": [
+    {
+     "text": "Scientific",
+     "rect": {
+      "left": 743,
+      "top": 434,
+      "right": 791,
+      "bottom": 444
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "1234.00-",
+   "rect": {
+    "left": 888,
+    "top": 450,
+    "right": 934,
+    "bottom": 459
+   },
+   "words": [
+    {
+     "text": "1234.00-",
+     "rect": {
+      "left": 888,
+      "top": 450,
+      "right": 934,
+      "bottom": 459
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "-El.234",
+   "rect": {
+    "left": 887,
+    "top": 469,
+    "right": 926,
+    "bottom": 480
+   },
+   "words": [
+    {
+     "text": "-El.234",
+     "rect": {
+      "left": 887,
+      "top": 469,
+      "right": 926,
+      "bottom": 480
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Boolean Value",
+   "rect": {
+    "left": 744,
+    "top": 472,
+    "right": 819,
+    "bottom": 482
+   },
+   "words": [
+    {
+     "text": "Boolean",
+     "rect": {
+      "left": 744,
+      "top": 472,
+      "right": 786,
+      "bottom": 482
+     }
+    },
+    {
+     "text": "Value",
+     "rect": {
+      "left": 789,
+      "top": 472,
+      "right": 819,
+      "bottom": 482
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "ه",
+   "rect": {
+    "left": 631,
+    "top": 481,
+    "right": 695,
+    "bottom": 495
+   },
+   "words": [
+    {
+     "text": "ه",
+     "rect": {
+      "left": 631,
+      "top": 481,
+      "right": 695,
+      "bottom": 495
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "-El,23400",
+   "rect": {
+    "left": 887,
+    "top": 488,
+    "right": 941,
+    "bottom": 500
+   },
+   "words": [
+    {
+     "text": "-El,23400",
+     "rect": {
+      "left": 887,
+      "top": 488,
+      "right": 941,
+      "bottom": 500
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Text",
+   "rect": {
+    "left": 743,
+    "top": 491,
+    "right": 765,
+    "bottom": 501
+   },
+   "words": [
+    {
+     "text": "Text",
+     "rect": {
+      "left": 743,
+      "top": 491,
+      "right": 765,
+      "bottom": 501
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "One %und Sterling",
+   "rect": {
+    "left": 887,
+    "top": 507,
+    "right": 989,
+    "bottom": 520
+   },
+   "words": [
+    {
+     "text": "One",
+     "rect": {
+      "left": 887,
+      "top": 507,
+      "right": 910,
+      "bottom": 517
+     }
+    },
+    {
+     "text": "%und",
+     "rect": {
+      "left": 913,
+      "top": 507,
+      "right": 946,
+      "bottom": 517
+     }
+    },
+    {
+     "text": "Sterling",
+     "rect": {
+      "left": 949,
+      "top": 507,
+      "right": 989,
+      "bottom": 520
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "سراحاسمظ",
+   "rect": {
+    "left": 603,
+    "top": 508,
+    "right": 708,
+    "bottom": 528
+   },
+   "words": [
+    {
+     "text": "سراحاسمظ",
+     "rect": {
+      "left": 603,
+      "top": 508,
+      "right": 708,
+      "bottom": 528
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "One k)und Sterling and Twenty",
+   "rect": {
+    "left": 887,
+    "top": 526,
+    "right": 1053,
+    "bottom": 539
+   },
+   "words": [
+    {
+     "text": "One",
+     "rect": {
+      "left": 887,
+      "top": 526,
+      "right": 910,
+      "bottom": 536
+     }
+    },
+    {
+     "text": "k)und",
+     "rect": {
+      "left": 913,
+      "top": 526,
+      "right": 946,
+      "bottom": 536
+     }
+    },
+    {
+     "text": "Sterling",
+     "rect": {
+      "left": 949,
+      "top": 526,
+      "right": 989,
+      "bottom": 539
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 992,
+      "top": 526,
+      "right": 1012,
+      "bottom": 536
+     }
+    },
+    {
+     "text": "Twenty",
+     "rect": {
+      "left": 1015,
+      "top": 526,
+      "right": 1053,
+      "bottom": 539
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "{420000",
+   "rect": {
+    "left": 1210,
+    "top": 539,
+    "right": 1258,
+    "bottom": 550
+   },
+   "words": [
+    {
+     "text": "{420000",
+     "rect": {
+      "left": 1210,
+      "top": 539,
+      "right": 1258,
+      "bottom": 550
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "nru CTED'",
+   "rect": {
+    "left": 914,
+    "top": 545,
+    "right": 986,
+    "bottom": 551
+   },
+   "words": [
+    {
+     "text": "nru",
+     "rect": {
+      "left": 914,
+      "top": 545,
+      "right": 933,
+      "bottom": 551
+     }
+    },
+    {
+     "text": "CTED'",
+     "rect": {
+      "left": 958,
+      "top": 545,
+      "right": 986,
+      "bottom": 551
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Ckcirnal places: 2",
+   "rect": {
+    "left": 753,
+    "top": 603,
+    "right": 856,
+    "bottom": 615
+   },
+   "words": [
+    {
+     "text": "Ckcirnal",
+     "rect": {
+      "left": 753,
+      "top": 603,
+      "right": 795,
+      "bottom": 613
+     }
+    },
+    {
+     "text": "places:",
+     "rect": {
+      "left": 798,
+      "top": 603,
+      "right": 834,
+      "bottom": 615
+     }
+    },
+    {
+     "text": "2",
+     "rect": {
+      "left": 849,
+      "top": 603,
+      "right": 856,
+      "bottom": 613
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Negative nurntzs red",
+   "rect": {
+    "left": 938,
+    "top": 603,
+    "right": 1053,
+    "bottom": 615
+   },
+   "words": [
+    {
+     "text": "Negative",
+     "rect": {
+      "left": 938,
+      "top": 603,
+      "right": 985,
+      "bottom": 615
+     }
+    },
+    {
+     "text": "nurntzs",
+     "rect": {
+      "left": 987,
+      "top": 603,
+      "right": 1033,
+      "bottom": 613
+     }
+    },
+    {
+     "text": "red",
+     "rect": {
+      "left": 1036,
+      "top": 603,
+      "right": 1053,
+      "bottom": 613
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Thousands s.arator",
+   "rect": {
+    "left": 937,
+    "top": 628,
+    "right": 1047,
+    "bottom": 641
+   },
+   "words": [
+    {
+     "text": "Thousands",
+     "rect": {
+      "left": 937,
+      "top": 628,
+      "right": 994,
+      "bottom": 638
+     }
+    },
+    {
+     "text": "s.arator",
+     "rect": {
+      "left": 997,
+      "top": 629,
+      "right": 1047,
+      "bottom": 641
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Leadng I",
+   "rect": {
+    "left": 753,
+    "top": 631,
+    "right": 854,
+    "bottom": 644
+   },
+   "words": [
+    {
+     "text": "Leadng",
+     "rect": {
+      "left": 753,
+      "top": 631,
+      "right": 795,
+      "bottom": 644
+     }
+    },
+    {
+     "text": "I",
+     "rect": {
+      "left": 850,
+      "top": 631,
+      "right": 854,
+      "bottom": 641
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "*F»rn &Co",
+   "rect": {
+    "left": 740,
+    "top": 656,
+    "right": 811,
+    "bottom": 666
+   },
+   "words": [
+    {
+     "text": "*F»rn",
+     "rect": {
+      "left": 740,
+      "top": 656,
+      "right": 780,
+      "bottom": 666
+     }
+    },
+    {
+     "text": "&Co",
+     "rect": {
+      "left": 783,
+      "top": 656,
+      "right": 811,
+      "bottom": 666
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "8O9l#.##OOQ]REDl-]SE-]SE 000##.#8091-",
+   "rect": {
+    "left": 756,
+    "top": 683,
+    "right": 969,
+    "bottom": 695
+   },
+   "words": [
+    {
+     "text": "8O9l#.##OOQ]REDl-]SE-]SE",
+     "rect": {
+      "left": 756,
+      "top": 683,
+      "right": 897,
+      "bottom": 695
+     }
+    },
+    {
+     "text": "000##.#8091-",
+     "rect": {
+      "left": 896,
+      "top": 684,
+      "right": 969,
+      "bottom": 695
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "Help",
+   "rect": {
+    "left": 626,
+    "top": 758,
+    "right": 651,
+    "bottom": 770
+   },
+   "words": [
+    {
+     "text": "Help",
+     "rect": {
+      "left": 626,
+      "top": 758,
+      "right": 651,
+      "bottom": 770
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}

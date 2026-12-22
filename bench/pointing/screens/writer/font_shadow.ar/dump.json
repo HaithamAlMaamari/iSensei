@@ -1,0 +1,1339 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "soffice.bin",
+  "title": "المحرف",
+  "class_name": "SALSUBFRAME",
+  "owner_title": "letter-ar.fodt ‏ — LibreOffice Writer",
+  "rect": {
+   "left": 619,
+   "top": 234,
+   "right": 1301,
+   "bottom": 791
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  682,
+  557
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 0 mirrored 14",
+  "geometry_mirrored_fixed"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 5,
+  "accessibility": 100,
+  "ocr": 177,
+  "candidates": 0,
+  "total": 293
+ },
+ "counts": {
+  "accessibility_nodes": 65,
+  "ocr_lines": 22,
+  "candidates": 38,
+  "from_accessibility": 38,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "rect": {
+    "left": 1267,
+    "top": 235,
+    "right": 1301,
+    "bottom": 265
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Font",
+   "rect": {
+    "left": 1180,
+    "top": 277,
+    "right": 1288,
+    "bottom": 309
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "لون الخط",
+   "containers": [
+    "لون الخط"
+   ],
+   "rect": {
+    "left": 1124,
+    "top": 279,
+    "right": 1170,
+    "bottom": 295
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Font Effects",
+   "rect": {
+    "left": 1180,
+    "top": 309,
+    "right": 1288,
+    "bottom": 341
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "لون الخط:",
+   "containers": [
+    "لون الخط"
+   ],
+   "rect": {
+    "left": 1087,
+    "top": 301,
+    "right": 1158,
+    "bottom": 331
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "تلقائي",
+   "containers": [
+    "لون الخط"
+   ],
+   "rect": {
+    "left": 916,
+    "top": 301,
+    "right": 1075,
+    "bottom": 331
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "الشفافية:",
+   "containers": [
+    "لون الخط"
+   ],
+   "rect": {
+    "left": 858,
+    "top": 301,
+    "right": 904,
+    "bottom": 331
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Spinner",
+   "name": "الشفافية:",
+   "containers": [
+    "لون الخط"
+   ],
+   "value": "0%",
+   "rect": {
+    "left": 770,
+    "top": 301,
+    "right": 846,
+    "bottom": 331
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Position",
+   "ocr_text": "ه",
+   "rect": {
+    "left": 1180,
+    "top": 341,
+    "right": 1288,
+    "bottom": 373
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "زخرفة النص",
+   "containers": [
+    "زخرفة النص"
+   ],
+   "rect": {
+    "left": 1111,
+    "top": 337,
+    "right": 1170,
+    "bottom": 353
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Asian Layout",
+   "ocr_text": "ا سرها محعه",
+   "rect": {
+    "left": 1180,
+    "top": 373,
+    "right": 1288,
+    "bottom": 405
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "خط علوي:",
+   "containers": [
+    "زخرفة النص"
+   ],
+   "rect": {
+    "left": 1087,
+    "top": 359,
+    "right": 1158,
+    "bottom": 389
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "خط علوي:",
+   "containers": [
+    "زخرفة النص"
+   ],
+   "ocr_text": "(يلا)",
+   "value": "(بِلا)",
+   "rect": {
+    "left": 929,
+    "top": 359,
+    "right": 1075,
+    "bottom": 389
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "تلقائي",
+   "containers": [
+    "زخرفة النص"
+   ],
+   "rect": {
+    "left": 758,
+    "top": 359,
+    "right": 917,
+    "bottom": 389
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Background",
+   "rect": {
+    "left": 1180,
+    "top": 405,
+    "right": 1288,
+    "bottom": 437
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "شطب:",
+   "containers": [
+    "زخرفة النص"
+   ],
+   "rect": {
+    "left": 1087,
+    "top": 395,
+    "right": 1158,
+    "bottom": 418
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "شطب:",
+   "containers": [
+    "زخرفة النص"
+   ],
+   "value": "(بِلا)",
+   "rect": {
+    "left": 929,
+    "top": 395,
+    "right": 1075,
+    "bottom": 418
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Border",
+   "rect": {
+    "left": 1180,
+    "top": 437,
+    "right": 1288,
+    "bottom": 469
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "خط سفلي:",
+   "containers": [
+    "زخرفة النص"
+   ],
+   "rect": {
+    "left": 1087,
+    "top": 424,
+    "right": 1158,
+    "bottom": 454
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "خط سفلي:",
+   "containers": [
+    "زخرفة النص"
+   ],
+   "value": "(بِلا)",
+   "rect": {
+    "left": 929,
+    "top": 424,
+    "right": 1075,
+    "bottom": 454
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "تلقائي",
+   "containers": [
+    "زخرفة النص"
+   ],
+   "rect": {
+    "left": 758,
+    "top": 424,
+    "right": 917,
+    "bottom": 454
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Individual words",
+   "containers": [
+    "زخرفة النص"
+   ],
+   "rect": {
+    "left": 929,
+    "top": 460,
+    "right": 1075,
+    "bottom": 476
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "التأثيرات",
+   "containers": [
+    "التأثيرات"
+   ],
+   "rect": {
+    "left": 1129,
+    "top": 482,
+    "right": 1170,
+    "bottom": 498
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "حالة الحروف:",
+   "containers": [
+    "التأثيرات"
+   ],
+   "rect": {
+    "left": 1087,
+    "top": 504,
+    "right": 1158,
+    "bottom": 527
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "حالة الحروف:",
+   "containers": [
+    "التأثيرات"
+   ],
+   "value": "(بِلا)",
+   "rect": {
+    "left": 929,
+    "top": 504,
+    "right": 1075,
+    "bottom": 527
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "مخفي",
+   "containers": [
+    "التأثيرات"
+   ],
+   "rect": {
+    "left": 797,
+    "top": 504,
+    "right": 847,
+    "bottom": 527
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "الأخدود:",
+   "containers": [
+    "التأثيرات"
+   ],
+   "rect": {
+    "left": 1087,
+    "top": 533,
+    "right": 1158,
+    "bottom": 556
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "الأخدود:",
+   "containers": [
+    "التأثيرات"
+   ],
+   "value": "(بِلا)",
+   "rect": {
+    "left": 929,
+    "top": 533,
+    "right": 1075,
+    "bottom": 556
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "محيطي",
+   "containers": [
+    "التأثيرات"
+   ],
+   "rect": {
+    "left": 859,
+    "top": 533,
+    "right": 917,
+    "bottom": 556
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "ظل",
+   "containers": [
+    "التأثيرات"
+   ],
+   "rect": {
+    "left": 797,
+    "top": 533,
+    "right": 847,
+    "bottom": 556
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 31,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "علامة التشديد:",
+   "containers": [
+    "التأثيرات"
+   ],
+   "rect": {
+    "left": 1087,
+    "top": 562,
+    "right": 1158,
+    "bottom": 585
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 32,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "علامة التشديد:",
+   "containers": [
+    "التأثيرات"
+   ],
+   "value": "(بِلا)",
+   "rect": {
+    "left": 929,
+    "top": 562,
+    "right": 1075,
+    "bottom": 585
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 33,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "الموضع:",
+   "containers": [
+    "التأثيرات"
+   ],
+   "rect": {
+    "left": 1087,
+    "top": 591,
+    "right": 1158,
+    "bottom": 614
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 34,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "الموضع:",
+   "containers": [
+    "التأثيرات"
+   ],
+   "value": "فوق النص",
+   "rect": {
+    "left": 929,
+    "top": 591,
+    "right": 1075,
+    "bottom": 614
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 35,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "مساعدة",
+   "rect": {
+    "left": 1202,
+    "top": 747,
+    "right": 1287,
+    "bottom": 777
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 36,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "صفّر",
+   "rect": {
+    "left": 815,
+    "top": 747,
+    "right": 900,
+    "bottom": 777
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 37,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "حسنا",
+   "rect": {
+    "left": 724,
+    "top": 747,
+    "right": 809,
+    "bottom": 777
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 38,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "ألغ",
+   "rect": {
+    "left": 633,
+    "top": 747,
+    "right": 718,
+    "bottom": 777
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "المحرف",
+   "rect": {
+    "left": 629,
+    "top": 245,
+    "right": 665,
+    "bottom": 258
+   },
+   "words": [
+    {
+     "text": "المحرف",
+     "rect": {
+      "left": 629,
+      "top": 245,
+      "right": 665,
+      "bottom": 258
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "لون الخط",
+   "rect": {
+    "left": 1124,
+    "top": 283,
+    "right": 1170,
+    "bottom": 296
+   },
+   "words": [
+    {
+     "text": "لون",
+     "rect": {
+      "left": 1152,
+      "top": 283,
+      "right": 1170,
+      "bottom": 296
+     }
+    },
+    {
+     "text": "الخط",
+     "rect": {
+      "left": 1124,
+      "top": 283,
+      "right": 1149,
+      "bottom": 293
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Font",
+   "rect": {
+    "left": 1228,
+    "top": 290,
+    "right": 1253,
+    "bottom": 300
+   },
+   "words": [
+    {
+     "text": "Font",
+     "rect": {
+      "left": 1228,
+      "top": 290,
+      "right": 1253,
+      "bottom": 300
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Font Effects A",
+   "rect": {
+    "left": 1191,
+    "top": 317,
+    "right": 1279,
+    "bottom": 332
+   },
+   "words": [
+    {
+     "text": "Font",
+     "rect": {
+      "left": 1191,
+      "top": 322,
+      "right": 1215,
+      "bottom": 331
+     }
+    },
+    {
+     "text": "Effects",
+     "rect": {
+      "left": 1218,
+      "top": 322,
+      "right": 1252,
+      "bottom": 332
+     }
+    },
+    {
+     "text": "A",
+     "rect": {
+      "left": 1266,
+      "top": 317,
+      "right": 1279,
+      "bottom": 332
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "ه",
+   "rect": {
+    "left": 1210,
+    "top": 348,
+    "right": 1282,
+    "bottom": 368
+   },
+   "words": [
+    {
+     "text": "ه",
+     "rect": {
+      "left": 1210,
+      "top": 348,
+      "right": 1282,
+      "bottom": 368
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "نلقائي",
+   "rect": {
+    "left": 849,
+    "top": 370,
+    "right": 878,
+    "bottom": 382
+   },
+   "words": [
+    {
+     "text": "نلقائي",
+     "rect": {
+      "left": 849,
+      "top": 370,
+      "right": 878,
+      "bottom": 382
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "(يلا)",
+   "rect": {
+    "left": 1054,
+    "top": 370,
+    "right": 1073,
+    "bottom": 383
+   },
+   "words": [
+    {
+     "text": "(يلا)",
+     "rect": {
+      "left": 1054,
+      "top": 370,
+      "right": 1073,
+      "bottom": 383
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "خط علوي:",
+   "rect": {
+    "left": 1109,
+    "top": 370,
+    "right": 1159,
+    "bottom": 383
+   },
+   "words": [
+    {
+     "text": "خط",
+     "rect": {
+      "left": 1141,
+      "top": 370,
+      "right": 1159,
+      "bottom": 380
+     }
+    },
+    {
+     "text": "علوي:",
+     "rect": {
+      "left": 1109,
+      "top": 370,
+      "right": 1138,
+      "bottom": 383
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "ا سرها محعه",
+   "rect": {
+    "left": 1184,
+    "top": 380,
+    "right": 1284,
+    "bottom": 400
+   },
+   "words": [
+    {
+     "text": "ا",
+     "rect": {
+      "left": 1259,
+      "top": 380,
+      "right": 1284,
+      "bottom": 400
+     }
+    },
+    {
+     "text": "سرها",
+     "rect": {
+      "left": 1216,
+      "top": 385,
+      "right": 1253,
+      "bottom": 398
+     }
+    },
+    {
+     "text": "محعه",
+     "rect": {
+      "left": 1184,
+      "top": 385,
+      "right": 1213,
+      "bottom": 395
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "شطب:",
+   "rect": {
+    "left": 1124,
+    "top": 402,
+    "right": 1158,
+    "bottom": 413
+   },
+   "words": [
+    {
+     "text": "شطب:",
+     "rect": {
+      "left": 1124,
+      "top": 402,
+      "right": 1158,
+      "bottom": 413
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Background",
+   "rect": {
+    "left": 1188,
+    "top": 418,
+    "right": 1252,
+    "bottom": 431
+   },
+   "words": [
+    {
+     "text": "Background",
+     "rect": {
+      "left": 1188,
+      "top": 418,
+      "right": 1252,
+      "bottom": 431
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "نلقائي",
+   "rect": {
+    "left": 849,
+    "top": 435,
+    "right": 878,
+    "bottom": 447
+   },
+   "words": [
+    {
+     "text": "نلقائي",
+     "rect": {
+      "left": 849,
+      "top": 435,
+      "right": 878,
+      "bottom": 447
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "(بلا)",
+   "rect": {
+    "left": 1054,
+    "top": 435,
+    "right": 1073,
+    "bottom": 449
+   },
+   "words": [
+    {
+     "text": "(بلا)",
+     "rect": {
+      "left": 1054,
+      "top": 435,
+      "right": 1073,
+      "bottom": 449
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "خط سفل:",
+   "rect": {
+    "left": 1105,
+    "top": 435,
+    "right": 1159,
+    "bottom": 448
+   },
+   "words": [
+    {
+     "text": "خط",
+     "rect": {
+      "left": 1142,
+      "top": 435,
+      "right": 1159,
+      "bottom": 445
+     }
+    },
+    {
+     "text": "سفل:",
+     "rect": {
+      "left": 1105,
+      "top": 435,
+      "right": 1138,
+      "bottom": 448
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Individual words",
+   "rect": {
+    "left": 972,
+    "top": 464,
+    "right": 1058,
+    "bottom": 473
+   },
+   "words": [
+    {
+     "text": "Individual",
+     "rect": {
+      "left": 972,
+      "top": 464,
+      "right": 1022,
+      "bottom": 473
+     }
+    },
+    {
+     "text": "words",
+     "rect": {
+      "left": 1026,
+      "top": 464,
+      "right": 1058,
+      "bottom": 473
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "التأنيرات",
+   "rect": {
+    "left": 1130,
+    "top": 482,
+    "right": 1170,
+    "bottom": 498
+   },
+   "words": [
+    {
+     "text": "التأنيرات",
+     "rect": {
+      "left": 1130,
+      "top": 482,
+      "right": 1170,
+      "bottom": 498
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "(بلا)",
+   "rect": {
+    "left": 1054,
+    "top": 511,
+    "right": 1073,
+    "bottom": 525
+   },
+   "words": [
+    {
+     "text": "(بلا)",
+     "rect": {
+      "left": 1054,
+      "top": 511,
+      "right": 1073,
+      "bottom": 525
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "حالة الحروف:",
+   "rect": {
+    "left": 1096,
+    "top": 511,
+    "right": 1159,
+    "bottom": 524
+   },
+   "words": [
+    {
+     "text": "حالة",
+     "rect": {
+      "left": 1138,
+      "top": 511,
+      "right": 1159,
+      "bottom": 521
+     }
+    },
+    {
+     "text": "الحروف:",
+     "rect": {
+      "left": 1096,
+      "top": 511,
+      "right": 1135,
+      "bottom": 524
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الأخدود:",
+   "rect": {
+    "left": 1120,
+    "top": 537,
+    "right": 1158,
+    "bottom": 553
+   },
+   "words": [
+    {
+     "text": "الأخدود:",
+     "rect": {
+      "left": 1120,
+      "top": 537,
+      "right": 1158,
+      "bottom": 553
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "(بلا)",
+   "rect": {
+    "left": 1054,
+    "top": 569,
+    "right": 1073,
+    "bottom": 583
+   },
+   "words": [
+    {
+     "text": "(بلا)",
+     "rect": {
+      "left": 1054,
+      "top": 569,
+      "right": 1073,
+      "bottom": 583
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "علامة التشديد:",
+   "rect": {
+    "left": 1088,
+    "top": 569,
+    "right": 1158,
+    "bottom": 581
+   },
+   "words": [
+    {
+     "text": "علامة",
+     "rect": {
+      "left": 1131,
+      "top": 569,
+      "right": 1158,
+      "bottom": 579
+     }
+    },
+    {
+     "text": "التشديد:",
+     "rect": {
+      "left": 1088,
+      "top": 569,
+      "right": 1128,
+      "bottom": 581
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "فوق النص",
+   "rect": {
+    "left": 1023,
+    "top": 598,
+    "right": 1072,
+    "bottom": 610
+   },
+   "words": [
+    {
+     "text": "فوق",
+     "rect": {
+      "left": 1053,
+      "top": 599,
+      "right": 1072,
+      "bottom": 610
+     }
+    },
+    {
+     "text": "النص",
+     "rect": {
+      "left": 1023,
+      "top": 598,
+      "right": 1048,
+      "bottom": 610
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  }
+ ]
+}

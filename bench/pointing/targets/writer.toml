@@ -586,3 +586,23 @@ where = "Formatting toolbar"
 types = ["Button", "CheckBox"]
 en = ["Right-To-Left", "Right-to-Left"]
 ar = ["من اليمين إلى اليسار"]
+
+# Guide test.
+
+[targets.mi_insert_table]
+where = "Table menu"
+types = ["MenuItem"]
+en = ["Insert Table"]
+ar = ["أدرج جدول*", "إدراج جدول*"]
+
+[targets.mi_page_style]
+where = "Format menu"
+types = ["MenuItem"]
+en = ["Page Style"]
+ar = ["نمط الصفحة", "طراز الصفحة"]
+
+[targets.mi_character]
+where = "Format menu"
+types = ["MenuItem"]
+en = ["Character"]
+ar = ["محرف", "المحرف", "حرف"]

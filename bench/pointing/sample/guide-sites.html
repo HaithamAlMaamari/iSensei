@@ -1,0 +1,622 @@
+<!doctype html>
+<!-- Made-up websites for the step-by-step guide test. Every screen has its own address:
+     guide-sites.html?lang=en#clinic_home (or lang=ar). Pressing the right control goes to
+     the next screen; the others do nothing. No data is sent anywhere. -->
+<html>
+  <meta charset="utf-8" />
+  <title></title>
+  <style>
+    body {
+      margin: 0;
+      font:
+        17px/1.5 "Segoe UI",
+        sans-serif;
+      color: #1c2430;
+      background: #f5f6f8;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 14px 40px;
+      background: #fff;
+      border-bottom: 1px solid #d5d9e0;
+    }
+    header b {
+      font-size: 22px;
+    }
+    header span {
+      flex: 1;
+    }
+    a {
+      color: #1a4f9c;
+    }
+    main {
+      max-width: 1100px;
+      margin: 32px auto;
+      padding: 0 40px;
+    }
+    button,
+    input {
+      font: inherit;
+      padding: 9px 18px;
+      border: 1px solid #8a94a3;
+      border-radius: 6px;
+      background: #fff;
+    }
+    input[type="radio"],
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+    }
+    label {
+      display: block;
+      margin: 14px 0;
+    }
+    .icon {
+      padding: 6px 12px;
+      font-size: 20px;
+    }
+    .main {
+      color: #fff;
+      background: #1a4f9c;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .card,
+    .row {
+      padding: 18px;
+      background: #fff;
+      border: 1px solid #d5d9e0;
+      border-radius: 8px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 10px 0;
+    }
+    .row > :first-child {
+      flex: 1;
+    }
+    .menu {
+      position: absolute;
+      inset-inline-end: 40px;
+      z-index: 2;
+      width: 260px;
+      background: #fff;
+      border: 1px solid #8a94a3;
+      box-shadow: 0 6px 18px #0003;
+    }
+    .menu [role="menuitem"] {
+      padding: 12px 18px;
+      cursor: pointer;
+    }
+    .with-menu {
+      display: inline-block;
+      position: relative;
+    }
+    .with-menu .menu {
+      top: 100%;
+      inset-inline: 0 auto;
+      margin-top: 4px;
+    }
+    .row .with-menu .menu {
+      inset-inline: auto 0;
+    }
+    [role="dialog"] {
+      position: fixed;
+      inset: 200px 0 auto;
+      z-index: 3;
+      width: 520px;
+      margin: auto;
+      padding: 26px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 0 0 100vmax #0006;
+    }
+    .good {
+      padding: 16px 20px;
+      background: #dff3e4;
+      border-radius: 8px;
+    }
+    .dark {
+      color: #e8ebf0;
+      background: #171b22;
+    }
+    .dark a {
+      color: #9cc3ff;
+    }
+    .dark header,
+    .dark .row,
+    .dark button {
+      color: #e8ebf0;
+      background: #232a35;
+    }
+  </style>
+  <body></body>
+  <script>
+    const ar = new URLSearchParams(location.search).get("lang") === "ar";
+    const L = (en, arabic) => (ar ? arabic : en);
+    const to = (go) => (go ? ` data-go="${go}"` : "");
+    const btn = (name, go, cls = "") =>
+      `<button class="${cls}"${to(go)}>${name}</button>`;
+    const link = (name, go) => `<a href="#"${to(go)}>${name}</a>`;
+    const icon = (name, glyph, go) =>
+      `<button class="icon" aria-label="${name}"${to(go)}>${glyph}</button>`;
+    const group = (cls, name, inner) =>
+      `<section class="${cls}" role="group" aria-label="${name}">${inner}</section>`;
+    const row = (name, ...inner) =>
+      group("row", name, `<div>${name}</div>${inner.join("")}`);
+    const card = (name, text, ...inner) =>
+      group("card", name, `<h3>${name}</h3><p>${text}</p>${inner.join(" ")}`);
+    const menu = (name, ...items) =>
+      `<div class="menu" role="menu" aria-label="${name}">${items
+        .map(
+          ([n, go]) => `<div role="menuitem" tabindex="0"${to(go)}>${n}</div>`,
+        )
+        .join("")}</div>`;
+    // A button with its menu open right under it.
+    const opened = (button, list) =>
+      `<span class="with-menu">${button}${list}</span>`;
+    const dialog = (name, inner) =>
+      `<div role="dialog" aria-modal="true" aria-label="${name}"><h2>${name}</h2>${inner}</div>`;
+    const field = (name, go) =>
+      `<label>${name}<br /><input type="text" aria-label="${name}"${to(go)} /></label>`;
+    const choice = (type, name, go, on) =>
+      `<label><input type="${type}" name="c" aria-label="${name}"${on ? " checked" : ""}${to(go)} /> ${name}</label>`;
+    const good = (text) => `<p class="good" role="status">${text}</p>`;
+    const cancel = L("Cancel", "إلغاء");
+    const save = L("Save", "حفظ");
+
+    // ---------------------------------------------------------------- clinic
+    const clinic = (inner, extra = "") => `<header>
+        <b>${L("Palm Clinic", "عيادة النخيل")}</b>
+        ${link(L("Book a visit", "احجز زيارة"), "clinic_type")}
+        ${link(L("Test results", "نتائج الفحوصات"), "clinic_results")}
+        ${link(L("Our doctors", "أطباؤنا"))} ${link(L("Contact us", "اتصل بنا"))}
+        <span></span>${icon(L("Search", "بحث"), "&#8981;")}
+        ${icon(L("My account", "حسابي"), "&#9787;", "clinic_menu")}</header>${extra}
+      <main>${inner}</main>`;
+    const clinicHome = `<h1>${L("Good health starts here", "صحتك تبدأ من هنا")}</h1>
+      <div class="cards">
+        ${card(L("Opening hours", "ساعات العمل"), L("Every day, 8:00 to 20:00", "كل يوم من 8:00 إلى 20:00"), btn(L("See the map", "عرض الخريطة")))}
+        ${card(L("Vaccines", "التطعيمات"), L("Flu vaccines are here", "لقاح الإنفلونزا متوفر"), btn(L("Read more", "اقرأ المزيد")))}
+        ${card(L("Insurance", "التأمين"), L("Check what is covered", "تحقق مما تشمله التغطية"), btn(L("Read more", "اقرأ المزيد")))}
+      </div>`;
+    const details = (
+      phone,
+      extra = "",
+    ) => `<h1>${L("Personal details", "البيانات الشخصية")}</h1>${extra}
+      ${row(L("Name", "الاسم"), "Sam Green", btn(L("Edit", "تعديل")))}
+      ${row(L("Phone", "الهاتف"), `<bdi dir="ltr">${phone}</bdi>`, btn(L("Edit", "تعديل"), "clinic_phone"))}
+      ${row(L("Address", "العنوان"), L("12 Palm Street", "شارع النخيل 12"), btn(L("Edit", "تعديل")))}`;
+    const results = `<h1>${L("Test results", "نتائج الفحوصات")}</h1>
+      ${row(L("Blood test, 12 March", "فحص الدم، 12 مارس"), btn(L("Open", "فتح"), "clinic_blood"))}
+      ${row(L("Eye test, 3 February", "فحص النظر، 3 فبراير"), btn(L("Open", "فتح")))}
+      ${row(L("Chest X-ray, 20 January", "أشعة الصدر، 20 يناير"), btn(L("Open", "فتح")))}`;
+    const blood = (
+      list = "",
+    ) => `<h1>${L("Blood test, 12 March", "فحص الدم، 12 مارس")}</h1>
+      <p>${L("All values are in the normal range.", "كل القيم ضمن المعدل الطبيعي.")}</p>
+      ${btn(L("Print", "طباعة"))} ${btn(L("Ask a doctor", "اسأل طبيباً"))}
+      ${opened(btn(L("Download", "تنزيل"), "clinic_format"), list)}`;
+
+    // --------------------------------------------------------------- library
+    const library = (inner) => `<header>
+        <b>${L("City Library", "مكتبة المدينة")}</b>
+        ${link(L("Catalogue", "الفهرس"))} ${link(L("My loans", "كتبي المستعارة"), "library_loans")}
+        ${link(L("Rooms", "القاعات"), "library_rooms")} ${link(L("Events", "الفعاليات"))}
+        <span></span>${icon(L("Help", "مساعدة"), "?")}
+        ${icon(L("Settings", "الإعدادات"), "&#9881;", "library_settings")}</header>
+      <main>${inner}</main>`;
+    const libraryHome = `<h1>${L("New this week", "جديد هذا الأسبوع")}</h1>
+      <div class="cards">
+        ${card(L("Night Trains", "قطارات الليل"), L("Novel", "رواية"), btn(L("Reserve", "حجز")))}
+        ${card(L("Bread at Home", "خبز البيت"), L("Cooking", "طبخ"), btn(L("Reserve", "حجز")))}
+        ${card(L("Small Robots", "روبوتات صغيرة"), L("Children", "أطفال"), btn(L("Reserve", "حجز")))}
+      </div>`;
+    const due = (d) => L(`Due ${d} May`, `موعد الإرجاع ${d} مايو`);
+    const loans = (
+      garden,
+      extra = "",
+    ) => `<h1>${L("My loans", "كتبي المستعارة")}</h1>${extra}
+      ${row(L("The Sea Road", "طريق البحر"), due(4), btn(L("Renew", "تمديد")))}
+      ${row(L("Desert Gardens", "حدائق الصحراء"), due(garden), btn(L("Renew", "تمديد"), "library_renew"))}
+      ${row(L("Easy Maths", "رياضيات سهلة"), due(9), btn(L("Renew", "تمديد")))}`;
+    const rooms = `<h1>${L("Study rooms", "قاعات الدراسة")}</h1><div class="cards">
+        ${[1, 2, 3]
+          .map((n) =>
+            card(
+              L(`Room ${n}`, `القاعة ${n}`),
+              L(`${n * 2} seats`, `عدد المقاعد: ${n * 2}`),
+              btn(L("Reserve", "حجز"), n === 2 ? "library_day" : ""),
+            ),
+          )
+          .join("")}</div>`;
+    const tabs = (on) =>
+      `<h1>${L("Settings", "الإعدادات")}</h1><div role="tablist">${[
+        [L("Profile", "الملف الشخصي")],
+        [L("Notifications", "الإشعارات"), "library_notify"],
+        [L("Privacy", "الخصوصية")],
+      ]
+        .map(
+          ([n, go], i) =>
+            `<button role="tab" aria-selected="${i === on}"${to(go)}>${n}</button>`,
+        )
+        .join(" ")}</div>`;
+    const notify = (news, extra = "") => `${tabs(1)}${extra}
+      ${choice("checkbox", L("Remind me before a book is due", "ذكّرني قبل موعد إرجاع الكتاب"), "", true)}
+      ${choice("checkbox", L("Library news by email", "أخبار المكتبة بالبريد الإلكتروني"), "library_unticked", news)}
+      ${choice("checkbox", L("Text messages", "الرسائل النصية"), "", false)}
+      ${btn(L("Save changes", "حفظ التغييرات"), news ? "" : "library_saved", "main")}`;
+
+    // ----------------------------------------------------------------- store
+    const store = (inner, count = 0) => `<header>
+        <b>${L("Blue Door Home", "بيت الباب الأزرق")}</b>
+        ${link(L("Furniture", "أثاث"))} ${link(L("Lighting", "إضاءة"))}
+        ${link(L("Gift cards", "بطاقات الهدايا"), "store_gifts")}
+        ${link(L("My orders", "طلباتي"), "store_orders")}
+        <span></span>${icon(L("Favourites", "المفضلة"), "&#9825;")}
+        ${icon(L(`Cart, ${count} items`, `السلة، المنتجات: ${count}`), "&#128722;")}</header>
+      <main>${inner}</main>`;
+    const storeHome = `<h1>${L("Spring offers", "عروض الربيع")}</h1><div class="cards">
+        ${card(L("Oak table", "طاولة بلوط"), "900 AED", btn(L("Add to cart", "أضف إلى السلة")))}
+        ${card(L("Wool rug", "سجادة صوف"), "350 AED", btn(L("Add to cart", "أضف إلى السلة")))}
+        ${card(L("Desk lamp", "مصباح مكتب"), "120 AED", btn(L("Add to cart", "أضف إلى السلة")))}
+      </div>`;
+    const order = (name, text, back, track) =>
+      row(
+        name,
+        text,
+        btn(L("Track parcel", "تتبع الشحنة"), track),
+        btn(L("Return or replace", "إرجاع أو استبدال"), back),
+      );
+    const orders = `<h1>${L("My orders", "طلباتي")}</h1>
+      ${order(L("Garden chair", "كرسي حديقة"), L("On its way", "في الطريق"), "", "store_track")}
+      ${order(L("Blue lamp", "مصباح أزرق"), L("Delivered 2 May", "وصل في 2 مايو"), "store_reason")}
+      ${order(L("Tea set", "طقم شاي"), L("Delivered 20 April", "وصل في 20 أبريل"))}`;
+    const reason = (
+      on,
+    ) => `<h1>${L("Return: Blue lamp", "إرجاع: مصباح أزرق")}</h1>
+      <p>${L("Why are you returning it?", "ما سبب الإرجاع؟")}</p>
+      ${choice("radio", L("I changed my mind", "غيّرت رأيي"))}
+      ${choice("radio", L("It arrived broken", "وصل مكسوراً"), "store_broken", on)}
+      ${choice("radio", L("It is the wrong item", "ليس المنتج الذي طلبته"))}
+      ${btn(cancel)} ${btn(L("Continue", "متابعة"), on ? "store_check" : "", "main")}`;
+    const gifts = (on) => `<h1>${L("Gift cards", "بطاقات الهدايا")}</h1>
+      <p>${L("Choose an amount", "اختر المبلغ")}</p>
+      ${[25, 50, 100]
+        .map((n) =>
+          choice(
+            "radio",
+            L(`${n} dirhams`, `${n} درهم`),
+            n === 50 ? "store_gift50" : "",
+            on && n === 50,
+          ),
+        )
+        .join("")}
+      ${btn(L("Add to cart", "أضف إلى السلة"), on ? "store_incart" : "", "main")}`;
+
+    // ----------------------------------------------------------------- tasks
+    const board = (
+      inner,
+      extra = "",
+      dark = false,
+    ) => `<div class="${dark ? "dark" : ""}" style="min-height: 100vh">
+      <header><b>${L("Teamboard", "لوحة الفريق")}</b>${link(L("Projects", "المشاريع"))}
+        ${link(L("Calendar", "التقويم"))} ${link(L("Reports", "التقارير"))}
+        <span></span>${icon(L("Search", "بحث"), "&#8981;")}
+        ${icon(L("Account", "الحساب"), "&#9787;", "board_account")}</header>${extra}
+      <main>${inner}</main></div>`;
+    const more = (go, list = "") =>
+      opened(icon(L("More options", "خيارات أخرى"), "&#8943;", go), list);
+    const projects = (
+      names,
+      extra = "",
+    ) => `<h1>${L("Projects", "المشاريع")}</h1>${extra}
+      ${btn(L("New project", "مشروع جديد"), "board_new", "main")}
+      ${names.map(([n, go, list]) => row(n, btn(L("Open", "فتح")), more(go, list))).join("")}`;
+    const kitchen = [L("Old kitchen", "المطبخ القديم"), "board_kitchen"];
+    const web = [L("Website", "الموقع الإلكتروني"), "board_web"];
+    const budget = [L("Budget", "الميزانية"), ""];
+    const three = [web, kitchen, budget];
+    const options = (invite, del) =>
+      menu(
+        L("More options", "خيارات أخرى"),
+        [L("Rename", "إعادة تسمية")],
+        [L("Invite people", "دعوة أشخاص"), invite],
+        [L("Archive", "أرشفة")],
+        [L("Delete project", "حذف المشروع"), del],
+      );
+    const look = (dark) => `<h1>${L("Appearance", "المظهر")}</h1>
+      ${choice("radio", L("Light", "فاتح"), "", !dark)}
+      ${choice("radio", L("Dark", "داكن"), "board_dark", dark)}
+      ${choice("radio", L("Same as my computer", "مثل إعداد الكمبيوتر"))}`;
+
+    const views = {
+      clinic_home: () => clinic(clinicHome),
+      clinic_type: () =>
+        clinic(`<h1>${L("Which doctor do you need?", "أي طبيب تحتاج؟")}</h1><div class="cards">
+          ${[
+            ["Eyes", "العيون"],
+            ["Skin", "الجلدية", "clinic_day"],
+            ["Teeth", "الأسنان"],
+            ["Heart", "القلب"],
+            ["Children", "الأطفال"],
+            ["Bones", "العظام"],
+          ]
+            .map(([e, a, go]) => btn(L(e, a), go))
+            .join("")}</div>`),
+      clinic_day: () =>
+        clinic(`<h1>${L("Skin doctor: choose a day", "طبيب الجلدية: اختر اليوم")}</h1><div class="cards">
+          ${[
+            ["Monday 13 May", "الاثنين 13 مايو"],
+            ["Tuesday 14 May", "الثلاثاء 14 مايو", "clinic_time"],
+            ["Wednesday 15 May", "الأربعاء 15 مايو"],
+            ["Thursday 16 May", "الخميس 16 مايو"],
+          ]
+            .map(([e, a, go]) => btn(L(e, a), go))
+            .join("")}</div>`),
+      clinic_time: () =>
+        clinic(`<h1>${L("Tuesday 14 May: choose a time", "الثلاثاء 14 مايو: اختر الوقت")}</h1><div class="cards">
+          ${["9:00", "9:30", "10:30", "12:00", "16:30", "18:00"].map((t) => btn(t, t === "10:30" ? "clinic_confirm" : "")).join("")}</div>`),
+      clinic_confirm: () =>
+        clinic(`<h1>${L("Check your visit", "راجع موعدك")}</h1>
+          <p>${L("Skin doctor, Tuesday 14 May, 10:30", "طبيب الجلدية، الثلاثاء 14 مايو، 10:30")}</p>
+          ${btn(L("Change", "تغيير"))} ${btn(L("Confirm booking", "تأكيد الحجز"), "clinic_booked", "main")}`),
+      clinic_booked: () =>
+        clinic(`${good(L("Your visit is booked.", "تم حجز موعدك."))}
+          <p>${L("Skin doctor, Tuesday 14 May, 10:30", "طبيب الجلدية، الثلاثاء 14 مايو، 10:30")}</p>
+          ${btn(L("Add to calendar", "أضف إلى التقويم"))}`),
+      clinic_menu: () =>
+        clinic(
+          clinicHome,
+          menu(
+            L("My account", "حسابي"),
+            [L("My visits", "زياراتي")],
+            [L("Personal details", "البيانات الشخصية"), "clinic_details"],
+            [L("Payments", "المدفوعات")],
+            [L("Sign out", "تسجيل الخروج")],
+          ),
+        ),
+      clinic_details: () => clinic(details("555 0100")),
+      clinic_phone: () =>
+        clinic(
+          details("555 0100") +
+            dialog(
+              L("Edit phone", "تعديل الهاتف"),
+              `${field(L("New phone number", "رقم الهاتف الجديد"), "clinic_typed")}${btn(cancel)} ${btn(save, "", "main")}`,
+            ),
+        ),
+      clinic_typed: () =>
+        clinic(
+          details("555 0100") +
+            dialog(
+              L("Edit phone", "تعديل الهاتف"),
+              `${field(L("New phone number", "رقم الهاتف الجديد")).replace("<input", '<input dir="ltr" value="555 0199"')}${btn(cancel)} ${btn(save, "clinic_changed", "main")}`,
+            ),
+        ),
+      clinic_changed: () =>
+        clinic(
+          details(
+            "555 0199",
+            good(L("Phone number changed.", "تم تغيير رقم الهاتف.")),
+          ),
+        ),
+      clinic_results: () => clinic(results),
+      clinic_blood: () => clinic(blood()),
+      clinic_format: () =>
+        clinic(
+          blood(
+            menu(
+              L("Download", "تنزيل"),
+              [L("As a PDF", "بصيغة PDF"), "clinic_saved"],
+              [L("As a picture", "كصورة")],
+            ),
+          ),
+        ),
+      clinic_saved: () =>
+        clinic(
+          good(L("The PDF was downloaded.", "تم تنزيل ملف PDF.")) + blood(),
+        ),
+
+      library_home: () => library(libraryHome),
+      library_loans: () => library(loans(6)),
+      library_renew: () =>
+        library(
+          loans(6) +
+            dialog(
+              L("Renew Desert Gardens", "تمديد حدائق الصحراء"),
+              `<p>${L("Keep it 2 more weeks?", "هل تريد الاحتفاظ به أسبوعين إضافيين؟")}</p>
+               ${btn(L("Not now", "ليس الآن"))} ${btn(L("Yes, renew", "نعم، مدّد"), "library_renewed", "main")}`,
+            ),
+        ),
+      library_renewed: () =>
+        library(
+          loans(
+            20,
+            good(L("Desert Gardens was renewed.", "تم تمديد حدائق الصحراء.")),
+          ),
+        ),
+      library_rooms: () => library(rooms),
+      library_day: () =>
+        library(`<h1>${L("Room 2: which day?", "القاعة 2: أي يوم؟")}</h1>
+          ${btn(L("Today", "اليوم"))} ${btn(L("Tomorrow", "غداً"), "library_check")} ${btn(L("Another day", "يوم آخر"))}`),
+      library_check: () =>
+        library(`<h1>${L("Room 2, tomorrow", "القاعة 2، غداً")}</h1>
+          <p>${L("From 9:00 to 12:00", "من 9:00 إلى 12:00")}</p>
+          ${btn(L("Go back", "رجوع"))} ${btn(L("Reserve this room", "احجز هذه القاعة"), "library_reserved", "main")}`),
+      library_reserved: () =>
+        library(
+          good(
+            L(
+              "Room 2 is reserved for you tomorrow.",
+              "القاعة 2 محجوزة لك غداً.",
+            ),
+          ) + rooms,
+        ),
+      library_settings: () =>
+        library(`${tabs(0)}${field(L("Name", "الاسم"))}${field(L("Card number", "رقم البطاقة"))}
+          ${btn(L("Save changes", "حفظ التغييرات"), "", "main")}`),
+      library_notify: () => library(notify(true)),
+      library_unticked: () => library(notify(false)),
+      library_saved: () =>
+        library(notify(false, good(L("Changes saved.", "تم حفظ التغييرات.")))),
+
+      store_home: () => store(storeHome),
+      store_orders: () => store(orders),
+      store_reason: () => store(reason(false)),
+      store_broken: () => store(reason(true)),
+      store_check: () =>
+        store(`<h1>${L("Check your return", "راجع طلب الإرجاع")}</h1>
+          <p>${L("Blue lamp. It arrived broken.", "مصباح أزرق. وصل مكسوراً.")}</p>
+          ${btn(L("Go back", "رجوع"))} ${btn(L("Send return request", "إرسال طلب الإرجاع"), "store_returned", "main")}`),
+      store_returned: () =>
+        store(`${good(L("Return request sent.", "تم إرسال طلب الإرجاع."))}
+          <p>${L("We will collect the blue lamp on Sunday.", "سنستلم المصباح الأزرق يوم الأحد.")}</p>${btn(L("Continue shopping", "متابعة التسوق"))}`),
+      store_track: () =>
+        store(`<h1>${L("Garden chair: where it is", "كرسي حديقة: مكان الشحنة")}</h1>
+          ${good(L("It left Sharjah at 9:40 and arrives today.", "غادرت الشارقة في 9:40 وتصل اليوم."))}${btn(L("Get help", "الحصول على مساعدة"))}`),
+      store_gifts: () => store(gifts(false)),
+      store_gift50: () => store(gifts(true)),
+      store_incart: () =>
+        store(
+          good(
+            L(
+              "50 dirham gift card added to your cart.",
+              "أُضيفت بطاقة هدية بقيمة 50 درهم إلى سلتك.",
+            ),
+          ) + gifts(false),
+          1,
+        ),
+
+      board_home: () => board(projects(three)),
+      board_new: () =>
+        board(
+          projects(three) +
+            dialog(
+              L("New project", "مشروع جديد"),
+              `${field(L("Project name", "اسم المشروع"), "board_named")}${btn(cancel)} ${btn(L("Create", "إنشاء"), "", "main")}`,
+            ),
+        ),
+      board_named: () =>
+        board(
+          projects(three) +
+            dialog(
+              L("New project", "مشروع جديد"),
+              `${field(L("Project name", "اسم المشروع")).replace("<input", `<input value="${L("Garden", "الحديقة")}"`)}${btn(cancel)} ${btn(L("Create", "إنشاء"), "board_created", "main")}`,
+            ),
+        ),
+      board_created: () =>
+        board(
+          projects(
+            [[L("Garden", "الحديقة"), ""], ...three],
+            good(L("Project created.", "تم إنشاء المشروع.")),
+          ),
+        ),
+      board_web: () =>
+        board(
+          projects([[...web, options("board_invite", "")], kitchen, budget]),
+        ),
+      board_invite: () =>
+        board(
+          projects(three) +
+            dialog(
+              L("Invite people to Website", "دعوة أشخاص إلى الموقع الإلكتروني"),
+              `${field(L("Email address", "البريد الإلكتروني"), "board_address")}${btn(cancel)} ${btn(L("Send invitation", "إرسال الدعوة"), "", "main")}`,
+            ),
+        ),
+      board_address: () =>
+        board(
+          projects(three) +
+            dialog(
+              L("Invite people to Website", "دعوة أشخاص إلى الموقع الإلكتروني"),
+              `${field(L("Email address", "البريد الإلكتروني")).replace("<input", '<input value="lina@example.com"')}${btn(cancel)} ${btn(L("Send invitation", "إرسال الدعوة"), "board_invited", "main")}`,
+            ),
+        ),
+      board_invited: () =>
+        board(
+          projects(
+            three,
+            good(
+              L(
+                "Invitation sent to lina@example.com.",
+                "تم إرسال الدعوة إلى lina@example.com.",
+              ),
+            ),
+          ),
+        ),
+      board_kitchen: () =>
+        board(
+          projects([web, [...kitchen, options("", "board_delete")], budget]),
+        ),
+      board_delete: () =>
+        board(
+          projects(three) +
+            dialog(
+              L("Delete Old kitchen?", "حذف المطبخ القديم؟"),
+              `<p>${L("This can't be undone.", "لا يمكن التراجع عن ذلك.")}</p>${btn(L("Keep it", "الاحتفاظ به"))} ${btn(L("Delete", "حذف"), "board_deleted", "main")}`,
+            ),
+        ),
+      board_deleted: () =>
+        board(
+          projects(
+            [web, budget],
+            good(L("Old kitchen was deleted.", "تم حذف المطبخ القديم.")),
+          ),
+        ),
+      board_account: () =>
+        board(
+          projects(three),
+          menu(
+            L("Account", "الحساب"),
+            [L("Profile", "الملف الشخصي")],
+            [L("Appearance", "المظهر"), "board_look"],
+            [L("Sign out", "تسجيل الخروج")],
+          ),
+        ),
+      board_look: () => board(look(false)),
+      board_dark: () => board(look(true), "", true),
+    };
+
+    function show(id) {
+      document.documentElement.lang = ar ? "ar" : "en";
+      document.documentElement.dir = ar ? "rtl" : "ltr";
+      document.title =
+        {
+          clinic: L("Palm Clinic", "عيادة النخيل"),
+          library: L("City Library", "مكتبة المدينة"),
+          store: L("Blue Door Home", "بيت الباب الأزرق"),
+          board: L("Teamboard", "لوحة الفريق"),
+        }[id.split("_")[0]] ?? "?";
+      document.body.innerHTML =
+        views[id]?.() ?? Object.keys(views).join("<br />");
+      for (const el of document.querySelectorAll("[data-go]")) {
+        // A field moves on when something is typed in it, everything else when pressed.
+        el.addEventListener(
+          el.matches('[type="text"]') ? "change" : "click",
+          () => {
+            show(el.dataset.go);
+          },
+        );
+      }
+      for (const a of document.querySelectorAll("a")) {
+        a.addEventListener("click", (e) => e.preventDefault());
+      }
+    }
+    // The screen's name leaves the address bar at once: it would give the answer away.
+    function open() {
+      const id = location.hash.slice(1);
+      if (!id) return;
+      history.replaceState(null, "", location.pathname + location.search);
+      show(id);
+    }
+    addEventListener("hashchange", open);
+    open();
+    if (!document.body.innerHTML.trim()) show("");
+  </script>
+</html>

@@ -30,3 +30,17 @@ setup = ["Open Settings, choose Time & language, then Language & region. Scroll 
 [states.sound_more]
 title = "System > Sound, scrolled to the bottom"
 setup = ["Open Settings, choose System, then Sound. Scroll to the bottom (Input and Advanced sections)."]
+
+# Guide test: the screens between the others.
+
+[states.bluetooth]
+title = "Bluetooth & devices"
+setup = ["Open Settings, choose Bluetooth & devices. Nothing connected may show."]
+
+[states.time_language]
+title = "Time & language"
+setup = ["Open Settings, choose Time & language."]
+
+[states.language_list]
+title = "Choose a language to install"
+setup = ["From language: press Add a language. Afterwards press Cancel."]

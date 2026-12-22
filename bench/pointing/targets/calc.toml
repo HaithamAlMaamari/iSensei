@@ -1034,3 +1034,17 @@ ar = ["ادمج الخلايا", "دمج الخلايا"]
 in_en = ["Formatting"]
 in_ar = ["التنسيق", "Formatting"]
 note = "plain Merge Cells, next to Merge and Center"
+
+# Guide test.
+
+[targets.mi_sort]
+where = "Data menu"
+types = ["MenuItem"]
+en = ["Sort"]
+ar = ["فرز", "افرز", "رتب"]
+
+[targets.mi_cells]
+where = "Format menu"
+types = ["MenuItem"]
+en = ["Cells"]
+ar = ["خلايا", "الخلايا"]

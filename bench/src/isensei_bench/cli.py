@@ -409,6 +409,68 @@ def cmd_docs(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_guide(args: argparse.Namespace) -> int:
+    from isensei_bench import guide as gb
+
+    ts = _ts(args)
+    every = gb.load_tasks()
+    problems = gb.check(ts, every)
+    if problems:
+        print("\n".join(problems))
+        return 1
+    if args.results:
+        heads, outcomes = [], []
+        for path in args.results:
+            head, got = gb.read_results(path, ts, every)
+            heads.append(head)
+            outcomes += got
+        md = gb.report(outcomes, heads)
+        print(md)
+        if args.out:
+            args.out.write_text(md + "\n", encoding="utf-8", newline="\n")
+        return 0
+    apps, ids = (args.app or "").split(","), (args.id or "").split(",")
+    tasks = [t for t in every if (not args.app or t.app in apps) and (not args.id or t.id in ids)]
+    cases = gb.cases_of(ts, tasks, (args.lang,) if args.lang else ("en", "ar"))
+    waiting = gb.missing(ts, tasks)
+    print(f"{len(tasks)} tasks, {len({c.run_id for c in cases})} guides ready to ask")
+    if waiting:
+        print("screens still to capture:\n" + "\n".join(f"  {s}" for s in waiting))
+    cost = len(cases) * gb.FIRST_CENTS / 100
+    print(
+        f"live run: {len(cases)} questions, about ${cost:.2f} at most; stops at "
+        f"${args.cap:.2f} or after {args.max_wrong} wrong answers"
+    )
+    if not (args.live and args.yes):
+        print("add --live --yes to spend it")
+        return 2 if args.live else 0
+    from isensei_sidecar.brain import Brain, load_config
+    from isensei_sidecar.keys import KeyringStore
+
+    from isensei_bench.lessons import describe_brain
+
+    brain = Brain(load_config(args.config), KeyringStore())
+    label = args.label or f"guide-{dt.datetime.now():%Y%m%d-%H%M}"
+    out = args.out or RESULTS_DIR / f"{_slug(label)}.jsonl"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    head = gb.header(label, describe_brain(brain), args.cap, args.max_wrong)
+    with out.open("w", encoding="utf-8", newline="\n") as f:
+
+        def save(obj: dict[str, object]) -> None:
+            f.write(json.dumps(obj, ensure_ascii=False) + "\n")
+            f.flush()  # a paid answer is never lost
+
+        save(head)
+        run = gb.run_live(
+            brain, ts, cases, args.cap, args.max_wrong, sink=lambda o: save(o.to_json())
+        )
+    md = gb.report(run.outcomes, [head], run.stopped)
+    out.with_suffix(".md").write_text(md + "\n", encoding="utf-8", newline="\n")
+    print(md)
+    print(f"wrote {out}\nwrote {out.with_suffix('.md')}")
+    return 0
+
+
 def cmd_report(args: argparse.Namespace) -> int:
     ts = _ts(args)
     runs = [read_results(p) for p in args.results]
@@ -583,6 +645,22 @@ def parser() -> argparse.ArgumentParser:
         help="score saved live runs again and report them together; no models",
     )
     dcs.set_defaults(func=cmd_docs)
+
+    gui = sub.add_parser("guide", help="step-by-step tasks on captured screens, and (live) answers")
+    gui.add_argument("--live", action="store_true", help="use both models (costs money)")
+    gui.add_argument("--yes", action="store_true", help="confirm the live cost")
+    gui.add_argument("--cap", type=float, default=20.0, help="live: stop before spending more")
+    gui.add_argument("--max-wrong", type=int, default=3, help="live: stop at this many wrong")
+    gui.add_argument("--app", help="comma-separated app ids")
+    gui.add_argument("--id", help="comma-separated task ids")
+    gui.add_argument("--lang", choices=["en", "ar"], help="only questions in this language")
+    gui.add_argument("--config", type=Path, help="models config (live)")
+    gui.add_argument("--label", help="live: run name (default guide-<time>)")
+    gui.add_argument("--out", type=Path, help="live: results file; --results: report file")
+    gui.add_argument(
+        "--results", type=Path, nargs="+", metavar="JSONL", help="score saved runs again, free"
+    )
+    gui.set_defaults(func=cmd_guide)
 
     rep = sub.add_parser("report", help="report one results file, or compare several")
     rep.add_argument("results", type=Path, nargs="+")

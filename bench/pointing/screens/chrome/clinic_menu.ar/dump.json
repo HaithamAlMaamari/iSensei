@@ -1,0 +1,1326 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "chrome.exe",
+  "title": "‫عيادة النخيل - Google Chrome‬",
+  "class_name": "Chrome_WidgetWin_1",
+  "owner_title": "",
+  "rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  1920,
+  1032
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 18 mirrored 0"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 12,
+  "accessibility": 372,
+  "ocr": 408,
+  "candidates": 0,
+  "total": 832
+ },
+ "counts": {
+  "accessibility_nodes": 65,
+  "ocr_lines": 19,
+  "candidates": 29,
+  "from_accessibility": 29,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "علامة تبويب البحث",
+   "containers": [
+    "عيادة النخيل - Google Chrome"
+   ],
+   "rect": {
+    "left": 1886,
+    "top": 6,
+    "right": 1914,
+    "bottom": 34
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "TabItem",
+   "name": "عيادة النخيل",
+   "containers": [
+    "عيادة النخيل - Google Chrome"
+   ],
+   "automation_id": "view_20",
+   "rect": {
+    "left": 1636,
+    "top": 0,
+    "right": 1892,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إغلاق",
+   "containers": [
+    "عيادة النخيل - Google Chrome"
+   ],
+   "rect": {
+    "left": 1650,
+    "top": 7,
+    "right": 1676,
+    "bottom": 33
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "علامة تبويب جديدة",
+   "containers": [
+    "عيادة النخيل - Google Chrome"
+   ],
+   "rect": {
+    "left": 1614,
+    "top": 0,
+    "right": 1642,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "تصغير",
+   "containers": [
+    "عيادة النخيل - Google Chrome"
+   ],
+   "automation_id": "view_1",
+   "rect": {
+    "left": 91,
+    "top": 0,
+    "right": 137,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "استعادة",
+   "containers": [
+    "عيادة النخيل - Google Chrome"
+   ],
+   "automation_id": "view_3",
+   "rect": {
+    "left": 45,
+    "top": 0,
+    "right": 91,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إغلاق",
+   "containers": [
+    "عيادة النخيل - Google Chrome"
+   ],
+   "ocr_text": "X",
+   "automation_id": "view_4",
+   "rect": {
+    "left": 0,
+    "top": 0,
+    "right": 45,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "رجوع",
+   "containers": [
+    "عيادة النخيل - Google Chrome"
+   ],
+   "automation_id": "view_1001",
+   "rect": {
+    "left": 1880,
+    "top": 46,
+    "right": 1920,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إلى الأمام",
+   "containers": [
+    "عيادة النخيل - Google Chrome"
+   ],
+   "automation_id": "view_1002",
+   "rect": {
+    "left": 1844,
+    "top": 46,
+    "right": 1878,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إعادة التحميل",
+   "containers": [
+    "عيادة النخيل - Google Chrome"
+   ],
+   "automation_id": "view_1003",
+   "rect": {
+    "left": 1808,
+    "top": 46,
+    "right": 1842,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "ملف",
+   "containers": [
+    "عيادة النخيل - Google Chrome"
+   ],
+   "automation_id": "view_1011",
+   "rect": {
+    "left": 1738,
+    "top": 51,
+    "right": 1794,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "شريط العناوين والبحث",
+   "containers": [
+    "عيادة النخيل - Google Chrome"
+   ],
+   "value": "C:/isensei-demo/guide-sites.html?lang=ar",
+   "automation_id": "view_1012",
+   "rect": {
+    "left": 129,
+    "top": 51,
+    "right": 1730,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "وضع إشارة مرجعية لعلامة التبويب هذه",
+   "containers": [
+    "عيادة النخيل - Google Chrome"
+   ],
+   "rect": {
+    "left": 97,
+    "top": 51,
+    "right": 121,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "أنت",
+   "containers": [
+    "عيادة النخيل - Google Chrome"
+   ],
+   "automation_id": "view_1018",
+   "rect": {
+    "left": 42,
+    "top": 46,
+    "right": 76,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Chrome",
+   "containers": [
+    "عيادة النخيل - Google Chrome"
+   ],
+   "automation_id": "view_1007",
+   "rect": {
+    "left": 0,
+    "top": 46,
+    "right": 40,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "احجز زيارة",
+   "containers": [
+    "عيادة النخيل - Google Chrome"
+   ],
+   "rect": {
+    "left": 1674,
+    "top": 110,
+    "right": 1744,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "نتائج الفحوصات",
+   "containers": [
+    "عيادة النخيل - Google Chrome"
+   ],
+   "rect": {
+    "left": 1536,
+    "top": 110,
+    "right": 1647,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "أطباؤنا",
+   "containers": [
+    "عيادة النخيل - Google Chrome"
+   ],
+   "rect": {
+    "left": 1461,
+    "top": 110,
+    "right": 1509,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "اتصل بنا",
+   "containers": [
+    "عيادة النخيل - Google Chrome"
+   ],
+   "rect": {
+    "left": 1375,
+    "top": 110,
+    "right": 1434,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "بحث",
+   "containers": [
+    "عيادة النخيل - Google Chrome"
+   ],
+   "rect": {
+    "left": 115,
+    "top": 101,
+    "right": 153,
+    "bottom": 145
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "حسابي",
+   "containers": [
+    "عيادة النخيل - Google Chrome"
+   ],
+   "rect": {
+    "left": 40,
+    "top": 101,
+    "right": 88,
+    "bottom": 145
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "زياراتي",
+   "containers": [
+    "حسابي",
+    "عيادة النخيل - Google Chrome"
+   ],
+   "rect": {
+    "left": 41,
+    "top": 161,
+    "right": 301,
+    "bottom": 211
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "البيانات الشخصية",
+   "containers": [
+    "حسابي",
+    "عيادة النخيل - Google Chrome"
+   ],
+   "rect": {
+    "left": 41,
+    "top": 210,
+    "right": 301,
+    "bottom": 260
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "المدفوعات",
+   "containers": [
+    "حسابي",
+    "عيادة النخيل - Google Chrome"
+   ],
+   "ocr_text": "I..CS.Å I",
+   "rect": {
+    "left": 41,
+    "top": 260,
+    "right": 301,
+    "bottom": 310
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "MenuItem",
+   "name": "تسجيل الخروج",
+   "containers": [
+    "حسابي",
+    "عيادة النخيل - Google Chrome"
+   ],
+   "rect": {
+    "left": 41,
+    "top": 309,
+    "right": 301,
+    "bottom": 359
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "عرض الخريطة",
+   "containers": [
+    "ساعات العمل",
+    "عيادة النخيل - Google Chrome"
+   ],
+   "rect": {
+    "left": 1353,
+    "top": 396,
+    "right": 1491,
+    "bottom": 443
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "اقرأ المزيد",
+   "containers": [
+    "التطعيمات",
+    "عيادة النخيل - Google Chrome"
+   ],
+   "rect": {
+    "left": 1009,
+    "top": 396,
+    "right": 1118,
+    "bottom": 443
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "اقرأ المزيد",
+   "containers": [
+    "التأمين",
+    "عيادة النخيل - Google Chrome"
+   ],
+   "rect": {
+    "left": 636,
+    "top": 396,
+    "right": 745,
+    "bottom": 443
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "Document",
+   "name": "عيادة النخيل",
+   "nearby_text": [
+    "صحتك تبدأ من هنا",
+    "ساعات العمل",
+    "التطعيمات",
+    "التأمين",
+    "كل يوم من 8:00 إلى 20:00",
+    "لقاح الإنفلونزا متوفر",
+    "تحقق مما تشمله التغطية"
+   ],
+   "containers": [
+    "عيادة النخيل - Google Chrome"
+   ],
+   "ocr_text": "إجنزيارة يتاج المحويات إطاؤنا اتصل بنا | صحتك تبدأ من هنا | التأمين | التطعيمات | ساعات العمل | تحقق مما تشمله التغطية | لقاح الإنفلونزا متوفر | كل يوم من 8:00…",
+   "automation_id": "RootWebArea",
+   "rect": {
+    "left": 0,
+    "top": 87,
+    "right": 1920,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "عيادة النخيل",
+   "rect": {
+    "left": 1789,
+    "top": 13,
+    "right": 1871,
+    "bottom": 28
+   },
+   "words": [
+    {
+     "text": "عيادة",
+     "rect": {
+      "left": 1822,
+      "top": 13,
+      "right": 1871,
+      "bottom": 27
+     }
+    },
+    {
+     "text": "النخيل",
+     "rect": {
+      "left": 1789,
+      "top": 16,
+      "right": 1818,
+      "bottom": 28
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "X",
+   "rect": {
+    "left": 17,
+    "top": 15,
+    "right": 28,
+    "bottom": 26
+   },
+   "words": [
+    {
+     "text": "X",
+     "rect": {
+      "left": 17,
+      "top": 15,
+      "right": 28,
+      "bottom": 26
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "ي @ ملف C:ftsensei-demo/guide-sites.html?lang=ar",
+   "rect": {
+    "left": 1470,
+    "top": 56,
+    "right": 1903,
+    "bottom": 72
+   },
+   "words": [
+    {
+     "text": "ي",
+     "rect": {
+      "left": 1818,
+      "top": 56,
+      "right": 1903,
+      "bottom": 70
+     }
+    },
+    {
+     "text": "@",
+     "rect": {
+      "left": 1775,
+      "top": 56,
+      "right": 1789,
+      "bottom": 71
+     }
+    },
+    {
+     "text": "ملف",
+     "rect": {
+      "left": 1746,
+      "top": 58,
+      "right": 1768,
+      "bottom": 68
+     }
+    },
+    {
+     "text": "C:ftsensei-demo/guide-sites.html?lang=ar",
+     "rect": {
+      "left": 1470,
+      "top": 58,
+      "right": 1730,
+      "bottom": 72
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "إجنزيارة يتاج المحويات إطاؤنا اتصل بنا",
+   "rect": {
+    "left": 1375,
+    "top": 112,
+    "right": 1744,
+    "bottom": 134
+   },
+   "words": [
+    {
+     "text": "إجنزيارة",
+     "rect": {
+      "left": 1675,
+      "top": 116,
+      "right": 1744,
+      "bottom": 134
+     }
+    },
+    {
+     "text": "يتاج",
+     "rect": {
+      "left": 1616,
+      "top": 116,
+      "right": 1647,
+      "bottom": 133
+     }
+    },
+    {
+     "text": "المحويات",
+     "rect": {
+      "left": 1537,
+      "top": 116,
+      "right": 1611,
+      "bottom": 134
+     }
+    },
+    {
+     "text": "إطاؤنا",
+     "rect": {
+      "left": 1462,
+      "top": 112,
+      "right": 1510,
+      "bottom": 133
+     }
+    },
+    {
+     "text": "اتصل",
+     "rect": {
+      "left": 1392,
+      "top": 116,
+      "right": 1434,
+      "bottom": 133
+     }
+    },
+    {
+     "text": "بنا",
+     "rect": {
+      "left": 1375,
+      "top": 116,
+      "right": 1389,
+      "bottom": 133
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "عيادة النخيل",
+   "rect": {
+    "left": 1772,
+    "top": 116,
+    "right": 1880,
+    "bottom": 137
+   },
+   "words": [
+    {
+     "text": "عيادة",
+     "rect": {
+      "left": 1834,
+      "top": 116,
+      "right": 1880,
+      "bottom": 137
+     }
+    },
+    {
+     "text": "النخيل",
+     "rect": {
+      "left": 1772,
+      "top": 116,
+      "right": 1825,
+      "bottom": 137
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "زياراتي",
+   "rect": {
+    "left": 236,
+    "top": 179,
+    "right": 282,
+    "bottom": 198
+   },
+   "words": [
+    {
+     "text": "زياراتي",
+     "rect": {
+      "left": 236,
+      "top": 179,
+      "right": 282,
+      "bottom": 198
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "صحتك تبدأ من هنا",
+   "rect": {
+    "left": 1257,
+    "top": 198,
+    "right": 1508,
+    "bottom": 240
+   },
+   "words": [
+    {
+     "text": "صحتك",
+     "rect": {
+      "left": 1418,
+      "top": 206,
+      "right": 1508,
+      "bottom": 232
+     }
+    },
+    {
+     "text": "تبدأ",
+     "rect": {
+      "left": 1359,
+      "top": 198,
+      "right": 1408,
+      "bottom": 238
+     }
+    },
+    {
+     "text": "من",
+     "rect": {
+      "left": 1308,
+      "top": 215,
+      "right": 1346,
+      "bottom": 240
+     }
+    },
+    {
+     "text": "هنا",
+     "rect": {
+      "left": 1257,
+      "top": 206,
+      "right": 1295,
+      "bottom": 232
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "البيانات الشخصية",
+   "rect": {
+    "left": 163,
+    "top": 229,
+    "right": 283,
+    "bottom": 245
+   },
+   "words": [
+    {
+     "text": "البيانات",
+     "rect": {
+      "left": 234,
+      "top": 229,
+      "right": 283,
+      "bottom": 245
+     }
+    },
+    {
+     "text": "الشخصية",
+     "rect": {
+      "left": 163,
+      "top": 229,
+      "right": 227,
+      "bottom": 245
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "I..CS.Å I",
+   "rect": {
+    "left": 225,
+    "top": 278,
+    "right": 283,
+    "bottom": 296
+   },
+   "words": [
+    {
+     "text": "I..CS.Å",
+     "rect": {
+      "left": 225,
+      "top": 278,
+      "right": 254,
+      "bottom": 296
+     }
+    },
+    {
+     "text": "I",
+     "rect": {
+      "left": 280,
+      "top": 278,
+      "right": 283,
+      "bottom": 292
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "التأمين",
+   "rect": {
+    "left": 691,
+    "top": 308,
+    "right": 744,
+    "bottom": 333
+   },
+   "words": [
+    {
+     "text": "التأمين",
+     "rect": {
+      "left": 691,
+      "top": 308,
+      "right": 744,
+      "bottom": 333
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "التطعيمات",
+   "rect": {
+    "left": 1031,
+    "top": 312,
+    "right": 1117,
+    "bottom": 331
+   },
+   "words": [
+    {
+     "text": "التطعيمات",
+     "rect": {
+      "left": 1031,
+      "top": 312,
+      "right": 1117,
+      "bottom": 331
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "ساعات العمل",
+   "rect": {
+    "left": 1382,
+    "top": 312,
+    "right": 1490,
+    "bottom": 332
+   },
+   "words": [
+    {
+     "text": "ساعات",
+     "rect": {
+      "left": 1435,
+      "top": 312,
+      "right": 1490,
+      "bottom": 329
+     }
+    },
+    {
+     "text": "العمل",
+     "rect": {
+      "left": 1382,
+      "top": 312,
+      "right": 1429,
+      "bottom": 332
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "تسجيل الخروج",
+   "rect": {
+    "left": 187,
+    "top": 328,
+    "right": 284,
+    "bottom": 346
+   },
+   "words": [
+    {
+     "text": "تسجيل",
+     "rect": {
+      "left": 237,
+      "top": 328,
+      "right": 284,
+      "bottom": 345
+     }
+    },
+    {
+     "text": "الخروج",
+     "rect": {
+      "left": 187,
+      "top": 328,
+      "right": 231,
+      "bottom": 346
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "تحقق مما تشمله التغطية",
+   "rect": {
+    "left": 573,
+    "top": 360,
+    "right": 745,
+    "bottom": 377
+   },
+   "words": [
+    {
+     "text": "تحقق",
+     "rect": {
+      "left": 709,
+      "top": 361,
+      "right": 745,
+      "bottom": 377
+     }
+    },
+    {
+     "text": "مما",
+     "rect": {
+      "left": 680,
+      "top": 360,
+      "right": 702,
+      "bottom": 374
+     }
+    },
+    {
+     "text": "تشمله",
+     "rect": {
+      "left": 631,
+      "top": 360,
+      "right": 675,
+      "bottom": 374
+     }
+    },
+    {
+     "text": "التغطية",
+     "rect": {
+      "left": 573,
+      "top": 360,
+      "right": 625,
+      "bottom": 377
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "لقاح الإنفلونزا متوفر",
+   "rect": {
+    "left": 982,
+    "top": 360,
+    "right": 1117,
+    "bottom": 378
+   },
+   "words": [
+    {
+     "text": "لقاح",
+     "rect": {
+      "left": 1090,
+      "top": 360,
+      "right": 1117,
+      "bottom": 378
+     }
+    },
+    {
+     "text": "الإنفلونزا",
+     "rect": {
+      "left": 1028,
+      "top": 360,
+      "right": 1084,
+      "bottom": 378
+     }
+    },
+    {
+     "text": "متوفر",
+     "rect": {
+      "left": 982,
+      "top": 361,
+      "right": 1022,
+      "bottom": 378
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "كل يوم من 8:00 إلى 20:00",
+   "rect": {
+    "left": 1308,
+    "top": 360,
+    "right": 1490,
+    "bottom": 378
+   },
+   "words": [
+    {
+     "text": "كل",
+     "rect": {
+      "left": 1472,
+      "top": 360,
+      "right": 1490,
+      "bottom": 377
+     }
+    },
+    {
+     "text": "يوم",
+     "rect": {
+      "left": 1443,
+      "top": 366,
+      "right": 1467,
+      "bottom": 378
+     }
+    },
+    {
+     "text": "من",
+     "rect": {
+      "left": 1418,
+      "top": 366,
+      "right": 1437,
+      "bottom": 378
+     }
+    },
+    {
+     "text": "8:00",
+     "rect": {
+      "left": 1381,
+      "top": 361,
+      "right": 1412,
+      "bottom": 374
+     }
+    },
+    {
+     "text": "إلى",
+     "rect": {
+      "left": 1353,
+      "top": 360,
+      "right": 1376,
+      "bottom": 378
+     }
+    },
+    {
+     "text": "20:00",
+     "rect": {
+      "left": 1308,
+      "top": 361,
+      "right": 1347,
+      "bottom": 374
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "اقرأ المزيد",
+   "rect": {
+    "left": 656,
+    "top": 409,
+    "right": 725,
+    "bottom": 431
+   },
+   "words": [
+    {
+     "text": "اقرأ",
+     "rect": {
+      "left": 704,
+      "top": 409,
+      "right": 725,
+      "bottom": 431
+     }
+    },
+    {
+     "text": "المزيد",
+     "rect": {
+      "left": 656,
+      "top": 413,
+      "right": 698,
+      "bottom": 431
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "اقرأ المزيد",
+   "rect": {
+    "left": 1029,
+    "top": 409,
+    "right": 1098,
+    "bottom": 431
+   },
+   "words": [
+    {
+     "text": "اقرأ",
+     "rect": {
+      "left": 1077,
+      "top": 409,
+      "right": 1098,
+      "bottom": 431
+     }
+    },
+    {
+     "text": "المزيد",
+     "rect": {
+      "left": 1029,
+      "top": 413,
+      "right": 1070,
+      "bottom": 431
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "عرض الخريطة",
+   "rect": {
+    "left": 1374,
+    "top": 413,
+    "right": 1472,
+    "bottom": 431
+   },
+   "words": [
+    {
+     "text": "عرض",
+     "rect": {
+      "left": 1434,
+      "top": 416,
+      "right": 1472,
+      "bottom": 431
+     }
+    },
+    {
+     "text": "الخريطة",
+     "rect": {
+      "left": 1374,
+      "top": 413,
+      "right": 1429,
+      "bottom": 431
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  }
+ ]
+}

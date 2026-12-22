@@ -1,0 +1,12 @@
+app = "chrome"
+state = "clinic_type"
+ui = "en"
+captured = "2026-12-22"
+process = "chrome.exe"
+title = "Palm Clinic - Google Chrome"
+image_size = [1920, 1032]
+scale = 1.0
+rtl_layout = false
+candidates = 28
+os = "Windows-11-10.0.26300-SP0"
+app_version = "Chrome 159.0.8154.112"
