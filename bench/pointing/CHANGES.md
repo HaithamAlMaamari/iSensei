@@ -295,3 +295,11 @@ translate feature in Tools, so that wrong point stands.
 
 `pa_cancel` no longer has to sit inside "Paragraph": LibreOffice stopped reporting that
 title on a fresh read. There is one Cancel button on that screen, so the key means the same.
+
+## 2026-12-22: settings that are already in place, before the last-look test
+
+Decided before any answer of that test, by the rule of 2026-12-11.
+
+- `writer.page.*.013` "Use A4 paper": the page is A4 already, so OK is right too.
+- `calc.fc_borders.*.010` "Set the same padding on all sides": Synchronize is ticked
+  already, so any of the four padding boxes sets all four. They are right too.

@@ -94,6 +94,7 @@ def to_decision(result: Any) -> Decision:
         action=action,  # type: ignore[arg-type]
         candidate_id=cid,
         point=point,
+        rect=dict(_get(target, "rect") or {}) or None,
         risk=risk if isinstance(risk, str) else None,
         explanation=str(_get(result, "explanation", "") or ""),
         latency_ms=int(_get(result, "latency_ms", 0) or 0),

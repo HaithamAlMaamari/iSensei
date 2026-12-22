@@ -92,6 +92,9 @@ def in_section(headers: tuple[str, ...], screen: Screen, cid: int) -> bool:
     the sidebar's Character and Number Format panels."""
     cands = sorted(screen.candidates, key=lambda c: int(c.get("id", 0)))
     for i, c in enumerate(cands):
+        # A toolbar can have the same name as a panel, and is not a panel's title.
+        if c.get("control_type") == "ToolBar":
+            continue
         if not any(name_matches(h, str(c.get("name") or "")) for h in headers):
             continue
         start = int(c["id"])
