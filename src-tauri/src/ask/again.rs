@@ -33,6 +33,8 @@ pub struct Around {
     pub own_name: bool,
     /// Other controls had the same name and type.
     pub twins: bool,
+    /// The window answered with its controls, not only its picture.
+    pub answered: bool,
     /// Nearest first.
     named: Vec<Named>,
     /// Text in the field, when it is one.
@@ -80,6 +82,7 @@ impl Around {
         Self {
             own_name: own.is_some(),
             twins: same.len() > 1,
+            answered: nodes.len() > 1,
             named,
             value: value_at(chosen, nodes),
         }
@@ -94,8 +97,8 @@ impl Around {
         window: &WindowInfo,
         after: &Snapshot,
     ) -> Option<Place> {
-        if after.nodes.len() <= 1 {
-            return None; // the window did not answer this time
+        if self.unanswered(after) {
+            return None;
         }
         let (moved, seen) = self.moved(&after.nodes);
         let with_window = (
@@ -150,6 +153,11 @@ impl Around {
             return Some(Place::At(only));
         }
         gone
+    }
+
+    /// The window answered before and does not now, so nothing can be told from this read.
+    pub fn unanswered(&self, after: &Snapshot) -> bool {
+        self.answered && after.nodes.len() <= 1
     }
 
     /// This control was somewhere else when the guide pointed, so the page has scrolled

@@ -134,14 +134,25 @@ fn card_number_on_screen_is_hidden_in_text_and_pixels() {
 
 #[test]
 fn secret_labelled_field_loses_value_and_pixels() {
+    for control_type in ["Edit", "Spinner"] {
+        secret_field_of(control_type);
+    }
+}
+
+fn secret_field_of(control_type: &str) {
     let mut cvv = cand(
         Source::Uia,
-        "Edit",
+        control_type,
         "CVV",
         Rect::from_xywh(110, 110, 60, 20),
     );
     cvv.value = Some("123".into());
-    let mut code = cand(Source::Uia, "Edit", "", Rect::from_xywh(110, 140, 60, 20));
+    let mut code = cand(
+        Source::Uia,
+        control_type,
+        "",
+        Rect::from_xywh(110, 140, 60, 20),
+    );
     code.nearby_text = vec!["رمز التحقق".into()];
     code.value = Some("845201".into());
     let inner_ocr = line(&[("845201", Rect::from_xywh(112, 142, 50, 16))]);
