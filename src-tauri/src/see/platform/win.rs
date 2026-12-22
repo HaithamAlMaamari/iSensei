@@ -1188,6 +1188,7 @@ mod tests {
     fn folders_of_an_open_file_are_never_read() {
         let _turn = one_at_a_time();
         let deep = "folder/".repeat(30);
+        let mut clicked = 0;
         for address in [
             "file:///C:/Users/someone/budget.ods - LibreOffice".to_owned(),
             "file://server/someone/budget.ods - LibreOffice".to_owned(),
@@ -1221,10 +1222,17 @@ mod tests {
                         "{e:?}"
                     );
                     assert!(e.node.name == want || e.containers.iter().any(|c| c == want));
+                    clicked += 1;
                 }
                 None => eprintln!("skipped the click: something covers the window"),
             }
         }
+        // Written past the test's captured output, so the log always tells.
+        use std::io::Write;
+        let _ = writeln!(
+            std::io::stderr(),
+            "clicks read by the second route: {clicked} of 3"
+        );
     }
 
     #[test]
