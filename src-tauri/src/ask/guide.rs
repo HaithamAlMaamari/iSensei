@@ -609,7 +609,7 @@ impl Guide<'_> {
             return Found::closed();
         };
         let by_place = recheck(&p.window, &p.menus, &p.chosen, &after, None);
-        if by_place == Recheck::Changed("minimized") {
+        if by_place == Recheck::Changed("minimized") || p.around.unanswered(&after) {
             return Found::Unknown;
         }
         let gone = |scrolled| {

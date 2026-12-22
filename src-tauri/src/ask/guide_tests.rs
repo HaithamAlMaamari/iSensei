@@ -825,3 +825,36 @@ fn a_number_box_counts_as_typing_also_when_only_the_whole_read_tells() {
         assert_eq!(fake.last().state, State::Done);
     }
 }
+
+/// A window that is too busy to say what is in it.
+fn busy() -> Vec<UiNode> {
+    nodes().into_iter().take(1).collect()
+}
+
+#[test]
+fn a_window_that_does_not_answer_brings_no_pointer_back() {
+    let fake = Fake::new(vec![
+        (3.0, Act::Screen(window(), without_sum())),
+        (10.0, Act::Screen(window(), busy())),
+        (14.0, press(SUM)),
+        (20.0, Act::Stop),
+    ]);
+    let brain = guide(&fake, vec![sum()]);
+    assert_eq!(brain.count(), 0);
+    assert_eq!(fake.states(), [State::Unsure]);
+}
+
+#[test]
+fn a_window_that_does_not_answer_is_not_typing() {
+    let mut fake = Fake::new(vec![
+        (3.0, Act::Screen(window(), busy())),
+        (9.0, Act::Screen(window(), number_box(Some("5")))),
+        (30.0, Act::Stop),
+    ]);
+    fake.vague = true;
+    fake.nodes.replace(number_box(Some("5")));
+    let first = point(4, "Name", "Spinner", Rect::from_xywh(104, 124, 60, 16));
+    let brain = guide(&fake, vec![first]);
+    assert_eq!(brain.count(), 0);
+    assert!(fake.states().is_empty());
+}
