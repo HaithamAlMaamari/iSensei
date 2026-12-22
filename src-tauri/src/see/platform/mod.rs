@@ -131,7 +131,8 @@ pub trait WindowReader {
     fn capture(&self, window: &WindowInfo) -> Result<Captured, SeeError>;
 
     /// Walks the window's accessibility tree, parents before children. Node 0 is
-    /// the window itself. Password values are never read.
+    /// the window itself. Password values are never read, and names go through
+    /// [`crate::privacy::without_folders`], here and in [`WindowReader::element_at`].
     fn accessibility_tree(
         &self,
         window: &WindowInfo,
