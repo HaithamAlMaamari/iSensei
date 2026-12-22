@@ -232,6 +232,34 @@ fn accessibility_nodes_are_scrubbed_too() {
 }
 
 #[test]
+fn a_file_address_keeps_only_the_file_name() {
+    let long = format!(
+        "file:///C:/Users/someone/{}/budget.ods",
+        "folder/".repeat(40)
+    );
+    for (name, want) in [
+        (
+            "file:///C:/Users/someone/My%20files/budget.ods - LibreOffice Spreadsheets",
+            "budget.ods - LibreOffice Spreadsheets",
+        ),
+        (
+            "file://server/someone/budget.ods - LibreOffice",
+            "budget.ods - LibreOffice",
+        ),
+        (long.as_str(), "budget.ods"),
+        (
+            "Sheet file:///home/someone/ميزانية.ods",
+            "Sheet ميزانية.ods",
+        ),
+        // Other slashes are left alone.
+        ("Income / Costs", "Income / Costs"),
+        ("https://example.com/a/b", "https://example.com/a/b"),
+    ] {
+        assert_eq!(without_folders(name.into()), want);
+    }
+}
+
+#[test]
 fn ordinary_office_screen_is_untouched() {
     let l = line(&[
         ("Total", Rect::from_xywh(110, 200, 40, 20)),
