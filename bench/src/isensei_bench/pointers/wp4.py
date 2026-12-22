@@ -23,11 +23,17 @@ from isensei_bench.model import Case, Decision
 
 
 def snapshot_json(case: Case) -> dict[str, Any]:
+    from isensei_bench.lessons import module_of
+
     dump = case.screen.dump
     window = dump.get("window") or {}
     snap: dict[str, Any] = {
         "status": dump.get("status", "ok"),
-        "window": {"rect": window.get("rect"), "rtl_layout": bool(window.get("rtl_layout"))},
+        "window": {
+            "rect": window.get("rect"),
+            "rtl_layout": bool(window.get("rtl_layout")),
+            "module": module_of(case.screen),
+        },
         "candidates": case.screen.candidates,
     }
     if case.screen.image_png:

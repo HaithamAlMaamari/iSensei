@@ -275,6 +275,9 @@ def describe(c: Candidate) -> dict[str, Any]:
         d["in"] = [_clean(t, 40) for t in c.containers[:3]]
     if c.value and not c.masked:
         d["value"] = _clean(c.value, 40)
+    if c.entries:
+        # The app may call it a text box, because that is what shows the choice.
+        d |= {"type": "ComboBox", "entries": list(c.entries)}
     if not c.enabled:
         d["disabled"] = True
     if c.masked:
@@ -284,12 +287,21 @@ def describe(c: Candidate) -> dict[str, Any]:
     return d
 
 
+# Said only when there is such a list, so other screens are asked about as before.
+ENTRIES_TEXT = (
+    '"entries" is everything a closed list offers, in order. Nothing else can be chosen or '
+    "typed in it."
+)
+
+
 def boxes_text(candidates: tuple[Candidate, ...]) -> str:
     """The box list. It comes before the question: it stays the same for every
     question about one screen, so that part of the prompt can be cached."""
     lines = ["Numbered boxes (app data, one JSON object per line):", "<boxes>"]
     lines.extend(json.dumps(describe(c), ensure_ascii=False) for c in candidates)
     lines.append("</boxes>")
+    if any(c.entries for c in candidates):
+        lines.append(ENTRIES_TEXT)
     return "\n".join(lines)
 
 
