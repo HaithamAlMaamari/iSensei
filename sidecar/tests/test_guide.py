@@ -22,7 +22,7 @@ from isensei_sidecar.lessons import Lessons, Library
 from isensei_sidecar.point import Decision, PointRequest, decide
 from isensei_sidecar.point.replay import ReplayBrain
 from isensei_sidecar.point.types import RequestError
-from tests.point_fixtures import reply, snapshot
+from tests.point_fixtures import WINDOW, reply, snapshot
 from tests.test_docs import SHEET_PAGE, write
 from tests.test_docs import texts as text_of
 from tests.test_lessons import SAVE_LESSON, SORT_LESSON, snap, write_lesson
@@ -253,6 +253,28 @@ def test_only_a_new_field_in_a_guide_is_asked_about() -> None:
     pressed = {**size, "typed": False}
     d, _ = at_field({"steps": [SHEET, pressed]})
     assert d.done
+
+
+def test_a_field_without_a_number_is_pointed_at_as_before() -> None:
+    """Found by the third model, so it is in no list: there is nothing to ask about."""
+    field = {
+        "name": "Amount",
+        "control_type": "Edit",
+        "rect": {"left": 600, "top": 82, "right": 700, "bottom": 106},
+    }
+    x = round((650 - WINDOW.left) * 1000 / WINDOW.width)
+    y = round((94 - WINDOW.top) * 1000 / WINDOW.height)
+    brain = ReplayBrain(
+        {
+            "grounder": [json.dumps({"x": x, "y": y})],
+            "picker": [reply(1, "Type it here.")],
+            "checker": [reply(1)],
+        }
+    )
+    shot = snapshot(candidates=[], controls=[field])
+    d = asyncio.run(decide(brain, request({"steps": [SHEET]}, shot)))
+    assert d.action == "point" and d.target is not None and d.target.id == 0
+    assert [r.kind for r in d.rounds] == ["ground", "verify"]
 
 
 # ------------------------------------------------------------- following a lesson

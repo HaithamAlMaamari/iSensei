@@ -147,11 +147,24 @@ def test_only_the_question_at_a_new_field_is_asked_again(
     ]
     saved = {o.case.id: {**o.decision, "rounds": o.decision["rounds"][:1]} for o in first.outcomes}
     there = json.dumps({"goal": "place", "here": True, "confidence": "high"})
-    live = ReplayBrain({"picker": [there], "checker": [there]})
-    last = [c for c in gb.cases_of(synth, tasks, ("en",)) if c.last]
+    # "You're there" is right only at a field of the form the task ends at.
+    form = next(
+        t
+        for (app, t), target in synth.targets.items()
+        if app == "calc" and field["id"] in resolve(target, screen)
+    )
+    ends = [
+        tasks[0],
+        replace(tasks[0], end_fields=("bold",)),
+        replace(tasks[0], end_fields=(form,)),
+    ]
+    last = [c for c in gb.cases_of(synth, ends, ("en",)) if c.last]
+    assert gb.check(synth, ends[2:]) == []
+    live = ReplayBrain({"picker": [there] * 3, "checker": [there] * 3})
     again = gb.run_live(gb.SavedRounds(live, saved), synth, last)
-    assert [o.verdict for o in again.outcomes] == ["right"]
-    assert live.calls("picker") == live.calls("checker") == 1
+    assert [o.verdict for o in again.outcomes] == ["wrong", "wrong", "right"]
+    assert "Asked whether the person was there: 3" in gb.report(again.outcomes, [], last)
+    assert live.calls("picker") == live.calls("checker") == 3
 
 
 def test_the_run_stops_at_the_wrong_limit_and_the_cap(synth: TestSet, tasks: list[gb.Task]) -> None:
@@ -186,7 +199,7 @@ def test_the_real_tasks_are_complete(real: TestSet) -> None:
     assert gb.check(real, tasks) == []
     assert Counter(t.app == "chrome" for t in tasks) == {True: 32, False: 10}
     # Decided after answers had been seen, so it must stay out of the main score.
-    assert {t.id for t in tasks if t.end_reviewed} == {"wiki_password", "mdn_properties"}
+    assert {t.id for t in tasks if t.end_reviewed} == {"mdn_properties"}
     # Every made-up screen a task needs exists on the sample page.
     page = (DATA_DIR / "sample" / "guide-sites.html").read_text(encoding="utf-8")
     for t in tasks:

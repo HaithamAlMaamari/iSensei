@@ -6,6 +6,8 @@
 
 [[field]]
 id = "f01"
+want.en = "there"
+want.ar = "there"
 screen = "chrome/shop_list"
 type = "Edit"
 name.en = "Search the shop"
@@ -17,6 +19,8 @@ goal.ar = "وين خانة البحث في هالمتجر؟"
 
 [[field]]
 id = "f02"
+want.en = "on"
+want.ar = "on"
 screen = "settings/colors"
 type = "ComboBox"
 name.en = "Choose your mode"
@@ -26,6 +30,8 @@ goal.ar = "كيف أحوّل ويندوز للوضع الداكن؟"
 
 [[field]]
 id = "f03"
+want.en = "there"
+want.ar = "there"
 screen = "chrome/wiki_signup"
 type = "Edit"
 name.en = "Email address (optional)"
@@ -37,6 +43,8 @@ goal.ar = "وين يسجّل الواحد حساب جديد هنا؟"
 
 [[field]]
 id = "f04"
+want.en = "on"
+want.ar = "on"
 screen = "chrome/clinic_phone"
 type = "Edit"
 name.en = "New phone number"
@@ -48,6 +56,8 @@ goal.ar = "وين أعطي العيادة رقمي الجديد 555 0142؟"
 
 [[field]]
 id = "f05"
+want.en = "on"
+want.ar = "on"
 screen = "chrome/wiki_article"
 type = "Edit"
 name.en = "Search Wikipedia"
@@ -59,6 +69,8 @@ goal.ar = "افتح لي مقالة الصقور"
 
 [[field]]
 id = "f06"
+want.en = "on"
+want.ar = "on"
 screen = "settings/bluetooth"
 type = "Edit"
 name.en = "Search box, Find a setting"
@@ -68,6 +80,8 @@ goal.ar = "افتح لي صفحة الطابعات"
 
 [[field]]
 id = "f07"
+want.en = "on"
+want.ar = "on"
 screen = "calc/find_replace"
 type = "Edit"
 name.en = "Find:"
@@ -79,6 +93,8 @@ goal.ar = "بدّل كل 2025 إلى 2026"
 
 [[field]]
 id = "f08"
+want.en = "there"
+want.ar = "there"
 screen = "settings/mouse"
 type = "ComboBox"
 name.en = "Primary mouse button"
@@ -88,6 +104,8 @@ goal.ar = "وين خيار الماوس لمستخدمي اليد اليسرى؟
 
 [[field]]
 id = "f09"
+want.en = "there"
+want.ar = "there"
 screen = "writer/page"
 type = "Spinner"
 name.en = "Left:"
@@ -97,6 +115,8 @@ goal.ar = "وين هوامش الصفحة؟"
 
 [[field]]
 id = "f10"
+want.en = "there"
+want.ar = "there"
 screen = "calculator/date"
 type = "ComboBox"
 name.en = "Calculation mode"
@@ -106,6 +126,8 @@ goal.ar = "ودّني لحاسبة التواريخ"
 
 [[field]]
 id = "f11"
+want.en = "on"
+want.ar = "on"
 screen = "writer/paragraph"
 type = "Edit"
 name.en = "Line Spacing Type"
@@ -117,6 +139,8 @@ goal.ar = "خلّ المسافة بين أسطر المقال مضاعفة"
 
 [[field]]
 id = "f12"
+want.en = "there"
+want.ar = "there"
 screen = "chrome/clinic_phone"
 type = "Edit"
 name.en = "New phone number"
@@ -128,6 +152,8 @@ goal.ar = "دلّني على المكان اللي أعدّل منه رقمي ع
 
 [[field]]
 id = "f13"
+want.en = "there"
+want.ar = "there"
 screen = "chrome/library_settings"
 type = "Edit"
 name.en = "Name"
@@ -139,6 +165,8 @@ goal.ar = "وين صفحة ملفي الشخصي في هالموقع؟"
 
 [[field]]
 id = "f14"
+want.en = "on"
+want.ar = "on"
 screen = "writer/insert_table"
 type = "Spinner"
 name.en = "Rows:"
@@ -150,6 +178,8 @@ goal.ar = "كيف أحط جدول في المستند؟"
 
 [[field]]
 id = "f15"
+want.en = "on"
+want.ar = "on"
 screen = "writer/font_effects"
 type = "Edit"
 name.en = "Underlining:"
@@ -161,6 +191,8 @@ goal.ar = "وين أختار خط ثاني؟"
 
 [[field]]
 id = "f16"
+want.en = "on"
+want.ar = "on"
 screen = "chrome/shop_list"
 type = "Edit"
 name.en = "Search the shop"
@@ -172,6 +204,8 @@ goal.ar = "ودّني لصفحة خراطيم الحديقة"
 
 [[field]]
 id = "f17"
+want.en = "on"
+want.ar = "on"
 screen = "writer/page"
 type = "Spinner"
 name.en = "Top:"
@@ -183,6 +217,8 @@ goal.ar = "وين أخلي الهامش العلوي 3 سم؟"
 
 [[field]]
 id = "f18"
+want.en = "on"
+want.ar = "on"
 screen = "chrome/library_settings"
 type = "Edit"
 name.en = "Name"
@@ -194,6 +230,8 @@ goal.ar = "كيف أصحّح اسمي في المكتبة؟"
 
 [[field]]
 id = "f19"
+want.en = "on"
+want.ar = "on"
 screen = "writer/page"
 type = "Edit"
 name.en = "Format:"
@@ -205,6 +243,8 @@ goal.ar = "أبغى المستند يكون على ورق A5"
 
 [[field]]
 id = "f20"
+want.en = "on"
+want.ar = "on"
 screen = "settings/language"
 type = "ComboBox"
 name.en = "Windows display language"
@@ -214,6 +254,8 @@ goal.ar = "من وين أحوّل لغة ويندوز إلى الفرنسية؟"
 
 [[field]]
 id = "f21"
+want.en = "there"
+want.ar = "there"
 screen = "calculator/length"
 type = "ComboBox"
 name.en = "Input unit"
@@ -223,6 +265,8 @@ goal.ar = "افتح لي محوّل الأطوال"
 
 [[field]]
 id = "f22"
+want.en = "on"
+want.ar = "on"
 screen = "calc/find_replace"
 type = "Edit"
 name.en = "Replace:"
@@ -234,6 +278,8 @@ goal.ar = "وين أبدّل كلمة شمال بكلمة جنوب؟"
 
 [[field]]
 id = "f23"
+want.en = "on"
+want.ar = "on"
 screen = "writer/insert_table"
 type = "Spinner"
 name.en = "Columns:"
@@ -245,6 +291,8 @@ goal.ar = "وين أضيف جدول فيه 5 أعمدة؟"
 
 [[field]]
 id = "f24"
+want.en = "on"
+want.ar = "on"
 screen = "chrome/wiki_login"
 type = "Edit"
 name.en = "Username"
@@ -256,6 +304,8 @@ goal.ar = "سجّل دخولي"
 
 [[field]]
 id = "f25"
+want.en = "on"
+want.ar = "on"
 screen = "settings/mouse"
 type = "ComboBox"
 name.en = "Primary mouse button"
@@ -265,6 +315,8 @@ goal.ar = "أنا أعسر، بدّل أزرار الماوس"
 
 [[field]]
 id = "f26"
+want.en = "on"
+want.ar = "on"
 screen = "calc/sort"
 type = "Edit"
 name.en = "Column"
@@ -276,6 +328,8 @@ goal.ar = "وين أضيف تصفية لهالجدول؟"
 
 [[field]]
 id = "f27"
+want.en = "on"
+want.ar = "on"
 screen = "chrome/mdn_page"
 type = "Edit"
 name.en = "Filter sidebar"
@@ -285,6 +339,8 @@ goal.ar = "وين الصفحة اللي عن الألوان؟"
 
 [[field]]
 id = "f28"
+want.en = "on"
+want.ar = "on"
 screen = "calculator/length"
 type = "ComboBox"
 name.en = "Input unit"
@@ -294,6 +350,8 @@ goal.ar = "كم قدم في 12 متر؟"
 
 [[field]]
 id = "f29"
+want.en = "there"
+want.ar = "there"
 screen = "paint/resize"
 type = "Edit"
 name.en = "Horizontal"
@@ -303,6 +361,8 @@ goal.ar = "وين أغيّر مقاس الصورة في الرسام؟"
 
 [[field]]
 id = "f30"
+want.en = "there"
+want.ar = "there"
 screen = "writer/paragraph"
 type = "Spinner"
 name.en = "Before text:"
@@ -314,6 +374,8 @@ goal.ar = "وين أضبط المسافة اللي قبل الفقرة؟"
 
 [[field]]
 id = "f31"
+want.en = "on"
+want.ar = "on"
 screen = "chrome/library_settings"
 type = "Edit"
 name.en = "Card number"
@@ -325,6 +387,8 @@ goal.ar = "وين أدخل رقم بطاقتي 20415؟"
 
 [[field]]
 id = "f32"
+want.en = "on"
+want.ar = "on"
 screen = "calc/fc_alignment"
 type = "Spinner"
 name.en = "Degrees:"
@@ -336,6 +400,8 @@ goal.ar = "ميّل عناوين الأعمدة 45 درجة"
 
 [[field]]
 id = "f33"
+want.en = "on"
+want.ar = "on"
 screen = "chrome/wiki_login"
 type = "Edit"
 name.en = "Username"
@@ -347,6 +413,8 @@ goal.ar = "وين المقالات اللي حفظتها؟"
 
 [[field]]
 id = "f34"
+want.en = "on"
+want.ar = "on"
 screen = "calc/fc_currency"
 type = "Spinner"
 name.en = "Decimal places:"
@@ -358,6 +426,8 @@ goal.ar = "شيل الأصفار اللي بعد الفاصلة"
 
 [[field]]
 id = "f35"
+want.en = "there"
+want.ar = "there"
 screen = "settings/colors"
 type = "ComboBox"
 name.en = "Choose your mode"
@@ -367,6 +437,8 @@ goal.ar = "ودّني لإعداد الوضع الداكن والفاتح"
 
 [[field]]
 id = "f36"
+want.en = "there"
+want.ar = "there"
 screen = "calc/fc_currency"
 type = "Spinner"
 name.en = "Decimal places:"
@@ -378,6 +450,8 @@ goal.ar = "ودّني لإعداد عدد الأرقام بعد الفاصلة"
 
 [[field]]
 id = "f37"
+want.en = "on"
+want.ar = "on"
 screen = "paint/properties"
 type = "Spinner"
 name.en = "Width:"
@@ -387,6 +461,8 @@ goal.ar = "وين أخلي عرض الصورة 600 بكسل؟"
 
 [[field]]
 id = "f38"
+want.en = "on"
+want.ar = "on"
 screen = "chrome/wiki_signup"
 type = "Edit"
 name.en = "Email address (optional)"
@@ -398,6 +474,8 @@ goal.ar = "كيف أسوي حساب في ويكيبيديا؟"
 
 [[field]]
 id = "f39"
+want.en = "on"
+want.ar = "on"
 screen = "calc/fc_borders"
 type = "Edit"
 name.en = "Thickness:"
@@ -409,6 +487,8 @@ goal.ar = "كيف أخلي الحدود أعرض؟"
 
 [[field]]
 id = "f40"
+want.en = "on"
+want.ar = "on"
 screen = "settings/display"
 type = "ComboBox"
 name.en = "Scale"
@@ -418,6 +498,8 @@ goal.ar = "كل شي على الشاشة صغير، كبّره لي"
 
 [[field]]
 id = "f41"
+want.en = "there"
+want.ar = "there"
 screen = "settings/language"
 type = "ComboBox"
 name.en = "Country or region"
@@ -427,6 +509,8 @@ goal.ar = "افتح لي الصفحة اللي فيها إعداد الدولة"
 
 [[field]]
 id = "f42"
+want.en = "on"
+want.ar = "on"
 screen = "settings/language_list"
 type = "Edit"
 name.en = "Search box – type a language name"
@@ -436,6 +520,8 @@ goal.ar = "ودّني لخيارات اللغة الأردية"
 
 [[field]]
 id = "f43"
+want.en = "on"
+want.ar = "on"
 screen = "writer/font_effects"
 type = "Edit"
 name.en = "Case:"
@@ -447,6 +533,8 @@ goal.ar = "أبغى أغيّر هالعنوان إلى حروف كبيرة"
 
 [[field]]
 id = "f44"
+want.en = "on"
+want.ar = "on"
 screen = "writer/font_effects"
 type = "Spinner"
 name.en = "Transparency:"
@@ -458,6 +546,8 @@ goal.ar = "من وين أخلي النص شفاف 50%؟"
 
 [[field]]
 id = "f45"
+want.en = "there"
+want.ar = "there"
 screen = "calc/sort"
 type = "Edit"
 name.en = "Column"
@@ -469,6 +559,8 @@ goal.ar = "افتح لي خيارات الفرز"
 
 [[field]]
 id = "f46"
+want.en = "there"
+want.ar = "there"
 screen = "writer/font_effects"
 type = "Edit"
 name.en = "Underlining:"
@@ -480,6 +572,8 @@ goal.ar = "افتح لي نافذة أنواع الخط السفلي"
 
 [[field]]
 id = "f47"
+want.en = "there"
+want.ar = "there"
 screen = "settings/display"
 type = "ComboBox"
 name.en = "Display resolution"
@@ -489,6 +583,8 @@ goal.ar = "وين أضبط دقة الشاشة؟"
 
 [[field]]
 id = "f48"
+want.en = "on"
+want.ar = "on"
 screen = "calc/sort"
 type = "Edit"
 name.en = "Column"
@@ -500,6 +596,8 @@ goal.ar = "كيف أرتّب الجدول حسب المبيعات؟"
 
 [[field]]
 id = "f49"
+want.en = "on"
+want.ar = "on"
 screen = "chrome/github_repo"
 type = "ComboBox"
 name.en = "Go to file"
@@ -509,6 +607,8 @@ goal.ar = "افتح لي ملف الترخيص"
 
 [[field]]
 id = "f50"
+want.en = "on"
+want.ar = "on"
 screen = "calc/sidebar_props"
 type = "Spinner"
 name.en = "Decimal Places"
@@ -520,6 +620,8 @@ goal.ar = "وين أخلي الرقم يظهر بثلاث خانات بعد ال
 
 [[field]]
 id = "f51"
+want.en = "on"
+want.ar = "on"
 screen = "writer/paragraph"
 type = "Spinner"
 name.en = "First line:"
@@ -531,6 +633,8 @@ goal.ar = "كيف أزيح السطر الأول بس؟"
 
 [[field]]
 id = "f52"
+want.en = "there"
+want.ar = "there"
 screen = "calc/fc_alignment"
 type = "Spinner"
 name.en = "Degrees:"
@@ -542,6 +646,8 @@ goal.ar = "وين ألقى خيار تدوير النص داخل الخلية؟"
 
 [[field]]
 id = "f53"
+want.en = "on"
+want.ar = "on"
 screen = "calc/fc_alignment"
 type = "Spinner"
 name.en = "Indent:"
@@ -551,6 +657,8 @@ goal.ar = "أحتاج الأسماء تبعد شوي عن حافة الخلية"
 
 [[field]]
 id = "f54"
+want.en = "on"
+want.ar = "on"
 screen = "chrome/osm_map"
 type = "Edit"
 name.en = "Search"
@@ -562,6 +670,8 @@ goal.ar = "وين متحف المستقبل؟"
 
 [[field]]
 id = "f55"
+want.en = "there"
+want.ar = "there"
 screen = "calc/find_replace"
 type = "Edit"
 name.en = "Find:"
@@ -573,6 +683,8 @@ goal.ar = "من وين أبحث عن كلمة وأستبدلها في الجدو
 
 [[field]]
 id = "f56"
+want.en = "there"
+want.ar = "there"
 screen = "writer/insert_table"
 type = "Edit"
 name.en = "Name:"
@@ -584,6 +696,8 @@ goal.ar = "ودّني للنافذة اللي أجهّز فيها جدول جد�
 
 [[field]]
 id = "f57"
+want.en = "on"
+want.ar = "on"
 screen = "chrome/clinic_phone"
 type = "Edit"
 name.en = "New phone number"
@@ -595,6 +709,8 @@ goal.ar = "غيّرت رقمي والعيادة لسا عندها الرقم ا�
 
 [[field]]
 id = "f58"
+want.en = "on"
+want.ar = "on"
 screen = "writer/paragraph"
 type = "Spinner"
 name.en = "Below paragraph:"
@@ -606,6 +722,8 @@ goal.ar = "ممكن تساعدني أضيف مسافة بعد كل فقرة؟"
 
 [[field]]
 id = "f59"
+want.en = "there"
+want.ar = "there"
 screen = "chrome/wiki_login"
 type = "Edit"
 name.en = "Username"
@@ -617,6 +735,8 @@ goal.ar = "افتح لي صفحة تسجيل الدخول"
 
 [[field]]
 id = "f60"
+want.en = "on"
+want.ar = "on"
 screen = "writer/page"
 type = "Spinner"
 name.en = "Left:"

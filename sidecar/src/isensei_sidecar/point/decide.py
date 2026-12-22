@@ -293,7 +293,9 @@ class _Run:
             return None
         if self.checker is None or decision.action != "point" or decision.target is None:
             return None
-        c = self.by_id[decision.target.id]
+        c = self.by_id.get(decision.target.id)
+        if c is None:
+            return None  # found by the grounder on a control without a number
         typed_in = {(s.control_type, _norm(s.name)) for s in guide.steps if s.typed}
         if c.control_type not in FIELD_TYPES or not c.enabled:
             return None

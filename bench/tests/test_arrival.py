@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections import Counter
 from dataclasses import replace
 
 import pytest
@@ -27,7 +28,7 @@ def run(cases: list[ab.FieldCase], replies: list[str], cap: float = 1.0) -> ab.R
 
 def test_every_field_brings_up_the_question(cases: list[ab.FieldCase]) -> None:
     """The saved step must reach it on each real screen, or a paid run would ask nothing."""
-    assert len(cases) == 120
+    assert Counter(c.want for c in cases) == {"there": 40, "on": 80}
     ruled = [replace(c, want="there") for c in cases]
     done = run(ruled, [THERE] * len(ruled), cap=100)
     assert [o.case.id for o in done.outcomes if o.verdict != "right"] == []

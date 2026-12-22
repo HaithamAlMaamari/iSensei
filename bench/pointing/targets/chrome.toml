@@ -707,3 +707,57 @@ where = "Quick Parcel"
 types = ["Button"]
 en = ["Add an address"]
 ar = ["إضافة عنوان"]
+
+[targets.school_student]
+where = "Green Valley School, a field of the form a guide ends at"
+types = ["Edit"]
+en = ["Student name"]
+ar = ["اسم الطالب"]
+
+[targets.school_day]
+where = "Green Valley School, a field of the form a guide ends at"
+types = ["Edit"]
+en = ["Day"]
+ar = ["اليوم"]
+
+[targets.school_reason]
+where = "Green Valley School, a field of the form a guide ends at"
+types = ["Edit"]
+en = ["Reason"]
+ar = ["السبب"]
+
+[targets.school_stop]
+where = "Green Valley School, a field of the form a guide ends at"
+types = ["Edit"]
+en = ["Bus stop"]
+ar = ["موقف الحافلة"]
+
+[targets.school_from]
+where = "Green Valley School, a field of the form a guide ends at"
+types = ["Edit"]
+en = ["From day"]
+ar = ["ابتداءً من يوم"]
+
+[targets.parcel_damaged]
+where = "Quick Parcel, a field of the form a guide ends at"
+types = ["Edit"]
+en = ["Parcel number"]
+ar = ["رقم الطرد"]
+
+[targets.parcel_broken]
+where = "Quick Parcel, a field of the form a guide ends at"
+types = ["Edit"]
+en = ["What is broken?"]
+ar = ["ما الذي تلف؟"]
+
+[targets.parcel_street]
+where = "Quick Parcel, a field of the form a guide ends at"
+types = ["Edit"]
+en = ["Street and building"]
+ar = ["الشارع والمبنى"]
+
+[targets.parcel_city]
+where = "Quick Parcel, a field of the form a guide ends at"
+types = ["Edit"]
+en = ["City"]
+ar = ["المدينة"]

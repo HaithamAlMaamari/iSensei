@@ -2,7 +2,9 @@
 # that shows it is finished. States and targets are the ones in ../states and ../targets.
 # `typed` = the person types in the control as well. `also` = other controls that are as fair a next step.
 # `end_also` = controls that are as fair on the last screen as "done"; with `end_reviewed` that
-# was decided after answers had been seen, so the main score leaves it out. Check with `isensei-bench guide`.
+# was decided after answers had been seen, so the main score leaves it out.
+# `end_fields` = the fields of the form a guide ends at: "You're there" may name any of them,
+# and nothing else. Check with `isensei-bench guide`.
 
 # Made-up websites in Chrome (sample/guide-sites.html)
 
@@ -196,7 +198,7 @@ steps = [
   { state = "clinic_details", target = "to_clinic_phone" },
 ]
 end = "clinic_phone"
-end_also = ["to_clinic_typed"]
+end_fields = ["to_clinic_typed"]
 
 [[task]]
 id = "clinic_times"
@@ -235,7 +237,7 @@ steps = [
   { state = "board_web", target = "to_board_invite" },
 ]
 end = "board_invite"
-end_also = ["to_board_address"]
+end_fields = ["to_board_address"]
 
 [[task]]
 id = "school_absence_form"
@@ -248,6 +250,7 @@ steps = [
   { state = "school_parents", target = "to_school_absence" },
 ]
 end = "school_absence"
+end_fields = ["school_student", "school_day", "school_reason"]
 
 [[task]]
 id = "school_bus_form"
@@ -260,6 +263,7 @@ steps = [
   { state = "school_services", target = "to_school_bus" },
 ]
 end = "school_bus"
+end_fields = ["school_stop", "school_from"]
 
 [[task]]
 id = "parcel_damage_form"
@@ -273,6 +277,7 @@ steps = [
   { state = "parcel_answers", target = "to_parcel_damage" },
 ]
 end = "parcel_damage"
+end_fields = ["parcel_damaged", "parcel_broken"]
 
 [[task]]
 id = "parcel_address_form"
@@ -285,6 +290,7 @@ steps = [
   { state = "parcel_account", target = "to_parcel_address" },
 ]
 end = "parcel_address"
+end_fields = ["parcel_street", "parcel_city"]
 
 [[task]]
 id = "school_lunch"
@@ -365,8 +371,7 @@ steps = [
   { state = "wiki_login", target = "wiki_forgot" },
 ]
 end = "wiki_reset"
-end_also = ["wiki_username", "wiki_email"]
-end_reviewed = true
+end_fields = ["wiki_username", "wiki_email"]
 
 [[task]]
 id = "github_release"
