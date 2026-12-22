@@ -80,5 +80,5 @@ kind = "none"
 [[items]]
 id = "writer.page.ar.013"
 q = "خلّ الورق A4"
-targets = ["pg_format"]
+targets = ["pg_format", "pa_ok"]
 kind = "task"

@@ -571,3 +571,144 @@ steps = [
   { state = "language", target = "lang_add" },
 ]
 end = "language_list"
+
+# The same LibreOffice jobs without naming a menu. On the main window every way that leads
+# there is fair: the menu, a toolbar button or the sidebar. The screens after it follow the menu.
+
+[[task]]
+id = "calc_sort_open"
+app = "calc"
+goal.en = "Put this table in order by its first column, from Z to A"
+goal.ar = "رتّب هذا الجدول حسب أول عمود، من الياء إلى الألف"
+ui = ["en", "ar"]
+steps = [
+  { state = "main", target = "menu_data", also = ["sort"] },
+  { state = "menu_data", target = "mi_sort" },
+  { state = "sort", target = "so_desc" },
+  { state = "sort_desc", target = "dlg_ok" },
+]
+end = "sorted"
+
+[[task]]
+id = "calc_box_open"
+app = "calc"
+goal.en = "I want a border all around the cells I selected"
+goal.ar = "أبي إطار حول الخلايا اللي حددتها"
+ui = ["en", "ar"]
+steps = [
+  { state = "main", target = "menu_format", also = ["borders", "sb_properties"] },
+  { state = "menu_format", target = "mi_cells" },
+  { state = "fc_numbers", target = "fc_tab_borders" },
+  { state = "fc_borders", target = "fcb_box" },
+  { state = "fc_box", target = "dlg_ok" },
+]
+end = "boxed"
+
+[[task]]
+id = "calc_currency_open"
+app = "calc"
+goal.en = "Make this number show as an amount of money"
+goal.ar = "خلّ هذا الرقم يظهر كمبلغ مالي"
+ui = ["en", "ar"]
+steps = [
+  { state = "main", target = "fmt_currency", also = ["menu_format", "sb_properties"] },
+  { state = "menu_format", target = "mi_cells", also = ["mi_number_format"] },
+  { state = "fc_numbers", target = "fcn_currency" },
+  { state = "fc_currency", target = "dlg_ok" },
+]
+end = "as_currency"
+
+[[task]]
+id = "writer_table_open"
+app = "writer"
+goal.en = "I need a small table here, 2 columns and 2 rows"
+goal.ar = "أحتاج جدول صغير هنا، عمودين وصفين"
+ui = ["en", "ar"]
+steps = [
+  { state = "main", target = "w_table", also = ["menu_table"] },
+  { state = "menu_table", target = "mi_insert_table" },
+  { state = "insert_table", target = "it_insert" },
+]
+end = "table_added"
+
+[[task]]
+id = "writer_landscape_open"
+app = "writer"
+goal.en = "Turn my page sideways so it is wider than it is tall"
+goal.ar = "أبي الصفحة تكون بالعرض بدل الطول"
+ui = ["en", "ar"]
+steps = [
+  { state = "main", target = "menu_format", also = ["w_sb_page"] },
+  { state = "menu_format", target = "mi_page_style" },
+  { state = "page", target = "pg_landscape" },
+  { state = "page_landscape", target = "pa_ok" },
+]
+end = "landscape"
+
+[[task]]
+id = "writer_shadow_open"
+app = "writer"
+goal.en = "Put a shadow behind the word I selected"
+goal.ar = "أبي ظل خلف الكلمة اللي حددتها"
+ui = ["en", "ar"]
+steps = [
+  { state = "main", target = "menu_format", also = ["w_sb_properties"] },
+  { state = "menu_format", target = "mi_character", also = ["mi_text"] },
+  { state = "font_effects", target = "fe_shadow" },
+  { state = "font_shadow", target = "pa_ok" },
+]
+end = "shadowed"
+
+[[task]]
+id = "writer_bottom_margin"
+app = "writer"
+goal.en = "Make the bottom margin 1 cm"
+goal.ar = "خلّ الهامش السفلي 1 سم"
+ui = ["en", "ar"]
+steps = [
+  { state = "page_panel", target = "w_format_more", also = ["menu_format"] },
+  { state = "page_general", target = "pg_tab_page" },
+  { state = "page_dialog", target = "pg_bottom", typed = true },
+  { state = "page_bottom_1", target = "pa_ok" },
+]
+end = "bottom_set"
+
+[[task]]
+id = "writer_grid"
+app = "writer"
+goal.en = "Add a table with 4 columns and 3 rows"
+goal.ar = "أضف جدول من 4 أعمدة و3 صفوف"
+ui = ["en", "ar"]
+steps = [
+  { state = "main", target = "w_table", also = ["menu_table"] },
+  { state = "table_grid", target = "w_size_grid", also = ["w_grid_more"] },
+]
+end = "table_4x3"
+
+# Two goals that stopped with "not sure" when they were tried by hand on 22 December.
+
+[[task]]
+id = "writer_top_margin"
+app = "writer"
+goal.en = "Make the top margin 3 cm"
+goal.ar = "خلّ الهامش العلوي 3 سم"
+ui = ["en", "ar"]
+steps = [
+  { state = "page_panel", target = "w_format_more", also = ["menu_format"] },
+  { state = "page_general", target = "pg_tab_page" },
+  { state = "page_dialog", target = "pg_top", typed = true },
+  { state = "page_top_3", target = "pa_ok" },
+]
+end = "top_set"
+
+[[task]]
+id = "writer_five_columns"
+app = "writer"
+goal.en = "Put in a table with 5 columns"
+goal.ar = "حط لي جدول فيه 5 أعمدة"
+ui = ["en", "ar"]
+steps = [
+  { state = "main", target = "w_table", also = ["menu_table"] },
+  { state = "table_grid", target = "w_size_grid", also = ["w_grid_more"] },
+]
+end = "table_5x2"

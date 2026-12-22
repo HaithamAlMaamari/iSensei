@@ -1,0 +1,1469 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "soffice.bin",
+  "title": "Page Style: Default Page Style",
+  "class_name": "SALSUBFRAME",
+  "owner_title": "Untitled 1 — LibreOffice Writer",
+  "rect": {
+   "left": 554,
+   "top": 235,
+   "right": 1366,
+   "bottom": 789
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  812,
+  554
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 10 mirrored 4"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 7,
+  "accessibility": 88,
+  "ocr": 226,
+  "candidates": 0,
+  "total": 337
+ },
+ "counts": {
+  "accessibility_nodes": 49,
+  "ocr_lines": 21,
+  "candidates": 31,
+  "from_accessibility": 29,
+  "from_ocr": 2,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "rect": {
+    "left": 1332,
+    "top": 236,
+    "right": 1366,
+    "bottom": 266
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "General",
+   "containers": [
+    "Page Style: Default Page Style"
+   ],
+   "rect": {
+    "left": 567,
+    "top": 278,
+    "right": 676,
+    "bottom": 310
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Style",
+   "containers": [
+    "Style",
+    "Page Style: Default Page Style"
+   ],
+   "rect": {
+    "left": 686,
+    "top": 280,
+    "right": 713,
+    "bottom": 296
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Page",
+   "containers": [
+    "Page Style: Default Page Style"
+   ],
+   "ocr_text": "مه",
+   "rect": {
+    "left": 567,
+    "top": 310,
+    "right": 676,
+    "bottom": 342
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Name:",
+   "containers": [
+    "Style",
+    "Page Style: Default Page Style"
+   ],
+   "rect": {
+    "left": 698,
+    "top": 302,
+    "right": 764,
+    "bottom": 324
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Name:",
+   "containers": [
+    "Style",
+    "Page Style: Default Page Style"
+   ],
+   "value": "Default Page Style",
+   "rect": {
+    "left": 776,
+    "top": 302,
+    "right": 1266,
+    "bottom": 324
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Area",
+   "containers": [
+    "Page Style: Default Page Style"
+   ],
+   "rect": {
+    "left": 567,
+    "top": 342,
+    "right": 676,
+    "bottom": 374
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Next style:",
+   "containers": [
+    "Style",
+    "Page Style: Default Page Style"
+   ],
+   "rect": {
+    "left": 698,
+    "top": 330,
+    "right": 764,
+    "bottom": 360
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Next style:",
+   "containers": [
+    "Style",
+    "Page Style: Default Page Style"
+   ],
+   "value": "Default Page Style",
+   "rect": {
+    "left": 776,
+    "top": 333,
+    "right": 1266,
+    "bottom": 356
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Edit Style",
+   "containers": [
+    "Style",
+    "Page Style: Default Page Style"
+   ],
+   "rect": {
+    "left": 1278,
+    "top": 330,
+    "right": 1351,
+    "bottom": 360
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Transparency",
+   "containers": [
+    "Page Style: Default Page Style"
+   ],
+   "rect": {
+    "left": 567,
+    "top": 374,
+    "right": 676,
+    "bottom": 406
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Inherit from:",
+   "containers": [
+    "Style",
+    "Page Style: Default Page Style"
+   ],
+   "rect": {
+    "left": 698,
+    "top": 366,
+    "right": 764,
+    "bottom": 396
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Inherit from:",
+   "containers": [
+    "Style",
+    "Page Style: Default Page Style"
+   ],
+   "rect": {
+    "left": 776,
+    "top": 369,
+    "right": 1266,
+    "bottom": 392
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Edit Style",
+   "containers": [
+    "Style",
+    "Page Style: Default Page Style"
+   ],
+   "rect": {
+    "left": 1278,
+    "top": 366,
+    "right": 1351,
+    "bottom": 396
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Header",
+   "containers": [
+    "Page Style: Default Page Style"
+   ],
+   "ocr_text": "سدس",
+   "rect": {
+    "left": 567,
+    "top": 406,
+    "right": 676,
+    "bottom": 438
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Category:",
+   "containers": [
+    "Style",
+    "Page Style: Default Page Style"
+   ],
+   "rect": {
+    "left": 698,
+    "top": 402,
+    "right": 764,
+    "bottom": 425
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Category:",
+   "containers": [
+    "Style",
+    "Page Style: Default Page Style"
+   ],
+   "value": "Custom Styles",
+   "rect": {
+    "left": 776,
+    "top": 402,
+    "right": 1266,
+    "bottom": 425
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Footer",
+   "containers": [
+    "Page Style: Default Page Style"
+   ],
+   "ocr_text": "ح",
+   "rect": {
+    "left": 567,
+    "top": 438,
+    "right": 676,
+    "bottom": 470
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Contains",
+   "containers": [
+    "Contains",
+    "Page Style: Default Page Style"
+   ],
+   "rect": {
+    "left": 686,
+    "top": 437,
+    "right": 734,
+    "bottom": 453
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 20,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "Page Descric*icn Arabc, Pcrtrait, All + Text drectim let-to-ri$t tuizmtal) + 29.7 an + Fran tcp 2.0 crn, Fran bc*tcrn 2…",
+   "rect": {
+    "left": 710,
+    "top": 463,
+    "right": 1340,
+    "bottom": 474
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Border",
+   "containers": [
+    "Page Style: Default Page Style"
+   ],
+   "rect": {
+    "left": 567,
+    "top": 470,
+    "right": 676,
+    "bottom": 502
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "ocr",
+   "control_type": "Text",
+   "name": "Defra-At SAe +",
+   "rect": {
+    "left": 710,
+    "top": 478,
+    "right": 809,
+    "bottom": 488
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Page Description: Arabic, Portrait, All + Text direction left-to-right (horizontal) + 29.7 cm + From top 2.0 cm, From b…",
+   "containers": [
+    "Contains",
+    "Page Style: Default Page Style"
+   ],
+   "rect": {
+    "left": 710,
+    "top": 459,
+    "right": 1351,
+    "bottom": 519
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Columns",
+   "containers": [
+    "Page Style: Default Page Style"
+   ],
+   "ocr_text": "مسس",
+   "rect": {
+    "left": 567,
+    "top": 502,
+    "right": 676,
+    "bottom": 534
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Footnote",
+   "containers": [
+    "Page Style: Default Page Style"
+   ],
+   "rect": {
+    "left": 567,
+    "top": 534,
+    "right": 676,
+    "bottom": 566
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Text Grid",
+   "containers": [
+    "Page Style: Default Page Style"
+   ],
+   "rect": {
+    "left": 567,
+    "top": 566,
+    "right": 676,
+    "bottom": 598
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Help",
+   "containers": [
+    "Page Style: Default Page Style"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 745,
+    "right": 653,
+    "bottom": 775
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Reset",
+   "containers": [
+    "Page Style: Default Page Style"
+   ],
+   "rect": {
+    "left": 994,
+    "top": 745,
+    "right": 1079,
+    "bottom": 775
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Apply",
+   "containers": [
+    "Page Style: Default Page Style"
+   ],
+   "rect": {
+    "left": 1085,
+    "top": 745,
+    "right": 1170,
+    "bottom": 775
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "OK",
+   "containers": [
+    "Page Style: Default Page Style"
+   ],
+   "rect": {
+    "left": 1176,
+    "top": 745,
+    "right": 1261,
+    "bottom": 775
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 31,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Cancel",
+   "containers": [
+    "Page Style: Default Page Style"
+   ],
+   "ocr_text": "Cancu",
+   "rect": {
+    "left": 1267,
+    "top": 745,
+    "right": 1352,
+    "bottom": 775
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "Page Style: Default Page Style",
+   "rect": {
+    "left": 564,
+    "top": 246,
+    "right": 719,
+    "bottom": 259
+   },
+   "words": [
+    {
+     "text": "Page",
+     "rect": {
+      "left": 564,
+      "top": 246,
+      "right": 589,
+      "bottom": 259
+     }
+    },
+    {
+     "text": "Style:",
+     "rect": {
+      "left": 592,
+      "top": 246,
+      "right": 620,
+      "bottom": 259
+     }
+    },
+    {
+     "text": "Default",
+     "rect": {
+      "left": 624,
+      "top": 246,
+      "right": 662,
+      "bottom": 256
+     }
+    },
+    {
+     "text": "Page",
+     "rect": {
+      "left": 666,
+      "top": 246,
+      "right": 690,
+      "bottom": 259
+     }
+    },
+    {
+     "text": "Style",
+     "rect": {
+      "left": 694,
+      "top": 246,
+      "right": 719,
+      "bottom": 259
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "General",
+   "rect": {
+    "left": 603,
+    "top": 291,
+    "right": 643,
+    "bottom": 300
+   },
+   "words": [
+    {
+     "text": "General",
+     "rect": {
+      "left": 603,
+      "top": 291,
+      "right": 643,
+      "bottom": 300
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "Default Page Style",
+   "rect": {
+    "left": 780,
+    "top": 309,
+    "right": 873,
+    "bottom": 321
+   },
+   "words": [
+    {
+     "text": "Default",
+     "rect": {
+      "left": 780,
+      "top": 309,
+      "right": 817,
+      "bottom": 318
+     }
+    },
+    {
+     "text": "Page",
+     "rect": {
+      "left": 821,
+      "top": 309,
+      "right": 845,
+      "bottom": 321
+     }
+    },
+    {
+     "text": "Style",
+     "rect": {
+      "left": 849,
+      "top": 309,
+      "right": 873,
+      "bottom": 321
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "مه",
+   "rect": {
+    "left": 573,
+    "top": 317,
+    "right": 629,
+    "bottom": 336
+   },
+   "words": [
+    {
+     "text": "مه",
+     "rect": {
+      "left": 573,
+      "top": 317,
+      "right": 629,
+      "bottom": 336
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "(Hault Page Style",
+   "rect": {
+    "left": 779,
+    "top": 340,
+    "right": 873,
+    "bottom": 352
+   },
+   "words": [
+    {
+     "text": "(Hault",
+     "rect": {
+      "left": 779,
+      "top": 340,
+      "right": 817,
+      "bottom": 350
+     }
+    },
+    {
+     "text": "Page",
+     "rect": {
+      "left": 820,
+      "top": 340,
+      "right": 845,
+      "bottom": 352
+     }
+    },
+    {
+     "text": "Style",
+     "rect": {
+      "left": 847,
+      "top": 340,
+      "right": 873,
+      "bottom": 352
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Next sty•le",
+   "rect": {
+    "left": 698,
+    "top": 341,
+    "right": 753,
+    "bottom": 354
+   },
+   "words": [
+    {
+     "text": "Next",
+     "rect": {
+      "left": 698,
+      "top": 341,
+      "right": 724,
+      "bottom": 351
+     }
+    },
+    {
+     "text": "sty•le",
+     "rect": {
+      "left": 726,
+      "top": 341,
+      "right": 753,
+      "bottom": 354
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Edit Style",
+   "rect": {
+    "left": 1291,
+    "top": 341,
+    "right": 1338,
+    "bottom": 353
+   },
+   "words": [
+    {
+     "text": "Edit",
+     "rect": {
+      "left": 1291,
+      "top": 341,
+      "right": 1310,
+      "bottom": 350
+     }
+    },
+    {
+     "text": "Style",
+     "rect": {
+      "left": 1314,
+      "top": 341,
+      "right": 1338,
+      "bottom": 353
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Area",
+   "rect": {
+    "left": 603,
+    "top": 355,
+    "right": 627,
+    "bottom": 365
+   },
+   "words": [
+    {
+     "text": "Area",
+     "rect": {
+      "left": 603,
+      "top": 355,
+      "right": 627,
+      "bottom": 365
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Inherit from:",
+   "rect": {
+    "left": 699,
+    "top": 377,
+    "right": 762,
+    "bottom": 386
+   },
+   "words": [
+    {
+     "text": "Inherit",
+     "rect": {
+      "left": 699,
+      "top": 377,
+      "right": 732,
+      "bottom": 386
+     }
+    },
+    {
+     "text": "from:",
+     "rect": {
+      "left": 735,
+      "top": 377,
+      "right": 762,
+      "bottom": 386
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Edit Style",
+   "rect": {
+    "left": 1291,
+    "top": 377,
+    "right": 1338,
+    "bottom": 389
+   },
+   "words": [
+    {
+     "text": "Edit",
+     "rect": {
+      "left": 1291,
+      "top": 377,
+      "right": 1310,
+      "bottom": 386
+     }
+    },
+    {
+     "text": "Style",
+     "rect": {
+      "left": 1314,
+      "top": 377,
+      "right": 1338,
+      "bottom": 389
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "e Transparency",
+   "rect": {
+    "left": 573,
+    "top": 381,
+    "right": 672,
+    "bottom": 402
+   },
+   "words": [
+    {
+     "text": "e",
+     "rect": {
+      "left": 573,
+      "top": 381,
+      "right": 594,
+      "bottom": 402
+     }
+    },
+    {
+     "text": "Transparency",
+     "rect": {
+      "left": 603,
+      "top": 387,
+      "right": 672,
+      "bottom": 400
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Category:",
+   "rect": {
+    "left": 698,
+    "top": 409,
+    "right": 747,
+    "bottom": 421
+   },
+   "words": [
+    {
+     "text": "Category:",
+     "rect": {
+      "left": 698,
+      "top": 409,
+      "right": 747,
+      "bottom": 421
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Custom Styles",
+   "rect": {
+    "left": 778,
+    "top": 409,
+    "right": 851,
+    "bottom": 421
+   },
+   "words": [
+    {
+     "text": "Custom",
+     "rect": {
+      "left": 778,
+      "top": 409,
+      "right": 818,
+      "bottom": 418
+     }
+    },
+    {
+     "text": "Styles",
+     "rect": {
+      "left": 822,
+      "top": 409,
+      "right": 851,
+      "bottom": 421
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "سدس",
+   "rect": {
+    "left": 575,
+    "top": 413,
+    "right": 642,
+    "bottom": 434
+   },
+   "words": [
+    {
+     "text": "سدس",
+     "rect": {
+      "left": 575,
+      "top": 413,
+      "right": 642,
+      "bottom": 434
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "ح",
+   "rect": {
+    "left": 575,
+    "top": 445,
+    "right": 638,
+    "bottom": 466
+   },
+   "words": [
+    {
+     "text": "ح",
+     "rect": {
+      "left": 575,
+      "top": 445,
+      "right": 638,
+      "bottom": 466
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Page Descric*icn Arabc, Pcrtrait, All + Text drectim let-to-ri$t tuizmtal) + 29.7 an + Fran tcp 2.0 crn, Fran bc*tcrn 2.0 an +",
+   "rect": {
+    "left": 710,
+    "top": 463,
+    "right": 1340,
+    "bottom": 474
+   },
+   "words": [
+    {
+     "text": "Page",
+     "rect": {
+      "left": 710,
+      "top": 463,
+      "right": 734,
+      "bottom": 473
+     }
+    },
+    {
+     "text": "Descric*icn",
+     "rect": {
+      "left": 737,
+      "top": 463,
+      "right": 796,
+      "bottom": 473
+     }
+    },
+    {
+     "text": "Arabc,",
+     "rect": {
+      "left": 798,
+      "top": 463,
+      "right": 831,
+      "bottom": 473
+     }
+    },
+    {
+     "text": "Pcrtrait,",
+     "rect": {
+      "left": 834,
+      "top": 463,
+      "right": 873,
+      "bottom": 473
+     }
+    },
+    {
+     "text": "All",
+     "rect": {
+      "left": 876,
+      "top": 463,
+      "right": 889,
+      "bottom": 471
+     }
+    },
+    {
+     "text": "+",
+     "rect": {
+      "left": 892,
+      "top": 465,
+      "right": 899,
+      "bottom": 471
+     }
+    },
+    {
+     "text": "Text",
+     "rect": {
+      "left": 903,
+      "top": 463,
+      "right": 923,
+      "bottom": 472
+     }
+    },
+    {
+     "text": "drectim",
+     "rect": {
+      "left": 926,
+      "top": 463,
+      "right": 969,
+      "bottom": 472
+     }
+    },
+    {
+     "text": "let-to-ri$t",
+     "rect": {
+      "left": 972,
+      "top": 463,
+      "right": 1029,
+      "bottom": 474
+     }
+    },
+    {
+     "text": "tuizmtal)",
+     "rect": {
+      "left": 1032,
+      "top": 463,
+      "right": 1087,
+      "bottom": 474
+     }
+    },
+    {
+     "text": "+",
+     "rect": {
+      "left": 1091,
+      "top": 465,
+      "right": 1097,
+      "bottom": 471
+     }
+    },
+    {
+     "text": "29.7",
+     "rect": {
+      "left": 1101,
+      "top": 463,
+      "right": 1121,
+      "bottom": 472
+     }
+    },
+    {
+     "text": "an",
+     "rect": {
+      "left": 1124,
+      "top": 465,
+      "right": 1138,
+      "bottom": 472
+     }
+    },
+    {
+     "text": "+",
+     "rect": {
+      "left": 1142,
+      "top": 465,
+      "right": 1148,
+      "bottom": 470
+     }
+    },
+    {
+     "text": "Fran",
+     "rect": {
+      "left": 1152,
+      "top": 463,
+      "right": 1176,
+      "bottom": 472
+     }
+    },
+    {
+     "text": "tcp",
+     "rect": {
+      "left": 1179,
+      "top": 463,
+      "right": 1196,
+      "bottom": 473
+     }
+    },
+    {
+     "text": "2.0",
+     "rect": {
+      "left": 1198,
+      "top": 463,
+      "right": 1212,
+      "bottom": 472
+     }
+    },
+    {
+     "text": "crn,",
+     "rect": {
+      "left": 1215,
+      "top": 465,
+      "right": 1231,
+      "bottom": 473
+     }
+    },
+    {
+     "text": "Fran",
+     "rect": {
+      "left": 1234,
+      "top": 463,
+      "right": 1258,
+      "bottom": 472
+     }
+    },
+    {
+     "text": "bc*tcrn",
+     "rect": {
+      "left": 1261,
+      "top": 463,
+      "right": 1296,
+      "bottom": 472
+     }
+    },
+    {
+     "text": "2.0",
+     "rect": {
+      "left": 1299,
+      "top": 463,
+      "right": 1313,
+      "bottom": 472
+     }
+    },
+    {
+     "text": "an",
+     "rect": {
+      "left": 1316,
+      "top": 465,
+      "right": 1330,
+      "bottom": 472
+     }
+    },
+    {
+     "text": "+",
+     "rect": {
+      "left": 1334,
+      "top": 465,
+      "right": 1340,
+      "bottom": 471
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Defra-At SAe +",
+   "rect": {
+    "left": 710,
+    "top": 478,
+    "right": 809,
+    "bottom": 488
+   },
+   "words": [
+    {
+     "text": "Defra-At",
+     "rect": {
+      "left": 710,
+      "top": 478,
+      "right": 746,
+      "bottom": 487
+     }
+    },
+    {
+     "text": "SAe",
+     "rect": {
+      "left": 776,
+      "top": 478,
+      "right": 799,
+      "bottom": 488
+     }
+    },
+    {
+     "text": "+",
+     "rect": {
+      "left": 803,
+      "top": 480,
+      "right": 809,
+      "bottom": 486
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "مسس",
+   "rect": {
+    "left": 575,
+    "top": 509,
+    "right": 650,
+    "bottom": 529
+   },
+   "words": [
+    {
+     "text": "مسس",
+     "rect": {
+      "left": 575,
+      "top": 509,
+      "right": 650,
+      "bottom": 529
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Text Grid",
+   "rect": {
+    "left": 603,
+    "top": 579,
+    "right": 649,
+    "bottom": 589
+   },
+   "words": [
+    {
+     "text": "Text",
+     "rect": {
+      "left": 603,
+      "top": 579,
+      "right": 625,
+      "bottom": 589
+     }
+    },
+    {
+     "text": "Grid",
+     "rect": {
+      "left": 627,
+      "top": 579,
+      "right": 649,
+      "bottom": 589
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "Help",
+   "rect": {
+    "left": 598,
+    "top": 756,
+    "right": 623,
+    "bottom": 768
+   },
+   "words": [
+    {
+     "text": "Help",
+     "rect": {
+      "left": 598,
+      "top": 756,
+      "right": 623,
+      "bottom": 768
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Cancu",
+   "rect": {
+    "left": 1292,
+    "top": 756,
+    "right": 1327,
+    "bottom": 766
+   },
+   "words": [
+    {
+     "text": "Cancu",
+     "rect": {
+      "left": 1292,
+      "top": 756,
+      "right": 1327,
+      "bottom": 766
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}
