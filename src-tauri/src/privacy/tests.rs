@@ -233,19 +233,30 @@ fn accessibility_nodes_are_scrubbed_too() {
 
 #[test]
 fn a_file_address_keeps_only_the_file_name() {
-    let sheet = "file:///C:/Users/someone/My%20files/budget.ods - LibreOffice Spreadsheets";
-    let rect = Rect::from_xywh(110, 110, 300, 200);
-    let mut c = cand(Source::Uia, "Document", sheet, rect);
-    c.containers = vec!["Sheet".into(), sheet.into()];
-    c.nearby_text = vec!["Income / Costs".into()];
-    let mut s = snap(vec![c], Vec::new());
-    let report = scrub_snapshot(&mut s);
-    let c = &s.candidates[0];
-    assert_eq!(c.name, "budget.ods - LibreOffice Spreadsheets");
-    assert_eq!(c.containers, ["Sheet", c.name.as_str()]);
-    // Not a secret: the control stays usable, and other slashes are left alone.
-    assert_eq!(c.nearby_text, ["Income / Costs"]);
-    assert!(!c.masked && report.hidden == 0);
+    let long = format!(
+        "file:///C:/Users/someone/{}/budget.ods",
+        "folder/".repeat(40)
+    );
+    for (name, want) in [
+        (
+            "file:///C:/Users/someone/My%20files/budget.ods - LibreOffice Spreadsheets",
+            "budget.ods - LibreOffice Spreadsheets",
+        ),
+        (
+            "file://server/someone/budget.ods - LibreOffice",
+            "budget.ods - LibreOffice",
+        ),
+        (long.as_str(), "budget.ods"),
+        (
+            "Sheet file:///home/someone/ميزانية.ods",
+            "Sheet ميزانية.ods",
+        ),
+        // Other slashes are left alone.
+        ("Income / Costs", "Income / Costs"),
+        ("https://example.com/a/b", "https://example.com/a/b"),
+    ] {
+        assert_eq!(without_folders(name.into()), want);
+    }
 }
 
 #[test]

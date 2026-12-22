@@ -13,8 +13,9 @@
 //!    pass mod-97, Emirates ID and US SSN numbers, emails, API keys and
 //!    tokens, "password: ..." values) is replaced by `[hidden ...]` in every
 //!    string and painted over in the image, word by word.
-//! 5. **Addresses of files** in control names are cut to the file's name: LibreOffice
-//!    Calc names its sheet area `file:///C:/Users/<name>/...`, which is not on screen.
+//! 5. **Addresses of files** in control names are cut to the file's name
+//!    ([`without_folders`], as the OS backend reads them): LibreOffice Calc names its
+//!    sheet area `file:///C:/Users/<name>/...`, which is not on screen.
 //!
 //! The sidecar scrubs the same patterns from all text once more before any
 //! model call, and can be locked to local models only (`[privacy] local_only`).
@@ -191,15 +192,18 @@ fn secret_field(c: &Candidate) -> bool {
             || c.nearby_text.iter().any(|t| detect::sensitive_label(t)))
 }
 
-/// Cuts `file:///C:/Users/<name>/budget.ods - LibreOffice` to `budget.ods - LibreOffice`:
-/// the folders often hold the person's name, and nobody can see them.
-fn cut_file_address(text: &mut String) {
-    const START: &str = "file:///";
+/// `file:///C:/Users/<name>/budget.ods - LibreOffice` as `budget.ods - LibreOffice`, and
+/// the same for `file://server/...`: folders often hold the person's name, and nobody can
+/// see them. Every name the OS gives goes through this as it is read, before anything
+/// shortens it.
+pub fn without_folders(mut text: String) -> String {
+    const START: &str = "file://";
     if let Some(from) = text.find(START)
         && let Some(slash) = text.rfind('/')
     {
         text.replace_range(from..=slash, "");
     }
+    text
 }
 
 /// Hides secrets in a snapshot, in its text and its image. Call before the
@@ -211,16 +215,6 @@ pub fn scrub_snapshot(snap: &mut Snapshot) -> Report {
 
     if let Some(w) = snap.window.as_mut() {
         report.scrub(&mut w.title);
-    }
-
-    for n in &mut snap.nodes {
-        cut_file_address(&mut n.name);
-        cut_file_address(&mut n.help_text);
-    }
-    for c in &mut snap.candidates {
-        cut_file_address(&mut c.name);
-        c.nearby_text.iter_mut().for_each(cut_file_address);
-        c.containers.iter_mut().for_each(cut_file_address);
     }
 
     // Accessibility nodes: drop values of secret-labelled inputs, scrub all text.

@@ -53,6 +53,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 use windows::core::{BOOL, BSTR, HSTRING, Interface, PWSTR};
 
 use super::{Captured, PointedElement, SeeError, Target, WalkLimits, WindowReader};
+use crate::privacy::without_folders;
 use crate::see::ocr::RawLine;
 use crate::see::popups::Popup;
 use crate::see::types::{Image, OcrWord, Rect, UiNode, WindowInfo};
@@ -626,6 +627,7 @@ fn value_of(el: &IUIAutomationElement) -> Option<String> {
     (!s.trim().is_empty()).then_some(s)
 }
 
+/// Every element is read here, for a whole window and for a click while recording.
 fn node_of(el: &IUIAutomationElement, depth: u32, parent: Option<usize>) -> UiNode {
     unsafe {
         let control_type = control_type_name(el.CachedControlType().map(|c| c.0).unwrap_or(0));
@@ -643,15 +645,15 @@ fn node_of(el: &IUIAutomationElement, depth: u32, parent: Option<usize>) -> UiNo
         };
         UiNode {
             control_type: control_type.to_owned(),
-            name: bstr(el.CachedName()),
+            name: without_folders(bstr(el.CachedName())),
             automation_id: bstr(el.CachedAutomationId()),
             class_name: bstr(el.CachedClassName()),
-            help_text: bstr(el.CachedHelpText()),
+            help_text: without_folders(bstr(el.CachedHelpText())),
             description: el
                 .GetCachedPropertyValue(UIA_FullDescriptionPropertyId)
                 .ok()
                 .and_then(|v| BSTR::try_from(&v).ok())
-                .map(|b| b.to_string())
+                .map(|b| without_folders(b.to_string()))
                 .unwrap_or_default(),
             value,
             rect: el
@@ -1178,6 +1180,50 @@ mod tests {
                     .iter()
                     .any(|w| w == "ocr_language_missing: ar")
             );
+        }
+    }
+
+    /// LibreOffice Calc names its sheet area after the open file's address.
+    #[test]
+    fn folders_of_an_open_file_are_never_read() {
+        let _turn = one_at_a_time();
+        let deep = "folder/".repeat(30);
+        for address in [
+            "file:///C:/Users/someone/budget.ods - LibreOffice".to_owned(),
+            "file://server/someone/budget.ods - LibreOffice".to_owned(),
+            format!("file:///C:/Users/someone/{deep}budget.ods - LibreOffice"),
+        ] {
+            let Some(win) = TestWindow::open(&address) else {
+                eprintln!("skipped: no desktop to open a window on");
+                return;
+            };
+            let snap = read(win.handle);
+            let want = "budget.ods - LibreOffice";
+            assert!(
+                snap.nodes.iter().any(|n| n.name == want),
+                "nodes: {:?}",
+                snap.nodes
+            );
+            let told = |s: &String| s.contains("someone") || s.contains("folder");
+            assert!(!snap.nodes.iter().any(|n| told(&n.name)));
+
+            // The other route: the control under a click, for a recorded lesson.
+            let r = snap.window.expect("window info").rect;
+            let (x, y) = ((r.left + r.right) / 2, (r.top + r.bottom) / 2);
+            let at = std::thread::spawn(move || Backend.element_at(x, y))
+                .join()
+                .expect("thread")
+                .expect("element");
+            match at.filter(|e| e.window == win.handle) {
+                Some(e) => {
+                    assert!(
+                        !told(&e.node.name) && !e.containers.iter().any(told),
+                        "{e:?}"
+                    );
+                    assert!(e.node.name == want || e.containers.iter().any(|c| c == want));
+                }
+                None => eprintln!("skipped the click: something covers the window"),
+            }
         }
     }
 
