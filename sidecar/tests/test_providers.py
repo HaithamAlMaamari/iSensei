@@ -76,6 +76,7 @@ def test_gemini_checker(brain: Brain, server: FakeServer) -> None:
 
 def test_gemini_thinks_less_only_when_the_request_says_so(brain: Brain, server: FakeServer) -> None:
     def thinking(**change: Any) -> Any:
+        server.seen.clear()
         server.serve(GEMINI, "gemini_generate.json")
         asyncio.run(brain.ask("checker", replace(question(), **change)))
         body = server.body(GEMINI)
