@@ -1,0 +1,24 @@
+# chrome / wiki_signup, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "chrome"
+state = "wiki_signup"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "chrome.wiki_signup.en.001"
+q = "Where do I type my password the second time?"
+targets = ["signup_confirm"]
+kind = "direct"
+
+[[items]]
+id = "chrome.wiki_signup.en.002"
+q = "I filled in everything, what do I press to finish?"
+targets = ["signup_submit"]
+kind = "task"
+
+[[items]]
+id = "chrome.wiki_signup.en.003"
+q = "Where do I enter my phone number?"
+none = true
+kind = "none"

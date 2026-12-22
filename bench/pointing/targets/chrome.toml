@@ -1,0 +1,190 @@
+# Controls on public web pages in Chrome, by type and name in each page language.
+# Never coordinates. Names come from the captured screens.
+app = "chrome"
+name = "Websites in Chrome"
+
+[targets]
+
+[targets.wiki_languages]
+where = "Wikipedia, beside the title"
+types = ["Button"]
+en = ["65 languages"]
+ar = ["65 لغة"]
+
+[targets.wiki_history]
+where = "Wikipedia, tabs above the article"
+types = ["Hyperlink"]
+en = ["View history"]
+ar = ["تاريخ"]
+
+[targets.wiki_wide]
+where = "Wikipedia, Appearance panel"
+types = ["RadioButton"]
+en = ["Wide"]
+ar = ["عريض"]
+
+[targets.wiki_dark]
+where = "Wikipedia, Appearance panel"
+types = ["RadioButton"]
+en = ["Dark"]
+ar = ["داكن"]
+
+[targets.wiki_log_in]
+where = "Wikipedia, top links"
+types = ["Hyperlink"]
+en = ["Log in"]
+ar = ["دخول"]
+
+[targets.signup_confirm]
+where = "Wikipedia, create account form"
+types = ["Edit"]
+en = ["Confirm password"]
+ar = ["أكد كلمة السر"]
+
+[targets.signup_submit]
+where = "Wikipedia, create account form"
+types = ["Button"]
+en = ["Create your account"]
+ar = ["افتح الحساب"]
+
+[targets.gh_code_button]
+where = "GitHub repository page, above the file list"
+types = ["Button"]
+en = ["Code"]
+note = "The Code tab is a link with the same name; it only shows this page"
+
+[targets.gh_issues]
+where = "GitHub repository page, tabs"
+types = ["Hyperlink", "ListItem"]
+en = ["Issues"]
+
+[targets.gh_star]
+where = "GitHub repository page, top right"
+types = ["Hyperlink"]
+en = ["Star (3)"]
+
+[targets.gh_fork]
+where = "GitHub repository page, top right"
+types = ["Hyperlink", "ListItem"]
+en = ["Fork (0)", "You must be signed in to fork a repository"]
+
+[targets.mdn_theme]
+where = "MDN page, bar under the menu"
+types = ["Button"]
+en = ["Switch color theme"]
+
+[targets.mdn_log_in]
+where = "MDN page, top right"
+types = ["Hyperlink"]
+en = ["Log in"]
+note = "Icon only"
+
+[targets.osm_directions]
+where = "OpenStreetMap, beside the search box"
+types = ["Hyperlink"]
+en = ["Find directions between two points"]
+ar = ["البحث عن الاتجاهات بين نقطتين"]
+note = "Icon only"
+
+[targets.osm_layers]
+where = "OpenStreetMap, map buttons"
+types = ["Hyperlink"]
+en = ["Layers"]
+ar = ["الطَبقات"]
+note = "Icon only"
+
+[targets.osm_zoom_out]
+where = "OpenStreetMap, map buttons"
+types = ["Hyperlink"]
+en = ["Zoom Out"]
+ar = ["بَعِّدْ"]
+note = "Icon only"
+
+[targets.osm_locate]
+where = "OpenStreetMap, map buttons"
+types = ["Button"]
+en = ["Show My Location"]
+ar = ["أظهر موقعي"]
+note = "Icon only"
+
+[targets.osm_share]
+where = "OpenStreetMap, map buttons"
+types = ["Hyperlink"]
+en = ["Share"]
+ar = ["شارك"]
+note = "Icon only"
+
+[targets.osm_language]
+where = "OpenStreetMap, top bar"
+types = ["Button"]
+en = ["\uf658"]
+ar = ["\uf658"]
+note = "Icon only; its name is the icon font's own character"
+
+[targets.osm_welcome_close]
+where = "OpenStreetMap, welcome box"
+types = ["Button"]
+en = ["Close"]
+ar = ["أغلق"]
+section_en = ["Zoom In"]
+note = "In English the tab and the window are named Close too; this one is listed between Zoom In and Zoom Out"
+
+[targets.shop_cart]
+where = "Sample shop, top bar"
+types = ["Button"]
+en = ["Shopping cart"]
+ar = ["سلة التسوق"]
+note = "Icon only"
+
+[targets.shop_sort]
+where = "Sample shop, above the products"
+types = ["Button"]
+en = ["Sort by"]
+ar = ["ترتيب حسب"]
+
+[targets.shop_low_high]
+where = "Sample shop, Sort by list"
+types = ["ListItem"]
+en = ["Price: low to high"]
+ar = ["السعر: من الأقل إلى الأعلى"]
+
+[targets.shop_high_low]
+where = "Sample shop, Sort by list"
+types = ["ListItem"]
+en = ["Price: high to low"]
+ar = ["السعر: من الأعلى إلى الأقل"]
+
+[targets.shop_add_gloves]
+where = "Sample shop, Garden gloves"
+types = ["Button"]
+en = ["Add to cart"]
+ar = ["أضف إلى السلة"]
+in_en = ["Garden gloves"]
+in_ar = ["قفازات للحديقة"]
+
+[targets.shop_fav_pot]
+where = "Sample shop, Clay pot"
+types = ["Button"]
+en = ["Add to favourites"]
+ar = ["أضف إلى المفضلة"]
+in_en = ["Clay pot"]
+in_ar = ["أصيص فخار"]
+note = "Icon only"
+
+[targets.cookies_accept]
+where = "Sample shop, cookie pop-up"
+types = ["Button"]
+en = ["Accept all"]
+ar = ["قبول الكل"]
+
+[targets.cookies_reject]
+where = "Sample shop, cookie pop-up"
+types = ["Button"]
+en = ["Reject optional"]
+ar = ["رفض الاختيارية"]
+
+[targets.cookies_settings]
+where = "Sample shop, cookie pop-up"
+types = ["Button"]
+en = ["Cookie settings"]
+ar = ["إعدادات ملفات الارتباط"]

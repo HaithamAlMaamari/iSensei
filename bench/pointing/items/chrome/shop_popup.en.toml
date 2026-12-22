@@ -1,0 +1,19 @@
+# chrome / shop_popup, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+# A product behind the cookie pop-up can't be pressed until the pop-up is answered.
+app = "chrome"
+state = "shop_popup"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "chrome.shop_popup.en.001"
+q = "How do I add the watering can to my cart?"
+targets = ["cookies_accept", "cookies_reject"]
+kind = "first_step"
+
+[[items]]
+id = "chrome.shop_popup.en.002"
+q = "I only want the cookies the site really needs"
+targets = ["cookies_reject"]
+kind = "task"

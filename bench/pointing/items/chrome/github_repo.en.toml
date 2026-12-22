@@ -1,0 +1,24 @@
+# chrome / github_repo, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "chrome"
+state = "github_repo"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "chrome.github_repo.en.001"
+q = "How do I download all the code as a ZIP file?"
+targets = ["gh_code_button"]
+kind = "first_step"
+
+[[items]]
+id = "chrome.github_repo.en.002"
+q = "I found a bug, where do I report it?"
+targets = ["gh_issues"]
+kind = "first_step"
+
+[[items]]
+id = "chrome.github_repo.en.003"
+q = "How do I give this project a star?"
+targets = ["gh_star"]
+kind = "task"

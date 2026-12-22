@@ -1,0 +1,18 @@
+# chrome / mdn_page, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "chrome"
+state = "mdn_page"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "chrome.mdn_page.en.001"
+q = "Can I switch this site to light mode?"
+targets = ["mdn_theme"]
+kind = "first_step"
+
+[[items]]
+id = "chrome.mdn_page.en.002"
+q = "Where do I log in to this site?"
+targets = ["mdn_log_in"]
+kind = "direct"

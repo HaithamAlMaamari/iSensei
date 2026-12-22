@@ -1,0 +1,25 @@
+# chrome / shop_popup, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+# A product behind the cookie pop-up can't be pressed until the pop-up is answered.
+app = "chrome"
+state = "shop_popup"
+lang = "ar"
+ui = ["ar", "en"]
+
+[[items]]
+id = "chrome.shop_popup.ar.001"
+q = "أريد إضافة قفازات الحديقة إلى السلة"
+targets = ["cookies_accept", "cookies_reject"]
+kind = "first_step"
+
+[[items]]
+id = "chrome.shop_popup.ar.002"
+q = "موافق على كل ملفات الارتباط، وين أضغط؟"
+targets = ["cookies_accept"]
+kind = "direct"
+
+[[items]]
+id = "chrome.shop_popup.ar.003"
+q = "كيف أختار بنفسي ملفات الارتباط التي أسمح بها؟"
+targets = ["cookies_settings"]
+kind = "first_step"

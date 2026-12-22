@@ -1,0 +1,3021 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "chrome.exe",
+  "title": "‫أنشئ حسابًا - ويكيبيديا - Google Chrome‬",
+  "class_name": "Chrome_WidgetWin_1",
+  "owner_title": "",
+  "rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  1920,
+  1032
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 45 mirrored 0"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 12,
+  "accessibility": 420,
+  "ocr": 596,
+  "candidates": 0,
+  "total": 1137
+ },
+ "counts": {
+  "accessibility_nodes": 149,
+  "ocr_lines": 35,
+  "candidates": 72,
+  "from_accessibility": 72,
+  "from_ocr": 0,
+  "masked": 2
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "علامة تبويب البحث",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1886,
+    "top": 6,
+    "right": 1914,
+    "bottom": 34
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "TabItem",
+   "name": "أنشئ حسابًا - ويكيبيديا",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "view_20",
+   "rect": {
+    "left": 1636,
+    "top": 0,
+    "right": 1892,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إغلاق",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1650,
+    "top": 7,
+    "right": 1676,
+    "bottom": 33
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "علامة تبويب جديدة",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1614,
+    "top": 0,
+    "right": 1642,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "تصغير",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "view_1",
+   "rect": {
+    "left": 91,
+    "top": 0,
+    "right": 137,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "استعادة",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "view_3",
+   "rect": {
+    "left": 45,
+    "top": 0,
+    "right": 91,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إغلاق",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "X",
+   "automation_id": "view_4",
+   "rect": {
+    "left": 0,
+    "top": 0,
+    "right": 45,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "رجوع",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "ي",
+   "automation_id": "view_1001",
+   "rect": {
+    "left": 1880,
+    "top": 46,
+    "right": 1920,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إلى الأمام",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "view_1002",
+   "rect": {
+    "left": 1844,
+    "top": 46,
+    "right": 1878,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إعادة التحميل",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "view_1003",
+   "rect": {
+    "left": 1808,
+    "top": 46,
+    "right": 1842,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "عرض معلومات الموقع",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "view_1011",
+   "rect": {
+    "left": 1770,
+    "top": 51,
+    "right": 1794,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "شريط العناوين والبحث",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "ث auth.wikimedia.org/arwiki/wftndex.php?title=wL„O_clÄj!:uob&useformat=desktop&usesul3=1",
+   "value": "auth.wikimedia.org/arwiki/w/index.php?title=خاص:إنشاء_حساب&…",
+   "automation_id": "view_1012",
+   "rect": {
+    "left": 129,
+    "top": 51,
+    "right": 1762,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "وضع إشارة مرجعية لعلامة التبويب هذه",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 97,
+    "top": 51,
+    "right": 121,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "أنت",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "view_1018",
+   "rect": {
+    "left": 42,
+    "top": 46,
+    "right": 76,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Chrome",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "view_1007",
+   "rect": {
+    "left": 0,
+    "top": 46,
+    "right": 40,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "القائمة الرئيسة",
+   "nearby_text": [
+    "الموقع"
+   ],
+   "containers": [
+    "الموقع",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "vector-main-menu-dropdown-checkbox",
+   "rect": {
+    "left": 1680,
+    "top": 112,
+    "right": 1712,
+    "bottom": 144
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "ويكيبيديا",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "الموسوعة الحرة",
+   "rect": {
+    "left": 1494,
+    "top": 95,
+    "right": 1666,
+    "bottom": 161
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "تبرع",
+   "containers": [
+    "أدوات شخصية",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "يبرع",
+   "rect": {
+    "left": 329,
+    "top": 120,
+    "right": 360,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "إنشاء حساب",
+   "containers": [
+    "أدوات شخصية",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "الشاء حسرا",
+   "rect": {
+    "left": 259,
+    "top": 120,
+    "right": 322,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "دخول",
+   "containers": [
+    "أدوات شخصية",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 218,
+    "top": 120,
+    "right": 252,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "347 لغة",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "347 A* لعة .",
+   "automation_id": "p-lang-btn-checkbox",
+   "rect": {
+    "left": 610,
+    "top": 172,
+    "right": 720,
+    "bottom": 205
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "أدوات",
+   "nearby_text": [
+    "أدوات الصفحة"
+   ],
+   "containers": [
+    "أدوات الصفحة",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "vector-page-tools-dropdown-checkbox",
+   "rect": {
+    "left": 614,
+    "top": 208,
+    "right": 646,
+    "bottom": 241
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إخفاء المظهر",
+   "containers": [
+    "المظهر",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 503,
+    "top": 215,
+    "right": 539,
+    "bottom": 238
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Nederlands",
+   "containers": [
+    "أنشئ حسابًا",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1490,
+    "top": 267,
+    "right": 1549,
+    "bottom": 280
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "italiano",
+   "containers": [
+    "أنشئ حسابًا",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1446,
+    "top": 267,
+    "right": 1482,
+    "bottom": 280
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "español",
+   "containers": [
+    "أنشئ حسابًا",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1397,
+    "top": 267,
+    "right": 1438,
+    "bottom": 280
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "français",
+   "containers": [
+    "أنشئ حسابًا",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1349,
+    "top": 267,
+    "right": 1389,
+    "bottom": 280
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Esperanto",
+   "containers": [
+    "أنشئ حسابًا",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1289,
+    "top": 267,
+    "right": 1341,
+    "bottom": 280
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "English",
+   "containers": [
+    "أنشئ حسابًا",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1243,
+    "top": 267,
+    "right": 1281,
+    "bottom": 280
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Deutsch",
+   "containers": [
+    "أنشئ حسابًا",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1193,
+    "top": 267,
+    "right": 1235,
+    "bottom": 280
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 31,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "صغير",
+   "containers": [
+    "المظهر",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-vector-feature-custom-font-size-value-0",
+   "rect": {
+    "left": 562,
+    "top": 293,
+    "right": 582,
+    "bottom": 314
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 32,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "سياسة اسم المستخدم",
+   "containers": [
+    "أنشئ حسابًا",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "mw-username-help",
+   "rect": {
+    "left": 1412,
+    "top": 321,
+    "right": 1437,
+    "bottom": 346
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 33,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "قياسي",
+   "containers": [
+    "المظهر",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-vector-feature-custom-font-size-value-1",
+   "rect": {
+    "left": 562,
+    "top": 321,
+    "right": 582,
+    "bottom": 342
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 34,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "صغيرقياسيكبيرتستخدم هذه الصفحة دائمًا حجم خط صغير.",
+   "nearby_text": [
+    "صغير",
+    "قياسي",
+    "كبير",
+    "تستخدم هذه الصفحة دائمًا حجم خط صغير."
+   ],
+   "containers": [
+    "المظهر",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "صعير | ستخدم هذه الصفحة دالقا ححم خط صغير.",
+   "rect": {
+    "left": 366,
+    "top": 286,
+    "right": 582,
+    "bottom": 400
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 35,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "اسم المستخدم",
+   "containers": [
+    "أنشئ حسابًا",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "wpName2",
+   "rect": {
+    "left": 1122,
+    "top": 349,
+    "right": 1570,
+    "bottom": 382
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 36,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "كبير",
+   "containers": [
+    "المظهر",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-vector-feature-custom-font-size-value-2",
+   "rect": {
+    "left": 562,
+    "top": 349,
+    "right": 582,
+    "bottom": 370
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 37,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "كلمة السر",
+   "containers": [
+    "أنشئ حسابًا",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "wpPassword2",
+   "rect": {
+    "left": 1122,
+    "top": 423,
+    "right": 1570,
+    "bottom": 456
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": true,
+   "script": "ar"
+  },
+  {
+   "id": 38,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "قياسي",
+   "containers": [
+    "المظهر",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-vector-feature-limited-width-value-1",
+   "rect": {
+    "left": 562,
+    "top": 455,
+    "right": 582,
+    "bottom": 476
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 39,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "قياسيعريض",
+   "nearby_text": [
+    "قياسي",
+    "عريض"
+   ],
+   "containers": [
+    "المظهر",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "ين | O ربص",
+   "rect": {
+    "left": 366,
+    "top": 448,
+    "right": 582,
+    "bottom": 511
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 40,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "عريض",
+   "containers": [
+    "المظهر",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-vector-feature-limited-width-value-0",
+   "rect": {
+    "left": 562,
+    "top": 483,
+    "right": 582,
+    "bottom": 504
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 41,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "أكد كلمة السر",
+   "containers": [
+    "أنشئ حسابًا",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "wpRetype",
+   "rect": {
+    "left": 1122,
+    "top": 497,
+    "right": 1570,
+    "bottom": 530
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": true,
+   "script": "ar"
+  },
+  {
+   "id": 42,
+   "source": "uia",
+   "control_type": "Document",
+   "name": "أنشئ حسابًا - ويكيبيديا",
+   "nearby_text": [
+    "أدوات شخصية",
+    "المظهر",
+    "أنشئ حسابًا",
+    "النص",
+    "العرض",
+    "اللون",
+    "(تجريبية)",
+    "اللغة:",
+    "|",
+    "اسم المستخدم",
+    "تجنب استخدام اسمك الحقيقي.",
+    "كلمة السر",
+    "أكد كلمة السر",
+    "عنوان البريد الإلكتروني",
+    "(اختياري)",
+    "هذا الموقع محمي بواسطة hCaptcha وينطبق عليه",
+    "و"
+   ],
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "أنشى حسابا | المطمر | Deutsch I English I Esperanto I franpis I espaöol I italiano I Nederlands | اسم المستخدم | تجنب استخدام اسمك الحقيقي. | كلمة السر | العر……",
+   "automation_id": "RootWebArea",
+   "rect": {
+    "left": 0,
+    "top": 87,
+    "right": 1920,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 43,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "تلقائي",
+   "containers": [
+    "المظهر",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-skin-theme-value-os",
+   "rect": {
+    "left": 562,
+    "top": 558,
+    "right": 582,
+    "bottom": 579
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 44,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "عنوان البريد الإلكتروني (اختياري)",
+   "containers": [
+    "أنشئ حسابًا",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "ادخل غوان بريتك الإلككروني",
+   "automation_id": "wpEmail",
+   "rect": {
+    "left": 1122,
+    "top": 571,
+    "right": 1570,
+    "bottom": 604
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 45,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "تلقائيفاتحداكن",
+   "nearby_text": [
+    "تلقائي",
+    "فاتح",
+    "داكن"
+   ],
+   "containers": [
+    "المظهر",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "في",
+   "rect": {
+    "left": 366,
+    "top": 551,
+    "right": 582,
+    "bottom": 642
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 46,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "فاتح",
+   "containers": [
+    "المظهر",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-skin-theme-value-day",
+   "rect": {
+    "left": 562,
+    "top": 586,
+    "right": 582,
+    "bottom": 607
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 47,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "افتح الحساب",
+   "containers": [
+    "أنشئ حسابًا",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "wpCreateaccount",
+   "rect": {
+    "left": 1122,
+    "top": 619,
+    "right": 1570,
+    "bottom": 652
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 48,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "داكن",
+   "containers": [
+    "المظهر",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-skin-theme-value-night",
+   "rect": {
+    "left": 562,
+    "top": 614,
+    "right": 582,
+    "bottom": 635
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 49,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "سياسة الخصوصية",
+   "containers": [
+    "أنشئ حسابًا",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1247,
+    "top": 670,
+    "right": 1331,
+    "bottom": 687
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 50,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "شروط الخدمة",
+   "containers": [
+    "أنشئ حسابًا",
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1176,
+    "top": 670,
+    "right": 1238,
+    "bottom": 687
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 51,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "سياسة الخصوصية",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "footer-places-privacy",
+   "rect": {
+    "left": 1635,
+    "top": 798,
+    "right": 1706,
+    "bottom": 835
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 52,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "سياسة الخصوصية",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1635,
+    "top": 809,
+    "right": 1706,
+    "bottom": 824
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 53,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "حول ويكيبيديا",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "footer-places-about",
+   "rect": {
+    "left": 1571,
+    "top": 798,
+    "right": 1624,
+    "bottom": 835
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 54,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "حول ويكيبيديا",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1571,
+    "top": 809,
+    "right": 1624,
+    "bottom": 824
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 55,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "إخلاء مسؤولية",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "footer-places-disclaimers",
+   "rect": {
+    "left": 1503,
+    "top": 798,
+    "right": 1560,
+    "bottom": 835
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 56,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "إخلاء مسؤولية",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1503,
+    "top": 809,
+    "right": 1560,
+    "bottom": 824
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 57,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "جهات الاتصال المخصصة للأغراض القانونية وللسلامة",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "footer-places-legal-safety-contacts",
+   "rect": {
+    "left": 1280,
+    "top": 798,
+    "right": 1492,
+    "bottom": 835
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 58,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "جهات الاتصال المخصصة للأغراض القانونية وللسلامة",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1280,
+    "top": 809,
+    "right": 1492,
+    "bottom": 824
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 59,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "القواعد السلوكية",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "footer-places-wm-codeofconduct",
+   "rect": {
+    "left": 1208,
+    "top": 798,
+    "right": 1269,
+    "bottom": 835
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 60,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "القواعد السلوكية",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1208,
+    "top": 809,
+    "right": 1269,
+    "bottom": 824
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 61,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "المطورون",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "footer-places-developers",
+   "rect": {
+    "left": 1156,
+    "top": 798,
+    "right": 1197,
+    "bottom": 835
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 62,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "المطورون",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1156,
+    "top": 809,
+    "right": 1197,
+    "bottom": 824
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 63,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "إحصائيات",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "footer-places-statslink",
+   "rect": {
+    "left": 1105,
+    "top": 798,
+    "right": 1145,
+    "bottom": 835
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 64,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "إحصائيات",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1105,
+    "top": 809,
+    "right": 1145,
+    "bottom": 824
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 65,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "بيان تعريف الارتباطات",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "footer-places-cookiestatement",
+   "rect": {
+    "left": 1004,
+    "top": 798,
+    "right": 1094,
+    "bottom": 835
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 66,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "بيان تعريف الارتباطات",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1004,
+    "top": 809,
+    "right": 1094,
+    "bottom": 824
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 67,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "نسخة للأجهزة المحمولة",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "footer-places-mobileview",
+   "rect": {
+    "left": 902,
+    "top": 798,
+    "right": 993,
+    "bottom": 835
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 68,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "نسخة للأجهزة المحمولة",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 902,
+    "top": 809,
+    "right": 993,
+    "bottom": 824
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 69,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Wikimedia Foundation",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "footer-copyrightico",
+   "rect": {
+    "left": 326,
+    "top": 798,
+    "right": 428,
+    "bottom": 855
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 70,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Wikimedia Foundation",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "'P A.\"eC.t",
+   "rect": {
+    "left": 326,
+    "top": 804,
+    "right": 428,
+    "bottom": 849
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 71,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Powered by MediaWiki",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "footer-poweredbyico",
+   "rect": {
+    "left": 214,
+    "top": 798,
+    "right": 320,
+    "bottom": 855
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 72,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Powered by MediaWiki",
+   "containers": [
+    "أنشئ حسابًا - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 214,
+    "top": 804,
+    "right": 320,
+    "bottom": 849
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "أنشئ حساا - ويكيبيديا",
+   "rect": {
+    "left": 1741,
+    "top": 12,
+    "right": 1848,
+    "bottom": 29
+   },
+   "words": [
+    {
+     "text": "أنشئ",
+     "rect": {
+      "left": 1824,
+      "top": 12,
+      "right": 1848,
+      "bottom": 27
+     }
+    },
+    {
+     "text": "حساا",
+     "rect": {
+      "left": 1795,
+      "top": 16,
+      "right": 1821,
+      "bottom": 27
+     }
+    },
+    {
+     "text": "-",
+     "rect": {
+      "left": 1785,
+      "top": 21,
+      "right": 1789,
+      "bottom": 22
+     }
+    },
+    {
+     "text": "ويكيبيديا",
+     "rect": {
+      "left": 1741,
+      "top": 16,
+      "right": 1782,
+      "bottom": 29
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "X",
+   "rect": {
+    "left": 17,
+    "top": 15,
+    "right": 28,
+    "bottom": 26
+   },
+   "words": [
+    {
+     "text": "X",
+     "rect": {
+      "left": 17,
+      "top": 15,
+      "right": 28,
+      "bottom": 26
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "ي",
+   "rect": {
+    "left": 1860,
+    "top": 54,
+    "right": 1906,
+    "bottom": 70
+   },
+   "words": [
+    {
+     "text": "ي",
+     "rect": {
+      "left": 1860,
+      "top": 54,
+      "right": 1906,
+      "bottom": 70
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "ث auth.wikimedia.org/arwiki/wftndex.php?title=wL„O_clÄj!:uob&useformat=desktop&usesul3=1",
+   "rect": {
+    "left": 1169,
+    "top": 57,
+    "right": 1789,
+    "bottom": 73
+   },
+   "words": [
+    {
+     "text": "ث",
+     "rect": {
+      "left": 1775,
+      "top": 57,
+      "right": 1789,
+      "bottom": 69
+     }
+    },
+    {
+     "text": "auth.wikimedia.org/arwiki/wftndex.php?title=wL„O_clÄj!:uob&useformat=desktop&usesul3=1",
+     "rect": {
+      "left": 1169,
+      "top": 58,
+      "right": 1759,
+      "bottom": 73
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "ويكبيديا",
+   "rect": {
+    "left": 1494,
+    "top": 95,
+    "right": 1607,
+    "bottom": 134
+   },
+   "words": [
+    {
+     "text": "ويكبيديا",
+     "rect": {
+      "left": 1494,
+      "top": 95,
+      "right": 1607,
+      "bottom": 134
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "دخول",
+   "rect": {
+    "left": 222,
+    "top": 122,
+    "right": 248,
+    "bottom": 135
+   },
+   "words": [
+    {
+     "text": "دخول",
+     "rect": {
+      "left": 222,
+      "top": 122,
+      "right": 248,
+      "bottom": 135
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الشاء حسرا",
+   "rect": {
+    "left": 264,
+    "top": 123,
+    "right": 318,
+    "bottom": 132
+   },
+   "words": [
+    {
+     "text": "الشاء",
+     "rect": {
+      "left": 296,
+      "top": 123,
+      "right": 318,
+      "bottom": 132
+     }
+    },
+    {
+     "text": "حسرا",
+     "rect": {
+      "left": 264,
+      "top": 123,
+      "right": 292,
+      "bottom": 132
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "يبرع",
+   "rect": {
+    "left": 334,
+    "top": 125,
+    "right": 356,
+    "bottom": 136
+   },
+   "words": [
+    {
+     "text": "يبرع",
+     "rect": {
+      "left": 334,
+      "top": 125,
+      "right": 356,
+      "bottom": 136
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الموسوعة الحرة",
+   "rect": {
+    "left": 1499,
+    "top": 139,
+    "right": 1603,
+    "bottom": 161
+   },
+   "words": [
+    {
+     "text": "الموسوعة",
+     "rect": {
+      "left": 1544,
+      "top": 140,
+      "right": 1603,
+      "bottom": 161
+     }
+    },
+    {
+     "text": "الحرة",
+     "rect": {
+      "left": 1499,
+      "top": 139,
+      "right": 1540,
+      "bottom": 160
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "أنشى حسابا",
+   "rect": {
+    "left": 1467,
+    "top": 173,
+    "right": 1570,
+    "bottom": 202
+   },
+   "words": [
+    {
+     "text": "أنشى",
+     "rect": {
+      "left": 1525,
+      "top": 173,
+      "right": 1570,
+      "bottom": 202
+     }
+    },
+    {
+     "text": "حسابا",
+     "rect": {
+      "left": 1467,
+      "top": 177,
+      "right": 1519,
+      "bottom": 200
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "347 A* لعة .",
+   "rect": {
+    "left": 624,
+    "top": 180,
+    "right": 707,
+    "bottom": 199
+   },
+   "words": [
+    {
+     "text": "347",
+     "rect": {
+      "left": 659,
+      "top": 184,
+      "right": 681,
+      "bottom": 195
+     }
+    },
+    {
+     "text": "A*",
+     "rect": {
+      "left": 687,
+      "top": 180,
+      "right": 707,
+      "bottom": 199
+     }
+    },
+    {
+     "text": "لعة",
+     "rect": {
+      "left": 641,
+      "top": 182,
+      "right": 655,
+      "bottom": 195
+     }
+    },
+    {
+     "text": ".",
+     "rect": {
+      "left": 624,
+      "top": 187,
+      "right": 632,
+      "bottom": 192
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "المطمر",
+   "rect": {
+    "left": 550,
+    "top": 221,
+    "right": 582,
+    "bottom": 234
+   },
+   "words": [
+    {
+     "text": "المطمر",
+     "rect": {
+      "left": 550,
+      "top": 221,
+      "right": 582,
+      "bottom": 234
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Deutsch I English I Esperanto I franpis I espaöol I italiano I Nederlands",
+   "rect": {
+    "left": 1194,
+    "top": 269,
+    "right": 1548,
+    "bottom": 281
+   },
+   "words": [
+    {
+     "text": "Deutsch",
+     "rect": {
+      "left": 1194,
+      "top": 270,
+      "right": 1234,
+      "bottom": 279
+     }
+    },
+    {
+     "text": "I",
+     "rect": {
+      "left": 1238,
+      "top": 270,
+      "right": 1240,
+      "bottom": 280
+     }
+    },
+    {
+     "text": "English",
+     "rect": {
+      "left": 1244,
+      "top": 270,
+      "right": 1280,
+      "bottom": 280
+     }
+    },
+    {
+     "text": "I",
+     "rect": {
+      "left": 1284,
+      "top": 270,
+      "right": 1286,
+      "bottom": 280
+     }
+    },
+    {
+     "text": "Esperanto",
+     "rect": {
+      "left": 1290,
+      "top": 270,
+      "right": 1341,
+      "bottom": 280
+     }
+    },
+    {
+     "text": "I",
+     "rect": {
+      "left": 1344,
+      "top": 270,
+      "right": 1346,
+      "bottom": 280
+     }
+    },
+    {
+     "text": "franpis",
+     "rect": {
+      "left": 1350,
+      "top": 270,
+      "right": 1389,
+      "bottom": 281
+     }
+    },
+    {
+     "text": "I",
+     "rect": {
+      "left": 1393,
+      "top": 270,
+      "right": 1395,
+      "bottom": 280
+     }
+    },
+    {
+     "text": "espaöol",
+     "rect": {
+      "left": 1398,
+      "top": 269,
+      "right": 1437,
+      "bottom": 280
+     }
+    },
+    {
+     "text": "I",
+     "rect": {
+      "left": 1441,
+      "top": 270,
+      "right": 1443,
+      "bottom": 280
+     }
+    },
+    {
+     "text": "italiano",
+     "rect": {
+      "left": 1447,
+      "top": 270,
+      "right": 1482,
+      "bottom": 278
+     }
+    },
+    {
+     "text": "I",
+     "rect": {
+      "left": 1486,
+      "top": 270,
+      "right": 1488,
+      "bottom": 280
+     }
+    },
+    {
+     "text": "Nederlands",
+     "rect": {
+      "left": 1492,
+      "top": 270,
+      "right": 1548,
+      "bottom": 279
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "صعير",
+   "rect": {
+    "left": 531,
+    "top": 301,
+    "right": 582,
+    "bottom": 312
+   },
+   "words": [
+    {
+     "text": "صعير",
+     "rect": {
+      "left": 531,
+      "top": 301,
+      "right": 582,
+      "bottom": 312
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "اسم المستخدم",
+   "rect": {
+    "left": 1508,
+    "top": 304,
+    "right": 1570,
+    "bottom": 318
+   },
+   "words": [
+    {
+     "text": "اسم",
+     "rect": {
+      "left": 1554,
+      "top": 305,
+      "right": 1570,
+      "bottom": 318
+     }
+    },
+    {
+     "text": "المستخدم",
+     "rect": {
+      "left": 1508,
+      "top": 304,
+      "right": 1550,
+      "bottom": 318
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "تجنب استخدام اسمك الحقيقي.",
+   "rect": {
+    "left": 1441,
+    "top": 327,
+    "right": 1571,
+    "bottom": 342
+   },
+   "words": [
+    {
+     "text": "تجنب",
+     "rect": {
+      "left": 1546,
+      "top": 330,
+      "right": 1571,
+      "bottom": 339
+     }
+    },
+    {
+     "text": "استخدام",
+     "rect": {
+      "left": 1509,
+      "top": 329,
+      "right": 1542,
+      "bottom": 341
+     }
+    },
+    {
+     "text": "اسمك",
+     "rect": {
+      "left": 1481,
+      "top": 327,
+      "right": 1505,
+      "bottom": 337
+     }
+    },
+    {
+     "text": "الحقيقي.",
+     "rect": {
+      "left": 1441,
+      "top": 327,
+      "right": 1477,
+      "bottom": 342
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "ادخل اسم المستخدم الخاص بك",
+   "rect": {
+    "left": 1426,
+    "top": 358,
+    "right": 1561,
+    "bottom": 373
+   },
+   "words": [
+    {
+     "text": "ادخل",
+     "rect": {
+      "left": 1539,
+      "top": 358,
+      "right": 1561,
+      "bottom": 371
+     }
+    },
+    {
+     "text": "اسم",
+     "rect": {
+      "left": 1520,
+      "top": 361,
+      "right": 1535,
+      "bottom": 373
+     }
+    },
+    {
+     "text": "المستخدم",
+     "rect": {
+      "left": 1477,
+      "top": 359,
+      "right": 1516,
+      "bottom": 373
+     }
+    },
+    {
+     "text": "الخاص",
+     "rect": {
+      "left": 1442,
+      "top": 359,
+      "right": 1474,
+      "bottom": 372
+     }
+    },
+    {
+     "text": "بك",
+     "rect": {
+      "left": 1426,
+      "top": 359,
+      "right": 1438,
+      "bottom": 371
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "ستخدم هذه الصفحة دالقا ححم خط صغير.",
+   "rect": {
+    "left": 393,
+    "top": 386,
+    "right": 583,
+    "bottom": 400
+   },
+   "words": [
+    {
+     "text": "ستخدم",
+     "rect": {
+      "left": 551,
+      "top": 389,
+      "right": 583,
+      "bottom": 400
+     }
+    },
+    {
+     "text": "هذه",
+     "rect": {
+      "left": 532,
+      "top": 387,
+      "right": 547,
+      "bottom": 396
+     }
+    },
+    {
+     "text": "الصفحة",
+     "rect": {
+      "left": 494,
+      "top": 386,
+      "right": 528,
+      "bottom": 396
+     }
+    },
+    {
+     "text": "دالقا",
+     "rect": {
+      "left": 471,
+      "top": 386,
+      "right": 491,
+      "bottom": 396
+     }
+    },
+    {
+     "text": "ححم",
+     "rect": {
+      "left": 447,
+      "top": 391,
+      "right": 468,
+      "bottom": 400
+     }
+    },
+    {
+     "text": "خط",
+     "rect": {
+      "left": 427,
+      "top": 387,
+      "right": 444,
+      "bottom": 396
+     }
+    },
+    {
+     "text": "صغير.",
+     "rect": {
+      "left": 393,
+      "top": 389,
+      "right": 425,
+      "bottom": 400
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "كلمة السر",
+   "rect": {
+    "left": 1525,
+    "top": 401,
+    "right": 1571,
+    "bottom": 415
+   },
+   "words": [
+    {
+     "text": "كلمة",
+     "rect": {
+      "left": 1550,
+      "top": 401,
+      "right": 1571,
+      "bottom": 412
+     }
+    },
+    {
+     "text": "السر",
+     "rect": {
+      "left": 1525,
+      "top": 402,
+      "right": 1546,
+      "bottom": 415
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "العر ض",
+   "rect": {
+    "left": 549,
+    "top": 422,
+    "right": 582,
+    "bottom": 435
+   },
+   "words": [
+    {
+     "text": "العر",
+     "rect": {
+      "left": 566,
+      "top": 422,
+      "right": 582,
+      "bottom": 435
+     }
+    },
+    {
+     "text": "ض",
+     "rect": {
+      "left": 549,
+      "top": 422,
+      "right": 565,
+      "bottom": 435
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "ين",
+   "rect": {
+    "left": 532,
+    "top": 456,
+    "right": 582,
+    "bottom": 474
+   },
+   "words": [
+    {
+     "text": "ين",
+     "rect": {
+      "left": 532,
+      "top": 456,
+      "right": 582,
+      "bottom": 474
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "asi",
+   "rect": {
+    "left": 1558,
+    "top": 474,
+    "right": 1570,
+    "bottom": 486
+   },
+   "words": [
+    {
+     "text": "asi",
+     "rect": {
+      "left": 1558,
+      "top": 474,
+      "right": 1570,
+      "bottom": 486
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "O ربص",
+   "rect": {
+    "left": 525,
+    "top": 484,
+    "right": 583,
+    "bottom": 503
+   },
+   "words": [
+    {
+     "text": "O",
+     "rect": {
+      "left": 564,
+      "top": 484,
+      "right": 583,
+      "bottom": 503
+     }
+    },
+    {
+     "text": "ربص",
+     "rect": {
+      "left": 525,
+      "top": 491,
+      "right": 558,
+      "bottom": 501
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "اللون (تجريبية)",
+   "rect": {
+    "left": 514,
+    "top": 525,
+    "right": 582,
+    "bottom": 539
+   },
+   "words": [
+    {
+     "text": "اللون",
+     "rect": {
+      "left": 560,
+      "top": 525,
+      "right": 582,
+      "bottom": 538
+     }
+    },
+    {
+     "text": "(تجريبية)",
+     "rect": {
+      "left": 514,
+      "top": 526,
+      "right": 557,
+      "bottom": 539
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "خوان اليريد الإلكتروني",
+   "rect": {
+    "left": 1463,
+    "top": 550,
+    "right": 1570,
+    "bottom": 565
+   },
+   "words": [
+    {
+     "text": "خوان",
+     "rect": {
+      "left": 1542,
+      "top": 551,
+      "right": 1570,
+      "bottom": 563
+     }
+    },
+    {
+     "text": "اليريد",
+     "rect": {
+      "left": 1514,
+      "top": 550,
+      "right": 1538,
+      "bottom": 563
+     }
+    },
+    {
+     "text": "الإلكتروني",
+     "rect": {
+      "left": 1463,
+      "top": 551,
+      "right": 1509,
+      "bottom": 565
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "(اختياري)",
+   "rect": {
+    "left": 1414,
+    "top": 551,
+    "right": 1459,
+    "bottom": 565
+   },
+   "words": [
+    {
+     "text": "(اختياري)",
+     "rect": {
+      "left": 1414,
+      "top": 551,
+      "right": 1459,
+      "bottom": 565
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "في",
+   "rect": {
+    "left": 533,
+    "top": 559,
+    "right": 583,
+    "bottom": 578
+   },
+   "words": [
+    {
+     "text": "في",
+     "rect": {
+      "left": 533,
+      "top": 559,
+      "right": 583,
+      "bottom": 578
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "ادخل غوان بريتك الإلككروني",
+   "rect": {
+    "left": 1427,
+    "top": 580,
+    "right": 1561,
+    "bottom": 595
+   },
+   "words": [
+    {
+     "text": "ادخل",
+     "rect": {
+      "left": 1539,
+      "top": 580,
+      "right": 1561,
+      "bottom": 593
+     }
+    },
+    {
+     "text": "غوان",
+     "rect": {
+      "left": 1508,
+      "top": 583,
+      "right": 1534,
+      "bottom": 593
+     }
+    },
+    {
+     "text": "بريتك",
+     "rect": {
+      "left": 1478,
+      "top": 581,
+      "right": 1505,
+      "bottom": 594
+     }
+    },
+    {
+     "text": "الإلككروني",
+     "rect": {
+      "left": 1427,
+      "top": 581,
+      "right": 1473,
+      "bottom": 595
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "اقتح الحساب",
+   "rect": {
+    "left": 1317,
+    "top": 629,
+    "right": 1375,
+    "bottom": 643
+   },
+   "words": [
+    {
+     "text": "اقتح",
+     "rect": {
+      "left": 1356,
+      "top": 629,
+      "right": 1375,
+      "bottom": 643
+     }
+    },
+    {
+     "text": "الحساب",
+     "rect": {
+      "left": 1317,
+      "top": 629,
+      "right": 1353,
+      "bottom": 641
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "هذا المركع محمى بواسطة hCaptcha ونضز ب خث رضففة",
+   "rect": {
+    "left": 1174,
+    "top": 672,
+    "right": 1570,
+    "bottom": 687
+   },
+   "words": [
+    {
+     "text": "هذا",
+     "rect": {
+      "left": 1557,
+      "top": 673,
+      "right": 1570,
+      "bottom": 683
+     }
+    },
+    {
+     "text": "المركع",
+     "rect": {
+      "left": 1525,
+      "top": 672,
+      "right": 1553,
+      "bottom": 687
+     }
+    },
+    {
+     "text": "محمى",
+     "rect": {
+      "left": 1495,
+      "top": 677,
+      "right": 1522,
+      "bottom": 687
+     }
+    },
+    {
+     "text": "بواسطة",
+     "rect": {
+      "left": 1457,
+      "top": 673,
+      "right": 1491,
+      "bottom": 685
+     }
+    },
+    {
+     "text": "hCaptcha",
+     "rect": {
+      "left": 1394,
+      "top": 673,
+      "right": 1453,
+      "bottom": 686
+     }
+    },
+    {
+     "text": "ونضز",
+     "rect": {
+      "left": 1357,
+      "top": 673,
+      "right": 1390,
+      "bottom": 686
+     }
+    },
+    {
+     "text": "ب",
+     "rect": {
+      "left": 1334,
+      "top": 672,
+      "right": 1353,
+      "bottom": 686
+     }
+    },
+    {
+     "text": "خث",
+     "rect": {
+      "left": 1248,
+      "top": 672,
+      "right": 1331,
+      "bottom": 686
+     }
+    },
+    {
+     "text": "رضففة",
+     "rect": {
+      "left": 1174,
+      "top": 672,
+      "right": 1245,
+      "bottom": 686
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "سيئة الخصوصية حول ويكيبيديا إخلاء مؤولية جهك الأصل المخصصة للأعراض القلونية وللنمة القواع اللوكيد المطورون إحصقيك بين تعري الارم طات نفة لتجهز؛ المحمونه",
+   "rect": {
+    "left": 903,
+    "top": 809,
+    "right": 1707,
+    "bottom": 823
+   },
+   "words": [
+    {
+     "text": "سيئة",
+     "rect": {
+      "left": 1682,
+      "top": 810,
+      "right": 1707,
+      "bottom": 822
+     }
+    },
+    {
+     "text": "الخصوصية",
+     "rect": {
+      "left": 1635,
+      "top": 810,
+      "right": 1681,
+      "bottom": 822
+     }
+    },
+    {
+     "text": "حول",
+     "rect": {
+      "left": 1606,
+      "top": 811,
+      "right": 1625,
+      "bottom": 822
+     }
+    },
+    {
+     "text": "ويكيبيديا",
+     "rect": {
+      "left": 1572,
+      "top": 811,
+      "right": 1605,
+      "bottom": 822
+     }
+    },
+    {
+     "text": "إخلاء",
+     "rect": {
+      "left": 1537,
+      "top": 811,
+      "right": 1559,
+      "bottom": 823
+     }
+    },
+    {
+     "text": "مؤولية",
+     "rect": {
+      "left": 1503,
+      "top": 811,
+      "right": 1536,
+      "bottom": 823
+     }
+    },
+    {
+     "text": "جهك",
+     "rect": {
+      "left": 1467,
+      "top": 811,
+      "right": 1492,
+      "bottom": 821
+     }
+    },
+    {
+     "text": "الأصل",
+     "rect": {
+      "left": 1435,
+      "top": 811,
+      "right": 1467,
+      "bottom": 821
+     }
+    },
+    {
+     "text": "المخصصة",
+     "rect": {
+      "left": 1389,
+      "top": 809,
+      "right": 1431,
+      "bottom": 821
+     }
+    },
+    {
+     "text": "للأعراض",
+     "rect": {
+      "left": 1350,
+      "top": 809,
+      "right": 1389,
+      "bottom": 821
+     }
+    },
+    {
+     "text": "القلونية",
+     "rect": {
+      "left": 1316,
+      "top": 810,
+      "right": 1346,
+      "bottom": 822
+     }
+    },
+    {
+     "text": "وللنمة",
+     "rect": {
+      "left": 1281,
+      "top": 810,
+      "right": 1315,
+      "bottom": 822
+     }
+    },
+    {
+     "text": "القواع",
+     "rect": {
+      "left": 1243,
+      "top": 811,
+      "right": 1269,
+      "bottom": 822
+     }
+    },
+    {
+     "text": "اللوكيد",
+     "rect": {
+      "left": 1208,
+      "top": 810,
+      "right": 1239,
+      "bottom": 822
+     }
+    },
+    {
+     "text": "المطورون",
+     "rect": {
+      "left": 1157,
+      "top": 810,
+      "right": 1196,
+      "bottom": 822
+     }
+    },
+    {
+     "text": "إحصقيك",
+     "rect": {
+      "left": 1106,
+      "top": 811,
+      "right": 1145,
+      "bottom": 823
+     }
+    },
+    {
+     "text": "بين",
+     "rect": {
+      "left": 1078,
+      "top": 811,
+      "right": 1095,
+      "bottom": 822
+     }
+    },
+    {
+     "text": "تعري",
+     "rect": {
+      "left": 1050,
+      "top": 811,
+      "right": 1077,
+      "bottom": 822
+     }
+    },
+    {
+     "text": "الارم",
+     "rect": {
+      "left": 1024,
+      "top": 811,
+      "right": 1047,
+      "bottom": 822
+     }
+    },
+    {
+     "text": "طات",
+     "rect": {
+      "left": 1005,
+      "top": 811,
+      "right": 1023,
+      "bottom": 822
+     }
+    },
+    {
+     "text": "نفة",
+     "rect": {
+      "left": 971,
+      "top": 809,
+      "right": 994,
+      "bottom": 821
+     }
+    },
+    {
+     "text": "لتجهز؛",
+     "rect": {
+      "left": 936,
+      "top": 809,
+      "right": 970,
+      "bottom": 821
+     }
+    },
+    {
+     "text": "المحمونه",
+     "rect": {
+      "left": 903,
+      "top": 809,
+      "right": 935,
+      "bottom": 821
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Powered by",
+   "rect": {
+    "left": 256,
+    "top": 816,
+    "right": 310,
+    "bottom": 826
+   },
+   "words": [
+    {
+     "text": "Powered",
+     "rect": {
+      "left": 256,
+      "top": 816,
+      "right": 296,
+      "bottom": 824
+     }
+    },
+    {
+     "text": "by",
+     "rect": {
+      "left": 299,
+      "top": 816,
+      "right": 310,
+      "bottom": 826
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "WIKIMEDIA",
+   "rect": {
+    "left": 362,
+    "top": 822,
+    "right": 419,
+    "bottom": 829
+   },
+   "words": [
+    {
+     "text": "WIKIMEDIA",
+     "rect": {
+      "left": 362,
+      "top": 822,
+      "right": 419,
+      "bottom": 829
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "MediaWiki",
+   "rect": {
+    "left": 256,
+    "top": 827,
+    "right": 311,
+    "bottom": 836
+   },
+   "words": [
+    {
+     "text": "MediaWiki",
+     "rect": {
+      "left": 256,
+      "top": 827,
+      "right": 311,
+      "bottom": 836
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "'P A.\"eC.t",
+   "rect": {
+    "left": 376,
+    "top": 832,
+    "right": 404,
+    "bottom": 839
+   },
+   "words": [
+    {
+     "text": "'P",
+     "rect": {
+      "left": 376,
+      "top": 832,
+      "right": 383,
+      "bottom": 839
+     }
+    },
+    {
+     "text": "A.\"eC.t",
+     "rect": {
+      "left": 383,
+      "top": 832,
+      "right": 404,
+      "bottom": 839
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  }
+ ]
+}

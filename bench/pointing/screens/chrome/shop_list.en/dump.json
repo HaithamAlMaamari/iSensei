@@ -1,0 +1,1270 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "chrome.exe",
+  "title": "Corner Garden Shop - Google Chrome",
+  "class_name": "Chrome_WidgetWin_1",
+  "owner_title": "",
+  "rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  1920,
+  1032
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 15 mirrored 0"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 16,
+  "accessibility": 373,
+  "ocr": 392,
+  "candidates": 0,
+  "total": 816
+ },
+ "counts": {
+  "accessibility_nodes": 66,
+  "ocr_lines": 16,
+  "candidates": 31,
+  "from_accessibility": 31,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Tab search",
+   "containers": [
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "rect": {
+    "left": 6,
+    "top": 6,
+    "right": 34,
+    "bottom": 34
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "TabItem",
+   "name": "Corner Garden Shop",
+   "containers": [
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "automation_id": "view_20",
+   "rect": {
+    "left": 28,
+    "top": 0,
+    "right": 284,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "rect": {
+    "left": 244,
+    "top": 7,
+    "right": 270,
+    "bottom": 33
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "New Tab",
+   "containers": [
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "rect": {
+    "left": 278,
+    "top": 0,
+    "right": 306,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimize",
+   "containers": [
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "automation_id": "view_1",
+   "rect": {
+    "left": 1783,
+    "top": 0,
+    "right": 1828,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Restore",
+   "containers": [
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "automation_id": "view_3",
+   "rect": {
+    "left": 1828,
+    "top": 0,
+    "right": 1874,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "automation_id": "view_4",
+   "rect": {
+    "left": 1874,
+    "top": 0,
+    "right": 1920,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Back",
+   "containers": [
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "automation_id": "view_1001",
+   "rect": {
+    "left": 0,
+    "top": 46,
+    "right": 40,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Forward",
+   "containers": [
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "automation_id": "view_1002",
+   "rect": {
+    "left": 42,
+    "top": 46,
+    "right": 76,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Reload",
+   "containers": [
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "automation_id": "view_1003",
+   "rect": {
+    "left": 78,
+    "top": 46,
+    "right": 112,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "File",
+   "containers": [
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "automation_id": "view_1011",
+   "rect": {
+    "left": 126,
+    "top": 51,
+    "right": 177,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Address and search bar",
+   "containers": [
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "value": "C:/isensei-demo/shop-en.html#list",
+   "automation_id": "view_1012",
+   "rect": {
+    "left": 185,
+    "top": 51,
+    "right": 1791,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Bookmark this tab",
+   "containers": [
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "rect": {
+    "left": 1799,
+    "top": 51,
+    "right": 1823,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "You",
+   "containers": [
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "automation_id": "view_1018",
+   "rect": {
+    "left": 1844,
+    "top": 46,
+    "right": 1878,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Chrome",
+   "containers": [
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "automation_id": "view_1007",
+   "rect": {
+    "left": 1880,
+    "top": 46,
+    "right": 1920,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Search the shop",
+   "containers": [
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "rect": {
+    "left": 1562,
+    "top": 107,
+    "right": 1752,
+    "bottom": 134
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "My account",
+   "containers": [
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "rect": {
+    "left": 1767,
+    "top": 99,
+    "right": 1817,
+    "bottom": 142
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Shopping cart",
+   "containers": [
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "rect": {
+    "left": 1832,
+    "top": 99,
+    "right": 1888,
+    "bottom": 142
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Sort by",
+   "containers": [
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "automation_id": "sort",
+   "rect": {
+    "left": 32,
+    "top": 178,
+    "right": 115,
+    "bottom": 219
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Filter",
+   "containers": [
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "rect": {
+    "left": 118,
+    "top": 178,
+    "right": 186,
+    "bottom": 219
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Most popular",
+   "containers": [
+    "Sort by",
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "rect": {
+    "left": 33,
+    "top": 220,
+    "right": 333,
+    "bottom": 269
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Price: low to high",
+   "nearby_text": [
+    "Watering can"
+   ],
+   "containers": [
+    "Sort by",
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "rect": {
+    "left": 33,
+    "top": 269,
+    "right": 333,
+    "bottom": 318
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Price: high to low",
+   "nearby_text": [
+    "12 dollars"
+   ],
+   "containers": [
+    "Sort by",
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "rect": {
+    "left": 33,
+    "top": 318,
+    "right": 333,
+    "bottom": 367
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Newest first",
+   "containers": [
+    "Sort by",
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "rect": {
+    "left": 33,
+    "top": 367,
+    "right": 333,
+    "bottom": 416
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Add to cart",
+   "containers": [
+    "Watering can",
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "ocr_text": "Newest first",
+   "rect": {
+    "left": 49,
+    "top": 362,
+    "right": 161,
+    "bottom": 404
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Add to favourites",
+   "containers": [
+    "Watering can",
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "rect": {
+    "left": 164,
+    "top": 359,
+    "right": 207,
+    "bottom": 403
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Add to cart",
+   "containers": [
+    "Garden gloves",
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "rect": {
+    "left": 423,
+    "top": 362,
+    "right": 535,
+    "bottom": 404
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Add to favourites",
+   "containers": [
+    "Garden gloves",
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "rect": {
+    "left": 539,
+    "top": 359,
+    "right": 581,
+    "bottom": 403
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Add to cart",
+   "containers": [
+    "Clay pot",
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "rect": {
+    "left": 798,
+    "top": 362,
+    "right": 910,
+    "bottom": 404
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Add to favourites",
+   "containers": [
+    "Clay pot",
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "rect": {
+    "left": 913,
+    "top": 359,
+    "right": 956,
+    "bottom": 403
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 31,
+   "source": "uia",
+   "control_type": "Document",
+   "name": "Corner Garden Shop",
+   "nearby_text": [
+    "Sort by",
+    "Watering can",
+    "Garden gloves",
+    "Clay pot",
+    "6 dollars",
+    "9 dollars"
+   ],
+   "containers": [
+    "Corner Garden Shop - Google Chrome"
+   ],
+   "ocr_text": "Garden gloves | Clay pot | 6 dollars | 9 dollars",
+   "automation_id": "RootWebArea",
+   "rect": {
+    "left": 0,
+    "top": 87,
+    "right": 1920,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "e Comer Garden Shop",
+   "rect": {
+    "left": 49,
+    "top": 13,
+    "right": 181,
+    "bottom": 28
+   },
+   "words": [
+    {
+     "text": "e",
+     "rect": {
+      "left": 49,
+      "top": 13,
+      "right": 63,
+      "bottom": 27
+     }
+    },
+    {
+     "text": "Comer",
+     "rect": {
+      "left": 72,
+      "top": 16,
+      "right": 108,
+      "bottom": 26
+     }
+    },
+    {
+     "text": "Garden",
+     "rect": {
+      "left": 111,
+      "top": 16,
+      "right": 150,
+      "bottom": 26
+     }
+    },
+    {
+     "text": "Shop",
+     "rect": {
+      "left": 153,
+      "top": 16,
+      "right": 181,
+      "bottom": 28
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "C @ File",
+   "rect": {
+    "left": 88,
+    "top": 56,
+    "right": 169,
+    "bottom": 71
+   },
+   "words": [
+    {
+     "text": "C",
+     "rect": {
+      "left": 88,
+      "top": 56,
+      "right": 102,
+      "bottom": 70
+     }
+    },
+    {
+     "text": "@",
+     "rect": {
+      "left": 131,
+      "top": 56,
+      "right": 145,
+      "bottom": 71
+     }
+    },
+    {
+     "text": "File",
+     "rect": {
+      "left": 151,
+      "top": 58,
+      "right": 169,
+      "bottom": 68
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Corner Garden Shop",
+   "rect": {
+    "left": 33,
+    "top": 114,
+    "right": 223,
+    "bottom": 135
+   },
+   "words": [
+    {
+     "text": "Corner",
+     "rect": {
+      "left": 33,
+      "top": 115,
+      "right": 96,
+      "bottom": 129
+     }
+    },
+    {
+     "text": "Garden",
+     "rect": {
+      "left": 102,
+      "top": 114,
+      "right": 169,
+      "bottom": 130
+     }
+    },
+    {
+     "text": "Shop",
+     "rect": {
+      "left": 176,
+      "top": 114,
+      "right": 223,
+      "bottom": 135
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Search the shop",
+   "rect": {
+    "left": 1567,
+    "top": 115,
+    "right": 1680,
+    "bottom": 131
+   },
+   "words": [
+    {
+     "text": "Search",
+     "rect": {
+      "left": 1567,
+      "top": 115,
+      "right": 1613,
+      "bottom": 127
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 1618,
+      "top": 115,
+      "right": 1641,
+      "bottom": 127
+     }
+    },
+    {
+     "text": "shop",
+     "rect": {
+      "left": 1646,
+      "top": 115,
+      "right": 1680,
+      "bottom": 131
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Sort by",
+   "rect": {
+    "left": 49,
+    "top": 193,
+    "right": 99,
+    "bottom": 210
+   },
+   "words": [
+    {
+     "text": "Sort",
+     "rect": {
+      "left": 49,
+      "top": 194,
+      "right": 77,
+      "bottom": 206
+     }
+    },
+    {
+     "text": "by",
+     "rect": {
+      "left": 82,
+      "top": 193,
+      "right": 99,
+      "bottom": 210
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Filter",
+   "rect": {
+    "left": 136,
+    "top": 193,
+    "right": 171,
+    "bottom": 206
+   },
+   "words": [
+    {
+     "text": "Filter",
+     "rect": {
+      "left": 136,
+      "top": 193,
+      "right": 171,
+      "bottom": 206
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Most popular",
+   "rect": {
+    "left": 48,
+    "top": 239,
+    "right": 143,
+    "bottom": 256
+   },
+   "words": [
+    {
+     "text": "Most",
+     "rect": {
+      "left": 48,
+      "top": 240,
+      "right": 83,
+      "bottom": 252
+     }
+    },
+    {
+     "text": "popular",
+     "rect": {
+      "left": 88,
+      "top": 239,
+      "right": 143,
+      "bottom": 256
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Garden gloves",
+   "rect": {
+    "left": 424,
+    "top": 285,
+    "right": 550,
+    "bottom": 304
+   },
+   "words": [
+    {
+     "text": "Garden",
+     "rect": {
+      "left": 424,
+      "top": 285,
+      "right": 487,
+      "bottom": 300
+     }
+    },
+    {
+     "text": "gloves",
+     "rect": {
+      "left": 493,
+      "top": 285,
+      "right": 550,
+      "bottom": 304
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Clay pot",
+   "rect": {
+    "left": 799,
+    "top": 285,
+    "right": 872,
+    "bottom": 304
+   },
+   "words": [
+    {
+     "text": "Clay",
+     "rect": {
+      "left": 799,
+      "top": 285,
+      "right": 836,
+      "bottom": 304
+     }
+    },
+    {
+     "text": "pot",
+     "rect": {
+      "left": 841,
+      "top": 286,
+      "right": 872,
+      "bottom": 304
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Price: low to high",
+   "rect": {
+    "left": 48,
+    "top": 288,
+    "right": 169,
+    "bottom": 305
+   },
+   "words": [
+    {
+     "text": "Price:",
+     "rect": {
+      "left": 48,
+      "top": 288,
+      "right": 85,
+      "bottom": 301
+     }
+    },
+    {
+     "text": "low",
+     "rect": {
+      "left": 90,
+      "top": 288,
+      "right": 114,
+      "bottom": 301
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 119,
+      "top": 290,
+      "right": 133,
+      "bottom": 301
+     }
+    },
+    {
+     "text": "high",
+     "rect": {
+      "left": 139,
+      "top": 288,
+      "right": 169,
+      "bottom": 305
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "6 dollars",
+   "rect": {
+    "left": 424,
+    "top": 327,
+    "right": 484,
+    "bottom": 340
+   },
+   "words": [
+    {
+     "text": "6",
+     "rect": {
+      "left": 424,
+      "top": 328,
+      "right": 433,
+      "bottom": 340
+     }
+    },
+    {
+     "text": "dollars",
+     "rect": {
+      "left": 438,
+      "top": 327,
+      "right": 484,
+      "bottom": 340
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "9 dollars",
+   "rect": {
+    "left": 799,
+    "top": 327,
+    "right": 858,
+    "bottom": 340
+   },
+   "words": [
+    {
+     "text": "9",
+     "rect": {
+      "left": 799,
+      "top": 328,
+      "right": 807,
+      "bottom": 340
+     }
+    },
+    {
+     "text": "dollars",
+     "rect": {
+      "left": 812,
+      "top": 327,
+      "right": 858,
+      "bottom": 340
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Price: high to low",
+   "rect": {
+    "left": 48,
+    "top": 337,
+    "right": 169,
+    "bottom": 354
+   },
+   "words": [
+    {
+     "text": "Price:",
+     "rect": {
+      "left": 48,
+      "top": 337,
+      "right": 85,
+      "bottom": 350
+     }
+    },
+    {
+     "text": "high",
+     "rect": {
+      "left": 90,
+      "top": 337,
+      "right": 120,
+      "bottom": 354
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 125,
+      "top": 339,
+      "right": 140,
+      "bottom": 350
+     }
+    },
+    {
+     "text": "low",
+     "rect": {
+      "left": 145,
+      "top": 337,
+      "right": 169,
+      "bottom": 350
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Add to cart",
+   "rect": {
+    "left": 440,
+    "top": 377,
+    "right": 519,
+    "bottom": 390
+   },
+   "words": [
+    {
+     "text": "Add",
+     "rect": {
+      "left": 440,
+      "top": 377,
+      "right": 469,
+      "bottom": 390
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 474,
+      "top": 379,
+      "right": 488,
+      "bottom": 390
+     }
+    },
+    {
+     "text": "cart",
+     "rect": {
+      "left": 493,
+      "top": 379,
+      "right": 519,
+      "bottom": 390
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Add to cart",
+   "rect": {
+    "left": 815,
+    "top": 377,
+    "right": 894,
+    "bottom": 390
+   },
+   "words": [
+    {
+     "text": "Add",
+     "rect": {
+      "left": 815,
+      "top": 377,
+      "right": 843,
+      "bottom": 390
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 848,
+      "top": 379,
+      "right": 863,
+      "bottom": 390
+     }
+    },
+    {
+     "text": "cart",
+     "rect": {
+      "left": 868,
+      "top": 379,
+      "right": 894,
+      "bottom": 390
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Newest first",
+   "rect": {
+    "left": 48,
+    "top": 386,
+    "right": 131,
+    "bottom": 399
+   },
+   "words": [
+    {
+     "text": "Newest",
+     "rect": {
+      "left": 48,
+      "top": 387,
+      "right": 100,
+      "bottom": 399
+     }
+    },
+    {
+     "text": "first",
+     "rect": {
+      "left": 104,
+      "top": 386,
+      "right": 131,
+      "bottom": 399
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}

@@ -1,0 +1,7185 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "chrome.exe",
+  "title": "Spreadsheet - Wikipedia - Google Chrome",
+  "class_name": "Chrome_WidgetWin_1",
+  "owner_title": "",
+  "rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  1920,
+  1032
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 103 mirrored 2"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 13,
+  "accessibility": 1128,
+  "ocr": 1445,
+  "candidates": 1,
+  "total": 3059
+ },
+ "counts": {
+  "accessibility_nodes": 294,
+  "ocr_lines": 78,
+  "candidates": 92,
+  "from_accessibility": 92,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Tab search",
+   "containers": [
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 6,
+    "top": 6,
+    "right": 34,
+    "bottom": 34
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "TabItem",
+   "name": "Spreadsheet - Wikipedia",
+   "containers": [
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "view_20",
+   "rect": {
+    "left": 28,
+    "top": 0,
+    "right": 284,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 244,
+    "top": 7,
+    "right": 270,
+    "bottom": 33
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "New Tab",
+   "containers": [
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 278,
+    "top": 0,
+    "right": 306,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimize",
+   "containers": [
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "view_1",
+   "rect": {
+    "left": 1783,
+    "top": 0,
+    "right": 1828,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Restore",
+   "containers": [
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "view_3",
+   "rect": {
+    "left": 1828,
+    "top": 0,
+    "right": 1874,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "view_4",
+   "rect": {
+    "left": 1874,
+    "top": 0,
+    "right": 1920,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Back",
+   "containers": [
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "view_1001",
+   "rect": {
+    "left": 0,
+    "top": 46,
+    "right": 40,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Forward",
+   "containers": [
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "view_1002",
+   "rect": {
+    "left": 42,
+    "top": 46,
+    "right": 76,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Reload",
+   "containers": [
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "view_1003",
+   "rect": {
+    "left": 78,
+    "top": 46,
+    "right": 112,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "View site information",
+   "containers": [
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "view_1011",
+   "rect": {
+    "left": 126,
+    "top": 51,
+    "right": 150,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Address and search bar",
+   "containers": [
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "value": "en.wikipedia.org/wiki/Spreadsheet",
+   "automation_id": "view_1012",
+   "rect": {
+    "left": 158,
+    "top": 51,
+    "right": 1791,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Bookmark this tab",
+   "containers": [
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 1799,
+    "top": 51,
+    "right": 1823,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "You",
+   "containers": [
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "view_1018",
+   "rect": {
+    "left": 1844,
+    "top": 46,
+    "right": 1878,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Chrome",
+   "containers": [
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "view_1007",
+   "rect": {
+    "left": 1880,
+    "top": 46,
+    "right": 1920,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Main menu",
+   "nearby_text": [
+    "Site"
+   ],
+   "containers": [
+    "Site",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "vector-main-menu-dropdown-checkbox",
+   "rect": {
+    "left": 200,
+    "top": 104,
+    "right": 233,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Wikipedia The Free Encyclopedia",
+   "nearby_text": [
+    "Wikipedia",
+    "The Free Encyclopedia"
+   ],
+   "containers": [
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "ocr_text": "25 years of the free encyclopedia",
+   "rect": {
+    "left": 246,
+    "top": 101,
+    "right": 387,
+    "bottom": 139
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Search Wikipedia",
+   "containers": [
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "searchInput",
+   "rect": {
+    "left": 480,
+    "top": 104,
+    "right": 885,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Search",
+   "containers": [
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 883,
+    "top": 104,
+    "right": 955,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Donate",
+   "containers": [
+    "Personal tools",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 1476,
+    "top": 112,
+    "right": 1530,
+    "bottom": 128
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Create account",
+   "containers": [
+    "Personal tools",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 1537,
+    "top": 112,
+    "right": 1641,
+    "bottom": 128
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Log in",
+   "containers": [
+    "Personal tools",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 1648,
+    "top": 112,
+    "right": 1695,
+    "bottom": 128
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "65 languages",
+   "containers": [
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "p-lang-btn-checkbox",
+   "rect": {
+    "left": 1281,
+    "top": 180,
+    "right": 1439,
+    "bottom": 213
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Hide Contents",
+   "containers": [
+    "Contents",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 295,
+    "top": 223,
+    "right": 334,
+    "bottom": 246
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Article",
+   "containers": [
+    "Namespaces",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 478,
+    "top": 216,
+    "right": 518,
+    "bottom": 249
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Talk",
+   "containers": [
+    "Namespaces",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 533,
+    "top": 216,
+    "right": 559,
+    "bottom": 249
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Read",
+   "containers": [
+    "Views",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 1197,
+    "top": 216,
+    "right": 1232,
+    "bottom": 249
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Edit",
+   "containers": [
+    "Views",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 1247,
+    "top": 216,
+    "right": 1272,
+    "bottom": 249
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "View history",
+   "containers": [
+    "Views",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 1287,
+    "top": 216,
+    "right": 1363,
+    "bottom": 249
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Save",
+   "containers": [
+    "Views",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 1370,
+    "top": 216,
+    "right": 1403,
+    "bottom": 249
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 31,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Tools",
+   "nearby_text": [
+    "Page tools"
+   ],
+   "containers": [
+    "Page tools",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "vector-page-tools-dropdown-checkbox",
+   "rect": {
+    "left": 1402,
+    "top": 216,
+    "right": 1435,
+    "bottom": 249
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 32,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Hide Appearance",
+   "containers": [
+    "Appearance",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 1558,
+    "top": 223,
+    "right": 1598,
+    "bottom": 246
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 33,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "(Top)",
+   "containers": [
+    "Contents",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 222,
+    "top": 259,
+    "right": 439,
+    "bottom": 288
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 34,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Basics",
+   "containers": [
+    "Contents",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 222,
+    "top": 287,
+    "right": 439,
+    "bottom": 316
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 35,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "computer application",
+   "containers": [
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "mwCg",
+   "rect": {
+    "left": 620,
+    "top": 300,
+    "right": 769,
+    "bottom": 318
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 36,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "computation",
+   "containers": [
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "mwCw",
+   "rect": {
+    "left": 796,
+    "top": 300,
+    "right": 884,
+    "bottom": 318
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 37,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "storage",
+   "containers": [
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "mwDA",
+   "rect": {
+    "left": 1081,
+    "top": 300,
+    "right": 1135,
+    "bottom": 318
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 38,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Small",
+   "containers": [
+    "Appearance",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "ocr_text": "O",
+   "automation_id": "skin-client-pref-vector-feature-custom-font-size-value-0",
+   "rect": {
+    "left": 1466,
+    "top": 301,
+    "right": 1487,
+    "bottom": 322
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 39,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Toggle History subsection",
+   "containers": [
+    "Contents",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 199,
+    "top": 318,
+    "right": 222,
+    "bottom": 341
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 40,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "HistoryToggle History subsection",
+   "containers": [
+    "Contents",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "toc-History",
+   "rect": {
+    "left": 210,
+    "top": 315,
+    "right": 439,
+    "bottom": 344
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 41,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "History",
+   "containers": [
+    "Contents",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 222,
+    "top": 315,
+    "right": 439,
+    "bottom": 344
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 42,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "data",
+   "containers": [
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "mwDQ",
+   "rect": {
+    "left": 496,
+    "top": 326,
+    "right": 528,
+    "bottom": 344
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 43,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "tabular",
+   "containers": [
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "mwDg",
+   "rect": {
+    "left": 548,
+    "top": 326,
+    "right": 598,
+    "bottom": 344
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 44,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "[1]",
+   "containers": [
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "mwDw",
+   "rect": {
+    "left": 638,
+    "top": 322,
+    "right": 653,
+    "bottom": 338
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 45,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "[2]",
+   "containers": [
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "mwEw",
+   "rect": {
+    "left": 652,
+    "top": 322,
+    "right": 668,
+    "bottom": 338
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 46,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "[3]",
+   "containers": [
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "mwFw",
+   "rect": {
+    "left": 667,
+    "top": 322,
+    "right": 682,
+    "bottom": 338
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 47,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Standard",
+   "containers": [
+    "Appearance",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-vector-feature-custom-font-size-value-1",
+   "rect": {
+    "left": 1466,
+    "top": 333,
+    "right": 1487,
+    "bottom": 354
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 48,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "SmallStandardLarge",
+   "nearby_text": [
+    "Small",
+    "Standard",
+    "Large"
+   ],
+   "containers": [
+    "Appearance",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "ocr_text": "O Standard | عوام",
+   "rect": {
+    "left": 1466,
+    "top": 294,
+    "right": 1683,
+    "bottom": 397
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 49,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Toggle Concepts subsection",
+   "containers": [
+    "Contents",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 199,
+    "top": 346,
+    "right": 222,
+    "bottom": 369
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 50,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "ConceptsToggle Concepts subsection",
+   "containers": [
+    "Contents",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "toc-Concepts",
+   "rect": {
+    "left": 210,
+    "top": 343,
+    "right": 439,
+    "bottom": 372
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 51,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Concepts",
+   "containers": [
+    "Contents",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 222,
+    "top": 343,
+    "right": 439,
+    "bottom": 372
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 52,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "worksheets",
+   "containers": [
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "mwGw",
+   "rect": {
+    "left": 605,
+    "top": 352,
+    "right": 687,
+    "bottom": 370
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 53,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "[4]",
+   "containers": [
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "mwHA",
+   "rect": {
+    "left": 691,
+    "top": 348,
+    "right": 706,
+    "bottom": 364
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 54,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Toggle Programming issues subsection",
+   "containers": [
+    "Contents",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 199,
+    "top": 374,
+    "right": 222,
+    "bottom": 397
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 55,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Programming issuesToggle Programming issues subsection",
+   "containers": [
+    "Contents",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "toc-Programming_issues",
+   "rect": {
+    "left": 210,
+    "top": 371,
+    "right": 439,
+    "bottom": 400
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 56,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Programming issues",
+   "containers": [
+    "Contents",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 222,
+    "top": 371,
+    "right": 439,
+    "bottom": 400
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 57,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "To get missing image descriptions, open the context menu.",
+   "containers": [
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "ocr_text": "_•%-: - ? دخ ح -",
+   "automation_id": "mwBA",
+   "rect": {
+    "left": 1167,
+    "top": 305,
+    "right": 1426,
+    "bottom": 457
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 58,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Large",
+   "containers": [
+    "Appearance",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-vector-feature-custom-font-size-value-2",
+   "rect": {
+    "left": 1466,
+    "top": 365,
+    "right": 1487,
+    "bottom": 386
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 59,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "formulas",
+   "containers": [
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "mwIA",
+   "rect": {
+    "left": 948,
+    "top": 378,
+    "right": 1010,
+    "bottom": 396
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 60,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Shortcomings",
+   "containers": [
+    "Contents",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 222,
+    "top": 399,
+    "right": 439,
+    "bottom": 428
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 61,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Spreadsheet risk",
+   "containers": [
+    "Contents",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 222,
+    "top": 427,
+    "right": 439,
+    "bottom": 456
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 62,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "[5]",
+   "containers": [
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "mwIg",
+   "rect": {
+    "left": 784,
+    "top": 426,
+    "right": 799,
+    "bottom": 442
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 63,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Standard",
+   "containers": [
+    "Appearance",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-vector-feature-limited-width-value-1",
+   "rect": {
+    "left": 1466,
+    "top": 444,
+    "right": 1487,
+    "bottom": 465
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 64,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "See also",
+   "containers": [
+    "Contents",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 222,
+    "top": 455,
+    "right": 439,
+    "bottom": 484
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 65,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "StandardWide",
+   "nearby_text": [
+    "Standard",
+    "Wide"
+   ],
+   "containers": [
+    "Appearance",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "ocr_text": "O Standard | O Wide",
+   "rect": {
+    "left": 1466,
+    "top": 437,
+    "right": 1683,
+    "bottom": 508
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 66,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Notes",
+   "containers": [
+    "Contents",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 222,
+    "top": 483,
+    "right": 439,
+    "bottom": 512
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 67,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "LibreOffice Calc",
+   "containers": [
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "mwBw",
+   "rect": {
+    "left": 1173,
+    "top": 477,
+    "right": 1274,
+    "bottom": 494
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 68,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Wide",
+   "containers": [
+    "Appearance",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-vector-feature-limited-width-value-0",
+   "rect": {
+    "left": 1466,
+    "top": 476,
+    "right": 1487,
+    "bottom": 497
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 69,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "References",
+   "containers": [
+    "Contents",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 222,
+    "top": 511,
+    "right": 439,
+    "bottom": 540
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 70,
+   "source": "uia",
+   "control_type": "Document",
+   "name": "Spreadsheet - Wikipedia",
+   "nearby_text": [
+    "Contents",
+    "Personal tools",
+    "Namespaces",
+    "Views",
+    "Appearance",
+    "Spreadsheet",
+    "Text",
+    "Width",
+    "Color",
+    "From Wikipedia, the free encyclopedia",
+    "A",
+    "is a",
+    "for",
+    ", organization, analysis and",
+    "of",
+    "in",
+    "form.",
+    "Spreadsheets were developed as computerized analogs of paper accounting",
+    ".",
+    "The program operates on data entered in cells of a table. Each cell may contain either numeric or text data, or the res…",
+    "that automatically calculate and display a value based on the contents of other cells. The term",
+    "may also refer to one such electronic document.",
+    "In modern spreadsheet applications, several spreadsheets, often known as \"",
+    "worksheets",
+    "\" or simply \"sheets\", are gathered together to form a \"",
+    "workbook",
+    "\". A workbook is physically represented by a file containing all the data for the book, the sheets, and the cells with…",
+    "that flip between pages, each one containing one of the sheets, although",
+    "changes this model significantly. Cells in a multi-sheet book add the sheet name to their reference, for instance, \"She…",
+    "Spreadsheet users can adjust any stored value and observe the effects on calculated values. This makes the spreadsheet…",
+    "can be applied to tabular data with a pre-programmed function in a formula. Spreadsheet programs also provide condition…",
+    "of text.",
+    "Spreadsheets have replaced paper-based systems throughout the business world. Although they were first developed for ac…",
+    "tasks, they now are used extensively in any context where tabular lists are built, sorted, and shared.",
+    "Basics",
+    "A spreadsheet being edited in",
+    ", showing a table of data, graphs with data from the tables, and formatted cells",
+    "LANPAR, introduced by Remy Landau and Rene Pardo in 1969,",
+    "was the first electronic spreadsheet on mainframe and time sharing computers.",
+    "(1979) was the first electronic spreadsheet on a"
+   ],
+   "containers": [
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "ocr_text": "Article Talk | Contents | Appearance | From Wikipedia, the free encyclopedia | Text | A spreadsheet is a computer application for computation, organization, an…",
+   "automation_id": "RootWebArea",
+   "rect": {
+    "left": 0,
+    "top": 87,
+    "right": 1920,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 71,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "External links",
+   "containers": [
+    "Contents",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 222,
+    "top": 539,
+    "right": 439,
+    "bottom": 568
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 72,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "tabs",
+   "containers": [
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "mwKQ",
+   "rect": {
+    "left": 826,
+    "top": 550,
+    "right": 858,
+    "bottom": 568
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 73,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Automatic",
+   "containers": [
+    "Appearance",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "ocr_text": "O",
+   "automation_id": "skin-client-pref-skin-theme-value-os",
+   "rect": {
+    "left": 1466,
+    "top": 555,
+    "right": 1487,
+    "bottom": 576
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 74,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Numbers",
+   "containers": [
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "mwKg",
+   "rect": {
+    "left": 753,
+    "top": 576,
+    "right": 819,
+    "bottom": 594
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 75,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Light",
+   "containers": [
+    "Appearance",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-skin-theme-value-day",
+   "rect": {
+    "left": 1466,
+    "top": 587,
+    "right": 1487,
+    "bottom": 608
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 76,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "AutomaticLightDark",
+   "nearby_text": [
+    "Automatic",
+    "Light",
+    "Dark"
+   ],
+   "containers": [
+    "Appearance",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "ocr_text": "Automatic | O Light | O Dark",
+   "rect": {
+    "left": 1466,
+    "top": 548,
+    "right": 1683,
+    "bottom": 651
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 77,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Dark",
+   "containers": [
+    "Appearance",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-skin-theme-value-night",
+   "rect": {
+    "left": 1466,
+    "top": 619,
+    "right": 1487,
+    "bottom": 640
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 78,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "[6]",
+   "containers": [
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "mwLA",
+   "rect": {
+    "left": 1157,
+    "top": 692,
+    "right": 1173,
+    "bottom": 708
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 79,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "financial accountancy",
+   "nearby_text": [
+    "Besides performing basic",
+    "and",
+    ", modern spreadsheets provide built-in functions for common",
+    "and statistical operations. Such calculations as",
+    ",",
+    ", or"
+   ],
+   "containers": [
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "ocr_text": "Besides performing basic arithmetic and mathematical functions, modern spreadsheets provide built-in functions for comm… | accountancy and statistical operatio…",
+   "automation_id": "mwMw",
+   "rect": {
+    "left": 478,
+    "top": 738,
+    "right": 1424,
+    "bottom": 782
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 80,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "arithmetic",
+   "containers": [
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "mwMQ",
+   "rect": {
+    "left": 662,
+    "top": 738,
+    "right": 732,
+    "bottom": 756
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 81,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "mathematical functions",
+   "containers": [
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "mwMg",
+   "rect": {
+    "left": 767,
+    "top": 738,
+    "right": 932,
+    "bottom": 756
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 82,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "net present value",
+   "containers": [
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "mwNA",
+   "rect": {
+    "left": 908,
+    "top": 764,
+    "right": 1031,
+    "bottom": 782
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 83,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "standard deviation",
+   "containers": [
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "mwNQ",
+   "rect": {
+    "left": 1039,
+    "top": 764,
+    "right": 1171,
+    "bottom": 782
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 84,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "regression analysis",
+   "containers": [
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "mwNg",
+   "rect": {
+    "left": 1198,
+    "top": 764,
+    "right": 1336,
+    "bottom": 782
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 85,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "strings",
+   "containers": [
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "mwNw",
+   "rect": {
+    "left": 1030,
+    "top": 816,
+    "right": 1078,
+    "bottom": 834
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 86,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "bookkeeping",
+   "containers": [
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "mwOQ",
+   "rect": {
+    "left": 497,
+    "top": 884,
+    "right": 588,
+    "bottom": 902
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 87,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "[7]",
+   "containers": [
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "mwOg",
+   "rect": {
+    "left": 1297,
+    "top": 880,
+    "right": 1312,
+    "bottom": 896
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 88,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "edit",
+   "containers": [
+    "Basics",
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 557,
+    "top": 948,
+    "right": 593,
+    "bottom": 962
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 89,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "[8]",
+   "containers": [
+    "Basics",
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "mwRQ",
+   "rect": {
+    "left": 932,
+    "top": 980,
+    "right": 947,
+    "bottom": 996
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 90,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "[8]",
+   "containers": [
+    "Basics",
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "mwSQ",
+   "rect": {
+    "left": 875,
+    "top": 1006,
+    "right": 890,
+    "bottom": 1022
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 91,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Spreadsheet:",
+   "containers": [
+    "Basics",
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "ocr_text": "A1 | *J1i,3S5• | 1 9ve",
+   "automation_id": "mwQQ",
+   "rect": {
+    "left": 1167,
+    "top": 987,
+    "right": 1426,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 92,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "VisiCalc",
+   "containers": [
+    "Basics",
+    "Spreadsheet",
+    "Spreadsheet - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "mwTQ",
+   "rect": {
+    "left": 893,
+    "top": 1010,
+    "right": 952,
+    "bottom": 1028
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "Spreadsheet - Wiki—a",
+   "rect": {
+    "left": 72,
+    "top": 16,
+    "right": 201,
+    "bottom": 28
+   },
+   "words": [
+    {
+     "text": "Spreadsheet",
+     "rect": {
+      "left": 72,
+      "top": 16,
+      "right": 138,
+      "bottom": 28
+     }
+    },
+    {
+     "text": "-",
+     "rect": {
+      "left": 141,
+      "top": 21,
+      "right": 145,
+      "bottom": 23
+     }
+    },
+    {
+     "text": "Wiki—a",
+     "rect": {
+      "left": 149,
+      "top": 16,
+      "right": 201,
+      "bottom": 28
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "2; en.wikipedia.org/wiki/Spreadsheet",
+   "rect": {
+    "left": 131,
+    "top": 57,
+    "right": 370,
+    "bottom": 72
+   },
+   "words": [
+    {
+     "text": "2;",
+     "rect": {
+      "left": 131,
+      "top": 57,
+      "right": 145,
+      "bottom": 69
+     }
+    },
+    {
+     "text": "en.wikipedia.org/wiki/Spreadsheet",
+     "rect": {
+      "left": 158,
+      "top": 58,
+      "right": 370,
+      "bottom": 72
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "WIKIPEDIA*",
+   "rect": {
+    "left": 247,
+    "top": 101,
+    "right": 387,
+    "bottom": 123
+   },
+   "words": [
+    {
+     "text": "WIKIPEDIA*",
+     "rect": {
+      "left": 247,
+      "top": 101,
+      "right": 387,
+      "bottom": 123
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Q Search Wikipedia",
+   "rect": {
+    "left": 490,
+    "top": 112,
+    "right": 622,
+    "bottom": 128
+   },
+   "words": [
+    {
+     "text": "Q",
+     "rect": {
+      "left": 490,
+      "top": 112,
+      "right": 506,
+      "bottom": 128
+     }
+    },
+    {
+     "text": "Search",
+     "rect": {
+      "left": 514,
+      "top": 115,
+      "right": 557,
+      "bottom": 125
+     }
+    },
+    {
+     "text": "Wikipedia",
+     "rect": {
+      "left": 562,
+      "top": 115,
+      "right": 622,
+      "bottom": 128
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Search",
+   "rect": {
+    "left": 897,
+    "top": 115,
+    "right": 942,
+    "bottom": 125
+   },
+   "words": [
+    {
+     "text": "Search",
+     "rect": {
+      "left": 897,
+      "top": 115,
+      "right": 942,
+      "bottom": 125
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Donate",
+   "rect": {
+    "left": 1481,
+    "top": 115,
+    "right": 1525,
+    "bottom": 126
+   },
+   "words": [
+    {
+     "text": "Donate",
+     "rect": {
+      "left": 1481,
+      "top": 115,
+      "right": 1525,
+      "bottom": 126
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Create account",
+   "rect": {
+    "left": 1542,
+    "top": 115,
+    "right": 1637,
+    "bottom": 126
+   },
+   "words": [
+    {
+     "text": "Create",
+     "rect": {
+      "left": 1542,
+      "top": 115,
+      "right": 1584,
+      "bottom": 126
+     }
+    },
+    {
+     "text": "account",
+     "rect": {
+      "left": 1588,
+      "top": 115,
+      "right": 1637,
+      "bottom": 126
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Log in",
+   "rect": {
+    "left": 1653,
+    "top": 115,
+    "right": 1690,
+    "bottom": 129
+   },
+   "words": [
+    {
+     "text": "Log",
+     "rect": {
+      "left": 1653,
+      "top": 115,
+      "right": 1675,
+      "bottom": 129
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 1680,
+      "top": 115,
+      "right": 1690,
+      "bottom": 125
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "25 years of the free encyclopedia",
+   "rect": {
+    "left": 248,
+    "top": 129,
+    "right": 387,
+    "bottom": 139
+   },
+   "words": [
+    {
+     "text": "25",
+     "rect": {
+      "left": 248,
+      "top": 129,
+      "right": 257,
+      "bottom": 137
+     }
+    },
+    {
+     "text": "years",
+     "rect": {
+      "left": 260,
+      "top": 131,
+      "right": 283,
+      "bottom": 138
+     }
+    },
+    {
+     "text": "of",
+     "rect": {
+      "left": 285,
+      "top": 129,
+      "right": 295,
+      "bottom": 137
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 297,
+      "top": 129,
+      "right": 309,
+      "bottom": 137
+     }
+    },
+    {
+     "text": "free",
+     "rect": {
+      "left": 313,
+      "top": 129,
+      "right": 328,
+      "bottom": 137
+     }
+    },
+    {
+     "text": "encyclopedia",
+     "rect": {
+      "left": 331,
+      "top": 129,
+      "right": 387,
+      "bottom": 139
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Spreadsheet",
+   "rect": {
+    "left": 480,
+    "top": 184,
+    "right": 635,
+    "bottom": 213
+   },
+   "words": [
+    {
+     "text": "Spreadsheet",
+     "rect": {
+      "left": 480,
+      "top": 184,
+      "right": 635,
+      "bottom": 213
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "65 languages v",
+   "rect": {
+    "left": 1320,
+    "top": 192,
+    "right": 1426,
+    "bottom": 205
+   },
+   "words": [
+    {
+     "text": "65",
+     "rect": {
+      "left": 1320,
+      "top": 192,
+      "right": 1335,
+      "bottom": 202
+     }
+    },
+    {
+     "text": "languages",
+     "rect": {
+      "left": 1340,
+      "top": 192,
+      "right": 1409,
+      "bottom": 205
+     }
+    },
+    {
+     "text": "v",
+     "rect": {
+      "left": 1417,
+      "top": 195,
+      "right": 1426,
+      "bottom": 200
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Article Talk",
+   "rect": {
+    "left": 478,
+    "top": 228,
+    "right": 559,
+    "bottom": 239
+   },
+   "words": [
+    {
+     "text": "Article",
+     "rect": {
+      "left": 478,
+      "top": 228,
+      "right": 517,
+      "bottom": 239
+     }
+    },
+    {
+     "text": "Talk",
+     "rect": {
+      "left": 534,
+      "top": 228,
+      "right": 559,
+      "bottom": 238
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Read",
+   "rect": {
+    "left": 1199,
+    "top": 228,
+    "right": 1231,
+    "bottom": 239
+   },
+   "words": [
+    {
+     "text": "Read",
+     "rect": {
+      "left": 1199,
+      "top": 228,
+      "right": 1231,
+      "bottom": 239
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Edit",
+   "rect": {
+    "left": 1248,
+    "top": 228,
+    "right": 1272,
+    "bottom": 239
+   },
+   "words": [
+    {
+     "text": "Edit",
+     "rect": {
+      "left": 1248,
+      "top": 228,
+      "right": 1272,
+      "bottom": 239
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "View history",
+   "rect": {
+    "left": 1287,
+    "top": 228,
+    "right": 1363,
+    "bottom": 241
+   },
+   "words": [
+    {
+     "text": "View",
+     "rect": {
+      "left": 1287,
+      "top": 228,
+      "right": 1318,
+      "bottom": 238
+     }
+    },
+    {
+     "text": "history",
+     "rect": {
+      "left": 1322,
+      "top": 228,
+      "right": 1363,
+      "bottom": 241
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Contents",
+   "rect": {
+    "left": 224,
+    "top": 230,
+    "right": 284,
+    "bottom": 241
+   },
+   "words": [
+    {
+     "text": "Contents",
+     "rect": {
+      "left": 224,
+      "top": 230,
+      "right": 284,
+      "bottom": 241
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "hide",
+   "rect": {
+    "left": 304,
+    "top": 230,
+    "right": 327,
+    "bottom": 240
+   },
+   "words": [
+    {
+     "text": "hide",
+     "rect": {
+      "left": 304,
+      "top": 230,
+      "right": 327,
+      "bottom": 240
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Appearance",
+   "rect": {
+    "left": 1467,
+    "top": 230,
+    "right": 1547,
+    "bottom": 244
+   },
+   "words": [
+    {
+     "text": "Appearance",
+     "rect": {
+      "left": 1467,
+      "top": 230,
+      "right": 1547,
+      "bottom": 244
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "hide",
+   "rect": {
+    "left": 1568,
+    "top": 230,
+    "right": 1590,
+    "bottom": 240
+   },
+   "words": [
+    {
+     "text": "hide",
+     "rect": {
+      "left": 1568,
+      "top": 230,
+      "right": 1590,
+      "bottom": 240
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "From Wikipedia, the free encyclopedia",
+   "rect": {
+    "left": 479,
+    "top": 264,
+    "right": 717,
+    "bottom": 278
+   },
+   "words": [
+    {
+     "text": "From",
+     "rect": {
+      "left": 479,
+      "top": 264,
+      "right": 511,
+      "bottom": 275
+     }
+    },
+    {
+     "text": "Wikipedia,",
+     "rect": {
+      "left": 515,
+      "top": 264,
+      "right": 579,
+      "bottom": 277
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 584,
+      "top": 264,
+      "right": 603,
+      "bottom": 275
+     }
+    },
+    {
+     "text": "free",
+     "rect": {
+      "left": 607,
+      "top": 264,
+      "right": 631,
+      "bottom": 275
+     }
+    },
+    {
+     "text": "encyclopedia",
+     "rect": {
+      "left": 635,
+      "top": 264,
+      "right": 717,
+      "bottom": 278
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "(Top)",
+   "rect": {
+    "left": 223,
+    "top": 269,
+    "right": 257,
+    "bottom": 283
+   },
+   "words": [
+    {
+     "text": "(Top)",
+     "rect": {
+      "left": 223,
+      "top": 269,
+      "right": 257,
+      "bottom": 283
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Text",
+   "rect": {
+    "left": 1467,
+    "top": 269,
+    "right": 1493,
+    "bottom": 280
+   },
+   "words": [
+    {
+     "text": "Text",
+     "rect": {
+      "left": 1467,
+      "top": 269,
+      "right": 1493,
+      "bottom": 280
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Basics",
+   "rect": {
+    "left": 224,
+    "top": 297,
+    "right": 265,
+    "bottom": 308
+   },
+   "words": [
+    {
+     "text": "Basics",
+     "rect": {
+      "left": 224,
+      "top": 297,
+      "right": 265,
+      "bottom": 308
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "A spreadsheet is a computer application for computation, organization, analysis and storage",
+   "rect": {
+    "left": 478,
+    "top": 302,
+    "right": 1135,
+    "bottom": 318
+   },
+   "words": [
+    {
+     "text": "A",
+     "rect": {
+      "left": 478,
+      "top": 302,
+      "right": 490,
+      "bottom": 315
+     }
+    },
+    {
+     "text": "spreadsheet",
+     "rect": {
+      "left": 494,
+      "top": 302,
+      "right": 588,
+      "bottom": 317
+     }
+    },
+    {
+     "text": "is",
+     "rect": {
+      "left": 593,
+      "top": 302,
+      "right": 603,
+      "bottom": 315
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 608,
+      "top": 305,
+      "right": 616,
+      "bottom": 315
+     }
+    },
+    {
+     "text": "computer",
+     "rect": {
+      "left": 621,
+      "top": 302,
+      "right": 688,
+      "bottom": 317
+     }
+    },
+    {
+     "text": "application",
+     "rect": {
+      "left": 693,
+      "top": 302,
+      "right": 768,
+      "bottom": 317
+     }
+    },
+    {
+     "text": "for",
+     "rect": {
+      "left": 773,
+      "top": 302,
+      "right": 792,
+      "bottom": 315
+     }
+    },
+    {
+     "text": "computation,",
+     "rect": {
+      "left": 797,
+      "top": 302,
+      "right": 887,
+      "bottom": 317
+     }
+    },
+    {
+     "text": "organization,",
+     "rect": {
+      "left": 892,
+      "top": 302,
+      "right": 983,
+      "bottom": 318
+     }
+    },
+    {
+     "text": "analysis",
+     "rect": {
+      "left": 989,
+      "top": 302,
+      "right": 1046,
+      "bottom": 318
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 1051,
+      "top": 302,
+      "right": 1077,
+      "bottom": 315
+     }
+    },
+    {
+     "text": "storage",
+     "rect": {
+      "left": 1082,
+      "top": 302,
+      "right": 1135,
+      "bottom": 317
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "O",
+   "rect": {
+    "left": 1467,
+    "top": 302,
+    "right": 1486,
+    "bottom": 321
+   },
+   "words": [
+    {
+     "text": "O",
+     "rect": {
+      "left": 1467,
+      "top": 302,
+      "right": 1486,
+      "bottom": 321
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Small",
+   "rect": {
+    "left": 1492,
+    "top": 307,
+    "right": 1526,
+    "bottom": 318
+   },
+   "words": [
+    {
+     "text": "Small",
+     "rect": {
+      "left": 1492,
+      "top": 307,
+      "right": 1526,
+      "bottom": 318
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "> History",
+   "rect": {
+    "left": 209,
+    "top": 325,
+    "right": 267,
+    "bottom": 339
+   },
+   "words": [
+    {
+     "text": ">",
+     "rect": {
+      "left": 209,
+      "top": 326,
+      "right": 214,
+      "bottom": 334
+     }
+    },
+    {
+     "text": "History",
+     "rect": {
+      "left": 224,
+      "top": 325,
+      "right": 267,
+      "bottom": 339
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "of data in tabular form Spreadsheets were developed as computerized analogs of",
+   "rect": {
+    "left": 479,
+    "top": 328,
+    "right": 1103,
+    "bottom": 344
+   },
+   "words": [
+    {
+     "text": "of",
+     "rect": {
+      "left": 479,
+      "top": 328,
+      "right": 493,
+      "bottom": 341
+     }
+    },
+    {
+     "text": "data",
+     "rect": {
+      "left": 497,
+      "top": 328,
+      "right": 527,
+      "bottom": 340
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 533,
+      "top": 328,
+      "right": 544,
+      "bottom": 341
+     }
+    },
+    {
+     "text": "tabular",
+     "rect": {
+      "left": 549,
+      "top": 328,
+      "right": 598,
+      "bottom": 341
+     }
+    },
+    {
+     "text": "form",
+     "rect": {
+      "left": 603,
+      "top": 328,
+      "right": 634,
+      "bottom": 341
+     }
+    },
+    {
+     "text": "Spreadsheets",
+     "rect": {
+      "left": 687,
+      "top": 328,
+      "right": 785,
+      "bottom": 344
+     }
+    },
+    {
+     "text": "were",
+     "rect": {
+      "left": 789,
+      "top": 331,
+      "right": 824,
+      "bottom": 341
+     }
+    },
+    {
+     "text": "developed",
+     "rect": {
+      "left": 828,
+      "top": 328,
+      "right": 902,
+      "bottom": 344
+     }
+    },
+    {
+     "text": "as",
+     "rect": {
+      "left": 907,
+      "top": 331,
+      "right": 923,
+      "bottom": 341
+     }
+    },
+    {
+     "text": "computerized",
+     "rect": {
+      "left": 928,
+      "top": 328,
+      "right": 1024,
+      "bottom": 344
+     }
+    },
+    {
+     "text": "analogs",
+     "rect": {
+      "left": 1029,
+      "top": 328,
+      "right": 1084,
+      "bottom": 344
+     }
+    },
+    {
+     "text": "of",
+     "rect": {
+      "left": 1089,
+      "top": 328,
+      "right": 1103,
+      "bottom": 341
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "O Standard",
+   "rect": {
+    "left": 1467,
+    "top": 334,
+    "right": 1548,
+    "bottom": 352
+   },
+   "words": [
+    {
+     "text": "O",
+     "rect": {
+      "left": 1467,
+      "top": 334,
+      "right": 1485,
+      "bottom": 352
+     }
+    },
+    {
+     "text": "Standard",
+     "rect": {
+      "left": 1492,
+      "top": 339,
+      "right": 1548,
+      "bottom": 350
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "paper accounting worksheets-[4] The program operates on data entered in cells of a table.",
+   "rect": {
+    "left": 479,
+    "top": 350,
+    "right": 1112,
+    "bottom": 370
+   },
+   "words": [
+    {
+     "text": "paper",
+     "rect": {
+      "left": 479,
+      "top": 357,
+      "right": 520,
+      "bottom": 370
+     }
+    },
+    {
+     "text": "accounting",
+     "rect": {
+      "left": 524,
+      "top": 354,
+      "right": 601,
+      "bottom": 370
+     }
+    },
+    {
+     "text": "worksheets-[4]",
+     "rect": {
+      "left": 606,
+      "top": 350,
+      "right": 705,
+      "bottom": 367
+     }
+    },
+    {
+     "text": "The",
+     "rect": {
+      "left": 710,
+      "top": 354,
+      "right": 737,
+      "bottom": 367
+     }
+    },
+    {
+     "text": "program",
+     "rect": {
+      "left": 742,
+      "top": 357,
+      "right": 801,
+      "bottom": 370
+     }
+    },
+    {
+     "text": "operates",
+     "rect": {
+      "left": 806,
+      "top": 354,
+      "right": 868,
+      "bottom": 370
+     }
+    },
+    {
+     "text": "on",
+     "rect": {
+      "left": 873,
+      "top": 357,
+      "right": 890,
+      "bottom": 367
+     }
+    },
+    {
+     "text": "data",
+     "rect": {
+      "left": 895,
+      "top": 354,
+      "right": 926,
+      "bottom": 367
+     }
+    },
+    {
+     "text": "entered",
+     "rect": {
+      "left": 931,
+      "top": 354,
+      "right": 984,
+      "bottom": 367
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 990,
+      "top": 354,
+      "right": 1001,
+      "bottom": 367
+     }
+    },
+    {
+     "text": "cells",
+     "rect": {
+      "left": 1006,
+      "top": 354,
+      "right": 1038,
+      "bottom": 367
+     }
+    },
+    {
+     "text": "of",
+     "rect": {
+      "left": 1043,
+      "top": 354,
+      "right": 1057,
+      "bottom": 367
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 1061,
+      "top": 357,
+      "right": 1069,
+      "bottom": 367
+     }
+    },
+    {
+     "text": "table.",
+     "rect": {
+      "left": 1073,
+      "top": 354,
+      "right": 1112,
+      "bottom": 367
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "> Concepts",
+   "rect": {
+    "left": 209,
+    "top": 353,
+    "right": 283,
+    "bottom": 366
+   },
+   "words": [
+    {
+     "text": ">",
+     "rect": {
+      "left": 209,
+      "top": 354,
+      "right": 214,
+      "bottom": 362
+     }
+    },
+    {
+     "text": "Concepts",
+     "rect": {
+      "left": 224,
+      "top": 353,
+      "right": 283,
+      "bottom": 366
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "_•%-: - ? دخ ح -",
+   "rect": {
+    "left": 1189,
+    "top": 361,
+    "right": 1309,
+    "bottom": 391
+   },
+   "words": [
+    {
+     "text": "_•%-:",
+     "rect": {
+      "left": 1284,
+      "top": 368,
+      "right": 1309,
+      "bottom": 391
+     }
+    },
+    {
+     "text": "-",
+     "rect": {
+      "left": 1275,
+      "top": 361,
+      "right": 1283,
+      "bottom": 391
+     }
+    },
+    {
+     "text": "?",
+     "rect": {
+      "left": 1262,
+      "top": 361,
+      "right": 1272,
+      "bottom": 384
+     }
+    },
+    {
+     "text": "دخ",
+     "rect": {
+      "left": 1219,
+      "top": 361,
+      "right": 1261,
+      "bottom": 391
+     }
+    },
+    {
+     "text": "ح",
+     "rect": {
+      "left": 1203,
+      "top": 362,
+      "right": 1213,
+      "bottom": 372
+     }
+    },
+    {
+     "text": "-",
+     "rect": {
+      "left": 1189,
+      "top": 367,
+      "right": 1196,
+      "bottom": 371
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "عوام",
+   "rect": {
+    "left": 1492,
+    "top": 371,
+    "right": 1527,
+    "bottom": 385
+   },
+   "words": [
+    {
+     "text": "عوام",
+     "rect": {
+      "left": 1492,
+      "top": 371,
+      "right": 1527,
+      "bottom": 385
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Each cell may contain either numeric or text data, or the results of formulas that automatically",
+   "rect": {
+    "left": 480,
+    "top": 380,
+    "right": 1139,
+    "bottom": 396
+   },
+   "words": [
+    {
+     "text": "Each",
+     "rect": {
+      "left": 480,
+      "top": 380,
+      "right": 515,
+      "bottom": 393
+     }
+    },
+    {
+     "text": "cell",
+     "rect": {
+      "left": 520,
+      "top": 380,
+      "right": 543,
+      "bottom": 393
+     }
+    },
+    {
+     "text": "may",
+     "rect": {
+      "left": 549,
+      "top": 383,
+      "right": 578,
+      "bottom": 396
+     }
+    },
+    {
+     "text": "contain",
+     "rect": {
+      "left": 583,
+      "top": 380,
+      "right": 634,
+      "bottom": 393
+     }
+    },
+    {
+     "text": "either",
+     "rect": {
+      "left": 639,
+      "top": 380,
+      "right": 679,
+      "bottom": 393
+     }
+    },
+    {
+     "text": "numeric",
+     "rect": {
+      "left": 684,
+      "top": 380,
+      "right": 740,
+      "bottom": 393
+     }
+    },
+    {
+     "text": "or",
+     "rect": {
+      "left": 745,
+      "top": 383,
+      "right": 759,
+      "bottom": 393
+     }
+    },
+    {
+     "text": "text",
+     "rect": {
+      "left": 763,
+      "top": 380,
+      "right": 789,
+      "bottom": 393
+     }
+    },
+    {
+     "text": "data,",
+     "rect": {
+      "left": 794,
+      "top": 380,
+      "right": 828,
+      "bottom": 395
+     }
+    },
+    {
+     "text": "or",
+     "rect": {
+      "left": 834,
+      "top": 383,
+      "right": 848,
+      "bottom": 393
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 852,
+      "top": 380,
+      "right": 874,
+      "bottom": 393
+     }
+    },
+    {
+     "text": "results",
+     "rect": {
+      "left": 880,
+      "top": 380,
+      "right": 926,
+      "bottom": 393
+     }
+    },
+    {
+     "text": "of",
+     "rect": {
+      "left": 931,
+      "top": 380,
+      "right": 945,
+      "bottom": 393
+     }
+    },
+    {
+     "text": "formulas",
+     "rect": {
+      "left": 948,
+      "top": 380,
+      "right": 1009,
+      "bottom": 393
+     }
+    },
+    {
+     "text": "that",
+     "rect": {
+      "left": 1014,
+      "top": 380,
+      "right": 1041,
+      "bottom": 393
+     }
+    },
+    {
+     "text": "automatically",
+     "rect": {
+      "left": 1046,
+      "top": 380,
+      "right": 1139,
+      "bottom": 396
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "> Programming issues",
+   "rect": {
+    "left": 209,
+    "top": 381,
+    "right": 351,
+    "bottom": 395
+   },
+   "words": [
+    {
+     "text": ">",
+     "rect": {
+      "left": 209,
+      "top": 382,
+      "right": 214,
+      "bottom": 390
+     }
+    },
+    {
+     "text": "Programming",
+     "rect": {
+      "left": 224,
+      "top": 381,
+      "right": 307,
+      "bottom": 395
+     }
+    },
+    {
+     "text": "issues",
+     "rect": {
+      "left": 312,
+      "top": 381,
+      "right": 351,
+      "bottom": 392
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "calculate and display a value based on the contents of other cells. The term spreadsheet may",
+   "rect": {
+    "left": 479,
+    "top": 406,
+    "right": 1140,
+    "bottom": 422
+   },
+   "words": [
+    {
+     "text": "calculate",
+     "rect": {
+      "left": 479,
+      "top": 406,
+      "right": 542,
+      "bottom": 419
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 547,
+      "top": 406,
+      "right": 573,
+      "bottom": 419
+     }
+    },
+    {
+     "text": "display",
+     "rect": {
+      "left": 578,
+      "top": 406,
+      "right": 627,
+      "bottom": 422
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 632,
+      "top": 409,
+      "right": 640,
+      "bottom": 419
+     }
+    },
+    {
+     "text": "value",
+     "rect": {
+      "left": 645,
+      "top": 406,
+      "right": 683,
+      "bottom": 419
+     }
+    },
+    {
+     "text": "based",
+     "rect": {
+      "left": 688,
+      "top": 406,
+      "right": 731,
+      "bottom": 419
+     }
+    },
+    {
+     "text": "on",
+     "rect": {
+      "left": 736,
+      "top": 409,
+      "right": 753,
+      "bottom": 419
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 758,
+      "top": 406,
+      "right": 780,
+      "bottom": 419
+     }
+    },
+    {
+     "text": "contents",
+     "rect": {
+      "left": 785,
+      "top": 406,
+      "right": 845,
+      "bottom": 419
+     }
+    },
+    {
+     "text": "of",
+     "rect": {
+      "left": 850,
+      "top": 406,
+      "right": 864,
+      "bottom": 419
+     }
+    },
+    {
+     "text": "other",
+     "rect": {
+      "left": 868,
+      "top": 406,
+      "right": 904,
+      "bottom": 419
+     }
+    },
+    {
+     "text": "cells.",
+     "rect": {
+      "left": 909,
+      "top": 406,
+      "right": 944,
+      "bottom": 419
+     }
+    },
+    {
+     "text": "The",
+     "rect": {
+      "left": 949,
+      "top": 406,
+      "right": 976,
+      "bottom": 419
+     }
+    },
+    {
+     "text": "term",
+     "rect": {
+      "left": 981,
+      "top": 406,
+      "right": 1013,
+      "bottom": 419
+     }
+    },
+    {
+     "text": "spreadsheet",
+     "rect": {
+      "left": 1018,
+      "top": 406,
+      "right": 1106,
+      "bottom": 421
+     }
+    },
+    {
+     "text": "may",
+     "rect": {
+      "left": 1111,
+      "top": 409,
+      "right": 1140,
+      "bottom": 422
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Shortcomings",
+   "rect": {
+    "left": 224,
+    "top": 409,
+    "right": 309,
+    "bottom": 423
+   },
+   "words": [
+    {
+     "text": "Shortcomings",
+     "rect": {
+      "left": 224,
+      "top": 409,
+      "right": 309,
+      "bottom": 423
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Width",
+   "rect": {
+    "left": 1467,
+    "top": 412,
+    "right": 1503,
+    "bottom": 423
+   },
+   "words": [
+    {
+     "text": "Width",
+     "rect": {
+      "left": 1467,
+      "top": 412,
+      "right": 1503,
+      "bottom": 423
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "also refer to one such electronic document.[51",
+   "rect": {
+    "left": 479,
+    "top": 428,
+    "right": 799,
+    "bottom": 445
+   },
+   "words": [
+    {
+     "text": "also",
+     "rect": {
+      "left": 479,
+      "top": 432,
+      "right": 508,
+      "bottom": 445
+     }
+    },
+    {
+     "text": "refer",
+     "rect": {
+      "left": 513,
+      "top": 432,
+      "right": 546,
+      "bottom": 445
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 550,
+      "top": 432,
+      "right": 563,
+      "bottom": 445
+     }
+    },
+    {
+     "text": "one",
+     "rect": {
+      "left": 568,
+      "top": 435,
+      "right": 594,
+      "bottom": 445
+     }
+    },
+    {
+     "text": "such",
+     "rect": {
+      "left": 599,
+      "top": 432,
+      "right": 632,
+      "bottom": 445
+     }
+    },
+    {
+     "text": "electronic",
+     "rect": {
+      "left": 637,
+      "top": 432,
+      "right": 706,
+      "bottom": 445
+     }
+    },
+    {
+     "text": "document.[51",
+     "rect": {
+      "left": 710,
+      "top": 428,
+      "right": 799,
+      "bottom": 445
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Spreadsheet risk",
+   "rect": {
+    "left": 224,
+    "top": 437,
+    "right": 328,
+    "bottom": 450
+   },
+   "words": [
+    {
+     "text": "Spreadsheet",
+     "rect": {
+      "left": 224,
+      "top": 437,
+      "right": 303,
+      "bottom": 450
+     }
+    },
+    {
+     "text": "risk",
+     "rect": {
+      "left": 307,
+      "top": 437,
+      "right": 328,
+      "bottom": 447
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "O Standard",
+   "rect": {
+    "left": 1467,
+    "top": 445,
+    "right": 1548,
+    "bottom": 463
+   },
+   "words": [
+    {
+     "text": "O",
+     "rect": {
+      "left": 1467,
+      "top": 445,
+      "right": 1485,
+      "bottom": 463
+     }
+    },
+    {
+     "text": "Standard",
+     "rect": {
+      "left": 1492,
+      "top": 450,
+      "right": 1548,
+      "bottom": 461
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "A spreadsheet being edited in",
+   "rect": {
+    "left": 1173,
+    "top": 460,
+    "right": 1360,
+    "bottom": 474
+   },
+   "words": [
+    {
+     "text": "A",
+     "rect": {
+      "left": 1173,
+      "top": 460,
+      "right": 1183,
+      "bottom": 471
+     }
+    },
+    {
+     "text": "spreadsheet",
+     "rect": {
+      "left": 1187,
+      "top": 460,
+      "right": 1264,
+      "bottom": 473
+     }
+    },
+    {
+     "text": "being",
+     "rect": {
+      "left": 1269,
+      "top": 460,
+      "right": 1302,
+      "bottom": 474
+     }
+    },
+    {
+     "text": "edited",
+     "rect": {
+      "left": 1307,
+      "top": 460,
+      "right": 1345,
+      "bottom": 471
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 1350,
+      "top": 460,
+      "right": 1360,
+      "bottom": 471
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "See also",
+   "rect": {
+    "left": 224,
+    "top": 465,
+    "right": 278,
+    "bottom": 476
+   },
+   "words": [
+    {
+     "text": "See",
+     "rect": {
+      "left": 224,
+      "top": 465,
+      "right": 248,
+      "bottom": 476
+     }
+    },
+    {
+     "text": "also",
+     "rect": {
+      "left": 252,
+      "top": 465,
+      "right": 278,
+      "bottom": 476
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "In modern spreadsheet applications, several spreadsheets, often known as \"worksheets\" or",
+   "rect": {
+    "left": 480,
+    "top": 474,
+    "right": 1133,
+    "bottom": 489
+   },
+   "words": [
+    {
+     "text": "In",
+     "rect": {
+      "left": 480,
+      "top": 474,
+      "right": 492,
+      "bottom": 487
+     }
+    },
+    {
+     "text": "modern",
+     "rect": {
+      "left": 497,
+      "top": 474,
+      "right": 550,
+      "bottom": 487
+     }
+    },
+    {
+     "text": "spreadsheet",
+     "rect": {
+      "left": 556,
+      "top": 474,
+      "right": 643,
+      "bottom": 489
+     }
+    },
+    {
+     "text": "applications,",
+     "rect": {
+      "left": 648,
+      "top": 474,
+      "right": 736,
+      "bottom": 489
+     }
+    },
+    {
+     "text": "several",
+     "rect": {
+      "left": 742,
+      "top": 474,
+      "right": 792,
+      "bottom": 487
+     }
+    },
+    {
+     "text": "spreadsheets,",
+     "rect": {
+      "left": 798,
+      "top": 474,
+      "right": 897,
+      "bottom": 489
+     }
+    },
+    {
+     "text": "often",
+     "rect": {
+      "left": 902,
+      "top": 474,
+      "right": 937,
+      "bottom": 487
+     }
+    },
+    {
+     "text": "known",
+     "rect": {
+      "left": 943,
+      "top": 474,
+      "right": 988,
+      "bottom": 487
+     }
+    },
+    {
+     "text": "as",
+     "rect": {
+      "left": 993,
+      "top": 477,
+      "right": 1010,
+      "bottom": 487
+     }
+    },
+    {
+     "text": "\"worksheets\"",
+     "rect": {
+      "left": 1014,
+      "top": 474,
+      "right": 1114,
+      "bottom": 487
+     }
+    },
+    {
+     "text": "or",
+     "rect": {
+      "left": 1118,
+      "top": 477,
+      "right": 1133,
+      "bottom": 487
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "O Wide",
+   "rect": {
+    "left": 1467,
+    "top": 477,
+    "right": 1523,
+    "bottom": 496
+   },
+   "words": [
+    {
+     "text": "O",
+     "rect": {
+      "left": 1467,
+      "top": 477,
+      "right": 1486,
+      "bottom": 496
+     }
+    },
+    {
+     "text": "Wide",
+     "rect": {
+      "left": 1491,
+      "top": 482,
+      "right": 1523,
+      "bottom": 493
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "LibreOffice Calc, showing a table of",
+   "rect": {
+    "left": 1175,
+    "top": 480,
+    "right": 1397,
+    "bottom": 494
+   },
+   "words": [
+    {
+     "text": "LibreOffice",
+     "rect": {
+      "left": 1175,
+      "top": 480,
+      "right": 1242,
+      "bottom": 491
+     }
+    },
+    {
+     "text": "Calc,",
+     "rect": {
+      "left": 1246,
+      "top": 480,
+      "right": 1277,
+      "bottom": 492
+     }
+    },
+    {
+     "text": "showing",
+     "rect": {
+      "left": 1282,
+      "top": 480,
+      "right": 1333,
+      "bottom": 494
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 1338,
+      "top": 482,
+      "right": 1345,
+      "bottom": 491
+     }
+    },
+    {
+     "text": "table",
+     "rect": {
+      "left": 1349,
+      "top": 480,
+      "right": 1380,
+      "bottom": 491
+     }
+    },
+    {
+     "text": "of",
+     "rect": {
+      "left": 1384,
+      "top": 480,
+      "right": 1397,
+      "bottom": 491
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Notes",
+   "rect": {
+    "left": 224,
+    "top": 493,
+    "right": 260,
+    "bottom": 504
+   },
+   "words": [
+    {
+     "text": "Notes",
+     "rect": {
+      "left": 224,
+      "top": 493,
+      "right": 260,
+      "bottom": 504
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "simply \"sheets\", are gathered together to form a \"workbook\". A workbook is physically",
+   "rect": {
+    "left": 479,
+    "top": 500,
+    "right": 1089,
+    "bottom": 516
+   },
+   "words": [
+    {
+     "text": "simply",
+     "rect": {
+      "left": 479,
+      "top": 500,
+      "right": 524,
+      "bottom": 516
+     }
+    },
+    {
+     "text": "\"sheets\",",
+     "rect": {
+      "left": 529,
+      "top": 500,
+      "right": 591,
+      "bottom": 515
+     }
+    },
+    {
+     "text": "are",
+     "rect": {
+      "left": 596,
+      "top": 503,
+      "right": 619,
+      "bottom": 513
+     }
+    },
+    {
+     "text": "gathered",
+     "rect": {
+      "left": 624,
+      "top": 500,
+      "right": 686,
+      "bottom": 516
+     }
+    },
+    {
+     "text": "together",
+     "rect": {
+      "left": 691,
+      "top": 500,
+      "right": 750,
+      "bottom": 516
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 754,
+      "top": 500,
+      "right": 767,
+      "bottom": 513
+     }
+    },
+    {
+     "text": "form",
+     "rect": {
+      "left": 772,
+      "top": 500,
+      "right": 804,
+      "bottom": 513
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 809,
+      "top": 503,
+      "right": 817,
+      "bottom": 513
+     }
+    },
+    {
+     "text": "\"workbook\".",
+     "rect": {
+      "left": 822,
+      "top": 500,
+      "right": 912,
+      "bottom": 513
+     }
+    },
+    {
+     "text": "A",
+     "rect": {
+      "left": 916,
+      "top": 500,
+      "right": 928,
+      "bottom": 513
+     }
+    },
+    {
+     "text": "workbook",
+     "rect": {
+      "left": 931,
+      "top": 500,
+      "right": 1000,
+      "bottom": 513
+     }
+    },
+    {
+     "text": "is",
+     "rect": {
+      "left": 1005,
+      "top": 500,
+      "right": 1015,
+      "bottom": 513
+     }
+    },
+    {
+     "text": "physically",
+     "rect": {
+      "left": 1021,
+      "top": 500,
+      "right": 1089,
+      "bottom": 516
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "data, graphs with data from the tables,",
+   "rect": {
+    "left": 1174,
+    "top": 500,
+    "right": 1413,
+    "bottom": 514
+   },
+   "words": [
+    {
+     "text": "data,",
+     "rect": {
+      "left": 1174,
+      "top": 500,
+      "right": 1204,
+      "bottom": 512
+     }
+    },
+    {
+     "text": "graphs",
+     "rect": {
+      "left": 1209,
+      "top": 500,
+      "right": 1252,
+      "bottom": 514
+     }
+    },
+    {
+     "text": "with",
+     "rect": {
+      "left": 1256,
+      "top": 500,
+      "right": 1281,
+      "bottom": 511
+     }
+    },
+    {
+     "text": "data",
+     "rect": {
+      "left": 1285,
+      "top": 500,
+      "right": 1313,
+      "bottom": 511
+     }
+    },
+    {
+     "text": "from",
+     "rect": {
+      "left": 1317,
+      "top": 500,
+      "right": 1345,
+      "bottom": 511
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 1349,
+      "top": 500,
+      "right": 1368,
+      "bottom": 511
+     }
+    },
+    {
+     "text": "tables,",
+     "rect": {
+      "left": 1372,
+      "top": 500,
+      "right": 1413,
+      "bottom": 512
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "and formatted cells",
+   "rect": {
+    "left": 1174,
+    "top": 520,
+    "right": 1293,
+    "bottom": 531
+   },
+   "words": [
+    {
+     "text": "and",
+     "rect": {
+      "left": 1174,
+      "top": 520,
+      "right": 1197,
+      "bottom": 531
+     }
+    },
+    {
+     "text": "formatted",
+     "rect": {
+      "left": 1201,
+      "top": 520,
+      "right": 1261,
+      "bottom": 531
+     }
+    },
+    {
+     "text": "cells",
+     "rect": {
+      "left": 1265,
+      "top": 520,
+      "right": 1293,
+      "bottom": 531
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "References",
+   "rect": {
+    "left": 224,
+    "top": 521,
+    "right": 295,
+    "bottom": 532
+   },
+   "words": [
+    {
+     "text": "References",
+     "rect": {
+      "left": 224,
+      "top": 521,
+      "right": 295,
+      "bottom": 532
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Color",
+   "rect": {
+    "left": 1468,
+    "top": 523,
+    "right": 1501,
+    "bottom": 534
+   },
+   "words": [
+    {
+     "text": "Color",
+     "rect": {
+      "left": 1468,
+      "top": 523,
+      "right": 1501,
+      "bottom": 534
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "represented by a file containing all the data for the book, the sheets, and the cells with the",
+   "rect": {
+    "left": 479,
+    "top": 526,
+    "right": 1114,
+    "bottom": 542
+   },
+   "words": [
+    {
+     "text": "represented",
+     "rect": {
+      "left": 479,
+      "top": 526,
+      "right": 564,
+      "bottom": 541
+     }
+    },
+    {
+     "text": "by",
+     "rect": {
+      "left": 569,
+      "top": 526,
+      "right": 586,
+      "bottom": 542
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 590,
+      "top": 529,
+      "right": 599,
+      "bottom": 539
+     }
+    },
+    {
+     "text": "file",
+     "rect": {
+      "left": 603,
+      "top": 526,
+      "right": 623,
+      "bottom": 539
+     }
+    },
+    {
+     "text": "containing",
+     "rect": {
+      "left": 629,
+      "top": 526,
+      "right": 701,
+      "bottom": 542
+     }
+    },
+    {
+     "text": "all",
+     "rect": {
+      "left": 706,
+      "top": 526,
+      "right": 721,
+      "bottom": 539
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 726,
+      "top": 526,
+      "right": 748,
+      "bottom": 539
+     }
+    },
+    {
+     "text": "data",
+     "rect": {
+      "left": 753,
+      "top": 526,
+      "right": 784,
+      "bottom": 539
+     }
+    },
+    {
+     "text": "for",
+     "rect": {
+      "left": 788,
+      "top": 526,
+      "right": 807,
+      "bottom": 539
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 811,
+      "top": 526,
+      "right": 833,
+      "bottom": 539
+     }
+    },
+    {
+     "text": "book,",
+     "rect": {
+      "left": 839,
+      "top": 526,
+      "right": 876,
+      "bottom": 541
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 882,
+      "top": 526,
+      "right": 904,
+      "bottom": 539
+     }
+    },
+    {
+     "text": "sheets,",
+     "rect": {
+      "left": 909,
+      "top": 526,
+      "right": 959,
+      "bottom": 541
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 965,
+      "top": 526,
+      "right": 991,
+      "bottom": 539
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 996,
+      "top": 526,
+      "right": 1018,
+      "bottom": 539
+     }
+    },
+    {
+     "text": "cells",
+     "rect": {
+      "left": 1023,
+      "top": 526,
+      "right": 1054,
+      "bottom": 539
+     }
+    },
+    {
+     "text": "with",
+     "rect": {
+      "left": 1059,
+      "top": 526,
+      "right": 1087,
+      "bottom": 539
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 1091,
+      "top": 526,
+      "right": 1114,
+      "bottom": 539
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "External links",
+   "rect": {
+    "left": 224,
+    "top": 549,
+    "right": 306,
+    "bottom": 560
+   },
+   "words": [
+    {
+     "text": "External",
+     "rect": {
+      "left": 224,
+      "top": 549,
+      "right": 274,
+      "bottom": 560
+     }
+    },
+    {
+     "text": "links",
+     "rect": {
+      "left": 279,
+      "top": 549,
+      "right": 306,
+      "bottom": 560
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "sheets. Worksheets are normally represented by tabs that flip between pages, each one",
+   "rect": {
+    "left": 479,
+    "top": 552,
+    "right": 1101,
+    "bottom": 568
+   },
+   "words": [
+    {
+     "text": "sheets.",
+     "rect": {
+      "left": 479,
+      "top": 552,
+      "right": 529,
+      "bottom": 565
+     }
+    },
+    {
+     "text": "Worksheets",
+     "rect": {
+      "left": 535,
+      "top": 552,
+      "right": 619,
+      "bottom": 565
+     }
+    },
+    {
+     "text": "are",
+     "rect": {
+      "left": 624,
+      "top": 555,
+      "right": 646,
+      "bottom": 565
+     }
+    },
+    {
+     "text": "normally",
+     "rect": {
+      "left": 652,
+      "top": 552,
+      "right": 712,
+      "bottom": 568
+     }
+    },
+    {
+     "text": "represented",
+     "rect": {
+      "left": 717,
+      "top": 552,
+      "right": 801,
+      "bottom": 568
+     }
+    },
+    {
+     "text": "by",
+     "rect": {
+      "left": 806,
+      "top": 552,
+      "right": 823,
+      "bottom": 568
+     }
+    },
+    {
+     "text": "tabs",
+     "rect": {
+      "left": 827,
+      "top": 552,
+      "right": 857,
+      "bottom": 565
+     }
+    },
+    {
+     "text": "that",
+     "rect": {
+      "left": 862,
+      "top": 552,
+      "right": 889,
+      "bottom": 565
+     }
+    },
+    {
+     "text": "flip",
+     "rect": {
+      "left": 893,
+      "top": 552,
+      "right": 913,
+      "bottom": 568
+     }
+    },
+    {
+     "text": "between",
+     "rect": {
+      "left": 918,
+      "top": 552,
+      "right": 978,
+      "bottom": 565
+     }
+    },
+    {
+     "text": "pages,",
+     "rect": {
+      "left": 983,
+      "top": 555,
+      "right": 1030,
+      "bottom": 568
+     }
+    },
+    {
+     "text": "each",
+     "rect": {
+      "left": 1036,
+      "top": 552,
+      "right": 1069,
+      "bottom": 565
+     }
+    },
+    {
+     "text": "one",
+     "rect": {
+      "left": 1075,
+      "top": 555,
+      "right": 1101,
+      "bottom": 565
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "O",
+   "rect": {
+    "left": 1467,
+    "top": 556,
+    "right": 1486,
+    "bottom": 575
+   },
+   "words": [
+    {
+     "text": "O",
+     "rect": {
+      "left": 1467,
+      "top": 556,
+      "right": 1486,
+      "bottom": 575
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Automatic",
+   "rect": {
+    "left": 1491,
+    "top": 561,
+    "right": 1554,
+    "bottom": 572
+   },
+   "words": [
+    {
+     "text": "Automatic",
+     "rect": {
+      "left": 1491,
+      "top": 561,
+      "right": 1554,
+      "bottom": 572
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "containing one of the sheets, although Numbers changes this model significantly. Cells in a multi-sheet book add the sheet name to",
+   "rect": {
+    "left": 479,
+    "top": 578,
+    "right": 1407,
+    "bottom": 594
+   },
+   "words": [
+    {
+     "text": "containing",
+     "rect": {
+      "left": 479,
+      "top": 578,
+      "right": 551,
+      "bottom": 594
+     }
+    },
+    {
+     "text": "one",
+     "rect": {
+      "left": 557,
+      "top": 581,
+      "right": 583,
+      "bottom": 591
+     }
+    },
+    {
+     "text": "of",
+     "rect": {
+      "left": 588,
+      "top": 578,
+      "right": 601,
+      "bottom": 591
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 605,
+      "top": 578,
+      "right": 627,
+      "bottom": 591
+     }
+    },
+    {
+     "text": "sheets,",
+     "rect": {
+      "left": 632,
+      "top": 578,
+      "right": 682,
+      "bottom": 593
+     }
+    },
+    {
+     "text": "although",
+     "rect": {
+      "left": 688,
+      "top": 578,
+      "right": 749,
+      "bottom": 594
+     }
+    },
+    {
+     "text": "Numbers",
+     "rect": {
+      "left": 755,
+      "top": 578,
+      "right": 818,
+      "bottom": 591
+     }
+    },
+    {
+     "text": "changes",
+     "rect": {
+      "left": 823,
+      "top": 578,
+      "right": 883,
+      "bottom": 594
+     }
+    },
+    {
+     "text": "this",
+     "rect": {
+      "left": 888,
+      "top": 578,
+      "right": 912,
+      "bottom": 591
+     }
+    },
+    {
+     "text": "model",
+     "rect": {
+      "left": 918,
+      "top": 578,
+      "right": 960,
+      "bottom": 591
+     }
+    },
+    {
+     "text": "significantly.",
+     "rect": {
+      "left": 966,
+      "top": 578,
+      "right": 1050,
+      "bottom": 594
+     }
+    },
+    {
+     "text": "Cells",
+     "rect": {
+      "left": 1056,
+      "top": 578,
+      "right": 1091,
+      "bottom": 591
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 1096,
+      "top": 578,
+      "right": 1108,
+      "bottom": 591
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 1113,
+      "top": 581,
+      "right": 1121,
+      "bottom": 591
+     }
+    },
+    {
+     "text": "multi-sheet",
+     "rect": {
+      "left": 1127,
+      "top": 578,
+      "right": 1204,
+      "bottom": 591
+     }
+    },
+    {
+     "text": "book",
+     "rect": {
+      "left": 1209,
+      "top": 578,
+      "right": 1243,
+      "bottom": 591
+     }
+    },
+    {
+     "text": "add",
+     "rect": {
+      "left": 1248,
+      "top": 578,
+      "right": 1274,
+      "bottom": 591
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 1279,
+      "top": 578,
+      "right": 1301,
+      "bottom": 591
+     }
+    },
+    {
+     "text": "sheet",
+     "rect": {
+      "left": 1306,
+      "top": 578,
+      "right": 1345,
+      "bottom": 591
+     }
+    },
+    {
+     "text": "name",
+     "rect": {
+      "left": 1350,
+      "top": 581,
+      "right": 1389,
+      "bottom": 591
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 1394,
+      "top": 578,
+      "right": 1407,
+      "bottom": 591
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "O Light",
+   "rect": {
+    "left": 1467,
+    "top": 588,
+    "right": 1522,
+    "bottom": 607
+   },
+   "words": [
+    {
+     "text": "O",
+     "rect": {
+      "left": 1467,
+      "top": 588,
+      "right": 1485,
+      "bottom": 606
+     }
+    },
+    {
+     "text": "Light",
+     "rect": {
+      "left": 1492,
+      "top": 593,
+      "right": 1522,
+      "bottom": 607
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "their reference, for instance, \"Sheet 1 'CIO\". Some systems extend this syntax to allow cell references to different workbooks.",
+   "rect": {
+    "left": 479,
+    "top": 604,
+    "right": 1360,
+    "bottom": 620
+   },
+   "words": [
+    {
+     "text": "their",
+     "rect": {
+      "left": 479,
+      "top": 604,
+      "right": 510,
+      "bottom": 617
+     }
+    },
+    {
+     "text": "reference,",
+     "rect": {
+      "left": 515,
+      "top": 604,
+      "right": 586,
+      "bottom": 619
+     }
+    },
+    {
+     "text": "for",
+     "rect": {
+      "left": 591,
+      "top": 604,
+      "right": 610,
+      "bottom": 617
+     }
+    },
+    {
+     "text": "instance,",
+     "rect": {
+      "left": 615,
+      "top": 604,
+      "right": 677,
+      "bottom": 619
+     }
+    },
+    {
+     "text": "\"Sheet",
+     "rect": {
+      "left": 683,
+      "top": 604,
+      "right": 730,
+      "bottom": 617
+     }
+    },
+    {
+     "text": "1",
+     "rect": {
+      "left": 736,
+      "top": 604,
+      "right": 741,
+      "bottom": 617
+     }
+    },
+    {
+     "text": "'CIO\".",
+     "rect": {
+      "left": 744,
+      "top": 604,
+      "right": 786,
+      "bottom": 617
+     }
+    },
+    {
+     "text": "Some",
+     "rect": {
+      "left": 792,
+      "top": 604,
+      "right": 833,
+      "bottom": 617
+     }
+    },
+    {
+     "text": "systems",
+     "rect": {
+      "left": 838,
+      "top": 604,
+      "right": 896,
+      "bottom": 620
+     }
+    },
+    {
+     "text": "extend",
+     "rect": {
+      "left": 901,
+      "top": 604,
+      "right": 948,
+      "bottom": 617
+     }
+    },
+    {
+     "text": "this",
+     "rect": {
+      "left": 954,
+      "top": 604,
+      "right": 978,
+      "bottom": 617
+     }
+    },
+    {
+     "text": "syntax",
+     "rect": {
+      "left": 983,
+      "top": 604,
+      "right": 1029,
+      "bottom": 620
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 1034,
+      "top": 604,
+      "right": 1047,
+      "bottom": 617
+     }
+    },
+    {
+     "text": "allow",
+     "rect": {
+      "left": 1052,
+      "top": 604,
+      "right": 1088,
+      "bottom": 617
+     }
+    },
+    {
+     "text": "cell",
+     "rect": {
+      "left": 1093,
+      "top": 604,
+      "right": 1116,
+      "bottom": 617
+     }
+    },
+    {
+     "text": "references",
+     "rect": {
+      "left": 1122,
+      "top": 604,
+      "right": 1196,
+      "bottom": 617
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 1201,
+      "top": 604,
+      "right": 1214,
+      "bottom": 617
+     }
+    },
+    {
+     "text": "different",
+     "rect": {
+      "left": 1219,
+      "top": 604,
+      "right": 1276,
+      "bottom": 617
+     }
+    },
+    {
+     "text": "workbooks.",
+     "rect": {
+      "left": 1280,
+      "top": 604,
+      "right": 1360,
+      "bottom": 617
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "O Dark",
+   "rect": {
+    "left": 1467,
+    "top": 620,
+    "right": 1521,
+    "bottom": 639
+   },
+   "words": [
+    {
+     "text": "O",
+     "rect": {
+      "left": 1467,
+      "top": 620,
+      "right": 1486,
+      "bottom": 639
+     }
+    },
+    {
+     "text": "Dark",
+     "rect": {
+      "left": 1492,
+      "top": 625,
+      "right": 1521,
+      "bottom": 636
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Spreadsheet users can adjust any stored value and observe the effects on calculated values. This makes the spreadsheet useful for",
+   "rect": {
+    "left": 479,
+    "top": 646,
+    "right": 1413,
+    "bottom": 662
+   },
+   "words": [
+    {
+     "text": "Spreadsheet",
+     "rect": {
+      "left": 479,
+      "top": 646,
+      "right": 570,
+      "bottom": 661
+     }
+    },
+    {
+     "text": "users",
+     "rect": {
+      "left": 575,
+      "top": 649,
+      "right": 613,
+      "bottom": 659
+     }
+    },
+    {
+     "text": "can",
+     "rect": {
+      "left": 618,
+      "top": 649,
+      "right": 643,
+      "bottom": 659
+     }
+    },
+    {
+     "text": "adjust",
+     "rect": {
+      "left": 648,
+      "top": 646,
+      "right": 691,
+      "bottom": 662
+     }
+    },
+    {
+     "text": "any",
+     "rect": {
+      "left": 695,
+      "top": 649,
+      "right": 721,
+      "bottom": 662
+     }
+    },
+    {
+     "text": "stored",
+     "rect": {
+      "left": 726,
+      "top": 646,
+      "right": 769,
+      "bottom": 659
+     }
+    },
+    {
+     "text": "value",
+     "rect": {
+      "left": 774,
+      "top": 646,
+      "right": 812,
+      "bottom": 659
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 817,
+      "top": 646,
+      "right": 843,
+      "bottom": 659
+     }
+    },
+    {
+     "text": "observe",
+     "rect": {
+      "left": 848,
+      "top": 646,
+      "right": 905,
+      "bottom": 659
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 909,
+      "top": 646,
+      "right": 931,
+      "bottom": 659
+     }
+    },
+    {
+     "text": "effects",
+     "rect": {
+      "left": 936,
+      "top": 646,
+      "right": 982,
+      "bottom": 659
+     }
+    },
+    {
+     "text": "on",
+     "rect": {
+      "left": 988,
+      "top": 649,
+      "right": 1004,
+      "bottom": 659
+     }
+    },
+    {
+     "text": "calculated",
+     "rect": {
+      "left": 1010,
+      "top": 646,
+      "right": 1081,
+      "bottom": 659
+     }
+    },
+    {
+     "text": "values.",
+     "rect": {
+      "left": 1086,
+      "top": 646,
+      "right": 1136,
+      "bottom": 659
+     }
+    },
+    {
+     "text": "This",
+     "rect": {
+      "left": 1141,
+      "top": 646,
+      "right": 1171,
+      "bottom": 659
+     }
+    },
+    {
+     "text": "makes",
+     "rect": {
+      "left": 1176,
+      "top": 646,
+      "right": 1222,
+      "bottom": 659
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 1227,
+      "top": 646,
+      "right": 1249,
+      "bottom": 659
+     }
+    },
+    {
+     "text": "spreadsheet",
+     "rect": {
+      "left": 1254,
+      "top": 646,
+      "right": 1342,
+      "bottom": 661
+     }
+    },
+    {
+     "text": "useful",
+     "rect": {
+      "left": 1347,
+      "top": 646,
+      "right": 1389,
+      "bottom": 659
+     }
+    },
+    {
+     "text": "for",
+     "rect": {
+      "left": 1394,
+      "top": 646,
+      "right": 1413,
+      "bottom": 659
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "\"what-if' analysis since many cases can be rapidly investigated without manual recalculation. Modern spreadsheet software can have",
+   "rect": {
+    "left": 479,
+    "top": 672,
+    "right": 1421,
+    "bottom": 688
+   },
+   "words": [
+    {
+     "text": "\"what-if'",
+     "rect": {
+      "left": 479,
+      "top": 672,
+      "right": 537,
+      "bottom": 685
+     }
+    },
+    {
+     "text": "analysis",
+     "rect": {
+      "left": 542,
+      "top": 672,
+      "right": 599,
+      "bottom": 688
+     }
+    },
+    {
+     "text": "since",
+     "rect": {
+      "left": 604,
+      "top": 672,
+      "right": 641,
+      "bottom": 685
+     }
+    },
+    {
+     "text": "many",
+     "rect": {
+      "left": 646,
+      "top": 675,
+      "right": 685,
+      "bottom": 688
+     }
+    },
+    {
+     "text": "cases",
+     "rect": {
+      "left": 690,
+      "top": 675,
+      "right": 731,
+      "bottom": 685
+     }
+    },
+    {
+     "text": "can",
+     "rect": {
+      "left": 736,
+      "top": 675,
+      "right": 761,
+      "bottom": 685
+     }
+    },
+    {
+     "text": "be",
+     "rect": {
+      "left": 766,
+      "top": 672,
+      "right": 783,
+      "bottom": 685
+     }
+    },
+    {
+     "text": "rapidly",
+     "rect": {
+      "left": 789,
+      "top": 672,
+      "right": 835,
+      "bottom": 688
+     }
+    },
+    {
+     "text": "investigated",
+     "rect": {
+      "left": 840,
+      "top": 672,
+      "right": 924,
+      "bottom": 688
+     }
+    },
+    {
+     "text": "without",
+     "rect": {
+      "left": 929,
+      "top": 672,
+      "right": 980,
+      "bottom": 685
+     }
+    },
+    {
+     "text": "manual",
+     "rect": {
+      "left": 985,
+      "top": 672,
+      "right": 1037,
+      "bottom": 685
+     }
+    },
+    {
+     "text": "recalculation.",
+     "rect": {
+      "left": 1042,
+      "top": 672,
+      "right": 1135,
+      "bottom": 685
+     }
+    },
+    {
+     "text": "Modern",
+     "rect": {
+      "left": 1141,
+      "top": 672,
+      "right": 1194,
+      "bottom": 685
+     }
+    },
+    {
+     "text": "spreadsheet",
+     "rect": {
+      "left": 1199,
+      "top": 672,
+      "right": 1287,
+      "bottom": 688
+     }
+    },
+    {
+     "text": "software",
+     "rect": {
+      "left": 1292,
+      "top": 672,
+      "right": 1352,
+      "bottom": 685
+     }
+    },
+    {
+     "text": "can",
+     "rect": {
+      "left": 1357,
+      "top": 675,
+      "right": 1382,
+      "bottom": 685
+     }
+    },
+    {
+     "text": "have",
+     "rect": {
+      "left": 1387,
+      "top": 672,
+      "right": 1421,
+      "bottom": 685
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "multiple interacting sheets and can display data either as text and numerals or in graphical form.",
+   "rect": {
+    "left": 479,
+    "top": 698,
+    "right": 1157,
+    "bottom": 714
+   },
+   "words": [
+    {
+     "text": "multiple",
+     "rect": {
+      "left": 479,
+      "top": 698,
+      "right": 534,
+      "bottom": 713
+     }
+    },
+    {
+     "text": "interacting",
+     "rect": {
+      "left": 539,
+      "top": 698,
+      "right": 612,
+      "bottom": 714
+     }
+    },
+    {
+     "text": "sheets",
+     "rect": {
+      "left": 617,
+      "top": 698,
+      "right": 663,
+      "bottom": 711
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 669,
+      "top": 698,
+      "right": 694,
+      "bottom": 711
+     }
+    },
+    {
+     "text": "can",
+     "rect": {
+      "left": 700,
+      "top": 701,
+      "right": 725,
+      "bottom": 711
+     }
+    },
+    {
+     "text": "display",
+     "rect": {
+      "left": 730,
+      "top": 698,
+      "right": 779,
+      "bottom": 714
+     }
+    },
+    {
+     "text": "data",
+     "rect": {
+      "left": 784,
+      "top": 698,
+      "right": 815,
+      "bottom": 711
+     }
+    },
+    {
+     "text": "either",
+     "rect": {
+      "left": 820,
+      "top": 698,
+      "right": 860,
+      "bottom": 711
+     }
+    },
+    {
+     "text": "as",
+     "rect": {
+      "left": 864,
+      "top": 701,
+      "right": 880,
+      "bottom": 711
+     }
+    },
+    {
+     "text": "text",
+     "rect": {
+      "left": 885,
+      "top": 698,
+      "right": 911,
+      "bottom": 711
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 916,
+      "top": 698,
+      "right": 942,
+      "bottom": 711
+     }
+    },
+    {
+     "text": "numerals",
+     "rect": {
+      "left": 947,
+      "top": 698,
+      "right": 1012,
+      "bottom": 711
+     }
+    },
+    {
+     "text": "or",
+     "rect": {
+      "left": 1017,
+      "top": 701,
+      "right": 1031,
+      "bottom": 711
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 1036,
+      "top": 698,
+      "right": 1047,
+      "bottom": 711
+     }
+    },
+    {
+     "text": "graphical",
+     "rect": {
+      "left": 1053,
+      "top": 698,
+      "right": 1117,
+      "bottom": 714
+     }
+    },
+    {
+     "text": "form.",
+     "rect": {
+      "left": 1122,
+      "top": 698,
+      "right": 1157,
+      "bottom": 711
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Besides performing basic arithmetic and mathematical functions, modern spreadsheets provide built-in functions for common financial",
+   "rect": {
+    "left": 480,
+    "top": 740,
+    "right": 1424,
+    "bottom": 756
+   },
+   "words": [
+    {
+     "text": "Besides",
+     "rect": {
+      "left": 480,
+      "top": 740,
+      "right": 535,
+      "bottom": 753
+     }
+    },
+    {
+     "text": "performing",
+     "rect": {
+      "left": 541,
+      "top": 740,
+      "right": 616,
+      "bottom": 756
+     }
+    },
+    {
+     "text": "basic",
+     "rect": {
+      "left": 622,
+      "top": 740,
+      "right": 659,
+      "bottom": 753
+     }
+    },
+    {
+     "text": "arithmetic",
+     "rect": {
+      "left": 663,
+      "top": 740,
+      "right": 732,
+      "bottom": 753
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 737,
+      "top": 740,
+      "right": 763,
+      "bottom": 753
+     }
+    },
+    {
+     "text": "mathematical",
+     "rect": {
+      "left": 768,
+      "top": 740,
+      "right": 863,
+      "bottom": 752
+     }
+    },
+    {
+     "text": "functions,",
+     "rect": {
+      "left": 868,
+      "top": 740,
+      "right": 935,
+      "bottom": 755
+     }
+    },
+    {
+     "text": "modern",
+     "rect": {
+      "left": 941,
+      "top": 740,
+      "right": 994,
+      "bottom": 753
+     }
+    },
+    {
+     "text": "spreadsheets",
+     "rect": {
+      "left": 999,
+      "top": 740,
+      "right": 1095,
+      "bottom": 756
+     }
+    },
+    {
+     "text": "provide",
+     "rect": {
+      "left": 1100,
+      "top": 740,
+      "right": 1152,
+      "bottom": 756
+     }
+    },
+    {
+     "text": "built-in",
+     "rect": {
+      "left": 1157,
+      "top": 740,
+      "right": 1203,
+      "bottom": 753
+     }
+    },
+    {
+     "text": "functions",
+     "rect": {
+      "left": 1208,
+      "top": 740,
+      "right": 1272,
+      "bottom": 753
+     }
+    },
+    {
+     "text": "for",
+     "rect": {
+      "left": 1277,
+      "top": 740,
+      "right": 1295,
+      "bottom": 753
+     }
+    },
+    {
+     "text": "common",
+     "rect": {
+      "left": 1300,
+      "top": 743,
+      "right": 1360,
+      "bottom": 753
+     }
+    },
+    {
+     "text": "financial",
+     "rect": {
+      "left": 1366,
+      "top": 740,
+      "right": 1424,
+      "bottom": 752
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "accountancy and statistical operations. Such calculations as net present value, standard deviation, or regression analysis can be",
+   "rect": {
+    "left": 479,
+    "top": 766,
+    "right": 1387,
+    "bottom": 782
+   },
+   "words": [
+    {
+     "text": "accountancy",
+     "rect": {
+      "left": 479,
+      "top": 766,
+      "right": 569,
+      "bottom": 782
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 573,
+      "top": 766,
+      "right": 599,
+      "bottom": 779
+     }
+    },
+    {
+     "text": "statistical",
+     "rect": {
+      "left": 605,
+      "top": 766,
+      "right": 670,
+      "bottom": 779
+     }
+    },
+    {
+     "text": "operations.",
+     "rect": {
+      "left": 675,
+      "top": 766,
+      "right": 753,
+      "bottom": 781
+     }
+    },
+    {
+     "text": "Such",
+     "rect": {
+      "left": 759,
+      "top": 766,
+      "right": 794,
+      "bottom": 779
+     }
+    },
+    {
+     "text": "calculations",
+     "rect": {
+      "left": 799,
+      "top": 766,
+      "right": 882,
+      "bottom": 779
+     }
+    },
+    {
+     "text": "as",
+     "rect": {
+      "left": 887,
+      "top": 769,
+      "right": 904,
+      "bottom": 779
+     }
+    },
+    {
+     "text": "net",
+     "rect": {
+      "left": 909,
+      "top": 766,
+      "right": 931,
+      "bottom": 779
+     }
+    },
+    {
+     "text": "present",
+     "rect": {
+      "left": 936,
+      "top": 766,
+      "right": 989,
+      "bottom": 781
+     }
+    },
+    {
+     "text": "value,",
+     "rect": {
+      "left": 993,
+      "top": 766,
+      "right": 1035,
+      "bottom": 781
+     }
+    },
+    {
+     "text": "standard",
+     "rect": {
+      "left": 1040,
+      "top": 766,
+      "right": 1102,
+      "bottom": 779
+     }
+    },
+    {
+     "text": "deviation,",
+     "rect": {
+      "left": 1107,
+      "top": 766,
+      "right": 1174,
+      "bottom": 781
+     }
+    },
+    {
+     "text": "or",
+     "rect": {
+      "left": 1180,
+      "top": 769,
+      "right": 1194,
+      "bottom": 779
+     }
+    },
+    {
+     "text": "regression",
+     "rect": {
+      "left": 1199,
+      "top": 766,
+      "right": 1272,
+      "bottom": 781
+     }
+    },
+    {
+     "text": "analysis",
+     "rect": {
+      "left": 1278,
+      "top": 766,
+      "right": 1335,
+      "bottom": 781
+     }
+    },
+    {
+     "text": "can",
+     "rect": {
+      "left": 1340,
+      "top": 769,
+      "right": 1365,
+      "bottom": 779
+     }
+    },
+    {
+     "text": "be",
+     "rect": {
+      "left": 1371,
+      "top": 766,
+      "right": 1387,
+      "bottom": 779
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "applied to tabular data with a pre-programmed function in a formula. Spreadsheet programs also provide conditional expressions,",
+   "rect": {
+    "left": 479,
+    "top": 792,
+    "right": 1392,
+    "bottom": 808
+   },
+   "words": [
+    {
+     "text": "applied",
+     "rect": {
+      "left": 479,
+      "top": 792,
+      "right": 530,
+      "bottom": 808
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 535,
+      "top": 792,
+      "right": 548,
+      "bottom": 805
+     }
+    },
+    {
+     "text": "tabular",
+     "rect": {
+      "left": 553,
+      "top": 792,
+      "right": 602,
+      "bottom": 805
+     }
+    },
+    {
+     "text": "data",
+     "rect": {
+      "left": 606,
+      "top": 792,
+      "right": 637,
+      "bottom": 805
+     }
+    },
+    {
+     "text": "with",
+     "rect": {
+      "left": 641,
+      "top": 792,
+      "right": 669,
+      "bottom": 805
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 675,
+      "top": 795,
+      "right": 683,
+      "bottom": 805
+     }
+    },
+    {
+     "text": "pre-programmed",
+     "rect": {
+      "left": 688,
+      "top": 792,
+      "right": 806,
+      "bottom": 808
+     }
+    },
+    {
+     "text": "function",
+     "rect": {
+      "left": 812,
+      "top": 792,
+      "right": 867,
+      "bottom": 805
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 873,
+      "top": 792,
+      "right": 884,
+      "bottom": 805
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 889,
+      "top": 795,
+      "right": 897,
+      "bottom": 805
+     }
+    },
+    {
+     "text": "formula.",
+     "rect": {
+      "left": 902,
+      "top": 792,
+      "right": 959,
+      "bottom": 805
+     }
+    },
+    {
+     "text": "Spreadsheet",
+     "rect": {
+      "left": 965,
+      "top": 792,
+      "right": 1055,
+      "bottom": 808
+     }
+    },
+    {
+     "text": "programs",
+     "rect": {
+      "left": 1060,
+      "top": 795,
+      "right": 1127,
+      "bottom": 808
+     }
+    },
+    {
+     "text": "also",
+     "rect": {
+      "left": 1132,
+      "top": 792,
+      "right": 1161,
+      "bottom": 805
+     }
+    },
+    {
+     "text": "provide",
+     "rect": {
+      "left": 1166,
+      "top": 792,
+      "right": 1218,
+      "bottom": 808
+     }
+    },
+    {
+     "text": "conditional",
+     "rect": {
+      "left": 1223,
+      "top": 792,
+      "right": 1298,
+      "bottom": 805
+     }
+    },
+    {
+     "text": "expressions,",
+     "rect": {
+      "left": 1304,
+      "top": 792,
+      "right": 1392,
+      "bottom": 808
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "functions to convert between text and numbers, and functions that operate on strings of text.",
+   "rect": {
+    "left": 479,
+    "top": 818,
+    "right": 1130,
+    "bottom": 833
+   },
+   "words": [
+    {
+     "text": "functions",
+     "rect": {
+      "left": 479,
+      "top": 818,
+      "right": 542,
+      "bottom": 831
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 547,
+      "top": 818,
+      "right": 561,
+      "bottom": 831
+     }
+    },
+    {
+     "text": "convert",
+     "rect": {
+      "left": 565,
+      "top": 818,
+      "right": 618,
+      "bottom": 831
+     }
+    },
+    {
+     "text": "between",
+     "rect": {
+      "left": 623,
+      "top": 818,
+      "right": 682,
+      "bottom": 831
+     }
+    },
+    {
+     "text": "text",
+     "rect": {
+      "left": 687,
+      "top": 818,
+      "right": 713,
+      "bottom": 831
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 717,
+      "top": 818,
+      "right": 743,
+      "bottom": 831
+     }
+    },
+    {
+     "text": "numbers,",
+     "rect": {
+      "left": 749,
+      "top": 818,
+      "right": 814,
+      "bottom": 833
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 820,
+      "top": 818,
+      "right": 846,
+      "bottom": 831
+     }
+    },
+    {
+     "text": "functions",
+     "rect": {
+      "left": 851,
+      "top": 818,
+      "right": 914,
+      "bottom": 831
+     }
+    },
+    {
+     "text": "that",
+     "rect": {
+      "left": 919,
+      "top": 818,
+      "right": 946,
+      "bottom": 831
+     }
+    },
+    {
+     "text": "operate",
+     "rect": {
+      "left": 951,
+      "top": 818,
+      "right": 1004,
+      "bottom": 833
+     }
+    },
+    {
+     "text": "on",
+     "rect": {
+      "left": 1009,
+      "top": 821,
+      "right": 1026,
+      "bottom": 831
+     }
+    },
+    {
+     "text": "strings",
+     "rect": {
+      "left": 1031,
+      "top": 818,
+      "right": 1078,
+      "bottom": 833
+     }
+    },
+    {
+     "text": "of",
+     "rect": {
+      "left": 1083,
+      "top": 818,
+      "right": 1097,
+      "bottom": 831
+     }
+    },
+    {
+     "text": "text.",
+     "rect": {
+      "left": 1101,
+      "top": 818,
+      "right": 1130,
+      "bottom": 831
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Spreadsheets have replaced paper-based systems throughout the business world. Although they were first developed for accounting",
+   "rect": {
+    "left": 479,
+    "top": 860,
+    "right": 1416,
+    "bottom": 876
+   },
+   "words": [
+    {
+     "text": "Spreadsheets",
+     "rect": {
+      "left": 479,
+      "top": 860,
+      "right": 577,
+      "bottom": 876
+     }
+    },
+    {
+     "text": "have",
+     "rect": {
+      "left": 583,
+      "top": 860,
+      "right": 616,
+      "bottom": 873
+     }
+    },
+    {
+     "text": "replaced",
+     "rect": {
+      "left": 622,
+      "top": 860,
+      "right": 682,
+      "bottom": 876
+     }
+    },
+    {
+     "text": "paper-based",
+     "rect": {
+      "left": 688,
+      "top": 860,
+      "right": 776,
+      "bottom": 876
+     }
+    },
+    {
+     "text": "systems",
+     "rect": {
+      "left": 782,
+      "top": 860,
+      "right": 839,
+      "bottom": 876
+     }
+    },
+    {
+     "text": "throughout",
+     "rect": {
+      "left": 844,
+      "top": 860,
+      "right": 921,
+      "bottom": 876
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 925,
+      "top": 860,
+      "right": 947,
+      "bottom": 873
+     }
+    },
+    {
+     "text": "business",
+     "rect": {
+      "left": 953,
+      "top": 860,
+      "right": 1015,
+      "bottom": 873
+     }
+    },
+    {
+     "text": "world.",
+     "rect": {
+      "left": 1019,
+      "top": 860,
+      "right": 1061,
+      "bottom": 873
+     }
+    },
+    {
+     "text": "Although",
+     "rect": {
+      "left": 1065,
+      "top": 860,
+      "right": 1128,
+      "bottom": 876
+     }
+    },
+    {
+     "text": "they",
+     "rect": {
+      "left": 1134,
+      "top": 860,
+      "right": 1164,
+      "bottom": 876
+     }
+    },
+    {
+     "text": "were",
+     "rect": {
+      "left": 1168,
+      "top": 863,
+      "right": 1202,
+      "bottom": 873
+     }
+    },
+    {
+     "text": "first",
+     "rect": {
+      "left": 1207,
+      "top": 860,
+      "right": 1233,
+      "bottom": 873
+     }
+    },
+    {
+     "text": "developed",
+     "rect": {
+      "left": 1238,
+      "top": 860,
+      "right": 1311,
+      "bottom": 876
+     }
+    },
+    {
+     "text": "for",
+     "rect": {
+      "left": 1316,
+      "top": 860,
+      "right": 1335,
+      "bottom": 873
+     }
+    },
+    {
+     "text": "accounting",
+     "rect": {
+      "left": 1339,
+      "top": 860,
+      "right": 1416,
+      "bottom": 876
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "or bookkeeping tasks, they now are used extensively in any context where tabular lists are built, sorted, and shared.[71",
+   "rect": {
+    "left": 479,
+    "top": 882,
+    "right": 1312,
+    "bottom": 902
+   },
+   "words": [
+    {
+     "text": "or",
+     "rect": {
+      "left": 479,
+      "top": 889,
+      "right": 493,
+      "bottom": 899
+     }
+    },
+    {
+     "text": "bookkeeping",
+     "rect": {
+      "left": 498,
+      "top": 886,
+      "right": 587,
+      "bottom": 901
+     }
+    },
+    {
+     "text": "tasks,",
+     "rect": {
+      "left": 592,
+      "top": 886,
+      "right": 633,
+      "bottom": 901
+     }
+    },
+    {
+     "text": "they",
+     "rect": {
+      "left": 639,
+      "top": 886,
+      "right": 669,
+      "bottom": 902
+     }
+    },
+    {
+     "text": "now",
+     "rect": {
+      "left": 674,
+      "top": 889,
+      "right": 703,
+      "bottom": 899
+     }
+    },
+    {
+     "text": "are",
+     "rect": {
+      "left": 708,
+      "top": 889,
+      "right": 730,
+      "bottom": 899
+     }
+    },
+    {
+     "text": "used",
+     "rect": {
+      "left": 736,
+      "top": 886,
+      "right": 769,
+      "bottom": 899
+     }
+    },
+    {
+     "text": "extensively",
+     "rect": {
+      "left": 774,
+      "top": 886,
+      "right": 853,
+      "bottom": 902
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 858,
+      "top": 886,
+      "right": 870,
+      "bottom": 899
+     }
+    },
+    {
+     "text": "any",
+     "rect": {
+      "left": 875,
+      "top": 889,
+      "right": 900,
+      "bottom": 902
+     }
+    },
+    {
+     "text": "context",
+     "rect": {
+      "left": 905,
+      "top": 886,
+      "right": 957,
+      "bottom": 899
+     }
+    },
+    {
+     "text": "where",
+     "rect": {
+      "left": 961,
+      "top": 886,
+      "right": 1004,
+      "bottom": 899
+     }
+    },
+    {
+     "text": "tabular",
+     "rect": {
+      "left": 1009,
+      "top": 886,
+      "right": 1058,
+      "bottom": 899
+     }
+    },
+    {
+     "text": "lists",
+     "rect": {
+      "left": 1063,
+      "top": 886,
+      "right": 1090,
+      "bottom": 899
+     }
+    },
+    {
+     "text": "are",
+     "rect": {
+      "left": 1095,
+      "top": 889,
+      "right": 1117,
+      "bottom": 899
+     }
+    },
+    {
+     "text": "built,",
+     "rect": {
+      "left": 1122,
+      "top": 886,
+      "right": 1155,
+      "bottom": 901
+     }
+    },
+    {
+     "text": "sorted,",
+     "rect": {
+      "left": 1160,
+      "top": 886,
+      "right": 1208,
+      "bottom": 901
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 1214,
+      "top": 886,
+      "right": 1240,
+      "bottom": 899
+     }
+    },
+    {
+     "text": "shared.[71",
+     "rect": {
+      "left": 1245,
+      "top": 882,
+      "right": 1312,
+      "bottom": 899
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Basics",
+   "rect": {
+    "left": 480,
+    "top": 941,
+    "right": 545,
+    "bottom": 960
+   },
+   "words": [
+    {
+     "text": "Basics",
+     "rect": {
+      "left": 480,
+      "top": 941,
+      "right": 545,
+      "bottom": 960
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "[ edit ]",
+   "rect": {
+    "left": 559,
+    "top": 949,
+    "right": 593,
+    "bottom": 963
+   },
+   "words": [
+    {
+     "text": "[",
+     "rect": {
+      "left": 559,
+      "top": 949,
+      "right": 562,
+      "bottom": 963
+     }
+    },
+    {
+     "text": "edit",
+     "rect": {
+      "left": 565,
+      "top": 949,
+      "right": 586,
+      "bottom": 960
+     }
+    },
+    {
+     "text": "]",
+     "rect": {
+      "left": 589,
+      "top": 949,
+      "right": 593,
+      "bottom": 963
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "LANPAR, introduced by Remy Landau and Rene Pardo in was the first electronic",
+   "rect": {
+    "left": 480,
+    "top": 986,
+    "right": 1110,
+    "bottom": 1002
+   },
+   "words": [
+    {
+     "text": "LANPAR,",
+     "rect": {
+      "left": 480,
+      "top": 986,
+      "right": 545,
+      "bottom": 1001
+     }
+    },
+    {
+     "text": "introduced",
+     "rect": {
+      "left": 551,
+      "top": 986,
+      "right": 625,
+      "bottom": 999
+     }
+    },
+    {
+     "text": "by",
+     "rect": {
+      "left": 630,
+      "top": 986,
+      "right": 647,
+      "bottom": 1002
+     }
+    },
+    {
+     "text": "Remy",
+     "rect": {
+      "left": 652,
+      "top": 986,
+      "right": 693,
+      "bottom": 1002
+     }
+    },
+    {
+     "text": "Landau",
+     "rect": {
+      "left": 698,
+      "top": 986,
+      "right": 750,
+      "bottom": 999
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 755,
+      "top": 986,
+      "right": 781,
+      "bottom": 999
+     }
+    },
+    {
+     "text": "Rene",
+     "rect": {
+      "left": 787,
+      "top": 986,
+      "right": 824,
+      "bottom": 999
+     }
+    },
+    {
+     "text": "Pardo",
+     "rect": {
+      "left": 830,
+      "top": 986,
+      "right": 872,
+      "bottom": 999
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 877,
+      "top": 986,
+      "right": 888,
+      "bottom": 999
+     }
+    },
+    {
+     "text": "was",
+     "rect": {
+      "left": 952,
+      "top": 989,
+      "right": 980,
+      "bottom": 999
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 984,
+      "top": 986,
+      "right": 1007,
+      "bottom": 999
+     }
+    },
+    {
+     "text": "first",
+     "rect": {
+      "left": 1011,
+      "top": 986,
+      "right": 1037,
+      "bottom": 999
+     }
+    },
+    {
+     "text": "electronic",
+     "rect": {
+      "left": 1042,
+      "top": 986,
+      "right": 1110,
+      "bottom": 999
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Spreadsheet:",
+   "rect": {
+    "left": 1247,
+    "top": 1003,
+    "right": 1301,
+    "bottom": 1011
+   },
+   "words": [
+    {
+     "text": "Spreadsheet:",
+     "rect": {
+      "left": 1247,
+      "top": 1003,
+      "right": 1301,
+      "bottom": 1011
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "spreadsheet on mainframe and time sharing computers-[8] VisiCalc (1979) was the first",
+   "rect": {
+    "left": 479,
+    "top": 1008,
+    "right": 1092,
+    "bottom": 1028
+   },
+   "words": [
+    {
+     "text": "spreadsheet",
+     "rect": {
+      "left": 479,
+      "top": 1012,
+      "right": 567,
+      "bottom": 1027
+     }
+    },
+    {
+     "text": "on",
+     "rect": {
+      "left": 572,
+      "top": 1015,
+      "right": 589,
+      "bottom": 1025
+     }
+    },
+    {
+     "text": "mainframe",
+     "rect": {
+      "left": 594,
+      "top": 1012,
+      "right": 669,
+      "bottom": 1025
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 674,
+      "top": 1012,
+      "right": 700,
+      "bottom": 1025
+     }
+    },
+    {
+     "text": "time",
+     "rect": {
+      "left": 705,
+      "top": 1012,
+      "right": 735,
+      "bottom": 1025
+     }
+    },
+    {
+     "text": "sharing",
+     "rect": {
+      "left": 740,
+      "top": 1012,
+      "right": 791,
+      "bottom": 1028
+     }
+    },
+    {
+     "text": "computers-[8]",
+     "rect": {
+      "left": 797,
+      "top": 1008,
+      "right": 889,
+      "bottom": 1027
+     }
+    },
+    {
+     "text": "VisiCalc",
+     "rect": {
+      "left": 894,
+      "top": 1012,
+      "right": 951,
+      "bottom": 1025
+     }
+    },
+    {
+     "text": "(1979)",
+     "rect": {
+      "left": 957,
+      "top": 1012,
+      "right": 1002,
+      "bottom": 1027
+     }
+    },
+    {
+     "text": "was",
+     "rect": {
+      "left": 1007,
+      "top": 1015,
+      "right": 1035,
+      "bottom": 1025
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 1040,
+      "top": 1012,
+      "right": 1062,
+      "bottom": 1025
+     }
+    },
+    {
+     "text": "first",
+     "rect": {
+      "left": 1066,
+      "top": 1012,
+      "right": 1092,
+      "bottom": 1025
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "A1",
+   "rect": {
+    "left": 1179,
+    "top": 1019,
+    "right": 1193,
+    "bottom": 1029
+   },
+   "words": [
+    {
+     "text": "A1",
+     "rect": {
+      "left": 1179,
+      "top": 1019,
+      "right": 1193,
+      "bottom": 1029
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "*J1i,3S5•",
+   "rect": {
+    "left": 1198,
+    "top": 1021,
+    "right": 1234,
+    "bottom": 1030
+   },
+   "words": [
+    {
+     "text": "*J1i,3S5•",
+     "rect": {
+      "left": 1198,
+      "top": 1021,
+      "right": 1234,
+      "bottom": 1030
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "1 9ve",
+   "rect": {
+    "left": 1381,
+    "top": 1022,
+    "right": 1409,
+    "bottom": 1032
+   },
+   "words": [
+    {
+     "text": "1",
+     "rect": {
+      "left": 1381,
+      "top": 1022,
+      "right": 1383,
+      "bottom": 1032
+     }
+    },
+    {
+     "text": "9ve",
+     "rect": {
+      "left": 1390,
+      "top": 1022,
+      "right": 1409,
+      "bottom": 1029
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}

@@ -1,0 +1,2967 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "chrome.exe",
+  "title": "Create account - Wikipedia - Google Chrome",
+  "class_name": "Chrome_WidgetWin_1",
+  "owner_title": "",
+  "rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  1920,
+  1032
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 68 mirrored 0"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 13,
+  "accessibility": 414,
+  "ocr": 608,
+  "candidates": 0,
+  "total": 1107
+ },
+ "counts": {
+  "accessibility_nodes": 137,
+  "ocr_lines": 42,
+  "candidates": 67,
+  "from_accessibility": 67,
+  "from_ocr": 0,
+  "masked": 2
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Tab search",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 6,
+    "top": 6,
+    "right": 34,
+    "bottom": 34
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "TabItem",
+   "name": "Create account - Wikipedia",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "view_20",
+   "rect": {
+    "left": 28,
+    "top": 0,
+    "right": 284,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 244,
+    "top": 7,
+    "right": 270,
+    "bottom": 33
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "New Tab",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 278,
+    "top": 0,
+    "right": 306,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimize",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "view_1",
+   "rect": {
+    "left": 1783,
+    "top": 0,
+    "right": 1828,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Restore",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "view_3",
+   "rect": {
+    "left": 1828,
+    "top": 0,
+    "right": 1874,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "view_4",
+   "rect": {
+    "left": 1874,
+    "top": 0,
+    "right": 1920,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Back",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "view_1001",
+   "rect": {
+    "left": 0,
+    "top": 46,
+    "right": 40,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Forward",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "view_1002",
+   "rect": {
+    "left": 42,
+    "top": 46,
+    "right": 76,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Reload",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "view_1003",
+   "rect": {
+    "left": 78,
+    "top": 46,
+    "right": 112,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "View site information",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "view_1011",
+   "rect": {
+    "left": 126,
+    "top": 51,
+    "right": 150,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Address and search bar",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "value": "auth.wikimedia.org/enwiki/wiki/Special:CreateAccount?usefor…",
+   "automation_id": "view_1012",
+   "rect": {
+    "left": 158,
+    "top": 51,
+    "right": 1791,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Bookmark this tab",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 1799,
+    "top": 51,
+    "right": 1823,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "You",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "view_1018",
+   "rect": {
+    "left": 1844,
+    "top": 46,
+    "right": 1878,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Chrome",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "view_1007",
+   "rect": {
+    "left": 1880,
+    "top": 46,
+    "right": 1920,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Main menu",
+   "nearby_text": [
+    "Site"
+   ],
+   "containers": [
+    "Site",
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "vector-main-menu-dropdown-checkbox",
+   "rect": {
+    "left": 208,
+    "top": 104,
+    "right": 240,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Wikipedia The Free Encyclopedia",
+   "nearby_text": [
+    "Wikipedia",
+    "The Free Encyclopedia"
+   ],
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "ocr_text": "25 years of the free encyclopedia",
+   "rect": {
+    "left": 254,
+    "top": 95,
+    "right": 454,
+    "bottom": 145
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Donate",
+   "containers": [
+    "Personal tools",
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 1483,
+    "top": 112,
+    "right": 1537,
+    "bottom": 128
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Create account",
+   "containers": [
+    "Personal tools",
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 1544,
+    "top": 112,
+    "right": 1648,
+    "bottom": 128
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Log in",
+   "containers": [
+    "Personal tools",
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 1655,
+    "top": 112,
+    "right": 1702,
+    "bottom": 128
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "347 languages",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "p-lang-btn-checkbox",
+   "rect": {
+    "left": 1145,
+    "top": 156,
+    "right": 1310,
+    "bottom": 189
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Tools",
+   "nearby_text": [
+    "Page tools"
+   ],
+   "containers": [
+    "Page tools",
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "vector-page-tools-dropdown-checkbox",
+   "rect": {
+    "left": 1274,
+    "top": 192,
+    "right": 1306,
+    "bottom": 225
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Hide Appearance",
+   "containers": [
+    "Appearance",
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 1430,
+    "top": 199,
+    "right": 1469,
+    "bottom": 222
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "username policy",
+   "containers": [
+    "Create account",
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "mw-username-help",
+   "rect": {
+    "left": 527,
+    "top": 271,
+    "right": 552,
+    "bottom": 296
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Small",
+   "containers": [
+    "Appearance",
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-vector-feature-custom-font-size-value-0",
+   "rect": {
+    "left": 1338,
+    "top": 277,
+    "right": 1358,
+    "bottom": 298
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Username",
+   "containers": [
+    "Create account",
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "wpName2",
+   "rect": {
+    "left": 350,
+    "top": 299,
+    "right": 798,
+    "bottom": 332
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Standard",
+   "containers": [
+    "Appearance",
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-vector-feature-custom-font-size-value-1",
+   "rect": {
+    "left": 1338,
+    "top": 305,
+    "right": 1358,
+    "bottom": 326
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "SmallStandardLargeThis page always uses small font size.",
+   "nearby_text": [
+    "Small",
+    "Standard",
+    "Large",
+    "This page always uses small font size."
+   ],
+   "containers": [
+    "Appearance",
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "ocr_text": "L' Small | C)' Large",
+   "rect": {
+    "left": 1338,
+    "top": 270,
+    "right": 1554,
+    "bottom": 400
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Large",
+   "containers": [
+    "Appearance",
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-vector-feature-custom-font-size-value-2",
+   "rect": {
+    "left": 1338,
+    "top": 333,
+    "right": 1358,
+    "bottom": 354
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Password",
+   "containers": [
+    "Create account",
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "wpPassword2",
+   "rect": {
+    "left": 350,
+    "top": 373,
+    "right": 798,
+    "bottom": 406
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": true,
+   "script": "latin"
+  },
+  {
+   "id": 31,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Confirm password",
+   "containers": [
+    "Create account",
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "wpRetype",
+   "rect": {
+    "left": 350,
+    "top": 447,
+    "right": 798,
+    "bottom": 480
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": true,
+   "script": "latin"
+  },
+  {
+   "id": 32,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Standard",
+   "containers": [
+    "Appearance",
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-vector-feature-limited-width-value-1",
+   "rect": {
+    "left": 1338,
+    "top": 455,
+    "right": 1358,
+    "bottom": 476
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 33,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "StandardWide",
+   "nearby_text": [
+    "Standard",
+    "Wide"
+   ],
+   "containers": [
+    "Appearance",
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "ocr_text": "O Standard",
+   "rect": {
+    "left": 1338,
+    "top": 448,
+    "right": 1554,
+    "bottom": 511
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 34,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Wide",
+   "containers": [
+    "Appearance",
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "ocr_text": "O",
+   "automation_id": "skin-client-pref-vector-feature-limited-width-value-0",
+   "rect": {
+    "left": 1338,
+    "top": 483,
+    "right": 1358,
+    "bottom": 504
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 35,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Email address (optional)",
+   "containers": [
+    "Create account",
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "ocr_text": "Enter your email address",
+   "automation_id": "wpEmail",
+   "rect": {
+    "left": 350,
+    "top": 521,
+    "right": 798,
+    "bottom": 554
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 36,
+   "source": "uia",
+   "control_type": "Document",
+   "name": "Create account - Wikipedia",
+   "nearby_text": [
+    "Personal tools",
+    "Appearance",
+    "Create account",
+    "Text",
+    "Width",
+    "Color",
+    "Username",
+    "Avoid using your real name.",
+    "Password",
+    "Confirm password",
+    "Email address",
+    "(optional)"
+   ],
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "ocr_text": "Appearance | Text | usemame | Avoid using your real name. | Password | Width | Confirm password | Email address (optional) | Color | Privacy policy About Wikip…",
+   "automation_id": "RootWebArea",
+   "rect": {
+    "left": 0,
+    "top": 87,
+    "right": 1920,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 37,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Automatic",
+   "containers": [
+    "Appearance",
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "ocr_text": "O",
+   "automation_id": "skin-client-pref-skin-theme-value-os",
+   "rect": {
+    "left": 1338,
+    "top": 558,
+    "right": 1358,
+    "bottom": 579
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 38,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Create your account",
+   "containers": [
+    "Create account",
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "wpCreateaccount",
+   "rect": {
+    "left": 350,
+    "top": 569,
+    "right": 798,
+    "bottom": 602
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 39,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "AutomaticLightDark",
+   "nearby_text": [
+    "Automatic",
+    "Light",
+    "Dark"
+   ],
+   "containers": [
+    "Appearance",
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "ocr_text": "Automatic | «وu | وم",
+   "rect": {
+    "left": 1338,
+    "top": 551,
+    "right": 1554,
+    "bottom": 642
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 40,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Light",
+   "containers": [
+    "Appearance",
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-skin-theme-value-day",
+   "rect": {
+    "left": 1338,
+    "top": 586,
+    "right": 1358,
+    "bottom": 607
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 41,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Terms of Service",
+   "nearby_text": [
+    "This site is protected by hCaptcha and its",
+    "and",
+    "apply."
+   ],
+   "containers": [
+    "Create account",
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "ocr_text": "This site is protected by hCaptcha and its Privacy_EgLA'. and Terms Qt | Service apply.",
+   "rect": {
+    "left": 350,
+    "top": 620,
+    "right": 782,
+    "bottom": 659
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 42,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Privacy Policy",
+   "containers": [
+    "Create account",
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 609,
+    "top": 620,
+    "right": 698,
+    "bottom": 637
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 43,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "Dark",
+   "containers": [
+    "Appearance",
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-skin-theme-value-night",
+   "rect": {
+    "left": 1338,
+    "top": 614,
+    "right": 1358,
+    "bottom": 635
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 44,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Privacy policy",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "footer-places-privacy",
+   "rect": {
+    "left": 214,
+    "top": 798,
+    "right": 288,
+    "bottom": 835
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 45,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Privacy policy",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 214,
+    "top": 809,
+    "right": 288,
+    "bottom": 824
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 46,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "About Wikipedia",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "footer-places-about",
+   "rect": {
+    "left": 299,
+    "top": 798,
+    "right": 387,
+    "bottom": 835
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 47,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "About Wikipedia",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 299,
+    "top": 809,
+    "right": 387,
+    "bottom": 824
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 48,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Disclaimers",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "footer-places-disclaimers",
+   "rect": {
+    "left": 398,
+    "top": 798,
+    "right": 461,
+    "bottom": 835
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 49,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Disclaimers",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 398,
+    "top": 809,
+    "right": 461,
+    "bottom": 824
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 50,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Contact Wikipedia",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "footer-places-contact",
+   "rect": {
+    "left": 472,
+    "top": 798,
+    "right": 569,
+    "bottom": 835
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 51,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Contact Wikipedia",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 472,
+    "top": 809,
+    "right": 569,
+    "bottom": 824
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 52,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Legal & safety contacts",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "footer-places-legal-safety-contacts",
+   "rect": {
+    "left": 580,
+    "top": 798,
+    "right": 705,
+    "bottom": 835
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 53,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Legal & safety contacts",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 580,
+    "top": 809,
+    "right": 705,
+    "bottom": 824
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 54,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Code of Conduct",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "footer-places-wm-codeofconduct",
+   "rect": {
+    "left": 716,
+    "top": 798,
+    "right": 807,
+    "bottom": 835
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 55,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Code of Conduct",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 716,
+    "top": 809,
+    "right": 807,
+    "bottom": 824
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 56,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Developers",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "footer-places-developers",
+   "rect": {
+    "left": 818,
+    "top": 798,
+    "right": 880,
+    "bottom": 835
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 57,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Developers",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 818,
+    "top": 809,
+    "right": 880,
+    "bottom": 824
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 58,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Statistics",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "footer-places-statslink",
+   "rect": {
+    "left": 891,
+    "top": 798,
+    "right": 940,
+    "bottom": 835
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 59,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Statistics",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 891,
+    "top": 809,
+    "right": 940,
+    "bottom": 824
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 60,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Cookie statement",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "footer-places-cookiestatement",
+   "rect": {
+    "left": 951,
+    "top": 798,
+    "right": 1046,
+    "bottom": 835
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 61,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Cookie statement",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 951,
+    "top": 809,
+    "right": 1046,
+    "bottom": 824
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 62,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Mobile view",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "footer-places-mobileview",
+   "rect": {
+    "left": 1057,
+    "top": 798,
+    "right": 1120,
+    "bottom": 835
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 63,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Mobile view",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 1057,
+    "top": 809,
+    "right": 1120,
+    "bottom": 824
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 64,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Wikimedia Foundation",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "footer-copyrightico",
+   "rect": {
+    "left": 1492,
+    "top": 798,
+    "right": 1594,
+    "bottom": 855
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 65,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Wikimedia Foundation",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "ocr_text": "p'0'ec.t",
+   "rect": {
+    "left": 1492,
+    "top": 804,
+    "right": 1594,
+    "bottom": 849
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 66,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Powered by MediaWiki",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "automation_id": "footer-poweredbyico",
+   "rect": {
+    "left": 1600,
+    "top": 798,
+    "right": 1706,
+    "bottom": 855
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 67,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Powered by MediaWiki",
+   "containers": [
+    "Create account - Wikipedia - Google Chrome"
+   ],
+   "rect": {
+    "left": 1600,
+    "top": 804,
+    "right": 1706,
+    "bottom": 849
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "Create account - Wikipedia",
+   "rect": {
+    "left": 72,
+    "top": 16,
+    "right": 216,
+    "bottom": 28
+   },
+   "words": [
+    {
+     "text": "Create",
+     "rect": {
+      "left": 72,
+      "top": 16,
+      "right": 107,
+      "bottom": 26
+     }
+    },
+    {
+     "text": "account",
+     "rect": {
+      "left": 110,
+      "top": 17,
+      "right": 152,
+      "bottom": 26
+     }
+    },
+    {
+     "text": "-",
+     "rect": {
+      "left": 155,
+      "top": 21,
+      "right": 159,
+      "bottom": 23
+     }
+    },
+    {
+     "text": "Wikipedia",
+     "rect": {
+      "left": 163,
+      "top": 16,
+      "right": 216,
+      "bottom": 28
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "auth.wikimedia.org/enwiki/wiki/Special:CreateAccount?useformat=desktop&usesu13=1",
+   "rect": {
+    "left": 158,
+    "top": 58,
+    "right": 693,
+    "bottom": 72
+   },
+   "words": [
+    {
+     "text": "auth.wikimedia.org/enwiki/wiki/Special:CreateAccount?useformat=desktop&usesu13=1",
+     "rect": {
+      "left": 158,
+      "top": 58,
+      "right": 693,
+      "bottom": 72
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "WIKIPEDIA*",
+   "rect": {
+    "left": 314,
+    "top": 101,
+    "right": 454,
+    "bottom": 122
+   },
+   "words": [
+    {
+     "text": "WIKIPEDIA*",
+     "rect": {
+      "left": 314,
+      "top": 101,
+      "right": 454,
+      "bottom": 122
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Donate",
+   "rect": {
+    "left": 1489,
+    "top": 115,
+    "right": 1533,
+    "bottom": 126
+   },
+   "words": [
+    {
+     "text": "Donate",
+     "rect": {
+      "left": 1489,
+      "top": 115,
+      "right": 1533,
+      "bottom": 126
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Create account",
+   "rect": {
+    "left": 1550,
+    "top": 115,
+    "right": 1644,
+    "bottom": 126
+   },
+   "words": [
+    {
+     "text": "Create",
+     "rect": {
+      "left": 1550,
+      "top": 115,
+      "right": 1591,
+      "bottom": 126
+     }
+    },
+    {
+     "text": "account",
+     "rect": {
+      "left": 1595,
+      "top": 115,
+      "right": 1644,
+      "bottom": 125
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Log in",
+   "rect": {
+    "left": 1661,
+    "top": 115,
+    "right": 1698,
+    "bottom": 129
+   },
+   "words": [
+    {
+     "text": "Log",
+     "rect": {
+      "left": 1661,
+      "top": 115,
+      "right": 1683,
+      "bottom": 129
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 1688,
+      "top": 115,
+      "right": 1698,
+      "bottom": 125
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "25 years of the free encyclopedia",
+   "rect": {
+    "left": 315,
+    "top": 129,
+    "right": 454,
+    "bottom": 139
+   },
+   "words": [
+    {
+     "text": "25",
+     "rect": {
+      "left": 315,
+      "top": 129,
+      "right": 324,
+      "bottom": 137
+     }
+    },
+    {
+     "text": "years",
+     "rect": {
+      "left": 327,
+      "top": 131,
+      "right": 350,
+      "bottom": 138
+     }
+    },
+    {
+     "text": "of",
+     "rect": {
+      "left": 352,
+      "top": 129,
+      "right": 362,
+      "bottom": 137
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 364,
+      "top": 129,
+      "right": 376,
+      "bottom": 137
+     }
+    },
+    {
+     "text": "free",
+     "rect": {
+      "left": 380,
+      "top": 129,
+      "right": 395,
+      "bottom": 137
+     }
+    },
+    {
+     "text": "encyclopedia",
+     "rect": {
+      "left": 398,
+      "top": 129,
+      "right": 454,
+      "bottom": 139
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Create account",
+   "rect": {
+    "left": 351,
+    "top": 161,
+    "right": 540,
+    "bottom": 183
+   },
+   "words": [
+    {
+     "text": "Create",
+     "rect": {
+      "left": 351,
+      "top": 161,
+      "right": 433,
+      "bottom": 183
+     }
+    },
+    {
+     "text": "account",
+     "rect": {
+      "left": 440,
+      "top": 164,
+      "right": 540,
+      "bottom": 183
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "347 languages v",
+   "rect": {
+    "left": 1184,
+    "top": 168,
+    "right": 1297,
+    "bottom": 181
+   },
+   "words": [
+    {
+     "text": "347",
+     "rect": {
+      "left": 1184,
+      "top": 168,
+      "right": 1207,
+      "bottom": 179
+     }
+    },
+    {
+     "text": "languages",
+     "rect": {
+      "left": 1212,
+      "top": 168,
+      "right": 1280,
+      "bottom": 181
+     }
+    },
+    {
+     "text": "v",
+     "rect": {
+      "left": 1288,
+      "top": 171,
+      "right": 1297,
+      "bottom": 176
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Appearance",
+   "rect": {
+    "left": 1338,
+    "top": 206,
+    "right": 1418,
+    "bottom": 220
+   },
+   "words": [
+    {
+     "text": "Appearance",
+     "rect": {
+      "left": 1338,
+      "top": 206,
+      "right": 1418,
+      "bottom": 220
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "hide",
+   "rect": {
+    "left": 1439,
+    "top": 206,
+    "right": 1461,
+    "bottom": 216
+   },
+   "words": [
+    {
+     "text": "hide",
+     "rect": {
+      "left": 1439,
+      "top": 206,
+      "right": 1461,
+      "bottom": 216
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Text",
+   "rect": {
+    "left": 1338,
+    "top": 245,
+    "right": 1364,
+    "bottom": 256
+   },
+   "words": [
+    {
+     "text": "Text",
+     "rect": {
+      "left": 1338,
+      "top": 245,
+      "right": 1364,
+      "bottom": 256
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "usemame",
+   "rect": {
+    "left": 351,
+    "top": 256,
+    "right": 418,
+    "bottom": 267
+   },
+   "words": [
+    {
+     "text": "usemame",
+     "rect": {
+      "left": 351,
+      "top": 256,
+      "right": 418,
+      "bottom": 267
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Avoid using your real name.",
+   "rect": {
+    "left": 350,
+    "top": 279,
+    "right": 522,
+    "bottom": 293
+   },
+   "words": [
+    {
+     "text": "Avoid",
+     "rect": {
+      "left": 350,
+      "top": 279,
+      "right": 384,
+      "bottom": 289
+     }
+    },
+    {
+     "text": "using",
+     "rect": {
+      "left": 390,
+      "top": 279,
+      "right": 422,
+      "bottom": 293
+     }
+    },
+    {
+     "text": "your",
+     "rect": {
+      "left": 426,
+      "top": 281,
+      "right": 454,
+      "bottom": 292
+     }
+    },
+    {
+     "text": "real",
+     "rect": {
+      "left": 458,
+      "top": 279,
+      "right": 480,
+      "bottom": 289
+     }
+    },
+    {
+     "text": "name.",
+     "rect": {
+      "left": 485,
+      "top": 281,
+      "right": 522,
+      "bottom": 290
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "L' Small",
+   "rect": {
+    "left": 1354,
+    "top": 283,
+    "right": 1397,
+    "bottom": 293
+   },
+   "words": [
+    {
+     "text": "L'",
+     "rect": {
+      "left": 1354,
+      "top": 283,
+      "right": 1356,
+      "bottom": 290
+     }
+    },
+    {
+     "text": "Small",
+     "rect": {
+      "left": 1363,
+      "top": 283,
+      "right": 1397,
+      "bottom": 293
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Enter your username",
+   "rect": {
+    "left": 360,
+    "top": 311,
+    "right": 490,
+    "bottom": 324
+   },
+   "words": [
+    {
+     "text": "Enter",
+     "rect": {
+      "left": 360,
+      "top": 311,
+      "right": 393,
+      "bottom": 322
+     }
+    },
+    {
+     "text": "your",
+     "rect": {
+      "left": 397,
+      "top": 313,
+      "right": 424,
+      "bottom": 324
+     }
+    },
+    {
+     "text": "username",
+     "rect": {
+      "left": 428,
+      "top": 313,
+      "right": 490,
+      "bottom": 321
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Standard",
+   "rect": {
+    "left": 1363,
+    "top": 311,
+    "right": 1418,
+    "bottom": 321
+   },
+   "words": [
+    {
+     "text": "Standard",
+     "rect": {
+      "left": 1363,
+      "top": 311,
+      "right": 1418,
+      "bottom": 321
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "C)' Large",
+   "rect": {
+    "left": 1338,
+    "top": 339,
+    "right": 1398,
+    "bottom": 352
+   },
+   "words": [
+    {
+     "text": "C)'",
+     "rect": {
+      "left": 1338,
+      "top": 339,
+      "right": 1356,
+      "bottom": 352
+     }
+    },
+    {
+     "text": "Large",
+     "rect": {
+      "left": 1363,
+      "top": 339,
+      "right": 1398,
+      "bottom": 352
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Password",
+   "rect": {
+    "left": 351,
+    "top": 354,
+    "right": 416,
+    "bottom": 365
+   },
+   "words": [
+    {
+     "text": "Password",
+     "rect": {
+      "left": 351,
+      "top": 354,
+      "right": 416,
+      "bottom": 365
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "This page always uses small font",
+   "rect": {
+    "left": 1338,
+    "top": 371,
+    "right": 1544,
+    "bottom": 385
+   },
+   "words": [
+    {
+     "text": "This",
+     "rect": {
+      "left": 1338,
+      "top": 371,
+      "right": 1365,
+      "bottom": 382
+     }
+    },
+    {
+     "text": "page",
+     "rect": {
+      "left": 1369,
+      "top": 373,
+      "right": 1400,
+      "bottom": 385
+     }
+    },
+    {
+     "text": "always",
+     "rect": {
+      "left": 1404,
+      "top": 371,
+      "right": 1446,
+      "bottom": 385
+     }
+    },
+    {
+     "text": "uses",
+     "rect": {
+      "left": 1451,
+      "top": 373,
+      "right": 1480,
+      "bottom": 382
+     }
+    },
+    {
+     "text": "small",
+     "rect": {
+      "left": 1484,
+      "top": 371,
+      "right": 1516,
+      "bottom": 382
+     }
+    },
+    {
+     "text": "font",
+     "rect": {
+      "left": 1520,
+      "top": 371,
+      "right": 1544,
+      "bottom": 382
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "size.",
+   "rect": {
+    "left": 1339,
+    "top": 387,
+    "right": 1366,
+    "bottom": 398
+   },
+   "words": [
+    {
+     "text": "size.",
+     "rect": {
+      "left": 1339,
+      "top": 387,
+      "right": 1366,
+      "bottom": 398
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Width",
+   "rect": {
+    "left": 1338,
+    "top": 423,
+    "right": 1374,
+    "bottom": 433
+   },
+   "words": [
+    {
+     "text": "Width",
+     "rect": {
+      "left": 1338,
+      "top": 423,
+      "right": 1374,
+      "bottom": 433
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Confirm password",
+   "rect": {
+    "left": 351,
+    "top": 428,
+    "right": 473,
+    "bottom": 441
+   },
+   "words": [
+    {
+     "text": "Confirm",
+     "rect": {
+      "left": 351,
+      "top": 428,
+      "right": 403,
+      "bottom": 439
+     }
+    },
+    {
+     "text": "password",
+     "rect": {
+      "left": 408,
+      "top": 428,
+      "right": 473,
+      "bottom": 441
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "O Standard",
+   "rect": {
+    "left": 1338,
+    "top": 456,
+    "right": 1419,
+    "bottom": 474
+   },
+   "words": [
+    {
+     "text": "O",
+     "rect": {
+      "left": 1338,
+      "top": 456,
+      "right": 1356,
+      "bottom": 474
+     }
+    },
+    {
+     "text": "Standard",
+     "rect": {
+      "left": 1363,
+      "top": 461,
+      "right": 1419,
+      "bottom": 472
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "O",
+   "rect": {
+    "left": 1338,
+    "top": 484,
+    "right": 1356,
+    "bottom": 503
+   },
+   "words": [
+    {
+     "text": "O",
+     "rect": {
+      "left": 1338,
+      "top": 484,
+      "right": 1356,
+      "bottom": 503
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Wide",
+   "rect": {
+    "left": 1362,
+    "top": 489,
+    "right": 1394,
+    "bottom": 500
+   },
+   "words": [
+    {
+     "text": "Wide",
+     "rect": {
+      "left": 1362,
+      "top": 489,
+      "right": 1394,
+      "bottom": 500
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Email address (optional)",
+   "rect": {
+    "left": 351,
+    "top": 502,
+    "right": 507,
+    "bottom": 515
+   },
+   "words": [
+    {
+     "text": "Email",
+     "rect": {
+      "left": 351,
+      "top": 502,
+      "right": 387,
+      "bottom": 513
+     }
+    },
+    {
+     "text": "address",
+     "rect": {
+      "left": 392,
+      "top": 502,
+      "right": 445,
+      "bottom": 513
+     }
+    },
+    {
+     "text": "(optional)",
+     "rect": {
+      "left": 450,
+      "top": 502,
+      "right": 507,
+      "bottom": 515
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Color",
+   "rect": {
+    "left": 1339,
+    "top": 526,
+    "right": 1372,
+    "bottom": 537
+   },
+   "words": [
+    {
+     "text": "Color",
+     "rect": {
+      "left": 1339,
+      "top": 526,
+      "right": 1372,
+      "bottom": 537
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Enter your email address",
+   "rect": {
+    "left": 360,
+    "top": 533,
+    "right": 515,
+    "bottom": 546
+   },
+   "words": [
+    {
+     "text": "Enter",
+     "rect": {
+      "left": 360,
+      "top": 533,
+      "right": 393,
+      "bottom": 544
+     }
+    },
+    {
+     "text": "your",
+     "rect": {
+      "left": 397,
+      "top": 535,
+      "right": 424,
+      "bottom": 546
+     }
+    },
+    {
+     "text": "email",
+     "rect": {
+      "left": 428,
+      "top": 533,
+      "right": 461,
+      "bottom": 543
+     }
+    },
+    {
+     "text": "address",
+     "rect": {
+      "left": 465,
+      "top": 533,
+      "right": 515,
+      "bottom": 543
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "O",
+   "rect": {
+    "left": 1338,
+    "top": 559,
+    "right": 1356,
+    "bottom": 578
+   },
+   "words": [
+    {
+     "text": "O",
+     "rect": {
+      "left": 1338,
+      "top": 559,
+      "right": 1356,
+      "bottom": 578
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Automatic",
+   "rect": {
+    "left": 1362,
+    "top": 564,
+    "right": 1425,
+    "bottom": 575
+   },
+   "words": [
+    {
+     "text": "Automatic",
+     "rect": {
+      "left": 1362,
+      "top": 564,
+      "right": 1425,
+      "bottom": 575
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Create your account",
+   "rect": {
+    "left": 507,
+    "top": 581,
+    "right": 642,
+    "bottom": 594
+   },
+   "words": [
+    {
+     "text": "Create",
+     "rect": {
+      "left": 507,
+      "top": 581,
+      "right": 550,
+      "bottom": 591
+     }
+    },
+    {
+     "text": "your",
+     "rect": {
+      "left": 554,
+      "top": 583,
+      "right": 585,
+      "bottom": 594
+     }
+    },
+    {
+     "text": "account",
+     "rect": {
+      "left": 588,
+      "top": 581,
+      "right": 642,
+      "bottom": 592
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "«وu",
+   "rect": {
+    "left": 1363,
+    "top": 592,
+    "right": 1393,
+    "bottom": 606
+   },
+   "words": [
+    {
+     "text": "«وu",
+     "rect": {
+      "left": 1363,
+      "top": 592,
+      "right": 1393,
+      "bottom": 606
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "وم",
+   "rect": {
+    "left": 1363,
+    "top": 619,
+    "right": 1392,
+    "bottom": 630
+   },
+   "words": [
+    {
+     "text": "وم",
+     "rect": {
+      "left": 1363,
+      "top": 619,
+      "right": 1392,
+      "bottom": 630
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "This site is protected by hCaptcha and its Privacy_EgLA'. and Terms Qt",
+   "rect": {
+    "left": 350,
+    "top": 624,
+    "right": 783,
+    "bottom": 638
+   },
+   "words": [
+    {
+     "text": "This",
+     "rect": {
+      "left": 350,
+      "top": 624,
+      "right": 377,
+      "bottom": 635
+     }
+    },
+    {
+     "text": "site",
+     "rect": {
+      "left": 381,
+      "top": 624,
+      "right": 402,
+      "bottom": 635
+     }
+    },
+    {
+     "text": "is",
+     "rect": {
+      "left": 407,
+      "top": 624,
+      "right": 416,
+      "bottom": 635
+     }
+    },
+    {
+     "text": "protected",
+     "rect": {
+      "left": 421,
+      "top": 624,
+      "right": 478,
+      "bottom": 637
+     }
+    },
+    {
+     "text": "by",
+     "rect": {
+      "left": 483,
+      "top": 624,
+      "right": 497,
+      "bottom": 638
+     }
+    },
+    {
+     "text": "hCaptcha",
+     "rect": {
+      "left": 502,
+      "top": 624,
+      "right": 561,
+      "bottom": 637
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 565,
+      "top": 624,
+      "right": 588,
+      "bottom": 635
+     }
+    },
+    {
+     "text": "its",
+     "rect": {
+      "left": 593,
+      "top": 624,
+      "right": 606,
+      "bottom": 635
+     }
+    },
+    {
+     "text": "Privacy_EgLA'.",
+     "rect": {
+      "left": 611,
+      "top": 624,
+      "right": 697,
+      "bottom": 637
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 702,
+      "top": 624,
+      "right": 724,
+      "bottom": 635
+     }
+    },
+    {
+     "text": "Terms",
+     "rect": {
+      "left": 728,
+      "top": 624,
+      "right": 766,
+      "bottom": 634
+     }
+    },
+    {
+     "text": "Qt",
+     "rect": {
+      "left": 770,
+      "top": 624,
+      "right": 783,
+      "bottom": 637
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Service apply.",
+   "rect": {
+    "left": 351,
+    "top": 646,
+    "right": 436,
+    "bottom": 659
+   },
+   "words": [
+    {
+     "text": "Service",
+     "rect": {
+      "left": 351,
+      "top": 646,
+      "right": 397,
+      "bottom": 657
+     }
+    },
+    {
+     "text": "apply.",
+     "rect": {
+      "left": 401,
+      "top": 646,
+      "right": 436,
+      "bottom": 659
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Privacy policy About Wikipedia Disclaimers Contact Wikipedia Legal & safety contacts Code of Conduct Developers Statistics",
+   "rect": {
+    "left": 215,
+    "top": 811,
+    "right": 940,
+    "bottom": 823
+   },
+   "words": [
+    {
+     "text": "Privacy",
+     "rect": {
+      "left": 215,
+      "top": 811,
+      "right": 253,
+      "bottom": 822
+     }
+    },
+    {
+     "text": "policy",
+     "rect": {
+      "left": 258,
+      "top": 811,
+      "right": 288,
+      "bottom": 823
+     }
+    },
+    {
+     "text": "About",
+     "rect": {
+      "left": 300,
+      "top": 811,
+      "right": 331,
+      "bottom": 820
+     }
+    },
+    {
+     "text": "Wikipedia",
+     "rect": {
+      "left": 334,
+      "top": 811,
+      "right": 386,
+      "bottom": 822
+     }
+    },
+    {
+     "text": "Disclaimers",
+     "rect": {
+      "left": 399,
+      "top": 811,
+      "right": 460,
+      "bottom": 821
+     }
+    },
+    {
+     "text": "Contact",
+     "rect": {
+      "left": 473,
+      "top": 811,
+      "right": 514,
+      "bottom": 821
+     }
+    },
+    {
+     "text": "Wikipedia",
+     "rect": {
+      "left": 517,
+      "top": 811,
+      "right": 569,
+      "bottom": 822
+     }
+    },
+    {
+     "text": "Legal",
+     "rect": {
+      "left": 582,
+      "top": 811,
+      "right": 610,
+      "bottom": 823
+     }
+    },
+    {
+     "text": "&",
+     "rect": {
+      "left": 614,
+      "top": 811,
+      "right": 621,
+      "bottom": 821
+     }
+    },
+    {
+     "text": "safety",
+     "rect": {
+      "left": 625,
+      "top": 811,
+      "right": 657,
+      "bottom": 822
+     }
+    },
+    {
+     "text": "contacts",
+     "rect": {
+      "left": 661,
+      "top": 811,
+      "right": 705,
+      "bottom": 821
+     }
+    },
+    {
+     "text": "Code",
+     "rect": {
+      "left": 718,
+      "top": 811,
+      "right": 746,
+      "bottom": 821
+     }
+    },
+    {
+     "text": "of",
+     "rect": {
+      "left": 750,
+      "top": 811,
+      "right": 760,
+      "bottom": 821
+     }
+    },
+    {
+     "text": "Conduct",
+     "rect": {
+      "left": 763,
+      "top": 811,
+      "right": 807,
+      "bottom": 821
+     }
+    },
+    {
+     "text": "Developers",
+     "rect": {
+      "left": 820,
+      "top": 811,
+      "right": 880,
+      "bottom": 822
+     }
+    },
+    {
+     "text": "Statistics",
+     "rect": {
+      "left": 892,
+      "top": 811,
+      "right": 940,
+      "bottom": 821
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Cookie statement Mobile view",
+   "rect": {
+    "left": 953,
+    "top": 811,
+    "right": 1120,
+    "bottom": 821
+   },
+   "words": [
+    {
+     "text": "Cookie",
+     "rect": {
+      "left": 953,
+      "top": 811,
+      "right": 989,
+      "bottom": 821
+     }
+    },
+    {
+     "text": "statement",
+     "rect": {
+      "left": 993,
+      "top": 811,
+      "right": 1045,
+      "bottom": 821
+     }
+    },
+    {
+     "text": "Mobile",
+     "rect": {
+      "left": 1058,
+      "top": 811,
+      "right": 1093,
+      "bottom": 820
+     }
+    },
+    {
+     "text": "view",
+     "rect": {
+      "left": 1096,
+      "top": 811,
+      "right": 1120,
+      "bottom": 820
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Powered by",
+   "rect": {
+    "left": 1642,
+    "top": 816,
+    "right": 1696,
+    "bottom": 826
+   },
+   "words": [
+    {
+     "text": "Powered",
+     "rect": {
+      "left": 1642,
+      "top": 816,
+      "right": 1682,
+      "bottom": 824
+     }
+    },
+    {
+     "text": "by",
+     "rect": {
+      "left": 1685,
+      "top": 816,
+      "right": 1696,
+      "bottom": 826
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "WIKIMEDIA",
+   "rect": {
+    "left": 1528,
+    "top": 822,
+    "right": 1585,
+    "bottom": 829
+   },
+   "words": [
+    {
+     "text": "WIKIMEDIA",
+     "rect": {
+      "left": 1528,
+      "top": 822,
+      "right": 1585,
+      "bottom": 829
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "MediaWiki",
+   "rect": {
+    "left": 1642,
+    "top": 827,
+    "right": 1697,
+    "bottom": 836
+   },
+   "words": [
+    {
+     "text": "MediaWiki",
+     "rect": {
+      "left": 1642,
+      "top": 827,
+      "right": 1697,
+      "bottom": 836
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "p'0'ec.t",
+   "rect": {
+    "left": 1542,
+    "top": 832,
+    "right": 1570,
+    "bottom": 839
+   },
+   "words": [
+    {
+     "text": "p'0'ec.t",
+     "rect": {
+      "left": 1542,
+      "top": 832,
+      "right": 1570,
+      "bottom": 839
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}

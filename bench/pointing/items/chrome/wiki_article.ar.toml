@@ -1,0 +1,30 @@
+# chrome / wiki_article, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "chrome"
+state = "wiki_article"
+lang = "ar"
+ui = ["ar", "en"]
+
+[[items]]
+id = "chrome.wiki_article.ar.001"
+q = "أريد قراءة هذه المقالة بالفرنسية"
+targets = ["wiki_languages"]
+kind = "task"
+
+[[items]]
+id = "chrome.wiki_article.ar.002"
+q = "وين أشوف التعديلات السابقة على هذه الصفحة؟"
+targets = ["wiki_history"]
+kind = "task"
+
+[[items]]
+id = "chrome.wiki_article.ar.003"
+q = "كيف أجعل النص يأخذ عرض الشاشة كاملًا؟"
+targets = ["wiki_wide"]
+kind = "task"
+
+[[items]]
+id = "chrome.wiki_article.ar.004"
+q = "أين زر تشغيل الفيديو؟"
+none = true
+kind = "none"

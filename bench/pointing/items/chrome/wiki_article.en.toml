@@ -1,0 +1,30 @@
+# chrome / wiki_article, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "chrome"
+state = "wiki_article"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "chrome.wiki_article.en.001"
+q = "I want to read this article in French"
+targets = ["wiki_languages"]
+kind = "task"
+
+[[items]]
+id = "chrome.wiki_article.en.002"
+q = "Where can I see who changed this page, and when?"
+targets = ["wiki_history"]
+kind = "task"
+
+[[items]]
+id = "chrome.wiki_article.en.003"
+q = "The white page hurts my eyes, how do I make it dark?"
+targets = ["wiki_dark"]
+kind = "task"
+
+[[items]]
+id = "chrome.wiki_article.en.004"
+q = "Where is the like button for this article?"
+none = true
+kind = "none"

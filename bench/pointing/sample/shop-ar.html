@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <meta charset="utf-8" />
+  <title>متجر ركن الحديقة</title>
+  <!-- Sample page for screen captures. #popup opens the cookie pop-up, #list the sort list. -->
+  <style>
+    body {
+      font:
+        16px "Segoe UI",
+        sans-serif;
+      margin: 0;
+      color: #222;
+    }
+    header {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      padding: 12px 32px;
+      background: #f3f3f3;
+    }
+    header h1 {
+      font-size: 20px;
+      margin: 0;
+      flex: 1;
+    }
+    main {
+      padding: 24px 32px;
+      max-width: 1100px;
+    }
+    button,
+    input,
+    a {
+      font: inherit;
+    }
+    button {
+      padding: 8px 14px;
+    }
+    .icon {
+      font-size: 20px;
+      padding: 6px 12px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 24px;
+    }
+    .card {
+      border: 1px solid #ccc;
+      padding: 16px;
+    }
+    .sort {
+      position: relative;
+      display: inline-block;
+    }
+    [role="listbox"] {
+      position: absolute;
+      inset-inline-start: 0;
+      top: 100%;
+      z-index: 2;
+      margin: 0;
+      padding: 0;
+      width: 300px;
+      background: #fff;
+      border: 1px solid #666;
+      list-style: none;
+    }
+    [role="option"] {
+      padding: 14px;
+    }
+    [aria-selected="true"] {
+      background: #dde9ff;
+    }
+    #cookies {
+      position: fixed;
+      inset: 170px 0 auto;
+      margin: auto;
+      z-index: 3;
+      width: 700px;
+      height: 260px;
+      padding: 24px;
+      background: #fff;
+      border: 1px solid #333;
+      box-shadow: 0 0 0 100vmax #0006;
+    }
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+  <header>
+    <h1>متجر ركن الحديقة</h1>
+    <input
+      type="search"
+      aria-label="ابحث في المتجر"
+      placeholder="ابحث في المتجر"
+    />
+    <button class="icon" aria-label="حسابي">&#9787;</button>
+    <button class="icon" aria-label="سلة التسوق">&#128722;</button>
+  </header>
+  <main>
+    <div class="sort">
+      <button id="sort" aria-haspopup="listbox">ترتيب حسب</button>
+      <ul id="options" role="listbox" aria-label="ترتيب حسب" hidden>
+        <li role="option" tabindex="0" aria-selected="true">الأكثر مبيعًا</li>
+        <li role="option" tabindex="0" aria-selected="false">
+          السعر: من الأقل إلى الأعلى
+        </li>
+        <li role="option" tabindex="0" aria-selected="false">
+          السعر: من الأعلى إلى الأقل
+        </li>
+        <li role="option" tabindex="0" aria-selected="false">الأحدث أولًا</li>
+      </ul>
+    </div>
+    <button>تصفية</button>
+    <div class="cards">
+      <section class="card" role="group" aria-label="إبريق سقاية">
+        <h3>إبريق سقاية</h3>
+        <p>12 دولارًا</p>
+        <button>أضف إلى السلة</button>
+        <button class="icon" aria-label="أضف إلى المفضلة">&#9825;</button>
+      </section>
+      <section class="card" role="group" aria-label="قفازات للحديقة">
+        <h3>قفازات للحديقة</h3>
+        <p>6 دولارات</p>
+        <button>أضف إلى السلة</button>
+        <button class="icon" aria-label="أضف إلى المفضلة">&#9825;</button>
+      </section>
+      <section class="card" role="group" aria-label="أصيص فخار">
+        <h3>أصيص فخار</h3>
+        <p>9 دولارات</p>
+        <button>أضف إلى السلة</button>
+        <button class="icon" aria-label="أضف إلى المفضلة">&#9825;</button>
+      </section>
+    </div>
+  </main>
+  <div
+    id="cookies"
+    role="dialog"
+    aria-modal="true"
+    aria-label="ملفات تعريف الارتباط"
+    hidden
+  >
+    <h2>ملفات تعريف الارتباط</h2>
+    <p>
+      نستخدم ملفات تعريف الارتباط لنتذكر محتوى سلتك. يمكنك قبولها، أو رفض
+      الاختيارية منها، أو تحديد ما يناسبك.
+    </p>
+    <button>قبول الكل</button> <button>رفض الاختيارية</button>
+    <button>إعدادات ملفات الارتباط</button>
+  </div>
+  <script>
+    document.getElementById("cookies").hidden = location.hash !== "#popup";
+    document.getElementById("options").hidden = location.hash !== "#list";
+  </script>
+</html>

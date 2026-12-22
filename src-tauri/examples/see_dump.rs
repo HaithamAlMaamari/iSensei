@@ -38,10 +38,15 @@ const PUBLIC_DEMO_APPS: &[&str] = &[
     "scalc.exe",
 ];
 
+/// Browsers can show anything, so their picture needs `--public-page` too: the person
+/// says the page is public and the browser profile holds nothing personal.
+const BROWSERS: &[&str] = &["chrome.exe"];
+
 struct Args {
     delay: u64,
     out: PathBuf,
     image: bool,
+    public_page: bool,
     handle: Option<u64>,
     no_ocr: bool,
 }
@@ -51,6 +56,7 @@ fn parse() -> Result<Args, String> {
         delay: 3,
         out: PathBuf::from("debug-captures"),
         image: false,
+        public_page: false,
         handle: None,
         no_ocr: false,
     };
@@ -65,6 +71,7 @@ fn parse() -> Result<Args, String> {
             }
             "--out" => a.out = PathBuf::from(it.next().ok_or("--out needs a folder")?),
             "--image" => a.image = true,
+            "--public-page" => a.public_page = true,
             "--no-ocr" => a.no_ocr = true,
             "--handle" => {
                 a.handle = Some(
@@ -75,7 +82,7 @@ fn parse() -> Result<Args, String> {
             }
             "-h" | "--help" => {
                 return Err(
-                    "usage: see_dump [--delay SECONDS] [--out FOLDER] [--image] [--no-ocr] [--handle HWND]"
+                    "usage: see_dump [--delay SECONDS] [--out FOLDER] [--image] [--public-page] [--no-ocr] [--handle HWND]"
                         .into(),
                 );
             }
@@ -174,7 +181,10 @@ fn main() {
     let stem = format!("{app}-{stamp}");
 
     let background = match (&snap.image, &snap.window) {
-        (Some(img), Some(w)) if PUBLIC_DEMO_APPS.contains(&w.process_name.as_str()) => {
+        (Some(img), Some(w))
+            if PUBLIC_DEMO_APPS.contains(&w.process_name.as_str())
+                || (args.public_page && BROWSERS.contains(&w.process_name.as_str())) =>
+        {
             match png_data_uri(img) {
                 Ok(uri) => Some(uri),
                 Err(e) => {

@@ -1,0 +1,46 @@
+# Public websites in Google Chrome, on Windows. "UI language" is the page's language.
+# Always a throwaway profile (chrome.exe --user-data-dir=<new folder> --no-first-run),
+# window maximised, 100% zoom, never signed in anywhere.
+# Capture with: see_dump --image --public-page --handle <window>, then
+# `isensei-bench capture chrome <state> <ui> --dump <json> --svg <svg>`.
+app = "chrome"
+processes = ["chrome.exe"]
+
+[states.wiki_article]
+title = "Wikipedia article about spreadsheets, top of the page"
+setup = [
+  "en: open https://en.wikipedia.org/wiki/Spreadsheet",
+  "ar: open https://ar.wikipedia.org and the article on spreadsheets (its link is in the English article's language list)",
+]
+
+[states.wiki_signup]
+title = "Wikipedia create-account form, empty"
+setup = [
+  "en: open https://en.wikipedia.org/wiki/Special:CreateAccount",
+  "ar: open https://ar.wikipedia.org/wiki/Special:CreateAccount",
+  "Type nothing.",
+]
+
+[states.github_repo]
+title = "iSensei's own GitHub repository, signed out"
+setup = ["Open https://github.com/HaithamAlMaamari/iSensei"]
+
+[states.mdn_page]
+title = "MDN reference page scrolled down, header still in place"
+setup = ["Open https://developer.mozilla.org/en-US/docs/Web/CSS/position#specifications"]
+
+[states.osm_map]
+title = "OpenStreetMap, map with icon-only buttons"
+setup = [
+  "en: start Chrome with --lang=en-US and open https://www.openstreetmap.org/#map=12/25.2048/55.2708",
+  "ar: the same with --lang=ar",
+  "Leave any welcome box as it shows.",
+]
+
+[states.shop_popup]
+title = "Sample shop page with its cookie pop-up open"
+setup = ["Open bench/pointing/sample/shop-<en|ar>.html#popup"]
+
+[states.shop_list]
+title = "Sample shop page with its Sort list open"
+setup = ["Open bench/pointing/sample/shop-<en|ar>.html#list"]
