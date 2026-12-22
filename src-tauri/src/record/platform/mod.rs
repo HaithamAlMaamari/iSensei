@@ -1,4 +1,5 @@
-//! Platform boundary for `record`: watching the teacher's own clicks and keys.
+//! Platform boundary for watching a person's own clicks and keys: both while they record
+//! a lesson, mouse presses only while iSensei guides them step by step.
 //!
 //! Watching only. Nothing here can send a click or a key, and input that another
 //! program injected is ignored, so a lesson is always what a person did.
@@ -84,13 +85,20 @@ impl Drop for Watching {
     }
 }
 
-/// What `record` may ask of the OS. One watcher at a time.
+/// Told where a mouse button went down. Must return at once.
+pub type OnPress = Box<dyn Fn(i32, i32) + Send>;
+
+/// What `record` and a step-by-step guide may ask of the OS. One watcher at a time.
 pub trait InputWatcher {
     fn platform(&self) -> &'static str;
 
     /// Start reporting the person's clicks and keys to `tx` until the returned
     /// handle is stopped.
     fn watch(&self, tx: Sender<Input>) -> Result<Watching, WatchError>;
+
+    /// Report only where the person presses a mouse button, for a step-by-step guide.
+    /// The keyboard is not watched at all.
+    fn watch_presses(&self, on_press: OnPress) -> Result<Watching, WatchError>;
 }
 
 pub fn backend() -> Backend {

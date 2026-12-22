@@ -5,11 +5,14 @@
 //! → re-check the control is still there and nothing covers it → fly the pointer with the explanation,
 //! or say plainly why not. iSensei only points; it never clicks or types.
 //!
+//! [`guide`] goes on from there, step by step, when the person asks for it.
+//!
 //! [`flow`] is plain Rust over two traits and is tested with a fake window and
 //! recorded brain replies. [`commands`] wires it to Tauri, the sidecar and the overlay.
 
 pub mod commands;
 pub mod flow;
+pub mod guide;
 pub mod on_top;
 pub mod recheck;
 
@@ -19,8 +22,10 @@ use std::sync::mpsc::{self, Receiver};
 use std::time::{Duration, Instant};
 
 use tauri::{App, AppHandle, Manager};
+use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Modifiers, Shortcut};
 
 use crate::overlay::platform::OverlayPlatform;
+use crate::record::platform::{InputWatcher, WatchError, Watching};
 use crate::see::platform::{PointedElement, SeeError, Target, WindowReader};
 use crate::see::types::Snapshot;
 use crate::see::{ReadOptions, read_window_blocking};
@@ -48,6 +53,16 @@ pub struct AskState {
     remembered: Mutex<Option<u64>>,
     /// That window, read in the background while the user types (in memory only).
     prefetch: Mutex<Option<Prefetch>>,
+    /// The step-by-step guide that is running, if any.
+    guide: Mutex<Option<RunningGuide>>,
+}
+
+/// What a running guide holds. Dropping it stops watching for presses at once, even
+/// while the models are still thinking.
+struct RunningGuide {
+    id: u64,
+    events: mpsc::Sender<guide::Event>,
+    _watching: Watching,
 }
 
 struct Prefetch {
@@ -128,6 +143,67 @@ impl AskState {
                 skip_process: std::process::id(),
             },
         }
+    }
+}
+
+/// The "next step" shortcut, Ctrl+Shift+Enter. Registered only while a guide runs.
+pub fn next_shortcut() -> Shortcut {
+    Shortcut::new(Some(Modifiers::CONTROL | Modifiers::SHIFT), Code::Enter)
+}
+
+/// Starts watching for presses for guide `id`, and returns what the person does.
+fn begin_guide(app: &AppHandle, id: u64) -> Result<Receiver<guide::Event>, WatchError> {
+    end_guide(app, None);
+    let (tx, rx) = mpsc::channel();
+    let presses = tx.clone();
+    let watching = crate::record::platform::backend().watch_presses(Box::new(move |x, y| {
+        let _ = presses.send(guide::Event::Press { x, y });
+    }))?;
+    if let Err(e) = app.global_shortcut().register(next_shortcut()) {
+        eprintln!("iSensei: could not register Ctrl+Shift+Enter: {e}");
+    }
+    let state = app.state::<AskState>();
+    *state.guide.lock().unwrap_or_else(|e| e.into_inner()) = Some(RunningGuide {
+        id,
+        events: tx,
+        _watching: watching,
+    });
+    Ok(rx)
+}
+
+/// Stops watching for presses. With `only`, just when that guide is still the one
+/// running. True when a guide was running.
+fn end_guide(app: &AppHandle, only: Option<u64>) -> bool {
+    let Some(state) = app.try_state::<AskState>() else {
+        return false;
+    };
+    let ended = {
+        let mut slot = state.guide.lock().unwrap_or_else(|e| e.into_inner());
+        if only.is_some_and(|id| slot.as_ref().is_some_and(|g| g.id != id)) {
+            return false;
+        }
+        slot.take()
+    };
+    if ended.is_some() {
+        let _ = app.global_shortcut().unregister(next_shortcut());
+    }
+    ended.is_some()
+}
+
+/// The person stops the guide: the hotkey, or starting to record a lesson.
+pub fn stop_guide(app: &AppHandle) {
+    if end_guide(app, None) {
+        app.state::<AskState>().cancel();
+        crate::overlay::hide_pointer(app).ok();
+    }
+}
+
+/// The "next step" shortcut was pressed.
+pub fn guide_next(app: &AppHandle) {
+    if let Some(state) = app.try_state::<AskState>()
+        && let Some(g) = &*state.guide.lock().unwrap_or_else(|e| e.into_inner())
+    {
+        let _ = g.events.send(guide::Event::Next);
     }
 }
 
@@ -222,5 +298,7 @@ pub fn give_back_focus(app: &AppHandle) {
     crate::overlay::platform::backend().activate_window(handle);
 }
 
+#[cfg(test)]
+mod guide_tests;
 #[cfg(test)]
 mod tests;

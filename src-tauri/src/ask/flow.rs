@@ -9,6 +9,7 @@ use std::time::Instant;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
+use super::guide::signature;
 use super::on_top::{OnTop, Place, on_top};
 use super::recheck::{Chosen, Recheck, recheck};
 use crate::see::platform::{PointedElement, SeeError, Target, WalkLimits};
@@ -74,6 +75,9 @@ pub struct TargetView {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct LessonView {
+    /// Which lesson, for the next question of a guide. The UI doesn't need it.
+    #[serde(default, skip_serializing)]
+    pub id: String,
     pub title: String,
     pub step: u32,
     pub steps: u32,
@@ -86,6 +90,9 @@ pub struct DocView {
     pub title: String,
     #[serde(default)]
     pub section: String,
+    /// The page's file, for the next question of a guide. The UI doesn't need it.
+    #[serde(default, skip_serializing)]
+    pub file: String,
 }
 
 /// Physical screen pixels.
@@ -129,10 +136,28 @@ pub struct Outcome {
     pub doc: Option<DocView>,
     /// Where the time went, for tuning. Never holds content.
     pub timings: AskTimings,
-    /// The question box hid the control from the last check, so look again once the
-    /// box is hidden, before pointing.
+    /// In a guide: both models say the task is finished.
+    pub done: bool,
+    /// A step-by-step guide goes on from this answer.
+    pub guiding: bool,
+    /// What `point` is on, to check it again and to follow it in a guide.
     #[serde(skip)]
-    pub look_again: Option<(Chosen, Place)>,
+    pub pointed: Option<Pointed>,
+}
+
+/// The control the pointer is on, as last checked. Never leaves the core.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Pointed {
+    pub chosen: Chosen,
+    pub place: Place,
+    /// Its window when it was last checked, and the menus open over it.
+    pub window: WindowInfo,
+    pub menus: Vec<Rect>,
+    /// [`super::guide::signature`] of that window, to tell when it changes.
+    pub seen: u64,
+    /// One of iSensei's own windows hid the control from the check, so look again once
+    /// the question box is hidden, before pointing.
+    pub behind_us: bool,
 }
 
 /// Milliseconds per step of one question.
@@ -172,7 +197,9 @@ impl Outcome {
             lesson: None,
             doc: None,
             timings: AskTimings::default(),
-            look_again: None,
+            done: false,
+            guiding: false,
+            pointed: None,
         }
     }
 }
@@ -183,6 +210,7 @@ impl Outcome {
         self.kind = Kind::Changed;
         self.reason = "covered".into();
         self.point = None;
+        self.pointed = None;
     }
 }
 
@@ -194,6 +222,8 @@ pub struct Question {
     pub target: Target,
     /// That window, already read while the user typed. Used instead of a new read.
     pub prefetched: Option<Snapshot>,
+    /// The steps done so far, when this is a later question of a step-by-step guide.
+    pub guide: Option<Value>,
 }
 
 /// Longest question the sidecar accepts.
@@ -343,15 +373,20 @@ fn run_timed(
                 web: is_browser(&window.process_name),
             };
             let look = |x, y| eyes.element_at(x, y);
-            match on_top(&chosen, &place, std::process::id(), look) {
-                OnTop::Clear(p) => {
+            let found = on_top(&chosen, &place, std::process::id(), look);
+            match found {
+                OnTop::Clear(p) | OnTop::BehindUs(p) => {
                     out.kind = Kind::Point;
                     out.point = Some(p);
-                }
-                OnTop::BehindUs(p) => {
-                    out.kind = Kind::Point;
-                    out.point = Some(p);
-                    out.look_again = Some((chosen, place));
+                    out.pointed = Some(Pointed {
+                        // Where it is now: the window may have moved since the first read.
+                        chosen: Chosen { rect, ..chosen },
+                        place,
+                        seen: signature(&after),
+                        window: after.window.unwrap_or(window),
+                        menus: after.menus,
+                        behind_us: matches!(found, OnTop::BehindUs(_)),
+                    });
                 }
                 OnTop::Covered => out.cover(),
             }
@@ -398,7 +433,11 @@ pub fn request(q: &Question, snap: &Snapshot) -> Value {
     if let Some(img) = snap.image.as_ref() {
         snapshot["image"] = image_json(img);
     }
-    json!({ "question": text, "snapshot": snapshot })
+    let mut request = json!({ "question": text, "snapshot": snapshot });
+    if let Some(guide) = &q.guide {
+        request["guide"] = guide.clone();
+    }
+    request
 }
 
 /// Everything the grounder's raw point may land on: accessibility elements and OCR lines.
@@ -489,6 +528,8 @@ struct Decision {
     #[serde(default)]
     doc: Option<DocView>,
     #[serde(default)]
+    done: bool,
+    #[serde(default)]
     latency_ms: u64,
 }
 
@@ -550,6 +591,7 @@ impl Decision {
             .any(|p| p.error.as_deref() == Some("no_key") && p.role != OPTIONAL_ROLE);
         o.lesson = self.lesson.clone();
         o.doc = self.doc.clone();
+        o.done = self.done;
         o.target = self.target.as_ref().map(|t| TargetView {
             name: t.name.clone(),
             control_type: t.control_type.clone(),

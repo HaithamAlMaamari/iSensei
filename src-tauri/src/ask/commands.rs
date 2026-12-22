@@ -1,16 +1,20 @@
 //! Tauri commands for asking a question. Registered in `lib.rs`.
 
-use std::time::Duration;
+use std::sync::Mutex;
+use std::sync::mpsc::{Receiver, RecvTimeoutError};
+use std::time::{Duration, Instant};
 
 use serde_json::Value;
 use tauri::{AppHandle, Emitter, Manager};
 
 use super::flow::{self, Brain, Eyes, Kind, Outcome, Phase, Question};
+use super::guide::{self, Event, Shown, Stage, State};
 use super::on_top::{OnTop, on_top};
 use super::{
-    AskState, PROGRESS_EVENT, ProgressEvent, READ_TIMEOUT, element_at_within, other_app_in_front,
+    AskState, PROGRESS_EVENT, ProgressEvent, READ_TIMEOUT, begin_guide, element_at_within,
+    other_app_in_front,
 };
-use crate::overlay::{self, PointNote, geometry::Point, windows::QUESTION_LABEL};
+use crate::overlay::{self, GuideNote, PointNote, geometry::Point, windows::QUESTION_LABEL};
 use crate::see::platform::{PointedElement, SeeError, Target, WindowReader, backend};
 use crate::see::types::{Snapshot, WindowInfo};
 use crate::see::{ReadOptions, read_window_blocking};
@@ -45,10 +49,17 @@ impl Brain for SidecarBrain<'_> {
 /// Progress goes to the question box as [`PROGRESS_EVENT`]. On `point`, the box hides
 /// (focus goes back to the app) and the pointer flies there with the explanation.
 /// Every other outcome is returned for the box to show; the overlay is untouched.
+/// With `guide`, iSensei then goes on step by step ([`super::guide`]).
 #[tauri::command]
-pub async fn ask_question(app: AppHandle, text: String) -> Result<Outcome, String> {
+pub async fn ask_question(
+    app: AppHandle,
+    text: String,
+    guide: Option<bool>,
+) -> Result<Outcome, String> {
     let state = app.state::<AskState>();
     let id = state.begin();
+    super::end_guide(&app, None);
+    let goal = text.clone();
     let target = state.target();
     let prefetch = state.take_prefetch(target);
     overlay::hide_pointer(&app).ok();
@@ -65,6 +76,7 @@ pub async fn ask_question(app: AppHandle, text: String) -> Result<Outcome, Strin
             text,
             target,
             prefetched,
+            guide: None,
         };
         let sidecar = worker.state::<SidecarState>();
         let mut progress = |phase: Phase| {
@@ -102,16 +114,29 @@ pub async fn ask_question(app: AppHandle, text: String) -> Result<Outcome, Strin
     if !state.is_current(id) {
         return Ok(Outcome::new(Kind::Cancelled, "cancelled"));
     }
+    let guide = guide.unwrap_or(false);
+    // A lesson can start with a step that has nothing to point at (a shortcut key).
+    if guide
+        && outcome.kind == Kind::Answer
+        && outcome.lesson.is_some()
+        && let Some(window) = window_of(target)
+        && let Ok(events) = begin_guide(&app, id)
+    {
+        overlay::windows::hide_question_box(&app).map_err(|e| e.to_string())?;
+        outcome.guiding = true;
+        spawn_guide(&app, id, events, goal, window, outcome.clone(), false);
+        return Ok(outcome);
+    }
     if outcome.kind == Kind::Point
         && let Some(p) = outcome.point
     {
         overlay::windows::hide_question_box(&app).map_err(|e| e.to_string())?;
         let mut p = p;
-        if let Some((chosen, place)) = outcome.look_again.take() {
+        if let Some(at) = outcome.pointed.clone().filter(|p| p.behind_us) {
             // The box was over the control; now that it is hidden, look again.
             let found = tauri::async_runtime::spawn_blocking(move || {
                 std::thread::sleep(BOX_GONE);
-                on_top(&chosen, &place, std::process::id(), |x, y| {
+                on_top(&at.chosen, &at.place, std::process::id(), |x, y| {
                     OsEyes.element_at(x, y)
                 })
             })
@@ -129,24 +154,171 @@ pub async fn ask_question(app: AppHandle, text: String) -> Result<Outcome, Strin
                 }
             }
         }
-        let note = PointNote {
-            language: outcome.language.clone().unwrap_or_default(),
-            explanation: outcome.explanation.clone(),
-            risk: outcome.risk.clone(),
-            best_guess: outcome.best_guess,
-            less_sure: outcome.less_sure,
-            one_model_only: outcome.one_model_only,
-            disabled: outcome.target.as_ref().is_some_and(|t| !t.enabled),
-            voice_missing: outcome.voice_missing,
-            lesson: outcome.lesson.clone(),
-            doc: outcome.doc.clone(),
+        outcome.point = Some(p);
+        let window = outcome.pointed.as_ref().map(|p| p.window.clone());
+        let started = match window.filter(|_| guide) {
+            Some(w) => match begin_guide(&app, id) {
+                Ok(events) => Some((w, events)),
+                Err(e) => {
+                    eprintln!("[guide] can't watch for presses: {e}");
+                    None
+                }
+            },
+            None => None,
         };
+        outcome.guiding = started.is_some();
+        let note = note_for(&outcome, guide);
         overlay::point_at_with_note(&app, Point::new(p.x, p.y), note).map_err(|e| e.to_string())?;
-        if let Target::Handle(window) = target {
+        if let Some((window, events)) = started {
+            spawn_guide(&app, id, events, goal, window, outcome.clone(), true);
+        } else if let Target::Handle(window) = target {
             watch_pointed_window(app.clone(), window);
         }
     }
     Ok(outcome)
+}
+
+/// The bubble beside the pointer. `guide`: the person asked to be guided step by step.
+fn note_for(outcome: &Outcome, guide: bool) -> PointNote {
+    PointNote {
+        language: outcome.language.clone().unwrap_or_default(),
+        explanation: outcome.explanation.clone(),
+        risk: outcome.risk.clone(),
+        best_guess: outcome.best_guess,
+        less_sure: outcome.less_sure,
+        one_model_only: outcome.one_model_only,
+        disabled: outcome.target.as_ref().is_some_and(|t| !t.enabled),
+        voice_missing: outcome.voice_missing,
+        lesson: outcome.lesson.clone(),
+        doc: outcome.doc.clone(),
+        guide: guide.then(|| GuideNote {
+            typing: outcome
+                .pointed
+                .as_ref()
+                .is_some_and(|p| guide::takes_text(&p.chosen.control_type)),
+            unavailable: !outcome.guiding,
+        }),
+    }
+}
+
+/// Event sent to the question box page for each thing a guide shows after its first
+/// answer, to read it aloud and keep or clear the question. Payload: [`Shown`].
+const GUIDE_EVENT: &str = "isensei://guide";
+
+/// The real [`Stage`]: this PC, the overlay and the person.
+struct GuideStage {
+    app: AppHandle,
+    id: u64,
+    events: Receiver<Event>,
+    started: Instant,
+    /// The app's window, to pick the monitor for the cards.
+    near: Mutex<Point>,
+}
+
+impl Eyes for GuideStage {
+    fn read(&self, target: Target, opts: &ReadOptions) -> Result<Snapshot, SeeError> {
+        OsEyes.read(target, opts)
+    }
+
+    fn foreground(&self) -> Option<u64> {
+        OsEyes.foreground()
+    }
+
+    fn element_at(&self, x: i32, y: i32) -> Result<Option<PointedElement>, SeeError> {
+        OsEyes.element_at(x, y)
+    }
+}
+
+impl Stage for GuideStage {
+    fn front(&self) -> Option<WindowInfo> {
+        let w = window_of(Target::Foreground {
+            skip_process: std::process::id(),
+        })?;
+        let (x, y) = w.rect.center();
+        *self.near.lock().unwrap_or_else(|e| e.into_inner()) = Point::new(x, y);
+        Some(w)
+    }
+
+    fn wait(&self, most: Duration) -> Option<Event> {
+        match self.events.recv_timeout(most) {
+            Ok(e) => Some(e),
+            Err(RecvTimeoutError::Timeout) => None,
+            Err(RecvTimeoutError::Disconnected) => {
+                // The guide was stopped; `running` says so. Don't spin meanwhile.
+                std::thread::sleep(most.min(Duration::from_millis(50)));
+                None
+            }
+        }
+    }
+
+    fn clock(&self) -> Duration {
+        self.started.elapsed()
+    }
+
+    fn running(&self) -> bool {
+        self.app.state::<AskState>().is_current(self.id)
+    }
+
+    fn show(&self, shown: Shown) {
+        let drawn = match (&shown.state, &shown.outcome) {
+            (State::Step | State::Moved, Some(o)) if o.point.is_some() => {
+                let mut o = o.clone();
+                o.guiding = true;
+                let at = o
+                    .point
+                    .map_or(Point::new(0.0, 0.0), |p| Point::new(p.x, p.y));
+                overlay::point_at_with_note(&self.app, at, note_for(&o, true))
+            }
+            _ => {
+                let near = *self.near.lock().unwrap_or_else(|e| e.into_inner());
+                overlay::show_card(&self.app, Some(near), &shown)
+            }
+        };
+        if let Err(e) = drawn {
+            eprintln!("[guide] {e}");
+        }
+        let _ = self.app.emit_to(QUESTION_LABEL, GUIDE_EVENT, shown);
+    }
+}
+
+fn spawn_guide(
+    app: &AppHandle,
+    id: u64,
+    events: Receiver<Event>,
+    goal: String,
+    window: WindowInfo,
+    first: Outcome,
+    first_shown: bool,
+) {
+    let (x, y) = window.rect.center();
+    let stage = GuideStage {
+        app: app.clone(),
+        id,
+        events,
+        started: Instant::now(),
+        near: Mutex::new(Point::new(x, y)),
+    };
+    std::thread::spawn(move || {
+        let sidecar = stage.app.state::<SidecarState>();
+        guide::run(
+            &stage,
+            &SidecarBrain(&sidecar),
+            &goal,
+            &window,
+            first,
+            first_shown,
+        );
+        super::end_guide(&stage.app, Some(id));
+    });
+}
+
+/// The window a target means now. Gives up after 2 s, so a hung app can't hang us.
+fn window_of(target: Target) -> Option<WindowInfo> {
+    let (tx, rx) = std::sync::mpsc::channel();
+    std::thread::spawn(move || {
+        let _ = tx.send(backend().find_window(target).ok().flatten());
+    });
+    rx.recv_timeout(Duration::from_secs(2)).ok().flatten()
 }
 
 /// Time for a hidden question box to leave the screen.

@@ -22,19 +22,30 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
     WM_QUIT, WM_RBUTTONDOWN, WM_SYSKEYDOWN,
 };
 
-use super::{Button, Input, InputWatcher, WatchError, Watching};
+use super::{Button, Input, InputWatcher, OnPress, WatchError, Watching};
 
 /// Where the hooks report. Hook procedures are plain functions, so this is global;
-/// only one recording runs at a time.
-static SINK: Mutex<Option<Sender<Input>>> = Mutex::new(None);
+/// only one recording or guide runs at a time.
+static SINK: Mutex<Option<Sink>> = Mutex::new(None);
+
+enum Sink {
+    Recording(Sender<Input>),
+    Presses(OnPress),
+}
 
 pub struct Backend;
 
 fn send(input: Input) {
     if let Ok(slot) = SINK.lock()
-        && let Some(tx) = slot.as_ref()
+        && let Some(sink) = slot.as_ref()
     {
-        let _ = tx.send(input);
+        match (sink, input) {
+            (Sink::Recording(tx), input) => {
+                let _ = tx.send(input);
+            }
+            (Sink::Presses(on_press), Input::Click { x, y, .. }) => on_press(x, y),
+            (Sink::Presses(_), _) => {}
+        }
     }
 }
 
@@ -178,24 +189,40 @@ impl InputWatcher for Backend {
     }
 
     fn watch(&self, tx: Sender<Input>) -> Result<Watching, WatchError> {
+        start(Sink::Recording(tx))
+    }
+
+    fn watch_presses(&self, on_press: OnPress) -> Result<Watching, WatchError> {
+        start(Sink::Presses(on_press))
+    }
+}
+
+/// Sets the hooks `sink` needs: mouse and keyboard for a recording, mouse only for a guide.
+fn start(sink: Sink) -> Result<Watching, WatchError> {
+    let with_keys = matches!(sink, Sink::Recording(_));
+    {
         {
             let mut slot = SINK.lock().map_err(|_| WatchError::Os("lock".into()))?;
             if slot.is_some() {
-                return Err(WatchError::Os("already recording".into()));
+                return Err(WatchError::Os("already watching".into()));
             }
-            *slot = Some(tx);
+            *slot = Some(sink);
         }
         let (ready_tx, ready_rx) = mpsc::channel::<Result<u32, String>>();
         let spawned = std::thread::Builder::new()
-            .name("isensei-record-hooks".into())
+            .name("isensei-input-hooks".into())
             .spawn(move || {
                 // SAFETY: hooks are set and removed on this thread, which runs the
                 // message loop they need. The procedures only read their input.
                 unsafe {
                     let module = GetModuleHandleW(std::ptr::null());
                     let mouse: HHOOK = SetWindowsHookExW(WH_MOUSE_LL, Some(mouse_proc), module, 0);
-                    let keys: HHOOK = SetWindowsHookExW(WH_KEYBOARD_LL, Some(key_proc), module, 0);
-                    if mouse.is_null() || keys.is_null() {
+                    let keys: HHOOK = if with_keys {
+                        SetWindowsHookExW(WH_KEYBOARD_LL, Some(key_proc), module, 0)
+                    } else {
+                        std::ptr::null_mut()
+                    };
+                    if mouse.is_null() || (with_keys && keys.is_null()) {
                         if !mouse.is_null() {
                             UnhookWindowsHookEx(mouse);
                         }
@@ -212,7 +239,9 @@ impl InputWatcher for Backend {
                         DispatchMessageW(&msg);
                     }
                     UnhookWindowsHookEx(mouse);
-                    UnhookWindowsHookEx(keys);
+                    if !keys.is_null() {
+                        UnhookWindowsHookEx(keys);
+                    }
                 }
             });
         let clear = || {
