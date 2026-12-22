@@ -9,6 +9,7 @@ from typing import Any
 from isensei_sidecar.point.replay import ReplayBrain
 
 from isensei_bench.load import TestSet
+from isensei_bench.model import Decision
 from isensei_bench.pointers.baseline import BaselinePointer, build_request, parse_pick
 from isensei_bench.pointers.wp4 import Wp4Pointer, to_decision
 from isensei_bench.run import Selection, build_cases, run_cases
@@ -69,6 +70,13 @@ def test_to_decision_maps_unmarked_target_to_its_centre() -> None:
     )
     assert d.candidate_id is None and d.point == (20.0, 30.0)
     assert d.risk == "delete" and d.latency_ms == 7 and d.trace[0]["role"] == "grounder"
+
+
+def test_the_box_pointed_at_is_kept_in_the_results() -> None:
+    square = {"left": 10, "top": 20, "right": 30, "bottom": 40}
+    d = to_decision({"action": "point", "target": {"id": 3, "rect": square}})
+    saved = Decision.from_json(json.loads(json.dumps(d.to_json())))
+    assert saved.candidate_id == 3 and saved.rect == square
 
 
 def test_baseline_request_has_image_and_marks(synth: TestSet) -> None:
