@@ -81,6 +81,9 @@ class ChatRequest:
     # caching (Anthropic) mark those points; the others cache matching prefixes on
     # their own. Neither changes what the model reads.
     cache_system: bool = False
+    # Roles that may think less for this request, to answer sooner. Only a role with no
+    # effort of its own changes, and only on models known to take the setting.
+    light: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)

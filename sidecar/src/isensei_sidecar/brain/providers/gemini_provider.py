@@ -61,6 +61,12 @@ class GeminiProvider:
             config["system_instruction"] = request.system
         if role.temperature is not None:
             config["temperature"] = role.temperature
+        if (
+            role.name in request.light
+            and role.effort is None
+            and role.model.startswith("gemini-3")  # older ones reject thinking_level
+        ):
+            config["thinking_config"] = types.ThinkingConfig(thinking_level=types.ThinkingLevel.LOW)
         if request.json_schema is not None:
             config["response_mime_type"] = "application/json"
             config["response_json_schema"] = request.json_schema

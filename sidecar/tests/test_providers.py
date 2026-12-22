@@ -3,6 +3,7 @@
 import asyncio
 import json
 from dataclasses import replace
+from typing import Any
 
 import httpx2
 
@@ -71,6 +72,19 @@ def test_gemini_checker(brain: Brain, server: FakeServer) -> None:
     assert (generation.get("response_mime_type") or generation["responseMimeType"]) == (
         "application/json"
     )
+
+
+def test_gemini_thinks_less_only_when_the_request_says_so(brain: Brain, server: FakeServer) -> None:
+    def thinking(**change: Any) -> Any:
+        server.serve(GEMINI, "gemini_generate.json")
+        asyncio.run(brain.ask("checker", replace(question(), **change)))
+        body = server.body(GEMINI)
+        generation = body.get("generation_config") or body.get("generationConfig") or {}
+        return generation.get("thinking_config") or generation.get("thinkingConfig")
+
+    assert thinking() is None
+    assert thinking(light=("picker",)) is None
+    assert "LOW" in str(thinking(light=("checker",))).upper()
 
 
 def test_openai_compatible_grounder(brain: Brain, server: FakeServer) -> None:

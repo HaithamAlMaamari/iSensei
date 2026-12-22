@@ -133,7 +133,9 @@ class _Run:
         parts: list[ImagePart | TextPart] = []
         if view.png_base64 is not None:
             parts.append(ImagePart(view.png_base64))
-        parts.append(TextPart(boxes_text(view.candidates), cache=True))
+        # A guide's step is asked once: storing its screen would cost more than it saves.
+        guide = self.req.guide
+        parts.append(TextPart(boxes_text(view.candidates), cache=guide is None))
         if self.req.reference is not None:
             # A lesson step: how its control looked when the lesson was recorded.
             parts.append(TextPart(REFERENCE_TEXT))
@@ -141,7 +143,6 @@ class _Run:
         if self.req.context:
             parts.append(TextPart(self.req.context))
         parts.append(TextPart(question_text(self.req.question, self.lang, zoomed, proposed)))
-        guide = self.req.guide
         if guide is not None:
             parts.append(TextPart(guide_text(guide)))
         request = ChatRequest(
@@ -149,6 +150,8 @@ class _Run:
             messages=(Message(role="user", parts=tuple(parts)),),
             json_schema=REPLY_SCHEMA if guide is None else GUIDE_SCHEMA,
             cache_system=True,
+            # Between two steps a person is waiting, mostly for the checker.
+            light=(self.checker,) if guide is not None and self.checker else (),
         )
         outcomes = await self.brain.ask_roles(roles, request)
         valid = {c.id for c in view.candidates}

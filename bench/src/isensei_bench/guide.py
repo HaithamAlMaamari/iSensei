@@ -21,11 +21,13 @@ import asyncio
 import datetime as dt
 import json
 import tomllib
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal
 
+from isensei_sidecar.brain.adapter import RoleOutcome
+from isensei_sidecar.brain.types import ChatResult, Usage
 from isensei_sidecar.point import PointRequest, decide
 
 from isensei_bench.docs import Meter
@@ -261,6 +263,42 @@ async def ask(meter: Meter, ts: TestSet, case: GuideCase) -> Outcome:
     return Outcome(case, verdict, why, decision, digest, meter.spent - before)
 
 
+class SavedPicker:
+    """Plays back the picker's first reply of a saved run, so that a change to the checker
+    alone can be tested without paying for the picker again. Later rounds are asked live."""
+
+    def __init__(self, brain: Any, decisions: Mapping[str, dict[str, Any]]) -> None:
+        self.brain, self.decisions = brain, decisions
+        self.saved: dict[str, Any] | None = None
+
+    @property
+    def config(self) -> Any:
+        return self.brain.config
+
+    def begin(self, case_id: str) -> None:
+        """The next call is the first of this question."""
+        rounds = self.decisions.get(case_id, {}).get("rounds") or [{}]
+        self.saved = next(
+            (p for p in rounds[0].get("picks", ()) if p["role"] == "picker" and not p["error"]),
+            None,
+        )
+
+    async def ask_roles(self, roles: Sequence[str], request: Any) -> list[Any]:
+        pick, self.saved = self.saved, None
+        if pick is None or "picker" not in roles:
+            return list(await self.brain.ask_roles(roles, request))
+        reply = ChatResult(
+            text=json.dumps({"answer": "", **pick}),
+            provider="saved",
+            model=pick["model"],
+            usage=Usage(input_tokens=0, output_tokens=0),
+            latency_ms=pick["latency_ms"],
+        )
+        live = await self.brain.ask_roles([r for r in roles if r != "picker"], request)
+        by_role = {o.role: o for o in live} | {"picker": RoleOutcome("picker", result=reply)}
+        return [by_role[r] for r in roles]
+
+
 @dataclass
 class Run:
     outcomes: list[Outcome]
@@ -287,6 +325,8 @@ def run_live(
             if meter.spent + dearest > cap:
                 run.stopped = f"dollar cap: ${meter.spent:.2f} spent of ${cap:.2f}"
                 return
+            if isinstance(brain, SavedPicker):
+                brain.begin(case.id)
             o = await ask(meter, ts, case)
             run.outcomes.append(o)
             if sink:

@@ -16,7 +16,7 @@ import {
   textDirection,
   currentLanguage,
 } from "../../i18n";
-import { noteLines } from "./note";
+import { lookingLines, noteLines } from "./note";
 import { cardFades, cardLines, type GuideCardEvent } from "./guide";
 import { bubbleLayout, withHeight } from "../../i18n/bubble";
 import { loadFonts } from "../../i18n/fonts";
@@ -128,7 +128,7 @@ function OverlayWindow() {
   }, [card]);
 
   const { frame, event } = view;
-  if (card) return <Card event={card} />;
+  if (card && !card.beside) return <Card event={card} />;
   if (!event) return null;
   const monitor = event.monitor;
   const target =
@@ -136,6 +136,12 @@ function OverlayWindow() {
       ? toLocal(event.target, monitor)
       : null;
   const at = frame.kind === "hidden" ? null : toLocal(frame.at, monitor);
+  // The step is done: its words stay, the pointer goes.
+  if (card) {
+    return at && frame.kind === "landed" && event.note ? (
+      <NoteBubble at={at} event={event} looking />
+    ) : null;
+  }
 
   return (
     <>
@@ -260,13 +266,21 @@ function Label({ at, text }: { at: Point; text: string }) {
  * delete/send/pay warning, and how sure it is. Fixed wording follows the
  * question's language so the bubble reads as one language.
  */
-function NoteBubble({ at, event }: { at: Point; event: FlightEvent }) {
+function NoteBubble({
+  at,
+  event,
+  looking = false,
+}: {
+  at: Point;
+  event: FlightEvent;
+  looking?: boolean;
+}) {
   const note = event.note;
   const [ref, height] = useHeight();
   if (!note) return null;
   const lang = isLanguage(note.language) ? note.language : currentLanguage();
   const t = i18n.getFixedT(lang);
-  const lines = noteLines(note);
+  const lines = looking ? lookingLines(note) : noteLines(note);
   const dir = lang === "ar" ? "rtl" : "ltr";
   const b = bubbleLayout(
     at,
@@ -277,7 +291,7 @@ function NoteBubble({ at, event }: { at: Point; event: FlightEvent }) {
   return (
     <div
       ref={ref}
-      className={`bubble answer${note.risk.length > 0 ? " risky" : ""}`}
+      className={`bubble answer${note.risk.length > 0 && !looking ? " risky" : ""}`}
       lang={lang}
       dir={dir}
       data-dir={dir}

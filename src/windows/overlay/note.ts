@@ -44,6 +44,14 @@ const RISK_KEYS: Record<string, string> = {
   pay: "answer.riskyPay",
 };
 
+/** The step just done, while the next one is looked for: its words stay readable. */
+export function lookingLines(note: PointNote): NoteLine[] {
+  return [
+    ...noteLines(note).slice(0, 1),
+    { kind: "notice", key: "guide.looking" },
+  ];
+}
+
 /** Words first, then warnings, then how sure, then "you do the clicking". */
 export function noteLines(note: PointNote): NoteLine[] {
   const out: NoteLine[] = [];

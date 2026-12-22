@@ -49,6 +49,7 @@ def test_steps_done_are_told_and_a_next_step_points() -> None:
     assert '"typed_in_it": true' in sent and "<Box>" not in sent
     schema = brain.requests[0][1].json_schema
     assert schema is not None and "done" in schema["required"]
+    assert brain.requests[0][1].light == ("checker",)
 
 
 def test_a_single_question_is_asked_as_before() -> None:
@@ -56,6 +57,7 @@ def test_a_single_question_is_asked_as_before() -> None:
     assert "steps_done" not in text_of(brain, 0)
     schema = brain.requests[0][1].json_schema
     assert schema is not None and "done" not in schema["properties"]
+    assert brain.requests[0][1].light == ()
 
 
 def test_done_needs_both_models() -> None:

@@ -244,7 +244,10 @@ function QuestionWindow() {
         {t("guide.option")}
       </label>
       {guide && !busy && !view && (
-        <p className="guide-note">{t("guide.optionNote")}</p>
+        <>
+          <p className="guide-note">{t("guide.selectFirst")}</p>
+          <p className="guide-note">{t("guide.optionNote")}</p>
+        </>
       )}
       {busy && (
         <div className="answer working" role="status">
