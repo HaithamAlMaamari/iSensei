@@ -37,6 +37,27 @@ def _clean(text: str, limit: int = MAX_LABEL) -> str:
     return out if len(out) <= limit else out[: limit - 1] + "…"
 
 
+MAX_ANSWER = 600
+_SENTENCE_END = re.compile(r"[.!?؟](?=\s)")
+
+
+def clean_answer(text: Any) -> str:
+    """The words the person reads. A long answer ends after the last whole sentence that
+    fits, so a step never breaks off halfway; one endless sentence ends at a word."""
+    out = _clean(text, len(text) + 1) if isinstance(text, str) else ""
+    if len(out) <= MAX_ANSWER:
+        return out
+    # A number before the dot is a list mark ("2. Press Save"), not a sentence end.
+    ends = [
+        m.end()
+        for m in _SENTENCE_END.finditer(out, 0, MAX_ANSWER + 1)
+        if not re.search(r"(?:^|\s)\d{1,2}$", out[: m.start()])
+    ]
+    if ends and ends[-1] > MAX_ANSWER // 3:
+        return out[: ends[-1]]
+    return out[: MAX_ANSWER - 1].rsplit(" ", 1)[0] + "…"
+
+
 # Words that mark a step as risky. Matched on the question and the target's name.
 _RISK_WORDS: dict[RiskKind, tuple[str, ...]] = {
     "delete": (
@@ -363,7 +384,7 @@ def parse_reply(text: str, valid_ids: set[int]) -> dict[str, Any]:
     confidence = obj.get("confidence")
     return {
         "box": box,
-        "answer": _clean(answer, 600) if isinstance(answer, str) else "",
+        "answer": clean_answer(answer),
         "risk": risk,
         "confidence": confidence if confidence in ("high", "medium", "low") else "low",
         "unmarked_visible": obj.get("unmarked_visible") is True,
