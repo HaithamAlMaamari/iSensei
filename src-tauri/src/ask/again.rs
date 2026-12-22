@@ -83,8 +83,8 @@ impl Around {
         }
     }
 
-    /// Looks for the control in `after`. `None` when its own name is not known, so only
-    /// its place can tell.
+    /// Looks for the control in `after`. `None` when its own name is not known, or the window
+    /// can't be read now, so only its place can tell.
     pub fn find(
         &self,
         chosen: &Chosen,
@@ -92,6 +92,9 @@ impl Around {
         window: &WindowInfo,
         after: &Snapshot,
     ) -> Option<Place> {
+        if after.nodes.len() <= 1 {
+            return None; // the window did not answer this time
+        }
         let (moved, seen) = self.moved(&after.nodes);
         let with_window = (
             window.rect.left - before.rect.left,
