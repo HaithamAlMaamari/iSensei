@@ -68,6 +68,7 @@ fn snapshot(status: Status) -> Snapshot {
         platform: "fake",
         status,
         window: Some(window(APP_PID)),
+        menus: vec![],
         image: Some(Image {
             width: 200,
             height: 100,

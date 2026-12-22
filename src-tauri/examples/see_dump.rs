@@ -201,10 +201,10 @@ fn main() {
     let svg_path = args.out.join(format!("{stem}.svg"));
     let json = serde_json::to_string_pretty(&dump).expect("dump serialises");
     std::fs::write(&json_path, json).expect("write json");
-    if let Some(w) = &snap.window {
+    if snap.window.is_some() {
         std::fs::write(
             &svg_path,
-            svg(&w.rect, &snap.candidates, background.as_deref()),
+            svg(&snap.view(), &snap.candidates, background.as_deref()),
         )
         .expect("write svg");
     }

@@ -35,5 +35,10 @@ changing what counts as a secret.
 - **Secrets that are only in the pixels** (OCR missed them and UI Automation
   does not expose them). OCR quality bounds this; WP8 should include a few
   screens with test card numbers to measure it.
-- **Other windows.** Only the one app window in front is ever captured (WP2),
-  so notifications and other apps are not in the image to begin with.
+- **Other windows.** Only the one app window in front is captured (WP2), plus the
+  menus and drop-downs that same app has open over it, so notifications and other
+  apps are not in the image to begin with. In browsers the pop-ups are left out
+  too: they can hold saved addresses, cards and passwords offered for a form, or a
+  password manager extension.
+- **Private windows of Firefox in other languages.** Firefox private windows are
+  recognised by the English wording of their title.

@@ -18,6 +18,7 @@ pub mod platform;
 pub mod popups;
 pub mod text;
 pub mod types;
+pub mod walk;
 
 use std::sync::mpsc;
 use std::time::{Duration, Instant};
@@ -85,6 +86,7 @@ fn empty(platform: &'static str, status: Status) -> Snapshot {
         platform,
         status,
         window: None,
+        menus: Vec::new(),
         image: None,
         nodes: Vec::new(),
         ocr_lines: Vec::new(),
@@ -176,20 +178,23 @@ pub fn read_window<R: WindowReader>(
         }
     };
     // Menus open over the window are windows of their own; add them to the picture.
-    // `window` stays the app window itself, `view` is what the picture shows.
-    let popups = reader.popups(&window);
-    let (view, image) = match image {
-        Some(img) => {
-            let (view, img) = popups::compose(window.rect, img, &popups);
-            (view, Some(img))
-        }
-        None => (window.rect, None),
+    // Not in browsers: theirs also hold saved addresses, cards and passwords offered
+    // for a form, and extensions such as password managers.
+    let popups = if is_browser(&window.process_name) {
+        Vec::new()
+    } else {
+        reader.popups(&window)
     };
+    let image = image.map(|img| {
+        let (img, drawn) = popups::compose(window.rect, img, &popups);
+        snap.menus = drawn;
+        img
+    });
+    // What the picture shows. `window` stays the app window itself.
     let view = WindowInfo {
-        rect: view,
+        rect: snap.view(),
         ..window.clone()
     };
-    snap.window = Some(view.clone());
     timings.capture = ms(t);
     let image_blank = image.as_ref().is_none_or(image::is_blank);
     if image_blank && image.is_some() {

@@ -66,13 +66,14 @@ const CHROMIUM_BROWSERS: [&str; 6] = [
 ];
 
 /// How those names spell the browser, before the private marker.
-const BROWSER_NAMES: [&str; 6] = [
+const BROWSER_NAMES: [&str; 7] = [
     "google chrome",
     "chromium",
     "microsoft edge",
     "brave",
     "vivaldi",
     "opera",
+    "opera gx",
 ];
 
 /// Release channels that may follow the browser's name.
@@ -304,8 +305,9 @@ pub fn scrub_snapshot(snap: &mut Snapshot) -> Report {
 
     report.painted = field_rects;
     report.painted.extend(word_rects);
-    if let (Some(img), Some(w)) = (snap.image.as_mut(), snap.window.as_ref()) {
-        image::mask(img, (w.rect.left, w.rect.top), &report.painted);
+    let view = snap.view();
+    if let Some(img) = snap.image.as_mut() {
+        image::mask(img, (view.left, view.top), &report.painted);
     }
 
     // Keep mark numbers 1..n in reading order after any removal.

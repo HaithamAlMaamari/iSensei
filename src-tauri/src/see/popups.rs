@@ -44,22 +44,17 @@ fn under(nodes: &[UiNode], is: impl Fn(&str) -> bool) -> Vec<bool> {
     out
 }
 
-/// The window's picture with its open menus drawn on top, and the area it covers.
-/// `popups` are in front-to-back order.
-pub fn compose(window: Rect, image: Image, popups: &[Popup]) -> (Rect, Image) {
+/// The window's picture with its open menus drawn on top, and the areas of the menus
+/// drawn. `popups` are in front-to-back order.
+pub fn compose(window: Rect, image: Image, popups: &[Popup]) -> (Image, Vec<Rect>) {
     let shown: Vec<_> = popups
         .iter()
-        .filter_map(|p| {
-            p.image
-                .as_ref()
-                .filter(|i| i.is_valid())
-                .map(|i| (p.rect, i))
-        })
+        .filter_map(|p| Some((p.rect, p.image.as_ref().filter(|i| i.is_valid())?)))
         .collect();
-    let view = shown.iter().fold(window, |a, (r, _)| a.union(r));
     if shown.is_empty() || !image.is_valid() {
-        return (window, image);
+        return (image, Vec::new());
     }
+    let view = shown.iter().fold(window, |a, (r, _)| a.union(r));
     let mut out = Image::filled(
         view.width() as u32,
         view.height() as u32,
@@ -69,7 +64,7 @@ pub fn compose(window: Rect, image: Image, popups: &[Popup]) -> (Rect, Image) {
     for (rect, img) in shown.iter().rev() {
         paste(&mut out, view, *rect, img);
     }
-    (view, out)
+    (out, shown.into_iter().map(|(r, _)| r).collect())
 }
 
 fn paste(out: &mut Image, view: Rect, at: Rect, img: &Image) {
@@ -289,8 +284,11 @@ mod tests {
             image: Some(Image::filled(4, 2, [30, 0, 0, 255])),
         };
         let img = Image::filled(10, 10, [10, 0, 0, 255]);
-        let (view, out) = compose(window, img.clone(), &[front, back]);
-        assert_eq!(view, Rect::new(100, 100, 116, 110));
+        let (out, drawn) = compose(window, img.clone(), &[front, back]);
+        assert_eq!(
+            drawn,
+            [Rect::new(112, 104, 116, 106), Rect::new(108, 104, 114, 108)]
+        );
         assert!(out.is_valid());
         assert_eq!((out.width, out.height), (16, 10));
         assert_eq!(px(&out, 0, 0), 10);
@@ -299,8 +297,8 @@ mod tests {
         assert_eq!(px(&out, 15, 0), 128); // nothing there: plain grey
 
         // No captured menu: the picture is untouched.
-        let (view, same) = compose(window, img.clone(), &[popup(0, 0, 50, 50)]);
-        assert_eq!(view, window);
+        let (same, drawn) = compose(window, img.clone(), &[popup(0, 0, 50, 50)]);
+        assert!(drawn.is_empty());
         assert!(same == img);
     }
 }

@@ -11,9 +11,8 @@
 //! never requested, and both English and Arabic OCR engines.
 
 use std::cell::Cell;
-use std::collections::VecDeque;
 use std::ffi::c_void;
-use std::time::{Duration, Instant};
+use std::rc::Rc;
 
 use windows::Globalization::Language;
 use windows::Graphics::Imaging::{BitmapPixelFormat, SoftwareBitmap};
@@ -56,6 +55,7 @@ use super::{Captured, PointedElement, SeeError, Target, WalkLimits, WindowReader
 use crate::see::ocr::RawLine;
 use crate::see::popups::Popup;
 use crate::see::types::{Image, OcrWord, Rect, UiNode, WindowInfo};
+use crate::see::walk::{Element, walk};
 
 /// PW_RENDERFULLCONTENT: lets PrintWindow capture GPU-drawn (DirectComposition) windows.
 const PW_RENDERFULLCONTENT: u32 = 0x2;
@@ -666,99 +666,92 @@ fn node_of(el: &IUIAutomationElement, depth: u32, parent: Option<usize>) -> UiNo
     }
 }
 
-/// Web pages nest their controls deeper than apps do.
-const WEB_DEPTH: u32 = 40;
+/// What reading elements needs, shared by all elements of one read.
+struct Reading {
+    cache: IUIAutomationCacheRequest,
+    walker: IUIAutomationTreeWalker,
+    shown: IUIAutomationCondition,
+    hidden: IUIAutomationCondition,
+}
 
-/// Matches what a person can see now: controls that are not scrolled away.
-fn on_screen(a: &IUIAutomation) -> Option<IUIAutomationCondition> {
-    unsafe {
-        let shown = a
-            .CreatePropertyCondition(UIA_IsOffscreenPropertyId, &VARIANT::from(false))
-            .ok()?;
-        a.CreateAndCondition(&a.ControlViewCondition().ok()?, &shown)
-            .ok()
+impl Reading {
+    fn new(a: &IUIAutomation) -> Result<Self, SeeError> {
+        let offscreen = |value: bool| -> windows::core::Result<IUIAutomationCondition> {
+            unsafe {
+                let is =
+                    a.CreatePropertyCondition(UIA_IsOffscreenPropertyId, &VARIANT::from(value))?;
+                a.CreateAndCondition(&a.ControlViewCondition()?, &is)
+            }
+        };
+        Ok(Self {
+            cache: cache_request(a)?,
+            walker: unsafe { a.ControlViewWalker() }.map_err(|e| os("ControlViewWalker", e))?,
+            shown: offscreen(false).map_err(|e| os("CreateCondition", e))?,
+            hidden: offscreen(true).map_err(|e| os("CreateCondition", e))?,
+        })
     }
 }
 
-/// The on-screen children of a web page element, asked for in one call.
-fn shown_children(
-    el: &IUIAutomationElement,
-    shown: &IUIAutomationCondition,
-    cache: &IUIAutomationCacheRequest,
-) -> Option<Vec<IUIAutomationElement>> {
-    unsafe {
-        let found = el
-            .FindAllBuildCache(TreeScope_Children, shown, cache)
-            .ok()?;
-        let n = found.Length().ok()?;
-        Some((0..n).filter_map(|i| found.GetElement(i).ok()).collect())
+struct Live {
+    el: IUIAutomationElement,
+    with: Rc<Reading>,
+}
+
+impl Live {
+    fn of(&self, el: IUIAutomationElement) -> Live {
+        Live {
+            el,
+            with: self.with.clone(),
+        }
+    }
+
+    fn find(&self, which: &IUIAutomationCondition) -> Option<Vec<Live>> {
+        unsafe {
+            let found = self
+                .el
+                .FindAllBuildCache(TreeScope_Children, which, &self.with.cache)
+                .ok()?;
+            let n = found.Length().ok()?;
+            Some(
+                (0..n)
+                    .filter_map(|i| found.GetElement(i).ok())
+                    .map(|el| self.of(el))
+                    .collect(),
+            )
+        }
     }
 }
 
-/// Reads the tree breadth first. With `web`, whatever is inside a page
-/// (`Document`) and scrolled out of view is left out at the source: a long article
-/// has thousands of such elements, and they would use up the limits before the
-/// part on screen is reached.
-fn walk(h: HWND, limits: &WalkLimits, web: bool) -> Result<Vec<UiNode>, SeeError> {
+impl Element for Live {
+    fn node(&self, depth: u32, parent: Option<usize>) -> UiNode {
+        node_of(&self.el, depth, parent)
+    }
+
+    fn children(&self) -> impl Iterator<Item = Self> {
+        let Reading { cache, walker, .. } = &*self.with;
+        let first = unsafe { walker.GetFirstChildElementBuildCache(&self.el, cache) }.ok();
+        std::iter::successors(first, move |c| {
+            unsafe { walker.GetNextSiblingElementBuildCache(c, cache) }.ok()
+        })
+        .map(|el| self.of(el))
+    }
+
+    fn shown_children(&self) -> Option<Vec<Self>> {
+        self.find(&self.with.shown)
+    }
+
+    fn hidden_children(&self) -> Vec<Self> {
+        self.find(&self.with.hidden).unwrap_or_default()
+    }
+}
+
+fn read_tree(h: HWND, limits: &WalkLimits, web: bool) -> Result<Vec<UiNode>, SeeError> {
     let a = automation()?;
-    let cache = cache_request(&a)?;
-    let shown = if web { on_screen(&a) } else { None };
-    let walker = unsafe { a.ControlViewWalker() }.map_err(|e| os("ControlViewWalker", e))?;
+    let with = Rc::new(Reading::new(&a)?);
     let root = unsafe { a.ElementFromHandle(h) }.map_err(|e| os("ElementFromHandle", e))?;
-    let root = unsafe { root.BuildUpdatedCache(&cache) }.map_err(|e| os("BuildUpdatedCache", e))?;
-    let deadline = Instant::now() + Duration::from_millis(limits.budget_ms);
-
-    let mut nodes = vec![node_of(&root, 0, None)];
-    let mut in_page = vec![false];
-    let mut queue: VecDeque<(IUIAutomationElement, usize, u32)> = VecDeque::new();
-    queue.push_back((root, 0, 0));
-    while let Some((el, index, depth)) = queue.pop_front() {
-        if depth >= limits.max_depth || nodes.len() >= limits.max_nodes || Instant::now() > deadline
-        {
-            continue;
-        }
-        // Do not descend into hidden, empty subtrees. Paint's open menus sit under a
-        // `Window` that says it is hidden and empty, so those are looked into.
-        if index > 0
-            && nodes[index].offscreen
-            && nodes[index].rect.is_empty()
-            && nodes[index].control_type != "Window"
-        {
-            continue;
-        }
-        let page = in_page[index] || nodes[index].control_type == "Document";
-        if page
-            && let Some(shown) = &shown
-            && let Some(found) = shown_children(&el, shown, &cache)
-        {
-            for c in found.into_iter().take(limits.max_children_per_node) {
-                if nodes.len() >= limits.max_nodes || Instant::now() > deadline {
-                    break;
-                }
-                nodes.push(node_of(&c, depth + 1, Some(index)));
-                in_page.push(true);
-                queue.push_back((c, nodes.len() - 1, depth + 1));
-            }
-            continue;
-        }
-        let mut child = unsafe { walker.GetFirstChildElementBuildCache(&el, &cache) }.ok();
-        let mut count = 0usize;
-        while let Some(c) = child {
-            if count >= limits.max_children_per_node
-                || nodes.len() >= limits.max_nodes
-                || Instant::now() > deadline
-            {
-                break;
-            }
-            nodes.push(node_of(&c, depth + 1, Some(index)));
-            in_page.push(page);
-            let next = unsafe { walker.GetNextSiblingElementBuildCache(&c, &cache) }.ok();
-            queue.push_back((c, nodes.len() - 1, depth + 1));
-            child = next;
-            count += 1;
-        }
-    }
-    Ok(nodes)
+    let el =
+        unsafe { root.BuildUpdatedCache(&with.cache) }.map_err(|e| os("BuildUpdatedCache", e))?;
+    Ok(walk(Live { el, with }, limits, web))
 }
 
 /// How many groups above a pointed control are named in a lesson.
@@ -910,7 +903,7 @@ impl WindowReader for Backend {
             max_depth: 1,
             ..WalkLimits::default()
         };
-        walk(hwnd(window.handle), &limits, false)
+        read_tree(hwnd(window.handle), &limits, false)
             .map(|nodes| nodes.into_iter().map(|n| n.name).collect())
             .unwrap_or_default()
     }
@@ -962,16 +955,7 @@ impl WindowReader for Backend {
         if !unsafe { IsWindow(Some(h)) }.as_bool() {
             return Err(SeeError::WindowGone);
         }
-        let web = crate::see::is_browser(&window.process_name);
-        let limits = WalkLimits {
-            max_depth: if web {
-                limits.max_depth.max(WEB_DEPTH)
-            } else {
-                limits.max_depth
-            },
-            ..limits.clone()
-        };
-        walk(h, &limits, web)
+        read_tree(h, limits, crate::see::is_browser(&window.process_name))
     }
 
     fn ocr_languages(&self) -> Vec<String> {
@@ -1011,6 +995,7 @@ impl WindowReader for Backend {
 #[cfg(test)]
 mod tests {
     use std::sync::mpsc;
+    use std::time::Duration;
 
     use windows::Win32::Foundation::{LPARAM, WPARAM};
     use windows::Win32::System::LibraryLoader::GetModuleHandleW;
