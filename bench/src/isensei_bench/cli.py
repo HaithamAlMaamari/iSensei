@@ -375,7 +375,7 @@ def cmd_docs(args: argparse.Namespace) -> int:
     cap = min(args.cap, db.CAP_DOLLARS)
     print(
         f"live run: {len(cases)} cases, about ${db.live_cost(cases):.2f} at most before any "
-        f"has run; stops at ${cap:.2f} or after {args.max_wrong} wrong answers in one language"
+        f"has run; stops at ${cap:.2f} or after {args.max_wrong} wrong answers"
     )
     if not args.yes:
         print("add --yes to spend it")
