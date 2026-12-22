@@ -1,0 +1,8861 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "chrome.exe",
+  "title": "OpenStreetMap - Google Chrome",
+  "class_name": "Chrome_WidgetWin_1",
+  "owner_title": "",
+  "rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  1920,
+  1032
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 48 mirrored 0"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 16,
+  "accessibility": 500,
+  "ocr": 1792,
+  "candidates": 1,
+  "total": 2662
+ },
+ "counts": {
+  "accessibility_nodes": 201,
+  "ocr_lines": 180,
+  "candidates": 124,
+  "from_accessibility": 124,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Tab search",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 6,
+    "top": 6,
+    "right": 34,
+    "bottom": 34
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "TabItem",
+   "name": "OpenStreetMap",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "automation_id": "view_20",
+   "rect": {
+    "left": 28,
+    "top": 0,
+    "right": 284,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 244,
+    "top": 7,
+    "right": 270,
+    "bottom": 33
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "New Tab",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 278,
+    "top": 0,
+    "right": 306,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimize",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "automation_id": "view_1",
+   "rect": {
+    "left": 1783,
+    "top": 0,
+    "right": 1828,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Restore",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "automation_id": "view_3",
+   "rect": {
+    "left": 1828,
+    "top": 0,
+    "right": 1874,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "automation_id": "view_4",
+   "rect": {
+    "left": 1874,
+    "top": 0,
+    "right": 1920,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Back",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "automation_id": "view_1001",
+   "rect": {
+    "left": 0,
+    "top": 46,
+    "right": 40,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Forward",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "automation_id": "view_1002",
+   "rect": {
+    "left": 42,
+    "top": 46,
+    "right": 76,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Reload",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "automation_id": "view_1003",
+   "rect": {
+    "left": 78,
+    "top": 46,
+    "right": 112,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "View site information",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "automation_id": "view_1011",
+   "rect": {
+    "left": 126,
+    "top": 51,
+    "right": 150,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Address and search bar",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "value": "openstreetmap.org/directions?engine=fossgis_osrm_car&route=…",
+   "automation_id": "view_1012",
+   "rect": {
+    "left": 158,
+    "top": 51,
+    "right": 1707,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Install OpenStreetMap",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 1715,
+    "top": 51,
+    "right": 1791,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Bookmark this tab",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 1799,
+    "top": 51,
+    "right": 1823,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "You",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "automation_id": "view_1018",
+   "rect": {
+    "left": 1844,
+    "top": 46,
+    "right": 1878,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Chrome",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "automation_id": "view_1007",
+   "rect": {
+    "left": 1880,
+    "top": 46,
+    "right": 1920,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "OpenStreetMap logo OpenStreetMap",
+   "nearby_text": [
+    "OpenStreetMap logo"
+   ],
+   "containers": [
+    "OpenStreetMap logo OpenStreetMap",
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 10,
+    "top": 97,
+    "right": 174,
+    "bottom": 132
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Edit",
+   "containers": [
+    "Main navigation",
+    "OpenStreetMap - Google Chrome"
+   ],
+   "automation_id": "editanchor",
+   "rect": {
+    "left": 193,
+    "top": 97,
+    "right": 243,
+    "bottom": 132
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "",
+   "containers": [
+    "Main navigation",
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 241,
+    "top": 97,
+    "right": 270,
+    "bottom": 132
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "History",
+   "containers": [
+    "Main navigation",
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 285,
+    "top": 100,
+    "right": 338,
+    "bottom": 129
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Export",
+   "containers": [
+    "Main navigation",
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 337,
+    "top": 100,
+    "right": 386,
+    "bottom": 129
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "GPS Traces",
+   "containers": [
+    "Main navigation",
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 385,
+    "top": 100,
+    "right": 460,
+    "bottom": 129
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "User Diaries",
+   "containers": [
+    "Main navigation",
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 459,
+    "top": 100,
+    "right": 542,
+    "bottom": 129
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Communities",
+   "containers": [
+    "Main navigation",
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 541,
+    "top": 100,
+    "right": 631,
+    "bottom": 129
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Copyright",
+   "containers": [
+    "Main navigation",
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 630,
+    "top": 100,
+    "right": 700,
+    "bottom": 129
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Help",
+   "containers": [
+    "Main navigation",
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 699,
+    "top": 100,
+    "right": 737,
+    "bottom": 129
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Donate",
+   "containers": [
+    "Main navigation",
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 736,
+    "top": 100,
+    "right": 790,
+    "bottom": 129
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "About",
+   "containers": [
+    "Main navigation",
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 789,
+    "top": 100,
+    "right": 837,
+    "bottom": 129
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "",
+   "containers": [
+    "Main navigation",
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 1725,
+    "top": 97,
+    "right": 1764,
+    "bottom": 132
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Log In",
+   "containers": [
+    "Main navigation",
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 1771,
+    "top": 97,
+    "right": 1837,
+    "bottom": 132
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 31,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Sign Up",
+   "containers": [
+    "Main navigation",
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 1835,
+    "top": 97,
+    "right": 1910,
+    "bottom": 132
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 32,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "automation_id": "modes_foot",
+   "rect": {
+    "left": 8,
+    "top": 150,
+    "right": 21,
+    "bottom": 163
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 33,
+   "source": "uia",
+   "control_type": "ComboBox",
+   "name": "Directions services",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "value": "OSRM",
+   "automation_id": "routing_engines",
+   "rect": {
+    "left": 116,
+    "top": 150,
+    "right": 289,
+    "bottom": 184
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 34,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 297,
+    "top": 152,
+    "right": 327,
+    "bottom": 182
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 35,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Zoom In",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 1880,
+    "top": 152,
+    "right": 1920,
+    "bottom": 192
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 36,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "From",
+   "nearby_text": [
+    "Route start marker"
+   ],
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "ocr_text": "The Dubai Mall, Financial Center Stl",
+   "value": "The Dubai Mall, Financial Center Street, Burj Khalifa, Down…",
+   "automation_id": "route_from",
+   "rect": {
+    "left": 8,
+    "top": 192,
+    "right": 289,
+    "bottom": 226
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 37,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Zoom Out",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 1880,
+    "top": 192,
+    "right": 1920,
+    "bottom": 232
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 38,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Reverse Directions",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 297,
+    "top": 213,
+    "right": 327,
+    "bottom": 243
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 39,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "To",
+   "nearby_text": [
+    "Route end marker"
+   ],
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "value": "Dubai Marina, Dubai Emirate, United Arab Emirates",
+   "automation_id": "route_to",
+   "rect": {
+    "left": 8,
+    "top": 230,
+    "right": 289,
+    "bottom": 264
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 40,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Show My Location",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 1880,
+    "top": 232,
+    "right": 1920,
+    "bottom": 272
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 41,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 297,
+    "top": 280,
+    "right": 327,
+    "bottom": 310
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 42,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Layers",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 1880,
+    "top": 282,
+    "right": 1920,
+    "bottom": 322
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 43,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 334,
+    "right": 335,
+    "bottom": 368
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 44,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Distance: . Time: .",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "ocr_text": "Distance: 22km. Time: 0:22.",
+   "rect": {
+    "left": 0,
+    "top": 334,
+    "right": 291,
+    "bottom": 368
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 45,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Distance Units Settings",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 290,
+    "top": 334,
+    "right": 335,
+    "bottom": 368
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 46,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Distance Units Settings",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 299,
+    "top": 338,
+    "right": 323,
+    "bottom": 363
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 47,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Legend",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 1880,
+    "top": 322,
+    "right": 1920,
+    "bottom": 362
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 48,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 367,
+    "right": 335,
+    "bottom": 398
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 49,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 367,
+    "right": 40,
+    "bottom": 398
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 50,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "1. Start on unnamed road",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 40,
+    "top": 367,
+    "right": 291,
+    "bottom": 398
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 51,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "400m",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 290,
+    "top": 367,
+    "right": 335,
+    "bottom": 398
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 52,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 1331,
+    "top": 370,
+    "right": 1357,
+    "bottom": 410
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 53,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Share",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 1880,
+    "top": 362,
+    "right": 1920,
+    "bottom": 402
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 54,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 397,
+    "right": 335,
+    "bottom": 428
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 55,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 397,
+    "right": 40,
+    "bottom": 428
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 56,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "2. Turn right onto unnamed road",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 40,
+    "top": 397,
+    "right": 291,
+    "bottom": 428
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 57,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "60m",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 290,
+    "top": 397,
+    "right": 335,
+    "bottom": 428
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 58,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Add a note to the map",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 1880,
+    "top": 412,
+    "right": 1920,
+    "bottom": 452
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 59,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 427,
+    "right": 335,
+    "bottom": 479
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 60,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 427,
+    "right": 40,
+    "bottom": 479
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 61,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "3. Turn right onto شارع الشيخ محمد بن راشد",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "ocr_text": "شارع الشيخ محمد بن 3. Turn right onto",
+   "rect": {
+    "left": 40,
+    "top": 427,
+    "right": 291,
+    "bottom": 479
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 62,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "130m",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 290,
+    "top": 427,
+    "right": 335,
+    "bottom": 479
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 63,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 478,
+    "right": 335,
+    "bottom": 509
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 64,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 478,
+    "right": 40,
+    "bottom": 509
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 65,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "4. Continue on unnamed road",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 40,
+    "top": 478,
+    "right": 291,
+    "bottom": 509
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 66,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "130m",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 290,
+    "top": 478,
+    "right": 335,
+    "bottom": 509
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 67,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Query features",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 1880,
+    "top": 462,
+    "right": 1920,
+    "bottom": 502
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 68,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 508,
+    "right": 335,
+    "bottom": 560
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 69,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 508,
+    "right": 40,
+    "bottom": 560
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 70,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "5. Slight left onto شارع المركز المالي (D71)",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "ocr_text": "شارع المركز المالي 5. Slight left onto",
+   "rect": {
+    "left": 40,
+    "top": 508,
+    "right": 291,
+    "bottom": 560
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 71,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "300m",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 290,
+    "top": 508,
+    "right": 335,
+    "bottom": 560
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 72,
+   "source": "uia",
+   "control_type": "Document",
+   "name": "OpenStreetMap",
+   "nearby_text": [
+    "OpenStreetMap logo OpenStreetMap",
+    "Main navigation",
+    "Car",
+    "Bicycle",
+    "Foot",
+    "Directions",
+    "3 km",
+    "2 mi",
+    "©"
+   ],
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "ocr_text": "History Export GPS Traces User Diaries Communities Copyright Help Donate About | محبصره | المطبنة | عود المطينة | الطوار 1 | محيصة الطوار ة | محبصنة 2 | المرهر…",
+   "automation_id": "RootWebArea",
+   "rect": {
+    "left": 0,
+    "top": 87,
+    "right": 1920,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 73,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 559,
+    "right": 335,
+    "bottom": 611
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 74,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 559,
+    "right": 40,
+    "bottom": 611
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 75,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "6. Turn right onto the ramp towards E11: Sheikh Zayed Road",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 40,
+    "top": 559,
+    "right": 291,
+    "bottom": 611
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 76,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "150m",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 290,
+    "top": 559,
+    "right": 335,
+    "bottom": 611
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 77,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 610,
+    "right": 335,
+    "bottom": 662
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 78,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 610,
+    "right": 40,
+    "bottom": 662
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 79,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "7. At the fork turn right onto unnamed road",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 40,
+    "top": 610,
+    "right": 291,
+    "bottom": 662
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 80,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "900m",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 290,
+    "top": 610,
+    "right": 335,
+    "bottom": 662
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 81,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 661,
+    "right": 335,
+    "bottom": 713
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 82,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 661,
+    "right": 40,
+    "bottom": 713
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 83,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "8. Merge left onto شارع الشيخ زايد (E11)",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "ocr_text": "شارع الشيخ زايد Merge.8. left onto",
+   "rect": {
+    "left": 40,
+    "top": 661,
+    "right": 291,
+    "bottom": 713
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 84,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "16km",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 290,
+    "top": 661,
+    "right": 335,
+    "bottom": 713
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 85,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 712,
+    "right": 335,
+    "bottom": 764
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 86,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 712,
+    "right": 40,
+    "bottom": 764
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 87,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "9. Take the ramp on the right towards شارع الشيخ زايد",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "ocr_text": "شارع السيخ زايد",
+   "rect": {
+    "left": 40,
+    "top": 712,
+    "right": 291,
+    "bottom": 764
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 88,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "200m",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 290,
+    "top": 712,
+    "right": 335,
+    "bottom": 764
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 89,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 763,
+    "right": 335,
+    "bottom": 794
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 90,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 763,
+    "right": 40,
+    "bottom": 794
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 91,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "10. Continue on شارع الشيخ زايد",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "ocr_text": "شارع الشيخ زايد t .O. Continue on",
+   "rect": {
+    "left": 40,
+    "top": 763,
+    "right": 291,
+    "bottom": 794
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 92,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "900m",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 290,
+    "top": 763,
+    "right": 335,
+    "bottom": 794
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 93,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 912,
+    "top": 751,
+    "right": 938,
+    "bottom": 791
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 94,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 793,
+    "right": 335,
+    "bottom": 845
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 95,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 793,
+    "right": 40,
+    "bottom": 845
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 96,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "11. At the fork turn left onto unnamed road",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 40,
+    "top": 793,
+    "right": 291,
+    "bottom": 845
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 97,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "700m",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 290,
+    "top": 793,
+    "right": 335,
+    "bottom": 845
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 98,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 844,
+    "right": 335,
+    "bottom": 875
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 99,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 844,
+    "right": 40,
+    "bottom": 875
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 100,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "12. Continue on شارع المرسى",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "ocr_text": "شارع المرسى t Continue.2. on",
+   "rect": {
+    "left": 40,
+    "top": 844,
+    "right": 291,
+    "bottom": 875
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 101,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "900m",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 290,
+    "top": 844,
+    "right": 335,
+    "bottom": 875
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 102,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 874,
+    "right": 335,
+    "bottom": 905
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 103,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 874,
+    "right": 40,
+    "bottom": 905
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 104,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "13. Turn right onto شارع برايه",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "ocr_text": "شارع برايه .3. Turn right onto",
+   "rect": {
+    "left": 40,
+    "top": 874,
+    "right": 291,
+    "bottom": 905
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 105,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "500m",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 290,
+    "top": 874,
+    "right": 335,
+    "bottom": 905
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 106,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 904,
+    "right": 335,
+    "bottom": 956
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 107,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 904,
+    "right": 40,
+    "bottom": 956
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 108,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "14. Turn left onto شارع الملك سلمان بن عبدالعزيز آل سعود (D94)",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "ocr_text": "شارع الملك سلمان بن ٩ .4. Turn left onto | (D94) عبدالعريز آل سعود",
+   "rect": {
+    "left": 40,
+    "top": 904,
+    "right": 291,
+    "bottom": 956
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 109,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "400m",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 290,
+    "top": 904,
+    "right": 335,
+    "bottom": 956
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 110,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 955,
+    "right": 335,
+    "bottom": 986
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 111,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 955,
+    "right": 40,
+    "bottom": 986
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 112,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "15. Turn right onto شارع اليولات",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "ocr_text": "شارع اليولات .5. Turn right onto",
+   "rect": {
+    "left": 40,
+    "top": 955,
+    "right": 291,
+    "bottom": 986
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 113,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "160m",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 290,
+    "top": 955,
+    "right": 335,
+    "bottom": 986
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 114,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 985,
+    "right": 335,
+    "bottom": 1016
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 115,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 985,
+    "right": 40,
+    "bottom": 1016
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 116,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "16. Turn left onto شارع الممشى",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "ocr_text": "شارع الممشى ٩ .6. Turn left onto",
+   "rect": {
+    "left": 40,
+    "top": 985,
+    "right": 291,
+    "bottom": 1016
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 117,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "90m",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 290,
+    "top": 985,
+    "right": 335,
+    "bottom": 1016
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 118,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 1015,
+    "right": 335,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 119,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 0,
+    "top": 1015,
+    "right": 40,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 120,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "17. Reach destination",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 40,
+    "top": 1015,
+    "right": 291,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 121,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 290,
+    "top": 1015,
+    "right": 335,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 122,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "OpenStreetMap contributors",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 1521,
+    "top": 1016,
+    "right": 1673,
+    "bottom": 1031
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 123,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Make a Donation",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 1695,
+    "top": 1016,
+    "right": 1787,
+    "bottom": 1031
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 124,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Website and API terms",
+   "containers": [
+    "OpenStreetMap - Google Chrome"
+   ],
+   "rect": {
+    "left": 1793,
+    "top": 1016,
+    "right": 1915,
+    "bottom": 1031
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "OpenStreetMap",
+   "rect": {
+    "left": 72,
+    "top": 16,
+    "right": 156,
+    "bottom": 28
+   },
+   "words": [
+    {
+     "text": "OpenStreetMap",
+     "rect": {
+      "left": 72,
+      "top": 16,
+      "right": 156,
+      "bottom": 28
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "2; openstreetmap.org/directions?engine=fossgis_osrm_car&route=25.197044%2C55.2789516%3B25.0786415%2C55.1352524#map=12/25.1422/55.2073",
+   "rect": {
+    "left": 131,
+    "top": 57,
+    "right": 1084,
+    "bottom": 72
+   },
+   "words": [
+    {
+     "text": "2;",
+     "rect": {
+      "left": 131,
+      "top": 57,
+      "right": 145,
+      "bottom": 69
+     }
+    },
+    {
+     "text": "openstreetmap.org/directions?engine=fossgis_osrm_car&route=25.197044%2C55.2789516%3B25.0786415%2C55.1352524#map=12/25.1422/55.2073",
+     "rect": {
+      "left": 158,
+      "top": 58,
+      "right": 1084,
+      "bottom": 72
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Install",
+   "rect": {
+    "left": 1746,
+    "top": 58,
+    "right": 1780,
+    "bottom": 69
+   },
+   "words": [
+    {
+     "text": "Install",
+     "rect": {
+      "left": 1746,
+      "top": 58,
+      "right": 1780,
+      "bottom": 69
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "OpenStreetMap",
+   "rect": {
+    "left": 44,
+    "top": 108,
+    "right": 173,
+    "bottom": 125
+   },
+   "words": [
+    {
+     "text": "OpenStreetMap",
+     "rect": {
+      "left": 44,
+      "top": 108,
+      "right": 173,
+      "bottom": 125
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "History Export GPS Traces User Diaries Communities Copyright Help Donate About",
+   "rect": {
+    "left": 291,
+    "top": 110,
+    "right": 832,
+    "bottom": 123
+   },
+   "words": [
+    {
+     "text": "History",
+     "rect": {
+      "left": 291,
+      "top": 110,
+      "right": 334,
+      "bottom": 123
+     }
+    },
+    {
+     "text": "Export",
+     "rect": {
+      "left": 343,
+      "top": 110,
+      "right": 381,
+      "bottom": 123
+     }
+    },
+    {
+     "text": "GPS",
+     "rect": {
+      "left": 390,
+      "top": 110,
+      "right": 414,
+      "bottom": 120
+     }
+    },
+    {
+     "text": "Traces",
+     "rect": {
+      "left": 418,
+      "top": 110,
+      "right": 456,
+      "bottom": 120
+     }
+    },
+    {
+     "text": "User",
+     "rect": {
+      "left": 465,
+      "top": 110,
+      "right": 492,
+      "bottom": 120
+     }
+    },
+    {
+     "text": "Diaries",
+     "rect": {
+      "left": 497,
+      "top": 110,
+      "right": 537,
+      "bottom": 120
+     }
+    },
+    {
+     "text": "Communities",
+     "rect": {
+      "left": 546,
+      "top": 110,
+      "right": 627,
+      "bottom": 120
+     }
+    },
+    {
+     "text": "Copyright",
+     "rect": {
+      "left": 635,
+      "top": 110,
+      "right": 696,
+      "bottom": 123
+     }
+    },
+    {
+     "text": "Help",
+     "rect": {
+      "left": 705,
+      "top": 110,
+      "right": 733,
+      "bottom": 123
+     }
+    },
+    {
+     "text": "Donate",
+     "rect": {
+      "left": 742,
+      "top": 110,
+      "right": 786,
+      "bottom": 120
+     }
+    },
+    {
+     "text": "About",
+     "rect": {
+      "left": 794,
+      "top": 110,
+      "right": 832,
+      "bottom": 120
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Log ln",
+   "rect": {
+    "left": 1786,
+    "top": 110,
+    "right": 1823,
+    "bottom": 123
+   },
+   "words": [
+    {
+     "text": "Log",
+     "rect": {
+      "left": 1786,
+      "top": 110,
+      "right": 1807,
+      "bottom": 123
+     }
+    },
+    {
+     "text": "ln",
+     "rect": {
+      "left": 1813,
+      "top": 110,
+      "right": 1823,
+      "bottom": 120
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "Sign Up",
+   "rect": {
+    "left": 1849,
+    "top": 110,
+    "right": 1897,
+    "bottom": 123
+   },
+   "words": [
+    {
+     "text": "Sign",
+     "rect": {
+      "left": 1849,
+      "top": 110,
+      "right": 1875,
+      "bottom": 123
+     }
+    },
+    {
+     "text": "Up",
+     "rect": {
+      "left": 1880,
+      "top": 110,
+      "right": 1897,
+      "bottom": 123
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "محبصره",
+   "rect": {
+    "left": 1706,
+    "top": 146,
+    "right": 1742,
+    "bottom": 153
+   },
+   "words": [
+    {
+     "text": "محبصره",
+     "rect": {
+      "left": 1706,
+      "top": 146,
+      "right": 1742,
+      "bottom": 153
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "المطبنة",
+   "rect": {
+    "left": 1454,
+    "top": 155,
+    "right": 1487,
+    "bottom": 169
+   },
+   "words": [
+    {
+     "text": "المطبنة",
+     "rect": {
+      "left": 1454,
+      "top": 155,
+      "right": 1487,
+      "bottom": 169
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "عود المطينة",
+   "rect": {
+    "left": 1797,
+    "top": 156,
+    "right": 1854,
+    "bottom": 169
+   },
+   "words": [
+    {
+     "text": "عود",
+     "rect": {
+      "left": 1839,
+      "top": 159,
+      "right": 1854,
+      "bottom": 167
+     }
+    },
+    {
+     "text": "المطينة",
+     "rect": {
+      "left": 1797,
+      "top": 156,
+      "right": 1835,
+      "bottom": 169
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "k OSRM",
+   "rect": {
+    "left": 87,
+    "top": 159,
+    "right": 169,
+    "bottom": 175
+   },
+   "words": [
+    {
+     "text": "k",
+     "rect": {
+      "left": 87,
+      "top": 159,
+      "right": 97,
+      "bottom": 175
+     }
+    },
+    {
+     "text": "OSRM",
+     "rect": {
+      "left": 125,
+      "top": 162,
+      "right": 169,
+      "bottom": 174
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "الطوار 1",
+   "rect": {
+    "left": 1561,
+    "top": 164,
+    "right": 1594,
+    "bottom": 175
+   },
+   "words": [
+    {
+     "text": "الطوار",
+     "rect": {
+      "left": 1569,
+      "top": 164,
+      "right": 1594,
+      "bottom": 175
+     }
+    },
+    {
+     "text": "1",
+     "rect": {
+      "left": 1561,
+      "top": 164,
+      "right": 1564,
+      "bottom": 172
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "محيصة الطوار ة",
+   "rect": {
+    "left": 1644,
+    "top": 168,
+    "right": 1733,
+    "bottom": 184
+   },
+   "words": [
+    {
+     "text": "محيصة",
+     "rect": {
+      "left": 1688,
+      "top": 168,
+      "right": 1733,
+      "bottom": 179
+     }
+    },
+    {
+     "text": "الطوار",
+     "rect": {
+      "left": 1652,
+      "top": 173,
+      "right": 1678,
+      "bottom": 184
+     }
+    },
+    {
+     "text": "ة",
+     "rect": {
+      "left": 1644,
+      "top": 173,
+      "right": 1649,
+      "bottom": 182
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "محبصنة 2",
+   "rect": {
+    "left": 1739,
+    "top": 191,
+    "right": 1784,
+    "bottom": 201
+   },
+   "words": [
+    {
+     "text": "محبصنة",
+     "rect": {
+      "left": 1748,
+      "top": 191,
+      "right": 1784,
+      "bottom": 201
+     }
+    },
+    {
+     "text": "2",
+     "rect": {
+      "left": 1739,
+      "top": 191,
+      "right": 1745,
+      "bottom": 200
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "المرهر 4",
+   "rect": {
+    "left": 1818,
+    "top": 192,
+    "right": 1854,
+    "bottom": 202
+   },
+   "words": [
+    {
+     "text": "المرهر",
+     "rect": {
+      "left": 1827,
+      "top": 192,
+      "right": 1854,
+      "bottom": 202
+     }
+    },
+    {
+     "text": "4",
+     "rect": {
+      "left": 1818,
+      "top": 192,
+      "right": 1825,
+      "bottom": 200
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "3",
+   "rect": {
+    "left": 1869,
+    "top": 196,
+    "right": 1874,
+    "bottom": 205
+   },
+   "words": [
+    {
+     "text": "3",
+     "rect": {
+      "left": 1869,
+      "top": 196,
+      "right": 1874,
+      "bottom": 205
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "الطوار 4",
+   "rect": {
+    "left": 1682,
+    "top": 197,
+    "right": 1715,
+    "bottom": 208
+   },
+   "words": [
+    {
+     "text": "الطوار",
+     "rect": {
+      "left": 1691,
+      "top": 197,
+      "right": 1715,
+      "bottom": 208
+     }
+    },
+    {
+     "text": "4",
+     "rect": {
+      "left": 1682,
+      "top": 197,
+      "right": 1688,
+      "bottom": 205
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "مطار دبي الدولي",
+   "rect": {
+    "left": 1570,
+    "top": 201,
+    "right": 1641,
+    "bottom": 215
+   },
+   "words": [
+    {
+     "text": "مطار",
+     "rect": {
+      "left": 1620,
+      "top": 204,
+      "right": 1641,
+      "bottom": 214
+     }
+    },
+    {
+     "text": "دبي",
+     "rect": {
+      "left": 1600,
+      "top": 207,
+      "right": 1617,
+      "bottom": 215
+     }
+    },
+    {
+     "text": "الدولي",
+     "rect": {
+      "left": 1570,
+      "top": 201,
+      "right": 1597,
+      "bottom": 215
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "The Dubai Mall, Financial Center Stl",
+   "rect": {
+    "left": 33,
+    "top": 203,
+    "right": 281,
+    "bottom": 217
+   },
+   "words": [
+    {
+     "text": "The",
+     "rect": {
+      "left": 33,
+      "top": 203,
+      "right": 59,
+      "bottom": 216
+     }
+    },
+    {
+     "text": "Dubai",
+     "rect": {
+      "left": 64,
+      "top": 203,
+      "right": 105,
+      "bottom": 216
+     }
+    },
+    {
+     "text": "Mall,",
+     "rect": {
+      "left": 110,
+      "top": 203,
+      "right": 143,
+      "bottom": 217
+     }
+    },
+    {
+     "text": "Financial",
+     "rect": {
+      "left": 149,
+      "top": 203,
+      "right": 208,
+      "bottom": 216
+     }
+    },
+    {
+     "text": "Center",
+     "rect": {
+      "left": 213,
+      "top": 204,
+      "right": 260,
+      "bottom": 216
+     }
+    },
+    {
+     "text": "Stl",
+     "rect": {
+      "left": 265,
+      "top": 204,
+      "right": 281,
+      "bottom": 216
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": ". رفه البطبن \"",
+   "rect": {
+    "left": 1433,
+    "top": 203,
+    "right": 1495,
+    "bottom": 216
+   },
+   "words": [
+    {
+     "text": ".",
+     "rect": {
+      "left": 1488,
+      "top": 203,
+      "right": 1495,
+      "bottom": 216
+     }
+    },
+    {
+     "text": "رفه",
+     "rect": {
+      "left": 1472,
+      "top": 204,
+      "right": 1486,
+      "bottom": 215
+     }
+    },
+    {
+     "text": "البطبن",
+     "rect": {
+      "left": 1440,
+      "top": 205,
+      "right": 1469,
+      "bottom": 216
+     }
+    },
+    {
+     "text": "\"",
+     "rect": {
+      "left": 1433,
+      "top": 203,
+      "right": 1436,
+      "bottom": 208
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "لو نسمي",
+   "rect": {
+    "left": 1479,
+    "top": 228,
+    "right": 1517,
+    "bottom": 235
+   },
+   "words": [
+    {
+     "text": "لو",
+     "rect": {
+      "left": 1505,
+      "top": 228,
+      "right": 1517,
+      "bottom": 235
+     }
+    },
+    {
+     "text": "نسمي",
+     "rect": {
+      "left": 1479,
+      "top": 228,
+      "right": 1502,
+      "bottom": 235
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "مدبته دبي الملاحيه",
+   "rect": {
+    "left": 1295,
+    "top": 237,
+    "right": 1376,
+    "bottom": 249
+   },
+   "words": [
+    {
+     "text": "مدبته",
+     "rect": {
+      "left": 1352,
+      "top": 237,
+      "right": 1376,
+      "bottom": 248
+     }
+    },
+    {
+     "text": "دبي",
+     "rect": {
+      "left": 1332,
+      "top": 241,
+      "right": 1349,
+      "bottom": 249
+     }
+    },
+    {
+     "text": "الملاحيه",
+     "rect": {
+      "left": 1295,
+      "top": 237,
+      "right": 1329,
+      "bottom": 248
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الطوار 3",
+   "rect": {
+    "left": 1666,
+    "top": 237,
+    "right": 1700,
+    "bottom": 248
+   },
+   "words": [
+    {
+     "text": "الطوار",
+     "rect": {
+      "left": 1675,
+      "top": 238,
+      "right": 1700,
+      "bottom": 248
+     }
+    },
+    {
+     "text": "3",
+     "rect": {
+      "left": 1666,
+      "top": 237,
+      "right": 1672,
+      "bottom": 246
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الكرامة",
+   "rect": {
+    "left": 1404,
+    "top": 239,
+    "right": 1434,
+    "bottom": 253
+   },
+   "words": [
+    {
+     "text": "الكرامة",
+     "rect": {
+      "left": 1404,
+      "top": 239,
+      "right": 1434,
+      "bottom": 253
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Dubai Marina, Dubai Emirate, Unite",
+   "rect": {
+    "left": 34,
+    "top": 241,
+    "right": 281,
+    "bottom": 255
+   },
+   "words": [
+    {
+     "text": "Dubai",
+     "rect": {
+      "left": 34,
+      "top": 241,
+      "right": 75,
+      "bottom": 254
+     }
+    },
+    {
+     "text": "Marina,",
+     "rect": {
+      "left": 80,
+      "top": 241,
+      "right": 131,
+      "bottom": 255
+     }
+    },
+    {
+     "text": "Dubai",
+     "rect": {
+      "left": 137,
+      "top": 241,
+      "right": 178,
+      "bottom": 254
+     }
+    },
+    {
+     "text": "Emirate,",
+     "rect": {
+      "left": 183,
+      "top": 241,
+      "right": 239,
+      "bottom": 255
+     }
+    },
+    {
+     "text": "Unite",
+     "rect": {
+      "left": 244,
+      "top": 241,
+      "right": 281,
+      "bottom": 254
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "المرهر I",
+   "rect": {
+    "left": 1801,
+    "top": 252,
+    "right": 1835,
+    "bottom": 262
+   },
+   "words": [
+    {
+     "text": "المرهر",
+     "rect": {
+      "left": 1809,
+      "top": 252,
+      "right": 1835,
+      "bottom": 262
+     }
+    },
+    {
+     "text": "I",
+     "rect": {
+      "left": 1801,
+      "top": 252,
+      "right": 1804,
+      "bottom": 260
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "محيصنة 1",
+   "rect": {
+    "left": 1727,
+    "top": 253,
+    "right": 1772,
+    "bottom": 264
+   },
+   "words": [
+    {
+     "text": "محيصنة",
+     "rect": {
+      "left": 1736,
+      "top": 253,
+      "right": 1772,
+      "bottom": 264
+     }
+    },
+    {
+     "text": "1",
+     "rect": {
+      "left": 1727,
+      "top": 254,
+      "right": 1731,
+      "bottom": 262
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الحصبة",
+   "rect": {
+    "left": 1327,
+    "top": 254,
+    "right": 1364,
+    "bottom": 270
+   },
+   "words": [
+    {
+     "text": "الحصبة",
+     "rect": {
+      "left": 1327,
+      "top": 254,
+      "right": 1364,
+      "bottom": 270
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "60",
+   "rect": {
+    "left": 1517,
+    "top": 266,
+    "right": 1528,
+    "bottom": 274
+   },
+   "words": [
+    {
+     "text": "60",
+     "rect": {
+      "left": 1517,
+      "top": 266,
+      "right": 1528,
+      "bottom": 274
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "الفرهود",
+   "rect": {
+    "left": 1541,
+    "top": 266,
+    "right": 1572,
+    "bottom": 277
+   },
+   "words": [
+    {
+     "text": "الفرهود",
+     "rect": {
+      "left": 1541,
+      "top": 266,
+      "right": 1572,
+      "bottom": 277
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الجافلية",
+   "rect": {
+    "left": 1350,
+    "top": 276,
+    "right": 1383,
+    "bottom": 286
+   },
+   "words": [
+    {
+     "text": "الجافلية",
+     "rect": {
+      "left": 1350,
+      "top": 276,
+      "right": 1383,
+      "bottom": 286
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "58",
+   "rect": {
+    "left": 1507,
+    "top": 294,
+    "right": 1517,
+    "bottom": 302
+   },
+   "words": [
+    {
+     "text": "58",
+     "rect": {
+      "left": 1507,
+      "top": 294,
+      "right": 1517,
+      "bottom": 302
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "أم رمول",
+   "rect": {
+    "left": 1588,
+    "top": 295,
+    "right": 1621,
+    "bottom": 309
+   },
+   "words": [
+    {
+     "text": "أم",
+     "rect": {
+      "left": 1613,
+      "top": 295,
+      "right": 1621,
+      "bottom": 309
+     }
+    },
+    {
+     "text": "رمول",
+     "rect": {
+      "left": 1588,
+      "top": 299,
+      "right": 1610,
+      "bottom": 309
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Directions",
+   "rect": {
+    "left": 18,
+    "top": 296,
+    "right": 162,
+    "bottom": 321
+   },
+   "words": [
+    {
+     "text": "Directions",
+     "rect": {
+      "left": 18,
+      "top": 296,
+      "right": 162,
+      "bottom": 321
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "53.",
+   "rect": {
+    "left": 1372,
+    "top": 307,
+    "right": 1384,
+    "bottom": 315
+   },
+   "words": [
+    {
+     "text": "53.",
+     "rect": {
+      "left": 1372,
+      "top": 307,
+      "right": 1384,
+      "bottom": 315
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "58",
+   "rect": {
+    "left": 1705,
+    "top": 318,
+    "right": 1716,
+    "bottom": 325
+   },
+   "words": [
+    {
+     "text": "58",
+     "rect": {
+      "left": 1705,
+      "top": 318,
+      "right": 1716,
+      "bottom": 325
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "الراشدية",
+   "rect": {
+    "left": 1662,
+    "top": 324,
+    "right": 1697,
+    "bottom": 335
+   },
+   "words": [
+    {
+     "text": "الراشدية",
+     "rect": {
+      "left": 1662,
+      "top": 324,
+      "right": 1697,
+      "bottom": 335
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "مردف",
+   "rect": {
+    "left": 1751,
+    "top": 327,
+    "right": 1776,
+    "bottom": 337
+   },
+   "words": [
+    {
+     "text": "مردف",
+     "rect": {
+      "left": 1751,
+      "top": 327,
+      "right": 1776,
+      "bottom": 337
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "حميرا I",
+   "rect": {
+    "left": 1267,
+    "top": 333,
+    "right": 1300,
+    "bottom": 345
+   },
+   "words": [
+    {
+     "text": "حميرا",
+     "rect": {
+      "left": 1272,
+      "top": 333,
+      "right": 1300,
+      "bottom": 345
+     }
+    },
+    {
+     "text": "I",
+     "rect": {
+      "left": 1267,
+      "top": 335,
+      "right": 1270,
+      "bottom": 343
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "المركز النجاري",
+   "rect": {
+    "left": 1319,
+    "top": 335,
+    "right": 1378,
+    "bottom": 347
+   },
+   "words": [
+    {
+     "text": "المركز",
+     "rect": {
+      "left": 1353,
+      "top": 335,
+      "right": 1378,
+      "bottom": 347
+     }
+    },
+    {
+     "text": "النجاري",
+     "rect": {
+      "left": 1319,
+      "top": 336,
+      "right": 1350,
+      "bottom": 347
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "55",
+   "rect": {
+    "left": 1706,
+    "top": 337,
+    "right": 1716,
+    "bottom": 345
+   },
+   "words": [
+    {
+     "text": "55",
+     "rect": {
+      "left": 1706,
+      "top": 337,
+      "right": 1716,
+      "bottom": 345
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "زعبيل I",
+   "rect": {
+    "left": 1413,
+    "top": 338,
+    "right": 1446,
+    "bottom": 349
+   },
+   "words": [
+    {
+     "text": "زعبيل",
+     "rect": {
+      "left": 1422,
+      "top": 338,
+      "right": 1446,
+      "bottom": 349
+     }
+    },
+    {
+     "text": "I",
+     "rect": {
+      "left": 1413,
+      "top": 338,
+      "right": 1417,
+      "bottom": 347
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "ند شما",
+   "rect": {
+    "left": 1640,
+    "top": 346,
+    "right": 1669,
+    "bottom": 354
+   },
+   "words": [
+    {
+     "text": "ند",
+     "rect": {
+      "left": 1661,
+      "top": 347,
+      "right": 1669,
+      "bottom": 354
+     }
+    },
+    {
+     "text": "شما",
+     "rect": {
+      "left": 1640,
+      "top": 346,
+      "right": 1658,
+      "bottom": 354
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Distance: 22km. Time: 0:22.",
+   "rect": {
+    "left": 17,
+    "top": 348,
+    "right": 183,
+    "bottom": 359
+   },
+   "words": [
+    {
+     "text": "Distance:",
+     "rect": {
+      "left": 17,
+      "top": 348,
+      "right": 72,
+      "bottom": 359
+     }
+    },
+    {
+     "text": "22km.",
+     "rect": {
+      "left": 76,
+      "top": 348,
+      "right": 113,
+      "bottom": 359
+     }
+    },
+    {
+     "text": "Time:",
+     "rect": {
+      "left": 116,
+      "top": 348,
+      "right": 150,
+      "bottom": 359
+     }
+    },
+    {
+     "text": "0:22.",
+     "rect": {
+      "left": 154,
+      "top": 348,
+      "right": 183,
+      "bottom": 359
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "الخبدان",
+   "rect": {
+    "left": 1576,
+    "top": 348,
+    "right": 1606,
+    "bottom": 359
+   },
+   "words": [
+    {
+     "text": "الخبدان",
+     "rect": {
+      "left": 1576,
+      "top": 348,
+      "right": 1606,
+      "bottom": 359
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الجدا",
+   "rect": {
+    "left": 1461,
+    "top": 351,
+    "right": 1492,
+    "bottom": 362
+   },
+   "words": [
+    {
+     "text": "الجدا",
+     "rect": {
+      "left": 1461,
+      "top": 351,
+      "right": 1492,
+      "bottom": 362
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "جمرا باى",
+   "rect": {
+    "left": 1200,
+    "top": 354,
+    "right": 1260,
+    "bottom": 366
+   },
+   "words": [
+    {
+     "text": "جمرا",
+     "rect": {
+      "left": 1218,
+      "top": 354,
+      "right": 1260,
+      "bottom": 366
+     }
+    },
+    {
+     "text": "باى",
+     "rect": {
+      "left": 1200,
+      "top": 354,
+      "right": 1214,
+      "bottom": 365
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "جرر العالم",
+   "rect": {
+    "left": 1004,
+    "top": 362,
+    "right": 1045,
+    "bottom": 373
+   },
+   "words": [
+    {
+     "text": "جرر",
+     "rect": {
+      "left": 1030,
+      "top": 366,
+      "right": 1045,
+      "bottom": 373
+     }
+    },
+    {
+     "text": "العالم",
+     "rect": {
+      "left": 1004,
+      "top": 362,
+      "right": 1027,
+      "bottom": 373
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "1. Start on unnamed road",
+   "rect": {
+    "left": 45,
+    "top": 378,
+    "right": 203,
+    "bottom": 389
+   },
+   "words": [
+    {
+     "text": "1.",
+     "rect": {
+      "left": 45,
+      "top": 378,
+      "right": 56,
+      "bottom": 389
+     }
+    },
+    {
+     "text": "Start",
+     "rect": {
+      "left": 60,
+      "top": 378,
+      "right": 89,
+      "bottom": 389
+     }
+    },
+    {
+     "text": "on",
+     "rect": {
+      "left": 92,
+      "top": 381,
+      "right": 108,
+      "bottom": 389
+     }
+    },
+    {
+     "text": "unnamed",
+     "rect": {
+      "left": 113,
+      "top": 378,
+      "right": 170,
+      "bottom": 389
+     }
+    },
+    {
+     "text": "road",
+     "rect": {
+      "left": 175,
+      "top": 378,
+      "right": 203,
+      "bottom": 389
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": ": رعل 2",
+   "rect": {
+    "left": 1380,
+    "top": 378,
+    "right": 1445,
+    "bottom": 396
+   },
+   "words": [
+    {
+     "text": ":",
+     "rect": {
+      "left": 1417,
+      "top": 378,
+      "right": 1445,
+      "bottom": 396
+     }
+    },
+    {
+     "text": "رعل",
+     "rect": {
+      "left": 1392,
+      "top": 378,
+      "right": 1415,
+      "bottom": 396
+     }
+    },
+    {
+     "text": "2",
+     "rect": {
+      "left": 1380,
+      "top": 382,
+      "right": 1386,
+      "bottom": 391
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "55",
+   "rect": {
+    "left": 1690,
+    "top": 381,
+    "right": 1700,
+    "bottom": 388
+   },
+   "words": [
+    {
+     "text": "55",
+     "rect": {
+      "left": 1690,
+      "top": 381,
+      "right": 1700,
+      "bottom": 388
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "جميرا 2",
+   "rect": {
+    "left": 1229,
+    "top": 391,
+    "right": 1261,
+    "bottom": 405
+   },
+   "words": [
+    {
+     "text": "جميرا",
+     "rect": {
+      "left": 1236,
+      "top": 391,
+      "right": 1261,
+      "bottom": 405
+     }
+    },
+    {
+     "text": "2",
+     "rect": {
+      "left": 1229,
+      "top": 394,
+      "right": 1235,
+      "bottom": 403
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الورفاء 2",
+   "rect": {
+    "left": 1707,
+    "top": 392,
+    "right": 1742,
+    "bottom": 403
+   },
+   "words": [
+    {
+     "text": "الورفاء",
+     "rect": {
+      "left": 1716,
+      "top": 392,
+      "right": 1742,
+      "bottom": 403
+     }
+    },
+    {
+     "text": "2",
+     "rect": {
+      "left": 1707,
+      "top": 392,
+      "right": 1712,
+      "bottom": 401
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "ند الحمر",
+   "rect": {
+    "left": 1637,
+    "top": 401,
+    "right": 1672,
+    "bottom": 412
+   },
+   "words": [
+    {
+     "text": "ند",
+     "rect": {
+      "left": 1664,
+      "top": 402,
+      "right": 1672,
+      "bottom": 409
+     }
+    },
+    {
+     "text": "الحمر",
+     "rect": {
+      "left": 1637,
+      "top": 401,
+      "right": 1660,
+      "bottom": 412
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "جزبرة حميرا 2",
+   "rect": {
+    "left": 1160,
+    "top": 403,
+    "right": 1218,
+    "bottom": 415
+   },
+   "words": [
+    {
+     "text": "جزبرة",
+     "rect": {
+      "left": 1196,
+      "top": 406,
+      "right": 1218,
+      "bottom": 415
+     }
+    },
+    {
+     "text": "حميرا",
+     "rect": {
+      "left": 1169,
+      "top": 403,
+      "right": 1192,
+      "bottom": 415
+     }
+    },
+    {
+     "text": "2",
+     "rect": {
+      "left": 1160,
+      "top": 405,
+      "right": 1166,
+      "bottom": 413
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الحبران",
+   "rect": {
+    "left": 1567,
+    "top": 404,
+    "right": 1597,
+    "bottom": 415
+   },
+   "words": [
+    {
+     "text": "الحبران",
+     "rect": {
+      "left": 1567,
+      "top": 404,
+      "right": 1597,
+      "bottom": 415
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "2. Turn right onto unnamed road",
+   "rect": {
+    "left": 44,
+    "top": 408,
+    "right": 248,
+    "bottom": 421
+   },
+   "words": [
+    {
+     "text": "2.",
+     "rect": {
+      "left": 44,
+      "top": 408,
+      "right": 56,
+      "bottom": 419
+     }
+    },
+    {
+     "text": "Turn",
+     "rect": {
+      "left": 60,
+      "top": 408,
+      "right": 88,
+      "bottom": 419
+     }
+    },
+    {
+     "text": "right",
+     "rect": {
+      "left": 92,
+      "top": 408,
+      "right": 121,
+      "bottom": 421
+     }
+    },
+    {
+     "text": "onto",
+     "rect": {
+      "left": 125,
+      "top": 409,
+      "right": 154,
+      "bottom": 419
+     }
+    },
+    {
+     "text": "unnamed",
+     "rect": {
+      "left": 158,
+      "top": 408,
+      "right": 216,
+      "bottom": 419
+     }
+    },
+    {
+     "text": "road",
+     "rect": {
+      "left": 221,
+      "top": 408,
+      "right": 248,
+      "bottom": 419
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "رأس الحور",
+   "rect": {
+    "left": 1497,
+    "top": 415,
+    "right": 1541,
+    "bottom": 428
+   },
+   "words": [
+    {
+     "text": "رأس",
+     "rect": {
+      "left": 1522,
+      "top": 415,
+      "right": 1541,
+      "bottom": 428
+     }
+    },
+    {
+     "text": "الحور",
+     "rect": {
+      "left": 1497,
+      "top": 418,
+      "right": 1519,
+      "bottom": 428
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "52",
+   "rect": {
+    "left": 1682,
+    "top": 424,
+    "right": 1692,
+    "bottom": 432
+   },
+   "words": [
+    {
+     "text": "52",
+     "rect": {
+      "left": 1682,
+      "top": 424,
+      "right": 1692,
+      "bottom": 432
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "الورقاء 1",
+   "rect": {
+    "left": 1689,
+    "top": 435,
+    "right": 1724,
+    "bottom": 445
+   },
+   "words": [
+    {
+     "text": "الورقاء",
+     "rect": {
+      "left": 1698,
+      "top": 435,
+      "right": 1724,
+      "bottom": 445
+     }
+    },
+    {
+     "text": "1",
+     "rect": {
+      "left": 1689,
+      "top": 435,
+      "right": 1692,
+      "bottom": 443
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "130m",
+   "rect": {
+    "left": 295,
+    "top": 436,
+    "right": 319,
+    "bottom": 444
+   },
+   "words": [
+    {
+     "text": "130m",
+     "rect": {
+      "left": 295,
+      "top": 436,
+      "right": 319,
+      "bottom": 444
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "شارع الشيخ محمد بن 3. Turn right onto",
+   "rect": {
+    "left": 44,
+    "top": 438,
+    "right": 277,
+    "bottom": 453
+   },
+   "words": [
+    {
+     "text": "شارع",
+     "rect": {
+      "left": 248,
+      "top": 438,
+      "right": 277,
+      "bottom": 453
+     }
+    },
+    {
+     "text": "الشيخ",
+     "rect": {
+      "left": 211,
+      "top": 438,
+      "right": 243,
+      "bottom": 453
+     }
+    },
+    {
+     "text": "محمد",
+     "rect": {
+      "left": 175,
+      "top": 441,
+      "right": 207,
+      "bottom": 449
+     }
+    },
+    {
+     "text": "بن",
+     "rect": {
+      "left": 158,
+      "top": 442,
+      "right": 171,
+      "bottom": 453
+     }
+    },
+    {
+     "text": "3.",
+     "rect": {
+      "left": 44,
+      "top": 438,
+      "right": 56,
+      "bottom": 449
+     }
+    },
+    {
+     "text": "Turn",
+     "rect": {
+      "left": 60,
+      "top": 438,
+      "right": 88,
+      "bottom": 449
+     }
+    },
+    {
+     "text": "right",
+     "rect": {
+      "left": 92,
+      "top": 438,
+      "right": 121,
+      "bottom": 452
+     }
+    },
+    {
+     "text": "onto",
+     "rect": {
+      "left": 125,
+      "top": 439,
+      "right": 154,
+      "bottom": 449
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الورقاء 4",
+   "rect": {
+    "left": 1788,
+    "top": 438,
+    "right": 1824,
+    "bottom": 448
+   },
+   "words": [
+    {
+     "text": "الورقاء",
+     "rect": {
+      "left": 1797,
+      "top": 438,
+      "right": 1824,
+      "bottom": 448
+     }
+    },
+    {
+     "text": "4",
+     "rect": {
+      "left": 1788,
+      "top": 438,
+      "right": 1794,
+      "bottom": 446
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "3305",
+   "rect": {
+    "left": 1558,
+    "top": 441,
+    "right": 1585,
+    "bottom": 450
+   },
+   "words": [
+    {
+     "text": "3305",
+     "rect": {
+      "left": 1558,
+      "top": 441,
+      "right": 1585,
+      "bottom": 450
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "35'36•\".",
+   "rect": {
+    "left": 1625,
+    "top": 449,
+    "right": 1662,
+    "bottom": 461
+   },
+   "words": [
+    {
+     "text": "35'36•\".",
+     "rect": {
+      "left": 1625,
+      "top": 449,
+      "right": 1662,
+      "bottom": 461
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "الحلبح النحاري .",
+   "rect": {
+    "left": 1269,
+    "top": 459,
+    "right": 1361,
+    "bottom": 475
+   },
+   "words": [
+    {
+     "text": "الحلبح",
+     "rect": {
+      "left": 1317,
+      "top": 459,
+      "right": 1361,
+      "bottom": 475
+     }
+    },
+    {
+     "text": "النحاري",
+     "rect": {
+      "left": 1282,
+      "top": 464,
+      "right": 1314,
+      "bottom": 475
+     }
+    },
+    {
+     "text": ".",
+     "rect": {
+      "left": 1269,
+      "top": 473,
+      "right": 1271,
+      "bottom": 474
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الورفا 5",
+   "rect": {
+    "left": 1836,
+    "top": 461,
+    "right": 1871,
+    "bottom": 472
+   },
+   "words": [
+    {
+     "text": "الورفا",
+     "rect": {
+      "left": 1844,
+      "top": 461,
+      "right": 1871,
+      "bottom": 472
+     }
+    },
+    {
+     "text": "5",
+     "rect": {
+      "left": 1836,
+      "top": 461,
+      "right": 1841,
+      "bottom": 470
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "رأس الخور الصناعيه",
+   "rect": {
+    "left": 1477,
+    "top": 462,
+    "right": 1562,
+    "bottom": 476
+   },
+   "words": [
+    {
+     "text": "رأس",
+     "rect": {
+      "left": 1542,
+      "top": 462,
+      "right": 1562,
+      "bottom": 476
+     }
+    },
+    {
+     "text": "الخور",
+     "rect": {
+      "left": 1517,
+      "top": 466,
+      "right": 1539,
+      "bottom": 476
+     }
+    },
+    {
+     "text": "الصناعيه",
+     "rect": {
+      "left": 1477,
+      "top": 465,
+      "right": 1514,
+      "bottom": 476
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الصفا 1",
+   "rect": {
+    "left": 1211,
+    "top": 470,
+    "right": 1244,
+    "bottom": 478
+   },
+   "words": [
+    {
+     "text": "الصفا",
+     "rect": {
+      "left": 1220,
+      "top": 470,
+      "right": 1244,
+      "bottom": 478
+     }
+    },
+    {
+     "text": "1",
+     "rect": {
+      "left": 1211,
+      "top": 470,
+      "right": 1215,
+      "bottom": 478
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "رأس الحور الصناعنة",
+   "rect": {
+    "left": 1600,
+    "top": 470,
+    "right": 1684,
+    "bottom": 486
+   },
+   "words": [
+    {
+     "text": "رأس",
+     "rect": {
+      "left": 1665,
+      "top": 473,
+      "right": 1684,
+      "bottom": 486
+     }
+    },
+    {
+     "text": "الحور",
+     "rect": {
+      "left": 1640,
+      "top": 475,
+      "right": 1662,
+      "bottom": 486
+     }
+    },
+    {
+     "text": "الصناعنة",
+     "rect": {
+      "left": 1600,
+      "top": 470,
+      "right": 1637,
+      "bottom": 485
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "t 4. Continue on unnamed road",
+   "rect": {
+    "left": 21,
+    "top": 485,
+    "right": 231,
+    "bottom": 501
+   },
+   "words": [
+    {
+     "text": "t",
+     "rect": {
+      "left": 21,
+      "top": 485,
+      "right": 31,
+      "bottom": 501
+     }
+    },
+    {
+     "text": "4.",
+     "rect": {
+      "left": 44,
+      "top": 489,
+      "right": 56,
+      "bottom": 500
+     }
+    },
+    {
+     "text": "Continue",
+     "rect": {
+      "left": 60,
+      "top": 489,
+      "right": 116,
+      "bottom": 500
+     }
+    },
+    {
+     "text": "on",
+     "rect": {
+      "left": 120,
+      "top": 492,
+      "right": 136,
+      "bottom": 500
+     }
+    },
+    {
+     "text": "unnamed",
+     "rect": {
+      "left": 140,
+      "top": 489,
+      "right": 198,
+      "bottom": 500
+     }
+    },
+    {
+     "text": "road",
+     "rect": {
+      "left": 203,
+      "top": 489,
+      "right": 231,
+      "bottom": 500
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "130m",
+   "rect": {
+    "left": 295,
+    "top": 487,
+    "right": 319,
+    "bottom": 495
+   },
+   "words": [
+    {
+     "text": "130m",
+     "rect": {
+      "left": 295,
+      "top": 487,
+      "right": 319,
+      "bottom": 495
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "المركاض",
+   "rect": {
+    "left": 1364,
+    "top": 497,
+    "right": 1402,
+    "bottom": 508
+   },
+   "words": [
+    {
+     "text": "المركاض",
+     "rect": {
+      "left": 1364,
+      "top": 497,
+      "right": 1402,
+      "bottom": 508
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "القوز 1",
+   "rect": {
+    "left": 1258,
+    "top": 500,
+    "right": 1286,
+    "bottom": 511
+   },
+   "words": [
+    {
+     "text": "القوز",
+     "rect": {
+      "left": 1266,
+      "top": 500,
+      "right": 1286,
+      "bottom": 511
+     }
+    },
+    {
+     "text": "1",
+     "rect": {
+      "left": 1258,
+      "top": 500,
+      "right": 1262,
+      "bottom": 508
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "50",
+   "rect": {
+    "left": 1673,
+    "top": 500,
+    "right": 1684,
+    "bottom": 508
+   },
+   "words": [
+    {
+     "text": "50",
+     "rect": {
+      "left": 1673,
+      "top": 500,
+      "right": 1684,
+      "bottom": 508
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "ورسان (",
+   "rect": {
+    "left": 1703,
+    "top": 508,
+    "right": 1739,
+    "bottom": 519
+   },
+   "words": [
+    {
+     "text": "ورسان",
+     "rect": {
+      "left": 1711,
+      "top": 508,
+      "right": 1739,
+      "bottom": 519
+     }
+    },
+    {
+     "text": "(",
+     "rect": {
+      "left": 1703,
+      "top": 508,
+      "right": 1707,
+      "bottom": 517
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "أمسفم1.",
+   "rect": {
+    "left": 1134,
+    "top": 509,
+    "right": 1213,
+    "bottom": 525
+   },
+   "words": [
+    {
+     "text": "أمسفم1.",
+     "rect": {
+      "left": 1134,
+      "top": 509,
+      "right": 1213,
+      "bottom": 525
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "مبدان",
+   "rect": {
+    "left": 1433,
+    "top": 516,
+    "right": 1460,
+    "bottom": 528
+   },
+   "words": [
+    {
+     "text": "مبدان",
+     "rect": {
+      "left": 1433,
+      "top": 516,
+      "right": 1460,
+      "bottom": 528
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "شارع المركز المالي 5. Slight left onto",
+   "rect": {
+    "left": 45,
+    "top": 518,
+    "right": 262,
+    "bottom": 534
+   },
+   "words": [
+    {
+     "text": "شارع",
+     "rect": {
+      "left": 233,
+      "top": 519,
+      "right": 262,
+      "bottom": 534
+     }
+    },
+    {
+     "text": "المركز",
+     "rect": {
+      "left": 195,
+      "top": 518,
+      "right": 229,
+      "bottom": 534
+     }
+    },
+    {
+     "text": "المالي",
+     "rect": {
+      "left": 156,
+      "top": 519,
+      "right": 191,
+      "bottom": 534
+     }
+    },
+    {
+     "text": "5.",
+     "rect": {
+      "left": 45,
+      "top": 519,
+      "right": 56,
+      "bottom": 531
+     }
+    },
+    {
+     "text": "Slight",
+     "rect": {
+      "left": 60,
+      "top": 519,
+      "right": 95,
+      "bottom": 533
+     }
+    },
+    {
+     "text": "left",
+     "rect": {
+      "left": 100,
+      "top": 519,
+      "right": 119,
+      "bottom": 530
+     }
+    },
+    {
+     "text": "onto",
+     "rect": {
+      "left": 123,
+      "top": 520,
+      "right": 152,
+      "bottom": 530
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "ورسان 2",
+   "rect": {
+    "left": 1792,
+    "top": 524,
+    "right": 1829,
+    "bottom": 536
+   },
+   "words": [
+    {
+     "text": "ورسان",
+     "rect": {
+      "left": 1801,
+      "top": 524,
+      "right": 1829,
+      "bottom": 536
+     }
+    },
+    {
+     "text": "2",
+     "rect": {
+      "left": 1792,
+      "top": 524,
+      "right": 1797,
+      "bottom": 533
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "المور الفور 3",
+   "rect": {
+    "left": 1224,
+    "top": 527,
+    "right": 1281,
+    "bottom": 541
+   },
+   "words": [
+    {
+     "text": "المور",
+     "rect": {
+      "left": 1261,
+      "top": 527,
+      "right": 1281,
+      "bottom": 538
+     }
+    },
+    {
+     "text": "الفور",
+     "rect": {
+      "left": 1233,
+      "top": 530,
+      "right": 1253,
+      "bottom": 541
+     }
+    },
+    {
+     "text": "3",
+     "rect": {
+      "left": 1224,
+      "top": 530,
+      "right": 1230,
+      "bottom": 538
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "يد السبا",
+   "rect": {
+    "left": 1428,
+    "top": 534,
+    "right": 1457,
+    "bottom": 543
+   },
+   "words": [
+    {
+     "text": "يد",
+     "rect": {
+      "left": 1450,
+      "top": 537,
+      "right": 1457,
+      "bottom": 541
+     }
+    },
+    {
+     "text": "السبا",
+     "rect": {
+      "left": 1428,
+      "top": 534,
+      "right": 1447,
+      "bottom": 543
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "ند الشبا 2",
+   "rect": {
+    "left": 1530,
+    "top": 537,
+    "right": 1572,
+    "bottom": 547
+   },
+   "words": [
+    {
+     "text": "ند",
+     "rect": {
+      "left": 1564,
+      "top": 538,
+      "right": 1572,
+      "bottom": 545
+     }
+    },
+    {
+     "text": "الشبا",
+     "rect": {
+      "left": 1539,
+      "top": 537,
+      "right": 1560,
+      "bottom": 547
+     }
+    },
+    {
+     "text": "2",
+     "rect": {
+      "left": 1530,
+      "top": 537,
+      "right": 1536,
+      "bottom": 545
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "(D71)",
+   "rect": {
+    "left": 45,
+    "top": 540,
+    "right": 81,
+    "bottom": 553
+   },
+   "words": [
+    {
+     "text": "(D71)",
+     "rect": {
+      "left": 45,
+      "top": 540,
+      "right": 81,
+      "bottom": 553
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "ورسان",
+   "rect": {
+    "left": 1706,
+    "top": 546,
+    "right": 1736,
+    "bottom": 558
+   },
+   "words": [
+    {
+     "text": "ورسان",
+     "rect": {
+      "left": 1706,
+      "top": 546,
+      "right": 1736,
+      "bottom": 558
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "50",
+   "rect": {
+    "left": 1658,
+    "top": 548,
+    "right": 1668,
+    "bottom": 556
+   },
+   "words": [
+    {
+     "text": "50",
+     "rect": {
+      "left": 1658,
+      "top": 548,
+      "right": 1668,
+      "bottom": 556
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "ند الشيا 3",
+   "rect": {
+    "left": 1604,
+    "top": 553,
+    "right": 1645,
+    "bottom": 564
+   },
+   "words": [
+    {
+     "text": "ند",
+     "rect": {
+      "left": 1637,
+      "top": 555,
+      "right": 1645,
+      "bottom": 562
+     }
+    },
+    {
+     "text": "الشيا",
+     "rect": {
+      "left": 1613,
+      "top": 554,
+      "right": 1634,
+      "bottom": 564
+     }
+    },
+    {
+     "text": "3",
+     "rect": {
+      "left": 1604,
+      "top": 553,
+      "right": 1609,
+      "bottom": 562
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الفور.",
+   "rect": {
+    "left": 1243,
+    "top": 555,
+    "right": 1285,
+    "bottom": 569
+   },
+   "words": [
+    {
+     "text": "الفور.",
+     "rect": {
+      "left": 1243,
+      "top": 555,
+      "right": 1285,
+      "bottom": 569
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "غدبر الطير",
+   "rect": {
+    "left": 1302,
+    "top": 555,
+    "right": 1345,
+    "bottom": 566
+   },
+   "words": [
+    {
+     "text": "غدبر",
+     "rect": {
+      "left": 1326,
+      "top": 556,
+      "right": 1345,
+      "bottom": 566
+     }
+    },
+    {
+     "text": "الطير",
+     "rect": {
+      "left": 1302,
+      "top": 555,
+      "right": 1323,
+      "bottom": 566
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "أم سقبم 2",
+   "rect": {
+    "left": 1109,
+    "top": 556,
+    "right": 1152,
+    "bottom": 570
+   },
+   "words": [
+    {
+     "text": "أم",
+     "rect": {
+      "left": 1145,
+      "top": 556,
+      "right": 1152,
+      "bottom": 570
+     }
+    },
+    {
+     "text": "سقبم",
+     "rect": {
+      "left": 1117,
+      "top": 560,
+      "right": 1141,
+      "bottom": 569
+     }
+    },
+    {
+     "text": "2",
+     "rect": {
+      "left": 1109,
+      "top": 558,
+      "right": 1114,
+      "bottom": 567
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "150m",
+   "rect": {
+    "left": 295,
+    "top": 568,
+    "right": 319,
+    "bottom": 575
+   },
+   "words": [
+    {
+     "text": "150m",
+     "rect": {
+      "left": 295,
+      "top": 568,
+      "right": 319,
+      "bottom": 575
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "6. Turn right onto the ramp towards",
+   "rect": {
+    "left": 44,
+    "top": 570,
+    "right": 267,
+    "bottom": 584
+   },
+   "words": [
+    {
+     "text": "6.",
+     "rect": {
+      "left": 44,
+      "top": 570,
+      "right": 56,
+      "bottom": 581
+     }
+    },
+    {
+     "text": "Turn",
+     "rect": {
+      "left": 60,
+      "top": 570,
+      "right": 88,
+      "bottom": 581
+     }
+    },
+    {
+     "text": "right",
+     "rect": {
+      "left": 92,
+      "top": 570,
+      "right": 121,
+      "bottom": 584
+     }
+    },
+    {
+     "text": "onto",
+     "rect": {
+      "left": 125,
+      "top": 571,
+      "right": 154,
+      "bottom": 581
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 157,
+      "top": 570,
+      "right": 178,
+      "bottom": 581
+     }
+    },
+    {
+     "text": "ramp",
+     "rect": {
+      "left": 182,
+      "top": 573,
+      "right": 214,
+      "bottom": 584
+     }
+    },
+    {
+     "text": "towards",
+     "rect": {
+      "left": 217,
+      "top": 570,
+      "right": 267,
+      "bottom": 581
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "الفور الصنا",
+   "rect": {
+    "left": 1195,
+    "top": 571,
+    "right": 1240,
+    "bottom": 582
+   },
+   "words": [
+    {
+     "text": "الفور",
+     "rect": {
+      "left": 1220,
+      "top": 571,
+      "right": 1240,
+      "bottom": 582
+     }
+    },
+    {
+     "text": "الصنا",
+     "rect": {
+      "left": 1195,
+      "top": 571,
+      "right": 1217,
+      "bottom": 580
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "المناره",
+   "rect": {
+    "left": 1143,
+    "top": 575,
+    "right": 1169,
+    "bottom": 585
+   },
+   "words": [
+    {
+     "text": "المناره",
+     "rect": {
+      "left": 1143,
+      "top": 575,
+      "right": 1169,
+      "bottom": 585
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "ند الشبا 1",
+   "rect": {
+    "left": 1441,
+    "top": 583,
+    "right": 1492,
+    "bottom": 594
+   },
+   "words": [
+    {
+     "text": "ند",
+     "rect": {
+      "left": 1473,
+      "top": 584,
+      "right": 1492,
+      "bottom": 594
+     }
+    },
+    {
+     "text": "الشبا",
+     "rect": {
+      "left": 1450,
+      "top": 584,
+      "right": 1472,
+      "bottom": 594
+     }
+    },
+    {
+     "text": "1",
+     "rect": {
+      "left": 1441,
+      "top": 583,
+      "right": 1445,
+      "bottom": 592
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Ell: Sheikh Zayed Road",
+   "rect": {
+    "left": 45,
+    "top": 591,
+    "right": 200,
+    "bottom": 604
+   },
+   "words": [
+    {
+     "text": "Ell:",
+     "rect": {
+      "left": 45,
+      "top": 591,
+      "right": 71,
+      "bottom": 602
+     }
+    },
+    {
+     "text": "Sheikh",
+     "rect": {
+      "left": 76,
+      "top": 591,
+      "right": 119,
+      "bottom": 602
+     }
+    },
+    {
+     "text": "Zayed",
+     "rect": {
+      "left": 123,
+      "top": 591,
+      "right": 163,
+      "bottom": 604
+     }
+    },
+    {
+     "text": "Road",
+     "rect": {
+      "left": 168,
+      "top": 591,
+      "right": 200,
+      "bottom": 602
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "أم سقيم 3",
+   "rect": {
+    "left": 1080,
+    "top": 596,
+    "right": 1123,
+    "bottom": 610
+   },
+   "words": [
+    {
+     "text": "أم",
+     "rect": {
+      "left": 1116,
+      "top": 596,
+      "right": 1123,
+      "bottom": 610
+     }
+    },
+    {
+     "text": "سقيم",
+     "rect": {
+      "left": 1088,
+      "top": 600,
+      "right": 1113,
+      "bottom": 610
+     }
+    },
+    {
+     "text": "3",
+     "rect": {
+      "left": 1080,
+      "top": 599,
+      "right": 1085,
+      "bottom": 608
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "القوز الصناعيه",
+   "rect": {
+    "left": 1223,
+    "top": 603,
+    "right": 1283,
+    "bottom": 613
+   },
+   "words": [
+    {
+     "text": "القوز",
+     "rect": {
+      "left": 1263,
+      "top": 603,
+      "right": 1283,
+      "bottom": 613
+     }
+    },
+    {
+     "text": "الصناعيه",
+     "rect": {
+      "left": 1223,
+      "top": 603,
+      "right": 1260,
+      "bottom": 613
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "المدينة الأكاديمية",
+   "rect": {
+    "left": 1763,
+    "top": 612,
+    "right": 1837,
+    "bottom": 625
+   },
+   "words": [
+    {
+     "text": "المدينة",
+     "rect": {
+      "left": 1807,
+      "top": 614,
+      "right": 1837,
+      "bottom": 625
+     }
+    },
+    {
+     "text": "الأكاديمية",
+     "rect": {
+      "left": 1763,
+      "top": 612,
+      "right": 1804,
+      "bottom": 625
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "7. At the fork turn right onto unnamed",
+   "rect": {
+    "left": 44,
+    "top": 621,
+    "right": 283,
+    "bottom": 635
+   },
+   "words": [
+    {
+     "text": "7.",
+     "rect": {
+      "left": 44,
+      "top": 621,
+      "right": 56,
+      "bottom": 632
+     }
+    },
+    {
+     "text": "At",
+     "rect": {
+      "left": 60,
+      "top": 621,
+      "right": 74,
+      "bottom": 632
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 77,
+      "top": 621,
+      "right": 98,
+      "bottom": 632
+     }
+    },
+    {
+     "text": "fork",
+     "rect": {
+      "left": 101,
+      "top": 621,
+      "right": 126,
+      "bottom": 632
+     }
+    },
+    {
+     "text": "turn",
+     "rect": {
+      "left": 129,
+      "top": 622,
+      "right": 155,
+      "bottom": 632
+     }
+    },
+    {
+     "text": "right",
+     "rect": {
+      "left": 160,
+      "top": 621,
+      "right": 188,
+      "bottom": 635
+     }
+    },
+    {
+     "text": "onto",
+     "rect": {
+      "left": 192,
+      "top": 622,
+      "right": 221,
+      "bottom": 632
+     }
+    },
+    {
+     "text": "unnamed",
+     "rect": {
+      "left": 225,
+      "top": 621,
+      "right": 283,
+      "bottom": 632
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "الموز الصنا .",
+   "rect": {
+    "left": 1143,
+    "top": 631,
+    "right": 1198,
+    "bottom": 642
+   },
+   "words": [
+    {
+     "text": "الموز",
+     "rect": {
+      "left": 1177,
+      "top": 631,
+      "right": 1198,
+      "bottom": 642
+     }
+    },
+    {
+     "text": "الصنا",
+     "rect": {
+      "left": 1152,
+      "top": 631,
+      "right": 1174,
+      "bottom": 640
+     }
+    },
+    {
+     "text": ".",
+     "rect": {
+      "left": 1143,
+      "top": 640,
+      "right": 1145,
+      "bottom": 641
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الروية 1",
+   "rect": {
+    "left": 1778,
+    "top": 636,
+    "right": 1841,
+    "bottom": 652
+   },
+   "words": [
+    {
+     "text": "الروية",
+     "rect": {
+      "left": 1786,
+      "top": 636,
+      "right": 1841,
+      "bottom": 652
+     }
+    },
+    {
+     "text": "1",
+     "rect": {
+      "left": 1778,
+      "top": 636,
+      "right": 1781,
+      "bottom": 644
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "road",
+   "rect": {
+    "left": 45,
+    "top": 642,
+    "right": 73,
+    "bottom": 653
+   },
+   "words": [
+    {
+     "text": "road",
+     "rect": {
+      "left": 45,
+      "top": 642,
+      "right": 73,
+      "bottom": 653
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "لد حصه",
+   "rect": {
+    "left": 1636,
+    "top": 648,
+    "right": 1670,
+    "bottom": 658
+   },
+   "words": [
+    {
+     "text": "لد",
+     "rect": {
+      "left": 1661,
+      "top": 650,
+      "right": 1670,
+      "bottom": 658
+     }
+    },
+    {
+     "text": "حصه",
+     "rect": {
+      "left": 1636,
+      "top": 648,
+      "right": 1658,
+      "bottom": 657
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الصفوج 1",
+   "rect": {
+    "left": 1042,
+    "top": 656,
+    "right": 1084,
+    "bottom": 667
+   },
+   "words": [
+    {
+     "text": "الصفوج",
+     "rect": {
+      "left": 1050,
+      "top": 656,
+      "right": 1084,
+      "bottom": 667
+     }
+    },
+    {
+     "text": "1",
+     "rect": {
+      "left": 1042,
+      "top": 656,
+      "right": 1046,
+      "bottom": 664
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الفور الصنا عيه",
+   "rect": {
+    "left": 1178,
+    "top": 659,
+    "right": 1234,
+    "bottom": 668
+   },
+   "words": [
+    {
+     "text": "الفور",
+     "rect": {
+      "left": 1215,
+      "top": 659,
+      "right": 1234,
+      "bottom": 668
+     }
+    },
+    {
+     "text": "الصنا",
+     "rect": {
+      "left": 1192,
+      "top": 659,
+      "right": 1212,
+      "bottom": 668
+     }
+    },
+    {
+     "text": "عيه",
+     "rect": {
+      "left": 1178,
+      "top": 659,
+      "right": 1191,
+      "bottom": 668
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "دخلة جميرا",
+   "rect": {
+    "left": 899,
+    "top": 660,
+    "right": 944,
+    "bottom": 671
+   },
+   "words": [
+    {
+     "text": "دخلة",
+     "rect": {
+      "left": 925,
+      "top": 660,
+      "right": 944,
+      "bottom": 669
+     }
+    },
+    {
+     "text": "جميرا",
+     "rect": {
+      "left": 899,
+      "top": 660,
+      "right": 922,
+      "bottom": 671
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "شارع الشيخ زايد Merge.8. left onto",
+   "rect": {
+    "left": 19,
+    "top": 670,
+    "right": 250,
+    "bottom": 687
+   },
+   "words": [
+    {
+     "text": "شارع",
+     "rect": {
+      "left": 221,
+      "top": 672,
+      "right": 250,
+      "bottom": 687
+     }
+    },
+    {
+     "text": "الشيخ",
+     "rect": {
+      "left": 186,
+      "top": 672,
+      "right": 217,
+      "bottom": 687
+     }
+    },
+    {
+     "text": "زايد",
+     "rect": {
+      "left": 160,
+      "top": 672,
+      "right": 179,
+      "bottom": 687
+     }
+    },
+    {
+     "text": "Merge.8.",
+     "rect": {
+      "left": 19,
+      "top": 670,
+      "right": 100,
+      "bottom": 686
+     }
+    },
+    {
+     "text": "left",
+     "rect": {
+      "left": 105,
+      "top": 672,
+      "right": 124,
+      "bottom": 683
+     }
+    },
+    {
+     "text": "onto",
+     "rect": {
+      "left": 128,
+      "top": 673,
+      "right": 157,
+      "bottom": 683
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "16km",
+   "rect": {
+    "left": 296,
+    "top": 670,
+    "right": 319,
+    "bottom": 677
+   },
+   "words": [
+    {
+     "text": "16km",
+     "rect": {
+      "left": 296,
+      "top": 670,
+      "right": 319,
+      "bottom": 677
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "الشا الطسعيه",
+   "rect": {
+    "left": 1423,
+    "top": 672,
+    "right": 1478,
+    "bottom": 681
+   },
+   "words": [
+    {
+     "text": "الشا",
+     "rect": {
+      "left": 1459,
+      "top": 672,
+      "right": 1478,
+      "bottom": 680
+     }
+    },
+    {
+     "text": "الطسعيه",
+     "rect": {
+      "left": 1423,
+      "top": 672,
+      "right": 1456,
+      "bottom": 681
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الدوبة",
+   "rect": {
+    "left": 1743,
+    "top": 673,
+    "right": 1766,
+    "bottom": 683
+   },
+   "words": [
+    {
+     "text": "الدوبة",
+     "rect": {
+      "left": 1743,
+      "top": 673,
+      "right": 1766,
+      "bottom": 683
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "18",
+   "rect": {
+    "left": 1233,
+    "top": 680,
+    "right": 1242,
+    "bottom": 688
+   },
+   "words": [
+    {
+     "text": "18",
+     "rect": {
+      "left": 1233,
+      "top": 680,
+      "right": 1242,
+      "bottom": 688
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "البرشاء1 الصموح",
+   "rect": {
+    "left": 1018,
+    "top": 688,
+    "right": 1120,
+    "bottom": 700
+   },
+   "words": [
+    {
+     "text": "البرشاء1",
+     "rect": {
+      "left": 1051,
+      "top": 688,
+      "right": 1120,
+      "bottom": 700
+     }
+    },
+    {
+     "text": "الصموح",
+     "rect": {
+      "left": 1018,
+      "top": 689,
+      "right": 1047,
+      "bottom": 699
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "وادي الصفا 3—",
+   "rect": {
+    "left": 1400,
+    "top": 706,
+    "right": 1467,
+    "bottom": 717
+   },
+   "words": [
+    {
+     "text": "وادي",
+     "rect": {
+      "left": 1446,
+      "top": 706,
+      "right": 1467,
+      "bottom": 717
+     }
+    },
+    {
+     "text": "الصفا",
+     "rect": {
+      "left": 1419,
+      "top": 706,
+      "right": 1443,
+      "bottom": 715
+     }
+    },
+    {
+     "text": "3—",
+     "rect": {
+      "left": 1400,
+      "top": 706,
+      "right": 1416,
+      "bottom": 715
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الروبة 2",
+   "rect": {
+    "left": 1682,
+    "top": 708,
+    "right": 1714,
+    "bottom": 719
+   },
+   "words": [
+    {
+     "text": "الروبة",
+     "rect": {
+      "left": 1690,
+      "top": 708,
+      "right": 1714,
+      "bottom": 719
+     }
+    },
+    {
+     "text": "2",
+     "rect": {
+      "left": 1682,
+      "top": 708,
+      "right": 1687,
+      "bottom": 716
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "البرشاء 2",
+   "rect": {
+    "left": 1141,
+    "top": 711,
+    "right": 1180,
+    "bottom": 722
+   },
+   "words": [
+    {
+     "text": "البرشاء",
+     "rect": {
+      "left": 1150,
+      "top": 711,
+      "right": 1180,
+      "bottom": 722
+     }
+    },
+    {
+     "text": "2",
+     "rect": {
+      "left": 1141,
+      "top": 711,
+      "right": 1147,
+      "bottom": 720
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "ربي هلر",
+   "rect": {
+    "left": 1234,
+    "top": 712,
+    "right": 1264,
+    "bottom": 722
+   },
+   "words": [
+    {
+     "text": "ربي",
+     "rect": {
+      "left": 1249,
+      "top": 715,
+      "right": 1264,
+      "bottom": 722
+     }
+    },
+    {
+     "text": "هلر",
+     "rect": {
+      "left": 1234,
+      "top": 712,
+      "right": 1246,
+      "bottom": 722
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "حدائق الشبح",
+   "rect": {
+    "left": 1287,
+    "top": 713,
+    "right": 1343,
+    "bottom": 725
+   },
+   "words": [
+    {
+     "text": "حدائق",
+     "rect": {
+      "left": 1316,
+      "top": 713,
+      "right": 1343,
+      "bottom": 725
+     }
+    },
+    {
+     "text": "الشبح",
+     "rect": {
+      "left": 1287,
+      "top": 714,
+      "right": 1313,
+      "bottom": 725
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "تحلة العميرة",
+   "rect": {
+    "left": 848,
+    "top": 719,
+    "right": 901,
+    "bottom": 728
+   },
+   "words": [
+    {
+     "text": "تحلة",
+     "rect": {
+      "left": 884,
+      "top": 719,
+      "right": 901,
+      "bottom": 726
+     }
+    },
+    {
+     "text": "العميرة",
+     "rect": {
+      "left": 848,
+      "top": 719,
+      "right": 881,
+      "bottom": 728
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "وادي الصفا 2",
+   "rect": {
+    "left": 1528,
+    "top": 720,
+    "right": 1585,
+    "bottom": 731
+   },
+   "words": [
+    {
+     "text": "وادي",
+     "rect": {
+      "left": 1564,
+      "top": 720,
+      "right": 1585,
+      "bottom": 731
+     }
+    },
+    {
+     "text": "الصفا",
+     "rect": {
+      "left": 1537,
+      "top": 720,
+      "right": 1561,
+      "bottom": 728
+     }
+    },
+    {
+     "text": "2",
+     "rect": {
+      "left": 1528,
+      "top": 720,
+      "right": 1534,
+      "bottom": 728
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "البرسا، سمال الننيه الأو",
+   "rect": {
+    "left": 1032,
+    "top": 722,
+    "right": 1150,
+    "bottom": 737
+   },
+   "words": [
+    {
+     "text": "البرسا،",
+     "rect": {
+      "left": 1124,
+      "top": 725,
+      "right": 1150,
+      "bottom": 735
+     }
+    },
+    {
+     "text": "سمال",
+     "rect": {
+      "left": 1097,
+      "top": 726,
+      "right": 1121,
+      "bottom": 735
+     }
+    },
+    {
+     "text": "الننيه",
+     "rect": {
+      "left": 1048,
+      "top": 722,
+      "right": 1070,
+      "bottom": 736
+     }
+    },
+    {
+     "text": "الأو",
+     "rect": {
+      "left": 1032,
+      "top": 726,
+      "right": 1045,
+      "bottom": 737
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "9. Take the ramp on the right towards",
+   "rect": {
+    "left": 44,
+    "top": 723,
+    "right": 277,
+    "bottom": 737
+   },
+   "words": [
+    {
+     "text": "9.",
+     "rect": {
+      "left": 44,
+      "top": 723,
+      "right": 56,
+      "bottom": 734
+     }
+    },
+    {
+     "text": "Take",
+     "rect": {
+      "left": 60,
+      "top": 723,
+      "right": 87,
+      "bottom": 734
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 91,
+      "top": 723,
+      "right": 111,
+      "bottom": 734
+     }
+    },
+    {
+     "text": "ramp",
+     "rect": {
+      "left": 115,
+      "top": 726,
+      "right": 147,
+      "bottom": 737
+     }
+    },
+    {
+     "text": "on",
+     "rect": {
+      "left": 151,
+      "top": 726,
+      "right": 167,
+      "bottom": 734
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 170,
+      "top": 723,
+      "right": 191,
+      "bottom": 734
+     }
+    },
+    {
+     "text": "right",
+     "rect": {
+      "left": 195,
+      "top": 723,
+      "right": 224,
+      "bottom": 737
+     }
+    },
+    {
+     "text": "towards",
+     "rect": {
+      "left": 227,
+      "top": 723,
+      "right": 277,
+      "bottom": 734
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "محمد ده. راشد",
+   "rect": {
+    "left": 1284,
+    "top": 724,
+    "right": 1346,
+    "bottom": 765
+   },
+   "words": [
+    {
+     "text": "محمد",
+     "rect": {
+      "left": 1322,
+      "top": 731,
+      "right": 1346,
+      "bottom": 737
+     }
+    },
+    {
+     "text": "ده.",
+     "rect": {
+      "left": 1306,
+      "top": 724,
+      "right": 1319,
+      "bottom": 765
+     }
+    },
+    {
+     "text": "راشد",
+     "rect": {
+      "left": 1284,
+      "top": 724,
+      "right": 1305,
+      "bottom": 765
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "البرساء 3",
+   "rect": {
+    "left": 1085,
+    "top": 743,
+    "right": 1123,
+    "bottom": 753
+   },
+   "words": [
+    {
+     "text": "البرساء",
+     "rect": {
+      "left": 1094,
+      "top": 743,
+      "right": 1123,
+      "bottom": 753
+     }
+    },
+    {
+     "text": "3",
+     "rect": {
+      "left": 1085,
+      "top": 743,
+      "right": 1091,
+      "bottom": 751
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "شارع السيخ زايد",
+   "rect": {
+    "left": 44,
+    "top": 744,
+    "right": 133,
+    "bottom": 759
+   },
+   "words": [
+    {
+     "text": "شارع",
+     "rect": {
+      "left": 105,
+      "top": 744,
+      "right": 133,
+      "bottom": 759
+     }
+    },
+    {
+     "text": "السيخ",
+     "rect": {
+      "left": 68,
+      "top": 744,
+      "right": 100,
+      "bottom": 759
+     }
+    },
+    {
+     "text": "زايد",
+     "rect": {
+      "left": 44,
+      "top": 744,
+      "right": 63,
+      "bottom": 759
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "البرشاء حنو",
+   "rect": {
+    "left": 1187,
+    "top": 744,
+    "right": 1246,
+    "bottom": 754
+   },
+   "words": [
+    {
+     "text": "البرشاء",
+     "rect": {
+      "left": 1217,
+      "top": 744,
+      "right": 1246,
+      "bottom": 754
+     }
+    },
+    {
+     "text": "حنو",
+     "rect": {
+      "left": 1187,
+      "top": 746,
+      "right": 1213,
+      "bottom": 754
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "40",
+   "rect": {
+    "left": 1462,
+    "top": 755,
+    "right": 1473,
+    "bottom": 762
+   },
+   "words": [
+    {
+     "text": "40",
+     "rect": {
+      "left": 1462,
+      "top": 755,
+      "right": 1473,
+      "bottom": 762
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "76",
+   "rect": {
+    "left": 1668,
+    "top": 757,
+    "right": 1677,
+    "bottom": 765
+   },
+   "words": [
+    {
+     "text": "76",
+     "rect": {
+      "left": 1668,
+      "top": 757,
+      "right": 1677,
+      "bottom": 765
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "الصفا للحباه",
+   "rect": {
+    "left": 1313,
+    "top": 762,
+    "right": 1360,
+    "bottom": 772
+   },
+   "words": [
+    {
+     "text": "الصفا",
+     "rect": {
+      "left": 1339,
+      "top": 762,
+      "right": 1360,
+      "bottom": 770
+     }
+    },
+    {
+     "text": "للحباه",
+     "rect": {
+      "left": 1313,
+      "top": 762,
+      "right": 1335,
+      "bottom": 772
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الئنية 3",
+   "rect": {
+    "left": 996,
+    "top": 764,
+    "right": 1027,
+    "bottom": 775
+   },
+   "words": [
+    {
+     "text": "الئنية",
+     "rect": {
+      "left": 1003,
+      "top": 764,
+      "right": 1027,
+      "bottom": 775
+     }
+    },
+    {
+     "text": "3",
+     "rect": {
+      "left": 996,
+      "top": 764,
+      "right": 1002,
+      "bottom": 773
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "72",
+   "rect": {
+    "left": 1161,
+    "top": 767,
+    "right": 1170,
+    "bottom": 774
+   },
+   "words": [
+    {
+     "text": "72",
+     "rect": {
+      "left": 1161,
+      "top": 767,
+      "right": 1170,
+      "bottom": 774
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "شارع الشيخ زايد t .O. Continue on",
+   "rect": {
+    "left": 21,
+    "top": 770,
+    "right": 237,
+    "bottom": 789
+   },
+   "words": [
+    {
+     "text": "شارع",
+     "rect": {
+      "left": 208,
+      "top": 774,
+      "right": 237,
+      "bottom": 789
+     }
+    },
+    {
+     "text": "الشيخ",
+     "rect": {
+      "left": 172,
+      "top": 774,
+      "right": 204,
+      "bottom": 789
+     }
+    },
+    {
+     "text": "زايد",
+     "rect": {
+      "left": 148,
+      "top": 774,
+      "right": 167,
+      "bottom": 789
+     }
+    },
+    {
+     "text": "t",
+     "rect": {
+      "left": 21,
+      "top": 770,
+      "right": 31,
+      "bottom": 786
+     }
+    },
+    {
+     "text": ".O.",
+     "rect": {
+      "left": 45,
+      "top": 774,
+      "right": 64,
+      "bottom": 785
+     }
+    },
+    {
+     "text": "Continue",
+     "rect": {
+      "left": 68,
+      "top": 774,
+      "right": 124,
+      "bottom": 785
+     }
+    },
+    {
+     "text": "on",
+     "rect": {
+      "left": 128,
+      "top": 777,
+      "right": 144,
+      "bottom": 785
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "وادي الصفا 5",
+   "rect": {
+    "left": 1589,
+    "top": 773,
+    "right": 1646,
+    "bottom": 784
+   },
+   "words": [
+    {
+     "text": "وادي",
+     "rect": {
+      "left": 1626,
+      "top": 773,
+      "right": 1646,
+      "bottom": 784
+     }
+    },
+    {
+     "text": "الصفا",
+     "rect": {
+      "left": 1598,
+      "top": 773,
+      "right": 1622,
+      "bottom": 781
+     }
+    },
+    {
+     "text": "5",
+     "rect": {
+      "left": 1589,
+      "top": 773,
+      "right": 1595,
+      "bottom": 781
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "وادي الصفا",
+   "rect": {
+    "left": 1500,
+    "top": 776,
+    "right": 1548,
+    "bottom": 787
+   },
+   "words": [
+    {
+     "text": "وادي",
+     "rect": {
+      "left": 1526,
+      "top": 776,
+      "right": 1548,
+      "bottom": 787
+     }
+    },
+    {
+     "text": "الصفا",
+     "rect": {
+      "left": 1500,
+      "top": 776,
+      "right": 1525,
+      "bottom": 787
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الثنية 2",
+   "rect": {
+    "left": 1070,
+    "top": 782,
+    "right": 1101,
+    "bottom": 793
+   },
+   "words": [
+    {
+     "text": "الثنية",
+     "rect": {
+      "left": 1079,
+      "top": 782,
+      "right": 1101,
+      "bottom": 793
+     }
+    },
+    {
+     "text": "2",
+     "rect": {
+      "left": 1070,
+      "top": 782,
+      "right": 1075,
+      "bottom": 791
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "وادي الصفا 4.",
+   "rect": {
+    "left": 1429,
+    "top": 793,
+    "right": 1487,
+    "bottom": 805
+   },
+   "words": [
+    {
+     "text": "وادي",
+     "rect": {
+      "left": 1466,
+      "top": 794,
+      "right": 1487,
+      "bottom": 805
+     }
+    },
+    {
+     "text": "الصفا",
+     "rect": {
+      "left": 1440,
+      "top": 794,
+      "right": 1463,
+      "bottom": 802
+     }
+    },
+    {
+     "text": "4.",
+     "rect": {
+      "left": 1429,
+      "top": 793,
+      "right": 1436,
+      "bottom": 802
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "11. At the fork turn left onto unnamed",
+   "rect": {
+    "left": 45,
+    "top": 804,
+    "right": 282,
+    "bottom": 815
+   },
+   "words": [
+    {
+     "text": "11.",
+     "rect": {
+      "left": 45,
+      "top": 804,
+      "right": 64,
+      "bottom": 815
+     }
+    },
+    {
+     "text": "At",
+     "rect": {
+      "left": 68,
+      "top": 804,
+      "right": 82,
+      "bottom": 815
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 85,
+      "top": 804,
+      "right": 106,
+      "bottom": 815
+     }
+    },
+    {
+     "text": "fork",
+     "rect": {
+      "left": 109,
+      "top": 804,
+      "right": 134,
+      "bottom": 815
+     }
+    },
+    {
+     "text": "turn",
+     "rect": {
+      "left": 138,
+      "top": 805,
+      "right": 163,
+      "bottom": 815
+     }
+    },
+    {
+     "text": "left",
+     "rect": {
+      "left": 168,
+      "top": 804,
+      "right": 187,
+      "bottom": 815
+     }
+    },
+    {
+     "text": "onto",
+     "rect": {
+      "left": 191,
+      "top": 805,
+      "right": 220,
+      "bottom": 815
+     }
+    },
+    {
+     "text": "unnamed",
+     "rect": {
+      "left": 224,
+      "top": 804,
+      "right": 282,
+      "bottom": 815
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "البرشاء حنوب",
+   "rect": {
+    "left": 1160,
+    "top": 809,
+    "right": 1219,
+    "bottom": 820
+   },
+   "words": [
+    {
+     "text": "البرشاء",
+     "rect": {
+      "left": 1190,
+      "top": 809,
+      "right": 1219,
+      "bottom": 820
+     }
+    },
+    {
+     "text": "حنوب",
+     "rect": {
+      "left": 1160,
+      "top": 812,
+      "right": 1186,
+      "bottom": 820
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "18",
+   "rect": {
+    "left": 1718,
+    "top": 822,
+    "right": 1727,
+    "bottom": 830
+   },
+   "words": [
+    {
+     "text": "18",
+     "rect": {
+      "left": 1718,
+      "top": 822,
+      "right": 1727,
+      "bottom": 830
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "road",
+   "rect": {
+    "left": 45,
+    "top": 825,
+    "right": 73,
+    "bottom": 836
+   },
+   "words": [
+    {
+     "text": "road",
+     "rect": {
+      "left": 45,
+      "top": 825,
+      "right": 73,
+      "bottom": 836
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "الننبهة",
+   "rect": {
+    "left": 906,
+    "top": 826,
+    "right": 968,
+    "bottom": 848
+   },
+   "words": [
+    {
+     "text": "الننبهة",
+     "rect": {
+      "left": 906,
+      "top": 826,
+      "right": 968,
+      "bottom": 848
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "مدبية هند 1",
+   "rect": {
+    "left": 1629,
+    "top": 831,
+    "right": 1680,
+    "bottom": 841
+   },
+   "words": [
+    {
+     "text": "مدبية",
+     "rect": {
+      "left": 1656,
+      "top": 831,
+      "right": 1680,
+      "bottom": 841
+     }
+    },
+    {
+     "text": "هند",
+     "rect": {
+      "left": 1637,
+      "top": 833,
+      "right": 1653,
+      "bottom": 839
+     }
+    },
+    {
+     "text": "1",
+     "rect": {
+      "left": 1629,
+      "top": 831,
+      "right": 1633,
+      "bottom": 839
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "تلال الإمارات",
+   "rect": {
+    "left": 983,
+    "top": 836,
+    "right": 1038,
+    "bottom": 849
+   },
+   "words": [
+    {
+     "text": "تلال",
+     "rect": {
+      "left": 1019,
+      "top": 836,
+      "right": 1038,
+      "bottom": 849
+     }
+    },
+    {
+     "text": "الإمارات",
+     "rect": {
+      "left": 983,
+      "top": 836,
+      "right": 1018,
+      "bottom": 849
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "37",
+   "rect": {
+    "left": 1370,
+    "top": 843,
+    "right": 1381,
+    "bottom": 850
+   },
+   "words": [
+    {
+     "text": "37",
+     "rect": {
+      "left": 1370,
+      "top": 843,
+      "right": 1381,
+      "bottom": 850
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "أح الدمن",
+   "rect": {
+    "left": 1846,
+    "top": 845,
+    "right": 1882,
+    "bottom": 859
+   },
+   "words": [
+    {
+     "text": "أح",
+     "rect": {
+      "left": 1874,
+      "top": 845,
+      "right": 1882,
+      "bottom": 859
+     }
+    },
+    {
+     "text": "الدمن",
+     "rect": {
+      "left": 1846,
+      "top": 848,
+      "right": 1871,
+      "bottom": 859
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "42",
+   "rect": {
+    "left": 1467,
+    "top": 848,
+    "right": 1478,
+    "bottom": 856
+   },
+   "words": [
+    {
+     "text": "42",
+     "rect": {
+      "left": 1467,
+      "top": 848,
+      "right": 1478,
+      "bottom": 856
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "شارع المرسى t Continue.2. on",
+   "rect": {
+    "left": 21,
+    "top": 851,
+    "right": 221,
+    "bottom": 870
+   },
+   "words": [
+    {
+     "text": "شارع",
+     "rect": {
+      "left": 193,
+      "top": 855,
+      "right": 221,
+      "bottom": 870
+     }
+    },
+    {
+     "text": "المرسى",
+     "rect": {
+      "left": 149,
+      "top": 856,
+      "right": 189,
+      "bottom": 870
+     }
+    },
+    {
+     "text": "t",
+     "rect": {
+      "left": 21,
+      "top": 851,
+      "right": 31,
+      "bottom": 867
+     }
+    },
+    {
+     "text": "Continue.2.",
+     "rect": {
+      "left": 45,
+      "top": 855,
+      "right": 124,
+      "bottom": 866
+     }
+    },
+    {
+     "text": "on",
+     "rect": {
+      "left": 128,
+      "top": 858,
+      "right": 144,
+      "bottom": 866
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "فربه جمبرا الدائرية",
+   "rect": {
+    "left": 1099,
+    "top": 854,
+    "right": 1175,
+    "bottom": 869
+   },
+   "words": [
+    {
+     "text": "فربه",
+     "rect": {
+      "left": 1157,
+      "top": 859,
+      "right": 1175,
+      "bottom": 869
+     }
+    },
+    {
+     "text": "جمبرا",
+     "rect": {
+      "left": 1131,
+      "top": 854,
+      "right": 1155,
+      "bottom": 869
+     }
+    },
+    {
+     "text": "الدائرية",
+     "rect": {
+      "left": 1099,
+      "top": 859,
+      "right": 1128,
+      "bottom": 869
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "مدبنة هند 2",
+   "rect": {
+    "left": 1491,
+    "top": 860,
+    "right": 1542,
+    "bottom": 871
+   },
+   "words": [
+    {
+     "text": "مدبنة",
+     "rect": {
+      "left": 1518,
+      "top": 860,
+      "right": 1542,
+      "bottom": 871
+     }
+    },
+    {
+     "text": "هند",
+     "rect": {
+      "left": 1500,
+      "top": 863,
+      "right": 1515,
+      "bottom": 869
+     }
+    },
+    {
+     "text": "2",
+     "rect": {
+      "left": 1491,
+      "top": 860,
+      "right": 1496,
+      "bottom": 869
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "حبل علي 2",
+   "rect": {
+    "left": 850,
+    "top": 867,
+    "right": 898,
+    "bottom": 878
+   },
+   "words": [
+    {
+     "text": "حبل",
+     "rect": {
+      "left": 878,
+      "top": 867,
+      "right": 898,
+      "bottom": 878
+     }
+    },
+    {
+     "text": "علي",
+     "rect": {
+      "left": 857,
+      "top": 867,
+      "right": 877,
+      "bottom": 878
+     }
+    },
+    {
+     "text": "2",
+     "rect": {
+      "left": 850,
+      "top": 867,
+      "right": 856,
+      "bottom": 875
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "40",
+   "rect": {
+    "left": 1435,
+    "top": 872,
+    "right": 1446,
+    "bottom": 880
+   },
+   "words": [
+    {
+     "text": "40",
+     "rect": {
+      "left": 1435,
+      "top": 872,
+      "right": 1446,
+      "bottom": 880
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "وادي الصما 6",
+   "rect": {
+    "left": 1277,
+    "top": 881,
+    "right": 1367,
+    "bottom": 896
+   },
+   "words": [
+    {
+     "text": "وادي",
+     "rect": {
+      "left": 1313,
+      "top": 881,
+      "right": 1367,
+      "bottom": 896
+     }
+    },
+    {
+     "text": "الصما",
+     "rect": {
+      "left": 1286,
+      "top": 883,
+      "right": 1310,
+      "bottom": 892
+     }
+    },
+    {
+     "text": "6",
+     "rect": {
+      "left": 1277,
+      "top": 882,
+      "right": 1282,
+      "bottom": 891
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الحبية I",
+   "rect": {
+    "left": 1215,
+    "top": 884,
+    "right": 1248,
+    "bottom": 894
+   },
+   "words": [
+    {
+     "text": "الحبية",
+     "rect": {
+      "left": 1223,
+      "top": 884,
+      "right": 1248,
+      "bottom": 894
+     }
+    },
+    {
+     "text": "I",
+     "rect": {
+      "left": 1215,
+      "top": 884,
+      "right": 1218,
+      "bottom": 893
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "شارع برايه .3. Turn right onto",
+   "rect": {
+    "left": 45,
+    "top": 885,
+    "right": 223,
+    "bottom": 900
+   },
+   "words": [
+    {
+     "text": "شارع",
+     "rect": {
+      "left": 194,
+      "top": 885,
+      "right": 223,
+      "bottom": 900
+     }
+    },
+    {
+     "text": "برايه",
+     "rect": {
+      "left": 166,
+      "top": 885,
+      "right": 190,
+      "bottom": 900
+     }
+    },
+    {
+     "text": ".3.",
+     "rect": {
+      "left": 45,
+      "top": 885,
+      "right": 64,
+      "bottom": 896
+     }
+    },
+    {
+     "text": "Turn",
+     "rect": {
+      "left": 68,
+      "top": 885,
+      "right": 96,
+      "bottom": 896
+     }
+    },
+    {
+     "text": "right",
+     "rect": {
+      "left": 100,
+      "top": 885,
+      "right": 129,
+      "bottom": 899
+     }
+    },
+    {
+     "text": "onto",
+     "rect": {
+      "left": 133,
+      "top": 886,
+      "right": 162,
+      "bottom": 896
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "البرشاء جنوب.",
+   "rect": {
+    "left": 1050,
+    "top": 885,
+    "right": 1113,
+    "bottom": 895
+   },
+   "words": [
+    {
+     "text": "البرشاء",
+     "rect": {
+      "left": 1084,
+      "top": 885,
+      "right": 1113,
+      "bottom": 895
+     }
+    },
+    {
+     "text": "جنوب.",
+     "rect": {
+      "left": 1050,
+      "top": 887,
+      "right": 1081,
+      "bottom": 895
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "125",
+   "rect": {
+    "left": 1071,
+    "top": 911,
+    "right": 1084,
+    "bottom": 920
+   },
+   "words": [
+    {
+     "text": "125",
+     "rect": {
+      "left": 1071,
+      "top": 911,
+      "right": 1084,
+      "bottom": 920
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "شارع الملك سلمان بن ٩ .4. Turn left onto",
+   "rect": {
+    "left": 20,
+    "top": 913,
+    "right": 281,
+    "bottom": 930
+   },
+   "words": [
+    {
+     "text": "شارع",
+     "rect": {
+      "left": 252,
+      "top": 915,
+      "right": 281,
+      "bottom": 930
+     }
+    },
+    {
+     "text": "الملك",
+     "rect": {
+      "left": 216,
+      "top": 915,
+      "right": 247,
+      "bottom": 926
+     }
+    },
+    {
+     "text": "سلمان",
+     "rect": {
+      "left": 174,
+      "top": 915,
+      "right": 211,
+      "bottom": 930
+     }
+    },
+    {
+     "text": "بن",
+     "rect": {
+      "left": 157,
+      "top": 919,
+      "right": 170,
+      "bottom": 930
+     }
+    },
+    {
+     "text": "٩",
+     "rect": {
+      "left": 20,
+      "top": 913,
+      "right": 31,
+      "bottom": 927
+     }
+    },
+    {
+     "text": ".4.",
+     "rect": {
+      "left": 45,
+      "top": 915,
+      "right": 64,
+      "bottom": 926
+     }
+    },
+    {
+     "text": "Turn",
+     "rect": {
+      "left": 68,
+      "top": 915,
+      "right": 96,
+      "bottom": 926
+     }
+    },
+    {
+     "text": "left",
+     "rect": {
+      "left": 100,
+      "top": 915,
+      "right": 120,
+      "bottom": 926
+     }
+    },
+    {
+     "text": "onto",
+     "rect": {
+      "left": 124,
+      "top": 916,
+      "right": 153,
+      "bottom": 926
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الحسبه 2",
+   "rect": {
+    "left": 1230,
+    "top": 925,
+    "right": 1264,
+    "bottom": 936
+   },
+   "words": [
+    {
+     "text": "الحسبه",
+     "rect": {
+      "left": 1239,
+      "top": 925,
+      "right": 1264,
+      "bottom": 936
+     }
+    },
+    {
+     "text": "2",
+     "rect": {
+      "left": 1230,
+      "top": 925,
+      "right": 1236,
+      "bottom": 934
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "وادي الصفا 7",
+   "rect": {
+    "left": 1326,
+    "top": 932,
+    "right": 1383,
+    "bottom": 943
+   },
+   "words": [
+    {
+     "text": "وادي",
+     "rect": {
+      "left": 1362,
+      "top": 933,
+      "right": 1383,
+      "bottom": 943
+     }
+    },
+    {
+     "text": "الصفا",
+     "rect": {
+      "left": 1335,
+      "top": 933,
+      "right": 1359,
+      "bottom": 941
+     }
+    },
+    {
+     "text": "7",
+     "rect": {
+      "left": 1326,
+      "top": 932,
+      "right": 1332,
+      "bottom": 941
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "(D94) عبدالعريز آل سعود",
+   "rect": {
+    "left": 44,
+    "top": 933,
+    "right": 193,
+    "bottom": 951
+   },
+   "words": [
+    {
+     "text": "(D94)",
+     "rect": {
+      "left": 157,
+      "top": 936,
+      "right": 193,
+      "bottom": 949
+     }
+    },
+    {
+     "text": "عبدالعريز",
+     "rect": {
+      "left": 99,
+      "top": 936,
+      "right": 153,
+      "bottom": 951
+     }
+    },
+    {
+     "text": "آل",
+     "rect": {
+      "left": 82,
+      "top": 933,
+      "right": 95,
+      "bottom": 950
+     }
+    },
+    {
+     "text": "سعود",
+     "rect": {
+      "left": 44,
+      "top": 938,
+      "right": 78,
+      "bottom": 951
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "حبل علي",
+   "rect": {
+    "left": 910,
+    "top": 933,
+    "right": 948,
+    "bottom": 944
+   },
+   "words": [
+    {
+     "text": "حبل",
+     "rect": {
+      "left": 930,
+      "top": 933,
+      "right": 948,
+      "bottom": 944
+     }
+    },
+    {
+     "text": "علي",
+     "rect": {
+      "left": 910,
+      "top": 933,
+      "right": 927,
+      "bottom": 944
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الحيية 4",
+   "rect": {
+    "left": 1156,
+    "top": 933,
+    "right": 1191,
+    "bottom": 943
+   },
+   "words": [
+    {
+     "text": "الحيية",
+     "rect": {
+      "left": 1165,
+      "top": 933,
+      "right": 1191,
+      "bottom": 943
+     }
+    },
+    {
+     "text": "4",
+     "rect": {
+      "left": 1156,
+      "top": 933,
+      "right": 1162,
+      "bottom": 941
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "مدينة هد 3",
+   "rect": {
+    "left": 1735,
+    "top": 936,
+    "right": 1796,
+    "bottom": 946
+   },
+   "words": [
+    {
+     "text": "مدينة",
+     "rect": {
+      "left": 1763,
+      "top": 936,
+      "right": 1796,
+      "bottom": 946
+     }
+    },
+    {
+     "text": "هد",
+     "rect": {
+      "left": 1744,
+      "top": 938,
+      "right": 1759,
+      "bottom": 944
+     }
+    },
+    {
+     "text": "3",
+     "rect": {
+      "left": 1735,
+      "top": 936,
+      "right": 1741,
+      "bottom": 945
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "قربه مبل",
+   "rect": {
+    "left": 842,
+    "top": 939,
+    "right": 877,
+    "bottom": 949
+   },
+   "words": [
+    {
+     "text": "قربه",
+     "rect": {
+      "left": 861,
+      "top": 939,
+      "right": 877,
+      "bottom": 948
+     }
+    },
+    {
+     "text": "مبل",
+     "rect": {
+      "left": 842,
+      "top": 939,
+      "right": 858,
+      "bottom": 949
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "جبل علي 3",
+   "rect": {
+    "left": 786,
+    "top": 940,
+    "right": 833,
+    "bottom": 952
+   },
+   "words": [
+    {
+     "text": "جبل",
+     "rect": {
+      "left": 814,
+      "top": 940,
+      "right": 833,
+      "bottom": 952
+     }
+    },
+    {
+     "text": "علي",
+     "rect": {
+      "left": 793,
+      "top": 940,
+      "right": 812,
+      "bottom": 952
+     }
+    },
+    {
+     "text": "3",
+     "rect": {
+      "left": 786,
+      "top": 940,
+      "right": 791,
+      "bottom": 949
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "36",
+   "rect": {
+    "left": 1363,
+    "top": 950,
+    "right": 1373,
+    "bottom": 958
+   },
+   "words": [
+    {
+     "text": "36",
+     "rect": {
+      "left": 1363,
+      "top": 950,
+      "right": 1373,
+      "bottom": 958
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "160m",
+   "rect": {
+    "left": 295,
+    "top": 964,
+    "right": 319,
+    "bottom": 971
+   },
+   "words": [
+    {
+     "text": "160m",
+     "rect": {
+      "left": 295,
+      "top": 964,
+      "right": 319,
+      "bottom": 971
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "ملاعب الحمره",
+   "rect": {
+    "left": 1075,
+    "top": 964,
+    "right": 1137,
+    "bottom": 974
+   },
+   "words": [
+    {
+     "text": "ملاعب",
+     "rect": {
+      "left": 1110,
+      "top": 965,
+      "right": 1137,
+      "bottom": 972
+     }
+    },
+    {
+     "text": "الحمره",
+     "rect": {
+      "left": 1075,
+      "top": 964,
+      "right": 1107,
+      "bottom": 974
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "شارع اليولات .5. Turn right onto",
+   "rect": {
+    "left": 45,
+    "top": 966,
+    "right": 239,
+    "bottom": 981
+   },
+   "words": [
+    {
+     "text": "شارع",
+     "rect": {
+      "left": 211,
+      "top": 966,
+      "right": 239,
+      "bottom": 981
+     }
+    },
+    {
+     "text": "اليولات",
+     "rect": {
+      "left": 166,
+      "top": 966,
+      "right": 206,
+      "bottom": 980
+     }
+    },
+    {
+     "text": ".5.",
+     "rect": {
+      "left": 45,
+      "top": 966,
+      "right": 64,
+      "bottom": 977
+     }
+    },
+    {
+     "text": "Turn",
+     "rect": {
+      "left": 68,
+      "top": 966,
+      "right": 96,
+      "bottom": 977
+     }
+    },
+    {
+     "text": "right",
+     "rect": {
+      "left": 100,
+      "top": 966,
+      "right": 129,
+      "bottom": 980
+     }
+    },
+    {
+     "text": "onto",
+     "rect": {
+      "left": 133,
+      "top": 967,
+      "right": 162,
+      "bottom": 977
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "جيل علي I",
+   "rect": {
+    "left": 907,
+    "top": 973,
+    "right": 955,
+    "bottom": 989
+   },
+   "words": [
+    {
+     "text": "جيل",
+     "rect": {
+      "left": 936,
+      "top": 973,
+      "right": 955,
+      "bottom": 989
+     }
+    },
+    {
+     "text": "علي",
+     "rect": {
+      "left": 915,
+      "top": 977,
+      "right": 932,
+      "bottom": 988
+     }
+    },
+    {
+     "text": "I",
+     "rect": {
+      "left": 907,
+      "top": 977,
+      "right": 910,
+      "bottom": 985
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "لموله",
+   "rect": {
+    "left": 1094,
+    "top": 977,
+    "right": 1122,
+    "bottom": 986
+   },
+   "words": [
+    {
+     "text": "لموله",
+     "rect": {
+      "left": 1094,
+      "top": 977,
+      "right": 1122,
+      "bottom": 986
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "واعدة الممهاد",
+   "rect": {
+    "left": 1547,
+    "top": 981,
+    "right": 1616,
+    "bottom": 991
+   },
+   "words": [
+    {
+     "text": "واعدة",
+     "rect": {
+      "left": 1594,
+      "top": 982,
+      "right": 1616,
+      "bottom": 989
+     }
+    },
+    {
+     "text": "الممهاد",
+     "rect": {
+      "left": 1547,
+      "top": 981,
+      "right": 1591,
+      "bottom": 991
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "البلايسي 1",
+   "rect": {
+    "left": 1413,
+    "top": 983,
+    "right": 1455,
+    "bottom": 994
+   },
+   "words": [
+    {
+     "text": "البلايسي",
+     "rect": {
+      "left": 1422,
+      "top": 983,
+      "right": 1455,
+      "bottom": 994
+     }
+    },
+    {
+     "text": "1",
+     "rect": {
+      "left": 1413,
+      "top": 983,
+      "right": 1417,
+      "bottom": 991
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "معيصم 1)",
+   "rect": {
+    "left": 1049,
+    "top": 987,
+    "right": 1093,
+    "bottom": 1000
+   },
+   "words": [
+    {
+     "text": "معيصم",
+     "rect": {
+      "left": 1059,
+      "top": 987,
+      "right": 1093,
+      "bottom": 1000
+     }
+    },
+    {
+     "text": "1)",
+     "rect": {
+      "left": 1049,
+      "top": 987,
+      "right": 1057,
+      "bottom": 998
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الحو ده",
+   "rect": {
+    "left": 1578,
+    "top": 993,
+    "right": 1602,
+    "bottom": 1003
+   },
+   "words": [
+    {
+     "text": "الحو",
+     "rect": {
+      "left": 1587,
+      "top": 993,
+      "right": 1602,
+      "bottom": 1003
+     }
+    },
+    {
+     "text": "ده",
+     "rect": {
+      "left": 1578,
+      "top": 995,
+      "right": 1586,
+      "bottom": 1003
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "شارع الممشى ٩ .6. Turn left onto",
+   "rect": {
+    "left": 20,
+    "top": 994,
+    "right": 233,
+    "bottom": 1011
+   },
+   "words": [
+    {
+     "text": "شارع",
+     "rect": {
+      "left": 205,
+      "top": 996,
+      "right": 233,
+      "bottom": 1011
+     }
+    },
+    {
+     "text": "الممشى",
+     "rect": {
+      "left": 157,
+      "top": 996,
+      "right": 201,
+      "bottom": 1009
+     }
+    },
+    {
+     "text": "٩",
+     "rect": {
+      "left": 20,
+      "top": 994,
+      "right": 31,
+      "bottom": 1008
+     }
+    },
+    {
+     "text": ".6.",
+     "rect": {
+      "left": 45,
+      "top": 996,
+      "right": 64,
+      "bottom": 1007
+     }
+    },
+    {
+     "text": "Turn",
+     "rect": {
+      "left": 68,
+      "top": 996,
+      "right": 96,
+      "bottom": 1007
+     }
+    },
+    {
+     "text": "left",
+     "rect": {
+      "left": 100,
+      "top": 996,
+      "right": 120,
+      "bottom": 1007
+     }
+    },
+    {
+     "text": "onto",
+     "rect": {
+      "left": 124,
+      "top": 997,
+      "right": 153,
+      "bottom": 1007
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "The Vanpv",
+   "rect": {
+    "left": 1813,
+    "top": 1004,
+    "right": 1856,
+    "bottom": 1012
+   },
+   "words": [
+    {
+     "text": "The",
+     "rect": {
+      "left": 1813,
+      "top": 1004,
+      "right": 1827,
+      "bottom": 1011
+     }
+    },
+    {
+     "text": "Vanpv",
+     "rect": {
+      "left": 1831,
+      "top": 1004,
+      "right": 1856,
+      "bottom": 1012
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "دخلة جبل علي",
+   "rect": {
+    "left": 466,
+    "top": 1013,
+    "right": 526,
+    "bottom": 1024
+   },
+   "words": [
+    {
+     "text": "دخلة",
+     "rect": {
+      "left": 507,
+      "top": 1013,
+      "right": 526,
+      "bottom": 1021
+     }
+    },
+    {
+     "text": "جبل",
+     "rect": {
+      "left": 486,
+      "top": 1013,
+      "right": 504,
+      "bottom": 1024
+     }
+    },
+    {
+     "text": "علي",
+     "rect": {
+      "left": 466,
+      "top": 1013,
+      "right": 482,
+      "bottom": 1024
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "@ OpenStreetMap contnbutors Mdme a Gonat,un. Website and API terms",
+   "rect": {
+    "left": 1510,
+    "top": 1018,
+    "right": 1915,
+    "bottom": 1029
+   },
+   "words": [
+    {
+     "text": "@",
+     "rect": {
+      "left": 1510,
+      "top": 1018,
+      "right": 1519,
+      "bottom": 1027
+     }
+    },
+    {
+     "text": "OpenStreetMap",
+     "rect": {
+      "left": 1522,
+      "top": 1018,
+      "right": 1607,
+      "bottom": 1029
+     }
+    },
+    {
+     "text": "contnbutors",
+     "rect": {
+      "left": 1610,
+      "top": 1018,
+      "right": 1673,
+      "bottom": 1027
+     }
+    },
+    {
+     "text": "Mdme",
+     "rect": {
+      "left": 1697,
+      "top": 1019,
+      "right": 1725,
+      "bottom": 1027
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 1729,
+      "top": 1020,
+      "right": 1735,
+      "bottom": 1027
+     }
+    },
+    {
+     "text": "Gonat,un.",
+     "rect": {
+      "left": 1739,
+      "top": 1018,
+      "right": 1789,
+      "bottom": 1028
+     }
+    },
+    {
+     "text": "Website",
+     "rect": {
+      "left": 1794,
+      "top": 1018,
+      "right": 1836,
+      "bottom": 1027
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 1840,
+      "top": 1018,
+      "right": 1860,
+      "bottom": 1027
+     }
+    },
+    {
+     "text": "API",
+     "rect": {
+      "left": 1863,
+      "top": 1018,
+      "right": 1881,
+      "bottom": 1027
+     }
+    },
+    {
+     "text": "terms",
+     "rect": {
+      "left": 1885,
+      "top": 1018,
+      "right": 1915,
+      "bottom": 1028
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "الحبية 5",
+   "rect": {
+    "left": 1221,
+    "top": 1020,
+    "right": 1255,
+    "bottom": 1031
+   },
+   "words": [
+    {
+     "text": "الحبية",
+     "rect": {
+      "left": 1230,
+      "top": 1020,
+      "right": 1255,
+      "bottom": 1031
+     }
+    },
+    {
+     "text": "5",
+     "rect": {
+      "left": 1221,
+      "top": 1020,
+      "right": 1226,
+      "bottom": 1029
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  }
+ ]
+}

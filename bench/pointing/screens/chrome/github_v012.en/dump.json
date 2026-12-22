@@ -1,0 +1,5013 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "chrome.exe",
+  "title": "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub - Google Chrome",
+  "class_name": "Chrome_WidgetWin_1",
+  "owner_title": "",
+  "rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  1920,
+  1032
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 52 mirrored 0"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 14,
+  "accessibility": 451,
+  "ocr": 1706,
+  "candidates": 1,
+  "total": 2607
+ },
+ "counts": {
+  "accessibility_nodes": 133,
+  "ocr_lines": 43,
+  "candidates": 60,
+  "from_accessibility": 60,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Tab search",
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 6,
+    "top": 6,
+    "right": 34,
+    "bottom": 34
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "TabItem",
+   "name": "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub",
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "ocr_text": "Release iSensei 0.12 • Haitham/ X +",
+   "automation_id": "view_20",
+   "rect": {
+    "left": 28,
+    "top": 0,
+    "right": 284,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 244,
+    "top": 7,
+    "right": 270,
+    "bottom": 33
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "New Tab",
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 278,
+    "top": 0,
+    "right": 306,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimize",
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "automation_id": "view_1",
+   "rect": {
+    "left": 1783,
+    "top": 0,
+    "right": 1828,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Restore",
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "automation_id": "view_3",
+   "rect": {
+    "left": 1828,
+    "top": 0,
+    "right": 1874,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "ocr_text": "x",
+   "automation_id": "view_4",
+   "rect": {
+    "left": 1874,
+    "top": 0,
+    "right": 1920,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Back",
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "automation_id": "view_1001",
+   "rect": {
+    "left": 0,
+    "top": 46,
+    "right": 40,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Forward",
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "automation_id": "view_1002",
+   "rect": {
+    "left": 42,
+    "top": 46,
+    "right": 76,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Reload",
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "ocr_text": "c",
+   "automation_id": "view_1003",
+   "rect": {
+    "left": 78,
+    "top": 46,
+    "right": 112,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "View site information",
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "automation_id": "view_1011",
+   "rect": {
+    "left": 126,
+    "top": 51,
+    "right": 150,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Address and search bar",
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "value": "github.com/HaithamAlMaamari/iSensei/releases/tag/v0.1.2",
+   "automation_id": "view_1012",
+   "rect": {
+    "left": 158,
+    "top": 51,
+    "right": 1759,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Install GitHub",
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 1767,
+    "top": 51,
+    "right": 1791,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Bookmark this tab",
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 1799,
+    "top": 51,
+    "right": 1823,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "You",
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "automation_id": "view_1018",
+   "rect": {
+    "left": 1844,
+    "top": 46,
+    "right": 1878,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Chrome",
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "automation_id": "view_1007",
+   "rect": {
+    "left": 1880,
+    "top": 46,
+    "right": 1920,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Homepage",
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "ocr_text": "o",
+   "rect": {
+    "left": 16,
+    "top": 105,
+    "right": 48,
+    "bottom": 137
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Products",
+   "containers": [
+    "Global",
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 64,
+    "top": 107,
+    "right": 157,
+    "bottom": 135
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Developers",
+   "containers": [
+    "Global",
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 156,
+    "top": 107,
+    "right": 264,
+    "bottom": 135
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Businesses",
+   "containers": [
+    "Global",
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 263,
+    "top": 107,
+    "right": 368,
+    "bottom": 135
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Resources",
+   "containers": [
+    "Global",
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 367,
+    "top": 107,
+    "right": 468,
+    "bottom": 135
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Pricing",
+   "containers": [
+    "Global",
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 467,
+    "top": 107,
+    "right": 526,
+    "bottom": 135
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Search or jump to, type / to search",
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 1486,
+    "top": 103,
+    "right": 1687,
+    "bottom": 139
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Sign in",
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 1694,
+    "top": 105,
+    "right": 1766,
+    "bottom": 137
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Sign up",
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 1773,
+    "top": 105,
+    "right": 1849,
+    "bottom": 137
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Appearance settings",
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 1857,
+    "top": 105,
+    "right": 1889,
+    "bottom": 137
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "HaithamAlMaamari",
+   "containers": [
+    "Breadcrumbs",
+    "Global navigation menu",
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 171,
+    "right": 162,
+    "bottom": 203
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "HaithamAlMaamari",
+   "containers": [
+    "Breadcrumbs",
+    "Global navigation menu",
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 171,
+    "right": 147,
+    "bottom": 203
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "iSensei",
+   "containers": [
+    "Breadcrumbs",
+    "Global navigation menu",
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 161,
+    "top": 171,
+    "right": 219,
+    "bottom": 203
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Code",
+   "containers": [
+    "Repository",
+    "Global navigation menu",
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 215,
+    "right": 89,
+    "bottom": 247
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 31,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Code",
+   "containers": [
+    "Repository",
+    "Global navigation menu",
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 16,
+    "top": 215,
+    "right": 89,
+    "bottom": 255
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 32,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Issues",
+   "containers": [
+    "Repository",
+    "Global navigation menu",
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 96,
+    "top": 215,
+    "right": 175,
+    "bottom": 247
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 33,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Issues",
+   "containers": [
+    "Repository",
+    "Global navigation menu",
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 96,
+    "top": 215,
+    "right": 175,
+    "bottom": 255
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 34,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Pull requests",
+   "containers": [
+    "Repository",
+    "Global navigation menu",
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 182,
+    "top": 215,
+    "right": 304,
+    "bottom": 247
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 35,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Pull requests",
+   "containers": [
+    "Repository",
+    "Global navigation menu",
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 182,
+    "top": 215,
+    "right": 304,
+    "bottom": 255
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 36,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Actions",
+   "containers": [
+    "Repository",
+    "Global navigation menu",
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 311,
+    "top": 215,
+    "right": 400,
+    "bottom": 247
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 37,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Actions",
+   "containers": [
+    "Repository",
+    "Global navigation menu",
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 311,
+    "top": 215,
+    "right": 400,
+    "bottom": 255
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 38,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Projects",
+   "containers": [
+    "Repository",
+    "Global navigation menu",
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 407,
+    "top": 215,
+    "right": 498,
+    "bottom": 247
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 39,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Projects",
+   "containers": [
+    "Repository",
+    "Global navigation menu",
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 407,
+    "top": 215,
+    "right": 498,
+    "bottom": 255
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 40,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Security and quality",
+   "containers": [
+    "Repository",
+    "Global navigation menu",
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 505,
+    "top": 215,
+    "right": 672,
+    "bottom": 247
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 41,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Security and quality",
+   "containers": [
+    "Repository",
+    "Global navigation menu",
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 505,
+    "top": 215,
+    "right": 672,
+    "bottom": 255
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 42,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Insights",
+   "containers": [
+    "Repository",
+    "Global navigation menu",
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "ocr_text": "ns ثا",
+   "rect": {
+    "left": 679,
+    "top": 215,
+    "right": 770,
+    "bottom": 247
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 43,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Insights",
+   "containers": [
+    "Repository",
+    "Global navigation menu",
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 679,
+    "top": 215,
+    "right": 770,
+    "bottom": 255
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 44,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Releases",
+   "containers": [
+    "Breadcrumb",
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 344,
+    "top": 279,
+    "right": 407,
+    "bottom": 300
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 45,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Releases",
+   "containers": [
+    "Breadcrumb",
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 344,
+    "top": 280,
+    "right": 397,
+    "bottom": 299
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 46,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "v0.1.2",
+   "containers": [
+    "Breadcrumb",
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 410,
+    "top": 280,
+    "right": 447,
+    "bottom": 299
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 47,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Compare",
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "automation_id": "select-panel-ccf5fe4f-091f-411a-8c7c-4ef23d21d52d-button",
+   "rect": {
+    "left": 1456,
+    "top": 349,
+    "right": 1544,
+    "bottom": 377
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 48,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "github-actions",
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 385,
+    "top": 414,
+    "right": 479,
+    "bottom": 433
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 49,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Tag v0.1.2",
+   "nearby_text": [
+    "Tag"
+   ],
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 653,
+    "top": 414,
+    "right": 714,
+    "bottom": 436
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 50,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Commit eb18619",
+   "nearby_text": [
+    "Commit"
+   ],
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 737,
+    "top": 415,
+    "right": 815,
+    "bottom": 435
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 51,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Verified commit signature",
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 822,
+    "top": 414,
+    "right": 839,
+    "bottom": 436
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 52,
+   "source": "uia",
+   "control_type": "Document",
+   "name": "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub",
+   "nearby_text": [
+    "Global",
+    "Global navigation menu",
+    "Breadcrumb",
+    "iSensei 0.1.2",
+    "@github-actions",
+    "released this",
+    "Dec 17, 2026, 2:06 PM GMT+4",
+    "iSensei 0.1.2 is easier to set up: a first-run setup walks you through your two API keys and tests them. It is also mea…",
+    "Install or upgrade",
+    "Full guide:",
+    ".",
+    "What's new",
+    "Breadcrumbs",
+    "Repository",
+    "5 days ago"
+   ],
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "ocr_text": "@ Issues Pull requests | @ Actions Projects | o | github-actions released this 5 days ago vo. 1.2 eb18619 @ | iSensei 0.1.2 is easier to set up: a first-run se…",
+   "automation_id": "RootWebArea",
+   "rect": {
+    "left": 0,
+    "top": 87,
+    "right": 1920,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 53,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Download iSensei_0.1.2_x64-setup.exe below and run it. It installs for your account only; no administrator rights neede…",
+   "nearby_text": [
+    "iSensei_0.1.2_x64-setup.exe"
+   ],
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "ocr_text": "settings.",
+   "rect": {
+    "left": 393,
+    "top": 610,
+    "right": 1544,
+    "bottom": 659
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 54,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "The build is not signed yet. If Windows says \"Windows protected your PC\", choose More info, then Run anyway. On Windows…",
+   "nearby_text": [
+    "More info",
+    "Run anyway"
+   ],
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "ocr_text": "tumed on, unsigned apps are blocked, so iSensei can't run there yet.",
+   "rect": {
+    "left": 393,
+    "top": 662,
+    "right": 1544,
+    "bottom": 711
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 55,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "New install: follow the setup in the window that opens and add an Anthropic key and a Google Gemini key.",
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 393,
+    "top": 714,
+    "right": 1544,
+    "bottom": 739
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 56,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Open any app, press Ctrl+Shift+Space and type your question.",
+   "nearby_text": [
+    "Ctrl+Shift+Space"
+   ],
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 393,
+    "top": 742,
+    "right": 1544,
+    "bottom": 767
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 57,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "docs/installing.md",
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 438,
+    "top": 783,
+    "right": 568,
+    "bottom": 805
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 58,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "First-run setup. On first start, iSensei walks you through getting an Anthropic key and a Google Gemini key, opens each…",
+   "nearby_text": [
+    "First-run setup.",
+    "Open setup"
+   ],
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "ocr_text": "before saving it A rejected key never replaces one that works. Run it again any time from the main window, or from Open… | missing or wrong.",
+   "rect": {
+    "left": 393,
+    "top": 884,
+    "right": 1544,
+    "bottom": 957
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 59,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Clearer key errors. Each error names the company and says what to do: copy the key again, add credit, or check the conn…",
+   "nearby_text": [
+    "Clearer key errors."
+   ],
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "rect": {
+    "left": 393,
+    "top": 960,
+    "right": 1544,
+    "bottom": 985
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 60,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Measured on four more apps. On Paint, Calculator, Windows Settings and LibreOffice Writer (351 questions per language)…",
+   "nearby_text": [
+    "Measured on four more apps."
+   ],
+   "containers": [
+    "Release iSensei 0.1.2 · HaithamAlMaamari/iSensei · GitHub -…"
+   ],
+   "ocr_text": "and 95.4% in Arabic. and D0inted wrona 6 times in 702. Part of that answer kev was corrected after a first run and chec…",
+   "rect": {
+    "left": 393,
+    "top": 988,
+    "right": 1544,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "Release iSensei 0.12 • Haitham/ X +",
+   "rect": {
+    "left": 73,
+    "top": 15,
+    "right": 297,
+    "bottom": 26
+   },
+   "words": [
+    {
+     "text": "Release",
+     "rect": {
+      "left": 73,
+      "top": 16,
+      "right": 112,
+      "bottom": 26
+     }
+    },
+    {
+     "text": "iSensei",
+     "rect": {
+      "left": 115,
+      "top": 16,
+      "right": 151,
+      "bottom": 26
+     }
+    },
+    {
+     "text": "0.12",
+     "rect": {
+      "left": 155,
+      "top": 16,
+      "right": 180,
+      "bottom": 26
+     }
+    },
+    {
+     "text": "•",
+     "rect": {
+      "left": 183,
+      "top": 21,
+      "right": 186,
+      "bottom": 24
+     }
+    },
+    {
+     "text": "Haitham/",
+     "rect": {
+      "left": 189,
+      "top": 16,
+      "right": 239,
+      "bottom": 25
+     }
+    },
+    {
+     "text": "X",
+     "rect": {
+      "left": 253,
+      "top": 16,
+      "right": 261,
+      "bottom": 24
+     }
+    },
+    {
+     "text": "+",
+     "rect": {
+      "left": 287,
+      "top": 15,
+      "right": 297,
+      "bottom": 25
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "x",
+   "rect": {
+    "left": 1892,
+    "top": 15,
+    "right": 1903,
+    "bottom": 26
+   },
+   "words": [
+    {
+     "text": "x",
+     "rect": {
+      "left": 1892,
+      "top": 15,
+      "right": 1903,
+      "bottom": 26
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "c",
+   "rect": {
+    "left": 88,
+    "top": 56,
+    "right": 102,
+    "bottom": 70
+   },
+   "words": [
+    {
+     "text": "c",
+     "rect": {
+      "left": 88,
+      "top": 56,
+      "right": 102,
+      "bottom": 70
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "0; github.com/HaithamAlMaamariTISensei/releases/tag/vO.1.2",
+   "rect": {
+    "left": 131,
+    "top": 57,
+    "right": 522,
+    "bottom": 72
+   },
+   "words": [
+    {
+     "text": "0;",
+     "rect": {
+      "left": 131,
+      "top": 57,
+      "right": 145,
+      "bottom": 69
+     }
+    },
+    {
+     "text": "github.com/HaithamAlMaamariTISensei/releases/tag/vO.1.2",
+     "rect": {
+      "left": 158,
+      "top": 58,
+      "right": 522,
+      "bottom": 72
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "o",
+   "rect": {
+    "left": 17,
+    "top": 106,
+    "right": 48,
+    "bottom": 137
+   },
+   "words": [
+    {
+     "text": "o",
+     "rect": {
+      "left": 17,
+      "top": 106,
+      "right": 48,
+      "bottom": 137
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Products",
+   "rect": {
+    "left": 73,
+    "top": 117,
+    "right": 129,
+    "bottom": 128
+   },
+   "words": [
+    {
+     "text": "Products",
+     "rect": {
+      "left": 73,
+      "top": 117,
+      "right": 129,
+      "bottom": 128
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Developers",
+   "rect": {
+    "left": 165,
+    "top": 117,
+    "right": 236,
+    "bottom": 131
+   },
+   "words": [
+    {
+     "text": "Developers",
+     "rect": {
+      "left": 165,
+      "top": 117,
+      "right": 236,
+      "bottom": 131
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Businesses",
+   "rect": {
+    "left": 273,
+    "top": 117,
+    "right": 340,
+    "bottom": 128
+   },
+   "words": [
+    {
+     "text": "Businesses",
+     "rect": {
+      "left": 273,
+      "top": 117,
+      "right": 340,
+      "bottom": 128
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Resources",
+   "rect": {
+    "left": 377,
+    "top": 117,
+    "right": 440,
+    "bottom": 128
+   },
+   "words": [
+    {
+     "text": "Resources",
+     "rect": {
+      "left": 377,
+      "top": 117,
+      "right": 440,
+      "bottom": 128
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Pricing",
+   "rect": {
+    "left": 477,
+    "top": 117,
+    "right": 518,
+    "bottom": 131
+   },
+   "words": [
+    {
+     "text": "Pricing",
+     "rect": {
+      "left": 477,
+      "top": 117,
+      "right": 518,
+      "bottom": 131
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Search",
+   "rect": {
+    "left": 1500,
+    "top": 117,
+    "right": 1542,
+    "bottom": 128
+   },
+   "words": [
+    {
+     "text": "Search",
+     "rect": {
+      "left": 1500,
+      "top": 117,
+      "right": 1542,
+      "bottom": 128
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Sign in",
+   "rect": {
+    "left": 1707,
+    "top": 117,
+    "right": 1752,
+    "bottom": 131
+   },
+   "words": [
+    {
+     "text": "Sign",
+     "rect": {
+      "left": 1707,
+      "top": 117,
+      "right": 1736,
+      "bottom": 131
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 1740,
+      "top": 117,
+      "right": 1752,
+      "bottom": 128
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Sign up",
+   "rect": {
+    "left": 1787,
+    "top": 117,
+    "right": 1836,
+    "bottom": 130
+   },
+   "words": [
+    {
+     "text": "Sign",
+     "rect": {
+      "left": 1787,
+      "top": 117,
+      "right": 1815,
+      "bottom": 130
+     }
+    },
+    {
+     "text": "up",
+     "rect": {
+      "left": 1820,
+      "top": 120,
+      "right": 1836,
+      "bottom": 130
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "HaithamAlMaamari",
+   "rect": {
+    "left": 23,
+    "top": 182,
+    "right": 141,
+    "bottom": 193
+   },
+   "words": [
+    {
+     "text": "HaithamAlMaamari",
+     "rect": {
+      "left": 23,
+      "top": 182,
+      "right": 141,
+      "bottom": 193
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "iSensei",
+   "rect": {
+    "left": 168,
+    "top": 182,
+    "right": 212,
+    "bottom": 193
+   },
+   "words": [
+    {
+     "text": "iSensei",
+     "rect": {
+      "left": 168,
+      "top": 182,
+      "right": 212,
+      "bottom": 193
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "@ Issues Pull requests",
+   "rect": {
+    "left": 105,
+    "top": 223,
+    "right": 295,
+    "bottom": 241
+   },
+   "words": [
+    {
+     "text": "@",
+     "rect": {
+      "left": 105,
+      "top": 223,
+      "right": 121,
+      "bottom": 240
+     }
+    },
+    {
+     "text": "Issues",
+     "rect": {
+      "left": 130,
+      "top": 227,
+      "right": 167,
+      "bottom": 238
+     }
+    },
+    {
+     "text": "Pull",
+     "rect": {
+      "left": 217,
+      "top": 227,
+      "right": 239,
+      "bottom": 238
+     }
+    },
+    {
+     "text": "requests",
+     "rect": {
+      "left": 243,
+      "top": 228,
+      "right": 295,
+      "bottom": 241
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "@ Actions Projects",
+   "rect": {
+    "left": 320,
+    "top": 223,
+    "right": 489,
+    "bottom": 241
+   },
+   "words": [
+    {
+     "text": "@",
+     "rect": {
+      "left": 320,
+      "top": 223,
+      "right": 336,
+      "bottom": 240
+     }
+    },
+    {
+     "text": "Actions",
+     "rect": {
+      "left": 345,
+      "top": 227,
+      "right": 391,
+      "bottom": 238
+     }
+    },
+    {
+     "text": "Projects",
+     "rect": {
+      "left": 441,
+      "top": 227,
+      "right": 489,
+      "bottom": 241
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "C) Security and quality",
+   "rect": {
+    "left": 515,
+    "top": 223,
+    "right": 662,
+    "bottom": 241
+   },
+   "words": [
+    {
+     "text": "C)",
+     "rect": {
+      "left": 515,
+      "top": 223,
+      "right": 529,
+      "bottom": 239
+     }
+    },
+    {
+     "text": "Security",
+     "rect": {
+      "left": 540,
+      "top": 227,
+      "right": 589,
+      "bottom": 241
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 593,
+      "top": 227,
+      "right": 616,
+      "bottom": 238
+     }
+    },
+    {
+     "text": "quality",
+     "rect": {
+      "left": 620,
+      "top": 227,
+      "right": 662,
+      "bottom": 241
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "ns ثا",
+   "rect": {
+    "left": 687,
+    "top": 224,
+    "right": 730,
+    "bottom": 239
+   },
+   "words": [
+    {
+     "text": "ns",
+     "rect": {
+      "left": 717,
+      "top": 230,
+      "right": 730,
+      "bottom": 238
+     }
+    },
+    {
+     "text": "ثا",
+     "rect": {
+      "left": 687,
+      "top": 224,
+      "right": 703,
+      "bottom": 239
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Code",
+   "rect": {
+    "left": 48,
+    "top": 227,
+    "right": 81,
+    "bottom": 238
+   },
+   "words": [
+    {
+     "text": "Code",
+     "rect": {
+      "left": 48,
+      "top": 227,
+      "right": 81,
+      "bottom": 238
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Insights",
+   "rect": {
+    "left": 713,
+    "top": 227,
+    "right": 761,
+    "bottom": 241
+   },
+   "words": [
+    {
+     "text": "Insights",
+     "rect": {
+      "left": 713,
+      "top": 227,
+      "right": 761,
+      "bottom": 241
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Releases / v0.1.2",
+   "rect": {
+    "left": 345,
+    "top": 285,
+    "right": 447,
+    "bottom": 296
+   },
+   "words": [
+    {
+     "text": "Releases",
+     "rect": {
+      "left": 345,
+      "top": 285,
+      "right": 397,
+      "bottom": 295
+     }
+    },
+    {
+     "text": "/",
+     "rect": {
+      "left": 402,
+      "top": 285,
+      "right": 406,
+      "bottom": 296
+     }
+    },
+    {
+     "text": "v0.1.2",
+     "rect": {
+      "left": 411,
+      "top": 285,
+      "right": 447,
+      "bottom": 296
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Compare",
+   "rect": {
+    "left": 1465,
+    "top": 358,
+    "right": 1515,
+    "bottom": 371
+   },
+   "words": [
+    {
+     "text": "Compare",
+     "rect": {
+      "left": 1465,
+      "top": 358,
+      "right": 1515,
+      "bottom": 371
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "iSensei 0.1.2",
+   "rect": {
+    "left": 363,
+    "top": 362,
+    "right": 533,
+    "bottom": 387
+   },
+   "words": [
+    {
+     "text": "iSensei",
+     "rect": {
+      "left": 363,
+      "top": 362,
+      "right": 461,
+      "bottom": 387
+     }
+    },
+    {
+     "text": "0.1.2",
+     "rect": {
+      "left": 472,
+      "top": 363,
+      "right": 533,
+      "bottom": 387
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "o",
+   "rect": {
+    "left": 364,
+    "top": 418,
+    "right": 381,
+    "bottom": 434
+   },
+   "words": [
+    {
+     "text": "o",
+     "rect": {
+      "left": 364,
+      "top": 418,
+      "right": 381,
+      "bottom": 434
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "github-actions released this 5 days ago vo. 1.2 eb18619 @",
+   "rect": {
+    "left": 386,
+    "top": 419,
+    "right": 839,
+    "bottom": 435
+   },
+   "words": [
+    {
+     "text": "github-actions",
+     "rect": {
+      "left": 386,
+      "top": 419,
+      "right": 478,
+      "bottom": 432
+     }
+    },
+    {
+     "text": "released",
+     "rect": {
+      "left": 483,
+      "top": 419,
+      "right": 533,
+      "bottom": 429
+     }
+    },
+    {
+     "text": "this",
+     "rect": {
+      "left": 538,
+      "top": 419,
+      "right": 559,
+      "bottom": 429
+     }
+    },
+    {
+     "text": "5",
+     "rect": {
+      "left": 564,
+      "top": 419,
+      "right": 570,
+      "bottom": 430
+     }
+    },
+    {
+     "text": "days",
+     "rect": {
+      "left": 575,
+      "top": 419,
+      "right": 602,
+      "bottom": 432
+     }
+    },
+    {
+     "text": "ago",
+     "rect": {
+      "left": 607,
+      "top": 422,
+      "right": 630,
+      "bottom": 432
+     }
+    },
+    {
+     "text": "vo.",
+     "rect": {
+      "left": 678,
+      "top": 421,
+      "right": 695,
+      "bottom": 431
+     }
+    },
+    {
+     "text": "1.2",
+     "rect": {
+      "left": 696,
+      "top": 421,
+      "right": 713,
+      "bottom": 432
+     }
+    },
+    {
+     "text": "eb18619",
+     "rect": {
+      "left": 762,
+      "top": 421,
+      "right": 815,
+      "bottom": 432
+     }
+    },
+    {
+     "text": "@",
+     "rect": {
+      "left": 823,
+      "top": 419,
+      "right": 839,
+      "bottom": 435
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "iSensei 0.1.2 is easier to set up: a first-run setup walks you through your two API keys and tests them. It is also measured on more apps (Paint, Calculator, Windows",
+   "rect": {
+    "left": 362,
+    "top": 491,
+    "right": 1507,
+    "bottom": 508
+   },
+   "words": [
+    {
+     "text": "iSensei",
+     "rect": {
+      "left": 362,
+      "top": 491,
+      "right": 410,
+      "bottom": 504
+     }
+    },
+    {
+     "text": "0.1.2",
+     "rect": {
+      "left": 415,
+      "top": 492,
+      "right": 448,
+      "bottom": 504
+     }
+    },
+    {
+     "text": "is",
+     "rect": {
+      "left": 453,
+      "top": 491,
+      "right": 463,
+      "bottom": 504
+     }
+    },
+    {
+     "text": "easier",
+     "rect": {
+      "left": 467,
+      "top": 491,
+      "right": 509,
+      "bottom": 504
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 512,
+      "top": 493,
+      "right": 527,
+      "bottom": 504
+     }
+    },
+    {
+     "text": "set",
+     "rect": {
+      "left": 532,
+      "top": 493,
+      "right": 553,
+      "bottom": 504
+     }
+    },
+    {
+     "text": "up:",
+     "rect": {
+      "left": 557,
+      "top": 495,
+      "right": 579,
+      "bottom": 508
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 583,
+      "top": 495,
+      "right": 591,
+      "bottom": 504
+     }
+    },
+    {
+     "text": "first-run",
+     "rect": {
+      "left": 596,
+      "top": 491,
+      "right": 652,
+      "bottom": 504
+     }
+    },
+    {
+     "text": "setup",
+     "rect": {
+      "left": 657,
+      "top": 493,
+      "right": 696,
+      "bottom": 508
+     }
+    },
+    {
+     "text": "walks",
+     "rect": {
+      "left": 700,
+      "top": 491,
+      "right": 738,
+      "bottom": 504
+     }
+    },
+    {
+     "text": "you",
+     "rect": {
+      "left": 743,
+      "top": 495,
+      "right": 769,
+      "bottom": 508
+     }
+    },
+    {
+     "text": "through",
+     "rect": {
+      "left": 773,
+      "top": 491,
+      "right": 830,
+      "bottom": 508
+     }
+    },
+    {
+     "text": "your",
+     "rect": {
+      "left": 834,
+      "top": 495,
+      "right": 867,
+      "bottom": 508
+     }
+    },
+    {
+     "text": "two",
+     "rect": {
+      "left": 871,
+      "top": 493,
+      "right": 897,
+      "bottom": 504
+     }
+    },
+    {
+     "text": "API",
+     "rect": {
+      "left": 901,
+      "top": 492,
+      "right": 925,
+      "bottom": 504
+     }
+    },
+    {
+     "text": "keys",
+     "rect": {
+      "left": 930,
+      "top": 491,
+      "right": 960,
+      "bottom": 508
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 965,
+      "top": 491,
+      "right": 991,
+      "bottom": 504
+     }
+    },
+    {
+     "text": "tests",
+     "rect": {
+      "left": 996,
+      "top": 493,
+      "right": 1028,
+      "bottom": 504
+     }
+    },
+    {
+     "text": "them.",
+     "rect": {
+      "left": 1033,
+      "top": 491,
+      "right": 1073,
+      "bottom": 504
+     }
+    },
+    {
+     "text": "It",
+     "rect": {
+      "left": 1078,
+      "top": 492,
+      "right": 1087,
+      "bottom": 504
+     }
+    },
+    {
+     "text": "is",
+     "rect": {
+      "left": 1092,
+      "top": 491,
+      "right": 1102,
+      "bottom": 504
+     }
+    },
+    {
+     "text": "also",
+     "rect": {
+      "left": 1107,
+      "top": 491,
+      "right": 1135,
+      "bottom": 504
+     }
+    },
+    {
+     "text": "measured",
+     "rect": {
+      "left": 1140,
+      "top": 491,
+      "right": 1208,
+      "bottom": 504
+     }
+    },
+    {
+     "text": "on",
+     "rect": {
+      "left": 1213,
+      "top": 495,
+      "right": 1231,
+      "bottom": 504
+     }
+    },
+    {
+     "text": "more",
+     "rect": {
+      "left": 1236,
+      "top": 495,
+      "right": 1273,
+      "bottom": 504
+     }
+    },
+    {
+     "text": "apps",
+     "rect": {
+      "left": 1277,
+      "top": 495,
+      "right": 1311,
+      "bottom": 508
+     }
+    },
+    {
+     "text": "(Paint,",
+     "rect": {
+      "left": 1316,
+      "top": 491,
+      "right": 1358,
+      "bottom": 507
+     }
+    },
+    {
+     "text": "Calculator,",
+     "rect": {
+      "left": 1363,
+      "top": 491,
+      "right": 1437,
+      "bottom": 506
+     }
+    },
+    {
+     "text": "Windows",
+     "rect": {
+      "left": 1441,
+      "top": 491,
+      "right": 1507,
+      "bottom": 504
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Settings and LibreOffice Writer, besides LibreOffice Calc), in English and Arabic, safer when a model fails, and cheaper per question.",
+   "rect": {
+    "left": 362,
+    "top": 515,
+    "right": 1284,
+    "bottom": 532
+   },
+   "words": [
+    {
+     "text": "Settings",
+     "rect": {
+      "left": 362,
+      "top": 515,
+      "right": 418,
+      "bottom": 532
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 423,
+      "top": 515,
+      "right": 449,
+      "bottom": 528
+     }
+    },
+    {
+     "text": "LibreOffice",
+     "rect": {
+      "left": 455,
+      "top": 515,
+      "right": 530,
+      "bottom": 528
+     }
+    },
+    {
+     "text": "Writer,",
+     "rect": {
+      "left": 534,
+      "top": 515,
+      "right": 582,
+      "bottom": 530
+     }
+    },
+    {
+     "text": "besides",
+     "rect": {
+      "left": 587,
+      "top": 515,
+      "right": 639,
+      "bottom": 528
+     }
+    },
+    {
+     "text": "LibreOffice",
+     "rect": {
+      "left": 645,
+      "top": 515,
+      "right": 720,
+      "bottom": 528
+     }
+    },
+    {
+     "text": "Calc),",
+     "rect": {
+      "left": 725,
+      "top": 515,
+      "right": 762,
+      "bottom": 531
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 767,
+      "top": 515,
+      "right": 779,
+      "bottom": 528
+     }
+    },
+    {
+     "text": "English",
+     "rect": {
+      "left": 785,
+      "top": 515,
+      "right": 834,
+      "bottom": 532
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 839,
+      "top": 515,
+      "right": 865,
+      "bottom": 528
+     }
+    },
+    {
+     "text": "Arabic,",
+     "rect": {
+      "left": 869,
+      "top": 515,
+      "right": 917,
+      "bottom": 529
+     }
+    },
+    {
+     "text": "safer",
+     "rect": {
+      "left": 922,
+      "top": 515,
+      "right": 956,
+      "bottom": 528
+     }
+    },
+    {
+     "text": "when",
+     "rect": {
+      "left": 960,
+      "top": 515,
+      "right": 998,
+      "bottom": 528
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 1003,
+      "top": 519,
+      "right": 1011,
+      "bottom": 528
+     }
+    },
+    {
+     "text": "model",
+     "rect": {
+      "left": 1016,
+      "top": 515,
+      "right": 1060,
+      "bottom": 528
+     }
+    },
+    {
+     "text": "fails,",
+     "rect": {
+      "left": 1065,
+      "top": 515,
+      "right": 1095,
+      "bottom": 530
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 1100,
+      "top": 515,
+      "right": 1126,
+      "bottom": 528
+     }
+    },
+    {
+     "text": "cheaper",
+     "rect": {
+      "left": 1131,
+      "top": 515,
+      "right": 1188,
+      "bottom": 532
+     }
+    },
+    {
+     "text": "per",
+     "rect": {
+      "left": 1192,
+      "top": 519,
+      "right": 1216,
+      "bottom": 532
+     }
+    },
+    {
+     "text": "question.",
+     "rect": {
+      "left": 1219,
+      "top": 515,
+      "right": 1284,
+      "bottom": 532
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Install or upgrade",
+   "rect": {
+    "left": 363,
+    "top": 564,
+    "right": 555,
+    "bottom": 589
+   },
+   "words": [
+    {
+     "text": "Install",
+     "rect": {
+      "left": 363,
+      "top": 564,
+      "right": 426,
+      "bottom": 583
+     }
+    },
+    {
+     "text": "or",
+     "rect": {
+      "left": 434,
+      "top": 570,
+      "right": 457,
+      "bottom": 583
+     }
+    },
+    {
+     "text": "upgrade",
+     "rect": {
+      "left": 464,
+      "top": 564,
+      "right": 555,
+      "bottom": 589
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "1. Download iSensei_e.1.2_x64-setup.exe below and run it. It installs for your account only; no administrator rights needed. Upgrading keeps your keys and",
+   "rect": {
+    "left": 378,
+    "top": 617,
+    "right": 1485,
+    "bottom": 634
+   },
+   "words": [
+    {
+     "text": "1.",
+     "rect": {
+      "left": 378,
+      "top": 618,
+      "right": 389,
+      "bottom": 630
+     }
+    },
+    {
+     "text": "Download",
+     "rect": {
+      "left": 395,
+      "top": 617,
+      "right": 465,
+      "bottom": 630
+     }
+    },
+    {
+     "text": "iSensei_e.1.2_x64-setup.exe",
+     "rect": {
+      "left": 476,
+      "top": 619,
+      "right": 678,
+      "bottom": 633
+     }
+    },
+    {
+     "text": "below",
+     "rect": {
+      "left": 688,
+      "top": 617,
+      "right": 730,
+      "bottom": 630
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 734,
+      "top": 617,
+      "right": 761,
+      "bottom": 630
+     }
+    },
+    {
+     "text": "run",
+     "rect": {
+      "left": 766,
+      "top": 621,
+      "right": 789,
+      "bottom": 630
+     }
+    },
+    {
+     "text": "it.",
+     "rect": {
+      "left": 794,
+      "top": 617,
+      "right": 806,
+      "bottom": 630
+     }
+    },
+    {
+     "text": "It",
+     "rect": {
+      "left": 811,
+      "top": 618,
+      "right": 820,
+      "bottom": 630
+     }
+    },
+    {
+     "text": "installs",
+     "rect": {
+      "left": 825,
+      "top": 617,
+      "right": 872,
+      "bottom": 630
+     }
+    },
+    {
+     "text": "for",
+     "rect": {
+      "left": 877,
+      "top": 617,
+      "right": 897,
+      "bottom": 630
+     }
+    },
+    {
+     "text": "your",
+     "rect": {
+      "left": 901,
+      "top": 621,
+      "right": 933,
+      "bottom": 634
+     }
+    },
+    {
+     "text": "account",
+     "rect": {
+      "left": 937,
+      "top": 619,
+      "right": 993,
+      "bottom": 630
+     }
+    },
+    {
+     "text": "only;",
+     "rect": {
+      "left": 998,
+      "top": 617,
+      "right": 1031,
+      "bottom": 634
+     }
+    },
+    {
+     "text": "no",
+     "rect": {
+      "left": 1036,
+      "top": 621,
+      "right": 1053,
+      "bottom": 630
+     }
+    },
+    {
+     "text": "administrator",
+     "rect": {
+      "left": 1058,
+      "top": 617,
+      "right": 1153,
+      "bottom": 630
+     }
+    },
+    {
+     "text": "rights",
+     "rect": {
+      "left": 1158,
+      "top": 617,
+      "right": 1197,
+      "bottom": 634
+     }
+    },
+    {
+     "text": "needed.",
+     "rect": {
+      "left": 1202,
+      "top": 617,
+      "right": 1258,
+      "bottom": 630
+     }
+    },
+    {
+     "text": "Upgrading",
+     "rect": {
+      "left": 1263,
+      "top": 617,
+      "right": 1337,
+      "bottom": 634
+     }
+    },
+    {
+     "text": "keeps",
+     "rect": {
+      "left": 1343,
+      "top": 617,
+      "right": 1383,
+      "bottom": 633
+     }
+    },
+    {
+     "text": "your",
+     "rect": {
+      "left": 1387,
+      "top": 621,
+      "right": 1420,
+      "bottom": 634
+     }
+    },
+    {
+     "text": "keys",
+     "rect": {
+      "left": 1424,
+      "top": 617,
+      "right": 1454,
+      "bottom": 634
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 1459,
+      "top": 617,
+      "right": 1485,
+      "bottom": 630
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "settings.",
+   "rect": {
+    "left": 394,
+    "top": 641,
+    "right": 452,
+    "bottom": 658
+   },
+   "words": [
+    {
+     "text": "settings.",
+     "rect": {
+      "left": 394,
+      "top": 641,
+      "right": 452,
+      "bottom": 658
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "2. The build is not signed yet. If Windows says \"Windows protected your PC\", choose More info, then Run anyway. On Windows 11 PCs with Smart App Control",
+   "rect": {
+    "left": 377,
+    "top": 669,
+    "right": 1501,
+    "bottom": 686
+   },
+   "words": [
+    {
+     "text": "2.",
+     "rect": {
+      "left": 377,
+      "top": 670,
+      "right": 390,
+      "bottom": 682
+     }
+    },
+    {
+     "text": "The",
+     "rect": {
+      "left": 393,
+      "top": 669,
+      "right": 419,
+      "bottom": 682
+     }
+    },
+    {
+     "text": "build",
+     "rect": {
+      "left": 425,
+      "top": 669,
+      "right": 459,
+      "bottom": 682
+     }
+    },
+    {
+     "text": "is",
+     "rect": {
+      "left": 465,
+      "top": 669,
+      "right": 474,
+      "bottom": 682
+     }
+    },
+    {
+     "text": "not",
+     "rect": {
+      "left": 480,
+      "top": 671,
+      "right": 503,
+      "bottom": 682
+     }
+    },
+    {
+     "text": "signed",
+     "rect": {
+      "left": 507,
+      "top": 669,
+      "right": 554,
+      "bottom": 686
+     }
+    },
+    {
+     "text": "yet.",
+     "rect": {
+      "left": 558,
+      "top": 671,
+      "right": 583,
+      "bottom": 686
+     }
+    },
+    {
+     "text": "If",
+     "rect": {
+      "left": 589,
+      "top": 669,
+      "right": 598,
+      "bottom": 682
+     }
+    },
+    {
+     "text": "Windows",
+     "rect": {
+      "left": 601,
+      "top": 669,
+      "right": 666,
+      "bottom": 682
+     }
+    },
+    {
+     "text": "says",
+     "rect": {
+      "left": 671,
+      "top": 673,
+      "right": 701,
+      "bottom": 686
+     }
+    },
+    {
+     "text": "\"Windows",
+     "rect": {
+      "left": 705,
+      "top": 669,
+      "right": 776,
+      "bottom": 682
+     }
+    },
+    {
+     "text": "protected",
+     "rect": {
+      "left": 781,
+      "top": 669,
+      "right": 849,
+      "bottom": 686
+     }
+    },
+    {
+     "text": "your",
+     "rect": {
+      "left": 853,
+      "top": 673,
+      "right": 886,
+      "bottom": 686
+     }
+    },
+    {
+     "text": "PC\",",
+     "rect": {
+      "left": 891,
+      "top": 670,
+      "right": 918,
+      "bottom": 684
+     }
+    },
+    {
+     "text": "choose",
+     "rect": {
+      "left": 923,
+      "top": 669,
+      "right": 973,
+      "bottom": 682
+     }
+    },
+    {
+     "text": "More",
+     "rect": {
+      "left": 978,
+      "top": 670,
+      "right": 1016,
+      "bottom": 682
+     }
+    },
+    {
+     "text": "info,",
+     "rect": {
+      "left": 1021,
+      "top": 669,
+      "right": 1052,
+      "bottom": 684
+     }
+    },
+    {
+     "text": "then",
+     "rect": {
+      "left": 1057,
+      "top": 669,
+      "right": 1088,
+      "bottom": 682
+     }
+    },
+    {
+     "text": "Run",
+     "rect": {
+      "left": 1094,
+      "top": 670,
+      "right": 1121,
+      "bottom": 682
+     }
+    },
+    {
+     "text": "anyway.",
+     "rect": {
+      "left": 1126,
+      "top": 673,
+      "right": 1184,
+      "bottom": 686
+     }
+    },
+    {
+     "text": "On",
+     "rect": {
+      "left": 1189,
+      "top": 670,
+      "right": 1209,
+      "bottom": 682
+     }
+    },
+    {
+     "text": "Windows",
+     "rect": {
+      "left": 1214,
+      "top": 669,
+      "right": 1279,
+      "bottom": 682
+     }
+    },
+    {
+     "text": "11",
+     "rect": {
+      "left": 1285,
+      "top": 670,
+      "right": 1299,
+      "bottom": 682
+     }
+    },
+    {
+     "text": "PCs",
+     "rect": {
+      "left": 1306,
+      "top": 670,
+      "right": 1331,
+      "bottom": 682
+     }
+    },
+    {
+     "text": "with",
+     "rect": {
+      "left": 1335,
+      "top": 669,
+      "right": 1365,
+      "bottom": 682
+     }
+    },
+    {
+     "text": "Smart",
+     "rect": {
+      "left": 1370,
+      "top": 670,
+      "right": 1411,
+      "bottom": 682
+     }
+    },
+    {
+     "text": "App",
+     "rect": {
+      "left": 1415,
+      "top": 670,
+      "right": 1444,
+      "bottom": 686
+     }
+    },
+    {
+     "text": "Control",
+     "rect": {
+      "left": 1449,
+      "top": 669,
+      "right": 1501,
+      "bottom": 682
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "tumed on, unsigned apps are blocked, so iSensei can't run there yet.",
+   "rect": {
+    "left": 393,
+    "top": 693,
+    "right": 875,
+    "bottom": 710
+   },
+   "words": [
+    {
+     "text": "tumed",
+     "rect": {
+      "left": 393,
+      "top": 693,
+      "right": 440,
+      "bottom": 706
+     }
+    },
+    {
+     "text": "on,",
+     "rect": {
+      "left": 445,
+      "top": 697,
+      "right": 467,
+      "bottom": 708
+     }
+    },
+    {
+     "text": "unsigned",
+     "rect": {
+      "left": 472,
+      "top": 693,
+      "right": 536,
+      "bottom": 710
+     }
+    },
+    {
+     "text": "apps",
+     "rect": {
+      "left": 541,
+      "top": 697,
+      "right": 574,
+      "bottom": 710
+     }
+    },
+    {
+     "text": "are",
+     "rect": {
+      "left": 579,
+      "top": 697,
+      "right": 601,
+      "bottom": 706
+     }
+    },
+    {
+     "text": "blocked,",
+     "rect": {
+      "left": 606,
+      "top": 693,
+      "right": 664,
+      "bottom": 708
+     }
+    },
+    {
+     "text": "so",
+     "rect": {
+      "left": 669,
+      "top": 697,
+      "right": 685,
+      "bottom": 706
+     }
+    },
+    {
+     "text": "iSensei",
+     "rect": {
+      "left": 690,
+      "top": 693,
+      "right": 738,
+      "bottom": 706
+     }
+    },
+    {
+     "text": "can't",
+     "rect": {
+      "left": 743,
+      "top": 694,
+      "right": 777,
+      "bottom": 706
+     }
+    },
+    {
+     "text": "run",
+     "rect": {
+      "left": 781,
+      "top": 697,
+      "right": 804,
+      "bottom": 706
+     }
+    },
+    {
+     "text": "there",
+     "rect": {
+      "left": 808,
+      "top": 693,
+      "right": 846,
+      "bottom": 706
+     }
+    },
+    {
+     "text": "yet.",
+     "rect": {
+      "left": 850,
+      "top": 695,
+      "right": 875,
+      "bottom": 710
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "3. New install: follow the setup in the window that opens and add an Anthropic key and a Google Gemini key.",
+   "rect": {
+    "left": 378,
+    "top": 721,
+    "right": 1148,
+    "bottom": 738
+   },
+   "words": [
+    {
+     "text": "3.",
+     "rect": {
+      "left": 378,
+      "top": 722,
+      "right": 389,
+      "bottom": 734
+     }
+    },
+    {
+     "text": "New",
+     "rect": {
+      "left": 395,
+      "top": 722,
+      "right": 426,
+      "bottom": 734
+     }
+    },
+    {
+     "text": "install:",
+     "rect": {
+      "left": 431,
+      "top": 721,
+      "right": 474,
+      "bottom": 734
+     }
+    },
+    {
+     "text": "follow",
+     "rect": {
+      "left": 479,
+      "top": 721,
+      "right": 522,
+      "bottom": 734
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 526,
+      "top": 721,
+      "right": 549,
+      "bottom": 734
+     }
+    },
+    {
+     "text": "setup",
+     "rect": {
+      "left": 554,
+      "top": 723,
+      "right": 592,
+      "bottom": 737
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 598,
+      "top": 721,
+      "right": 610,
+      "bottom": 734
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 614,
+      "top": 721,
+      "right": 637,
+      "bottom": 734
+     }
+    },
+    {
+     "text": "window",
+     "rect": {
+      "left": 641,
+      "top": 721,
+      "right": 696,
+      "bottom": 734
+     }
+    },
+    {
+     "text": "that",
+     "rect": {
+      "left": 700,
+      "top": 721,
+      "right": 729,
+      "bottom": 734
+     }
+    },
+    {
+     "text": "opens",
+     "rect": {
+      "left": 733,
+      "top": 725,
+      "right": 776,
+      "bottom": 738
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 781,
+      "top": 721,
+      "right": 807,
+      "bottom": 734
+     }
+    },
+    {
+     "text": "add",
+     "rect": {
+      "left": 812,
+      "top": 721,
+      "right": 838,
+      "bottom": 734
+     }
+    },
+    {
+     "text": "an",
+     "rect": {
+      "left": 843,
+      "top": 725,
+      "right": 860,
+      "bottom": 734
+     }
+    },
+    {
+     "text": "Anthropic",
+     "rect": {
+      "left": 864,
+      "top": 721,
+      "right": 934,
+      "bottom": 738
+     }
+    },
+    {
+     "text": "key",
+     "rect": {
+      "left": 939,
+      "top": 721,
+      "right": 963,
+      "bottom": 738
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 967,
+      "top": 721,
+      "right": 993,
+      "bottom": 734
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 998,
+      "top": 725,
+      "right": 1005,
+      "bottom": 734
+     }
+    },
+    {
+     "text": "Google",
+     "rect": {
+      "left": 1010,
+      "top": 721,
+      "right": 1062,
+      "bottom": 738
+     }
+    },
+    {
+     "text": "Gemini",
+     "rect": {
+      "left": 1066,
+      "top": 721,
+      "right": 1116,
+      "bottom": 734
+     }
+    },
+    {
+     "text": "key.",
+     "rect": {
+      "left": 1121,
+      "top": 721,
+      "right": 1148,
+      "bottom": 738
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "4. Open any app, press Ctrl+Shift+Space and type your question.",
+   "rect": {
+    "left": 377,
+    "top": 749,
+    "right": 838,
+    "bottom": 766
+   },
+   "words": [
+    {
+     "text": "4.",
+     "rect": {
+      "left": 377,
+      "top": 750,
+      "right": 389,
+      "bottom": 762
+     }
+    },
+    {
+     "text": "Open",
+     "rect": {
+      "left": 394,
+      "top": 750,
+      "right": 432,
+      "bottom": 766
+     }
+    },
+    {
+     "text": "any",
+     "rect": {
+      "left": 437,
+      "top": 753,
+      "right": 462,
+      "bottom": 766
+     }
+    },
+    {
+     "text": "app,",
+     "rect": {
+      "left": 466,
+      "top": 753,
+      "right": 496,
+      "bottom": 766
+     }
+    },
+    {
+     "text": "press",
+     "rect": {
+      "left": 502,
+      "top": 753,
+      "right": 538,
+      "bottom": 766
+     }
+    },
+    {
+     "text": "Ctrl+Shift+Space",
+     "rect": {
+      "left": 543,
+      "top": 749,
+      "right": 667,
+      "bottom": 765
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 671,
+      "top": 749,
+      "right": 698,
+      "bottom": 762
+     }
+    },
+    {
+     "text": "type",
+     "rect": {
+      "left": 702,
+      "top": 751,
+      "right": 733,
+      "bottom": 766
+     }
+    },
+    {
+     "text": "your",
+     "rect": {
+      "left": 737,
+      "top": 753,
+      "right": 770,
+      "bottom": 766
+     }
+    },
+    {
+     "text": "question.",
+     "rect": {
+      "left": 774,
+      "top": 749,
+      "right": 838,
+      "bottom": 766
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Full guide: docs/installing.md.",
+   "rect": {
+    "left": 363,
+    "top": 789,
+    "right": 572,
+    "bottom": 806
+   },
+   "words": [
+    {
+     "text": "Full",
+     "rect": {
+      "left": 363,
+      "top": 789,
+      "right": 386,
+      "bottom": 802
+     }
+    },
+    {
+     "text": "guide:",
+     "rect": {
+      "left": 391,
+      "top": 789,
+      "right": 434,
+      "bottom": 806
+     }
+    },
+    {
+     "text": "docs/installing.md.",
+     "rect": {
+      "left": 439,
+      "top": 789,
+      "right": 572,
+      "bottom": 805
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "What's new",
+   "rect": {
+    "left": 361,
+    "top": 838,
+    "right": 488,
+    "bottom": 857
+   },
+   "words": [
+    {
+     "text": "What's",
+     "rect": {
+      "left": 361,
+      "top": 838,
+      "right": 435,
+      "bottom": 857
+     }
+    },
+    {
+     "text": "new",
+     "rect": {
+      "left": 443,
+      "top": 844,
+      "right": 488,
+      "bottom": 857
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "• First-run setup. On first start, iSensei walks you through getting an Anthropic key and a Google Gemini key, opens each company's key page, and tests each key",
+   "rect": {
+    "left": 376,
+    "top": 891,
+    "right": 1522,
+    "bottom": 908
+   },
+   "words": [
+    {
+     "text": "•",
+     "rect": {
+      "left": 376,
+      "top": 895,
+      "right": 383,
+      "bottom": 902
+     }
+    },
+    {
+     "text": "First-run",
+     "rect": {
+      "left": 394,
+      "top": 891,
+      "right": 455,
+      "bottom": 904
+     }
+    },
+    {
+     "text": "setup.",
+     "rect": {
+      "left": 459,
+      "top": 893,
+      "right": 503,
+      "bottom": 908
+     }
+    },
+    {
+     "text": "On",
+     "rect": {
+      "left": 508,
+      "top": 892,
+      "right": 529,
+      "bottom": 904
+     }
+    },
+    {
+     "text": "first",
+     "rect": {
+      "left": 533,
+      "top": 891,
+      "right": 560,
+      "bottom": 904
+     }
+    },
+    {
+     "text": "start,",
+     "rect": {
+      "left": 564,
+      "top": 893,
+      "right": 599,
+      "bottom": 906
+     }
+    },
+    {
+     "text": "iSensei",
+     "rect": {
+      "left": 604,
+      "top": 891,
+      "right": 652,
+      "bottom": 904
+     }
+    },
+    {
+     "text": "walks",
+     "rect": {
+      "left": 656,
+      "top": 891,
+      "right": 695,
+      "bottom": 904
+     }
+    },
+    {
+     "text": "you",
+     "rect": {
+      "left": 699,
+      "top": 895,
+      "right": 725,
+      "bottom": 908
+     }
+    },
+    {
+     "text": "through",
+     "rect": {
+      "left": 730,
+      "top": 891,
+      "right": 787,
+      "bottom": 908
+     }
+    },
+    {
+     "text": "getting",
+     "rect": {
+      "left": 791,
+      "top": 891,
+      "right": 842,
+      "bottom": 908
+     }
+    },
+    {
+     "text": "an",
+     "rect": {
+      "left": 847,
+      "top": 895,
+      "right": 864,
+      "bottom": 904
+     }
+    },
+    {
+     "text": "Anthropic",
+     "rect": {
+      "left": 868,
+      "top": 891,
+      "right": 938,
+      "bottom": 908
+     }
+    },
+    {
+     "text": "key",
+     "rect": {
+      "left": 943,
+      "top": 891,
+      "right": 966,
+      "bottom": 908
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 971,
+      "top": 891,
+      "right": 997,
+      "bottom": 904
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 1002,
+      "top": 895,
+      "right": 1009,
+      "bottom": 904
+     }
+    },
+    {
+     "text": "Google",
+     "rect": {
+      "left": 1014,
+      "top": 891,
+      "right": 1065,
+      "bottom": 908
+     }
+    },
+    {
+     "text": "Gemini",
+     "rect": {
+      "left": 1070,
+      "top": 891,
+      "right": 1119,
+      "bottom": 904
+     }
+    },
+    {
+     "text": "key,",
+     "rect": {
+      "left": 1125,
+      "top": 891,
+      "right": 1151,
+      "bottom": 908
+     }
+    },
+    {
+     "text": "opens",
+     "rect": {
+      "left": 1156,
+      "top": 895,
+      "right": 1199,
+      "bottom": 908
+     }
+    },
+    {
+     "text": "each",
+     "rect": {
+      "left": 1203,
+      "top": 891,
+      "right": 1236,
+      "bottom": 904
+     }
+    },
+    {
+     "text": "company's",
+     "rect": {
+      "left": 1241,
+      "top": 892,
+      "right": 1316,
+      "bottom": 908
+     }
+    },
+    {
+     "text": "key",
+     "rect": {
+      "left": 1321,
+      "top": 891,
+      "right": 1345,
+      "bottom": 908
+     }
+    },
+    {
+     "text": "page,",
+     "rect": {
+      "left": 1349,
+      "top": 895,
+      "right": 1387,
+      "bottom": 908
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 1392,
+      "top": 891,
+      "right": 1418,
+      "bottom": 904
+     }
+    },
+    {
+     "text": "tests",
+     "rect": {
+      "left": 1423,
+      "top": 893,
+      "right": 1456,
+      "bottom": 904
+     }
+    },
+    {
+     "text": "each",
+     "rect": {
+      "left": 1460,
+      "top": 891,
+      "right": 1493,
+      "bottom": 904
+     }
+    },
+    {
+     "text": "key",
+     "rect": {
+      "left": 1498,
+      "top": 891,
+      "right": 1522,
+      "bottom": 908
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "before saving it A rejected key never replaces one that works. Run it again any time from the main window, or from Open setup in the question box when a key is",
+   "rect": {
+    "left": 394,
+    "top": 915,
+    "right": 1535,
+    "bottom": 932
+   },
+   "words": [
+    {
+     "text": "before",
+     "rect": {
+      "left": 394,
+      "top": 915,
+      "right": 440,
+      "bottom": 928
+     }
+    },
+    {
+     "text": "saving",
+     "rect": {
+      "left": 444,
+      "top": 915,
+      "right": 488,
+      "bottom": 932
+     }
+    },
+    {
+     "text": "it",
+     "rect": {
+      "left": 494,
+      "top": 915,
+      "right": 506,
+      "bottom": 928
+     }
+    },
+    {
+     "text": "A",
+     "rect": {
+      "left": 510,
+      "top": 916,
+      "right": 521,
+      "bottom": 928
+     }
+    },
+    {
+     "text": "rejected",
+     "rect": {
+      "left": 526,
+      "top": 915,
+      "right": 582,
+      "bottom": 932
+     }
+    },
+    {
+     "text": "key",
+     "rect": {
+      "left": 587,
+      "top": 915,
+      "right": 611,
+      "bottom": 932
+     }
+    },
+    {
+     "text": "never",
+     "rect": {
+      "left": 616,
+      "top": 919,
+      "right": 655,
+      "bottom": 928
+     }
+    },
+    {
+     "text": "replaces",
+     "rect": {
+      "left": 659,
+      "top": 915,
+      "right": 716,
+      "bottom": 932
+     }
+    },
+    {
+     "text": "one",
+     "rect": {
+      "left": 721,
+      "top": 919,
+      "right": 747,
+      "bottom": 928
+     }
+    },
+    {
+     "text": "that",
+     "rect": {
+      "left": 752,
+      "top": 915,
+      "right": 780,
+      "bottom": 928
+     }
+    },
+    {
+     "text": "works.",
+     "rect": {
+      "left": 784,
+      "top": 915,
+      "right": 829,
+      "bottom": 928
+     }
+    },
+    {
+     "text": "Run",
+     "rect": {
+      "left": 834,
+      "top": 916,
+      "right": 861,
+      "bottom": 928
+     }
+    },
+    {
+     "text": "it",
+     "rect": {
+      "left": 866,
+      "top": 915,
+      "right": 875,
+      "bottom": 928
+     }
+    },
+    {
+     "text": "again",
+     "rect": {
+      "left": 879,
+      "top": 915,
+      "right": 917,
+      "bottom": 932
+     }
+    },
+    {
+     "text": "any",
+     "rect": {
+      "left": 922,
+      "top": 919,
+      "right": 947,
+      "bottom": 932
+     }
+    },
+    {
+     "text": "time",
+     "rect": {
+      "left": 951,
+      "top": 915,
+      "right": 983,
+      "bottom": 928
+     }
+    },
+    {
+     "text": "from",
+     "rect": {
+      "left": 987,
+      "top": 915,
+      "right": 1020,
+      "bottom": 928
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 1025,
+      "top": 915,
+      "right": 1048,
+      "bottom": 928
+     }
+    },
+    {
+     "text": "main",
+     "rect": {
+      "left": 1053,
+      "top": 915,
+      "right": 1087,
+      "bottom": 928
+     }
+    },
+    {
+     "text": "window,",
+     "rect": {
+      "left": 1091,
+      "top": 915,
+      "right": 1150,
+      "bottom": 929
+     }
+    },
+    {
+     "text": "or",
+     "rect": {
+      "left": 1155,
+      "top": 919,
+      "right": 1170,
+      "bottom": 928
+     }
+    },
+    {
+     "text": "from",
+     "rect": {
+      "left": 1174,
+      "top": 915,
+      "right": 1207,
+      "bottom": 928
+     }
+    },
+    {
+     "text": "Open",
+     "rect": {
+      "left": 1212,
+      "top": 916,
+      "right": 1251,
+      "bottom": 932
+     }
+    },
+    {
+     "text": "setup",
+     "rect": {
+      "left": 1256,
+      "top": 917,
+      "right": 1296,
+      "bottom": 932
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 1301,
+      "top": 915,
+      "right": 1313,
+      "bottom": 928
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 1317,
+      "top": 915,
+      "right": 1341,
+      "bottom": 928
+     }
+    },
+    {
+     "text": "question",
+     "rect": {
+      "left": 1345,
+      "top": 915,
+      "right": 1406,
+      "bottom": 932
+     }
+    },
+    {
+     "text": "box",
+     "rect": {
+      "left": 1411,
+      "top": 915,
+      "right": 1437,
+      "bottom": 928
+     }
+    },
+    {
+     "text": "when",
+     "rect": {
+      "left": 1441,
+      "top": 915,
+      "right": 1479,
+      "bottom": 928
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 1484,
+      "top": 919,
+      "right": 1491,
+      "bottom": 928
+     }
+    },
+    {
+     "text": "key",
+     "rect": {
+      "left": 1497,
+      "top": 915,
+      "right": 1521,
+      "bottom": 932
+     }
+    },
+    {
+     "text": "is",
+     "rect": {
+      "left": 1525,
+      "top": 915,
+      "right": 1535,
+      "bottom": 928
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "missing or wrong.",
+   "rect": {
+    "left": 394,
+    "top": 939,
+    "right": 519,
+    "bottom": 956
+   },
+   "words": [
+    {
+     "text": "missing",
+     "rect": {
+      "left": 394,
+      "top": 939,
+      "right": 447,
+      "bottom": 956
+     }
+    },
+    {
+     "text": "or",
+     "rect": {
+      "left": 452,
+      "top": 943,
+      "right": 467,
+      "bottom": 952
+     }
+    },
+    {
+     "text": "wrong.",
+     "rect": {
+      "left": 471,
+      "top": 943,
+      "right": 519,
+      "bottom": 956
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "• Clearer key errors. Each error names the company and says what to do: copy the key again, add credit, or check the connection.",
+   "rect": {
+    "left": 376,
+    "top": 967,
+    "right": 1294,
+    "bottom": 984
+   },
+   "words": [
+    {
+     "text": "•",
+     "rect": {
+      "left": 376,
+      "top": 971,
+      "right": 383,
+      "bottom": 978
+     }
+    },
+    {
+     "text": "Clearer",
+     "rect": {
+      "left": 394,
+      "top": 967,
+      "right": 445,
+      "bottom": 980
+     }
+    },
+    {
+     "text": "key",
+     "rect": {
+      "left": 450,
+      "top": 967,
+      "right": 475,
+      "bottom": 984
+     }
+    },
+    {
+     "text": "errors.",
+     "rect": {
+      "left": 479,
+      "top": 971,
+      "right": 525,
+      "bottom": 980
+     }
+    },
+    {
+     "text": "Each",
+     "rect": {
+      "left": 530,
+      "top": 967,
+      "right": 562,
+      "bottom": 980
+     }
+    },
+    {
+     "text": "error",
+     "rect": {
+      "left": 567,
+      "top": 971,
+      "right": 601,
+      "bottom": 980
+     }
+    },
+    {
+     "text": "names",
+     "rect": {
+      "left": 606,
+      "top": 971,
+      "right": 651,
+      "bottom": 980
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 656,
+      "top": 967,
+      "right": 679,
+      "bottom": 980
+     }
+    },
+    {
+     "text": "company",
+     "rect": {
+      "left": 683,
+      "top": 971,
+      "right": 748,
+      "bottom": 984
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 752,
+      "top": 967,
+      "right": 779,
+      "bottom": 980
+     }
+    },
+    {
+     "text": "says",
+     "rect": {
+      "left": 783,
+      "top": 971,
+      "right": 813,
+      "bottom": 984
+     }
+    },
+    {
+     "text": "what",
+     "rect": {
+      "left": 817,
+      "top": 967,
+      "right": 852,
+      "bottom": 980
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 855,
+      "top": 969,
+      "right": 870,
+      "bottom": 980
+     }
+    },
+    {
+     "text": "do:",
+     "rect": {
+      "left": 875,
+      "top": 967,
+      "right": 897,
+      "bottom": 980
+     }
+    },
+    {
+     "text": "copy",
+     "rect": {
+      "left": 902,
+      "top": 971,
+      "right": 936,
+      "bottom": 984
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 940,
+      "top": 967,
+      "right": 962,
+      "bottom": 980
+     }
+    },
+    {
+     "text": "key",
+     "rect": {
+      "left": 968,
+      "top": 967,
+      "right": 991,
+      "bottom": 984
+     }
+    },
+    {
+     "text": "again,",
+     "rect": {
+      "left": 996,
+      "top": 967,
+      "right": 1037,
+      "bottom": 984
+     }
+    },
+    {
+     "text": "add",
+     "rect": {
+      "left": 1042,
+      "top": 967,
+      "right": 1069,
+      "bottom": 980
+     }
+    },
+    {
+     "text": "credit,",
+     "rect": {
+      "left": 1073,
+      "top": 967,
+      "right": 1116,
+      "bottom": 982
+     }
+    },
+    {
+     "text": "or",
+     "rect": {
+      "left": 1121,
+      "top": 971,
+      "right": 1137,
+      "bottom": 980
+     }
+    },
+    {
+     "text": "check",
+     "rect": {
+      "left": 1141,
+      "top": 967,
+      "right": 1181,
+      "bottom": 980
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 1185,
+      "top": 967,
+      "right": 1208,
+      "bottom": 980
+     }
+    },
+    {
+     "text": "connection.",
+     "rect": {
+      "left": 1212,
+      "top": 967,
+      "right": 1294,
+      "bottom": 980
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "• Measured on four more apps. On Paint, Calculator, Windows Settings and LibreOffice Writer (351 questions per language) it was right 97.2% of the time in English",
+   "rect": {
+    "left": 376,
+    "top": 995,
+    "right": 1539,
+    "bottom": 1012
+   },
+   "words": [
+    {
+     "text": "•",
+     "rect": {
+      "left": 376,
+      "top": 999,
+      "right": 383,
+      "bottom": 1006
+     }
+    },
+    {
+     "text": "Measured",
+     "rect": {
+      "left": 394,
+      "top": 995,
+      "right": 465,
+      "bottom": 1008
+     }
+    },
+    {
+     "text": "on",
+     "rect": {
+      "left": 470,
+      "top": 999,
+      "right": 488,
+      "bottom": 1008
+     }
+    },
+    {
+     "text": "four",
+     "rect": {
+      "left": 493,
+      "top": 995,
+      "right": 524,
+      "bottom": 1008
+     }
+    },
+    {
+     "text": "more",
+     "rect": {
+      "left": 529,
+      "top": 999,
+      "right": 566,
+      "bottom": 1008
+     }
+    },
+    {
+     "text": "apps.",
+     "rect": {
+      "left": 570,
+      "top": 999,
+      "right": 609,
+      "bottom": 1012
+     }
+    },
+    {
+     "text": "On",
+     "rect": {
+      "left": 613,
+      "top": 996,
+      "right": 634,
+      "bottom": 1008
+     }
+    },
+    {
+     "text": "Paint,",
+     "rect": {
+      "left": 640,
+      "top": 995,
+      "right": 676,
+      "bottom": 1010
+     }
+    },
+    {
+     "text": "Calculator,",
+     "rect": {
+      "left": 682,
+      "top": 995,
+      "right": 755,
+      "bottom": 1010
+     }
+    },
+    {
+     "text": "Windows",
+     "rect": {
+      "left": 760,
+      "top": 995,
+      "right": 825,
+      "bottom": 1008
+     }
+    },
+    {
+     "text": "Settings",
+     "rect": {
+      "left": 830,
+      "top": 995,
+      "right": 886,
+      "bottom": 1012
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 891,
+      "top": 995,
+      "right": 917,
+      "bottom": 1008
+     }
+    },
+    {
+     "text": "LibreOffice",
+     "rect": {
+      "left": 923,
+      "top": 995,
+      "right": 998,
+      "bottom": 1008
+     }
+    },
+    {
+     "text": "Writer",
+     "rect": {
+      "left": 1002,
+      "top": 995,
+      "right": 1047,
+      "bottom": 1008
+     }
+    },
+    {
+     "text": "(351",
+     "rect": {
+      "left": 1051,
+      "top": 996,
+      "right": 1079,
+      "bottom": 1011
+     }
+    },
+    {
+     "text": "questions",
+     "rect": {
+      "left": 1086,
+      "top": 995,
+      "right": 1154,
+      "bottom": 1012
+     }
+    },
+    {
+     "text": "per",
+     "rect": {
+      "left": 1159,
+      "top": 999,
+      "right": 1182,
+      "bottom": 1012
+     }
+    },
+    {
+     "text": "language)",
+     "rect": {
+      "left": 1187,
+      "top": 995,
+      "right": 1256,
+      "bottom": 1012
+     }
+    },
+    {
+     "text": "it",
+     "rect": {
+      "left": 1261,
+      "top": 995,
+      "right": 1270,
+      "bottom": 1008
+     }
+    },
+    {
+     "text": "was",
+     "rect": {
+      "left": 1274,
+      "top": 999,
+      "right": 1301,
+      "bottom": 1008
+     }
+    },
+    {
+     "text": "right",
+     "rect": {
+      "left": 1306,
+      "top": 995,
+      "right": 1339,
+      "bottom": 1012
+     }
+    },
+    {
+     "text": "97.2%",
+     "rect": {
+      "left": 1343,
+      "top": 996,
+      "right": 1385,
+      "bottom": 1008
+     }
+    },
+    {
+     "text": "of",
+     "rect": {
+      "left": 1390,
+      "top": 995,
+      "right": 1405,
+      "bottom": 1008
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 1408,
+      "top": 995,
+      "right": 1431,
+      "bottom": 1008
+     }
+    },
+    {
+     "text": "time",
+     "rect": {
+      "left": 1435,
+      "top": 995,
+      "right": 1467,
+      "bottom": 1008
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 1472,
+      "top": 995,
+      "right": 1484,
+      "bottom": 1008
+     }
+    },
+    {
+     "text": "English",
+     "rect": {
+      "left": 1490,
+      "top": 995,
+      "right": 1539,
+      "bottom": 1012
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "and 95.4% in Arabic. and D0inted wrona 6 times in 702. Part of that answer kev was corrected after a first run and checked aaain indeøendentlv, and Arabic",
+   "rect": {
+    "left": 394,
+    "top": 1019,
+    "right": 1485,
+    "bottom": 1032
+   },
+   "words": [
+    {
+     "text": "and",
+     "rect": {
+      "left": 394,
+      "top": 1019,
+      "right": 420,
+      "bottom": 1032
+     }
+    },
+    {
+     "text": "95.4%",
+     "rect": {
+      "left": 425,
+      "top": 1020,
+      "right": 467,
+      "bottom": 1032
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 472,
+      "top": 1019,
+      "right": 484,
+      "bottom": 1032
+     }
+    },
+    {
+     "text": "Arabic.",
+     "rect": {
+      "left": 489,
+      "top": 1019,
+      "right": 537,
+      "bottom": 1032
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 542,
+      "top": 1019,
+      "right": 568,
+      "bottom": 1032
+     }
+    },
+    {
+     "text": "D0inted",
+     "rect": {
+      "left": 573,
+      "top": 1019,
+      "right": 627,
+      "bottom": 1032
+     }
+    },
+    {
+     "text": "wrona",
+     "rect": {
+      "left": 632,
+      "top": 1023,
+      "right": 676,
+      "bottom": 1032
+     }
+    },
+    {
+     "text": "6",
+     "rect": {
+      "left": 681,
+      "top": 1020,
+      "right": 690,
+      "bottom": 1032
+     }
+    },
+    {
+     "text": "times",
+     "rect": {
+      "left": 694,
+      "top": 1019,
+      "right": 732,
+      "bottom": 1032
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 737,
+      "top": 1019,
+      "right": 749,
+      "bottom": 1032
+     }
+    },
+    {
+     "text": "702.",
+     "rect": {
+      "left": 754,
+      "top": 1020,
+      "right": 783,
+      "bottom": 1032
+     }
+    },
+    {
+     "text": "Part",
+     "rect": {
+      "left": 789,
+      "top": 1020,
+      "right": 816,
+      "bottom": 1032
+     }
+    },
+    {
+     "text": "of",
+     "rect": {
+      "left": 820,
+      "top": 1019,
+      "right": 835,
+      "bottom": 1032
+     }
+    },
+    {
+     "text": "that",
+     "rect": {
+      "left": 838,
+      "top": 1019,
+      "right": 867,
+      "bottom": 1032
+     }
+    },
+    {
+     "text": "answer",
+     "rect": {
+      "left": 871,
+      "top": 1023,
+      "right": 921,
+      "bottom": 1032
+     }
+    },
+    {
+     "text": "kev",
+     "rect": {
+      "left": 925,
+      "top": 1019,
+      "right": 949,
+      "bottom": 1032
+     }
+    },
+    {
+     "text": "was",
+     "rect": {
+      "left": 953,
+      "top": 1023,
+      "right": 980,
+      "bottom": 1032
+     }
+    },
+    {
+     "text": "corrected",
+     "rect": {
+      "left": 984,
+      "top": 1019,
+      "right": 1051,
+      "bottom": 1032
+     }
+    },
+    {
+     "text": "after",
+     "rect": {
+      "left": 1055,
+      "top": 1019,
+      "right": 1088,
+      "bottom": 1032
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 1092,
+      "top": 1023,
+      "right": 1100,
+      "bottom": 1032
+     }
+    },
+    {
+     "text": "first",
+     "rect": {
+      "left": 1105,
+      "top": 1019,
+      "right": 1132,
+      "bottom": 1032
+     }
+    },
+    {
+     "text": "run",
+     "rect": {
+      "left": 1136,
+      "top": 1023,
+      "right": 1159,
+      "bottom": 1032
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 1164,
+      "top": 1019,
+      "right": 1190,
+      "bottom": 1032
+     }
+    },
+    {
+     "text": "checked",
+     "rect": {
+      "left": 1195,
+      "top": 1019,
+      "right": 1252,
+      "bottom": 1032
+     }
+    },
+    {
+     "text": "aaain",
+     "rect": {
+      "left": 1257,
+      "top": 1019,
+      "right": 1295,
+      "bottom": 1032
+     }
+    },
+    {
+     "text": "indeøendentlv,",
+     "rect": {
+      "left": 1301,
+      "top": 1019,
+      "right": 1405,
+      "bottom": 1032
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 1410,
+      "top": 1019,
+      "right": 1436,
+      "bottom": 1032
+     }
+    },
+    {
+     "text": "Arabic",
+     "rect": {
+      "left": 1440,
+      "top": 1019,
+      "right": 1485,
+      "bottom": 1032
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}

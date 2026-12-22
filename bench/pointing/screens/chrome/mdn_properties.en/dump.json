@@ -1,0 +1,4677 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "chrome.exe",
+  "title": "CSS properties - CSS | MDN - Google Chrome",
+  "class_name": "Chrome_WidgetWin_1",
+  "owner_title": "",
+  "rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  1920,
+  1032
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 87 mirrored 2"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 13,
+  "accessibility": 1125,
+  "ocr": 887,
+  "candidates": 0,
+  "total": 2216
+ },
+ "counts": {
+  "accessibility_nodes": 205,
+  "ocr_lines": 61,
+  "candidates": 92,
+  "from_accessibility": 92,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Tab search",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 6,
+    "top": 6,
+    "right": 34,
+    "bottom": 34
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "TabItem",
+   "name": "CSS properties - CSS | MDN",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "ocr_text": "M CSS properties | - CSS I MDN",
+   "automation_id": "view_20",
+   "rect": {
+    "left": 28,
+    "top": 0,
+    "right": 284,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 244,
+    "top": 7,
+    "right": 270,
+    "bottom": 33
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "New Tab",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 278,
+    "top": 0,
+    "right": 306,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimize",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "automation_id": "view_1",
+   "rect": {
+    "left": 1783,
+    "top": 0,
+    "right": 1828,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Restore",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "automation_id": "view_3",
+   "rect": {
+    "left": 1828,
+    "top": 0,
+    "right": 1874,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "ocr_text": "x",
+   "automation_id": "view_4",
+   "rect": {
+    "left": 1874,
+    "top": 0,
+    "right": 1920,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Back",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "automation_id": "view_1001",
+   "rect": {
+    "left": 0,
+    "top": 46,
+    "right": 40,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Forward",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "automation_id": "view_1002",
+   "rect": {
+    "left": 42,
+    "top": 46,
+    "right": 76,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Reload",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "automation_id": "view_1003",
+   "rect": {
+    "left": 78,
+    "top": 46,
+    "right": 112,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "View site information",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "ocr_text": "0-",
+   "automation_id": "view_1011",
+   "rect": {
+    "left": 126,
+    "top": 51,
+    "right": 150,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Address and search bar",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "value": "developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properti…",
+   "automation_id": "view_1012",
+   "rect": {
+    "left": 158,
+    "top": 51,
+    "right": 1707,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Install MDN Web Docs",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1715,
+    "top": 51,
+    "right": 1791,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Bookmark this tab",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1799,
+    "top": 51,
+    "right": 1823,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "You",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "automation_id": "view_1018",
+   "rect": {
+    "left": 1844,
+    "top": 46,
+    "right": 1878,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Chrome",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "automation_id": "view_1007",
+   "rect": {
+    "left": 1880,
+    "top": 46,
+    "right": 1920,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Scrimba",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1137,
+    "top": 104,
+    "right": 1200,
+    "bottom": 124
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "MDN",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 242,
+    "top": 191,
+    "right": 342,
+    "bottom": 231
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "HTML",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 524,
+    "top": 192,
+    "right": 613,
+    "bottom": 230
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "CSS",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 612,
+    "top": 192,
+    "right": 687,
+    "bottom": 230
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "JavaScript",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 686,
+    "top": 192,
+    "right": 809,
+    "bottom": 230
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Web APIs",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 808,
+    "top": 192,
+    "right": 926,
+    "bottom": 230
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "All",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 925,
+    "top": 192,
+    "right": 988,
+    "bottom": 230
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Learn",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 987,
+    "top": 192,
+    "right": 1096,
+    "bottom": 230
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Tools",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1095,
+    "top": 192,
+    "right": 1201,
+    "bottom": 230
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "About",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1200,
+    "top": 192,
+    "right": 1288,
+    "bottom": 230
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Blog",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "ocr_text": "RlQg",
+   "rect": {
+    "left": 1287,
+    "top": 193,
+    "right": 1344,
+    "bottom": 229
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Search the site",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1526,
+    "top": 194,
+    "right": 1607,
+    "bottom": 228
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Log in",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1622,
+    "top": 194,
+    "right": 1657,
+    "bottom": 228
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Web",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 250,
+    "top": 248,
+    "right": 313,
+    "bottom": 272
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 31,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Web",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 250,
+    "top": 248,
+    "right": 285,
+    "bottom": 272
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 32,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "CSS",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 312,
+    "top": 248,
+    "right": 373,
+    "bottom": 272
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 33,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "CSS",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 312,
+    "top": 248,
+    "right": 345,
+    "bottom": 272
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 34,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Reference",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 372,
+    "top": 248,
+    "right": 477,
+    "bottom": 272
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 35,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Reference",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 372,
+    "top": 248,
+    "right": 449,
+    "bottom": 272
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 36,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Properties",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 476,
+    "top": 248,
+    "right": 555,
+    "bottom": 272
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 37,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Switch color theme",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1415,
+    "top": 245,
+    "right": 1508,
+    "bottom": 275
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 38,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "English (US)",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1524,
+    "top": 245,
+    "right": 1657,
+    "bottom": 275
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 39,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Border-radius generator",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 264,
+    "right": 506,
+    "bottom": 297
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 40,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Border-radius generator",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 272,
+    "top": 264,
+    "right": 454,
+    "bottom": 297
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 41,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Filter sidebar",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "ocr_text": "Y Filter",
+   "automation_id": "input",
+   "rect": {
+    "left": 248,
+    "top": 284,
+    "right": 498,
+    "bottom": 320
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 42,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Box-shadow generator",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 304,
+    "right": 506,
+    "bottom": 337
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 43,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Box-shadow generator",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 272,
+    "top": 304,
+    "right": 444,
+    "bottom": 337
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 44,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Border-image generatorBorder-radius generatorBox-shadow generatorColor format converterColor mixerShape generator",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "ocr_text": "Web > CSS > Reference > Properties",
+   "rect": {
+    "left": 248,
+    "top": 224,
+    "right": 506,
+    "bottom": 457
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 45,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Color format converter",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 344,
+    "right": 506,
+    "bottom": 377
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 46,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Color format converter",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 272,
+    "top": 344,
+    "right": 444,
+    "bottom": 377
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 47,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Syntax",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1384,
+    "top": 348,
+    "right": 1642,
+    "bottom": 380
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 48,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Syntax",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1386,
+    "top": 348,
+    "right": 1454,
+    "bottom": 380
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 49,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "CSS",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 583,
+    "top": 362,
+    "right": 617,
+    "bottom": 382
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 50,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "CSS declaration",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 876,
+    "top": 362,
+    "right": 997,
+    "bottom": 382
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 51,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Color mixer",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 384,
+    "right": 506,
+    "bottom": 417
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 52,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Color mixer",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 272,
+    "top": 384,
+    "right": 359,
+    "bottom": 417
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 53,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "opacity",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 843,
+    "top": 390,
+    "right": 916,
+    "bottom": 410
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 54,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Alphabetical index of properties",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1386,
+    "top": 380,
+    "right": 1642,
+    "bottom": 412
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 55,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Shape generator",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 424,
+    "right": 506,
+    "bottom": 457
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 56,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Shape generator",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 272,
+    "top": 424,
+    "right": 398,
+    "bottom": 457
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 57,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Specifications",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1384,
+    "top": 412,
+    "right": 1642,
+    "bottom": 444
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 58,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Specifications",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1386,
+    "top": 412,
+    "right": 1509,
+    "bottom": 444
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 59,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "See also",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1384,
+    "top": 444,
+    "right": 1642,
+    "bottom": 476
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 60,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "See also",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1386,
+    "top": 444,
+    "right": 1467,
+    "bottom": 476
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 61,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Reference",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 248,
+    "top": 472,
+    "right": 506,
+    "bottom": 505
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 62,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Reference",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 248,
+    "top": 472,
+    "right": 328,
+    "bottom": 505
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 63,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Copy",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1274,
+    "top": 468,
+    "right": 1328,
+    "bottom": 502
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 64,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Properties",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 248,
+    "top": 512,
+    "right": 506,
+    "bottom": 545
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 65,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Properties",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 512,
+    "right": 342,
+    "bottom": 545
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 66,
+   "source": "uia",
+   "control_type": "Document",
+   "name": "CSS properties - CSS | MDN",
+   "nearby_text": [
+    "Learn frontend, backend, and AI from our course partner",
+    "CSS properties",
+    "A",
+    "property",
+    "is a parameter used in a",
+    "that lets you style certain aspects of selected elements. For example, the",
+    "property is used to set the opacity of a selected element, allowing you to control if content behind that element is vi…",
+    "CSS",
+    "/* Set 0.8 opacity on <img> elements */",
+    "img",
+    "{",
+    "opacity",
+    "0.8",
+    "Each property has a name (e.g.,",
+    "), a value (e.g.,",
+    "), and a defined behavior on the rendering of the document. CSS also defines shorthand properties, so you can specify m…",
+    "property is a shorthand for",
+    ", and",
+    ", setting the margin of all four sides of an element:",
+    "/* Give <img> elements 1rem of margin */",
+    "margin",
+    "1rem",
+    "In this article"
+   ],
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "ocr_text": "Learn frontend, backend, and AI from our course partner $qrimba | O Theme English (US) | In this article | property is a parameter used in a CSS declaration th…",
+   "automation_id": "RootWebArea",
+   "rect": {
+    "left": 0,
+    "top": 87,
+    "right": 1920,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 67,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "-moz-*",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 552,
+    "right": 506,
+    "bottom": 585
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 68,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "-webkit-*",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 592,
+    "right": 506,
+    "bottom": 625
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 69,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Custom properties (--*): CSS variables",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 280,
+    "top": 632,
+    "right": 506,
+    "bottom": 689
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 70,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "accent-color",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 696,
+    "right": 506,
+    "bottom": 729
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 71,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "accent-color",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 280,
+    "top": 696,
+    "right": 390,
+    "bottom": 729
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 72,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "align-*",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 736,
+    "right": 506,
+    "bottom": 769
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 73,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "margin",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1008,
+    "top": 732,
+    "right": 1072,
+    "bottom": 753
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 74,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Properties-moz-*-webkit-*Custom properties (--*): CSS variablesaccent-coloralign-*alignment-baselineallanchor-nameancho…",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 248,
+    "top": 512,
+    "right": 506,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 75,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "margin-top",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 761,
+    "right": 668,
+    "bottom": 782
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 76,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "margin-right",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 676,
+    "top": 761,
+    "right": 795,
+    "bottom": 782
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 77,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "margin-bottom",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 803,
+    "top": 761,
+    "right": 930,
+    "bottom": 782
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 78,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "margin-left",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 970,
+    "top": 761,
+    "right": 1080,
+    "bottom": 782
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 79,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "alignment-baseline",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 776,
+    "right": 506,
+    "bottom": 809
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 80,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "alignment-baseline",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 280,
+    "top": 776,
+    "right": 445,
+    "bottom": 809
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 81,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "all",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 816,
+    "right": 506,
+    "bottom": 849
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 82,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "all",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "ocr_text": "ait",
+   "rect": {
+    "left": 280,
+    "top": 816,
+    "right": 308,
+    "bottom": 849
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 83,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Copy",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1274,
+    "top": 839,
+    "right": 1328,
+    "bottom": 873
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 84,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "anchor-name",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 856,
+    "right": 506,
+    "bottom": 889
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 85,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "anchor-name",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 280,
+    "top": 856,
+    "right": 381,
+    "bottom": 889
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 86,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "anchor-scope",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 896,
+    "right": 506,
+    "bottom": 929
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 87,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "anchor-scope",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 280,
+    "top": 896,
+    "right": 390,
+    "bottom": 929
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 88,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "animation-*",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 936,
+    "right": 506,
+    "bottom": 969
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 89,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "animation",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 976,
+    "right": 506,
+    "bottom": 1009
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 90,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "animation",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 280,
+    "top": 976,
+    "right": 363,
+    "bottom": 1009
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 91,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "appearance",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 1016,
+    "right": 506,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 92,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "appearance",
+   "containers": [
+    "CSS properties - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 280,
+    "top": 1016,
+    "right": 372,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "M CSS properties",
+   "rect": {
+    "left": 51,
+    "top": 15,
+    "right": 150,
+    "bottom": 28
+   },
+   "words": [
+    {
+     "text": "M",
+     "rect": {
+      "left": 51,
+      "top": 15,
+      "right": 61,
+      "bottom": 25
+     }
+    },
+    {
+     "text": "CSS",
+     "rect": {
+      "left": 72,
+      "top": 16,
+      "right": 92,
+      "bottom": 26
+     }
+    },
+    {
+     "text": "properties",
+     "rect": {
+      "left": 96,
+      "top": 16,
+      "right": 150,
+      "bottom": 28
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "x",
+   "rect": {
+    "left": 1892,
+    "top": 15,
+    "right": 1903,
+    "bottom": 26
+   },
+   "words": [
+    {
+     "text": "x",
+     "rect": {
+      "left": 1892,
+      "top": 15,
+      "right": 1903,
+      "bottom": 26
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "- CSS I MDN",
+   "rect": {
+    "left": 153,
+    "top": 16,
+    "right": 218,
+    "bottom": 28
+   },
+   "words": [
+    {
+     "text": "-",
+     "rect": {
+      "left": 153,
+      "top": 21,
+      "right": 158,
+      "bottom": 23
+     }
+    },
+    {
+     "text": "CSS",
+     "rect": {
+      "left": 161,
+      "top": 16,
+      "right": 181,
+      "bottom": 26
+     }
+    },
+    {
+     "text": "I",
+     "rect": {
+      "left": 185,
+      "top": 16,
+      "right": 187,
+      "bottom": 28
+     }
+    },
+    {
+     "text": "MDN",
+     "rect": {
+      "left": 191,
+      "top": 16,
+      "right": 218,
+      "bottom": 25
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "0-",
+   "rect": {
+    "left": 131,
+    "top": 57,
+    "right": 144,
+    "bottom": 63
+   },
+   "words": [
+    {
+     "text": "0-",
+     "rect": {
+      "left": 131,
+      "top": 57,
+      "right": 144,
+      "bottom": 63
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties",
+   "rect": {
+    "left": 158,
+    "top": 58,
+    "right": 566,
+    "bottom": 72
+   },
+   "words": [
+    {
+     "text": "developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties",
+     "rect": {
+      "left": 158,
+      "top": 58,
+      "right": 566,
+      "bottom": 72
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Install",
+   "rect": {
+    "left": 1746,
+    "top": 58,
+    "right": 1780,
+    "bottom": 69
+   },
+   "words": [
+    {
+     "text": "Install",
+     "rect": {
+      "left": 1746,
+      "top": 58,
+      "right": 1780,
+      "bottom": 69
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Learn frontend, backend, and AI from our course partner $qrimba",
+   "rect": {
+    "left": 707,
+    "top": 108,
+    "right": 1199,
+    "bottom": 124
+   },
+   "words": [
+    {
+     "text": "Learn",
+     "rect": {
+      "left": 707,
+      "top": 108,
+      "right": 748,
+      "bottom": 121
+     }
+    },
+    {
+     "text": "frontend,",
+     "rect": {
+      "left": 753,
+      "top": 108,
+      "right": 821,
+      "bottom": 123
+     }
+    },
+    {
+     "text": "backend,",
+     "rect": {
+      "left": 826,
+      "top": 108,
+      "right": 894,
+      "bottom": 123
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 899,
+      "top": 108,
+      "right": 927,
+      "bottom": 121
+     }
+    },
+    {
+     "text": "AI",
+     "rect": {
+      "left": 932,
+      "top": 108,
+      "right": 949,
+      "bottom": 121
+     }
+    },
+    {
+     "text": "from",
+     "rect": {
+      "left": 954,
+      "top": 108,
+      "right": 988,
+      "bottom": 121
+     }
+    },
+    {
+     "text": "our",
+     "rect": {
+      "left": 994,
+      "top": 111,
+      "right": 1018,
+      "bottom": 121
+     }
+    },
+    {
+     "text": "course",
+     "rect": {
+      "left": 1023,
+      "top": 111,
+      "right": 1074,
+      "bottom": 121
+     }
+    },
+    {
+     "text": "partner",
+     "rect": {
+      "left": 1079,
+      "top": 109,
+      "right": 1133,
+      "bottom": 124
+     }
+    },
+    {
+     "text": "$qrimba",
+     "rect": {
+      "left": 1138,
+      "top": 108,
+      "right": 1199,
+      "bottom": 123
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "nn mdn",
+   "rect": {
+    "left": 251,
+    "top": 199,
+    "right": 318,
+    "bottom": 221
+   },
+   "words": [
+    {
+     "text": "nn",
+     "rect": {
+      "left": 251,
+      "top": 199,
+      "right": 275,
+      "bottom": 221
+     }
+    },
+    {
+     "text": "mdn",
+     "rect": {
+      "left": 281,
+      "top": 203,
+      "right": 318,
+      "bottom": 216
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "e Learn v",
+   "rect": {
+    "left": 1001,
+    "top": 205,
+    "right": 1083,
+    "bottom": 219
+   },
+   "words": [
+    {
+     "text": "e",
+     "rect": {
+      "left": 1001,
+      "top": 205,
+      "right": 1020,
+      "bottom": 219
+     }
+    },
+    {
+     "text": "Learn",
+     "rect": {
+      "left": 1023,
+      "top": 206,
+      "right": 1065,
+      "bottom": 219
+     }
+    },
+    {
+     "text": "v",
+     "rect": {
+      "left": 1071,
+      "top": 209,
+      "right": 1083,
+      "bottom": 216
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "RlQg",
+   "rect": {
+    "left": 1298,
+    "top": 205,
+    "right": 1332,
+    "bottom": 221
+   },
+   "words": [
+    {
+     "text": "RlQg",
+     "rect": {
+      "left": 1298,
+      "top": 205,
+      "right": 1332,
+      "bottom": 221
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "HTML v",
+   "rect": {
+    "left": 538,
+    "top": 206,
+    "right": 600,
+    "bottom": 219
+   },
+   "words": [
+    {
+     "text": "HTML",
+     "rect": {
+      "left": 538,
+      "top": 206,
+      "right": 583,
+      "bottom": 219
+     }
+    },
+    {
+     "text": "v",
+     "rect": {
+      "left": 588,
+      "top": 209,
+      "right": 600,
+      "bottom": 216
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "CSS v",
+   "rect": {
+    "left": 625,
+    "top": 206,
+    "right": 675,
+    "bottom": 219
+   },
+   "words": [
+    {
+     "text": "CSS",
+     "rect": {
+      "left": 625,
+      "top": 206,
+      "right": 657,
+      "bottom": 219
+     }
+    },
+    {
+     "text": "v",
+     "rect": {
+      "left": 663,
+      "top": 209,
+      "right": 675,
+      "bottom": 216
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "JavaScript v",
+   "rect": {
+    "left": 699,
+    "top": 206,
+    "right": 797,
+    "bottom": 222
+   },
+   "words": [
+    {
+     "text": "JavaScript",
+     "rect": {
+      "left": 699,
+      "top": 206,
+      "right": 779,
+      "bottom": 222
+     }
+    },
+    {
+     "text": "v",
+     "rect": {
+      "left": 785,
+      "top": 209,
+      "right": 797,
+      "bottom": 216
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Web APIs v",
+   "rect": {
+    "left": 821,
+    "top": 206,
+    "right": 914,
+    "bottom": 219
+   },
+   "words": [
+    {
+     "text": "Web",
+     "rect": {
+      "left": 821,
+      "top": 206,
+      "right": 855,
+      "bottom": 219
+     }
+    },
+    {
+     "text": "APIs",
+     "rect": {
+      "left": 860,
+      "top": 206,
+      "right": 896,
+      "bottom": 219
+     }
+    },
+    {
+     "text": "v",
+     "rect": {
+      "left": 902,
+      "top": 209,
+      "right": 914,
+      "bottom": 216
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "All v",
+   "rect": {
+    "left": 938,
+    "top": 206,
+    "right": 976,
+    "bottom": 219
+   },
+   "words": [
+    {
+     "text": "All",
+     "rect": {
+      "left": 938,
+      "top": 206,
+      "right": 958,
+      "bottom": 219
+     }
+    },
+    {
+     "text": "v",
+     "rect": {
+      "left": 964,
+      "top": 209,
+      "right": 976,
+      "bottom": 216
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Tools v",
+   "rect": {
+    "left": 1130,
+    "top": 206,
+    "right": 1188,
+    "bottom": 219
+   },
+   "words": [
+    {
+     "text": "Tools",
+     "rect": {
+      "left": 1130,
+      "top": 206,
+      "right": 1170,
+      "bottom": 219
+     }
+    },
+    {
+     "text": "v",
+     "rect": {
+      "left": 1176,
+      "top": 209,
+      "right": 1188,
+      "bottom": 216
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "About v",
+   "rect": {
+    "left": 1212,
+    "top": 206,
+    "right": 1275,
+    "bottom": 219
+   },
+   "words": [
+    {
+     "text": "About",
+     "rect": {
+      "left": 1212,
+      "top": 206,
+      "right": 1257,
+      "bottom": 219
+     }
+    },
+    {
+     "text": "v",
+     "rect": {
+      "left": 1263,
+      "top": 209,
+      "right": 1275,
+      "bottom": 216
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "O Theme English (US)",
+   "rect": {
+    "left": 1425,
+    "top": 251,
+    "right": 1648,
+    "bottom": 270
+   },
+   "words": [
+    {
+     "text": "O",
+     "rect": {
+      "left": 1425,
+      "top": 251,
+      "right": 1444,
+      "bottom": 270
+     }
+    },
+    {
+     "text": "Theme",
+     "rect": {
+      "left": 1448,
+      "top": 254,
+      "right": 1500,
+      "bottom": 267
+     }
+    },
+    {
+     "text": "English",
+     "rect": {
+      "left": 1557,
+      "top": 254,
+      "right": 1610,
+      "bottom": 270
+     }
+    },
+    {
+     "text": "(US)",
+     "rect": {
+      "left": 1616,
+      "top": 253,
+      "right": 1648,
+      "bottom": 269
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Web > CSS > Reference > Properties",
+   "rect": {
+    "left": 251,
+    "top": 254,
+    "right": 554,
+    "bottom": 270
+   },
+   "words": [
+    {
+     "text": "Web",
+     "rect": {
+      "left": 251,
+      "top": 254,
+      "right": 285,
+      "bottom": 267
+     }
+    },
+    {
+     "text": ">",
+     "rect": {
+      "left": 295,
+      "top": 254,
+      "right": 302,
+      "bottom": 266
+     }
+    },
+    {
+     "text": "CSS",
+     "rect": {
+      "left": 313,
+      "top": 254,
+      "right": 345,
+      "bottom": 267
+     }
+    },
+    {
+     "text": ">",
+     "rect": {
+      "left": 355,
+      "top": 254,
+      "right": 362,
+      "bottom": 266
+     }
+    },
+    {
+     "text": "Reference",
+     "rect": {
+      "left": 373,
+      "top": 254,
+      "right": 449,
+      "bottom": 267
+     }
+    },
+    {
+     "text": ">",
+     "rect": {
+      "left": 460,
+      "top": 254,
+      "right": 467,
+      "bottom": 266
+     }
+    },
+    {
+     "text": "Properties",
+     "rect": {
+      "left": 478,
+      "top": 254,
+      "right": 554,
+      "bottom": 270
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Y Filter",
+   "rect": {
+    "left": 260,
+    "top": 294,
+    "right": 322,
+    "bottom": 312
+   },
+   "words": [
+    {
+     "text": "Y",
+     "rect": {
+      "left": 260,
+      "top": 294,
+      "right": 278,
+      "bottom": 312
+     }
+    },
+    {
+     "text": "Filter",
+     "rect": {
+      "left": 286,
+      "top": 296,
+      "right": 322,
+      "bottom": 309
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "CSS properties",
+   "rect": {
+    "left": 570,
+    "top": 301,
+    "right": 832,
+    "bottom": 340
+   },
+   "words": [
+    {
+     "text": "CSS",
+     "rect": {
+      "left": 570,
+      "top": 301,
+      "right": 646,
+      "bottom": 332
+     }
+    },
+    {
+     "text": "properties",
+     "rect": {
+      "left": 659,
+      "top": 301,
+      "right": 832,
+      "bottom": 340
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "In this article",
+   "rect": {
+    "left": 1385,
+    "top": 302,
+    "right": 1525,
+    "bottom": 321
+   },
+   "words": [
+    {
+     "text": "In",
+     "rect": {
+      "left": 1385,
+      "top": 302,
+      "right": 1407,
+      "bottom": 321
+     }
+    },
+    {
+     "text": "this",
+     "rect": {
+      "left": 1413,
+      "top": 302,
+      "right": 1452,
+      "bottom": 321
+     }
+    },
+    {
+     "text": "article",
+     "rect": {
+      "left": 1459,
+      "top": 302,
+      "right": 1525,
+      "bottom": 321
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Color format converter",
+   "rect": {
+    "left": 273,
+    "top": 355,
+    "right": 444,
+    "bottom": 368
+   },
+   "words": [
+    {
+     "text": "Color",
+     "rect": {
+      "left": 273,
+      "top": 355,
+      "right": 314,
+      "bottom": 368
+     }
+    },
+    {
+     "text": "format",
+     "rect": {
+      "left": 318,
+      "top": 355,
+      "right": 367,
+      "bottom": 368
+     }
+    },
+    {
+     "text": "converter",
+     "rect": {
+      "left": 372,
+      "top": 356,
+      "right": 444,
+      "bottom": 368
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Syntax",
+   "rect": {
+    "left": 1395,
+    "top": 358,
+    "right": 1446,
+    "bottom": 374
+   },
+   "words": [
+    {
+     "text": "Syntax",
+     "rect": {
+      "left": 1395,
+      "top": 358,
+      "right": 1446,
+      "bottom": 374
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "property is a parameter used in a CSS declaration that lets you style certain aspects of",
+   "rect": {
+    "left": 620,
+    "top": 365,
+    "right": 1273,
+    "bottom": 382
+   },
+   "words": [
+    {
+     "text": "property",
+     "rect": {
+      "left": 620,
+      "top": 367,
+      "right": 689,
+      "bottom": 382
+     }
+    },
+    {
+     "text": "is",
+     "rect": {
+      "left": 693,
+      "top": 366,
+      "right": 705,
+      "bottom": 379
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 710,
+      "top": 369,
+      "right": 718,
+      "bottom": 379
+     }
+    },
+    {
+     "text": "parameter",
+     "rect": {
+      "left": 724,
+      "top": 367,
+      "right": 800,
+      "bottom": 382
+     }
+    },
+    {
+     "text": "used",
+     "rect": {
+      "left": 805,
+      "top": 366,
+      "right": 841,
+      "bottom": 379
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 846,
+      "top": 366,
+      "right": 858,
+      "bottom": 379
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 863,
+      "top": 369,
+      "right": 871,
+      "bottom": 379
+     }
+    },
+    {
+     "text": "CSS",
+     "rect": {
+      "left": 877,
+      "top": 366,
+      "right": 908,
+      "bottom": 381
+     }
+    },
+    {
+     "text": "declaration",
+     "rect": {
+      "left": 913,
+      "top": 366,
+      "right": 996,
+      "bottom": 379
+     }
+    },
+    {
+     "text": "that",
+     "rect": {
+      "left": 1001,
+      "top": 366,
+      "right": 1030,
+      "bottom": 379
+     }
+    },
+    {
+     "text": "lets",
+     "rect": {
+      "left": 1035,
+      "top": 366,
+      "right": 1061,
+      "bottom": 379
+     }
+    },
+    {
+     "text": "you",
+     "rect": {
+      "left": 1066,
+      "top": 369,
+      "right": 1093,
+      "bottom": 382
+     }
+    },
+    {
+     "text": "style",
+     "rect": {
+      "left": 1098,
+      "top": 366,
+      "right": 1134,
+      "bottom": 382
+     }
+    },
+    {
+     "text": "certain",
+     "rect": {
+      "left": 1139,
+      "top": 366,
+      "right": 1190,
+      "bottom": 379
+     }
+    },
+    {
+     "text": "aspects",
+     "rect": {
+      "left": 1195,
+      "top": 367,
+      "right": 1253,
+      "bottom": 382
+     }
+    },
+    {
+     "text": "of",
+     "rect": {
+      "left": 1258,
+      "top": 365,
+      "right": 1273,
+      "bottom": 379
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Alphabetical index of properties",
+   "rect": {
+    "left": 1395,
+    "top": 389,
+    "right": 1634,
+    "bottom": 406
+   },
+   "words": [
+    {
+     "text": "Alphabetical",
+     "rect": {
+      "left": 1395,
+      "top": 390,
+      "right": 1489,
+      "bottom": 406
+     }
+    },
+    {
+     "text": "index",
+     "rect": {
+      "left": 1493,
+      "top": 390,
+      "right": 1533,
+      "bottom": 403
+     }
+    },
+    {
+     "text": "of",
+     "rect": {
+      "left": 1538,
+      "top": 389,
+      "right": 1553,
+      "bottom": 403
+     }
+    },
+    {
+     "text": "properties",
+     "rect": {
+      "left": 1558,
+      "top": 390,
+      "right": 1634,
+      "bottom": 406
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "selected elements. For example, the opacity_ property is used to set the opacity of a selected",
+   "rect": {
+    "left": 569,
+    "top": 393,
+    "right": 1278,
+    "bottom": 410
+   },
+   "words": [
+    {
+     "text": "selected",
+     "rect": {
+      "left": 569,
+      "top": 394,
+      "right": 632,
+      "bottom": 407
+     }
+    },
+    {
+     "text": "elements.",
+     "rect": {
+      "left": 637,
+      "top": 394,
+      "right": 710,
+      "bottom": 407
+     }
+    },
+    {
+     "text": "For",
+     "rect": {
+      "left": 715,
+      "top": 394,
+      "right": 739,
+      "bottom": 407
+     }
+    },
+    {
+     "text": "example,",
+     "rect": {
+      "left": 743,
+      "top": 394,
+      "right": 810,
+      "bottom": 410
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 815,
+      "top": 394,
+      "right": 839,
+      "bottom": 407
+     }
+    },
+    {
+     "text": "opacity_",
+     "rect": {
+      "left": 848,
+      "top": 394,
+      "right": 912,
+      "bottom": 410
+     }
+    },
+    {
+     "text": "property",
+     "rect": {
+      "left": 921,
+      "top": 395,
+      "right": 985,
+      "bottom": 410
+     }
+    },
+    {
+     "text": "is",
+     "rect": {
+      "left": 990,
+      "top": 394,
+      "right": 1001,
+      "bottom": 407
+     }
+    },
+    {
+     "text": "used",
+     "rect": {
+      "left": 1006,
+      "top": 394,
+      "right": 1042,
+      "bottom": 407
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 1047,
+      "top": 395,
+      "right": 1061,
+      "bottom": 407
+     }
+    },
+    {
+     "text": "set",
+     "rect": {
+      "left": 1066,
+      "top": 395,
+      "right": 1089,
+      "bottom": 407
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 1093,
+      "top": 394,
+      "right": 1117,
+      "bottom": 407
+     }
+    },
+    {
+     "text": "opacity",
+     "rect": {
+      "left": 1122,
+      "top": 394,
+      "right": 1177,
+      "bottom": 410
+     }
+    },
+    {
+     "text": "of",
+     "rect": {
+      "left": 1182,
+      "top": 393,
+      "right": 1197,
+      "bottom": 407
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 1201,
+      "top": 397,
+      "right": 1209,
+      "bottom": 407
+     }
+    },
+    {
+     "text": "selected",
+     "rect": {
+      "left": 1215,
+      "top": 394,
+      "right": 1278,
+      "bottom": 407
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Color mixer",
+   "rect": {
+    "left": 273,
+    "top": 395,
+    "right": 360,
+    "bottom": 408
+   },
+   "words": [
+    {
+     "text": "Color",
+     "rect": {
+      "left": 273,
+      "top": 395,
+      "right": 314,
+      "bottom": 408
+     }
+    },
+    {
+     "text": "mixer",
+     "rect": {
+      "left": 318,
+      "top": 395,
+      "right": 360,
+      "bottom": 408
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Specifications",
+   "rect": {
+    "left": 1395,
+    "top": 422,
+    "right": 1501,
+    "bottom": 438
+   },
+   "words": [
+    {
+     "text": "Specifications",
+     "rect": {
+      "left": 1395,
+      "top": 422,
+      "right": 1501,
+      "bottom": 438
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "element, allowing you to control if content behind that element is visible:",
+   "rect": {
+    "left": 569,
+    "top": 423,
+    "right": 1111,
+    "bottom": 439
+   },
+   "words": [
+    {
+     "text": "element,",
+     "rect": {
+      "left": 569,
+      "top": 423,
+      "right": 633,
+      "bottom": 439
+     }
+    },
+    {
+     "text": "allowing",
+     "rect": {
+      "left": 638,
+      "top": 423,
+      "right": 700,
+      "bottom": 439
+     }
+    },
+    {
+     "text": "you",
+     "rect": {
+      "left": 705,
+      "top": 426,
+      "right": 732,
+      "bottom": 439
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 736,
+      "top": 424,
+      "right": 751,
+      "bottom": 436
+     }
+    },
+    {
+     "text": "control",
+     "rect": {
+      "left": 756,
+      "top": 423,
+      "right": 809,
+      "bottom": 436
+     }
+    },
+    {
+     "text": "if",
+     "rect": {
+      "left": 813,
+      "top": 423,
+      "right": 823,
+      "bottom": 436
+     }
+    },
+    {
+     "text": "content",
+     "rect": {
+      "left": 827,
+      "top": 424,
+      "right": 884,
+      "bottom": 436
+     }
+    },
+    {
+     "text": "behind",
+     "rect": {
+      "left": 889,
+      "top": 423,
+      "right": 939,
+      "bottom": 436
+     }
+    },
+    {
+     "text": "that",
+     "rect": {
+      "left": 944,
+      "top": 423,
+      "right": 973,
+      "bottom": 436
+     }
+    },
+    {
+     "text": "element",
+     "rect": {
+      "left": 977,
+      "top": 423,
+      "right": 1038,
+      "bottom": 436
+     }
+    },
+    {
+     "text": "is",
+     "rect": {
+      "left": 1042,
+      "top": 423,
+      "right": 1054,
+      "bottom": 436
+     }
+    },
+    {
+     "text": "visible:",
+     "rect": {
+      "left": 1058,
+      "top": 423,
+      "right": 1111,
+      "bottom": 436
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Shape generator",
+   "rect": {
+    "left": 273,
+    "top": 435,
+    "right": 398,
+    "bottom": 451
+   },
+   "words": [
+    {
+     "text": "Shape",
+     "rect": {
+      "left": 273,
+      "top": 435,
+      "right": 320,
+      "bottom": 451
+     }
+    },
+    {
+     "text": "generator",
+     "rect": {
+      "left": 325,
+      "top": 436,
+      "right": 398,
+      "bottom": 451
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "See also",
+   "rect": {
+    "left": 1395,
+    "top": 454,
+    "right": 1459,
+    "bottom": 467
+   },
+   "words": [
+    {
+     "text": "See",
+     "rect": {
+      "left": 1395,
+      "top": 454,
+      "right": 1423,
+      "bottom": 467
+     }
+    },
+    {
+     "text": "also",
+     "rect": {
+      "left": 1428,
+      "top": 454,
+      "right": 1459,
+      "bottom": 467
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "css",
+   "rect": {
+    "left": 586,
+    "top": 479,
+    "right": 618,
+    "bottom": 492
+   },
+   "words": [
+    {
+     "text": "css",
+     "rect": {
+      "left": 586,
+      "top": 479,
+      "right": 618,
+      "bottom": 492
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Copy",
+   "rect": {
+    "left": 1284,
+    "top": 479,
+    "right": 1319,
+    "bottom": 493
+   },
+   "words": [
+    {
+     "text": "Copy",
+     "rect": {
+      "left": 1284,
+      "top": 479,
+      "right": 1319,
+      "bottom": 493
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Reference",
+   "rect": {
+    "left": 249,
+    "top": 483,
+    "right": 327,
+    "bottom": 496
+   },
+   "words": [
+    {
+     "text": "Reference",
+     "rect": {
+      "left": 249,
+      "top": 483,
+      "right": 327,
+      "bottom": 496
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "v Properties",
+   "rect": {
+    "left": 248,
+    "top": 523,
+    "right": 342,
+    "bottom": 539
+   },
+   "words": [
+    {
+     "text": "v",
+     "rect": {
+      "left": 248,
+      "top": 526,
+      "right": 259,
+      "bottom": 532
+     }
+    },
+    {
+     "text": "Properties",
+     "rect": {
+      "left": 265,
+      "top": 523,
+      "right": 342,
+      "bottom": 539
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Set 0.8 opacity on <img> elements",
+   "rect": {
+    "left": 614,
+    "top": 534,
+    "right": 913,
+    "bottom": 549
+   },
+   "words": [
+    {
+     "text": "Set",
+     "rect": {
+      "left": 614,
+      "top": 535,
+      "right": 639,
+      "bottom": 547
+     }
+    },
+    {
+     "text": "0.8",
+     "rect": {
+      "left": 650,
+      "top": 535,
+      "right": 676,
+      "bottom": 547
+     }
+    },
+    {
+     "text": "opacity",
+     "rect": {
+      "left": 687,
+      "top": 534,
+      "right": 749,
+      "bottom": 549
+     }
+    },
+    {
+     "text": "on",
+     "rect": {
+      "left": 760,
+      "top": 537,
+      "right": 777,
+      "bottom": 547
+     }
+    },
+    {
+     "text": "<img>",
+     "rect": {
+      "left": 787,
+      "top": 534,
+      "right": 831,
+      "bottom": 549
+     }
+    },
+    {
+     "text": "elements",
+     "rect": {
+      "left": 842,
+      "top": 535,
+      "right": 913,
+      "bottom": 547
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "img {",
+   "rect": {
+    "left": 587,
+    "top": 561,
+    "right": 630,
+    "bottom": 577
+   },
+   "words": [
+    {
+     "text": "img",
+     "rect": {
+      "left": 587,
+      "top": 562,
+      "right": 612,
+      "bottom": 577
+     }
+    },
+    {
+     "text": "{",
+     "rect": {
+      "left": 623,
+      "top": 561,
+      "right": 630,
+      "bottom": 576
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "> -moz-*",
+   "rect": {
+    "left": 266,
+    "top": 563,
+    "right": 335,
+    "bottom": 576
+   },
+   "words": [
+    {
+     "text": ">",
+     "rect": {
+      "left": 266,
+      "top": 563,
+      "right": 273,
+      "bottom": 574
+     }
+    },
+    {
+     "text": "-moz-*",
+     "rect": {
+      "left": 281,
+      "top": 563,
+      "right": 335,
+      "bottom": 576
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "opacity: 0.8;",
+   "rect": {
+    "left": 605,
+    "top": 590,
+    "right": 720,
+    "bottom": 605
+   },
+   "words": [
+    {
+     "text": "opacity:",
+     "rect": {
+      "left": 605,
+      "top": 590,
+      "right": 674,
+      "bottom": 605
+     }
+    },
+    {
+     "text": "0.8;",
+     "rect": {
+      "left": 687,
+      "top": 590,
+      "right": 720,
+      "bottom": 605
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "> -webkit-*",
+   "rect": {
+    "left": 266,
+    "top": 603,
+    "right": 352,
+    "bottom": 616
+   },
+   "words": [
+    {
+     "text": ">",
+     "rect": {
+      "left": 266,
+      "top": 603,
+      "right": 273,
+      "bottom": 614
+     }
+    },
+    {
+     "text": "-webkit-*",
+     "rect": {
+      "left": 281,
+      "top": 603,
+      "right": 352,
+      "bottom": 616
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Custom properties",
+   "rect": {
+    "left": 281,
+    "top": 643,
+    "right": 435,
+    "bottom": 659
+   },
+   "words": [
+    {
+     "text": "Custom",
+     "rect": {
+      "left": 281,
+      "top": 643,
+      "right": 335,
+      "bottom": 656
+     }
+    },
+    {
+     "text": "properties",
+     "rect": {
+      "left": 345,
+      "top": 643,
+      "right": 435,
+      "bottom": 659
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "CSS variables",
+   "rect": {
+    "left": 281,
+    "top": 667,
+    "right": 399,
+    "bottom": 680
+   },
+   "words": [
+    {
+     "text": "CSS",
+     "rect": {
+      "left": 281,
+      "top": 667,
+      "right": 308,
+      "bottom": 680
+     }
+    },
+    {
+     "text": "variables",
+     "rect": {
+      "left": 317,
+      "top": 667,
+      "right": 399,
+      "bottom": 680
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Each property has a name (e.g., opacity ), a value (e.g., 0.8 ), and a defined behavior on the",
+   "rect": {
+    "left": 569,
+    "top": 679,
+    "right": 1273,
+    "bottom": 696
+   },
+   "words": [
+    {
+     "text": "Each",
+     "rect": {
+      "left": 569,
+      "top": 680,
+      "right": 605,
+      "bottom": 693
+     }
+    },
+    {
+     "text": "property",
+     "rect": {
+      "left": 611,
+      "top": 681,
+      "right": 675,
+      "bottom": 696
+     }
+    },
+    {
+     "text": "has",
+     "rect": {
+      "left": 680,
+      "top": 680,
+      "right": 705,
+      "bottom": 693
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 710,
+      "top": 683,
+      "right": 718,
+      "bottom": 693
+     }
+    },
+    {
+     "text": "name",
+     "rect": {
+      "left": 724,
+      "top": 683,
+      "right": 765,
+      "bottom": 693
+     }
+    },
+    {
+     "text": "(e.g.,",
+     "rect": {
+      "left": 771,
+      "top": 679,
+      "right": 807,
+      "bottom": 696
+     }
+    },
+    {
+     "text": "opacity",
+     "rect": {
+      "left": 816,
+      "top": 680,
+      "right": 879,
+      "bottom": 696
+     }
+    },
+    {
+     "text": "),",
+     "rect": {
+      "left": 884,
+      "top": 679,
+      "right": 893,
+      "bottom": 696
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 898,
+      "top": 683,
+      "right": 906,
+      "bottom": 693
+     }
+    },
+    {
+     "text": "value",
+     "rect": {
+      "left": 912,
+      "top": 680,
+      "right": 952,
+      "bottom": 693
+     }
+    },
+    {
+     "text": "(e.g.,",
+     "rect": {
+      "left": 958,
+      "top": 679,
+      "right": 994,
+      "bottom": 696
+     }
+    },
+    {
+     "text": "0.8",
+     "rect": {
+      "left": 1004,
+      "top": 680,
+      "right": 1030,
+      "bottom": 693
+     }
+    },
+    {
+     "text": "),",
+     "rect": {
+      "left": 1035,
+      "top": 679,
+      "right": 1044,
+      "bottom": 696
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 1049,
+      "top": 680,
+      "right": 1077,
+      "bottom": 693
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 1082,
+      "top": 683,
+      "right": 1090,
+      "bottom": 693
+     }
+    },
+    {
+     "text": "defined",
+     "rect": {
+      "left": 1095,
+      "top": 680,
+      "right": 1151,
+      "bottom": 693
+     }
+    },
+    {
+     "text": "behavior",
+     "rect": {
+      "left": 1157,
+      "top": 680,
+      "right": 1222,
+      "bottom": 693
+     }
+    },
+    {
+     "text": "on",
+     "rect": {
+      "left": 1226,
+      "top": 683,
+      "right": 1244,
+      "bottom": 693
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 1249,
+      "top": 680,
+      "right": 1273,
+      "bottom": 693
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "accent-cotor",
+   "rect": {
+    "left": 281,
+    "top": 708,
+    "right": 390,
+    "bottom": 720
+   },
+   "words": [
+    {
+     "text": "accent-cotor",
+     "rect": {
+      "left": 281,
+      "top": 708,
+      "right": 390,
+      "bottom": 720
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "rendering of the document. CSS also defines shorthand properties, so you can specify multiple",
+   "rect": {
+    "left": 569,
+    "top": 709,
+    "right": 1281,
+    "bottom": 725
+   },
+   "words": [
+    {
+     "text": "rendering",
+     "rect": {
+      "left": 569,
+      "top": 709,
+      "right": 640,
+      "bottom": 725
+     }
+    },
+    {
+     "text": "of",
+     "rect": {
+      "left": 646,
+      "top": 709,
+      "right": 661,
+      "bottom": 722
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 665,
+      "top": 709,
+      "right": 689,
+      "bottom": 722
+     }
+    },
+    {
+     "text": "document.",
+     "rect": {
+      "left": 694,
+      "top": 709,
+      "right": 773,
+      "bottom": 722
+     }
+    },
+    {
+     "text": "CSS",
+     "rect": {
+      "left": 778,
+      "top": 709,
+      "right": 810,
+      "bottom": 722
+     }
+    },
+    {
+     "text": "also",
+     "rect": {
+      "left": 814,
+      "top": 709,
+      "right": 845,
+      "bottom": 722
+     }
+    },
+    {
+     "text": "defines",
+     "rect": {
+      "left": 850,
+      "top": 709,
+      "right": 905,
+      "bottom": 722
+     }
+    },
+    {
+     "text": "shorthand",
+     "rect": {
+      "left": 910,
+      "top": 709,
+      "right": 985,
+      "bottom": 722
+     }
+    },
+    {
+     "text": "properties,",
+     "rect": {
+      "left": 991,
+      "top": 709,
+      "right": 1071,
+      "bottom": 725
+     }
+    },
+    {
+     "text": "so",
+     "rect": {
+      "left": 1076,
+      "top": 712,
+      "right": 1093,
+      "bottom": 722
+     }
+    },
+    {
+     "text": "you",
+     "rect": {
+      "left": 1098,
+      "top": 712,
+      "right": 1125,
+      "bottom": 725
+     }
+    },
+    {
+     "text": "can",
+     "rect": {
+      "left": 1130,
+      "top": 712,
+      "right": 1157,
+      "bottom": 722
+     }
+    },
+    {
+     "text": "specify",
+     "rect": {
+      "left": 1163,
+      "top": 709,
+      "right": 1217,
+      "bottom": 725
+     }
+    },
+    {
+     "text": "multiple",
+     "rect": {
+      "left": 1222,
+      "top": 709,
+      "right": 1281,
+      "bottom": 725
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "related properties in a single declaration. For example, the macgin property is a shorthand for",
+   "rect": {
+    "left": 569,
+    "top": 736,
+    "right": 1276,
+    "bottom": 753
+   },
+   "words": [
+    {
+     "text": "related",
+     "rect": {
+      "left": 569,
+      "top": 737,
+      "right": 620,
+      "bottom": 750
+     }
+    },
+    {
+     "text": "properties",
+     "rect": {
+      "left": 626,
+      "top": 737,
+      "right": 702,
+      "bottom": 753
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 707,
+      "top": 737,
+      "right": 719,
+      "bottom": 750
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 724,
+      "top": 740,
+      "right": 732,
+      "bottom": 750
+     }
+    },
+    {
+     "text": "single",
+     "rect": {
+      "left": 738,
+      "top": 737,
+      "right": 782,
+      "bottom": 753
+     }
+    },
+    {
+     "text": "declaration.",
+     "rect": {
+      "left": 787,
+      "top": 737,
+      "right": 875,
+      "bottom": 750
+     }
+    },
+    {
+     "text": "For",
+     "rect": {
+      "left": 880,
+      "top": 737,
+      "right": 904,
+      "bottom": 750
+     }
+    },
+    {
+     "text": "example,",
+     "rect": {
+      "left": 908,
+      "top": 737,
+      "right": 975,
+      "bottom": 753
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 980,
+      "top": 737,
+      "right": 1004,
+      "bottom": 750
+     }
+    },
+    {
+     "text": "macgin",
+     "rect": {
+      "left": 1012,
+      "top": 737,
+      "right": 1068,
+      "bottom": 753
+     }
+    },
+    {
+     "text": "property",
+     "rect": {
+      "left": 1076,
+      "top": 738,
+      "right": 1140,
+      "bottom": 753
+     }
+    },
+    {
+     "text": "is",
+     "rect": {
+      "left": 1145,
+      "top": 737,
+      "right": 1157,
+      "bottom": 750
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 1161,
+      "top": 740,
+      "right": 1169,
+      "bottom": 750
+     }
+    },
+    {
+     "text": "shorthand",
+     "rect": {
+      "left": 1175,
+      "top": 737,
+      "right": 1250,
+      "bottom": 750
+     }
+    },
+    {
+     "text": "for",
+     "rect": {
+      "left": 1255,
+      "top": 736,
+      "right": 1276,
+      "bottom": 750
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "> align-*",
+   "rect": {
+    "left": 266,
+    "top": 747,
+    "right": 332,
+    "bottom": 763
+   },
+   "words": [
+    {
+     "text": ">",
+     "rect": {
+      "left": 266,
+      "top": 747,
+      "right": 273,
+      "bottom": 758
+     }
+    },
+    {
+     "text": "align-*",
+     "rect": {
+      "left": 281,
+      "top": 747,
+      "right": 332,
+      "bottom": 763
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "the margin of all four setin9يكعلمحمذوعقه ndةهعثعفمذوعقهيماوخعحمذوعقه ومثحمذوعقح",
+   "rect": {
+    "left": 572,
+    "top": 765,
+    "right": 1300,
+    "bottom": 782
+   },
+   "words": [
+    {
+     "text": "the",
+     "rect": {
+      "left": 1143,
+      "top": 766,
+      "right": 1167,
+      "bottom": 779
+     }
+    },
+    {
+     "text": "margin",
+     "rect": {
+      "left": 1173,
+      "top": 766,
+      "right": 1223,
+      "bottom": 782
+     }
+    },
+    {
+     "text": "of",
+     "rect": {
+      "left": 1228,
+      "top": 765,
+      "right": 1244,
+      "bottom": 779
+     }
+    },
+    {
+     "text": "all",
+     "rect": {
+      "left": 1248,
+      "top": 766,
+      "right": 1266,
+      "bottom": 779
+     }
+    },
+    {
+     "text": "four",
+     "rect": {
+      "left": 1269,
+      "top": 765,
+      "right": 1300,
+      "bottom": 779
+     }
+    },
+    {
+     "text": "setin9يكعلمحمذوعقه",
+     "rect": {
+      "left": 975,
+      "top": 766,
+      "right": 1138,
+      "bottom": 782
+     }
+    },
+    {
+     "text": "ndةهعثعفمذوعقهيماوخعحمذوعقه",
+     "rect": {
+      "left": 668,
+      "top": 766,
+      "right": 966,
+      "bottom": 782
+     }
+    },
+    {
+     "text": "ومثحمذوعقح",
+     "rect": {
+      "left": 572,
+      "top": 766,
+      "right": 664,
+      "bottom": 782
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "alignment-baseline",
+   "rect": {
+    "left": 281,
+    "top": 787,
+    "right": 444,
+    "bottom": 803
+   },
+   "words": [
+    {
+     "text": "alignment-baseline",
+     "rect": {
+      "left": 281,
+      "top": 787,
+      "right": 444,
+      "bottom": 803
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "sides of an element:",
+   "rect": {
+    "left": 569,
+    "top": 795,
+    "right": 720,
+    "bottom": 808
+   },
+   "words": [
+    {
+     "text": "sides",
+     "rect": {
+      "left": 569,
+      "top": 795,
+      "right": 608,
+      "bottom": 808
+     }
+    },
+    {
+     "text": "of",
+     "rect": {
+      "left": 613,
+      "top": 795,
+      "right": 628,
+      "bottom": 808
+     }
+    },
+    {
+     "text": "an",
+     "rect": {
+      "left": 633,
+      "top": 798,
+      "right": 650,
+      "bottom": 808
+     }
+    },
+    {
+     "text": "element:",
+     "rect": {
+      "left": 655,
+      "top": 795,
+      "right": 720,
+      "bottom": 808
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "ait",
+   "rect": {
+    "left": 281,
+    "top": 828,
+    "right": 308,
+    "bottom": 840
+   },
+   "words": [
+    {
+     "text": "ait",
+     "rect": {
+      "left": 281,
+      "top": 828,
+      "right": 308,
+      "bottom": 840
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "css",
+   "rect": {
+    "left": 586,
+    "top": 850,
+    "right": 618,
+    "bottom": 863
+   },
+   "words": [
+    {
+     "text": "css",
+     "rect": {
+      "left": 586,
+      "top": 850,
+      "right": 618,
+      "bottom": 863
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Copy",
+   "rect": {
+    "left": 1284,
+    "top": 850,
+    "right": 1319,
+    "bottom": 865
+   },
+   "words": [
+    {
+     "text": "Copy",
+     "rect": {
+      "left": 1284,
+      "top": 850,
+      "right": 1319,
+      "bottom": 865
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "anchor-name",
+   "rect": {
+    "left": 281,
+    "top": 868,
+    "right": 381,
+    "bottom": 880
+   },
+   "words": [
+    {
+     "text": "anchor-name",
+     "rect": {
+      "left": 281,
+      "top": 868,
+      "right": 381,
+      "bottom": 880
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "/* Give <img> elements Irem of margin */",
+   "rect": {
+    "left": 587,
+    "top": 904,
+    "right": 950,
+    "bottom": 920
+   },
+   "words": [
+    {
+     "text": "/*",
+     "rect": {
+      "left": 587,
+      "top": 904,
+      "right": 604,
+      "bottom": 919
+     }
+    },
+    {
+     "text": "Give",
+     "rect": {
+      "left": 614,
+      "top": 905,
+      "right": 649,
+      "bottom": 918
+     }
+    },
+    {
+     "text": "<img>",
+     "rect": {
+      "left": 660,
+      "top": 905,
+      "right": 704,
+      "bottom": 920
+     }
+    },
+    {
+     "text": "elements",
+     "rect": {
+      "left": 714,
+      "top": 906,
+      "right": 786,
+      "bottom": 918
+     }
+    },
+    {
+     "text": "Irem",
+     "rect": {
+      "left": 796,
+      "top": 906,
+      "right": 831,
+      "bottom": 918
+     }
+    },
+    {
+     "text": "of",
+     "rect": {
+      "left": 842,
+      "top": 906,
+      "right": 859,
+      "bottom": 918
+     }
+    },
+    {
+     "text": "margin",
+     "rect": {
+      "left": 869,
+      "top": 905,
+      "right": 922,
+      "bottom": 920
+     }
+    },
+    {
+     "text": "*/",
+     "rect": {
+      "left": 932,
+      "top": 904,
+      "right": 950,
+      "bottom": 919
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "anchor-scope",
+   "rect": {
+    "left": 281,
+    "top": 908,
+    "right": 390,
+    "bottom": 923
+   },
+   "words": [
+    {
+     "text": "anchor-scope",
+     "rect": {
+      "left": 281,
+      "top": 908,
+      "right": 390,
+      "bottom": 923
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "img {",
+   "rect": {
+    "left": 587,
+    "top": 932,
+    "right": 630,
+    "bottom": 948
+   },
+   "words": [
+    {
+     "text": "img",
+     "rect": {
+      "left": 587,
+      "top": 933,
+      "right": 612,
+      "bottom": 948
+     }
+    },
+    {
+     "text": "{",
+     "rect": {
+      "left": 623,
+      "top": 932,
+      "right": 630,
+      "bottom": 947
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "> animation-*",
+   "rect": {
+    "left": 266,
+    "top": 947,
+    "right": 369,
+    "bottom": 960
+   },
+   "words": [
+    {
+     "text": ">",
+     "rect": {
+      "left": 266,
+      "top": 947,
+      "right": 273,
+      "bottom": 958
+     }
+    },
+    {
+     "text": "animation-*",
+     "rect": {
+      "left": 281,
+      "top": 947,
+      "right": 369,
+      "bottom": 960
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "margin: Irem;",
+   "rect": {
+    "left": 605,
+    "top": 961,
+    "right": 720,
+    "bottom": 976
+   },
+   "words": [
+    {
+     "text": "margin:",
+     "rect": {
+      "left": 605,
+      "top": 961,
+      "right": 665,
+      "bottom": 976
+     }
+    },
+    {
+     "text": "Irem;",
+     "rect": {
+      "left": 678,
+      "top": 962,
+      "right": 720,
+      "bottom": 976
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "animation",
+   "rect": {
+    "left": 281,
+    "top": 987,
+    "right": 362,
+    "bottom": 1000
+   },
+   "words": [
+    {
+     "text": "animation",
+     "rect": {
+      "left": 281,
+      "top": 987,
+      "right": 362,
+      "bottom": 1000
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}
