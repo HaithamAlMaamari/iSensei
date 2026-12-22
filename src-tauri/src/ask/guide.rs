@@ -37,15 +37,17 @@ const READ_EVERY: Duration = Duration::from_secs(2);
 /// Looks in a row that must say the same before the guide acts on them.
 const SURE: u32 = 2;
 /// Typing is over when the field has not changed for this long.
-const TYPING_REST: Duration = Duration::from_secs(2);
+const TYPING_REST: Duration = Duration::from_secs(3);
 /// After a press somewhere else, when to check that the control is still there.
 const AFTER_OTHER_PRESS: [Duration; 2] = [Duration::from_secs(1), Duration::from_secs(3)];
 /// A press this recent can be why the control went away.
 const RECENT_PRESS: Duration = Duration::from_secs(5);
 /// Waiting for the window after a step: between reads, before believing that nothing
 /// changed, and at most.
-const SETTLE_EVERY: Duration = Duration::from_millis(300);
+const SETTLE_EVERY: Duration = Duration::from_millis(200);
 const SETTLE_SAME: Duration = Duration::from_millis(1500);
+/// The same, when there is nothing to compare the window with.
+const SETTLE_BLIND: Duration = Duration::from_millis(1000);
 const SETTLE_MAX: Duration = Duration::from_secs(10);
 
 /// What the person did.
@@ -249,20 +251,37 @@ impl Guide<'_> {
                 End::Stop(why) => return self.show(State::Stopped, why, None),
                 End::Quiet => return,
             }
-            let seen = out.pointed.as_ref().map(|p| p.seen);
+            // After typing, the window differs by the text alone, which says nothing about
+            // whether the app has reacted.
+            let typed = end == End::Done { typed: true };
+            let seen = out.pointed.as_ref().map(|p| p.seen).filter(|_| !typed);
             let mut tries = 0;
             loop {
                 if asked >= MAX_STEPS {
                     return self.show(State::Stopped, "steps", None);
                 }
                 self.show(State::Looking, "", None);
+                let started = self.stage.clock();
                 let (window, before) = match self.settle(if tries == 0 { seen } else { None }) {
                     Ok(w) => w,
                     Err(End::Stop(why)) => return self.show(State::Stopped, why, None),
                     Err(_) => return,
                 };
                 asked += 1;
+                let settled = self.stage.clock();
                 out = self.ask(window, &trail);
+                let t = &out.timings;
+                // Timings only: never the task, the answer or any pixels.
+                eprintln!(
+                    "[guide] {:?}: settle {} ms, read {} ms, brain {} ms (models {} ms, {} round(s)), recheck {} ms",
+                    out.kind,
+                    settled.saturating_sub(started).as_millis(),
+                    t.read,
+                    t.brain,
+                    t.models,
+                    t.rounds,
+                    t.recheck,
+                );
                 if !self.stage.running() {
                     return;
                 }
@@ -389,6 +408,9 @@ impl Guide<'_> {
                             return End::Done { typed: false };
                         }
                         pressed = true;
+                    } else if field.changed() && lost.is_none() {
+                        // They typed, then went on to something else.
+                        return End::Done { typed: true };
                     } else {
                         // A list the browser opened over its page is a window of its own.
                         let apart = pointed.place.web
@@ -703,7 +725,12 @@ impl Guide<'_> {
             }
             let now = self.sign(window);
             let same = now.is_some() && now == last;
-            if same && (before.is_some_and(|b| now != Some(b)) || waited >= SETTLE_SAME)
+            let enough = if before.is_some() {
+                SETTLE_SAME
+            } else {
+                SETTLE_BLIND
+            };
+            if same && (before.is_some_and(|b| now != Some(b)) || waited >= enough)
                 || waited >= SETTLE_MAX
             {
                 return Ok((window, now));

@@ -25,6 +25,8 @@ export interface GuideCard {
 export interface GuideCardEvent {
   monitor: Monitor;
   card: GuideCard;
+  /** Keep the last step's words where they are, and say this under them. */
+  beside: boolean;
 }
 
 const STOPPED_KEYS: Record<string, string> = {

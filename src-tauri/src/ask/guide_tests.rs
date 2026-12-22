@@ -358,6 +358,53 @@ fn a_typing_step_ends_when_the_field_rests() {
 }
 
 #[test]
+fn a_pause_in_the_middle_of_typing_is_waited_for() {
+    let typing = |at: f64, text| (at, Act::Screen(window(), with_field(Some(text))));
+    let fake = Fake::new(vec![typing(4.0, "Dubai"), typing(6.5, "Dubai Marina")]);
+    fake.nodes.replace(with_field(None));
+    let brain = guide(&fake, vec![field(), done()]);
+    assert_eq!(brain.count(), 1);
+    assert!(fake.clock() >= Duration::from_secs(9));
+}
+
+#[test]
+fn pressing_somewhere_else_after_typing_goes_on_at_once() {
+    let fake = Fake::new(vec![
+        (3.0, Act::Screen(window(), with_field(Some("Hall")))),
+        (5.0, press(SUM)),
+    ]);
+    fake.nodes.replace(with_field(None));
+    let brain = guide(&fake, vec![field(), done()]);
+    assert_eq!(brain.guide(0)["steps"][0]["typed"], true);
+    assert!(fake.clock() < Duration::from_millis(6800));
+}
+
+#[test]
+fn after_typing_the_app_gets_time_to_react() {
+    for reacts in [5.5, 5.8] {
+        let mut searched = with_field(Some("Hall"));
+        searched.push(node(
+            "Button",
+            "1 result",
+            Rect::from_xywh(170, 124, 20, 16),
+            2,
+        ));
+        let fake = Fake::new(vec![
+            (3.0, Act::Screen(window(), with_field(Some("Hall")))),
+            (5.0, press(SUM)),
+            (reacts, Act::Screen(window(), searched)),
+        ]);
+        fake.nodes.replace(with_field(None));
+        let brain = guide(&fake, vec![field(), done()]);
+        assert_eq!(brain.count(), 1);
+        assert!(
+            brain.asked.borrow()[0].to_string().contains("1 result"),
+            "{reacts}"
+        );
+    }
+}
+
+#[test]
 fn a_password_needs_the_next_shortcut() {
     let fake = Fake::new(vec![(2.0, press((120, 130))), (30.0, next())]);
     let mut secret = with_field(None);

@@ -91,6 +91,20 @@ def test_another_fair_control_is_right(synth: TestSet, tasks: list[gb.Task]) -> 
     assert [o.verdict for o in got.outcomes] == ["right"] * 3
 
 
+def test_the_checker_alone_can_be_asked_again(synth: TestSet, tasks: list[gb.Task]) -> None:
+    good = [reply(synth, "bold"), reply(synth, "italic"), reply(synth, None, done=True)]
+    first = run(synth, tasks, good)
+    saved = {o.case.id: o.decision for o in first.outcomes if o.case.at > 0}
+    cases = [c for c in gb.cases_of(synth, tasks, ("en",)) if c.id in saved]
+    live = ReplayBrain({"picker": [], "checker": [good[1], good[1]]})
+    again = gb.run_live(gb.SavedPicker(live, saved), synth, cases)
+    both = gb.latest([*first.outcomes, *again.outcomes])
+    assert [o.verdict for o in both] == ["right", "right", "refused"]
+    # The checker no longer says it is finished: not both, so not done.
+    assert [o.verdict for o in again.outcomes] == ["right", "refused"]
+    assert live.calls("picker") == 0 and live.calls("checker") == 2
+
+
 def test_the_run_stops_at_the_wrong_limit_and_the_cap(synth: TestSet, tasks: list[gb.Task]) -> None:
     got = run(synth, tasks, [reply(synth, "italic")] * 3, max_wrong=1)
     assert len(got.outcomes) == 1 and got.stopped == "1 wrong answers in en"
