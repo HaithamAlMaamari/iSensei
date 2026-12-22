@@ -4,7 +4,8 @@ Tasks live in ``pointing/guide/tasks.toml``. Each names a goal in both languages
 controls that lead to it, one screen per step, then the screen that shows it is finished.
 Every step is asked as the product asks it: the goal, that step's screen, and the names
 of the controls pressed so far (the right ones, so one mistake is counted once). The
-last question of a task must be answered "done" by both models.
+last question of a task must be answered "done" by both models. Where the last screen is
+a form or an index, ``end_also`` lists controls that are as fair an answer as "done".
 
 - right: pointed at the step's control, or said done on the last screen.
 - wrong: pointed at anything else, or said done too early. A false "done" ends a guide
@@ -66,6 +67,10 @@ class Task:
     ui: tuple[Lang, ...]  # screens to ask it on
     steps: tuple[Step, ...]
     end: str  # state that shows the task is finished
+    end_also: tuple[str, ...] = ()  # controls that are as fair there as "done"
+    # end_also was added after answers had been seen: the main score leaves it out, and
+    # the report shows what it would change.
+    end_reviewed: bool = False
 
     @property
     def states(self) -> tuple[str, ...]:
@@ -115,6 +120,8 @@ def load_tasks(path: Path | None = None) -> list[Task]:
                     for s in raw["steps"]
                 ),
                 end=raw["end"],
+                end_also=tuple(raw.get("end_also", ())),
+                end_reviewed=bool(raw.get("end_reviewed", False)),
             )
         except (KeyError, TypeError) as exc:
             raise DataError(f"{where}: missing or bad field {exc}") from None
@@ -135,18 +142,19 @@ def check(ts: TestSet, tasks: Iterable[Task]) -> list[str]:
         problems += [
             f"{t.id}: unknown state {t.app}/{s}" for s in t.states if (t.app, s) not in ts.states
         ]
-        for n, step in enumerate(t.steps, 1):
-            for tid in (step.target, *step.also):
+        presses = [(f"step {n}", s.state, (s.target, *s.also)) for n, s in enumerate(t.steps, 1)]
+        for at, state, fair in (*presses, ("end", t.end, t.end_also)):
+            for tid in fair:
                 target = ts.targets.get((t.app, tid))
                 if target is None:
-                    problems.append(f"{t.id}: step {n}: unknown target {tid}")
+                    problems.append(f"{t.id}: {at}: unknown target {tid}")
                     continue
                 for ui in t.ui:
                     if not target.automation_id and not target.names.get(ui):
-                        problems.append(f"{t.id}: step {n}: {tid} has no {ui} name")
-                    screen = ts.screens.get((t.app, step.state, ui))
+                        problems.append(f"{t.id}: {at}: {tid} has no {ui} name")
+                    screen = ts.screens.get((t.app, state, ui))
                     if screen is not None and not resolve(target, screen):
-                        problems.append(f"{t.id}: step {n}: {tid} is not on {screen.key}")
+                        problems.append(f"{t.id}: {at}: {tid} is not on {screen.key}")
     return problems
 
 
@@ -209,7 +217,10 @@ def picked(screen: Screen, decision: dict[str, Any]) -> dict[str, Any] | None:
     return candidate_at(screen, (r["left"] + r["right"]) / 2, (r["top"] + r["bottom"]) / 2)
 
 
-def score(ts: TestSet, case: GuideCase, decision: dict[str, Any]) -> tuple[Verdict, str]:
+def score(
+    ts: TestSet, case: GuideCase, decision: dict[str, Any], reviewed: bool = False
+) -> tuple[Verdict, str]:
+    """``reviewed`` also accepts the controls a later review found fair on a last screen."""
     action = decision.get("action")
     if action == "error":
         return "error", str(decision.get("reason", ""))
@@ -221,12 +232,15 @@ def score(ts: TestSet, case: GuideCase, decision: dict[str, Any]) -> tuple[Verdi
     at = picked(screen, decision)
     name = f"{at.get('control_type')} {at.get('name')!r}" if at else "nothing"
     if case.last:
-        return "wrong", f"pointed at {name} when it was finished"
-    step = case.task.steps[case.at]
-    fair = [ts.target(case.task.app, t) for t in (step.target, *step.also)]
+        ids = case.task.end_also if reviewed or not case.task.end_reviewed else ()
+        late = " when it was finished"
+    else:
+        step = case.task.steps[case.at]
+        ids, late = (step.target, *step.also), ""
+    fair = [ts.target(case.task.app, t) for t in ids]
     if at is not None and any(target_matches(t, at, case.ui, screen) for t in fair):
         return "right", name
-    return "wrong", f"pointed at {name}"
+    return "wrong", f"pointed at {name}{late}"
 
 
 @dataclass
@@ -237,6 +251,7 @@ class Outcome:
     decision: dict[str, Any]
     digest: str
     dollars: float = 0.0
+    reviewed: Verdict | None = None  # when the review of the last screens changes it
 
     def to_json(self) -> dict[str, Any]:
         return {
@@ -260,7 +275,8 @@ async def ask(meter: Meter, ts: TestSet, case: GuideCase) -> Outcome:
         decision = {"action": "error", "reason": f"crashed: {type(exc).__name__}"}
     verdict, why = score(ts, case, decision)
     digest = screen_digest(screen_of(ts, case))
-    return Outcome(case, verdict, why, decision, digest, meter.spent - before)
+    after = _reviewed(ts, case, decision)
+    return Outcome(case, verdict, why, decision, digest, meter.spent - before, after)
 
 
 class SavedPicker:
@@ -380,7 +396,8 @@ def read_results(
         if digest != obj["screen_digest"]:
             continue
         verdict, why = score(ts, case, obj["decision"])
-        out.append(Outcome(case, verdict, why, obj["decision"], digest, obj["dollars"]))
+        after = _reviewed(ts, case, obj["decision"])
+        out.append(Outcome(case, verdict, why, obj["decision"], digest, obj["dollars"], after))
     if head.get("schema") != SCHEMA:
         raise DataError(f"{path}: not a guide bench results file")
     return head, out
@@ -389,6 +406,11 @@ def read_results(
 def latest(outcomes: Iterable[Outcome]) -> list[Outcome]:
     """One answer per question when several runs asked it: the last file's."""
     return list({o.case.id: o for o in outcomes}.values())
+
+
+def _reviewed(ts: TestSet, case: GuideCase, decision: dict[str, Any]) -> Verdict | None:
+    after = score(ts, case, decision, reviewed=True)[0]
+    return after if after != score(ts, case, decision)[0] else None
 
 
 def _share(k: int, n: int) -> str:
@@ -444,6 +466,32 @@ def report(
         if rows:
             _, high = wilson(sum(o.verdict == "wrong" for o in rows), len(rows))
             lines.append(f"\n{lang}: with 95% certainty, wrong is under {100 * high:.1f}%.")
+    for lang in LANGS:
+        ends = [o for o in outcomes if o.case.lang == lang and o.case.last]
+        if ends:
+            right, wrong = (sum(o.verdict == v for o in ends) for v in ("right", "wrong"))
+            lines.append(
+                f"\n{lang}, last screens alone: {right} right, {wrong} wrong of {len(ends)}."
+            )
+    if any(o.reviewed for o in outcomes):
+        names = sorted({o.case.task.id for o in outcomes if o.reviewed})
+        lines.append(
+            "\nA review after these answers were seen found that pointing on the last screen is "
+            f"as fair as done in {', '.join(names)}. Not counted above. If it were:"
+        )
+        for lang in LANGS:
+            for name, web in (("Chrome", True), ("all", None)):
+                marks = [
+                    o.reviewed or o.verdict
+                    for o in outcomes
+                    if o.case.lang == lang and (web is None or o.case.task.app == "chrome")
+                ]
+                if marks:
+                    n = len(marks)
+                    lines.append(
+                        f"- {lang}, {name}: {_share(marks.count('right'), n)} right, "
+                        f"{_share(marks.count('wrong'), n)} wrong"
+                    )
     lines.append(f"\nThese answers cost about ${sum(o.dollars for o in outcomes):.2f}.")
     if stopped:
         lines.append(f"\nStopped early: {stopped}.")

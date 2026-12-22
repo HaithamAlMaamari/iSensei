@@ -558,3 +558,20 @@ en = ["Open"]
 ar = ["فتح"]
 in_en = ["Website"]
 in_ar = ["الموقع الإلكتروني"]
+
+[targets.wiki_username]
+where = "Wikipedia, page to reset a password"
+types = ["Edit"]
+en = ["Username:"]
+ar = ["اسم المستخدم:"]
+
+[targets.wiki_email]
+where = "Wikipedia, page to reset a password"
+types = ["Edit"]
+en = ["Email address:"]
+ar = ["عنوان البريد الإلكتروني:"]
+
+[targets.mdn_index]
+where = "MDN page of CSS properties, beside the article"
+types = ["Hyperlink"]
+en = ["Alphabetical index of properties"]
