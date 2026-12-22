@@ -20,6 +20,7 @@ use std::time::{Duration, Instant};
 
 use serde::Serialize;
 
+use super::popups;
 use super::text;
 use super::types::{OcrLine, Rect, UiNode, WindowInfo};
 
@@ -78,9 +79,10 @@ fn spans(ocr: &[OcrLine], max_words: usize) -> Vec<(String, Rect)> {
 }
 
 /// Elements worth checking: named, visible, not the window itself, not drawn
-/// by Windows (title bar), and with a name long enough to be distinctive.
+/// by Windows (title bar), not in an open menu (placed by its own window), and with a name long enough to be distinctive.
 fn checkable(nodes: &[UiNode]) -> Vec<usize> {
     let in_title_bar = system_drawn(nodes);
+    let in_menu = popups::under_menu_item(nodes);
     (1..nodes.len())
         .filter(|&i| {
             let n = &nodes[i];
@@ -89,6 +91,7 @@ fn checkable(nodes: &[UiNode]) -> Vec<usize> {
                 && !n.is_password
                 && !n.rect.is_empty()
                 && !in_title_bar[i]
+                && !in_menu[i]
                 && folded.chars().filter(|c| c.is_alphanumeric()).count() >= 2
                 && !text::is_cell_reference(&n.name)
         })
@@ -107,14 +110,8 @@ fn system_drawn(nodes: &[UiNode]) -> Vec<bool> {
 }
 
 /// Counts which way the evidence points. `axis` is the mirror line to test.
-fn count(
-    nodes: &[UiNode],
-    ocr: &[OcrLine],
-    axis: f64,
-    scale: f64,
-) -> (Votes, Vec<f64>, Vec<usize>) {
+fn count(nodes: &[UiNode], ocr: &[OcrLine], axis: f64, scale: f64) -> (Votes, Vec<usize>) {
     let mut votes = Votes::default();
-    let mut axes = Vec::new();
     let mut direct_nodes = Vec::new();
     let max_words = 4;
     let spans = spans(ocr, max_words);
@@ -123,7 +120,6 @@ fn count(
         let words = text::words(&n.name).len().clamp(1, max_words);
         let tol = ((8.0 * scale) as i32).max(n.rect.height() / 4);
         let (mut direct, mut mirrored) = (false, false);
-        let mut pair_axis = None;
         let flipped = mirror(&n.rect, axis);
         for (t, r) in &spans {
             if text::words(t).len() > words + 1 || !text::similar(t, &n.name) {
@@ -140,8 +136,6 @@ fn count(
             }
             if gap(r, &flipped) <= tol {
                 mirrored = true;
-                let (tc, nc) = (r.center().0, n.rect.center().0);
-                pair_axis = Some((tc + nc) / 2.0);
             }
         }
         match (direct, mirrored) {
@@ -149,22 +143,11 @@ fn count(
                 votes.direct += 1;
                 direct_nodes.push(i);
             }
-            (false, true) => {
-                votes.mirrored += 1;
-                axes.extend(pair_axis);
-            }
+            (false, true) => votes.mirrored += 1,
             _ => {} // no evidence, or the element sits on the axis
         }
     }
-    (votes, axes, direct_nodes)
-}
-
-fn median(mut v: Vec<f64>) -> Option<f64> {
-    if v.is_empty() {
-        return None;
-    }
-    v.sort_by(f64::total_cmp);
-    Some(v[v.len() / 2])
+    (votes, direct_nodes)
 }
 
 /// Looks for a right-to-left interface: a mirrored window style, or OCR text
@@ -194,15 +177,12 @@ pub fn check(window: &WindowInfo, nodes: &[UiNode], ocr: &[OcrLine]) -> (Verdict
         1.0
     };
     let centre = window.rect.center().0;
-    let (votes, axes, _) = count(nodes, ocr, centre, scale);
+    let (votes, _) = count(nodes, ocr, centre, scale);
     if votes.mirrored >= MIN_VOTES && votes.mirrored > 2 * votes.direct {
-        let axis = median(axes).unwrap_or(centre);
-        // Confirm with the refined axis before trusting it.
-        let (again, _, _) = count(nodes, ocr, axis, scale);
-        if again.mirrored >= MIN_VOTES && again.mirrored > 2 * again.direct {
-            return (Verdict::Mirrored { axis }, again);
-        }
-        return (Verdict::Unverified, again);
+        // The window's centre is the mirror line. Working it out from the text
+        // instead is off by several pixels, because text is rarely centred in its
+        // box, and twice that error lands on the control next door.
+        return (Verdict::Mirrored { axis: centre }, votes);
     }
     if votes.direct >= MIN_VOTES && votes.direct > 2 * votes.mirrored {
         return (Verdict::Trusted, votes);
@@ -215,17 +195,19 @@ pub fn check(window: &WindowInfo, nodes: &[UiNode], ocr: &[OcrLine]) -> (Verdict
 }
 
 /// Flips mirrored rectangles in place. The window itself, the title bar (drawn
-/// by Windows) and elements whose text OCR found exactly where they say stay put.
+/// by Windows), open menus ([`popups::place`] moves those) and elements whose text OCR
+/// found exactly where they say stay put.
 pub fn apply(window: &WindowInfo, nodes: &mut [UiNode], ocr: &[OcrLine], axis: f64) {
     let scale = if window.scale > 0.0 {
         window.scale
     } else {
         1.0
     };
-    let (_, _, direct) = count(nodes, ocr, axis, scale);
+    let (_, direct) = count(nodes, ocr, axis, scale);
     let system = system_drawn(nodes);
+    let in_menu = popups::under_menu_item(nodes);
     for i in 1..nodes.len() {
-        if system[i] || direct.contains(&i) || nodes[i].rect.is_empty() {
+        if system[i] || in_menu[i] || direct.contains(&i) || nodes[i].rect.is_empty() {
             continue;
         }
         nodes[i].rect = mirror(&nodes[i].rect, axis);
@@ -359,7 +341,7 @@ pub(crate) mod tests {
             let x = 10 + k as i32 * 60;
             nodes.push(node("MenuItem", n, Rect::from_xywh(x, 35, 50, 20), Some(0)));
             // Drawn mirrored across the window: 1920 - x - 50.
-            words.push((*n, Rect::from_xywh(1920 - x - 50 + 5, 38, 40, 14)));
+            words.push((*n, Rect::from_xywh(1920 - x - 50 + 5, 38, 25, 14)));
         }
         // Bold: an icon, no text; reported at x=300, drawn near x=1620.
         nodes.push(node(
@@ -382,7 +364,8 @@ pub(crate) mod tests {
         let Verdict::Mirrored { axis } = verdict else {
             panic!("{verdict:?}")
         };
-        assert!((axis - 960.0).abs() <= 3.0, "axis {axis}");
+        // The window's centre, although the text sits off-centre in its boxes.
+        assert_eq!(axis, 960.0);
         apply(&w, &mut nodes, &ocr, axis);
         // Bold moves to the right side, near x=1620.
         let bold = nodes.iter().find(|n| n.name == "غامق").unwrap();

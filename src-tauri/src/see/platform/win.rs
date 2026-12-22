@@ -11,9 +11,9 @@
 //! never requested, and both English and Arabic OCR engines.
 
 use std::cell::Cell;
-use std::collections::VecDeque;
 use std::ffi::c_void;
-use std::time::{Duration, Instant};
+use std::rc::Rc;
+use std::time::Duration;
 
 use windows::Globalization::Language;
 use windows::Graphics::Imaging::{BitmapPixelFormat, SoftwareBitmap};
@@ -45,16 +45,18 @@ use windows::Win32::UI::HiDpi::{
     DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, GetDpiForWindow, SetThreadDpiAwarenessContext,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
-    EnumChildWindows, GA_ROOT, GW_HWNDNEXT, GW_OWNER, GWL_EXSTYLE, GetAncestor, GetClassNameW,
-    GetForegroundWindow, GetWindow, GetWindowLongW, GetWindowRect, GetWindowTextW,
-    GetWindowThreadProcessId, IsIconic, IsWindow, IsWindowVisible, WS_EX_LAYOUTRTL,
-    WS_EX_TOOLWINDOW, WindowFromPoint,
+    EnumChildWindows, GA_ROOT, GW_HWNDNEXT, GW_HWNDPREV, GW_OWNER, GWL_EXSTYLE, GWL_STYLE,
+    GetAncestor, GetClassNameW, GetForegroundWindow, GetWindow, GetWindowLongW, GetWindowRect,
+    GetWindowTextW, GetWindowThreadProcessId, IsIconic, IsWindow, IsWindowVisible, WS_CAPTION,
+    WS_EX_LAYOUTRTL, WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_EX_TRANSPARENT, WindowFromPoint,
 };
 use windows::core::{BOOL, BSTR, HSTRING, Interface, PWSTR};
 
 use super::{Captured, PointedElement, SeeError, Target, WalkLimits, WindowReader};
 use crate::see::ocr::RawLine;
+use crate::see::popups::Popup;
 use crate::see::types::{Image, OcrWord, Rect, UiNode, WindowInfo};
+use crate::see::walk::{Element, has_page, walk};
 
 /// PW_RENDERFULLCONTENT: lets PrintWindow capture GPU-drawn (DirectComposition) windows.
 const PW_RENDERFULLCONTENT: u32 = 0x2;
@@ -276,6 +278,66 @@ fn is_app_window(h: HWND, skip_process: u32) -> bool {
         return false;
     }
     process_id(h) != skip_process && !visible_frame(h).is_empty()
+}
+
+/// Class of the menus Windows itself draws. They have no owner.
+const SYSTEM_MENU: &str = "#32768";
+
+/// Whether `h` is a menu or drop-down open over `main`: a visible window of the same
+/// thread, without a caption, owned by `main` directly or through another menu.
+fn is_popup_of(h: HWND, main: HWND, thread: u32) -> bool {
+    if h == main
+        || !unsafe { IsWindowVisible(h) }.as_bool()
+        || unsafe { GetWindowThreadProcessId(h, None) } != thread
+        || is_cloaked(h)
+    {
+        return false;
+    }
+    if class_name(h) == SYSTEM_MENU {
+        return true;
+    }
+    let has_caption =
+        |h: HWND| unsafe { GetWindowLongW(h, GWL_STYLE) } as u32 & WS_CAPTION.0 == WS_CAPTION.0;
+    // Shadows let the mouse through; tooltips stay on top of everything.
+    let ex = unsafe { GetWindowLongW(h, GWL_EXSTYLE) } as u32;
+    if has_caption(h) || ex & (WS_EX_TRANSPARENT.0 | WS_EX_TOPMOST.0) != 0 {
+        return false;
+    }
+    let mut at = h;
+    for _ in 0..6 {
+        match unsafe { GetWindow(at, GW_OWNER) } {
+            Ok(o) if o == main => return true,
+            // A dialog's own menu belongs to the dialog, not to the window behind it.
+            Ok(o) if !o.is_invalid() && !has_caption(o) => at = o,
+            _ => return false,
+        }
+    }
+    false
+}
+
+/// Most menus read at once: a menu and its submenus.
+const MAX_POPUPS: usize = 6;
+
+/// Menus and drop-downs open over `main`, front to back.
+fn popup_windows(main: HWND) -> Vec<HWND> {
+    let thread = unsafe { GetWindowThreadProcessId(main, None) };
+    let mut found = Vec::new();
+    // Going up from the window meets the nearest first; menus are always above it.
+    let mut above = unsafe { GetWindow(main, GW_HWNDPREV) }.ok();
+    for _ in 0..500 {
+        let Some(h) = above.filter(|h| !h.is_invalid()) else {
+            break;
+        };
+        if is_popup_of(h, main, thread) && !visible_frame(h).is_empty() {
+            found.push(h);
+            if found.len() == MAX_POPUPS {
+                break;
+            }
+        }
+        above = unsafe { GetWindow(h, GW_HWNDPREV) }.ok();
+    }
+    found.reverse();
+    found
 }
 
 /// Title of the top window that owns `h` (a dialog's main window), or empty.
@@ -605,43 +667,97 @@ fn node_of(el: &IUIAutomationElement, depth: u32, parent: Option<usize>) -> UiNo
     }
 }
 
-fn walk(h: HWND, limits: &WalkLimits) -> Result<Vec<UiNode>, SeeError> {
-    let a = automation()?;
-    let cache = cache_request(&a)?;
-    let walker = unsafe { a.ControlViewWalker() }.map_err(|e| os("ControlViewWalker", e))?;
-    let root = unsafe { a.ElementFromHandle(h) }.map_err(|e| os("ElementFromHandle", e))?;
-    let root = unsafe { root.BuildUpdatedCache(&cache) }.map_err(|e| os("BuildUpdatedCache", e))?;
-    let deadline = Instant::now() + Duration::from_millis(limits.budget_ms);
+/// How often, and how far apart, a browser is asked again for a page it has not built
+/// the tree of yet.
+const PAGE_TRIES: u32 = 5;
+const PAGE_WAIT: Duration = Duration::from_millis(300);
 
-    let mut nodes = vec![node_of(&root, 0, None)];
-    let mut queue: VecDeque<(IUIAutomationElement, usize, u32)> = VecDeque::new();
-    queue.push_back((root, 0, 0));
-    while let Some((el, index, depth)) = queue.pop_front() {
-        if depth >= limits.max_depth || nodes.len() >= limits.max_nodes || Instant::now() > deadline
-        {
-            continue;
-        }
-        // Do not descend into hidden, empty subtrees.
-        if index > 0 && nodes[index].offscreen && nodes[index].rect.is_empty() {
-            continue;
-        }
-        let mut child = unsafe { walker.GetFirstChildElementBuildCache(&el, &cache) }.ok();
-        let mut count = 0usize;
-        while let Some(c) = child {
-            if count >= limits.max_children_per_node
-                || nodes.len() >= limits.max_nodes
-                || Instant::now() > deadline
-            {
-                break;
+/// What reading elements needs, shared by all elements of one read.
+struct Reading {
+    cache: IUIAutomationCacheRequest,
+    walker: IUIAutomationTreeWalker,
+    shown: IUIAutomationCondition,
+    hidden: IUIAutomationCondition,
+}
+
+impl Reading {
+    fn new(a: &IUIAutomation) -> Result<Self, SeeError> {
+        let offscreen = |value: bool| -> windows::core::Result<IUIAutomationCondition> {
+            unsafe {
+                let is =
+                    a.CreatePropertyCondition(UIA_IsOffscreenPropertyId, &VARIANT::from(value))?;
+                a.CreateAndCondition(&a.ControlViewCondition()?, &is)
             }
-            nodes.push(node_of(&c, depth + 1, Some(index)));
-            let next = unsafe { walker.GetNextSiblingElementBuildCache(&c, &cache) }.ok();
-            queue.push_back((c, nodes.len() - 1, depth + 1));
-            child = next;
-            count += 1;
+        };
+        Ok(Self {
+            cache: cache_request(a)?,
+            walker: unsafe { a.ControlViewWalker() }.map_err(|e| os("ControlViewWalker", e))?,
+            shown: offscreen(false).map_err(|e| os("CreateCondition", e))?,
+            hidden: offscreen(true).map_err(|e| os("CreateCondition", e))?,
+        })
+    }
+}
+
+struct Live {
+    el: IUIAutomationElement,
+    with: Rc<Reading>,
+}
+
+impl Live {
+    fn of(&self, el: IUIAutomationElement) -> Live {
+        Live {
+            el,
+            with: self.with.clone(),
         }
     }
-    Ok(nodes)
+
+    fn find(&self, which: &IUIAutomationCondition) -> Option<Vec<Live>> {
+        unsafe {
+            let found = self
+                .el
+                .FindAllBuildCache(TreeScope_Children, which, &self.with.cache)
+                .ok()?;
+            let n = found.Length().ok()?;
+            Some(
+                (0..n)
+                    .filter_map(|i| found.GetElement(i).ok())
+                    .map(|el| self.of(el))
+                    .collect(),
+            )
+        }
+    }
+}
+
+impl Element for Live {
+    fn node(&self, depth: u32, parent: Option<usize>) -> UiNode {
+        node_of(&self.el, depth, parent)
+    }
+
+    fn children(&self) -> impl Iterator<Item = Self> {
+        let Reading { cache, walker, .. } = &*self.with;
+        let first = unsafe { walker.GetFirstChildElementBuildCache(&self.el, cache) }.ok();
+        std::iter::successors(first, move |c| {
+            unsafe { walker.GetNextSiblingElementBuildCache(c, cache) }.ok()
+        })
+        .map(|el| self.of(el))
+    }
+
+    fn shown_children(&self) -> Option<Vec<Self>> {
+        self.find(&self.with.shown)
+    }
+
+    fn hidden_children(&self) -> Vec<Self> {
+        self.find(&self.with.hidden).unwrap_or_default()
+    }
+}
+
+fn read_tree(h: HWND, limits: &WalkLimits, web: bool) -> Result<Vec<UiNode>, SeeError> {
+    let a = automation()?;
+    let with = Rc::new(Reading::new(&a)?);
+    let root = unsafe { a.ElementFromHandle(h) }.map_err(|e| os("ElementFromHandle", e))?;
+    let el =
+        unsafe { root.BuildUpdatedCache(&with.cache) }.map_err(|e| os("BuildUpdatedCache", e))?;
+    Ok(walk(Live { el, with }, limits, web))
 }
 
 /// How many groups above a pointed control are named in a lesson.
@@ -786,6 +902,33 @@ impl WindowReader for Backend {
         }
     }
 
+    fn accessible_names(&self, window: &WindowInfo) -> Vec<String> {
+        prepare_thread();
+        let limits = WalkLimits {
+            max_nodes: 20,
+            max_depth: 1,
+            ..WalkLimits::default()
+        };
+        read_tree(hwnd(window.handle), &limits, false)
+            .map(|nodes| nodes.into_iter().map(|n| n.name).collect())
+            .unwrap_or_default()
+    }
+
+    fn popups(&self, window: &WindowInfo) -> Vec<Popup> {
+        prepare_thread();
+        popup_windows(hwnd(window.handle))
+            .into_iter()
+            .map(|h| {
+                let rect = visible_frame(h);
+                let image = print_window(h, rect)
+                    .ok()
+                    .filter(|i| !crate::see::image::is_blank(i))
+                    .or_else(|| screen_copy(rect).ok());
+                Popup { rect, image }
+            })
+            .collect()
+    }
+
     fn capture(&self, window: &WindowInfo) -> Result<Captured, SeeError> {
         prepare_thread();
         let h = hwnd(window.handle);
@@ -818,7 +961,16 @@ impl WindowReader for Backend {
         if !unsafe { IsWindow(Some(h)) }.as_bool() {
             return Err(SeeError::WindowGone);
         }
-        walk(h, limits)
+        let web = crate::see::is_browser(&window.process_name);
+        let mut nodes = read_tree(h, limits, web)?;
+        // The read above made the browser start on its page's tree; give it a moment.
+        let mut tries = 0;
+        while web && !has_page(&nodes) && tries < PAGE_TRIES {
+            std::thread::sleep(PAGE_WAIT);
+            nodes = read_tree(h, limits, web)?;
+            tries += 1;
+        }
+        Ok(nodes)
     }
 
     fn ocr_languages(&self) -> Vec<String> {

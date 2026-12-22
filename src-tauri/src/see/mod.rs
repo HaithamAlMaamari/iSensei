@@ -15,8 +15,10 @@ pub mod geometry;
 pub mod image;
 pub mod ocr;
 pub mod platform;
+pub mod popups;
 pub mod text;
 pub mod types;
+pub mod walk;
 
 use std::sync::mpsc;
 use std::time::{Duration, Instant};
@@ -24,7 +26,7 @@ use std::time::{Duration, Instant};
 use tauri::App;
 
 use self::platform::{SeeError, Target, WalkLimits, WindowReader};
-use self::types::{Snapshot, Status, Timings};
+use self::types::{Snapshot, Status, Timings, WindowInfo};
 
 /// Called once at startup from [`crate::run`].
 pub fn setup(_app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
@@ -56,6 +58,34 @@ impl Default for ReadOptions {
     }
 }
 
+/// Browsers, whose windows hold web pages: many more controls than an app's own.
+const BROWSERS: [&str; 7] = [
+    "chrome.exe",
+    "chromium.exe",
+    "msedge.exe",
+    "brave.exe",
+    "vivaldi.exe",
+    "opera.exe",
+    "firefox.exe",
+];
+
+pub fn is_browser(process_name: &str) -> bool {
+    BROWSERS.contains(&process_name.to_ascii_lowercase().as_str())
+}
+
+/// Windows whose pop-ups are never captured: browsers, and other programs built on
+/// the same engines, known by the class of their windows. Theirs also hold saved
+/// addresses, cards and passwords offered for a form, and password managers.
+fn has_web_popups(window: &WindowInfo) -> bool {
+    is_browser(&window.process_name)
+        || window.class_name.starts_with("Chrome_WidgetWin")
+        || window.class_name == "MozillaWindowClass"
+}
+
+/// Most candidates listed for a browser window. A busy page has more controls in
+/// view than the default cap allows for an app.
+const MAX_WEB_CANDIDATES: usize = 300;
+
 fn ms(since: Instant) -> u64 {
     since.elapsed().as_millis() as u64
 }
@@ -65,6 +95,7 @@ fn empty(platform: &'static str, status: Status) -> Snapshot {
         platform,
         status,
         window: None,
+        menus: Vec::new(),
         image: None,
         nodes: Vec::new(),
         ocr_lines: Vec::new(),
@@ -73,6 +104,18 @@ fn empty(platform: &'static str, status: Status) -> Snapshot {
         ocr_languages: Vec::new(),
         timings: Timings::default(),
     }
+}
+
+/// `snap` for a window that must not be read. Its title goes too: in a browser it is
+/// the page's.
+fn private(mut snap: Snapshot, why: &str) -> Snapshot {
+    snap.status = Status::Private;
+    snap.warnings.push(why.into());
+    if let Some(w) = snap.window.as_mut() {
+        w.title.clear();
+        w.owner_title.clear();
+    }
+    snap
 }
 
 /// Picks the installed tag for each wanted language prefix (`en` → `en-US`).
@@ -124,11 +167,18 @@ pub fn read_window<R: WindowReader>(
         snap.status = Status::Elevated;
         return Ok(snap);
     }
-    if let Some(why) = crate::privacy::blocked_window(&window) {
-        // WP7: password managers, credential prompts, private browsing: never read.
-        snap.status = Status::Private;
-        snap.warnings.push(why.into());
-        return Ok(snap);
+    // WP7: password managers, credential prompts, private browsing: never read.
+    let check_name = crate::privacy::needs_accessible_name(&window);
+    let blocked = crate::privacy::blocked_window(&window).or_else(|| {
+        (check_name
+            && reader
+                .accessible_names(&window)
+                .iter()
+                .any(|n| crate::privacy::private_accessible_name(n)))
+        .then_some("private_browsing")
+    });
+    if let Some(why) = blocked {
+        return Ok(private(snap, why));
     }
 
     // Capture.
@@ -145,6 +195,22 @@ pub fn read_window<R: WindowReader>(
             snap.warnings.push(format!("capture_failed: {e}"));
             None
         }
+    };
+    // Menus open over the window are windows of their own; add them to the picture.
+    let popups = if has_web_popups(&window) {
+        Vec::new()
+    } else {
+        reader.popups(&window)
+    };
+    let image = image.map(|img| {
+        let (img, drawn) = popups::compose(window.rect, img, &popups);
+        snap.menus = drawn;
+        img
+    });
+    // What the picture shows. `window` stays the app window itself.
+    let view = WindowInfo {
+        rect: snap.view(),
+        ..window.clone()
     };
     timings.capture = ms(t);
     let image_blank = image.as_ref().is_none_or(image::is_blank);
@@ -163,6 +229,22 @@ pub fn read_window<R: WindowReader>(
         }
     };
     timings.accessibility = ms(t);
+    if check_name {
+        // The picture taken above is dropped here, before anything else sees it.
+        if nodes.len() <= 1 {
+            // Without its tree there is no telling whether the window is private.
+            snap.status = Status::Unreadable;
+            return Ok(snap);
+        }
+        if nodes
+            .iter()
+            .filter(|n| n.depth <= 1)
+            .any(|n| crate::privacy::private_accessible_name(&n.name))
+        {
+            // The browser had not named its window yet a moment ago.
+            return Ok(private(snap, "private_browsing"));
+        }
+    }
     if nodes.len() >= opts.walk.max_nodes {
         snap.warnings.push("accessibility_node_cap_reached".into());
     }
@@ -190,7 +272,7 @@ pub fn read_window<R: WindowReader>(
                 Ok(raw) => per_engine.push(ocr::finish_lines(
                     raw,
                     f64::from(factor),
-                    (window.rect.left, window.rect.top),
+                    (view.rect.left, view.rect.top),
                     &lang,
                 )),
                 Err(e) => snap.warnings.push(format!("ocr_failed {lang}: {e}")),
@@ -203,6 +285,7 @@ pub fn read_window<R: WindowReader>(
     // Some apps mirror what they draw for Arabic but report unmirrored boxes.
     // Check the tree against OCR (true pixels); reuse the verdict on quick
     // re-reads without OCR.
+    let mut mirrored = false;
     if nodes.len() > 1 {
         let verdict = if opts.skip_ocr {
             geometry::recall(&window)
@@ -219,6 +302,7 @@ pub fn read_window<R: WindowReader>(
         };
         match verdict {
             Some(geometry::Verdict::Mirrored { axis }) => {
+                mirrored = true;
                 geometry::apply(&window, &mut nodes, &snap.ocr_lines, axis);
                 snap.warnings.push("geometry_mirrored_fixed".into());
             }
@@ -245,9 +329,16 @@ pub fn read_window<R: WindowReader>(
         }
     }
 
+    popups::place(&mut nodes, &popups, window.scale, mirrored);
+    popups::hide_covered(&mut nodes, &popups);
+
     // Candidates.
     let t = Instant::now();
-    let built = candidates::build(&window, &nodes, &snap.ocr_lines, &opts.candidates);
+    let mut build_opts = opts.candidates.clone();
+    if is_browser(&window.process_name) {
+        build_opts.max_candidates = build_opts.max_candidates.max(MAX_WEB_CANDIDATES);
+    }
+    let built = candidates::build(&view, &nodes, &snap.ocr_lines, &build_opts);
     timings.candidates = ms(t);
     if built.dropped_by_cap > 0 {
         snap.warnings.push(format!(
@@ -275,7 +366,7 @@ pub fn read_window<R: WindowReader>(
         .retain(|l| !masked.iter().any(|m| l.rect.fraction_inside(m) > 0.3));
     let mut image = image;
     if let Some(img) = image.as_mut() {
-        image::mask(img, (window.rect.left, window.rect.top), &masked);
+        image::mask(img, (view.rect.left, view.rect.top), &masked);
     }
     snap.image = if opts.keep_image { image } else { None };
     // WP7: hide secret-looking text and secret fields in text and image.

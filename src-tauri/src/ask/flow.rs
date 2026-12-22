@@ -313,7 +313,7 @@ fn run_timed(
             return out;
         }
     };
-    let verdict = recheck(&window, &chosen, &after, eyes.foreground());
+    let verdict = recheck(&window, &snap.menus, &chosen, &after, eyes.foreground());
     t.recheck = ms(step);
     match verdict {
         Recheck::Here(r) => {
@@ -341,12 +341,13 @@ fn status_reason(s: Status) -> String {
 pub fn request(q: &Question, snap: &Snapshot) -> Value {
     let text: String = q.text.trim().chars().take(MAX_QUESTION_CHARS).collect();
     let window = snap.window.as_ref();
-    let wrect = window.map(|w| w.rect).unwrap_or_default();
+    // The area the image shows, so open menus past the window's edge are in it.
+    let view = snap.view();
     let candidates: Vec<_> = snap.candidates.iter().take(MAX_CANDIDATES).collect();
     let mut snapshot = json!({
         "status": snap.status,
         "window": {
-            "rect": wrect,
+            "rect": view,
             "rtl_layout": window.is_some_and(|w| w.rtl_layout),
             // Picks the app's recorded lessons. A program name, never a title.
             "process": window.map(|w| w.process_name.as_str()).unwrap_or_default(),
@@ -356,7 +357,7 @@ pub fn request(q: &Question, snap: &Snapshot) -> Value {
             "module": window.map(WindowInfo::app_module).unwrap_or_default(),
         },
         "candidates": candidates,
-        "controls": controls(snap, &wrect),
+        "controls": controls(snap, &view),
     });
     if let Some(img) = snap.image.as_ref() {
         snapshot["image"] = image_json(img);
@@ -365,7 +366,7 @@ pub fn request(q: &Question, snap: &Snapshot) -> Value {
 }
 
 /// Everything the grounder's raw point may land on: accessibility elements and OCR lines.
-fn controls(snap: &Snapshot, window: &Rect) -> Vec<Value> {
+fn controls(snap: &Snapshot, view: &Rect) -> Vec<Value> {
     let tree = snap
         .nodes
         .iter()
@@ -378,7 +379,7 @@ fn controls(snap: &Snapshot, window: &Rect) -> Vec<Value> {
         .map(|l| (l.text.as_str(), "Text", l.rect));
     tree.chain(text)
         .filter_map(|(name, control_type, r)| {
-            let r = r.intersection(window);
+            let r = r.intersection(view);
             (!r.is_empty()).then(|| json!({"name": name, "control_type": control_type, "rect": r}))
         })
         .take(MAX_CONTROLS)

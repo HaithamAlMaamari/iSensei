@@ -500,6 +500,7 @@ fn snapshot_status_reads_as_snake_case() {
         platform: "fake",
         status: Status::NoAppWindow,
         window: None,
+        menus: vec![],
         image: None,
         nodes: vec![],
         ocr_lines: vec![],

@@ -245,10 +245,10 @@ impl Session {
         // The picture only if the window read still shows this control where it was
         // clicked; a menu that closed already would give the wrong picture.
         if let Some((s, _)) = seen
-            && let (Some(img), Some(w)) = (s.image.as_ref(), s.window.as_ref())
+            && let Some(img) = s.image.as_ref()
         {
             params["image"] = crate::ask::flow::image_json(img);
-            params["window_rect"] = json!(w.rect);
+            params["window_rect"] = json!(s.view());
             params["target_rect"] = json!(node.rect);
         }
         self.step(sink, params)

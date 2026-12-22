@@ -3,6 +3,7 @@ use std::path::{Path, PathBuf};
 use super::*;
 use crate::see::ocr::RawLine;
 use crate::see::platform::{Captured, SeeError, Target, WalkLimits, WindowReader};
+use crate::see::popups::Popup;
 use crate::see::types::{Image, OcrLine, OcrWord, Status, Timings, UiNode};
 use crate::see::{ReadOptions, read_window};
 
@@ -79,6 +80,7 @@ fn snap(candidates: Vec<Candidate>, ocr_lines: Vec<OcrLine>) -> Snapshot {
         platform: "test",
         status: Status::Ok,
         window: Some(win("scalc.exe", "Budget.ods - LibreOffice Calc")),
+        menus: vec![],
         image: Some(white()),
         nodes: Vec::new(),
         ocr_lines,
@@ -262,6 +264,40 @@ fn private_apps_and_private_browsing_are_blocked() {
 }
 
 #[test]
+fn incognito_is_told_from_the_accessible_name() {
+    for name in [
+        "Example Domain - Google Chrome (Incognito)",
+        "Example Domain - Google Chrome Beta (Incognito)",
+        "Example Domain - Google Chrome (Navigation priv\u{e9}e)",
+        "Example Domain - Google Chrome (anonym)",
+        "Example Domain - Google Chrome (\u{200f}التصفّح المتخفي\u{200f})",
+        "\u{202b}Example Domain - Google Chrome (التصفّح المتخفي)\u{202c}",
+        "Example Domain - Google Chrome (التصفح المتخفي)",
+        "Example Domain - Microsoft Edge (InPrivate)",
+        "Example Domain - Google Chrome（シークレット）",
+        "Example Domain - Brave (Private)",
+        "Notes (Incognito)",
+    ] {
+        assert!(private_accessible_name(name), "{name}");
+    }
+    for name in [
+        "",
+        "Example Domain - Google Chrome",
+        "What is Incognito? (Incognito mode) - Google Chrome",
+        "Example Domain - Google Chrome - Work (new)",
+        "Report (final)",
+        "Google Chrome (a browser) - Wikipedia - Google Chrome",
+    ] {
+        assert!(!private_accessible_name(name), "{name}");
+    }
+    assert!(needs_accessible_name(&win(
+        "Chrome.exe",
+        "Example Domain - Google Chrome"
+    )));
+    assert!(!needs_accessible_name(&win("scalc.exe", "Untitled 1")));
+}
+
+#[test]
 fn shared_cases_match_the_sidecar() {
     let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("src/privacy/vectors.json");
     let data: serde_json::Value =
@@ -281,6 +317,9 @@ fn shared_cases_match_the_sidecar() {
 struct Fake {
     window: WindowInfo,
     allow_capture: bool,
+    /// The name of the pane in the window on the first ask, and in the tree read later.
+    names: (Option<&'static str>, &'static str),
+    menu_open: bool,
 }
 
 impl WindowReader for Fake {
@@ -289,6 +328,25 @@ impl WindowReader for Fake {
     }
     fn find_window(&self, _t: Target) -> Result<Option<WindowInfo>, SeeError> {
         Ok(Some(self.window.clone()))
+    }
+    fn accessible_names(&self, w: &WindowInfo) -> Vec<String> {
+        // As in Chrome: the window's own name is its title, the pane in it says more.
+        let pane = self.names.0.map(str::to_owned);
+        std::iter::once(w.title.clone()).chain(pane).collect()
+    }
+    fn popups(&self, w: &WindowInfo) -> Vec<Popup> {
+        assert!(
+            w.process_name != "chrome.exe" && w.class_name != "Chrome_WidgetWin_1",
+            "a browser's pop-ups hold saved addresses, cards and passwords"
+        );
+        if !self.menu_open {
+            return Vec::new();
+        }
+        // An open menu, sticking out 40 px to the left of the window.
+        vec![Popup {
+            rect: Rect::from_xywh(w.rect.left - 40, w.rect.top, 60, 30),
+            image: Some(Image::filled(60, 30, [9, 9, 9, 255])),
+        }]
     }
     fn capture(&self, _w: &WindowInfo) -> Result<Captured, SeeError> {
         assert!(
@@ -322,10 +380,17 @@ impl WindowReader for Fake {
         Ok(vec![
             node(
                 "Window",
-                "Shop",
+                &self.window.title,
                 Rect::from_xywh(100, 100, 400, 300),
                 0,
                 None,
+            ),
+            node(
+                "Pane",
+                self.names.1,
+                Rect::from_xywh(100, 100, 400, 300),
+                1,
+                Some(0),
             ),
             node(
                 "Button",
@@ -368,6 +433,8 @@ fn read_window_hides_card_numbers_before_returning() {
     let fake = Fake {
         window: win("shop.exe", "Checkout"),
         allow_capture: true,
+        names: (None, "Shop"),
+        menu_open: false,
     };
     let s = read_window(&fake, Target::Handle(1), &ReadOptions::default()).unwrap();
     assert!(s.status.can_point(), "{:?}", s.status);
@@ -379,15 +446,91 @@ fn read_window_hides_card_numbers_before_returning() {
 }
 
 #[test]
+fn secrets_are_painted_over_with_a_menu_open_past_the_edge() {
+    let fake = Fake {
+        window: win("shop.exe", "Checkout"),
+        allow_capture: true,
+        names: (None, "Shop"),
+        menu_open: true,
+    };
+    let s = read_window(&fake, Target::Handle(1), &ReadOptions::default()).unwrap();
+    // The window keeps its own place; only the picture is wider.
+    assert_eq!(
+        s.window.as_ref().unwrap().rect,
+        Rect::from_xywh(100, 100, 400, 300)
+    );
+    assert_eq!(s.view(), Rect::from_xywh(60, 100, 440, 300));
+    let img = s.image.as_ref().unwrap();
+    assert_eq!((img.width, img.height), (440, 300));
+    let at = |x: usize, y: usize| &img.bgra[(y * 440 + x) * 4..][..3];
+    assert_eq!(at(10, 10), [9, 9, 9]);
+    // The number sits at the same image pixels as without a menu, and so does its paint.
+    assert_eq!(at(115, 205), &GREY[..3]);
+    let all = format!("{:?} {:?}", s.candidates, s.ocr_lines);
+    assert!(!all.contains("4111"), "{all}");
+}
+
+#[test]
+fn popups_of_an_unlisted_browser_are_not_captured() {
+    let mut window = win("arc.exe", "Shop");
+    window.class_name = "Chrome_WidgetWin_1".into();
+    let fake = Fake {
+        window,
+        allow_capture: true,
+        names: (None, "Shop"),
+        menu_open: true,
+    };
+    let s = read_window(&fake, Target::Handle(1), &ReadOptions::default()).unwrap();
+    assert!(s.menus.is_empty());
+}
+
+#[test]
 fn read_window_never_captures_a_private_app() {
     let fake = Fake {
         window: win("1Password.exe", "1Password"),
         allow_capture: false,
+        names: (None, "1Password"),
+        menu_open: false,
     };
     let s = read_window(&fake, Target::Handle(1), &ReadOptions::default()).unwrap();
     assert_eq!(s.status, Status::Private);
     assert!(!s.status.can_point());
     assert!(s.image.is_none() && s.candidates.is_empty());
+}
+
+#[test]
+fn read_window_never_captures_an_incognito_window() {
+    let incognito = "Shop - Google Chrome (Incognito)";
+    let fake = Fake {
+        window: win("chrome.exe", "Shop - Google Chrome"),
+        allow_capture: false,
+        names: (Some(incognito), incognito),
+        menu_open: false,
+    };
+    let s = read_window(&fake, Target::Handle(1), &ReadOptions::default()).unwrap();
+    assert_eq!(s.status, Status::Private);
+
+    // Named only once the tree was read: what was captured is dropped.
+    let late = Fake {
+        window: win("chrome.exe", "Shop - Google Chrome"),
+        allow_capture: true,
+        names: (Some("Shop - Google Chrome"), incognito),
+        menu_open: false,
+    };
+    let s = read_window(&late, Target::Handle(1), &ReadOptions::default()).unwrap();
+    assert_eq!(s.status, Status::Private);
+    assert!(s.image.is_none() && s.nodes.is_empty() && s.candidates.is_empty());
+    assert_eq!(s.window.unwrap().title, "");
+
+    // An ordinary Chrome window is still read.
+    let normal = Fake {
+        window: win("chrome.exe", "Shop - Google Chrome"),
+        allow_capture: true,
+        names: (Some("Shop - Google Chrome"), "Shop - Google Chrome"),
+        menu_open: false,
+    };
+    let s = read_window(&normal, Target::Handle(1), &ReadOptions::default()).unwrap();
+    assert!(s.status.can_point(), "{:?}", s.status);
 }
 
 // ---- Screenshots never touch disk, and the core never calls the network. ----

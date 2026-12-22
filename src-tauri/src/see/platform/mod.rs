@@ -19,6 +19,7 @@ mod unsupported;
 pub use self::unsupported::Backend;
 
 use super::ocr::RawLine;
+use super::popups::Popup;
 use super::types::{Image, UiNode, WindowInfo};
 
 /// Which window to read.
@@ -109,6 +110,21 @@ pub trait WindowReader {
 
     /// Finds the window to read. `Ok(None)` when no app window is in front.
     fn find_window(&self, target: Target) -> Result<Option<WindowInfo>, SeeError>;
+
+    /// The names the window and the panes directly in it give accessibility tools,
+    /// which may say more than its title (Chrome marks Incognito only there). Empty
+    /// when they can't be read.
+    fn accessible_names(&self, window: &WindowInfo) -> Vec<String> {
+        let _ = window;
+        Vec::new()
+    }
+
+    /// Menus and drop-downs open over this window, front to back. They are windows of
+    /// their own, so [`WindowReader::capture`] does not have them. Never another app's.
+    fn popups(&self, window: &WindowInfo) -> Vec<Popup> {
+        let _ = window;
+        Vec::new()
+    }
 
     /// Captures only this window, never the whole screen. Overlay windows must
     /// not appear in it.

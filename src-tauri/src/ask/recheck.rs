@@ -47,11 +47,12 @@ const SIZE_SLACK: i32 = 2;
 
 /// Checks `chosen` against a fresh read of the same window.
 ///
-/// - `before`: the window as first read.
+/// - `before`: the window as first read, with the `menus` open over it then.
 /// - `after`: a fresh read of that window (accessibility tree only is enough).
 /// - `foreground`: the app window in front now, when it could be told.
 pub fn recheck(
     before: &WindowInfo,
+    menus: &[Rect],
     chosen: &Chosen,
     after: &Snapshot,
     foreground: Option<u64>,
@@ -77,8 +78,9 @@ pub fn recheck(
     let expected = shift(chosen.rect, dx, dy);
 
     // Prefer the accessibility tree: it says where the control really is now.
-    if let Some(found) = find_again(chosen, &expected, &after.nodes, &now.rect) {
-        return inside_window(found, &now.rect);
+    let view = after.view();
+    if let Some(found) = find_again(chosen, &expected, &after.nodes, &view) {
+        return inside_window(found, &view);
     }
 
     let tree_read = after.nodes.len() > 1;
@@ -87,10 +89,16 @@ pub fn recheck(
         // The tree was read and the control is not in it any more.
         return Recheck::Changed("control_gone");
     }
+    // Text in a menu that has closed, or now behind one that has opened.
+    let was_in = menus.iter().map(|m| shift(*m, dx, dy));
+    let menu_over = |r: Rect| expected.fraction_inside(&r) >= 0.5;
+    if was_in.clone().any(menu_over) != after.menus.iter().copied().any(menu_over) {
+        return Recheck::Changed("control_gone");
+    }
     // Text-only targets (OCR) or no tree now: trust the window geometry alone,
     // and only when the layout cannot have reflowed.
     if same_size {
-        inside_window(expected, &now.rect)
+        inside_window(expected, &view)
     } else {
         Recheck::Changed("window_resized")
     }
@@ -184,6 +192,7 @@ mod tests {
             platform: "fake",
             status: Status::Ok,
             window: Some(w),
+            menus: vec![],
             image: None,
             nodes: all,
             ocr_lines: vec![],
@@ -208,8 +217,61 @@ mod tests {
         let w = window(100, 100, 400, 300);
         let after = snap(w.clone(), vec![node("Button", "Bold", bold().rect)]);
         assert_eq!(
-            recheck(&w, &bold(), &after, Some(7)),
+            recheck(&w, &[], &bold(), &after, Some(7)),
             Recheck::Here(bold().rect)
+        );
+    }
+
+    #[test]
+    fn a_menu_closing_past_the_edge_does_not_shift_the_point() {
+        // The menu stuck out 40 px to the left and has closed since. Undo now sits
+        // beside Bold; the window itself has not moved.
+        let w = window(100, 100, 400, 300);
+        let menu = [Rect::from_xywh(60, 120, 200, 150)];
+        let undo = Rect::from_xywh(190, 110, 30, 30);
+        let after = snap(
+            w.clone(),
+            vec![
+                node("Button", "Undo", undo),
+                node("Button", "Bold", bold().rect),
+            ],
+        );
+        assert_eq!(
+            recheck(&w, &menu, &bold(), &after, Some(7)),
+            Recheck::Here(bold().rect)
+        );
+    }
+
+    #[test]
+    fn menu_text_needs_its_menu_still_open() {
+        let w = window(100, 100, 400, 300);
+        let menu = [Rect::from_xywh(60, 120, 200, 150)];
+        // Past the window's edge, so only inside it while the menu is open.
+        let row = Chosen {
+            name: "Save as".into(),
+            control_type: "Text".into(),
+            rect: Rect::from_xywh(65, 150, 60, 20),
+            source: Some(Source::Ocr),
+        };
+        let mut after = snap(w.clone(), vec![node("Button", "Bold", bold().rect)]);
+        assert_eq!(
+            recheck(&w, &menu, &row, &after, Some(7)),
+            Recheck::Changed("control_gone")
+        );
+        after.menus = menu.to_vec();
+        assert_eq!(
+            recheck(&w, &menu, &row, &after, Some(7)),
+            Recheck::Here(row.rect)
+        );
+        // Text beside the menu does not depend on it.
+        let label = Chosen {
+            rect: Rect::from_xywh(400, 300, 60, 20),
+            ..row
+        };
+        after.menus.clear();
+        assert_eq!(
+            recheck(&w, &menu, &label, &after, Some(7)),
+            Recheck::Here(label.rect)
         );
     }
 
@@ -219,7 +281,10 @@ mod tests {
         let moved = window(300, 150, 400, 300);
         let now = Rect::from_xywh(350, 160, 30, 30);
         let after = snap(moved, vec![node("Button", "Bold", now)]);
-        assert_eq!(recheck(&w, &bold(), &after, Some(7)), Recheck::Here(now));
+        assert_eq!(
+            recheck(&w, &[], &bold(), &after, Some(7)),
+            Recheck::Here(now)
+        );
     }
 
     #[test]
@@ -230,7 +295,7 @@ mod tests {
             vec![node("Button", "Italic", Rect::from_xywh(400, 110, 30, 30))],
         );
         assert_eq!(
-            recheck(&w, &bold(), &after, Some(7)),
+            recheck(&w, &[], &bold(), &after, Some(7)),
             Recheck::Changed("control_gone")
         );
     }
@@ -241,7 +306,7 @@ mod tests {
         let w = window(100, 100, 400, 300);
         let after = snap(w.clone(), vec![node("Button", "", bold().rect)]);
         assert_eq!(
-            recheck(&w, &bold(), &after, None),
+            recheck(&w, &[], &bold(), &after, None),
             Recheck::Here(bold().rect)
         );
     }
@@ -251,19 +316,19 @@ mod tests {
         let w = window(100, 100, 400, 300);
         let after = snap(w.clone(), vec![node("Button", "Bold", bold().rect)]);
         assert_eq!(
-            recheck(&w, &bold(), &after, Some(99)),
+            recheck(&w, &[], &bold(), &after, Some(99)),
             Recheck::Changed("not_in_front")
         );
         let mut gone = after.clone();
         gone.window = None;
         assert_eq!(
-            recheck(&w, &bold(), &gone, Some(7)),
+            recheck(&w, &[], &bold(), &gone, Some(7)),
             Recheck::Changed("window_gone")
         );
         let mut min = after.clone();
         min.window.as_mut().unwrap().minimized = true;
         assert_eq!(
-            recheck(&w, &bold(), &min, Some(7)),
+            recheck(&w, &[], &bold(), &min, Some(7)),
             Recheck::Changed("minimized")
         );
     }
@@ -279,12 +344,12 @@ mod tests {
         };
         let moved = snap(window(120, 100, 400, 300), vec![]);
         assert_eq!(
-            recheck(&w, &sheet, &moved, Some(7)),
+            recheck(&w, &[], &sheet, &moved, Some(7)),
             Recheck::Here(Rect::from_xywh(130, 380, 30, 12))
         );
         let resized = snap(window(100, 100, 300, 300), vec![]);
         assert_eq!(
-            recheck(&w, &sheet, &resized, Some(7)),
+            recheck(&w, &[], &sheet, &resized, Some(7)),
             Recheck::Changed("window_resized")
         );
     }
@@ -301,7 +366,7 @@ mod tests {
         c.rect = Rect::from_xywh(90, 90, 8, 8);
         let after = snap(w.clone(), vec![]);
         assert_eq!(
-            recheck(&w, &c, &after, Some(7)),
+            recheck(&w, &[], &c, &after, Some(7)),
             Recheck::Changed("off_window")
         );
     }

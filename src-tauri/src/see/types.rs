@@ -354,6 +354,8 @@ pub struct Snapshot {
     pub platform: &'static str,
     pub status: Status,
     pub window: Option<WindowInfo>,
+    /// Menus open over the window that are drawn into the image, front to back.
+    pub menus: Vec<Rect>,
     /// In memory only; never serialised, logged or written to disk by the product.
     pub image: Option<Image>,
     pub nodes: Vec<UiNode>,
@@ -363,6 +365,14 @@ pub struct Snapshot {
     pub warnings: Vec<String>,
     pub ocr_languages: Vec<String>,
     pub timings: Timings,
+}
+
+impl Snapshot {
+    /// The area the image shows: the window, and any open menu past its edge.
+    pub fn view(&self) -> Rect {
+        let window = self.window.as_ref().map(|w| w.rect).unwrap_or_default();
+        self.menus.iter().fold(window, |a, m| a.union(m))
+    }
 }
 
 #[cfg(test)]
