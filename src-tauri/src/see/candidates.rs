@@ -145,8 +145,8 @@ struct Work {
     priority: u8,
 }
 
-/// LibreOffice's sidebar puts the same "More Options" button in every section, and the
-/// section's title is a tick box on the same row, not a group around it. Without that
+/// LibreOffice Writer's sidebar puts the same "More Options" button in every section, and
+/// the section's title is a tick box on the same row, not a group around it. Without that
 /// title nothing tells the buttons apart.
 fn name_sections(work: &mut [Work], scale: f64) {
     let is_button = |c: &Candidate| is_one_of(&c.control_type, &["Button", "SplitButton"]);
@@ -500,8 +500,11 @@ pub fn build(window: &WindowInfo, nodes: &[UiNode], ocr: &[OcrLine], opts: &Opti
         }
     }
 
-    // Buttons that share a name take the title of the section they sit in.
-    name_sections(&mut work, scale);
+    // Buttons that share a name take the title of the section they sit in. Only Writer:
+    // elsewhere a tick box on the row can be a list entry, not a title.
+    if window.app_module() == "writer" {
+        name_sections(&mut work, scale);
+    }
 
     // Masking, script.
     for w in work.iter_mut() {
@@ -1042,47 +1045,92 @@ mod tests {
         assert!(b.candidates[1].nearby_text[0].starts_with("200 items"));
     }
 
-    #[test]
-    fn section_titles_tell_identical_buttons_apart() {
-        let row =
-            |t: &str, name: &str, x, y, w| node(t, name, Rect::from_xywh(x, y, w, 20), 2, Some(1));
-        let nodes = vec![
-            node(
-                "Window",
-                "Letter",
-                Rect::from_xywh(0, 0, 1000, 800),
-                0,
-                None,
-            ),
-            node(
-                "Group",
-                "Page",
-                Rect::from_xywh(700, 0, 290, 700),
-                1,
-                Some(0),
-            ),
-            row("CheckBox", "Format", 720, 100, 60),
-            row("Button", "More Options", 960, 100, 20),
-            row("CheckBox", "Header", 720, 300, 60),
-            row("Button", "More Options", 960, 300, 20),
-            // Only one of these, so its name says enough.
-            row("CheckBox", "Mirrored", 720, 400, 60),
-            row("Button", "Preview", 960, 400, 20),
-            // The same name twice, with no title beside it.
-            row("Button", "Increase", 720, 500, 20),
-            row("Button", "Increase", 760, 500, 20),
+    fn window_of(process: &str, title: &str) -> WindowInfo {
+        WindowInfo {
+            process_name: process.into(),
+            title: title.into(),
+            ..window(false)
+        }
+    }
+
+    /// A side panel: each row is a tick box and a button, `(tick, button)`.
+    fn panel(rows: &[(&str, &str)], tick_x: i32, button_x: i32) -> Vec<UiNode> {
+        let whole = Rect::from_xywh(0, 0, 1000, 800);
+        let mut nodes = vec![
+            node("Window", "Letter", whole, 0, None),
+            node("Group", "Page", whole, 1, Some(0)),
         ];
-        let b = build(&window(false), &nodes, &[], &Options::default());
-        let near = |name: &str| -> Vec<Vec<String>> {
-            b.candidates
-                .iter()
-                .filter(|c| c.name == name)
-                .map(|c| c.nearby_text.clone())
-                .collect()
-        };
-        assert_eq!(near("More Options"), [["Format"], ["Header"]]);
-        assert_eq!(near("Preview"), [Vec::<String>::new()]);
-        assert_eq!(near("Increase"), [Vec::<String>::new(), Vec::new()]);
+        for (y, (tick, button)) in (100..).step_by(60).zip(rows) {
+            let at = |x, w| Rect::from_xywh(x, y, w, 20);
+            nodes.push(node("CheckBox", tick, at(tick_x, 60), 2, Some(1)));
+            nodes.push(node("Button", button, at(button_x, 20), 2, Some(1)));
+        }
+        nodes
+    }
+
+    fn near(window: &WindowInfo, nodes: &[UiNode], name: &str) -> Vec<Vec<String>> {
+        build(window, nodes, &[], &Options::default())
+            .candidates
+            .iter()
+            .filter(|c| c.control_type == "Button" && c.name == name)
+            .map(|c| c.nearby_text.clone())
+            .collect()
+    }
+
+    #[test]
+    fn section_titles_tell_writers_identical_buttons_apart() {
+        let writer = window_of("soffice.bin", "Untitled 1 — LibreOffice Writer");
+        let mut nodes = panel(
+            &[
+                ("Format", "More Options"),
+                ("Styles", "More Options"),
+                // Only one of these, so its name says enough.
+                ("Mirrored", "Preview"),
+            ],
+            720,
+            960,
+        );
+        // The same name twice, with no title beside it.
+        for x in [720, 760] {
+            let at = Rect::from_xywh(x, 500, 20, 20);
+            nodes.push(node("Button", "Increase", at, 2, Some(1)));
+        }
+        let none = Vec::<String>::new;
+        assert_eq!(
+            near(&writer, &nodes, "More Options"),
+            [["Format"], ["Styles"]]
+        );
+        assert_eq!(near(&writer, &nodes, "Preview"), [none()]);
+        assert_eq!(near(&writer, &nodes, "Increase"), [none(), none()]);
+    }
+
+    #[test]
+    fn section_titles_are_read_right_to_left_in_arabic() {
+        // Arabic puts the title on the right of its button.
+        let writer = window_of("soffice.bin", "بدون عنوان 1 — LibreOffice Writer");
+        let rows = [("التنسيق", "خيارات أكثر"), ("الطُرُز", "خيارات أكثر")];
+        assert_eq!(
+            near(&writer, &panel(&rows, 200, 40), "خيارات أكثر"),
+            [["التنسيق"], ["الطُرُز"]]
+        );
+    }
+
+    #[test]
+    fn section_titles_are_only_for_writer() {
+        // A list with a tick box and the same button on every row, as in a mail list.
+        let nodes = panel(&[("Format", "More"), ("Styles", "More")], 720, 960);
+        for (process, title) in [
+            ("soffice.bin", "Budget — LibreOffice Calc"),
+            ("mail.exe", "Inbox"),
+            ("chrome.exe", "Tasks - Google Chrome"),
+            ("chrome.exe", "LibreOffice Writer - Google Chrome"),
+        ] {
+            assert_eq!(
+                near(&window_of(process, title), &nodes, "More"),
+                [Vec::<String>::new(), Vec::new()],
+                "{title}"
+            );
+        }
     }
 
     #[test]
