@@ -667,6 +667,7 @@ goal.ar = "خلّ الهامش السفلي 1 سم"
 ui = ["en", "ar"]
 steps = [
   { state = "page_panel", target = "w_format_more", also = ["menu_format"] },
+  { state = "page_general", target = "pg_tab_page" },
   { state = "page_dialog", target = "pg_bottom", typed = true },
   { state = "page_bottom_1", target = "pa_ok" },
 ]
@@ -694,6 +695,7 @@ goal.ar = "خلّ الهامش العلوي 3 سم"
 ui = ["en", "ar"]
 steps = [
   { state = "page_panel", target = "w_format_more", also = ["menu_format"] },
+  { state = "page_general", target = "pg_tab_page" },
   { state = "page_dialog", target = "pg_top", typed = true },
   { state = "page_top_3", target = "pa_ok" },
 ]

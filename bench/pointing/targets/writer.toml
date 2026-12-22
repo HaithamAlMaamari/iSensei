@@ -636,3 +636,9 @@ where = "Under the Table button: opens the Insert Table dialog"
 types = ["Button"]
 en = ["More Options"]
 ar = ["خيارات أكثر"]
+
+[targets.pg_tab_page]
+where = "Page Style dialog tabs"
+types = ["TabItem", "ListItem"]
+en = ["Page"]
+ar = ["صفحة", "الصفحة", "Page"]

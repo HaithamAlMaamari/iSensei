@@ -66,9 +66,13 @@ setup = ["From font_shadow: press OK."]
 title = "New document, the sidebar's Page panel open"
 setup = ["New empty document. Press Page on the sidebar's tab bar."]
 
+[states.page_general]
+title = "Page Style dialog as it opens, General tab, new document"
+setup = ["From page_panel: press More Options beside Format."]
+
 [states.page_dialog]
 title = "Page Style dialog, Page tab, new document"
-setup = ["From page_panel: press More Options beside Format, click the Page tab."]
+setup = ["From page_general: click the Page tab."]
 
 [states.page_bottom_1]
 title = "Page Style dialog, bottom margin typed as 1 cm"
