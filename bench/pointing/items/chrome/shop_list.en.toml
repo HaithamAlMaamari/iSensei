@@ -1,0 +1,31 @@
+# chrome / shop_list, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+# The open Sort by list covers the watering can, so the list has to be closed first.
+app = "chrome"
+state = "shop_list"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "chrome.shop_list.en.001"
+q = "Show me the cheapest products first"
+targets = ["shop_low_high"]
+kind = "task"
+
+[[items]]
+id = "chrome.shop_list.en.002"
+q = "Add the garden gloves to my cart"
+targets = ["shop_add_gloves"]
+kind = "task"
+
+[[items]]
+id = "chrome.shop_list.en.003"
+q = "Where can I see what I have put in my cart so far?"
+targets = ["shop_cart"]
+kind = "task"
+
+[[items]]
+id = "chrome.shop_list.en.004"
+q = "Add the watering can to my cart"
+targets = ["shop_sort"]
+kind = "first_step"

@@ -1,0 +1,30 @@
+# chrome / wiki_signup, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "chrome"
+state = "wiki_signup"
+lang = "ar"
+ui = ["ar", "en"]
+
+[[items]]
+id = "chrome.wiki_signup.ar.001"
+q = "وين أكتب كلمة السر للمرة الثانية؟"
+targets = ["signup_confirm"]
+kind = "direct"
+
+[[items]]
+id = "chrome.wiki_signup.ar.002"
+q = "عندي حساب من قبل، كيف أدخل؟"
+targets = ["wiki_log_in"]
+kind = "task"
+
+[[items]]
+id = "chrome.wiki_signup.ar.003"
+q = "كيف أخلي الصفحة داكنة؟"
+targets = ["wiki_dark"]
+kind = "task"
+
+[[items]]
+id = "chrome.wiki_signup.ar.004"
+q = "أين أكتب رقم جوالي؟"
+none = true
+kind = "none"

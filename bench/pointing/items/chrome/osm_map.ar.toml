@@ -1,0 +1,30 @@
+# chrome / osm_map, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "chrome"
+state = "osm_map"
+lang = "ar"
+ui = ["ar", "en"]
+
+[[items]]
+id = "chrome.osm_map.ar.001"
+q = "كيف أصغّر الخريطة حتى أرى مساحة أكبر؟"
+targets = ["osm_zoom_out"]
+kind = "task"
+
+[[items]]
+id = "chrome.osm_map.ar.002"
+q = "أبغى أعرف مكاني الحالي على الخريطة"
+targets = ["osm_locate"]
+kind = "task"
+
+[[items]]
+id = "chrome.osm_map.ar.003"
+q = "كيف أرسل رابط هذا المكان لصديقي؟"
+targets = ["osm_share"]
+kind = "first_step"
+
+[[items]]
+id = "chrome.osm_map.ar.004"
+q = "أغلق مربع الترحيب"
+targets = ["osm_welcome_close"]
+kind = "direct"

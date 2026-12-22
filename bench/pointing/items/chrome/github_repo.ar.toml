@@ -1,0 +1,18 @@
+# chrome / github_repo, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "chrome"
+state = "github_repo"
+lang = "ar"
+ui = ["en"]
+
+[[items]]
+id = "chrome.github_repo.ar.001"
+q = "كيف أنزّل الكود كاملًا كملف مضغوط؟"
+targets = ["gh_code_button"]
+kind = "first_step"
+
+[[items]]
+id = "chrome.github_repo.ar.002"
+q = "أريد نسخة من هذا المشروع في حسابي"
+targets = ["gh_fork"]
+kind = "task"

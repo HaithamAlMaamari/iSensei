@@ -1,0 +1,25 @@
+# chrome / shop_list, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+# The open Sort by list covers the watering can, so the list has to be closed first.
+app = "chrome"
+state = "shop_list"
+lang = "ar"
+ui = ["ar", "en"]
+
+[[items]]
+id = "chrome.shop_list.ar.001"
+q = "رتّب المنتجات من الأغلى إلى الأرخص"
+targets = ["shop_high_low"]
+kind = "task"
+
+[[items]]
+id = "chrome.shop_list.ar.002"
+q = "كيف أحفظ الأصيص في المفضلة؟"
+targets = ["shop_fav_pot"]
+kind = "task"
+
+[[items]]
+id = "chrome.shop_list.ar.003"
+q = "أريد إضافة إبريق السقاية إلى السلة"
+targets = ["shop_sort"]
+kind = "first_step"

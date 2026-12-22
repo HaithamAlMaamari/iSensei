@@ -1,0 +1,24 @@
+# chrome / osm_map, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "chrome"
+state = "osm_map"
+lang = "en"
+ui = ["en"]
+
+[[items]]
+id = "chrome.osm_map.en.001"
+q = "How do I get the route from one place to another?"
+targets = ["osm_directions"]
+kind = "task"
+
+[[items]]
+id = "chrome.osm_map.en.002"
+q = "I want to see the cycling map instead of this one"
+targets = ["osm_layers"]
+kind = "first_step"
+
+[[items]]
+id = "chrome.osm_map.en.003"
+q = "Where do I change the language of this website?"
+targets = ["osm_language"]
+kind = "first_step"
