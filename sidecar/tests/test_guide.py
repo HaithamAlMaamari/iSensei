@@ -4,11 +4,14 @@ page the guide started from."""
 from __future__ import annotations
 
 import asyncio
+from dataclasses import replace
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
 
+from isensei_sidecar.brain.config import RoleConfig
 from isensei_sidecar.docs import Docs
 from isensei_sidecar.docs import Library as DocLibrary
 from isensei_sidecar.lessons import Lessons, Library
@@ -49,7 +52,50 @@ def test_steps_done_are_told_and_a_next_step_points() -> None:
     assert '"typed_in_it": true' in sent and "<Box>" not in sent
     schema = brain.requests[0][1].json_schema
     assert schema is not None and "done" in schema["required"]
-    assert brain.requests[0][1].light == ("checker",)
+
+
+GEMINI = RoleConfig("checker", "gemini", "gemini-3.6-flash")
+
+
+class RealRoles(ReplayBrain):
+    """Recorded replies from a checker that can think less."""
+
+    checker = GEMINI
+
+    @property
+    def config(self) -> Any:
+        return SimpleNamespace(roles={**super().config.roles, "checker": self.checker})
+
+
+def test_a_checker_that_thinks_less_and_agrees_is_asked_once() -> None:
+    brain = RealRoles({"picker": [reply(10)], "checker": [reply(10)]})
+    d = asyncio.run(decide(brain, request({"steps": [SHEET]}, snapshot())))
+    assert d.action == "point"
+    assert [r.light for _, r in brain.requests] == [("checker",)]
+
+
+@pytest.mark.parametrize("hasty", [reply(7), reply(None, done=True)])
+def test_a_hasty_checker_that_disagrees_is_asked_again_properly(hasty: str) -> None:
+    brain = RealRoles({"picker": [reply(10)], "checker": [hasty, reply(10)]})
+    d = asyncio.run(decide(brain, request({"steps": [SHEET]}, snapshot())))
+    assert d.action == "point" and d.reason == "agreed"
+    assert [(roles, r.light) for roles, r in brain.requests] == [
+        (("picker", "checker"), ("checker",)),
+        (("checker",), ()),
+    ]
+
+
+def test_only_a_guide_with_a_quick_checker_is_asked_that_way() -> None:
+    brain = RealRoles({"picker": [reply(10)], "checker": [reply(10)]})
+    asyncio.run(decide(brain, request(None, snapshot())))
+    assert brain.requests[0][1].light == ()
+
+    class OwnEffort(RealRoles):
+        checker = replace(GEMINI, effort="high")
+
+    brain = OwnEffort({"picker": [reply(10)], "checker": [reply(10)]})
+    asyncio.run(decide(brain, request({"steps": [SHEET]}, snapshot())))
+    assert brain.requests[0][1].light == ()
 
 
 def test_a_single_question_is_asked_as_before() -> None:

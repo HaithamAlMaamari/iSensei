@@ -59,6 +59,12 @@ class RoleConfig:
     timeout_s: float | None = None  # None: the provider's timeout
 
 
+def can_think_less(role: RoleConfig | None) -> bool:
+    """A request may ask this role to think less (``ChatRequest.light``): Gemini 3 models,
+    unless the person set an effort. Older Gemini models reject the setting."""
+    return role is not None and role.effort is None and role.model.startswith("gemini-3")
+
+
 @dataclass(frozen=True)
 class ModelsConfig:
     providers: dict[str, ProviderConfig]

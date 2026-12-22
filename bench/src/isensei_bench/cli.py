@@ -433,6 +433,8 @@ def cmd_guide(args: argparse.Namespace) -> int:
     apps, ids = (args.app or "").split(","), (args.id or "").split(",")
     tasks = [t for t in every if (not args.app or t.app in apps) and (not args.id or t.id in ids)]
     cases = gb.cases_of(ts, tasks, (args.lang,) if args.lang else ("en", "ar"))
+    if args.case:
+        cases = [c for c in cases if c.id in args.case.split(",")]
     earlier: list[gb.Outcome] = []
     heads_before = []
     for path in args.after or ():
@@ -677,6 +679,7 @@ def parser() -> argparse.ArgumentParser:
     gui.add_argument(
         "--after", type=Path, nargs="+", metavar="JSONL", help="live: go on after these saved runs"
     )
+    gui.add_argument("--case", metavar="IDS", help="only these questions, by comma-separated id")
     gui.add_argument(
         "--picker-from",
         type=Path,
