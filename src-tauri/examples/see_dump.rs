@@ -29,7 +29,7 @@ use isensei_lib::ask::recheck::Chosen;
 use isensei_lib::see::dump::{DebugDump, svg};
 use isensei_lib::see::platform::{Target, WindowReader, backend};
 use isensei_lib::see::types::{Image, Snapshot};
-use isensei_lib::see::{ReadOptions, is_browser, read_window_blocking};
+use isensei_lib::see::{ReadOptions, read_window_blocking};
 
 /// Apps whose screenshots may go into a dump: public apps only.
 const PUBLIC_DEMO_APPS: &[&str] = &[
@@ -150,12 +150,7 @@ fn print_on_top(snap: &Snapshot) {
     let started = std::time::Instant::now();
     let (mut covered, mut moved, mut ours) = (0, 0, 0);
     for c in &snap.candidates {
-        let place = Place {
-            rect: c.rect,
-            window: w.handle,
-            in_menu: snap.menus.iter().any(|m| c.rect.fraction_inside(m) >= 0.5),
-            web: is_browser(&w.process_name),
-        };
+        let place = Place::new(c.rect, w, &snap.menus);
         let (cx, cy) = c.rect.center();
         let look = |x, y| backend().element_at(x, y);
         match on_top(&Chosen::from_candidate(c), &place, std::process::id(), look) {
