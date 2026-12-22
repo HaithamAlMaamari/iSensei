@@ -143,8 +143,19 @@ fn is_part(chosen: &Chosen, rect: &Rect, at: &PointedElement, shown: &Rect) -> b
     if MADE_OF_PARTS.contains(&chosen.control_type.as_str()) {
         // Its own buttons are inside it. Text can be what is typed in it, so only a big
         // field needs more to tell it from a pop-up's.
-        let other = TAKES_PRESS.contains(&kind) && kind != chosen.control_type;
+        // The box to type in of a drop-down or number box can have no name.
+        let own_box = kind == "Edit" && at.node.name.trim().is_empty() && share >= 0.5;
+        let other = TAKES_PRESS.contains(&kind) && kind != chosen.control_type && !own_box;
         return inside_it || !other && (share >= 0.25 || rect.height() <= BIG_CONTROL);
+    }
+    let named_after = !at.node.name.trim().is_empty()
+        && chosen
+            .name
+            .to_lowercase()
+            .contains(&at.node.name.trim().to_lowercase());
+    let small = rect.height() <= BIG_CONTROL && rect.width() <= WIDE_CONTROL;
+    if kind == "Text" && !small && !at.node.name.trim().is_empty() {
+        return inside_it || named_after; // of any size: a pop-up's can be as wide
     }
     if share >= 0.5 {
         return true;
@@ -153,12 +164,6 @@ fn is_part(chosen: &Chosen, rect: &Rect, at: &PointedElement, shown: &Rect) -> b
         // A link in a row is the row; a button on a card is not the card.
         return kind == "Hyperlink" && inside_it;
     }
-    let named_after = !at.node.name.trim().is_empty()
-        && chosen
-            .name
-            .to_lowercase()
-            .contains(&at.node.name.trim().to_lowercase());
-    let small = rect.height() <= BIG_CONTROL && rect.width() <= WIDE_CONTROL;
     inside_it || named_after || share >= 0.25 || small
 }
 
@@ -502,10 +507,22 @@ mod tests {
         assert!(!over("Button", "Accept", area, button, &["Cookies"]));
         assert!(!over("Text", "We use cookies", area, words, &["Cookies"]));
         assert!(!over("Text", "We use cookies", row, words, &["Cookies"]));
+        let wide_words = Rect::new(150, 105, 700, 145);
+        assert!(!over(
+            "Text",
+            "We use cookies",
+            row,
+            wide_words,
+            &["Cookies"]
+        ));
         // Their own parts.
         assert!(over("Button", "Clear", field, button, &["Message"]));
         assert!(over("Text", "Hello", field, words, &[]));
         assert!(over("Text", "Hello", area, words, &["Message"]));
+        let list = ("ComboBox", Rect::new(100, 100, 400, 140));
+        let typed = Rect::new(104, 104, 360, 136);
+        assert!(over("Edit", "", list, typed, &["Country"])); // named by a label beside it
+        assert!(!over("Edit", "Email", list, typed, &["Sign up"]));
         assert!(over("Text", "From Ali", row, words, &["Message"]));
     }
 

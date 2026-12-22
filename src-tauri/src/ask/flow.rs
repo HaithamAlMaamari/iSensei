@@ -9,7 +9,7 @@ use std::time::Instant;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
-use super::again::{self, Around};
+use super::again::Around;
 use super::guide::signature;
 use super::on_top::{OnTop, Place, on_top};
 use super::recheck::{Chosen, Recheck, recheck};
@@ -371,15 +371,11 @@ fn run_timed(
         }
     };
     let mut verdict = recheck(&window, &snap.menus, &chosen, &after, eyes.foreground());
-    if let (Recheck::Here(_), Some(now)) = (&verdict, &after.window) {
-        // Same type and place, but the list has scrolled another row there.
-        let around = Around::new(&chosen, &snap.nodes);
-        if let Some(again::Place::Gone { scrolled, replaced }) =
-            around.find(&chosen, &window, now, &after)
-            && (scrolled || replaced)
-        {
-            verdict = Recheck::Changed("control_gone");
-        }
+    if let (Recheck::Here(rect), Some(now)) = (&verdict, &after.window)
+        && !Around::new(&chosen, &snap.nodes).is_still_at(rect, &chosen, &window, now, &after)
+    {
+        // Same type and place, but a scroll brought something else there.
+        verdict = Recheck::Changed("control_gone");
     }
     match verdict {
         Recheck::Here(rect) => {

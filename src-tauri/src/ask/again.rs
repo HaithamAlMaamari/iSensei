@@ -46,10 +46,8 @@ pub struct Around {
 pub enum Place {
     At(Rect),
     /// Not there. `scrolled`: what was around it is still there, further up or down.
-    /// `replaced`: neither is anything that was around it.
     Gone {
         scrolled: bool,
-        replaced: bool,
     },
 }
 
@@ -106,10 +104,7 @@ impl Around {
             window.rect.top - before.rect.top,
         );
         let scrolled = moved.is_some_and(|m| !near(m, with_window));
-        let gone = Some(Place::Gone {
-            scrolled,
-            replaced: !seen && !self.named.is_empty(),
-        });
+        let gone = Some(Place::Gone { scrolled });
         if !self.own_name {
             return if scrolled { gone } else { None };
         }
@@ -130,6 +125,13 @@ impl Around {
                 .max_by(|a, b| a.0.total_cmp(&b.0))
                 .map(|(_, r)| Place::At(r))
         };
+        // The only one of its name, still in its place: whatever happened around it.
+        if !self.twins
+            && same_page
+            && let Some(found) = at(with_window)
+        {
+            return Some(found);
+        }
         if let Some(m) = moved
             && (same_page || !scrolled)
             && let Some(found) = at(m)
@@ -153,6 +155,31 @@ impl Around {
             return Some(Place::At(only));
         }
         gone
+    }
+
+    /// What is at `rect` in `after` still has the control's own name. Another row that a
+    /// scroll brought to the same place does not, and among several of that name what is
+    /// around it must not have moved.
+    pub fn is_still_at(
+        &self,
+        rect: &Rect,
+        chosen: &Chosen,
+        before: &WindowInfo,
+        window: &WindowInfo,
+        after: &Snapshot,
+    ) -> bool {
+        if !self.own_name || self.unanswered(after) {
+            return true; // its place is all there is to go by
+        }
+        let named = matching(&after.nodes, &chosen.control_type, &chosen.name)
+            .iter()
+            .any(|n| n.rect.intersection(&after.view()).iou(rect) >= SAME_PLACE);
+        let scrolled = || {
+            let with_window = shift(&before.rect, &window.rect);
+            let (moved, _) = self.moved(&after.nodes);
+            moved.is_some_and(|m| !near(m, with_window))
+        };
+        named && !(self.twins && scrolled())
     }
 
     /// The window answered before and does not now, so nothing can be told from this read.

@@ -378,7 +378,7 @@ impl Guide<'_> {
                     last = now;
                     if lost.is_none()
                         && self.hits(&pointed.window, &pointed.place.rect, x, y)
-                        && !self.scrolled_under(&pointed, x, y)
+                        && !self.scrolled_under(&pointed, named, x, y)
                     {
                         let greyed = out.target.as_ref().is_some_and(|t| !t.enabled)
                             && !matches!(look(x, y), Ok(Some(e)) if e.node.enabled);
@@ -579,7 +579,8 @@ impl Guide<'_> {
     }
 
     /// The page scrolled and this press was on what is at the control's old place now.
-    fn scrolled_under(&self, p: &flow::Pointed, x: i32, y: i32) -> bool {
+    /// `named`: the spot gave the control's own name before.
+    fn scrolled_under(&self, p: &flow::Pointed, named: bool, x: i32, y: i32) -> bool {
         // On another page the press has already done its work.
         let same_page = |w: &WindowInfo| w.handle == p.window.handle && w.title == p.window.title;
         if !self.stage.front().as_ref().is_some_and(same_page) {
@@ -587,8 +588,11 @@ impl Guide<'_> {
         }
         match self.stage.element_at(x, y) {
             Ok(Some(e)) if !same_text(&e.node.name, &p.chosen.name) => {
-                p.around.was_elsewhere(&e.node)
-                    || matches!(self.find(p), Found::Gone { replaced: true, .. })
+                // A new row of the same kind, or another name than this spot had before.
+                let own = p.around.own_name && !e.node.name.trim().is_empty();
+                let another = e.node.control_type == p.chosen.control_type
+                    || named && e.node.control_type != "ToolTip";
+                own && another || p.around.was_elsewhere(&e.node)
             }
             _ if p.around.twins => match self.find(p) {
                 Found::Moved(rect, ..) => !contains(&rect, x, y),
@@ -616,12 +620,11 @@ impl Guide<'_> {
         if by_place == Recheck::Changed("minimized") || p.around.unanswered(&after) {
             return Found::Unknown;
         }
-        let gone = |scrolled, replaced| {
+        let gone = |scrolled| {
             let page =
                 |n: &&UiNode| is_browser(&window.process_name) && n.control_type == "Document";
             Found::Gone {
                 scrolled,
-                replaced,
                 page: after.nodes.iter().filter(page).map(|n| n.rect).collect(),
             }
         };
@@ -630,8 +633,8 @@ impl Guide<'_> {
             by_place,
         ) {
             (Some(Place::At(rect)), _) | (None, Recheck::Here(rect)) => rect,
-            (Some(Place::Gone { scrolled, replaced }), _) => return gone(scrolled, replaced),
-            (None, Recheck::Changed(_)) => return gone(false, false),
+            (Some(Place::Gone { scrolled }), _) => return gone(scrolled),
+            (None, Recheck::Changed(_)) => return gone(false),
         };
         let chosen = Chosen {
             rect,
@@ -709,8 +712,6 @@ enum Found {
     Gone {
         /// What was around it is still there, further up or down.
         scrolled: bool,
-        /// Nothing that was around it is there any more.
-        replaced: bool,
         /// In a browser: where web pages show in its window.
         page: Vec<Rect>,
     },
@@ -723,7 +724,6 @@ impl Found {
     fn closed() -> Self {
         Self::Gone {
             scrolled: false,
-            replaced: false,
             page: vec![],
         }
     }
