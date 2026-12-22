@@ -36,6 +36,8 @@ struct Fake {
     vague: bool,
     /// Another window of the app lies over it here.
     over: Option<Rect>,
+    /// Names of what holds the control at the spot.
+    inside: Vec<&'static str>,
 }
 
 impl Fake {
@@ -53,6 +55,7 @@ impl Fake {
             shown: RefCell::default(),
             vague: false,
             over: None,
+            inside: vec![],
         }
     }
 
@@ -92,7 +95,7 @@ impl Eyes for Fake {
         }
         Ok(hit.map(|node| PointedElement {
             node,
-            containers: vec![],
+            containers: self.inside.iter().map(|c| (*c).to_owned()).collect(),
             window: match &self.over {
                 Some(r) if x >= r.left && x < r.right && y >= r.top && y < r.bottom => 99,
                 _ => w.handle,
@@ -948,4 +951,18 @@ fn a_click_on_what_the_address_bar_suggests_asks_nothing() {
     let (fake, asked) = on_a_page((170, 140), suggestions, stop, vec![]);
     assert_eq!(asked, 0);
     assert_eq!(fake.states(), [State::Unsure]);
+}
+
+#[test]
+fn a_press_on_words_inside_the_row_is_the_step() {
+    for inside in [vec!["Red"], vec![]] {
+        let mut rows = list(["Red", "Blue", "Green"]);
+        rows.push(node("Text", "2 left", Rect::from_xywh(140, 114, 20, 8), 2));
+        let mut fake = Fake::new(vec![(5.0, press((150, 118)))]);
+        fake.nodes.replace(rows);
+        fake.inside = inside;
+        let brain = guide(&fake, vec![red(), done()]);
+        assert_eq!(brain.guide(0)["steps"][0]["name"], "Red");
+        assert!(fake.clock() < Duration::from_secs(10));
+    }
 }

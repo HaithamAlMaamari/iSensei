@@ -588,11 +588,16 @@ impl Guide<'_> {
         }
         match self.stage.element_at(x, y) {
             Ok(Some(e)) if !same_text(&e.node.name, &p.chosen.name) => {
+                // Words inside the control are the control.
+                if e.containers.iter().any(|c| same_text(c, &p.chosen.name)) {
+                    return false;
+                }
                 // A new row of the same kind, or another name than this spot had before.
                 let own = p.around.own_name && !e.node.name.trim().is_empty();
                 let another = e.node.control_type == p.chosen.control_type
                     || named && e.node.control_type != "ToolTip";
-                own && another || p.around.was_elsewhere(&e.node)
+                p.around.was_elsewhere(&e.node)
+                    || own && another && !matches!(self.find(p), Found::Same(_))
             }
             _ if p.around.twins => match self.find(p) {
                 Found::Moved(rect, ..) => !contains(&rect, x, y),
