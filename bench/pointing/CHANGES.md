@@ -290,3 +290,8 @@ did not read the zoom factor at all, so there the View menu remains the only ans
 
 **Not changed.** "ترجم هذه الخلية لليابانية" pointed at Tools: Calc 26.8 has no
 translate feature in Tools, so that wrong point stands.
+
+## 2026-12-22: Cancel in Writer's Paragraph dialog
+
+`pa_cancel` no longer has to sit inside "Paragraph": LibreOffice stopped reporting that
+title on a fresh read. There is one Cancel button on that screen, so the key means the same.
