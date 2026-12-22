@@ -33,7 +33,13 @@ from isensei_sidecar.docs.library import Library
 from isensei_sidecar.docs.pages import Passage
 from isensei_sidecar.docs.search import Hit, merge
 from isensei_sidecar.point.decide import Asker, decide
-from isensei_sidecar.point.prompt import _clean, _json_object, detect_language, matches_language
+from isensei_sidecar.point.prompt import (
+    _clean,
+    _json_object,
+    clean_answer,
+    detect_language,
+    matches_language,
+)
 from isensei_sidecar.point.types import (
     READABLE,
     Decision,
@@ -203,7 +209,7 @@ def parse_doc_reply(role: str, text: str, ids: set[str]) -> DocPick:
     if confidence not in ("high", "medium", "low"):
         confidence = "low"
     answer = obj.get("answer")
-    words = _clean(answer, 600) if isinstance(answer, str) else ""
+    words = clean_answer(answer)
     if passage is not None and (not isinstance(passage, str) or passage not in ids):
         return DocPick(role, None, "low")
     return DocPick(role, passage, confidence, words)

@@ -37,6 +37,32 @@ def _clean(text: str, limit: int = MAX_LABEL) -> str:
     return out if len(out) <= limit else out[: limit - 1] + "…"
 
 
+MAX_ANSWER = 600
+# A sentence may end the cut only this far in, so little of the answer is lost.
+MIN_CUT = 450
+# Not "Save As...", "e.g. Number" (a lowercase or digit start follows no sentence end),
+# nor the number of a list ("2. Press Save").
+_SENTENCE_END = re.compile(r"(?<![.…])[.!?؟][»”\"')\]]*(?=\s+[^\sa-z])")
+_NOT_AN_END = re.compile(r"(?:^|\s)(?:\d{1,2}|e\.g|i\.e|etc|vs)$", re.IGNORECASE)
+
+
+def clean_answer(text: Any) -> str:
+    """The words the person reads. A long answer is cut after a whole sentence when one
+    ends close to the limit, else after a word, and always shows that it was cut."""
+    out = _clean(text, len(text) + 1) if isinstance(text, str) else ""
+    if len(out) <= MAX_ANSWER:
+        return out
+    room = MAX_ANSWER - 2
+    ends = [
+        m.end()
+        for m in _SENTENCE_END.finditer(out, MIN_CUT)
+        if m.end() <= room and not _NOT_AN_END.search(out[: m.start()])
+    ]
+    if ends:
+        return out[: ends[-1]] + " …"
+    return out[:room].rsplit(" ", 1)[0] + "…"
+
+
 # Words that mark a step as risky. Matched on the question and the target's name.
 _RISK_WORDS: dict[RiskKind, tuple[str, ...]] = {
     "delete": (
@@ -363,7 +389,7 @@ def parse_reply(text: str, valid_ids: set[int]) -> dict[str, Any]:
     confidence = obj.get("confidence")
     return {
         "box": box,
-        "answer": _clean(answer, 600) if isinstance(answer, str) else "",
+        "answer": clean_answer(answer),
         "risk": risk,
         "confidence": confidence if confidence in ("high", "medium", "low") else "low",
         "unmarked_visible": obj.get("unmarked_visible") is True,
