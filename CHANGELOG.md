@@ -4,6 +4,10 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
+## [0.1.4] - not released yet
+
+Adds "Guide me step by step" as a preview, for desktop apps and websites in Chrome, and stops LibreOffice Calc's folder paths from being sent to your models.
+
 ### Added
 
 - **Guide me step by step** (preview): tick it under the question, ask once, and iSensei points at each next control after you've done the step before it. It is off by default, and you still do all the clicking. Both models must agree on every step and on "done"; if only one thinks the task is finished, iSensei says it isn't sure. For typing steps it goes on when the field has not changed for 3 seconds or you press something else, and **Ctrl+Shift+Enter** (or Ctrl+Shift+F9 when another app uses that) says "next" for shortcut keys, passwords and steps with nothing to point at. It follows a recorded lesson or a company page to the end when the first step came from one.
@@ -107,7 +111,8 @@ First release, for Windows 10 and 11.
 - Per-user installer (no administrator rights), in English and Arabic.
 - Accuracy on the LibreOffice Calc test set (213 questions per language): English 96.7% right and 0% wrong, Arabic 93.9% right and 0.5% wrong.
 
-[Unreleased]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.0...v0.1.2
 [0.1.0]: https://github.com/HaithamAlMaamari/iSensei/releases/tag/v0.1.0
