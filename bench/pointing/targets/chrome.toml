@@ -1,0 +1,4 @@
+# Controls on public web pages in Chrome, by type and name in each page language.
+# Never coordinates. Names come from the captured screens.
+app = "chrome"
+name = "Websites in Chrome"

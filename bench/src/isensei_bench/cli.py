@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import datetime as dt
+import json
 import re
 import sys
 from collections import Counter
@@ -167,6 +168,10 @@ def _slug(s: str) -> str:
     return re.sub(r"[^A-Za-z0-9._-]+", "-", s).strip("-") or "run"
 
 
+# The most one case is expected to cost: a new, busy screen with a second round.
+CASE_DOLLARS = 0.08
+
+
 def cmd_run(args: argparse.Namespace) -> int:
     ts = _ts(args)
     sel = _selection(args)
@@ -199,8 +204,32 @@ def cmd_run(args: argparse.Namespace) -> int:
         if done % 10 == 0 or done == total:
             print(f"  {done}/{total}", flush=True)
 
-    records = asyncio.run(run_cases(ts, pointer, cases, args.concurrency, progress))
     head = header(pointer, label, sel)
+    stop = None
+    if args.cap is not None:
+        if not hasattr(pointer, "spent"):
+            print("--cap works with --pointer wp4 only", file=sys.stderr)
+            return 2
+        # Cases already under way finish, so leave room for them.
+        room = CASE_DOLLARS * args.concurrency
+        head["cap"] = args.cap
+
+        def stop() -> bool:
+            return bool(pointer.spent >= args.cap - room)
+
+    write_results(out, head, [])
+    with out.open("a", encoding="utf-8", newline="\n") as f:
+
+        def sink(rec: dict[str, object]) -> None:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            f.flush()
+
+        records = asyncio.run(run_cases(ts, pointer, cases, args.concurrency, progress, stop, sink))
+    if hasattr(pointer, "spent"):
+        head["dollars"] = round(pointer.spent, 4)
+        print(f"cost ${pointer.spent:.2f}")
+    if len(records) < len(cases):
+        print(f"stopped at the ${args.cap:.2f} cap: {len(cases) - len(records)} cases not asked")
     write_results(out, head, records)
     md = report_mod.single(ts, head, records)
     out.with_suffix(".md").write_text(md + "\n", encoding="utf-8", newline="\n")
@@ -483,6 +512,9 @@ def parser() -> argparse.ArgumentParser:
     run.add_argument("--label", help="name of this run in reports")
     run.add_argument("--out", type=Path, help="results file (.jsonl)")
     run.add_argument("--concurrency", type=int, default=4)
+    run.add_argument(
+        "--cap", type=float, help="wp4: ask no more cases once this many dollars are nearly spent"
+    )
     _add_selection(run)
     run.set_defaults(func=cmd_run)
 

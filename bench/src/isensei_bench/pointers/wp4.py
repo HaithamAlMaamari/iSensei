@@ -18,6 +18,7 @@ from isensei_sidecar.keys import KeyringStore
 from isensei_sidecar.point import PointRequest, decide
 from isensei_sidecar.redact import redact
 
+from isensei_bench.docs import Meter
 from isensei_bench.model import Case, Decision
 
 
@@ -109,7 +110,8 @@ class Wp4Pointer:
     name = "wp4"
 
     def __init__(self, brain: Any, roles: list[str] | None = None) -> None:
-        self._brain = brain  # a Brain, or anything with .config.roles and ask_roles (tests)
+        # A Brain, or anything with .config.roles and ask_roles (tests); its cost is kept.
+        self._brain = Meter(brain)
         # Optional role names: picker, checker, grounder ("-" for none).
         self._settings: dict[str, Any] = {}
         for key, value in zip(("picker", "checker", "grounder"), roles or [], strict=False):
@@ -118,6 +120,11 @@ class Wp4Pointer:
     @classmethod
     def from_config(cls, config: Path | None, roles: list[str] | None = None) -> Wp4Pointer:
         return cls(Brain(load_config(config), KeyringStore()), roles)
+
+    @property
+    def spent(self) -> float:
+        """Dollars used so far."""
+        return self._brain.spent
 
     def describe(self) -> dict[str, Any]:
         roles = {}

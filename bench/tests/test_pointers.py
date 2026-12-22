@@ -130,3 +130,17 @@ def test_baseline_points_only_when_all_roles_agree(synth: TestSet) -> None:
     d2 = asyncio.run(split.decide(case))
     assert d1.action == "point" and d1.candidate_id == bold
     assert d2.action == "not_sure" and len(d2.trace) == 2
+
+
+def test_a_capped_run_stops_asking_and_keeps_every_paid_answer(synth: TestSet) -> None:
+    ids = ("calc.main.en.001", "calc.main.en.002", "calc.main.en.003")
+    cases, _ = build_cases(synth, Selection(ids=ids))
+    reply = json.dumps({"box": mark(cases[0], "Bold"), "answer": "Bold.", "confidence": "high"})
+    pointer = Wp4Pointer(ReplayBrain({"picker": [reply] * 9, "checker": [reply] * 9}))
+    kept: list[dict[str, Any]] = []
+    recs = asyncio.run(
+        run_cases(synth, pointer, cases, stop=lambda: pointer.spent > 0, sink=kept.append)
+    )
+    assert pointer.spent > 0
+    assert [r["item"] for r in recs] == ["calc.main.en.001"]
+    assert kept == recs

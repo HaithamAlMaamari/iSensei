@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <meta charset="utf-8" />
+  <title>Corner Garden Shop</title>
+  <!-- Sample page for screen captures. #popup opens the cookie pop-up, #list the sort list. -->
+  <style>
+    body {
+      font:
+        16px "Segoe UI",
+        sans-serif;
+      margin: 0;
+      color: #222;
+    }
+    header {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      padding: 12px 32px;
+      background: #f3f3f3;
+    }
+    header h1 {
+      font-size: 20px;
+      margin: 0;
+      flex: 1;
+    }
+    main {
+      padding: 24px 32px;
+      max-width: 1100px;
+    }
+    button,
+    input,
+    a {
+      font: inherit;
+    }
+    button {
+      padding: 8px 14px;
+    }
+    .icon {
+      font-size: 20px;
+      padding: 6px 12px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 24px;
+    }
+    .card {
+      border: 1px solid #ccc;
+      padding: 16px;
+    }
+    .sort {
+      position: relative;
+      display: inline-block;
+    }
+    [role="listbox"] {
+      position: absolute;
+      inset-inline-start: 0;
+      top: 100%;
+      z-index: 2;
+      margin: 0;
+      padding: 0;
+      width: 300px;
+      background: #fff;
+      border: 1px solid #666;
+      list-style: none;
+    }
+    [role="option"] {
+      padding: 14px;
+    }
+    [aria-selected="true"] {
+      background: #dde9ff;
+    }
+    #cookies {
+      position: fixed;
+      inset: 170px 0 auto;
+      margin: auto;
+      z-index: 3;
+      width: 700px;
+      height: 260px;
+      padding: 24px;
+      background: #fff;
+      border: 1px solid #333;
+      box-shadow: 0 0 0 100vmax #0006;
+    }
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+  <header>
+    <h1>Corner Garden Shop</h1>
+    <input
+      type="search"
+      aria-label="Search the shop"
+      placeholder="Search the shop"
+    />
+    <button class="icon" aria-label="My account">&#9787;</button>
+    <button class="icon" aria-label="Shopping cart">&#128722;</button>
+  </header>
+  <main>
+    <div class="sort">
+      <button id="sort" aria-haspopup="listbox">Sort by</button>
+      <ul id="options" role="listbox" aria-label="Sort by" hidden>
+        <li role="option" tabindex="0" aria-selected="true">Most popular</li>
+        <li role="option" tabindex="0" aria-selected="false">
+          Price: low to high
+        </li>
+        <li role="option" tabindex="0" aria-selected="false">
+          Price: high to low
+        </li>
+        <li role="option" tabindex="0" aria-selected="false">Newest first</li>
+      </ul>
+    </div>
+    <button>Filter</button>
+    <div class="cards">
+      <section class="card" role="group" aria-label="Watering can">
+        <h3>Watering can</h3>
+        <p>12 dollars</p>
+        <button>Add to cart</button>
+        <button class="icon" aria-label="Add to favourites">&#9825;</button>
+      </section>
+      <section class="card" role="group" aria-label="Garden gloves">
+        <h3>Garden gloves</h3>
+        <p>6 dollars</p>
+        <button>Add to cart</button>
+        <button class="icon" aria-label="Add to favourites">&#9825;</button>
+      </section>
+      <section class="card" role="group" aria-label="Clay pot">
+        <h3>Clay pot</h3>
+        <p>9 dollars</p>
+        <button>Add to cart</button>
+        <button class="icon" aria-label="Add to favourites">&#9825;</button>
+      </section>
+    </div>
+  </main>
+  <div
+    id="cookies"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Cookies on this site"
+    hidden
+  >
+    <h2>Cookies on this site</h2>
+    <p>
+      We use cookies to remember your cart. You can accept them, reject the
+      optional ones, or choose.
+    </p>
+    <button>Accept all</button> <button>Reject optional</button>
+    <button>Cookie settings</button>
+  </div>
+  <script>
+    document.getElementById("cookies").hidden = location.hash !== "#popup";
+    document.getElementById("options").hidden = location.hash !== "#list";
+  </script>
+</html>

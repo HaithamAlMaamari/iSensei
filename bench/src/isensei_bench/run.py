@@ -132,11 +132,16 @@ async def run_cases(
     cases: Iterable[Case],
     concurrency: int = 4,
     progress: Callable[[int, int, dict[str, Any]], None] | None = None,
+    stop: Callable[[], bool] | None = None,
+    sink: Callable[[dict[str, Any]], None] | None = None,
 ) -> list[dict[str, Any]]:
     """Runs the cases one screen at a time. On each screen the first case runs alone
     and the rest follow, so they read the screenshot and box list from the prompt
     cache that the first one wrote (a cache entry is readable only once the reply
-    that wrote it has started). Records come back in the order given."""
+    that wrote it has started). Records come back in the order given.
+
+    Once ``stop`` says so no further case is asked, and cases not asked have no record.
+    ``sink`` gets each record as soon as it is there, so a paid answer is never lost."""
     cases = list(cases)
     sem = asyncio.Semaphore(max(1, concurrency))
     done = 0
@@ -148,6 +153,8 @@ async def run_cases(
             rec = record(ts, case, None)
         else:
             async with sem:
+                if stop is not None and stop():
+                    return
                 try:
                     d = await pointer.decide(case)
                 except Exception as exc:  # keep going; the report lists errors
@@ -155,6 +162,8 @@ async def run_cases(
             rec = record(ts, case, d)
         out[i] = rec
         done += 1
+        if sink:
+            sink(rec)
         if progress:
             progress(done, len(cases), rec)
 
