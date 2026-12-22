@@ -475,6 +475,10 @@ impl Guide<'_> {
                     pointed.place.frame = window.rect;
                     pointed.window = window.clone();
                     pointed.chosen.rect = *rect;
+                    pointed.place.part = pointed
+                        .place
+                        .part
+                        .and_then(|part| flow::part_of(&pointed.place.rect, &part, rect));
                     pointed.place.rect = *rect;
                 }
                 let open = match &found {

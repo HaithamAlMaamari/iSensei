@@ -28,6 +28,8 @@ pub enum OnTop {
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Place {
     pub rect: Rect,
+    /// The part of it to press, in a control that is many in one: a square of a grid.
+    pub part: Option<Rect>,
     /// The app window that holds it.
     pub window: u64,
     /// It is in an open menu or drop-down, which is a window of its own.
@@ -45,6 +47,7 @@ impl Place {
     pub fn new(rect: Rect, window: &WindowInfo, menus: &[Rect]) -> Self {
         Self {
             rect,
+            part: None,
             window: window.handle,
             in_menu: menus.iter().any(|m| rect.fraction_inside(m) >= 0.5),
             web: is_browser(&window.process_name),
@@ -76,14 +79,19 @@ pub fn on_top(
     own_process: u32,
     element_at: impl Fn(i32, i32) -> Result<Option<PointedElement>, SeeError>,
 ) -> OnTop {
-    let (cx, cy) = place.rect.center();
+    let (cx, cy) = place.part.unwrap_or(place.rect).center();
     let centre = ScreenPoint { x: cx, y: cy };
     // Words read from the picture were visible in it, and say nothing about which
     // element they belong to. Only another window can be told apart from them.
     let from_tree = chosen.source == Some(Source::Uia);
     let mut behind_us = false;
     let started = Instant::now();
-    for (x, y) in spots(&place.rect) {
+    // One square is the answer, so there is no other spot to try.
+    let tries = if place.part.is_some() { 1 } else { 5 };
+    for (x, y) in spots(&place.part.unwrap_or(place.rect))
+        .into_iter()
+        .take(tries)
+    {
         if started.elapsed() >= MAX_CHECK {
             break;
         }
@@ -299,6 +307,7 @@ mod tests {
     fn place(web: bool) -> Place {
         Place {
             rect: cart().rect,
+            part: None,
             window: APP,
             in_menu: false,
             web,
@@ -319,6 +328,25 @@ mod tests {
         // Or its label or icon.
         let label = el("Text", "", Rect::new(65, 370, 145, 396));
         assert_eq!(check(&cart(), &place(true), label), OnTop::Clear(centre));
+    }
+
+    #[test]
+    fn one_square_of_a_grid_is_pointed_at_and_no_other_spot() {
+        let square = Rect::new(60, 370, 75, 385);
+        let place = Place {
+            part: Some(square),
+            in_menu: true,
+            ..place(false)
+        };
+        let at = el("Custom", "", cart().rect);
+        let there = ScreenPoint { x: 67.5, y: 377.5 };
+        assert_eq!(check(&cart(), &place, at.clone()), OnTop::Clear(there));
+        let covered = Place {
+            in_menu: false,
+            ..place
+        };
+        let other = PointedElement { window: 99, ..at };
+        assert_eq!(check(&cart(), &covered, other), OnTop::Covered);
     }
 
     #[test]

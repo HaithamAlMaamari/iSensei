@@ -35,9 +35,9 @@ from isensei_sidecar.docs.search import Hit, merge
 from isensei_sidecar.point.decide import Asker, decide
 from isensei_sidecar.point.prompt import (
     _clean,
-    _json_object,
     clean_answer,
     detect_language,
+    json_object,
     matches_language,
 )
 from isensei_sidecar.point.types import (
@@ -107,7 +107,7 @@ def search_request(question: str, app: str) -> ChatRequest:
 
 
 def parse_search_reply(text: str) -> list[str]:
-    obj = _json_object(text)
+    obj = json_object(text)
     if obj is None:
         return []
     out = []
@@ -201,7 +201,7 @@ class DocPick:
 
 
 def parse_doc_reply(role: str, text: str, ids: set[str]) -> DocPick:
-    obj = _json_object(text)
+    obj = json_object(text)
     if obj is None:
         return DocPick(role, error="bad_reply")
     passage = obj.get("passage")

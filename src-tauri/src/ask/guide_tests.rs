@@ -230,6 +230,17 @@ fn a_press_on_the_control_leads_to_the_next_step_and_then_done() {
 }
 
 #[test]
+fn one_square_of_a_grid_is_pointed_at_and_any_press_on_the_grid_counts() {
+    let square = point(2, "Bold", "Button", Rect::from_xywh(124, 104, 4, 4));
+    let fake = Fake::new(vec![(3.0, press(SUM)), (12.0, press((137, 117)))]);
+    let brain = guide(&fake, vec![sum(), square, done()]);
+    let step = fake.shown.borrow()[1].outcome.clone().expect("no outcome");
+    let at = step.point.expect("no point");
+    assert_eq!((at.x, at.y), (126.0, 106.0));
+    assert_eq!(brain.guide(1)["steps"][1]["name"], "Bold");
+}
+
+#[test]
 fn a_goal_known_to_be_a_task_is_told_with_every_later_step() {
     let mut task = sum();
     task["is_task"] = json!(true);

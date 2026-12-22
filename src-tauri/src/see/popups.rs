@@ -154,21 +154,13 @@ pub fn place(nodes: &mut [UiNode], popups: &[Popup], scale: f64, mirrored: bool)
 /// in any other drop-down the content cannot be told from what is behind it.
 pub fn hide_covered(nodes: &mut [UiNode], popups: &[Popup]) {
     let menu = in_menu(nodes);
-    let inside = |n: &UiNode, p: &Popup| {
-        let (x, y) = n.rect.center();
-        !n.rect.is_empty()
-            && x >= f64::from(p.rect.left)
-            && x < f64::from(p.rect.right)
-            && y >= f64::from(p.rect.top)
-            && y < f64::from(p.rect.bottom)
-    };
     for p in popups {
         let rows = (0..nodes.len())
             .filter(|&i| {
                 menu[i]
                     && !nodes[i].offscreen
                     && nodes[i].control_type == "MenuItem"
-                    && inside(&nodes[i], p)
+                    && holds(p, &nodes[i].rect)
             })
             .count();
         if rows < 2 {
@@ -176,11 +168,113 @@ pub fn hide_covered(nodes: &mut [UiNode], popups: &[Popup]) {
         }
         for i in 1..nodes.len() {
             // Password boxes stay, so they are always painted over.
-            if !menu[i] && !nodes[i].is_password && inside(&nodes[i], p) {
+            if !menu[i] && !nodes[i].is_password && holds(p, &nodes[i].rect) {
                 nodes[i].offscreen = true;
             }
         }
     }
+}
+
+/// The window class of a LibreOffice drop-down, such as the one under a toolbar button.
+const DROP_DOWN_CLASS: &str = "SALTMPSUBFRAME";
+
+/// Writer's Table button opens a grid of this many squares to pick a size from.
+const GRID_COLUMNS: i32 = 10;
+const GRID_ROWS: i32 = 15;
+
+/// What the grid says about itself in the list of controls. The models read it, and the
+/// brain finds the square to press by it (`point/size_grid.py`).
+pub const TABLE_SIZES: &str = "sizes: 10 columns x 15 rows";
+/// In Arabic the first column is on the right.
+pub const TABLE_SIZES_RTL: &str = "sizes: 10 columns x 15 rows, from right";
+
+/// Hides what an open LibreOffice drop-down covers. Its content is told from what is
+/// behind it by the pane it hangs under.
+pub fn hide_behind_drop_downs(nodes: &mut [UiNode], popups: &[Popup]) {
+    for pane in drop_downs(nodes) {
+        let within = descendants(nodes, pane);
+        let Some(popup) = popup_of(nodes, &within, popups) else {
+            continue;
+        };
+        for i in 1..nodes.len() {
+            if i != pane && !within[i] && !nodes[i].is_password && holds(popup, &nodes[i].rect) {
+                nodes[i].offscreen = true;
+            }
+        }
+    }
+}
+
+/// Names the grid of squares under Writer's Table button. LibreOffice reports it as one
+/// box with no name and no squares, so it is known by its shape: 10 by 15 equal squares.
+pub fn name_table_grid(nodes: &mut [UiNode], popups: &[Popup]) {
+    for pane in drop_downs(nodes) {
+        let within = descendants(nodes, pane);
+        if popup_of(nodes, &within, popups).is_none() {
+            continue;
+        }
+        let grid = (1..nodes.len()).find(|&i| {
+            within[i]
+                && nodes[i].control_type == "Custom"
+                && nodes[i].name.trim().is_empty()
+                && !nodes.iter().any(|n| n.parent == Some(i))
+                && is_table_grid(&nodes[i].rect)
+        });
+        if let Some(i) = grid {
+            nodes[i].name = nodes[pane].name.clone();
+            let rtl = nodes[pane].name.chars().any(is_rtl);
+            let sizes = if rtl { TABLE_SIZES_RTL } else { TABLE_SIZES };
+            nodes[i].value = Some(sizes.into());
+        }
+    }
+}
+
+/// A letter of a language written from right to left (Hebrew and Arabic blocks).
+fn is_rtl(c: char) -> bool {
+    matches!(c, '\u{0590}'..='\u{08ff}' | '\u{fb1d}'..='\u{fdff}' | '\u{fe70}'..='\u{fefc}')
+}
+
+fn is_table_grid(r: &Rect) -> bool {
+    let side = r.width() / GRID_COLUMNS;
+    // One line more than the squares, and a pixel either way for rounding.
+    side >= 10
+        && (r.width() - side * GRID_COLUMNS) <= 3
+        && (r.height() - side * GRID_ROWS).abs() <= 3
+}
+
+fn drop_downs(nodes: &[UiNode]) -> Vec<usize> {
+    (1..nodes.len())
+        .filter(|&i| nodes[i].control_type == "Pane" && nodes[i].class_name == DROP_DOWN_CLASS)
+        .collect()
+}
+
+fn descendants(nodes: &[UiNode], root: usize) -> Vec<bool> {
+    let mut out = vec![false; nodes.len()];
+    for i in root + 1..nodes.len() {
+        out[i] = nodes[i].parent.is_some_and(|p| p == root || out[p]);
+    }
+    out
+}
+
+/// The window that shows every control in `within`. The pane's own box is no help: in an
+/// Arabic window it is mirrored although its content is not.
+fn popup_of<'a>(nodes: &[UiNode], within: &[bool], popups: &'a [Popup]) -> Option<&'a Popup> {
+    let shown: Vec<&Rect> = (0..nodes.len())
+        .filter(|&i| within[i] && !nodes[i].offscreen && !nodes[i].rect.is_empty())
+        .filter(|&i| !nodes.iter().any(|n| n.parent == Some(i)))
+        .map(|i| &nodes[i].rect)
+        .collect();
+    popups
+        .iter()
+        .find(|p| !shown.is_empty() && shown.iter().all(|r| holds(p, r)))
+}
+
+fn holds(p: &Popup, r: &Rect) -> bool {
+    let (x, y) = r.center();
+    !r.is_empty()
+        && x >= f64::from(p.rect.left)
+        && x < f64::from(p.rect.right)
+        && y >= f64::from(p.rect.top)
+        && y < f64::from(p.rect.bottom)
 }
 
 #[cfg(test)]
@@ -369,5 +463,66 @@ mod tests {
         let (same, drawn) = compose(window, img.clone(), &[popup(0, 0, 50, 50)]);
         assert!(drawn.is_empty());
         assert!(same == img);
+    }
+
+    /// Writer's Table button pressed, as measured at 100% scale: the grid's window, a
+    /// toolbar button behind it and one beside it.
+    fn table_grid(pane: &str, more: &str, x: i32, pane_rect: Rect) -> (Vec<UiNode>, Vec<Popup>) {
+        let at = |t, name, r, parent| node(t, name, r, parent);
+        let inner = Rect::new(x + 6, 111, x + 157, 373);
+        let mut nodes = vec![
+            at("Window", "Letter", Rect::new(0, 0, 1920, 1032), None),
+            at("Pane", pane, pane_rect, Some(0)),
+            at("Custom", pane, inner, Some(1)),
+            at("Custom", "", inner, Some(2)),
+            at("Custom", "", Rect::new(x + 6, 111, x + 157, 337), Some(3)),
+            at("Button", more, Rect::new(x + 6, 343, x + 157, 373), Some(3)),
+            at(
+                "Button",
+                "Subscript",
+                Rect::new(x + 40, 112, x + 64, 136),
+                Some(0),
+            ),
+            at(
+                "Button",
+                "Bold",
+                Rect::new(x + 300, 112, x + 324, 136),
+                Some(0),
+            ),
+        ];
+        nodes[1].class_name = DROP_DOWN_CLASS.into();
+        (nodes, vec![popup(x, 82, x + 163, 379)])
+    }
+
+    #[test]
+    fn the_table_buttons_grid_gets_a_name_and_hides_what_is_behind_it() {
+        let english = table_grid("Table", "More Options", 613, Rect::new(613, 82, 776, 379));
+        // In Arabic the pane is reported on the other side of the window.
+        let arabic = table_grid("جدول", "خيارات أكثر", 1143, Rect::new(614, 82, 777, 379));
+        for ((mut nodes, popups), sizes) in [(english, TABLE_SIZES), (arabic, TABLE_SIZES_RTL)] {
+            hide_behind_drop_downs(&mut nodes, &popups);
+            name_table_grid(&mut nodes, &popups);
+            assert_eq!(nodes[4].name, nodes[1].name);
+            assert_eq!(nodes[4].value.as_deref(), Some(sizes));
+            assert!(nodes[3].name.is_empty());
+            let hidden: Vec<_> = nodes.iter().filter(|n| n.offscreen).collect();
+            assert_eq!(hidden.len(), 1);
+            assert_eq!(hidden[0].name, "Subscript");
+        }
+    }
+
+    #[test]
+    fn other_drop_downs_get_no_table_grid() {
+        let (mut nodes, popups) = table_grid("Borders", "More", 613, Rect::new(613, 82, 776, 379));
+        nodes[4].rect = Rect::new(619, 111, 770, 230);
+        let before = nodes.clone();
+        name_table_grid(&mut nodes, &popups);
+        assert_eq!(nodes, before);
+        // Nor one whose window was not found.
+        let (mut nodes, _) = table_grid("Table", "More", 613, Rect::new(613, 82, 776, 379));
+        let before = nodes.clone();
+        name_table_grid(&mut nodes, &[]);
+        hide_behind_drop_downs(&mut nodes, &[]);
+        assert_eq!(nodes, before);
     }
 }
