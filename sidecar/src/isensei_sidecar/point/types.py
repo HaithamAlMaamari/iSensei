@@ -323,6 +323,7 @@ class Pick:
     also_ok: tuple[int, ...] = ()  # runoff: other proposed boxes it says would also work
     lesson: str | None = None  # lesson round only: the lesson id it picked, if any
     done: bool = False  # guide only: it says the person has finished the task
+    size: tuple[int | None, int | None] | None = None  # size round only: columns, rows
     goal: str = ""  # arrival round only: "place" or "task"
     step_in_words: bool = False  # guide only: its answer is a step without a control
     error: str | None = None  # adapter error code, or "bad_reply"
@@ -369,7 +370,16 @@ class Pick:
 @dataclass(frozen=True)
 class Round:
     kind: Literal[
-        "lesson", "docs_search", "docs", "full", "zoom", "runoff", "ground", "verify", "arrival"
+        "lesson",
+        "docs_search",
+        "docs",
+        "full",
+        "zoom",
+        "runoff",
+        "ground",
+        "verify",
+        "arrival",
+        "size",
     ]
     picks: tuple[Pick, ...]
     candidate_ids: tuple[int, ...] = ()

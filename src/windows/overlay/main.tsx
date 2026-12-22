@@ -16,7 +16,7 @@ import {
   textDirection,
   currentLanguage,
 } from "../../i18n";
-import { lookingLines, noteLines } from "./note";
+import { bubbleSide, lookingLines, noteLines } from "./note";
 import { cardFades, cardLines, cardStays, type GuideCardEvent } from "./guide";
 import { bubbleLayout, withHeight } from "../../i18n/bubble";
 import { loadFonts } from "../../i18n/fonts";
@@ -279,11 +279,18 @@ function NoteBubble({
   const t = i18n.getFixedT(lang);
   const lines = looking ? lookingLines(note) : noteLines(note);
   const dir = lang === "ar" ? "rtl" : "ltr";
+  const monitor = event.monitor;
   const b = bubbleLayout(
     at,
     { width: window.innerWidth, height: window.innerHeight },
-    dir,
+    bubbleSide(note, dir, looking),
     withHeight(height),
+    note.beside
+      ? {
+          left: toLocal({ x: note.beside.left, y: 0 }, monitor).x,
+          right: toLocal({ x: note.beside.right, y: 0 }, monitor).x,
+        }
+      : undefined,
   );
   return (
     <div

@@ -25,6 +25,7 @@
 //! (`AccessibleElementLocator.ActionableRoles`, `ChildContainerTitles`),
 //! Copyright (c) 2026 Prasanth Sasikumar and OpenClicky contributors, MIT.
 
+use super::popups::{TABLE_SIZES, TABLE_SIZES_RTL};
 use super::text;
 use super::types::{Candidate, OcrLine, Rect, Source, UiNode, WindowInfo};
 
@@ -267,7 +268,9 @@ pub fn build(window: &WindowInfo, nodes: &[UiNode], ocr: &[OcrLine], opts: &Opti
             name = role_name(nodes, &children, i, raw_value.as_deref());
         }
         let collapsed = collapsed_roots.contains(&i);
-        let actionable = is_actionable(t);
+        let size_grid =
+            t == "Custom" && matches!(n.value.as_deref(), Some(TABLE_SIZES | TABLE_SIZES_RTL));
+        let actionable = is_actionable(t) || size_grid;
         let keep = collapsed
             || actionable
             || (is_one_of(t, INFORMATIVE) && !name.is_empty())
@@ -322,7 +325,7 @@ pub fn build(window: &WindowInfo, nodes: &[UiNode], ocr: &[OcrLine], opts: &Opti
             1
         };
         work.push(Work {
-            holder: collapsed || is_one_of(t, TEXT_HOLDERS),
+            holder: collapsed || size_grid || is_one_of(t, TEXT_HOLDERS),
             c,
             node: Some(i),
             priority,
@@ -759,7 +762,7 @@ pub fn order_for_reading(cands: &mut [Candidate], rtl: bool, scale: f64) {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
     use crate::see::types::OcrWord;
 

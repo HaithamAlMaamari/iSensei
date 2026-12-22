@@ -13,6 +13,8 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ### Fixed
 
+- The grid of squares under Writer's **Table** button: iSensei can now point at it, and points at the one square for the size you asked for, also in Arabic, where the columns start on the right. LibreOffice reports the grid without a name, so it was missing from the list. Both models must read the same size in your question. Buttons behind an open LibreOffice drop-down are left out. The words stay beside the whole grid, so the other squares can be seen.
+- In a guide, after you press a button that opens a list or a menu, the words move to its other side, so they don't cover what opened.
 - LibreOffice Writer: a drop-down list with ready-made entries only, such as **Margins** in the sidebar, was described to your models as a box to type in, so a goal like "make the top margin 3 cm" could end in "not sure". It is now described as a list to choose from.
 - LibreOffice Calc names its sheet area after the open file's full address, so the folder path, often with the Windows user name in it, was sent to your models although it isn't on screen, and was saved in a lesson when you recorded a click on a cell. Now only the file's name is read. If you recorded a lesson on Calc with an earlier version, open its file and look for `file://` before you share it.
 - A long answer that has to be cut now ends after a whole sentence where it can, followed by "…".

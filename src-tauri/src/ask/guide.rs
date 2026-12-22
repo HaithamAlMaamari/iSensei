@@ -475,6 +475,10 @@ impl Guide<'_> {
                     pointed.place.frame = window.rect;
                     pointed.window = window.clone();
                     pointed.chosen.rect = *rect;
+                    pointed.place.part = pointed
+                        .place
+                        .part
+                        .and_then(|part| flow::part_of(&pointed.place.rect, &part, rect));
                     pointed.place.rect = *rect;
                 }
                 let open = match &found {
@@ -618,6 +622,11 @@ impl Guide<'_> {
         }
         match self.stage.element_at(x, y) {
             Ok(Some(e)) if !same_text(&e.node.name, &p.chosen.name) => {
+                // A press on a square closes the grid at once: what is behind it shows.
+                let gone = |f| matches!(f, Found::Gone { scrolled, .. } if !scrolled);
+                if p.place.part.is_some() && gone(self.find(p)) {
+                    return false;
+                }
                 if has_own_press(&p.chosen, &e.node) {
                     return true;
                 }
