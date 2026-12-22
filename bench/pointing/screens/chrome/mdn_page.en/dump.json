@@ -1,0 +1,7586 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "chrome.exe",
+  "title": "position CSS property - CSS | MDN - Google Chrome",
+  "class_name": "Chrome_WidgetWin_1",
+  "owner_title": "",
+  "rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  1920,
+  1032
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 91 mirrored 0"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 14,
+  "accessibility": 1222,
+  "ocr": 801,
+  "candidates": 3,
+  "total": 2355
+ },
+ "counts": {
+  "accessibility_nodes": 465,
+  "ocr_lines": 85,
+  "candidates": 235,
+  "from_accessibility": 235,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Tab search",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 6,
+    "top": 6,
+    "right": 34,
+    "bottom": 34
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "TabItem",
+   "name": "position CSS property - CSS | MDN",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "ocr_text": "M psitionCSS property-CSS I WI X +",
+   "automation_id": "view_20",
+   "rect": {
+    "left": 28,
+    "top": 0,
+    "right": 284,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 244,
+    "top": 7,
+    "right": 270,
+    "bottom": 33
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "New Tab",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 278,
+    "top": 0,
+    "right": 306,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimize",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "automation_id": "view_1",
+   "rect": {
+    "left": 1783,
+    "top": 0,
+    "right": 1828,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Restore",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "automation_id": "view_3",
+   "rect": {
+    "left": 1828,
+    "top": 0,
+    "right": 1874,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "ocr_text": "x",
+   "automation_id": "view_4",
+   "rect": {
+    "left": 1874,
+    "top": 0,
+    "right": 1920,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Back",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "automation_id": "view_1001",
+   "rect": {
+    "left": 0,
+    "top": 46,
+    "right": 40,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Forward",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "automation_id": "view_1002",
+   "rect": {
+    "left": 42,
+    "top": 46,
+    "right": 76,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Reload",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "automation_id": "view_1003",
+   "rect": {
+    "left": 78,
+    "top": 46,
+    "right": 112,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "View site information",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "automation_id": "view_1011",
+   "rect": {
+    "left": 126,
+    "top": 51,
+    "right": 150,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Address and search bar",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "value": "developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properti…",
+   "automation_id": "view_1012",
+   "rect": {
+    "left": 158,
+    "top": 51,
+    "right": 1707,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Install MDN Web Docs",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1715,
+    "top": 51,
+    "right": 1791,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Bookmark this tab",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1799,
+    "top": 51,
+    "right": 1823,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "You",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "automation_id": "view_1018",
+   "rect": {
+    "left": 1844,
+    "top": 46,
+    "right": 1878,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Chrome",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "automation_id": "view_1007",
+   "rect": {
+    "left": 1880,
+    "top": 46,
+    "right": 1920,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "MDN",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 242,
+    "top": 100,
+    "right": 342,
+    "bottom": 140
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "HTML",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 524,
+    "top": 101,
+    "right": 613,
+    "bottom": 139
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "CSS",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 612,
+    "top": 101,
+    "right": 687,
+    "bottom": 139
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "JavaScript",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 686,
+    "top": 101,
+    "right": 809,
+    "bottom": 139
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Web APIs",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 808,
+    "top": 101,
+    "right": 926,
+    "bottom": 139
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "All",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 925,
+    "top": 101,
+    "right": 988,
+    "bottom": 139
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Learn",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 987,
+    "top": 101,
+    "right": 1096,
+    "bottom": 139
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Tools",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1095,
+    "top": 101,
+    "right": 1201,
+    "bottom": 139
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "About",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1200,
+    "top": 101,
+    "right": 1288,
+    "bottom": 139
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Blog",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "ocr_text": "Rlog",
+   "rect": {
+    "left": 1287,
+    "top": 102,
+    "right": 1344,
+    "bottom": 138
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Search the site",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1526,
+    "top": 103,
+    "right": 1607,
+    "bottom": 137
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Log in",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1622,
+    "top": 103,
+    "right": 1657,
+    "bottom": 137
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "Document",
+   "name": "Output",
+   "nearby_text": [
+    "The representation of an idea by a light bulb(",
+    "💡",
+    ") is a commonly used metaphor that symbolizes the moment of inspiration or the birth of a new idea. The association bet…",
+    ") by Thomas Edison in the late 19th century. The light bulb is a powerful symbol because it represents illumination, cl…"
+   ],
+   "containers": [
+    "Sticky positioning",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "ocr_text": "HTML v CSSV JavaScript v Web APIsv All | to the invention of the incandescer.",
+   "rect": {
+    "left": 585,
+    "top": 5,
+    "right": 1320,
+    "bottom": 306
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "Document",
+   "name": "The representation of an idea by a light bulb(",
+   "containers": [
+    "Sticky positioning",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "automation_id": "RootWebArea",
+   "rect": {
+    "left": 585,
+    "top": 5,
+    "right": 1320,
+    "bottom": 306
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 31,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Web",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 250,
+    "top": 157,
+    "right": 313,
+    "bottom": 181
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 32,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Web",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 250,
+    "top": 157,
+    "right": 285,
+    "bottom": 181
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 33,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "CSS",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 312,
+    "top": 157,
+    "right": 373,
+    "bottom": 181
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 34,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "CSS",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 312,
+    "top": 157,
+    "right": 345,
+    "bottom": 181
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 35,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Reference",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 372,
+    "top": 157,
+    "right": 477,
+    "bottom": 181
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 36,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Reference",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 372,
+    "top": 157,
+    "right": 449,
+    "bottom": 181
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 37,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Properties",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 476,
+    "top": 157,
+    "right": 583,
+    "bottom": 181
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 38,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Properties",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 476,
+    "top": 157,
+    "right": 555,
+    "bottom": 181
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 39,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "position",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 582,
+    "top": 157,
+    "right": 642,
+    "bottom": 181
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 40,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Switch color theme",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1415,
+    "top": 154,
+    "right": 1508,
+    "bottom": 184
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 41,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "English (US)",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1524,
+    "top": 154,
+    "right": 1657,
+    "bottom": 184
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 42,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Filter sidebar",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "ocr_text": "Y Filter",
+   "automation_id": "input",
+   "rect": {
+    "left": 248,
+    "top": 193,
+    "right": 498,
+    "bottom": 229
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 43,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "path-length",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 180,
+    "right": 506,
+    "bottom": 213
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 44,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "path-length Experimental",
+   "nearby_text": [
+    "Experimental"
+   ],
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 280,
+    "top": 180,
+    "right": 402,
+    "bottom": 213
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 45,
+   "source": "uia",
+   "control_type": "Group",
+   "name": "Sticky positioning",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 0,
+    "right": 1337,
+    "bottom": 423
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 46,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "perspective-origin",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 220,
+    "right": 506,
+    "bottom": 253
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 47,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "perspective-origin",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "ocr_text": "ااذوذ\"الأذا تا ؤة از",
+   "rect": {
+    "left": 280,
+    "top": 220,
+    "right": 445,
+    "bottom": 253
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 48,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "perspective",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 260,
+    "right": 506,
+    "bottom": 293
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 49,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "perspective",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 280,
+    "top": 260,
+    "right": 381,
+    "bottom": 293
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 50,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Try it",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1384,
+    "top": 257,
+    "right": 1566,
+    "bottom": 289
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 51,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Try it",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1386,
+    "top": 257,
+    "right": 1441,
+    "bottom": 289
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 52,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "place-*",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 300,
+    "right": 506,
+    "bottom": 333
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 53,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Syntax",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1384,
+    "top": 289,
+    "right": 1566,
+    "bottom": 321
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 54,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Syntax",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1386,
+    "top": 289,
+    "right": 1454,
+    "bottom": 321
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 55,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Description",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1384,
+    "top": 321,
+    "right": 1566,
+    "bottom": 353
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 56,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Description",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1386,
+    "top": 321,
+    "right": 1489,
+    "bottom": 353
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 57,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "pointer-events",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 340,
+    "right": 506,
+    "bottom": 373
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 58,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "pointer-events",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 280,
+    "top": 340,
+    "right": 409,
+    "bottom": 373
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 59,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Accessibility",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1384,
+    "top": 353,
+    "right": 1566,
+    "bottom": 385
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 60,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Accessibility",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1386,
+    "top": 353,
+    "right": 1498,
+    "bottom": 385
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 61,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "position-*",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 380,
+    "right": 506,
+    "bottom": 413
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 62,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Formal definition",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1384,
+    "top": 385,
+    "right": 1566,
+    "bottom": 417
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 63,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Formal definition",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1386,
+    "top": 385,
+    "right": 1529,
+    "bottom": 417
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 64,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "position",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 420,
+    "right": 506,
+    "bottom": 453
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 65,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "position",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 280,
+    "top": 420,
+    "right": 354,
+    "bottom": 453
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 66,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Formal syntax",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1384,
+    "top": 417,
+    "right": 1566,
+    "bottom": 449
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 67,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Formal syntax",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1386,
+    "top": 417,
+    "right": 1509,
+    "bottom": 449
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 68,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Specifications",
+   "containers": [
+    "Specifications",
+    "Specifications",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 438,
+    "right": 764,
+    "bottom": 478
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 69,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Examples",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1384,
+    "top": 449,
+    "right": 1566,
+    "bottom": 481
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 70,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Examples",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1386,
+    "top": 449,
+    "right": 1475,
+    "bottom": 481
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 71,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "print-color-adjust",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 460,
+    "right": 506,
+    "bottom": 493
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 72,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "print-color-adjust",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 280,
+    "top": 460,
+    "right": 445,
+    "bottom": 493
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 73,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Specification",
+   "containers": [
+    "Specifications",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 569,
+    "top": 479,
+    "right": 1336,
+    "bottom": 524
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 74,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Specifications",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1384,
+    "top": 481,
+    "right": 1566,
+    "bottom": 513
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 75,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Specifications",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1386,
+    "top": 481,
+    "right": 1509,
+    "bottom": 513
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 76,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Properties-moz-*-webkit-*Custom properties (--*): CSS variablesaccent-coloralign-*alignment-baselineallanchor-nameancho…",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 248,
+    "top": 0,
+    "right": 506,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 77,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "quotes",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 500,
+    "right": 506,
+    "bottom": 533
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 78,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "quotes",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 280,
+    "top": 500,
+    "right": 336,
+    "bottom": 533
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 79,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Browser compatibility",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1386,
+    "top": 513,
+    "right": 1566,
+    "bottom": 545
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 80,
+   "source": "uia",
+   "control_type": "Document",
+   "name": "position CSS property - CSS | MDN",
+   "nearby_text": [
+    "Specifications",
+    "When you put both bulbs in their proper place, you'll notice that they are relatively positioned inside the inset area.…",
+    "Browser compatibility",
+    "In this article",
+    "•"
+   ],
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "ocr_text": "O Theme English (US) | Web > CSS > Reference > Properties > position | In this article | When you put both bulbs in their proper place, you'll notice that they…",
+   "automation_id": "RootWebArea",
+   "rect": {
+    "left": 0,
+    "top": 87,
+    "right": 1920,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 81,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "r",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 540,
+    "right": 506,
+    "bottom": 573
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 82,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "r",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 280,
+    "top": 540,
+    "right": 290,
+    "bottom": 573
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 83,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "CSS Positioned Layout Module Level 3 # position-property (external)",
+   "containers": [
+    "Specifications",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 569,
+    "top": 524,
+    "right": 1336,
+    "bottom": 597
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 84,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "CSS Positioned Layout Module Level 3 # position-property (external)",
+   "containers": [
+    "Specifications",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "ocr_text": "CSS—oS-jo-edXayout Module Level 3 | لاeعئومعنثكع",
+   "rect": {
+    "left": 581,
+    "top": 536,
+    "right": 871,
+    "bottom": 585
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 85,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "See also",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1384,
+    "top": 545,
+    "right": 1566,
+    "bottom": 577
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 86,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "See also",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1386,
+    "top": 545,
+    "right": 1467,
+    "bottom": 577
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 87,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "reading-flow",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 580,
+    "right": 506,
+    "bottom": 613
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 88,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "reading-flow Experimental",
+   "nearby_text": [
+    "Experimental"
+   ],
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 280,
+    "top": 580,
+    "right": 411,
+    "bottom": 613
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 89,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "reading-order",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 620,
+    "right": 506,
+    "bottom": 653
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 90,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "reading-order Experimental",
+   "nearby_text": [
+    "Experimental"
+   ],
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 280,
+    "top": 620,
+    "right": 421,
+    "bottom": 653
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 91,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Browser compatibility",
+   "containers": [
+    "Browser compatibility",
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 613,
+    "right": 870,
+    "bottom": 653
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 92,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "resize",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 660,
+    "right": 506,
+    "bottom": 693
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 93,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "resize",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 280,
+    "top": 660,
+    "right": 336,
+    "bottom": 693
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 94,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Report problems with this compatibility data (external)",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "ocr_text": "Report problems-with-this-compatibility-ßa.tag • View data on GitHub g",
+   "rect": {
+    "left": 568,
+    "top": 662,
+    "right": 850,
+    "bottom": 678
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 95,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "View data on GitHub (external)",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 863,
+    "top": 662,
+    "right": 1002,
+    "bottom": 678
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 96,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Settings",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1242,
+    "top": 653,
+    "right": 1337,
+    "bottom": 687
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 97,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "right",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 700,
+    "right": 506,
+    "bottom": 733
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 98,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "right",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 280,
+    "top": 700,
+    "right": 327,
+    "bottom": 733
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 99,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 569,
+    "top": 688,
+    "right": 1336,
+    "bottom": 714
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 100,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 569,
+    "top": 688,
+    "right": 823,
+    "bottom": 714
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 101,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "desktop",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 822,
+    "top": 688,
+    "right": 1037,
+    "bottom": 714
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 102,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "mobile",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1036,
+    "top": 688,
+    "right": 1336,
+    "bottom": 714
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 103,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "rotate",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 740,
+    "right": 506,
+    "bottom": 773
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 104,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "rotate",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 280,
+    "top": 740,
+    "right": 336,
+    "bottom": 773
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 105,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "row-*",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 780,
+    "right": 506,
+    "bottom": 813
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 106,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Chrome – Full support 1",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 881
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 107,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Edge – Full support 12",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 881
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 108,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Firefox – Full support 1",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 881
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 109,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Opera – Full support 4",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 881
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 110,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Safari – Full support 1",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 881
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 111,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Chrome Android – Full support 18",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 881
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 112,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Firefox for Android – Full support 4",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 881
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 113,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Opera Android – Full support 14",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 881
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 114,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Safari on iOS – Full support 1",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 881
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 115,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Samsung Browser – Full support 1",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 881
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 116,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "WebView Android – Full support 4.4",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 881
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 117,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "WebView on iOS – Full support 1",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 881
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 118,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 569,
+    "top": 714,
+    "right": 1336,
+    "bottom": 859
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 119,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 569,
+    "top": 714,
+    "right": 823,
+    "bottom": 859
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 120,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Chrome",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 822,
+    "top": 714,
+    "right": 866,
+    "bottom": 859
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 121,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Edge",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 865,
+    "top": 714,
+    "right": 908,
+    "bottom": 859
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 122,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Firefox",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 907,
+    "top": 714,
+    "right": 951,
+    "bottom": 859
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 123,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Opera",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "ocr_text": "o | O",
+   "rect": {
+    "left": 950,
+    "top": 714,
+    "right": 994,
+    "bottom": 859
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 124,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Safari",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 993,
+    "top": 714,
+    "right": 1037,
+    "bottom": 859
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 125,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Chrome Android",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1036,
+    "top": 714,
+    "right": 1079,
+    "bottom": 859
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 126,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Firefox for Android",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1078,
+    "top": 714,
+    "right": 1122,
+    "bottom": 859
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 127,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Opera Android",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "ocr_text": "O",
+   "rect": {
+    "left": 1121,
+    "top": 714,
+    "right": 1165,
+    "bottom": 859
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 128,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Safari on iOS",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "ocr_text": "O | o",
+   "rect": {
+    "left": 1164,
+    "top": 714,
+    "right": 1208,
+    "bottom": 859
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 129,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Samsung Browser",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1207,
+    "top": 714,
+    "right": 1250,
+    "bottom": 859
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 130,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "WebView Android",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1249,
+    "top": 714,
+    "right": 1293,
+    "bottom": 859
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 131,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "WebView on iOS",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1292,
+    "top": 714,
+    "right": 1336,
+    "bottom": 859
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 132,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "ruby-*",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 820,
+    "right": 506,
+    "bottom": 853
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 133,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Chrome – Full support 1",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 964
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 134,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Edge – Full support 12",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 964
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 135,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Firefox – Full support 1 footnote",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 964
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 136,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Opera – Full support 15",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 964
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 137,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Safari – Full support 1",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 964
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 138,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Chrome Android – Full support 18",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 964
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 139,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Firefox for Android – Full support 4 footnote",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 964
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 140,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Opera Android – Full support 14",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 964
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 141,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Safari on iOS – Full support 1",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 964
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 142,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Samsung Browser – Full support 1",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 964
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 143,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "WebView Android – Full support 4.4",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 964
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 144,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "WebView on iOS – Full support 1",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 964
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 145,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Chrome – Full support 52",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1021
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 146,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Firefox – Full support 52",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1021
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 147,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Opera – Full support 39",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1021
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 148,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Safari – Full support 11",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1021
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 149,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Chrome Android – Full support 52",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1021
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 150,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Firefox for Android – Full support 52",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1021
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 151,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Opera Android – Full support 41",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1021
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 152,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Safari on iOS – Full support 11",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1021
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 153,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "WebView Android – Full support 52",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1021
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 154,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "WebView on iOS – Full support 11",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1021
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 155,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Browser compatibility",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 156,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Firefox – Full support 1 footnote",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 157,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Opera – Full support 4",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 158,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Firefox for Android – Full support 4 footnote",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 159,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Firefox – Full support 59 footnote",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 160,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Safari – Full support 8",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 161,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Firefox for Android – Full support 59 footnote",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 162,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Safari on iOS – Full support 8",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 163,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "WebView on iOS – Full support 8",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 164,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Chrome – Full support 1",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 165,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Edge – Full support 12",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 166,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Firefox – Full support 1",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 167,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Opera – Full support 15",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 168,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Safari – Full support 1",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 169,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Chrome Android – Full support 18",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 170,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Firefox for Android – Full support 4",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 171,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Opera Android – Full support 14",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 172,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Safari on iOS – Full support 1",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 173,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Samsung Browser – Full support 1",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 174,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "WebView Android – Full support 4.4",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 175,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "WebView on iOS – Full support 1",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 176,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Chrome – Full support 56",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 177,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Edge – Full support 16",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 178,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Firefox – Full support 32",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 179,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Opera – Full support 43",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 180,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Safari – Full support 13 more",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 181,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Chrome Android – Full support 56",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 182,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Firefox for Android – Full support 32",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 183,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Opera Android – Full support 43",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 184,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Safari on iOS – Full support 13 more",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 185,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Samsung Browser – Full support 6",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 186,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "WebView Android – Full support 56",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 187,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "WebView on iOS – Full support 13 more",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 568,
+    "top": 687,
+    "right": 1337,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 188,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "rule-*",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 860,
+    "right": 506,
+    "bottom": 893
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 189,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "position",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 569,
+    "top": 858,
+    "right": 823,
+    "bottom": 915
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 190,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Chrome – Full support 1",
+   "nearby_text": [
+    "Chrome – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "ocr_text": "I",
+   "rect": {
+    "left": 822,
+    "top": 858,
+    "right": 866,
+    "bottom": 915
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 191,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Edge – Full support 12",
+   "nearby_text": [
+    "Edge – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 865,
+    "top": 858,
+    "right": 908,
+    "bottom": 915
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 192,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Firefox – Full support 1",
+   "nearby_text": [
+    "Firefox – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "ocr_text": "I",
+   "rect": {
+    "left": 907,
+    "top": 858,
+    "right": 951,
+    "bottom": 915
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 193,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Opera – Full support 4",
+   "nearby_text": [
+    "Opera – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 950,
+    "top": 858,
+    "right": 994,
+    "bottom": 915
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 194,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Safari – Full support 1",
+   "nearby_text": [
+    "Safari – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "ocr_text": "I",
+   "rect": {
+    "left": 993,
+    "top": 858,
+    "right": 1037,
+    "bottom": 915
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 195,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Chrome Android – Full support 18",
+   "nearby_text": [
+    "Chrome Android – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1036,
+    "top": 858,
+    "right": 1079,
+    "bottom": 915
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 196,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Firefox for Android – Full support 4",
+   "nearby_text": [
+    "Firefox for Android – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1078,
+    "top": 858,
+    "right": 1122,
+    "bottom": 915
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 197,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Opera Android – Full support 14",
+   "nearby_text": [
+    "Opera Android – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1121,
+    "top": 858,
+    "right": 1165,
+    "bottom": 915
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 198,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Safari on iOS – Full support 1",
+   "nearby_text": [
+    "Safari on iOS – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "ocr_text": "I",
+   "rect": {
+    "left": 1164,
+    "top": 858,
+    "right": 1208,
+    "bottom": 915
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 199,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Samsung Browser – Full support 1",
+   "nearby_text": [
+    "Samsung Browser – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "ocr_text": "I",
+   "rect": {
+    "left": 1207,
+    "top": 858,
+    "right": 1250,
+    "bottom": 915
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 200,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "WebView Android – Full support 4.4",
+   "nearby_text": [
+    "WebView Android – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1249,
+    "top": 858,
+    "right": 1293,
+    "bottom": 915
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 201,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "WebView on iOS – Full support 1",
+   "nearby_text": [
+    "WebView on iOS – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1292,
+    "top": 858,
+    "right": 1336,
+    "bottom": 915
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 202,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "rule",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 900,
+    "right": 506,
+    "bottom": 933
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 203,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "rule Experimental",
+   "nearby_text": [
+    "Experimental"
+   ],
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 280,
+    "top": 900,
+    "right": 339,
+    "bottom": 933
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 204,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "rx",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 940,
+    "right": 506,
+    "bottom": 973
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 205,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "rx",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 280,
+    "top": 940,
+    "right": 299,
+    "bottom": 973
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 206,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "absolute",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 569,
+    "top": 914,
+    "right": 823,
+    "bottom": 997
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 207,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Chrome – Full support 1",
+   "nearby_text": [
+    "Chrome – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 822,
+    "top": 914,
+    "right": 866,
+    "bottom": 997
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 208,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Edge – Full support 12",
+   "nearby_text": [
+    "Edge – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 865,
+    "top": 914,
+    "right": 908,
+    "bottom": 997
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 209,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Firefox – Full support 1 footnote",
+   "nearby_text": [
+    "Firefox – Full support",
+    "See implementation notes."
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "ocr_text": "I",
+   "rect": {
+    "left": 907,
+    "top": 914,
+    "right": 951,
+    "bottom": 997
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 210,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Opera – Full support 15",
+   "nearby_text": [
+    "Opera – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 950,
+    "top": 914,
+    "right": 994,
+    "bottom": 997
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 211,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Safari – Full support 1",
+   "nearby_text": [
+    "Safari – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 993,
+    "top": 914,
+    "right": 1037,
+    "bottom": 997
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 212,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Chrome Android – Full support 18",
+   "nearby_text": [
+    "Chrome Android – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1036,
+    "top": 914,
+    "right": 1079,
+    "bottom": 997
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 213,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Firefox for Android – Full support 4 footnote",
+   "nearby_text": [
+    "Firefox for Android – Full support",
+    "See implementation notes."
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1078,
+    "top": 914,
+    "right": 1122,
+    "bottom": 997
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 214,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Opera Android – Full support 14",
+   "nearby_text": [
+    "Opera Android – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1121,
+    "top": 914,
+    "right": 1165,
+    "bottom": 997
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 215,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Safari on iOS – Full support 1",
+   "nearby_text": [
+    "Safari on iOS – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1164,
+    "top": 914,
+    "right": 1208,
+    "bottom": 997
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 216,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Samsung Browser – Full support 1",
+   "nearby_text": [
+    "Samsung Browser – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1207,
+    "top": 914,
+    "right": 1250,
+    "bottom": 997
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 217,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "WebView Android – Full support 4.4",
+   "nearby_text": [
+    "WebView Android – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1249,
+    "top": 914,
+    "right": 1293,
+    "bottom": 997
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 218,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "WebView on iOS – Full support 1",
+   "nearby_text": [
+    "WebView on iOS – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1292,
+    "top": 914,
+    "right": 1336,
+    "bottom": 997
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 219,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "ry",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 980,
+    "right": 506,
+    "bottom": 1013
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 220,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "ry",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "ocr_text": "م",
+   "rect": {
+    "left": 280,
+    "top": 980,
+    "right": 299,
+    "bottom": 1013
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 221,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Absolutely-positioned flex children",
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 569,
+    "top": 996,
+    "right": 823,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 222,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Chrome – Full support 52",
+   "nearby_text": [
+    "Chrome – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 822,
+    "top": 996,
+    "right": 866,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 223,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Edge – Full support 12",
+   "nearby_text": [
+    "Edge – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 865,
+    "top": 996,
+    "right": 908,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 224,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Firefox – Full support 52",
+   "nearby_text": [
+    "Firefox – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 907,
+    "top": 996,
+    "right": 951,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 225,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Opera – Full support 39",
+   "nearby_text": [
+    "Opera – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 950,
+    "top": 996,
+    "right": 994,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 226,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Safari – Full support 11",
+   "nearby_text": [
+    "Safari – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 993,
+    "top": 996,
+    "right": 1037,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 227,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Chrome Android – Full support 52",
+   "nearby_text": [
+    "Chrome Android – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1036,
+    "top": 996,
+    "right": 1079,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 228,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Firefox for Android – Full support 52",
+   "nearby_text": [
+    "Firefox for Android – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1078,
+    "top": 996,
+    "right": 1122,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 229,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Opera Android – Full support 41",
+   "nearby_text": [
+    "Opera Android – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1121,
+    "top": 996,
+    "right": 1165,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 230,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Safari on iOS – Full support 11",
+   "nearby_text": [
+    "Safari on iOS – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1164,
+    "top": 996,
+    "right": 1208,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 231,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Samsung Browser – Full support 6",
+   "nearby_text": [
+    "Samsung Browser – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1207,
+    "top": 996,
+    "right": 1250,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 232,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "WebView Android – Full support 52",
+   "nearby_text": [
+    "WebView Android – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1249,
+    "top": 996,
+    "right": 1293,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 233,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "WebView on iOS – Full support 11",
+   "nearby_text": [
+    "WebView on iOS – Full support"
+   ],
+   "containers": [
+    "Browser compatibility",
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 1292,
+    "top": 996,
+    "right": 1336,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 234,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "scale",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 264,
+    "top": 1020,
+    "right": 506,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 235,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "scale",
+   "containers": [
+    "position CSS property - CSS | MDN - Google Chrome"
+   ],
+   "rect": {
+    "left": 280,
+    "top": 1020,
+    "right": 327,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "M psitionCSS property-CSS I WI X +",
+   "rect": {
+    "left": 51,
+    "top": 15,
+    "right": 297,
+    "bottom": 29
+   },
+   "words": [
+    {
+     "text": "M",
+     "rect": {
+      "left": 51,
+      "top": 15,
+      "right": 61,
+      "bottom": 25
+     }
+    },
+    {
+     "text": "psitionCSS",
+     "rect": {
+      "left": 73,
+      "top": 16,
+      "right": 138,
+      "bottom": 29
+     }
+    },
+    {
+     "text": "property-CSS",
+     "rect": {
+      "left": 142,
+      "top": 16,
+      "right": 219,
+      "bottom": 29
+     }
+    },
+    {
+     "text": "I",
+     "rect": {
+      "left": 223,
+      "top": 16,
+      "right": 225,
+      "bottom": 28
+     }
+    },
+    {
+     "text": "WI",
+     "rect": {
+      "left": 229,
+      "top": 16,
+      "right": 238,
+      "bottom": 25
+     }
+    },
+    {
+     "text": "X",
+     "rect": {
+      "left": 253,
+      "top": 16,
+      "right": 261,
+      "bottom": 24
+     }
+    },
+    {
+     "text": "+",
+     "rect": {
+      "left": 287,
+      "top": 15,
+      "right": 297,
+      "bottom": 25
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "x",
+   "rect": {
+    "left": 1892,
+    "top": 15,
+    "right": 1903,
+    "bottom": 26
+   },
+   "words": [
+    {
+     "text": "x",
+     "rect": {
+      "left": 1892,
+      "top": 15,
+      "right": 1903,
+      "bottom": 26
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "2; developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position#specifications",
+   "rect": {
+    "left": 131,
+    "top": 57,
+    "right": 713,
+    "bottom": 72
+   },
+   "words": [
+    {
+     "text": "2;",
+     "rect": {
+      "left": 131,
+      "top": 57,
+      "right": 145,
+      "bottom": 69
+     }
+    },
+    {
+     "text": "developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position#specifications",
+     "rect": {
+      "left": 158,
+      "top": 58,
+      "right": 713,
+      "bottom": 72
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Install",
+   "rect": {
+    "left": 1746,
+    "top": 58,
+    "right": 1780,
+    "bottom": 69
+   },
+   "words": [
+    {
+     "text": "Install",
+     "rect": {
+      "left": 1746,
+      "top": 58,
+      "right": 1780,
+      "bottom": 69
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "nn mdn",
+   "rect": {
+    "left": 251,
+    "top": 108,
+    "right": 318,
+    "bottom": 130
+   },
+   "words": [
+    {
+     "text": "nn",
+     "rect": {
+      "left": 251,
+      "top": 108,
+      "right": 275,
+      "bottom": 130
+     }
+    },
+    {
+     "text": "mdn",
+     "rect": {
+      "left": 281,
+      "top": 112,
+      "right": 318,
+      "bottom": 125
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Rlog",
+   "rect": {
+    "left": 1298,
+    "top": 114,
+    "right": 1332,
+    "bottom": 130
+   },
+   "words": [
+    {
+     "text": "Rlog",
+     "rect": {
+      "left": 1298,
+      "top": 114,
+      "right": 1332,
+      "bottom": 130
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "HTML v CSSV JavaScript v Web APIsv All",
+   "rect": {
+    "left": 538,
+    "top": 115,
+    "right": 958,
+    "bottom": 131
+   },
+   "words": [
+    {
+     "text": "HTML",
+     "rect": {
+      "left": 538,
+      "top": 115,
+      "right": 583,
+      "bottom": 128
+     }
+    },
+    {
+     "text": "v",
+     "rect": {
+      "left": 588,
+      "top": 118,
+      "right": 600,
+      "bottom": 125
+     }
+    },
+    {
+     "text": "CSSV",
+     "rect": {
+      "left": 625,
+      "top": 115,
+      "right": 675,
+      "bottom": 128
+     }
+    },
+    {
+     "text": "JavaScript",
+     "rect": {
+      "left": 699,
+      "top": 115,
+      "right": 779,
+      "bottom": 131
+     }
+    },
+    {
+     "text": "v",
+     "rect": {
+      "left": 785,
+      "top": 118,
+      "right": 797,
+      "bottom": 125
+     }
+    },
+    {
+     "text": "Web",
+     "rect": {
+      "left": 821,
+      "top": 115,
+      "right": 855,
+      "bottom": 128
+     }
+    },
+    {
+     "text": "APIsv",
+     "rect": {
+      "left": 859,
+      "top": 115,
+      "right": 914,
+      "bottom": 128
+     }
+    },
+    {
+     "text": "All",
+     "rect": {
+      "left": 938,
+      "top": 115,
+      "right": 958,
+      "bottom": 128
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Learn v",
+   "rect": {
+    "left": 1023,
+    "top": 115,
+    "right": 1083,
+    "bottom": 128
+   },
+   "words": [
+    {
+     "text": "Learn",
+     "rect": {
+      "left": 1023,
+      "top": 115,
+      "right": 1065,
+      "bottom": 128
+     }
+    },
+    {
+     "text": "v",
+     "rect": {
+      "left": 1071,
+      "top": 118,
+      "right": 1083,
+      "bottom": 125
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Tools v",
+   "rect": {
+    "left": 1130,
+    "top": 115,
+    "right": 1188,
+    "bottom": 128
+   },
+   "words": [
+    {
+     "text": "Tools",
+     "rect": {
+      "left": 1130,
+      "top": 115,
+      "right": 1170,
+      "bottom": 128
+     }
+    },
+    {
+     "text": "v",
+     "rect": {
+      "left": 1176,
+      "top": 118,
+      "right": 1188,
+      "bottom": 125
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "About v",
+   "rect": {
+    "left": 1212,
+    "top": 115,
+    "right": 1275,
+    "bottom": 128
+   },
+   "words": [
+    {
+     "text": "About",
+     "rect": {
+      "left": 1212,
+      "top": 115,
+      "right": 1258,
+      "bottom": 128
+     }
+    },
+    {
+     "text": "v",
+     "rect": {
+      "left": 1263,
+      "top": 118,
+      "right": 1275,
+      "bottom": 125
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "O Theme English (US)",
+   "rect": {
+    "left": 1425,
+    "top": 160,
+    "right": 1648,
+    "bottom": 179
+   },
+   "words": [
+    {
+     "text": "O",
+     "rect": {
+      "left": 1425,
+      "top": 160,
+      "right": 1444,
+      "bottom": 179
+     }
+    },
+    {
+     "text": "Theme",
+     "rect": {
+      "left": 1448,
+      "top": 163,
+      "right": 1500,
+      "bottom": 176
+     }
+    },
+    {
+     "text": "English",
+     "rect": {
+      "left": 1557,
+      "top": 163,
+      "right": 1611,
+      "bottom": 179
+     }
+    },
+    {
+     "text": "(US)",
+     "rect": {
+      "left": 1616,
+      "top": 162,
+      "right": 1648,
+      "bottom": 178
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Web > CSS > Reference > Properties > position",
+   "rect": {
+    "left": 251,
+    "top": 163,
+    "right": 641,
+    "bottom": 179
+   },
+   "words": [
+    {
+     "text": "Web",
+     "rect": {
+      "left": 251,
+      "top": 163,
+      "right": 285,
+      "bottom": 176
+     }
+    },
+    {
+     "text": ">",
+     "rect": {
+      "left": 295,
+      "top": 163,
+      "right": 302,
+      "bottom": 175
+     }
+    },
+    {
+     "text": "CSS",
+     "rect": {
+      "left": 313,
+      "top": 163,
+      "right": 344,
+      "bottom": 176
+     }
+    },
+    {
+     "text": ">",
+     "rect": {
+      "left": 355,
+      "top": 163,
+      "right": 362,
+      "bottom": 175
+     }
+    },
+    {
+     "text": "Reference",
+     "rect": {
+      "left": 373,
+      "top": 163,
+      "right": 449,
+      "bottom": 176
+     }
+    },
+    {
+     "text": ">",
+     "rect": {
+      "left": 460,
+      "top": 163,
+      "right": 467,
+      "bottom": 175
+     }
+    },
+    {
+     "text": "Properties",
+     "rect": {
+      "left": 478,
+      "top": 163,
+      "right": 554,
+      "bottom": 179
+     }
+    },
+    {
+     "text": ">",
+     "rect": {
+      "left": 565,
+      "top": 163,
+      "right": 572,
+      "bottom": 175
+     }
+    },
+    {
+     "text": "position",
+     "rect": {
+      "left": 583,
+      "top": 163,
+      "right": 641,
+      "bottom": 179
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "to the invention of the incandescer.",
+   "rect": {
+    "left": 697,
+    "top": 201,
+    "right": 985,
+    "bottom": 216
+   },
+   "words": [
+    {
+     "text": "to",
+     "rect": {
+      "left": 697,
+      "top": 202,
+      "right": 713,
+      "bottom": 215
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 719,
+      "top": 201,
+      "right": 745,
+      "bottom": 215
+     }
+    },
+    {
+     "text": "invention",
+     "rect": {
+      "left": 751,
+      "top": 202,
+      "right": 824,
+      "bottom": 215
+     }
+    },
+    {
+     "text": "of",
+     "rect": {
+      "left": 830,
+      "top": 201,
+      "right": 846,
+      "bottom": 215
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 851,
+      "top": 201,
+      "right": 877,
+      "bottom": 215
+     }
+    },
+    {
+     "text": "incandescer.",
+     "rect": {
+      "left": 883,
+      "top": 201,
+      "right": 985,
+      "bottom": 216
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Y Filter",
+   "rect": {
+    "left": 260,
+    "top": 203,
+    "right": 322,
+    "bottom": 221
+   },
+   "words": [
+    {
+     "text": "Y",
+     "rect": {
+      "left": 260,
+      "top": 203,
+      "right": 278,
+      "bottom": 221
+     }
+    },
+    {
+     "text": "Filter",
+     "rect": {
+      "left": 286,
+      "top": 205,
+      "right": 322,
+      "bottom": 218
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "In this article",
+   "rect": {
+    "left": 1385,
+    "top": 211,
+    "right": 1525,
+    "bottom": 230
+   },
+   "words": [
+    {
+     "text": "In",
+     "rect": {
+      "left": 1385,
+      "top": 211,
+      "right": 1407,
+      "bottom": 230
+     }
+    },
+    {
+     "text": "this",
+     "rect": {
+      "left": 1413,
+      "top": 211,
+      "right": 1452,
+      "bottom": 230
+     }
+    },
+    {
+     "text": "article",
+     "rect": {
+      "left": 1459,
+      "top": 211,
+      "right": 1525,
+      "bottom": 230
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "ااذوذ\"الأذا تا ؤة از",
+   "rect": {
+    "left": 281,
+    "top": 235,
+    "right": 444,
+    "bottom": 246
+   },
+   "words": [
+    {
+     "text": "ااذوذ\"الأذا",
+     "rect": {
+      "left": 345,
+      "top": 235,
+      "right": 444,
+      "bottom": 246
+     }
+    },
+    {
+     "text": "تا",
+     "rect": {
+      "left": 326,
+      "top": 235,
+      "right": 345,
+      "bottom": 246
+     }
+    },
+    {
+     "text": "ؤة",
+     "rect": {
+      "left": 304,
+      "top": 235,
+      "right": 326,
+      "bottom": 246
+     }
+    },
+    {
+     "text": "از",
+     "rect": {
+      "left": 281,
+      "top": 235,
+      "right": 303,
+      "bottom": 246
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Try it",
+   "rect": {
+    "left": 1395,
+    "top": 267,
+    "right": 1433,
+    "bottom": 283
+   },
+   "words": [
+    {
+     "text": "Try",
+     "rect": {
+      "left": 1395,
+      "top": 267,
+      "right": 1419,
+      "bottom": 283
+     }
+    },
+    {
+     "text": "it",
+     "rect": {
+      "left": 1424,
+      "top": 267,
+      "right": 1433,
+      "bottom": 280
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "perspective",
+   "rect": {
+    "left": 281,
+    "top": 271,
+    "right": 381,
+    "bottom": 287
+   },
+   "words": [
+    {
+     "text": "perspective",
+     "rect": {
+      "left": 281,
+      "top": 271,
+      "right": 381,
+      "bottom": 287
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Syntax",
+   "rect": {
+    "left": 1395,
+    "top": 299,
+    "right": 1446,
+    "bottom": 315
+   },
+   "words": [
+    {
+     "text": "Syntax",
+     "rect": {
+      "left": 1395,
+      "top": 299,
+      "right": 1446,
+      "bottom": 315
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "> place-*",
+   "rect": {
+    "left": 266,
+    "top": 311,
+    "right": 337,
+    "bottom": 327
+   },
+   "words": [
+    {
+     "text": ">",
+     "rect": {
+      "left": 266,
+      "top": 311,
+      "right": 273,
+      "bottom": 322
+     }
+    },
+    {
+     "text": "place-*",
+     "rect": {
+      "left": 281,
+      "top": 311,
+      "right": 337,
+      "bottom": 327
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Description",
+   "rect": {
+    "left": 1395,
+    "top": 331,
+    "right": 1480,
+    "bottom": 347
+   },
+   "words": [
+    {
+     "text": "Description",
+     "rect": {
+      "left": 1395,
+      "top": 331,
+      "right": 1480,
+      "bottom": 347
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "When you put both bulbs in their proper place, you'll notice that they are relatively positioned inside",
+   "rect": {
+    "left": 569,
+    "top": 347,
+    "right": 1315,
+    "bottom": 363
+   },
+   "words": [
+    {
+     "text": "When",
+     "rect": {
+      "left": 569,
+      "top": 347,
+      "right": 612,
+      "bottom": 360
+     }
+    },
+    {
+     "text": "you",
+     "rect": {
+      "left": 617,
+      "top": 350,
+      "right": 644,
+      "bottom": 363
+     }
+    },
+    {
+     "text": "put",
+     "rect": {
+      "left": 649,
+      "top": 348,
+      "right": 673,
+      "bottom": 363
+     }
+    },
+    {
+     "text": "both",
+     "rect": {
+      "left": 678,
+      "top": 347,
+      "right": 711,
+      "bottom": 360
+     }
+    },
+    {
+     "text": "bulbs",
+     "rect": {
+      "left": 716,
+      "top": 347,
+      "right": 757,
+      "bottom": 360
+     }
+    },
+    {
+     "text": "in",
+     "rect": {
+      "left": 762,
+      "top": 347,
+      "right": 775,
+      "bottom": 360
+     }
+    },
+    {
+     "text": "their",
+     "rect": {
+      "left": 779,
+      "top": 347,
+      "right": 813,
+      "bottom": 360
+     }
+    },
+    {
+     "text": "proper",
+     "rect": {
+      "left": 818,
+      "top": 350,
+      "right": 867,
+      "bottom": 363
+     }
+    },
+    {
+     "text": "place,",
+     "rect": {
+      "left": 872,
+      "top": 347,
+      "right": 916,
+      "bottom": 363
+     }
+    },
+    {
+     "text": "you'll",
+     "rect": {
+      "left": 922,
+      "top": 347,
+      "right": 963,
+      "bottom": 363
+     }
+    },
+    {
+     "text": "notice",
+     "rect": {
+      "left": 968,
+      "top": 347,
+      "right": 1013,
+      "bottom": 360
+     }
+    },
+    {
+     "text": "that",
+     "rect": {
+      "left": 1017,
+      "top": 347,
+      "right": 1047,
+      "bottom": 360
+     }
+    },
+    {
+     "text": "they",
+     "rect": {
+      "left": 1050,
+      "top": 347,
+      "right": 1083,
+      "bottom": 363
+     }
+    },
+    {
+     "text": "are",
+     "rect": {
+      "left": 1088,
+      "top": 350,
+      "right": 1111,
+      "bottom": 360
+     }
+    },
+    {
+     "text": "relatively",
+     "rect": {
+      "left": 1117,
+      "top": 347,
+      "right": 1184,
+      "bottom": 363
+     }
+    },
+    {
+     "text": "positioned",
+     "rect": {
+      "left": 1189,
+      "top": 347,
+      "right": 1266,
+      "bottom": 363
+     }
+    },
+    {
+     "text": "inside",
+     "rect": {
+      "left": 1271,
+      "top": 347,
+      "right": 1315,
+      "bottom": 360
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "pointer-events",
+   "rect": {
+    "left": 281,
+    "top": 351,
+    "right": 408,
+    "bottom": 367
+   },
+   "words": [
+    {
+     "text": "pointer-events",
+     "rect": {
+      "left": 281,
+      "top": 351,
+      "right": 408,
+      "bottom": 367
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Accessibility",
+   "rect": {
+    "left": 1394,
+    "top": 363,
+    "right": 1490,
+    "bottom": 379
+   },
+   "words": [
+    {
+     "text": "Accessibility",
+     "rect": {
+      "left": 1394,
+      "top": 363,
+      "right": 1490,
+      "bottom": 379
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "the inset area. When you move them out of the inset area, they are fixed (sticky) to the inset boundary",
+   "rect": {
+    "left": 568,
+    "top": 374,
+    "right": 1332,
+    "bottom": 391
+   },
+   "words": [
+    {
+     "text": "the",
+     "rect": {
+      "left": 568,
+      "top": 375,
+      "right": 592,
+      "bottom": 388
+     }
+    },
+    {
+     "text": "inset",
+     "rect": {
+      "left": 597,
+      "top": 375,
+      "right": 633,
+      "bottom": 388
+     }
+    },
+    {
+     "text": "area.",
+     "rect": {
+      "left": 638,
+      "top": 378,
+      "right": 674,
+      "bottom": 388
+     }
+    },
+    {
+     "text": "When",
+     "rect": {
+      "left": 679,
+      "top": 375,
+      "right": 723,
+      "bottom": 388
+     }
+    },
+    {
+     "text": "you",
+     "rect": {
+      "left": 728,
+      "top": 378,
+      "right": 755,
+      "bottom": 391
+     }
+    },
+    {
+     "text": "move",
+     "rect": {
+      "left": 760,
+      "top": 378,
+      "right": 800,
+      "bottom": 388
+     }
+    },
+    {
+     "text": "them",
+     "rect": {
+      "left": 804,
+      "top": 375,
+      "right": 842,
+      "bottom": 388
+     }
+    },
+    {
+     "text": "out",
+     "rect": {
+      "left": 847,
+      "top": 376,
+      "right": 871,
+      "bottom": 388
+     }
+    },
+    {
+     "text": "of",
+     "rect": {
+      "left": 876,
+      "top": 374,
+      "right": 891,
+      "bottom": 388
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 895,
+      "top": 375,
+      "right": 919,
+      "bottom": 388
+     }
+    },
+    {
+     "text": "inset",
+     "rect": {
+      "left": 924,
+      "top": 375,
+      "right": 960,
+      "bottom": 388
+     }
+    },
+    {
+     "text": "area,",
+     "rect": {
+      "left": 964,
+      "top": 378,
+      "right": 1000,
+      "bottom": 391
+     }
+    },
+    {
+     "text": "they",
+     "rect": {
+      "left": 1005,
+      "top": 375,
+      "right": 1038,
+      "bottom": 391
+     }
+    },
+    {
+     "text": "are",
+     "rect": {
+      "left": 1043,
+      "top": 378,
+      "right": 1066,
+      "bottom": 388
+     }
+    },
+    {
+     "text": "fixed",
+     "rect": {
+      "left": 1071,
+      "top": 375,
+      "right": 1107,
+      "bottom": 388
+     }
+    },
+    {
+     "text": "(sticky)",
+     "rect": {
+      "left": 1113,
+      "top": 374,
+      "right": 1167,
+      "bottom": 391
+     }
+    },
+    {
+     "text": "to",
+     "rect": {
+      "left": 1172,
+      "top": 376,
+      "right": 1186,
+      "bottom": 388
+     }
+    },
+    {
+     "text": "the",
+     "rect": {
+      "left": 1191,
+      "top": 375,
+      "right": 1215,
+      "bottom": 388
+     }
+    },
+    {
+     "text": "inset",
+     "rect": {
+      "left": 1220,
+      "top": 375,
+      "right": 1256,
+      "bottom": 388
+     }
+    },
+    {
+     "text": "boundary",
+     "rect": {
+      "left": 1260,
+      "top": 375,
+      "right": 1332,
+      "bottom": 391
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "> position-*",
+   "rect": {
+    "left": 266,
+    "top": 391,
+    "right": 355,
+    "bottom": 407
+   },
+   "words": [
+    {
+     "text": ">",
+     "rect": {
+      "left": 266,
+      "top": 391,
+      "right": 273,
+      "bottom": 402
+     }
+    },
+    {
+     "text": "position-*",
+     "rect": {
+      "left": 281,
+      "top": 391,
+      "right": 355,
+      "bottom": 407
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Formal definition",
+   "rect": {
+    "left": 1395,
+    "top": 395,
+    "right": 1520,
+    "bottom": 408
+   },
+   "words": [
+    {
+     "text": "Formal",
+     "rect": {
+      "left": 1395,
+      "top": 395,
+      "right": 1447,
+      "bottom": 408
+     }
+    },
+    {
+     "text": "definition",
+     "rect": {
+      "left": 1451,
+      "top": 395,
+      "right": 1520,
+      "bottom": 408
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "in that direction.",
+   "rect": {
+    "left": 569,
+    "top": 403,
+    "right": 689,
+    "bottom": 416
+   },
+   "words": [
+    {
+     "text": "in",
+     "rect": {
+      "left": 569,
+      "top": 403,
+      "right": 582,
+      "bottom": 416
+     }
+    },
+    {
+     "text": "that",
+     "rect": {
+      "left": 586,
+      "top": 403,
+      "right": 615,
+      "bottom": 416
+     }
+    },
+    {
+     "text": "direction.",
+     "rect": {
+      "left": 620,
+      "top": 403,
+      "right": 689,
+      "bottom": 416
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Formal syntax",
+   "rect": {
+    "left": 1395,
+    "top": 427,
+    "right": 1500,
+    "bottom": 443
+   },
+   "words": [
+    {
+     "text": "Formal",
+     "rect": {
+      "left": 1395,
+      "top": 427,
+      "right": 1447,
+      "bottom": 440
+     }
+    },
+    {
+     "text": "syntax",
+     "rect": {
+      "left": 1451,
+      "top": 428,
+      "right": 1500,
+      "bottom": 443
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "position",
+   "rect": {
+    "left": 281,
+    "top": 431,
+    "right": 353,
+    "bottom": 447
+   },
+   "words": [
+    {
+     "text": "position",
+     "rect": {
+      "left": 281,
+      "top": 431,
+      "right": 353,
+      "bottom": 447
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Specifications",
+   "rect": {
+    "left": 569,
+    "top": 446,
+    "right": 763,
+    "bottom": 477
+   },
+   "words": [
+    {
+     "text": "Specifications",
+     "rect": {
+      "left": 569,
+      "top": 446,
+      "right": 763,
+      "bottom": 477
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Examples",
+   "rect": {
+    "left": 1395,
+    "top": 459,
+    "right": 1467,
+    "bottom": 475
+   },
+   "words": [
+    {
+     "text": "Examples",
+     "rect": {
+      "left": 1395,
+      "top": 459,
+      "right": 1467,
+      "bottom": 475
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "print-color-adjust",
+   "rect": {
+    "left": 281,
+    "top": 471,
+    "right": 444,
+    "bottom": 487
+   },
+   "words": [
+    {
+     "text": "print-color-adjust",
+     "rect": {
+      "left": 281,
+      "top": 471,
+      "right": 444,
+      "bottom": 487
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Specifications",
+   "rect": {
+    "left": 1395,
+    "top": 491,
+    "right": 1501,
+    "bottom": 507
+   },
+   "words": [
+    {
+     "text": "Specifications",
+     "rect": {
+      "left": 1395,
+      "top": 491,
+      "right": 1501,
+      "bottom": 507
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Specification",
+   "rect": {
+    "left": 582,
+    "top": 496,
+    "right": 683,
+    "bottom": 512
+   },
+   "words": [
+    {
+     "text": "Specification",
+     "rect": {
+      "left": 582,
+      "top": 496,
+      "right": 683,
+      "bottom": 512
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "quotes",
+   "rect": {
+    "left": 281,
+    "top": 512,
+    "right": 335,
+    "bottom": 527
+   },
+   "words": [
+    {
+     "text": "quotes",
+     "rect": {
+      "left": 281,
+      "top": 512,
+      "right": 335,
+      "bottom": 527
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Browser compatibility",
+   "rect": {
+    "left": 1395,
+    "top": 523,
+    "right": 1558,
+    "bottom": 539
+   },
+   "words": [
+    {
+     "text": "Browser",
+     "rect": {
+      "left": 1395,
+      "top": 523,
+      "right": 1457,
+      "bottom": 536
+     }
+    },
+    {
+     "text": "compatibility",
+     "rect": {
+      "left": 1461,
+      "top": 523,
+      "right": 1558,
+      "bottom": 539
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "CSS—oS-jo-edXayout Module Level 3",
+   "rect": {
+    "left": 581,
+    "top": 541,
+    "right": 871,
+    "bottom": 557
+   },
+   "words": [
+    {
+     "text": "CSS—oS-jo-edXayout",
+     "rect": {
+      "left": 581,
+      "top": 541,
+      "right": 752,
+      "bottom": 557
+     }
+    },
+    {
+     "text": "Module",
+     "rect": {
+      "left": 757,
+      "top": 541,
+      "right": 812,
+      "bottom": 554
+     }
+    },
+    {
+     "text": "Level",
+     "rect": {
+      "left": 817,
+      "top": 541,
+      "right": 857,
+      "bottom": 554
+     }
+    },
+    {
+     "text": "3",
+     "rect": {
+      "left": 862,
+      "top": 541,
+      "right": 871,
+      "bottom": 555
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "See also",
+   "rect": {
+    "left": 1395,
+    "top": 555,
+    "right": 1459,
+    "bottom": 568
+   },
+   "words": [
+    {
+     "text": "See",
+     "rect": {
+      "left": 1395,
+      "top": 555,
+      "right": 1423,
+      "bottom": 568
+     }
+    },
+    {
+     "text": "also",
+     "rect": {
+      "left": 1428,
+      "top": 555,
+      "right": 1459,
+      "bottom": 568
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "لاeعئومعنثكع",
+   "rect": {
+    "left": 581,
+    "top": 568,
+    "right": 744,
+    "bottom": 585
+   },
+   "words": [
+    {
+     "text": "لاeعئومعنثكع",
+     "rect": {
+      "left": 581,
+      "top": 568,
+      "right": 744,
+      "bottom": 585
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "reading-flow",
+   "rect": {
+    "left": 281,
+    "top": 591,
+    "right": 390,
+    "bottom": 607
+   },
+   "words": [
+    {
+     "text": "reading-flow",
+     "rect": {
+      "left": 281,
+      "top": 591,
+      "right": 390,
+      "bottom": 607
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Browser compatibility",
+   "rect": {
+    "left": 570,
+    "top": 621,
+    "right": 870,
+    "bottom": 653
+   },
+   "words": [
+    {
+     "text": "Browser",
+     "rect": {
+      "left": 570,
+      "top": 621,
+      "right": 683,
+      "bottom": 646
+     }
+    },
+    {
+     "text": "compatibility",
+     "rect": {
+      "left": 692,
+      "top": 621,
+      "right": 870,
+      "bottom": 653
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "reading-order",
+   "rect": {
+    "left": 281,
+    "top": 631,
+    "right": 399,
+    "bottom": 647
+   },
+   "words": [
+    {
+     "text": "reading-order",
+     "rect": {
+      "left": 281,
+      "top": 631,
+      "right": 399,
+      "bottom": 647
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "@ Settings",
+   "rect": {
+    "left": 1252,
+    "top": 663,
+    "right": 1328,
+    "bottom": 679
+   },
+   "words": [
+    {
+     "text": "@",
+     "rect": {
+      "left": 1252,
+      "top": 663,
+      "right": 1267,
+      "bottom": 679
+     }
+    },
+    {
+     "text": "Settings",
+     "rect": {
+      "left": 1274,
+      "top": 664,
+      "right": 1328,
+      "bottom": 679
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Report problems-with-this-compatibility-ßa.tag • View data on GitHub g",
+   "rect": {
+    "left": 569,
+    "top": 664,
+    "right": 1002,
+    "bottom": 677
+   },
+   "words": [
+    {
+     "text": "Report",
+     "rect": {
+      "left": 569,
+      "top": 664,
+      "right": 609,
+      "bottom": 677
+     }
+    },
+    {
+     "text": "problems-with-this-compatibility-ßa.tag",
+     "rect": {
+      "left": 613,
+      "top": 664,
+      "right": 849,
+      "bottom": 677
+     }
+    },
+    {
+     "text": "•",
+     "rect": {
+      "left": 854,
+      "top": 668,
+      "right": 859,
+      "bottom": 673
+     }
+    },
+    {
+     "text": "View",
+     "rect": {
+      "left": 864,
+      "top": 664,
+      "right": 893,
+      "bottom": 675
+     }
+    },
+    {
+     "text": "data",
+     "rect": {
+      "left": 897,
+      "top": 664,
+      "right": 923,
+      "bottom": 676
+     }
+    },
+    {
+     "text": "on",
+     "rect": {
+      "left": 927,
+      "top": 667,
+      "right": 942,
+      "bottom": 675
+     }
+    },
+    {
+     "text": "GitHub",
+     "rect": {
+      "left": 946,
+      "top": 664,
+      "right": 987,
+      "bottom": 675
+     }
+    },
+    {
+     "text": "g",
+     "rect": {
+      "left": 990,
+      "top": 665,
+      "right": 1002,
+      "bottom": 677
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "resize",
+   "rect": {
+    "left": 281,
+    "top": 671,
+    "right": 335,
+    "bottom": 684
+   },
+   "words": [
+    {
+     "text": "resize",
+     "rect": {
+      "left": 281,
+      "top": 671,
+      "right": 335,
+      "bottom": 684
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "right",
+   "rect": {
+    "left": 281,
+    "top": 711,
+    "right": 326,
+    "bottom": 727
+   },
+   "words": [
+    {
+     "text": "right",
+     "rect": {
+      "left": 281,
+      "top": 711,
+      "right": 326,
+      "bottom": 727
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "rotate",
+   "rect": {
+    "left": 281,
+    "top": 752,
+    "right": 335,
+    "bottom": 764
+   },
+   "words": [
+    {
+     "text": "rotate",
+     "rect": {
+      "left": 281,
+      "top": 752,
+      "right": 335,
+      "bottom": 764
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "O",
+   "rect": {
+    "left": 1180,
+    "top": 762,
+    "right": 1191,
+    "bottom": 771
+   },
+   "words": [
+    {
+     "text": "O",
+     "rect": {
+      "left": 1180,
+      "top": 762,
+      "right": 1191,
+      "bottom": 771
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "0",
+   "rect": {
+    "left": 840,
+    "top": 784,
+    "right": 849,
+    "bottom": 791
+   },
+   "words": [
+    {
+     "text": "0",
+     "rect": {
+      "left": 840,
+      "top": 784,
+      "right": 849,
+      "bottom": 791
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "o",
+   "rect": {
+    "left": 1182,
+    "top": 786,
+    "right": 1191,
+    "bottom": 793
+   },
+   "words": [
+    {
+     "text": "o",
+     "rect": {
+      "left": 1182,
+      "top": 786,
+      "right": 1191,
+      "bottom": 793
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "> row-*",
+   "rect": {
+    "left": 266,
+    "top": 791,
+    "right": 324,
+    "bottom": 804
+   },
+   "words": [
+    {
+     "text": ">",
+     "rect": {
+      "left": 266,
+      "top": 791,
+      "right": 273,
+      "bottom": 802
+     }
+    },
+    {
+     "text": "row-*",
+     "rect": {
+      "left": 281,
+      "top": 791,
+      "right": 324,
+      "bottom": 804
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "o",
+   "rect": {
+    "left": 966,
+    "top": 823,
+    "right": 977,
+    "bottom": 832
+   },
+   "words": [
+    {
+     "text": "o",
+     "rect": {
+      "left": 966,
+      "top": 823,
+      "right": 977,
+      "bottom": 832
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "( *-ruby",
+   "rect": {
+    "left": 266,
+    "top": 831,
+    "right": 329,
+    "bottom": 847
+   },
+   "words": [
+    {
+     "text": "(",
+     "rect": {
+      "left": 266,
+      "top": 831,
+      "right": 273,
+      "bottom": 842
+     }
+    },
+    {
+     "text": "*-ruby",
+     "rect": {
+      "left": 281,
+      "top": 831,
+      "right": 329,
+      "bottom": 847
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "9",
+   "rect": {
+    "left": 837,
+    "top": 837,
+    "right": 852,
+    "bottom": 852
+   },
+   "words": [
+    {
+     "text": "9",
+     "rect": {
+      "left": 837,
+      "top": 837,
+      "right": 852,
+      "bottom": 852
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "O",
+   "rect": {
+    "left": 965,
+    "top": 837,
+    "right": 980,
+    "bottom": 853
+   },
+   "words": [
+    {
+     "text": "O",
+     "rect": {
+      "left": 965,
+      "top": 837,
+      "right": 980,
+      "bottom": 853
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "O",
+   "rect": {
+    "left": 1136,
+    "top": 837,
+    "right": 1151,
+    "bottom": 853
+   },
+   "words": [
+    {
+     "text": "O",
+     "rect": {
+      "left": 1136,
+      "top": 837,
+      "right": 1151,
+      "bottom": 853
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "position",
+   "rect": {
+    "left": 581,
+    "top": 881,
+    "right": 637,
+    "bottom": 894
+   },
+   "words": [
+    {
+     "text": "position",
+     "rect": {
+      "left": 581,
+      "top": 881,
+      "right": 637,
+      "bottom": 894
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "I",
+   "rect": {
+    "left": 841,
+    "top": 893,
+    "right": 846,
+    "bottom": 904
+   },
+   "words": [
+    {
+     "text": "I",
+     "rect": {
+      "left": 841,
+      "top": 893,
+      "right": 846,
+      "bottom": 904
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "12",
+   "rect": {
+    "left": 880,
+    "top": 893,
+    "right": 894,
+    "bottom": 904
+   },
+   "words": [
+    {
+     "text": "12",
+     "rect": {
+      "left": 880,
+      "top": 893,
+      "right": 894,
+      "bottom": 904
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "I",
+   "rect": {
+    "left": 927,
+    "top": 893,
+    "right": 932,
+    "bottom": 904
+   },
+   "words": [
+    {
+     "text": "I",
+     "rect": {
+      "left": 927,
+      "top": 893,
+      "right": 932,
+      "bottom": 904
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "4",
+   "rect": {
+    "left": 969,
+    "top": 893,
+    "right": 976,
+    "bottom": 904
+   },
+   "words": [
+    {
+     "text": "4",
+     "rect": {
+      "left": 969,
+      "top": 893,
+      "right": 976,
+      "bottom": 904
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "I",
+   "rect": {
+    "left": 1012,
+    "top": 893,
+    "right": 1017,
+    "bottom": 904
+   },
+   "words": [
+    {
+     "text": "I",
+     "rect": {
+      "left": 1012,
+      "top": 893,
+      "right": 1017,
+      "bottom": 904
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "18",
+   "rect": {
+    "left": 1052,
+    "top": 893,
+    "right": 1065,
+    "bottom": 904
+   },
+   "words": [
+    {
+     "text": "18",
+     "rect": {
+      "left": 1052,
+      "top": 893,
+      "right": 1065,
+      "bottom": 904
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "4",
+   "rect": {
+    "left": 1097,
+    "top": 893,
+    "right": 1105,
+    "bottom": 904
+   },
+   "words": [
+    {
+     "text": "4",
+     "rect": {
+      "left": 1097,
+      "top": 893,
+      "right": 1105,
+      "bottom": 904
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "14",
+   "rect": {
+    "left": 1137,
+    "top": 893,
+    "right": 1151,
+    "bottom": 904
+   },
+   "words": [
+    {
+     "text": "14",
+     "rect": {
+      "left": 1137,
+      "top": 893,
+      "right": 1151,
+      "bottom": 904
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "I",
+   "rect": {
+    "left": 1183,
+    "top": 893,
+    "right": 1188,
+    "bottom": 904
+   },
+   "words": [
+    {
+     "text": "I",
+     "rect": {
+      "left": 1183,
+      "top": 893,
+      "right": 1188,
+      "bottom": 904
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "I",
+   "rect": {
+    "left": 1226,
+    "top": 893,
+    "right": 1231,
+    "bottom": 904
+   },
+   "words": [
+    {
+     "text": "I",
+     "rect": {
+      "left": 1226,
+      "top": 893,
+      "right": 1231,
+      "bottom": 904
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "4.4",
+   "rect": {
+    "left": 1263,
+    "top": 893,
+    "right": 1281,
+    "bottom": 904
+   },
+   "words": [
+    {
+     "text": "4.4",
+     "rect": {
+      "left": 1263,
+      "top": 893,
+      "right": 1281,
+      "bottom": 904
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "rule",
+   "rect": {
+    "left": 281,
+    "top": 912,
+    "right": 317,
+    "bottom": 924
+   },
+   "words": [
+    {
+     "text": "rule",
+     "rect": {
+      "left": 281,
+      "top": 912,
+      "right": 317,
+      "bottom": 924
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "1",
+   "rect": {
+    "left": 841,
+    "top": 950,
+    "right": 847,
+    "bottom": 961
+   },
+   "words": [
+    {
+     "text": "1",
+     "rect": {
+      "left": 841,
+      "top": 950,
+      "right": 847,
+      "bottom": 961
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "12",
+   "rect": {
+    "left": 880,
+    "top": 950,
+    "right": 894,
+    "bottom": 961
+   },
+   "words": [
+    {
+     "text": "12",
+     "rect": {
+      "left": 880,
+      "top": 950,
+      "right": 894,
+      "bottom": 961
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "I",
+   "rect": {
+    "left": 927,
+    "top": 950,
+    "right": 932,
+    "bottom": 961
+   },
+   "words": [
+    {
+     "text": "I",
+     "rect": {
+      "left": 927,
+      "top": 950,
+      "right": 932,
+      "bottom": 961
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "15",
+   "rect": {
+    "left": 966,
+    "top": 950,
+    "right": 980,
+    "bottom": 961
+   },
+   "words": [
+    {
+     "text": "15",
+     "rect": {
+      "left": 966,
+      "top": 950,
+      "right": 980,
+      "bottom": 961
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "1",
+   "rect": {
+    "left": 1012,
+    "top": 950,
+    "right": 1018,
+    "bottom": 961
+   },
+   "words": [
+    {
+     "text": "1",
+     "rect": {
+      "left": 1012,
+      "top": 950,
+      "right": 1018,
+      "bottom": 961
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "18",
+   "rect": {
+    "left": 1052,
+    "top": 950,
+    "right": 1065,
+    "bottom": 961
+   },
+   "words": [
+    {
+     "text": "18",
+     "rect": {
+      "left": 1052,
+      "top": 950,
+      "right": 1065,
+      "bottom": 961
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "4",
+   "rect": {
+    "left": 1097,
+    "top": 950,
+    "right": 1105,
+    "bottom": 961
+   },
+   "words": [
+    {
+     "text": "4",
+     "rect": {
+      "left": 1097,
+      "top": 950,
+      "right": 1105,
+      "bottom": 961
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "14",
+   "rect": {
+    "left": 1137,
+    "top": 950,
+    "right": 1151,
+    "bottom": 961
+   },
+   "words": [
+    {
+     "text": "14",
+     "rect": {
+      "left": 1137,
+      "top": 950,
+      "right": 1151,
+      "bottom": 961
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "1",
+   "rect": {
+    "left": 1183,
+    "top": 950,
+    "right": 1189,
+    "bottom": 961
+   },
+   "words": [
+    {
+     "text": "1",
+     "rect": {
+      "left": 1183,
+      "top": 950,
+      "right": 1189,
+      "bottom": 961
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "1",
+   "rect": {
+    "left": 1226,
+    "top": 950,
+    "right": 1232,
+    "bottom": 961
+   },
+   "words": [
+    {
+     "text": "1",
+     "rect": {
+      "left": 1226,
+      "top": 950,
+      "right": 1232,
+      "bottom": 961
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "4.4",
+   "rect": {
+    "left": 1263,
+    "top": 950,
+    "right": 1281,
+    "bottom": 961
+   },
+   "words": [
+    {
+     "text": "4.4",
+     "rect": {
+      "left": 1263,
+      "top": 950,
+      "right": 1281,
+      "bottom": 961
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "absolute",
+   "rect": {
+    "left": 581,
+    "top": 951,
+    "right": 638,
+    "bottom": 961
+   },
+   "words": [
+    {
+     "text": "absolute",
+     "rect": {
+      "left": 581,
+      "top": 951,
+      "right": 638,
+      "bottom": 961
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "rx",
+   "rect": {
+    "left": 281,
+    "top": 954,
+    "right": 299,
+    "bottom": 964
+   },
+   "words": [
+    {
+     "text": "rx",
+     "rect": {
+      "left": 281,
+      "top": 954,
+      "right": 299,
+      "bottom": 964
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "م",
+   "rect": {
+    "left": 281,
+    "top": 994,
+    "right": 299,
+    "bottom": 1006
+   },
+   "words": [
+    {
+     "text": "م",
+     "rect": {
+      "left": 281,
+      "top": 994,
+      "right": 299,
+      "bottom": 1006
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "flex children",
+   "rect": {
+    "left": 715,
+    "top": 1019,
+    "right": 791,
+    "bottom": 1030
+   },
+   "words": [
+    {
+     "text": "flex",
+     "rect": {
+      "left": 715,
+      "top": 1019,
+      "right": 738,
+      "bottom": 1030
+     }
+    },
+    {
+     "text": "children",
+     "rect": {
+      "left": 741,
+      "top": 1019,
+      "right": 791,
+      "bottom": 1030
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}

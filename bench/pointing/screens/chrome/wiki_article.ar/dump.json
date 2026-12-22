@@ -1,0 +1,6375 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "chrome.exe",
+  "title": "‫جدول (حوسبة) - ويكيبيديا - Google Chrome‬",
+  "class_name": "Chrome_WidgetWin_1",
+  "owner_title": "",
+  "rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  1920,
+  1032
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 84 mirrored 0"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 10,
+  "accessibility": 635,
+  "ocr": 906,
+  "candidates": 1,
+  "total": 1991
+ },
+ "counts": {
+  "accessibility_nodes": 283,
+  "ocr_lines": 66,
+  "candidates": 153,
+  "from_accessibility": 153,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "علامة تبويب البحث",
+   "containers": [
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1886,
+    "top": 6,
+    "right": 1914,
+    "bottom": 34
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "TabItem",
+   "name": "جدول (حوسبة) - ويكيبيديا",
+   "containers": [
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "view_20",
+   "rect": {
+    "left": 1636,
+    "top": 0,
+    "right": 1892,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إغلاق",
+   "containers": [
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1650,
+    "top": 7,
+    "right": 1676,
+    "bottom": 33
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "علامة تبويب جديدة",
+   "containers": [
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1614,
+    "top": 0,
+    "right": 1642,
+    "bottom": 41
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "تصغير",
+   "containers": [
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "view_1",
+   "rect": {
+    "left": 91,
+    "top": 0,
+    "right": 137,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "استعادة",
+   "containers": [
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "view_3",
+   "rect": {
+    "left": 45,
+    "top": 0,
+    "right": 91,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إغلاق",
+   "containers": [
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "X",
+   "automation_id": "view_4",
+   "rect": {
+    "left": 0,
+    "top": 0,
+    "right": 45,
+    "bottom": 40
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "رجوع",
+   "containers": [
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "ي",
+   "automation_id": "view_1001",
+   "rect": {
+    "left": 1880,
+    "top": 46,
+    "right": 1920,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إلى الأمام",
+   "containers": [
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "view_1002",
+   "rect": {
+    "left": 1844,
+    "top": 46,
+    "right": 1878,
+    "bottom": 80
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إعادة التحميل",
+   "containers": [
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "view_1003",
+   "rect": {
+    "left": 1808,
+    "top": 46,
+    "right": 1842,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "عرض معلومات الموقع",
+   "containers": [
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "—O",
+   "automation_id": "view_1011",
+   "rect": {
+    "left": 1770,
+    "top": 51,
+    "right": 1794,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "شريط العناوين والبحث",
+   "containers": [
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "i?-ar.wikipedia.org/wiki/)G.U9>(_J9",
+   "value": "ar.wikipedia.org/wiki/جدول_(حوسبة)",
+   "automation_id": "view_1012",
+   "rect": {
+    "left": 129,
+    "top": 51,
+    "right": 1762,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "وضع إشارة مرجعية لعلامة التبويب هذه",
+   "containers": [
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 97,
+    "top": 51,
+    "right": 121,
+    "bottom": 75
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "أنت",
+   "containers": [
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "view_1018",
+   "rect": {
+    "left": 42,
+    "top": 46,
+    "right": 76,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Chrome",
+   "containers": [
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "view_1007",
+   "rect": {
+    "left": 0,
+    "top": 46,
+    "right": 40,
+    "bottom": 80
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "القائمة الرئيسة",
+   "nearby_text": [
+    "الموقع"
+   ],
+   "containers": [
+    "الموقع",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "vector-main-menu-dropdown-checkbox",
+   "rect": {
+    "left": 1672,
+    "top": 112,
+    "right": 1705,
+    "bottom": 144
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "ويكيبيديا",
+   "containers": [
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "الموسوعة الحرة",
+   "rect": {
+    "left": 1486,
+    "top": 95,
+    "right": 1659,
+    "bottom": 161
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "ابحث في ويكيبيديا",
+   "containers": [
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "searchInput",
+   "rect": {
+    "left": 993,
+    "top": 112,
+    "right": 1425,
+    "bottom": 144
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "بحث",
+   "containers": [
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 950,
+    "top": 112,
+    "right": 995,
+    "bottom": 144
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "تبرع",
+   "containers": [
+    "أدوات شخصية",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 322,
+    "top": 120,
+    "right": 352,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "إنشاء حساب",
+   "containers": [
+    "أدوات شخصية",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 251,
+    "top": 120,
+    "right": 315,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "دخول",
+   "containers": [
+    "أدوات شخصية",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 210,
+    "top": 120,
+    "right": 244,
+    "bottom": 136
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "65 لغة",
+   "containers": [
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "p-lang-btn-checkbox",
+   "rect": {
+    "left": 466,
+    "top": 225,
+    "right": 569,
+    "bottom": 258
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إخفاء المحتويات",
+   "containers": [
+    "المحتويات",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "أخ",
+   "rect": {
+    "left": 1590,
+    "top": 268,
+    "right": 1625,
+    "bottom": 291
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "مقالة",
+   "containers": [
+    "نطاقات",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1405,
+    "top": 261,
+    "right": 1427,
+    "bottom": 294
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "نقاش",
+   "containers": [
+    "نطاقات",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1368,
+    "top": 261,
+    "right": 1390,
+    "bottom": 294
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "اقرأ",
+   "containers": [
+    "معاينة",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "الهرا",
+   "rect": {
+    "left": 617,
+    "top": 261,
+    "right": 635,
+    "bottom": 294
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "عدّل",
+   "containers": [
+    "معاينة",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 582,
+    "top": 261,
+    "right": 602,
+    "bottom": 294
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "تاريخ",
+   "containers": [
+    "معاينة",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 542,
+    "top": 261,
+    "right": 567,
+    "bottom": 294
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "حفظ",
+   "containers": [
+    "معاينة",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 502,
+    "top": 261,
+    "right": 535,
+    "bottom": 294
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 31,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "أدوات",
+   "nearby_text": [
+    "أدوات الصفحة"
+   ],
+   "containers": [
+    "أدوات الصفحة",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "vector-page-tools-dropdown-checkbox",
+   "rect": {
+    "left": 470,
+    "top": 261,
+    "right": 503,
+    "bottom": 294
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 32,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "إخفاء المظهر",
+   "containers": [
+    "المظهر",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "أخ",
+   "rect": {
+    "left": 360,
+    "top": 268,
+    "right": 395,
+    "bottom": 291
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 33,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "المقدمة",
+   "containers": [
+    "المحتويات",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1466,
+    "top": 304,
+    "right": 1683,
+    "bottom": 333
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 34,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "ويكيبيديا:توضيح",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1380,
+    "top": 314,
+    "right": 1401,
+    "bottom": 332
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 35,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "جدول (توضيح)",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1074,
+    "top": 314,
+    "right": 1167,
+    "bottom": 332
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 36,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "برامج التعامل مع البرمجيات الممتدة",
+   "containers": [
+    "المحتويات",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1466,
+    "top": 332,
+    "right": 1683,
+    "bottom": 361
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 37,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "صغير",
+   "containers": [
+    "المظهر",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-vector-feature-custom-font-size-value-0",
+   "rect": {
+    "left": 418,
+    "top": 346,
+    "right": 439,
+    "bottom": 367
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 38,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "مراجع",
+   "containers": [
+    "المحتويات",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1466,
+    "top": 360,
+    "right": 1683,
+    "bottom": 389
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 39,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "أنماط البرمجة",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 479,
+    "top": 352,
+    "right": 788,
+    "bottom": 386
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 40,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "أنماط البرمجة",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 587,
+    "top": 357,
+    "right": 679,
+    "bottom": 380
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 41,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "[1]",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "mwCQ",
+   "rect": {
+    "left": 1322,
+    "top": 371,
+    "right": 1338,
+    "bottom": 387
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 42,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "[2]",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "mwDQ",
+   "rect": {
+    "left": 1308,
+    "top": 371,
+    "right": 1323,
+    "bottom": 387
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 43,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "[3]",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "mwEQ",
+   "rect": {
+    "left": 1293,
+    "top": 371,
+    "right": 1309,
+    "bottom": 387
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 44,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "التطبيقات التجارية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "mwFQ",
+   "rect": {
+    "left": 1148,
+    "top": 375,
+    "right": 1240,
+    "bottom": 393
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 45,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "للحاسوب",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "mwFg",
+   "rect": {
+    "left": 1098,
+    "top": 375,
+    "right": 1144,
+    "bottom": 393
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 46,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "قياسي",
+   "containers": [
+    "المظهر",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-vector-feature-custom-font-size-value-1",
+   "rect": {
+    "left": 418,
+    "top": 378,
+    "right": 439,
+    "bottom": 399
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 47,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "صغيرقياسيكبير",
+   "nearby_text": [
+    "صغير",
+    "قياسي",
+    "كبير"
+   ],
+   "containers": [
+    "المظهر",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "ين",
+   "rect": {
+    "left": 222,
+    "top": 339,
+    "right": 439,
+    "bottom": 442
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 48,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "فعلية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 739,
+    "top": 390,
+    "right": 761,
+    "bottom": 407
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 49,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "فعلية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 486,
+    "top": 389,
+    "right": 761,
+    "bottom": 410
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 50,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "مصفوفية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 720,
+    "top": 411,
+    "right": 761,
+    "bottom": 428
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 51,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "مصفوفية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 486,
+    "top": 410,
+    "right": 761,
+    "bottom": 431
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 52,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "كبير",
+   "containers": [
+    "المظهر",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-vector-feature-custom-font-size-value-2",
+   "rect": {
+    "left": 418,
+    "top": 410,
+    "right": 439,
+    "bottom": 431
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 53,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "ذاتية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 740,
+    "top": 432,
+    "right": 761,
+    "bottom": 449
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 54,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "ذاتية [الإنجليزية]‏",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "دايةلانحنرهة",
+   "rect": {
+    "left": 486,
+    "top": 431,
+    "right": 761,
+    "bottom": 452
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 55,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "[الإنجليزية]",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 700,
+    "top": 434,
+    "right": 737,
+    "bottom": 448
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 56,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "متزامنة",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 727,
+    "top": 453,
+    "right": 761,
+    "bottom": 470
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 57,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "عدل",
+   "containers": [
+    "برامج التعامل مع البرمجيات الممتدة",
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1109,
+    "top": 464,
+    "right": 1145,
+    "bottom": 478
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 58,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "عدل المصدر",
+   "containers": [
+    "برامج التعامل مع البرمجيات الممتدة",
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1048,
+    "top": 464,
+    "right": 1110,
+    "bottom": 478
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 59,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "فاعلة",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 718,
+    "top": 477,
+    "right": 741,
+    "bottom": 494
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 60,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "فاعلة [الإنجليزية]‏",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "فاعلة لانصزة",
+   "rect": {
+    "left": 486,
+    "top": 476,
+    "right": 741,
+    "bottom": 497
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 61,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "[الإنجليزية]",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 677,
+    "top": 479,
+    "right": 715,
+    "bottom": 493
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 62,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "كوريغرافية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 691,
+    "top": 498,
+    "right": 741,
+    "bottom": 515
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 63,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "كوريغرافية [الإنجليزية]‏",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 486,
+    "top": 497,
+    "right": 741,
+    "bottom": 518
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 64,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "[الإنجليزية]",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 650,
+    "top": 500,
+    "right": 688,
+    "bottom": 514
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 65,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "قياسي",
+   "containers": [
+    "المظهر",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-vector-feature-limited-width-value-1",
+   "rect": {
+    "left": 418,
+    "top": 489,
+    "right": 439,
+    "bottom": 510
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 66,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "مايكروسوفت أوفيس أكسل",
+   "containers": [
+    "برامج التعامل مع البرمجيات الممتدة",
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "mwGg",
+   "rect": {
+    "left": 1271,
+    "top": 500,
+    "right": 1405,
+    "bottom": 518
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 67,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "مايكروسوفت أوفيس أكسل",
+   "containers": [
+    "برامج التعامل مع البرمجيات الممتدة",
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "mwGQ",
+   "rect": {
+    "left": 478,
+    "top": 496,
+    "right": 1405,
+    "bottom": 523
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 68,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "متزامنة• فاعلة [الإنجليزية]‏• كوريغرافية [الإنجليزية]‏• متعددة المستويات [الإنجليزية]‏• نسبية [الإنجليزية]‏• التزامن ال…",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 486,
+    "top": 452,
+    "right": 761,
+    "bottom": 582
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 69,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "قياسيعريض",
+   "nearby_text": [
+    "قياسي",
+    "عريض"
+   ],
+   "containers": [
+    "المظهر",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "ن | O ربص",
+   "rect": {
+    "left": 222,
+    "top": 482,
+    "right": 439,
+    "bottom": 553
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 70,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "أوبن أوفيس.أورج كالك",
+   "containers": [
+    "برامج التعامل مع البرمجيات الممتدة",
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "mwHA",
+   "rect": {
+    "left": 1286,
+    "top": 527,
+    "right": 1405,
+    "bottom": 545
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 71,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "أوبن أوفيس.أورج كالك",
+   "containers": [
+    "برامج التعامل مع البرمجيات الممتدة",
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "mwGw",
+   "rect": {
+    "left": 478,
+    "top": 523,
+    "right": 1405,
+    "bottom": 550
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 72,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "متعددة المستويات",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 663,
+    "top": 520,
+    "right": 741,
+    "bottom": 537
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 73,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "متعددة المستويات [الإنجليزية]‏",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "• م المستودت فنشررة",
+   "rect": {
+    "left": 486,
+    "top": 519,
+    "right": 741,
+    "bottom": 539
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 74,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "[الإنجليزية]",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 623,
+    "top": 522,
+    "right": 660,
+    "bottom": 536
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 75,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "عريض",
+   "containers": [
+    "المظهر",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-vector-feature-limited-width-value-0",
+   "rect": {
+    "left": 418,
+    "top": 521,
+    "right": 439,
+    "bottom": 542
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 76,
+   "source": "uia",
+   "control_type": "Document",
+   "name": "جدول (حوسبة) - ويكيبيديا",
+   "nearby_text": [
+    "المحتويات",
+    "أدوات شخصية",
+    "نطاقات",
+    "معاينة",
+    "المظهر",
+    "جدول (حوسبة)",
+    "النص",
+    "العرض",
+    "اللون",
+    "(تجريبية)",
+    "الجداول",
+    "أو",
+    "الجداول الحسابية",
+    "هي جداول توزع المعلومات فيها في شبكة ذات اتجاهين أفقي ورأسي وغالبًا ما تستخدم للأغراض المالية.",
+    "ومن أول",
+    "كانت تلك التي تقوم بإنشاء هذه الجداول لأغراض مختلفة. أحد الأمثلة الشهيرة لبرامج الجداول هو برنامج الإكسل من مايكروسوفت.",
+    "برامج التعامل مع البرمجيات الممتدة",
+    "مراجع",
+    "لمعلومات عن معانٍ أخرى، طالع",
+    "."
+   ],
+   "containers": [
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "مقلة تقن | لمعلومات عن معان أحرى، طالع جدول (توصيح). | الجداول أر الجداول الحسابية هى جداول توزع المعلومات فيها في شبكة ذات اتجاهين أفقى وراسي وعلبا ما تستخدم……",
+   "automation_id": "RootWebArea",
+   "rect": {
+    "left": 0,
+    "top": 87,
+    "right": 1920,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 77,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "نسبية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 717,
+    "top": 541,
+    "right": 741,
+    "bottom": 558
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 78,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "نسبية [الإنجليزية]‏",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "نسبية لألانحليزهق",
+   "rect": {
+    "left": 486,
+    "top": 540,
+    "right": 741,
+    "bottom": 560
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 79,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "[الإنجليزية]",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 677,
+    "top": 543,
+    "right": 714,
+    "bottom": 557
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 80,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "التزامن المنظم",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "الثزامن المتلم (\"لانملزية)",
+   "rect": {
+    "left": 677,
+    "top": 562,
+    "right": 741,
+    "bottom": 579
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 81,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "التزامن المنظم [الإنجليزية]‏",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 486,
+    "top": 561,
+    "right": 741,
+    "bottom": 582
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 82,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "[الإنجليزية]",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 636,
+    "top": 564,
+    "right": 674,
+    "bottom": 578
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 83,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "عدل",
+   "containers": [
+    "مراجع",
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1328,
+    "top": 580,
+    "right": 1364,
+    "bottom": 594
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 84,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "عدل المصدر",
+   "containers": [
+    "مراجع",
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 1267,
+    "top": 580,
+    "right": 1329,
+    "bottom": 594
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 85,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "توجهية البيانات",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "توجهية البيلات لأنحنررة",
+   "rect": {
+    "left": 692,
+    "top": 583,
+    "right": 761,
+    "bottom": 600
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 86,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "توجهية البيانات [الإنجليزية]‏",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 486,
+    "top": 582,
+    "right": 761,
+    "bottom": 603
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 87,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "[الإنجليزية]",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 652,
+    "top": 585,
+    "right": 689,
+    "bottom": 599
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 88,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "تعريفية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 728,
+    "top": 604,
+    "right": 761,
+    "bottom": 621
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 89,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "أمرية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 659,
+    "top": 604,
+    "right": 684,
+    "bottom": 621
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 90,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "تلقائي",
+   "containers": [
+    "المظهر",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-skin-theme-value-os",
+   "rect": {
+    "left": 418,
+    "top": 600,
+    "right": 439,
+    "bottom": 621
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 91,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "تعدى المحتوى الحالي إلى أعلى الصفحة",
+   "containers": [
+    "مراجع",
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "mwIw",
+   "rect": {
+    "left": 1372,
+    "top": 619,
+    "right": 1381,
+    "bottom": 636
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 92,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "^ Charles Babcock, \"What's The Greatest Software Ever Written?\", Information Week, 11 Aug 2006 . Accessed 25 June 2014ن…",
+   "containers": [
+    "مراجع",
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "cite_note-1",
+   "rect": {
+    "left": 802,
+    "top": 616,
+    "right": 1381,
+    "bottom": 663
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 93,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Charles Babcock, \"What's The Greatest Software Ever Written?\", Information Week, 11 Aug 2006",
+   "nearby_text": [
+    ". Accessed 25 June 2014",
+    "25 يونيو 2017 على موقع واي باك مشين"
+   ],
+   "containers": [
+    "مراجع",
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "Aug Accessed.2OO6 25 June 2014 نسخة محفوظة 25 يونيو 2017 على موفع واي باك مشين",
+   "automation_id": "mwJQ",
+   "rect": {
+    "left": 814,
+    "top": 619,
+    "right": 1368,
+    "bottom": 659
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 94,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "وظيفية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 710,
+    "top": 628,
+    "right": 741,
+    "bottom": 645
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 95,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "فاتح",
+   "containers": [
+    "المظهر",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-skin-theme-value-day",
+   "rect": {
+    "left": 418,
+    "top": 632,
+    "right": 439,
+    "bottom": 653
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 96,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "تلقائيفاتحداكن",
+   "nearby_text": [
+    "تلقائي",
+    "فاتح",
+    "داكن"
+   ],
+   "containers": [
+    "المظهر",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "في",
+   "rect": {
+    "left": 222,
+    "top": 593,
+    "right": 439,
+    "bottom": 696
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 97,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "نسخة محفوظة",
+   "containers": [
+    "مراجع",
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "mwJw",
+   "rect": {
+    "left": 1088,
+    "top": 642,
+    "right": 1154,
+    "bottom": 659
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 98,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "وظيفية• وظيفية منطقية• وظيفية بحتة [الإنجليزية]‏",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 486,
+    "top": 627,
+    "right": 741,
+    "bottom": 693
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 99,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "وظيفية منطقية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 657,
+    "top": 652,
+    "right": 722,
+    "bottom": 669
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 100,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "وظيفية منطقية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 486,
+    "top": 651,
+    "right": 722,
+    "bottom": 672
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 101,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "تعدى المحتوى الحالي إلى أعلى الصفحة",
+   "containers": [
+    "مراجع",
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "mwKw",
+   "rect": {
+    "left": 1372,
+    "top": 667,
+    "right": 1381,
+    "bottom": 684
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 102,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "^ Rene Pardo – Personal Web Page\"\". renepardo.com. مؤرشف من الأصل.13-12-2017 في",
+   "nearby_text": [
+    ". مؤرشف من",
+    "في 2017-12-13."
+   ],
+   "containers": [
+    "مراجع",
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "cite_note-2",
+   "rect": {
+    "left": 802,
+    "top": 664,
+    "right": 1381,
+    "bottom": 688
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 103,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "\"Rene Pardo – Personal Web Page\"",
+   "nearby_text": [
+    ".",
+    "renepardo.com"
+   ],
+   "containers": [
+    "مراجع",
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "mwLw",
+   "rect": {
+    "left": 1032,
+    "top": 667,
+    "right": 1368,
+    "bottom": 684
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 104,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "الأصل",
+   "containers": [
+    "مراجع",
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "mwMQ",
+   "rect": {
+    "left": 934,
+    "top": 667,
+    "right": 965,
+    "bottom": 684
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 105,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "وظيفية بحتة",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 667,
+    "top": 673,
+    "right": 722,
+    "bottom": 690
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 106,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "وظيفية بحتة [الإنجليزية]‏",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "وظيفية دحثة لانصزهة)",
+   "rect": {
+    "left": 486,
+    "top": 672,
+    "right": 722,
+    "bottom": 693
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 107,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "[الإنجليزية]",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 627,
+    "top": 675,
+    "right": 664,
+    "bottom": 689
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 108,
+   "source": "uia",
+   "control_type": "RadioButton",
+   "name": "داكن",
+   "containers": [
+    "المظهر",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "skin-client-pref-skin-theme-value-night",
+   "rect": {
+    "left": 418,
+    "top": 664,
+    "right": 439,
+    "bottom": 685
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 109,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "تعدى المحتوى الحالي إلى أعلى الصفحة",
+   "containers": [
+    "مراجع",
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "mwNA",
+   "rect": {
+    "left": 1372,
+    "top": 692,
+    "right": 1381,
+    "bottom": 709
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 110,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "Collins English Dictionary – Complete and Unabridged",
+   "containers": [
+    "مراجع",
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "automation_id": "mwOA",
+   "rect": {
+    "left": 1021,
+    "top": 692,
+    "right": 1368,
+    "bottom": 709
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 111,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "فعلية مصفوفية ذاتية [الإنجليزية]‏ متزامنة فاعلة [الإنجليزية]‏ كوريغرافية [الإنجليزية]‏ متعددة المستويات [الإنجليزية]‏ ن…",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 479,
+    "top": 385,
+    "right": 788,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 112,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "منطقية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 711,
+    "top": 694,
+    "right": 741,
+    "bottom": 711
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 113,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "^ Collins English Dictionary – Complete and UnabridgedHarperCollins ). 12th (ط. Publishers. 2014. \"(Computer Science) a…",
+   "nearby_text": [
+    "(ط. 12th). HarperCollins Publishers. 2014.",
+    "\"",
+    "(Computer Science) a computer program that allows easy entry and manipulation of figures, equations, and text, used esp…"
+   ],
+   "containers": [
+    "مراجع",
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "Publishers. 2014. \"(Computer Science) a computer program that allows easy entry and | \"manipulation of figures, equations, and text, used esp for financial pla…",
+   "automation_id": "cite_note-3",
+   "rect": {
+    "left": 802,
+    "top": 689,
+    "right": 1381,
+    "bottom": 760
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 114,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "منطقية تبادلية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "منطقية ادئية",
+   "rect": {
+    "left": 661,
+    "top": 718,
+    "right": 722,
+    "bottom": 735
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 115,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "منطقية تبادلية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 486,
+    "top": 717,
+    "right": 722,
+    "bottom": 738
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 116,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "منطقية• منطقية تبادلية• مجموعة الإجابة• منطقية متزامنة [الإنجليزية]‏• وظيفية منطقية• منطقية استقرائية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 486,
+    "top": 693,
+    "right": 741,
+    "bottom": 822
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 117,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "مجموعة الإجابة",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "• مجمعة احبة",
+   "rect": {
+    "left": 649,
+    "top": 739,
+    "right": 722,
+    "bottom": 756
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 118,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "مجموعة الإجابة",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 486,
+    "top": 738,
+    "right": 722,
+    "bottom": 759
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 119,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "منطقية متزامنة",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "منطقة متزامنة لانحررف)",
+   "rect": {
+    "left": 654,
+    "top": 760,
+    "right": 722,
+    "bottom": 777
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 120,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "منطقية متزامنة [الإنجليزية]‏",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 486,
+    "top": 759,
+    "right": 722,
+    "bottom": 780
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 121,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "[الإنجليزية]",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 614,
+    "top": 762,
+    "right": 651,
+    "bottom": 776
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 122,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "وظيفية منطقية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 657,
+    "top": 782,
+    "right": 722,
+    "bottom": 799
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 123,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "وظيفية منطقية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 486,
+    "top": 781,
+    "right": 722,
+    "bottom": 801
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 124,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "تعريفية (عَكسها: أمرية)• وظيفية• وظيفية منطقية• وظيفية بحتة [الإنجليزية]‏• منطقية• منطقية تبادلية• مجموعة الإجابة• منطق…",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "• تعريفة (عكسها: أمرية)",
+   "rect": {
+    "left": 486,
+    "top": 603,
+    "right": 761,
+    "bottom": 1024
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 125,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "منطقية استقرائية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 648,
+    "top": 803,
+    "right": 722,
+    "bottom": 820
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 126,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "منطقية استقرائية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 486,
+    "top": 802,
+    "right": 722,
+    "bottom": 822
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 127,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "قيدية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 720,
+    "top": 824,
+    "right": 741,
+    "bottom": 841
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 128,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "[الإنجليزية]",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 679,
+    "top": 826,
+    "right": 717,
+    "bottom": 840
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 129,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "قيدية [الإنجليزية]‏• منطقية تقييدية [الإنجليزية]‏• منطقية قيدية متزامنة [الإنجليزية]‏",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "فددية لانحزيق",
+   "rect": {
+    "left": 486,
+    "top": 823,
+    "right": 741,
+    "bottom": 891
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 130,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "منطقية تقييدية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "ملطية تقييدية \"لانملزية)",
+   "rect": {
+    "left": 660,
+    "top": 848,
+    "right": 722,
+    "bottom": 865
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 131,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "منطقية تقييدية [الإنجليزية]‏• منطقية قيدية متزامنة [الإنجليزية]‏",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 486,
+    "top": 847,
+    "right": 722,
+    "bottom": 891
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 132,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "[الإنجليزية]",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 619,
+    "top": 850,
+    "right": 657,
+    "bottom": 864
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 133,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "منطقية قيدية متزامنة",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "منطقة فيدية متزامنة نهية",
+   "rect": {
+    "left": 610,
+    "top": 872,
+    "right": 702,
+    "bottom": 889
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 134,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "منطقية قيدية متزامنة [الإنجليزية]‏",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 486,
+    "top": 871,
+    "right": 702,
+    "bottom": 891
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 135,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "[الإنجليزية]",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 569,
+    "top": 874,
+    "right": 607,
+    "bottom": 888
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 136,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "نقل المُعطيات",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 680,
+    "top": 893,
+    "right": 741,
+    "bottom": 910
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 137,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "نقل المُعطيات• تدفقية• تفاعلية [الإنجليزية]‏• تفاعلية وظيفية [الإنجليزية]‏",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 486,
+    "top": 892,
+    "right": 741,
+    "bottom": 982
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 138,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "تدفقية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 696,
+    "top": 917,
+    "right": 722,
+    "bottom": 934
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 139,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "تدفقية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 486,
+    "top": 916,
+    "right": 722,
+    "bottom": 936
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 140,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "تفاعلية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 691,
+    "top": 938,
+    "right": 722,
+    "bottom": 955
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 141,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "تفاعلية [الإنجليزية]‏• تفاعلية وظيفية [الإنجليزية]‏",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "تفاعلية لأنحنزية",
+   "rect": {
+    "left": 486,
+    "top": 937,
+    "right": 722,
+    "bottom": 982
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 142,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "[الإنجليزية]",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 651,
+    "top": 940,
+    "right": 688,
+    "bottom": 954
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 143,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "تفاعلية وظيفية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "تفأعغية وظيفية الاحننرة)",
+   "rect": {
+    "left": 637,
+    "top": 962,
+    "right": 702,
+    "bottom": 979
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 144,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "تفاعلية وظيفية [الإنجليزية]‏",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 486,
+    "top": 961,
+    "right": 702,
+    "bottom": 982
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 145,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "[الإنجليزية]",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 597,
+    "top": 964,
+    "right": 635,
+    "bottom": 978
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 146,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "أنطولوجية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 695,
+    "top": 983,
+    "right": 741,
+    "bottom": 1000
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 147,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "أنطولوجية [الإنجليزية]‏ (أنظر: نطولوجية)",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "ocr_text": "انطولوجية ن) (انظر: نطولوجية)",
+   "rect": {
+    "left": 486,
+    "top": 982,
+    "right": 741,
+    "bottom": 1003
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 148,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "[الإنجليزية]",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 654,
+    "top": 985,
+    "right": 692,
+    "bottom": 999
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 149,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "نطولوجية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 573,
+    "top": 983,
+    "right": 617,
+    "bottom": 1000
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 150,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "إستعلامية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 698,
+    "top": 1004,
+    "right": 741,
+    "bottom": 1021
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 151,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "إستعلامية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 486,
+    "top": 1003,
+    "right": 741,
+    "bottom": 1024
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 152,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "تفاضلية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 486,
+    "top": 1024,
+    "right": 761,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  },
+  {
+   "id": 153,
+   "source": "uia",
+   "control_type": "Hyperlink",
+   "name": "تفاضلية",
+   "containers": [
+    "جدول (حوسبة)",
+    "جدول (حوسبة) - ويكيبيديا - Google Chrome"
+   ],
+   "rect": {
+    "left": 726,
+    "top": 1025,
+    "right": 761,
+    "bottom": 1032
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "ar"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "X",
+   "rect": {
+    "left": 17,
+    "top": 15,
+    "right": 28,
+    "bottom": 26
+   },
+   "words": [
+    {
+     "text": "X",
+     "rect": {
+      "left": 17,
+      "top": 15,
+      "right": 28,
+      "bottom": 26
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "جدول (حوسبة) - ويكيبيديا",
+   "rect": {
+    "left": 1724,
+    "top": 16,
+    "right": 1848,
+    "bottom": 29
+   },
+   "words": [
+    {
+     "text": "جدول",
+     "rect": {
+      "left": 1821,
+      "top": 16,
+      "right": 1848,
+      "bottom": 29
+     }
+    },
+    {
+     "text": "(حوسبة)",
+     "rect": {
+      "left": 1777,
+      "top": 16,
+      "right": 1817,
+      "bottom": 29
+     }
+    },
+    {
+     "text": "-",
+     "rect": {
+      "left": 1769,
+      "top": 21,
+      "right": 1773,
+      "bottom": 23
+     }
+    },
+    {
+     "text": "ويكيبيديا",
+     "rect": {
+      "left": 1724,
+      "top": 16,
+      "right": 1765,
+      "bottom": 29
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "ي",
+   "rect": {
+    "left": 1860,
+    "top": 54,
+    "right": 1906,
+    "bottom": 70
+   },
+   "words": [
+    {
+     "text": "ي",
+     "rect": {
+      "left": 1860,
+      "top": 54,
+      "right": 1906,
+      "bottom": 70
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "i?-ar.wikipedia.org/wiki/)G.U9>(_J9",
+   "rect": {
+    "left": 1544,
+    "top": 58,
+    "right": 1761,
+    "bottom": 73
+   },
+   "words": [
+    {
+     "text": "i?-ar.wikipedia.org/wiki/)G.U9>(_J9",
+     "rect": {
+      "left": 1544,
+      "top": 58,
+      "right": 1761,
+      "bottom": 73
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "—O",
+   "rect": {
+    "left": 1777,
+    "top": 63,
+    "right": 1789,
+    "bottom": 69
+   },
+   "words": [
+    {
+     "text": "—O",
+     "rect": {
+      "left": 1777,
+      "top": 63,
+      "right": 1789,
+      "bottom": 69
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "ويكبيديا",
+   "rect": {
+    "left": 1487,
+    "top": 95,
+    "right": 1600,
+    "bottom": 134
+   },
+   "words": [
+    {
+     "text": "ويكبيديا",
+     "rect": {
+      "left": 1487,
+      "top": 95,
+      "right": 1600,
+      "bottom": 134
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "دخول",
+   "rect": {
+    "left": 215,
+    "top": 122,
+    "right": 241,
+    "bottom": 135
+   },
+   "words": [
+    {
+     "text": "دخول",
+     "rect": {
+      "left": 215,
+      "top": 122,
+      "right": 241,
+      "bottom": 135
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "انشاء حس",
+   "rect": {
+    "left": 256,
+    "top": 123,
+    "right": 311,
+    "bottom": 132
+   },
+   "words": [
+    {
+     "text": "انشاء",
+     "rect": {
+      "left": 289,
+      "top": 123,
+      "right": 311,
+      "bottom": 132
+     }
+    },
+    {
+     "text": "حس",
+     "rect": {
+      "left": 256,
+      "top": 123,
+      "right": 285,
+      "bottom": 132
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "بحث في ويكيبينيا",
+   "rect": {
+    "left": 1312,
+    "top": 123,
+    "right": 1392,
+    "bottom": 135
+   },
+   "words": [
+    {
+     "text": "بحث",
+     "rect": {
+      "left": 1368,
+      "top": 124,
+      "right": 1392,
+      "bottom": 134
+     }
+    },
+    {
+     "text": "في",
+     "rect": {
+      "left": 1352,
+      "top": 124,
+      "right": 1365,
+      "bottom": 135
+     }
+    },
+    {
+     "text": "ويكيبينيا",
+     "rect": {
+      "left": 1312,
+      "top": 123,
+      "right": 1349,
+      "bottom": 135
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "تبرع",
+   "rect": {
+    "left": 327,
+    "top": 125,
+    "right": 349,
+    "bottom": 136
+   },
+   "words": [
+    {
+     "text": "تبرع",
+     "rect": {
+      "left": 327,
+      "top": 125,
+      "right": 349,
+      "bottom": 136
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الموسوعة الحرة",
+   "rect": {
+    "left": 1491,
+    "top": 139,
+    "right": 1595,
+    "bottom": 161
+   },
+   "words": [
+    {
+     "text": "الموسوعة",
+     "rect": {
+      "left": 1536,
+      "top": 140,
+      "right": 1595,
+      "bottom": 161
+     }
+    },
+    {
+     "text": "الحرة",
+     "rect": {
+      "left": 1491,
+      "top": 139,
+      "right": 1532,
+      "bottom": 160
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "جدول (حوسبة)",
+   "rect": {
+    "left": 1288,
+    "top": 228,
+    "right": 1428,
+    "bottom": 256
+   },
+   "words": [
+    {
+     "text": "جدول",
+     "rect": {
+      "left": 1376,
+      "top": 228,
+      "right": 1428,
+      "bottom": 254
+     }
+    },
+    {
+     "text": "(حوسبة)",
+     "rect": {
+      "left": 1288,
+      "top": 229,
+      "right": 1367,
+      "bottom": 256
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الهرا",
+   "rect": {
+    "left": 618,
+    "top": 271,
+    "right": 635,
+    "bottom": 285
+   },
+   "words": [
+    {
+     "text": "الهرا",
+     "rect": {
+      "left": 618,
+      "top": 271,
+      "right": 635,
+      "bottom": 285
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "مقلة تقن",
+   "rect": {
+    "left": 1369,
+    "top": 272,
+    "right": 1427,
+    "bottom": 285
+   },
+   "words": [
+    {
+     "text": "مقلة",
+     "rect": {
+      "left": 1406,
+      "top": 272,
+      "right": 1427,
+      "bottom": 282
+     }
+    },
+    {
+     "text": "تقن",
+     "rect": {
+      "left": 1369,
+      "top": 273,
+      "right": 1391,
+      "bottom": 285
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "أخ",
+   "rect": {
+    "left": 369,
+    "top": 273,
+    "right": 388,
+    "bottom": 283
+   },
+   "words": [
+    {
+     "text": "أخ",
+     "rect": {
+      "left": 369,
+      "top": 273,
+      "right": 388,
+      "bottom": 283
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "أخ",
+   "rect": {
+    "left": 1599,
+    "top": 273,
+    "right": 1618,
+    "bottom": 283
+   },
+   "words": [
+    {
+     "text": "أخ",
+     "rect": {
+      "left": 1599,
+      "top": 273,
+      "right": 1618,
+      "bottom": 283
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "لمعلومات عن معان أحرى، طالع جدول (توصيح).",
+   "rect": {
+    "left": 1071,
+    "top": 313,
+    "right": 1375,
+    "bottom": 335
+   },
+   "words": [
+    {
+     "text": "لمعلومات",
+     "rect": {
+      "left": 1313,
+      "top": 317,
+      "right": 1375,
+      "bottom": 333
+     }
+    },
+    {
+     "text": "عن",
+     "rect": {
+      "left": 1286,
+      "top": 322,
+      "right": 1308,
+      "bottom": 333
+     }
+    },
+    {
+     "text": "معان",
+     "rect": {
+      "left": 1251,
+      "top": 317,
+      "right": 1283,
+      "bottom": 335
+     }
+    },
+    {
+     "text": "أحرى،",
+     "rect": {
+      "left": 1207,
+      "top": 313,
+      "right": 1248,
+      "bottom": 333
+     }
+    },
+    {
+     "text": "طالع",
+     "rect": {
+      "left": 1172,
+      "top": 317,
+      "right": 1202,
+      "bottom": 333
+     }
+    },
+    {
+     "text": "جدول",
+     "rect": {
+      "left": 1132,
+      "top": 317,
+      "right": 1167,
+      "bottom": 332
+     }
+    },
+    {
+     "text": "(توصيح).",
+     "rect": {
+      "left": 1071,
+      "top": 317,
+      "right": 1125,
+      "bottom": 333
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "برامج التعامل مع البرمجيات الممددة",
+   "rect": {
+    "left": 1525,
+    "top": 341,
+    "right": 1684,
+    "bottom": 356
+   },
+   "words": [
+    {
+     "text": "برامج",
+     "rect": {
+      "left": 1657,
+      "top": 343,
+      "right": 1684,
+      "bottom": 356
+     }
+    },
+    {
+     "text": "التعامل",
+     "rect": {
+      "left": 1623,
+      "top": 341,
+      "right": 1653,
+      "bottom": 353
+     }
+    },
+    {
+     "text": "مع",
+     "rect": {
+      "left": 1607,
+      "top": 346,
+      "right": 1619,
+      "bottom": 356
+     }
+    },
+    {
+     "text": "البرمجيات",
+     "rect": {
+      "left": 1558,
+      "top": 341,
+      "right": 1603,
+      "bottom": 354
+     }
+    },
+    {
+     "text": "الممددة",
+     "rect": {
+      "left": 1525,
+      "top": 341,
+      "right": 1553,
+      "bottom": 351
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الجداول أر الجداول الحسابية هى جداول توزع المعلومات فيها في شبكة ذات اتجاهين أفقى وراسي وعلبا ما تستخدم",
+   "rect": {
+    "left": 843,
+    "top": 349,
+    "right": 1427,
+    "bottom": 367
+   },
+   "words": [
+    {
+     "text": "الجداول",
+     "rect": {
+      "left": 1388,
+      "top": 351,
+      "right": 1427,
+      "bottom": 366
+     }
+    },
+    {
+     "text": "أر",
+     "rect": {
+      "left": 1374,
+      "top": 349,
+      "right": 1384,
+      "bottom": 365
+     }
+    },
+    {
+     "text": "الجداول",
+     "rect": {
+      "left": 1330,
+      "top": 351,
+      "right": 1369,
+      "bottom": 366
+     }
+    },
+    {
+     "text": "الحسابية",
+     "rect": {
+      "left": 1281,
+      "top": 349,
+      "right": 1326,
+      "bottom": 365
+     }
+    },
+    {
+     "text": "هى",
+     "rect": {
+      "left": 1260,
+      "top": 356,
+      "right": 1276,
+      "bottom": 367
+     }
+    },
+    {
+     "text": "جداول",
+     "rect": {
+      "left": 1224,
+      "top": 350,
+      "right": 1256,
+      "bottom": 365
+     }
+    },
+    {
+     "text": "توزع",
+     "rect": {
+      "left": 1191,
+      "top": 353,
+      "right": 1219,
+      "bottom": 367
+     }
+    },
+    {
+     "text": "المعلومات",
+     "rect": {
+      "left": 1137,
+      "top": 350,
+      "right": 1187,
+      "bottom": 365
+     }
+    },
+    {
+     "text": "فيها",
+     "rect": {
+      "left": 1114,
+      "top": 351,
+      "right": 1133,
+      "bottom": 366
+     }
+    },
+    {
+     "text": "في",
+     "rect": {
+      "left": 1095,
+      "top": 352,
+      "right": 1110,
+      "bottom": 367
+     }
+    },
+    {
+     "text": "شبكة",
+     "rect": {
+      "left": 1066,
+      "top": 351,
+      "right": 1092,
+      "bottom": 365
+     }
+    },
+    {
+     "text": "ذات",
+     "rect": {
+      "left": 1042,
+      "top": 351,
+      "right": 1063,
+      "bottom": 362
+     }
+    },
+    {
+     "text": "اتجاهين",
+     "rect": {
+      "left": 999,
+      "top": 351,
+      "right": 1037,
+      "bottom": 366
+     }
+    },
+    {
+     "text": "أفقى",
+     "rect": {
+      "left": 972,
+      "top": 349,
+      "right": 994,
+      "bottom": 367
+     }
+    },
+    {
+     "text": "وراسي",
+     "rect": {
+      "left": 933,
+      "top": 349,
+      "right": 970,
+      "bottom": 367
+     }
+    },
+    {
+     "text": "وعلبا",
+     "rect": {
+      "left": 898,
+      "top": 350,
+      "right": 929,
+      "bottom": 365
+     }
+    },
+    {
+     "text": "ما",
+     "rect": {
+      "left": 884,
+      "top": 351,
+      "right": 894,
+      "bottom": 362
+     }
+    },
+    {
+     "text": "تستخدم",
+     "rect": {
+      "left": 843,
+      "top": 353,
+      "right": 880,
+      "bottom": 366
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "أنماط البرمجة",
+   "rect": {
+    "left": 588,
+    "top": 358,
+    "right": 679,
+    "bottom": 377
+   },
+   "words": [
+    {
+     "text": "أنماط",
+     "rect": {
+      "left": 645,
+      "top": 358,
+      "right": 679,
+      "bottom": 373
+     }
+    },
+    {
+     "text": "البرمجة",
+     "rect": {
+      "left": 588,
+      "top": 358,
+      "right": 639,
+      "bottom": 377
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "مر اجع",
+   "rect": {
+    "left": 1654,
+    "top": 371,
+    "right": 1684,
+    "bottom": 383
+   },
+   "words": [
+    {
+     "text": "مر",
+     "rect": {
+      "left": 1672,
+      "top": 374,
+      "right": 1684,
+      "bottom": 382
+     }
+    },
+    {
+     "text": "اجع",
+     "rect": {
+      "left": 1654,
+      "top": 371,
+      "right": 1671,
+      "bottom": 383
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "للأعراض المالية ]31]21]11",
+   "rect": {
+    "left": 1294,
+    "top": 374,
+    "right": 1428,
+    "bottom": 392
+   },
+   "words": [
+    {
+     "text": "للأعراض",
+     "rect": {
+      "left": 1377,
+      "top": 375,
+      "right": 1428,
+      "bottom": 391
+     }
+    },
+    {
+     "text": "المالية",
+     "rect": {
+      "left": 1340,
+      "top": 374,
+      "right": 1372,
+      "bottom": 392
+     }
+    },
+    {
+     "text": "]31]21]11",
+     "rect": {
+      "left": 1294,
+      "top": 374,
+      "right": 1338,
+      "bottom": 388
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "ومن أول التطبيقك التجارية للحاسوب كلت تلك التى تقوم بإنشاء هذه الجداول لأعراض مختلفة.",
+   "rect": {
+    "left": 808,
+    "top": 376,
+    "right": 1290,
+    "bottom": 394
+   },
+   "words": [
+    {
+     "text": "ومن",
+     "rect": {
+      "left": 1267,
+      "top": 382,
+      "right": 1290,
+      "bottom": 392
+     }
+    },
+    {
+     "text": "أول",
+     "rect": {
+      "left": 1245,
+      "top": 376,
+      "right": 1263,
+      "bottom": 392
+     }
+    },
+    {
+     "text": "التطبيقك",
+     "rect": {
+      "left": 1193,
+      "top": 377,
+      "right": 1240,
+      "bottom": 392
+     }
+    },
+    {
+     "text": "التجارية",
+     "rect": {
+      "left": 1148,
+      "top": 377,
+      "right": 1188,
+      "bottom": 393
+     }
+    },
+    {
+     "text": "للحاسوب",
+     "rect": {
+      "left": 1099,
+      "top": 377,
+      "right": 1145,
+      "bottom": 392
+     }
+    },
+    {
+     "text": "كلت",
+     "rect": {
+      "left": 1069,
+      "top": 378,
+      "right": 1094,
+      "bottom": 390
+     }
+    },
+    {
+     "text": "تلك",
+     "rect": {
+      "left": 1048,
+      "top": 377,
+      "right": 1065,
+      "bottom": 389
+     }
+    },
+    {
+     "text": "التى",
+     "rect": {
+      "left": 1023,
+      "top": 377,
+      "right": 1043,
+      "bottom": 394
+     }
+    },
+    {
+     "text": "تقوم",
+     "rect": {
+      "left": 998,
+      "top": 380,
+      "right": 1020,
+      "bottom": 393
+     }
+    },
+    {
+     "text": "بإنشاء",
+     "rect": {
+      "left": 964,
+      "top": 378,
+      "right": 995,
+      "bottom": 393
+     }
+    },
+    {
+     "text": "هذه",
+     "rect": {
+      "left": 942,
+      "top": 379,
+      "right": 958,
+      "bottom": 389
+     }
+    },
+    {
+     "text": "الجداول",
+     "rect": {
+      "left": 899,
+      "top": 377,
+      "right": 938,
+      "bottom": 392
+     }
+    },
+    {
+     "text": "لأعراض",
+     "rect": {
+      "left": 848,
+      "top": 376,
+      "right": 894,
+      "bottom": 392
+     }
+    },
+    {
+     "text": "مختلفة.",
+     "rect": {
+      "left": 808,
+      "top": 377,
+      "right": 845,
+      "bottom": 391
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "ين",
+   "rect": {
+    "left": 389,
+    "top": 379,
+    "right": 439,
+    "bottom": 397
+   },
+   "words": [
+    {
+     "text": "ين",
+     "rect": {
+      "left": 389,
+      "top": 379,
+      "right": 439,
+      "bottom": 397
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "أحد الأمثلة الشهيرة لبرامج الجداول هو برنامج الإكسل من ميكروسوفت.",
+   "rect": {
+    "left": 1061,
+    "top": 402,
+    "right": 1427,
+    "bottom": 420
+   },
+   "words": [
+    {
+     "text": "أحد",
+     "rect": {
+      "left": 1409,
+      "top": 402,
+      "right": 1427,
+      "bottom": 415
+     }
+    },
+    {
+     "text": "الأمثلة",
+     "rect": {
+      "left": 1373,
+      "top": 402,
+      "right": 1405,
+      "bottom": 416
+     }
+    },
+    {
+     "text": "الشهيرة",
+     "rect": {
+      "left": 1331,
+      "top": 403,
+      "right": 1369,
+      "bottom": 419
+     }
+    },
+    {
+     "text": "لبرامج",
+     "rect": {
+      "left": 1294,
+      "top": 403,
+      "right": 1328,
+      "bottom": 420
+     }
+    },
+    {
+     "text": "الجداول",
+     "rect": {
+      "left": 1251,
+      "top": 403,
+      "right": 1289,
+      "bottom": 418
+     }
+    },
+    {
+     "text": "هو",
+     "rect": {
+      "left": 1232,
+      "top": 408,
+      "right": 1245,
+      "bottom": 418
+     }
+    },
+    {
+     "text": "برنامج",
+     "rect": {
+      "left": 1194,
+      "top": 404,
+      "right": 1228,
+      "bottom": 420
+     }
+    },
+    {
+     "text": "الإكسل",
+     "rect": {
+      "left": 1155,
+      "top": 403,
+      "right": 1190,
+      "bottom": 419
+     }
+    },
+    {
+     "text": "من",
+     "rect": {
+      "left": 1135,
+      "top": 408,
+      "right": 1151,
+      "bottom": 418
+     }
+    },
+    {
+     "text": "ميكروسوفت.",
+     "rect": {
+      "left": 1061,
+      "top": 404,
+      "right": 1131,
+      "bottom": 419
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "• مصفوففة",
+   "rect": {
+    "left": 721,
+    "top": 415,
+    "right": 777,
+    "bottom": 427
+   },
+   "words": [
+    {
+     "text": "•",
+     "rect": {
+      "left": 772,
+      "top": 419,
+      "right": 777,
+      "bottom": 424
+     }
+    },
+    {
+     "text": "مصفوففة",
+     "rect": {
+      "left": 721,
+      "top": 415,
+      "right": 761,
+      "bottom": 427
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "دايةلانحنرهة",
+   "rect": {
+    "left": 701,
+    "top": 433,
+    "right": 761,
+    "bottom": 448
+   },
+   "words": [
+    {
+     "text": "دايةلانحنرهة",
+     "rect": {
+      "left": 701,
+      "top": 433,
+      "right": 761,
+      "bottom": 448
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "العر ض",
+   "rect": {
+    "left": 406,
+    "top": 456,
+    "right": 439,
+    "bottom": 469
+   },
+   "words": [
+    {
+     "text": "العر",
+     "rect": {
+      "left": 423,
+      "top": 456,
+      "right": 439,
+      "bottom": 469
+     }
+    },
+    {
+     "text": "ض",
+     "rect": {
+      "left": 406,
+      "top": 456,
+      "right": 422,
+      "bottom": 469
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "برامج التعامل مع البرمجيات الممتدة",
+   "rect": {
+    "left": 1158,
+    "top": 456,
+    "right": 1428,
+    "bottom": 481
+   },
+   "words": [
+    {
+     "text": "برامج",
+     "rect": {
+      "left": 1383,
+      "top": 458,
+      "right": 1428,
+      "bottom": 481
+     }
+    },
+    {
+     "text": "التعامل",
+     "rect": {
+      "left": 1324,
+      "top": 456,
+      "right": 1376,
+      "bottom": 477
+     }
+    },
+    {
+     "text": "مع",
+     "rect": {
+      "left": 1298,
+      "top": 466,
+      "right": 1319,
+      "bottom": 481
+     }
+    },
+    {
+     "text": "البرمجيات",
+     "rect": {
+      "left": 1214,
+      "top": 456,
+      "right": 1292,
+      "bottom": 478
+     }
+    },
+    {
+     "text": "الممتدة",
+     "rect": {
+      "left": 1158,
+      "top": 456,
+      "right": 1207,
+      "bottom": 474
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "متزامدة",
+   "rect": {
+    "left": 727,
+    "top": 457,
+    "right": 761,
+    "bottom": 469
+   },
+   "words": [
+    {
+     "text": "متزامدة",
+     "rect": {
+      "left": 727,
+      "top": 457,
+      "right": 761,
+      "bottom": 469
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "عدل عدل المصدر",
+   "rect": {
+    "left": 1056,
+    "top": 465,
+    "right": 1145,
+    "bottom": 480
+   },
+   "words": [
+    {
+     "text": "عدل",
+     "rect": {
+      "left": 1120,
+      "top": 465,
+      "right": 1145,
+      "bottom": 480
+     }
+    },
+    {
+     "text": "عدل",
+     "rect": {
+      "left": 1092,
+      "top": 465,
+      "right": 1116,
+      "bottom": 479
+     }
+    },
+    {
+     "text": "المصدر",
+     "rect": {
+      "left": 1056,
+      "top": 466,
+      "right": 1088,
+      "bottom": 478
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "فاعلة لانصزة",
+   "rect": {
+    "left": 679,
+    "top": 478,
+    "right": 742,
+    "bottom": 490
+   },
+   "words": [
+    {
+     "text": "فاعلة",
+     "rect": {
+      "left": 718,
+      "top": 480,
+      "right": 742,
+      "bottom": 490
+     }
+    },
+    {
+     "text": "لانصزة",
+     "rect": {
+      "left": 679,
+      "top": 478,
+      "right": 714,
+      "bottom": 489
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "ن",
+   "rect": {
+    "left": 389,
+    "top": 490,
+    "right": 439,
+    "bottom": 508
+   },
+   "words": [
+    {
+     "text": "ن",
+     "rect": {
+      "left": 389,
+      "top": 490,
+      "right": 439,
+      "bottom": 508
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "كوريغرافية الائحلينيق",
+   "rect": {
+    "left": 651,
+    "top": 499,
+    "right": 741,
+    "bottom": 515
+   },
+   "words": [
+    {
+     "text": "كوريغرافية",
+     "rect": {
+      "left": 691,
+      "top": 502,
+      "right": 741,
+      "bottom": 515
+     }
+    },
+    {
+     "text": "الائحلينيق",
+     "rect": {
+      "left": 651,
+      "top": 499,
+      "right": 687,
+      "bottom": 509
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "• ميكروسوفت أوفيس أكسل",
+   "rect": {
+    "left": 1272,
+    "top": 500,
+    "right": 1421,
+    "bottom": 517
+   },
+   "words": [
+    {
+     "text": "•",
+     "rect": {
+      "left": 1415,
+      "top": 507,
+      "right": 1421,
+      "bottom": 513
+     }
+    },
+    {
+     "text": "ميكروسوفت",
+     "rect": {
+      "left": 1338,
+      "top": 502,
+      "right": 1405,
+      "bottom": 517
+     }
+    },
+    {
+     "text": "أوفيس",
+     "rect": {
+      "left": 1302,
+      "top": 500,
+      "right": 1334,
+      "bottom": 516
+     }
+    },
+    {
+     "text": "أكسل",
+     "rect": {
+      "left": 1272,
+      "top": 501,
+      "right": 1298,
+      "bottom": 515
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "• م المستودت فنشررة",
+   "rect": {
+    "left": 624,
+    "top": 520,
+    "right": 757,
+    "bottom": 535
+   },
+   "words": [
+    {
+     "text": "•",
+     "rect": {
+      "left": 752,
+      "top": 527,
+      "right": 757,
+      "bottom": 532
+     }
+    },
+    {
+     "text": "م",
+     "rect": {
+      "left": 713,
+      "top": 525,
+      "right": 742,
+      "bottom": 532
+     }
+    },
+    {
+     "text": "المستودت",
+     "rect": {
+      "left": 664,
+      "top": 522,
+      "right": 709,
+      "bottom": 535
+     }
+    },
+    {
+     "text": "فنشررة",
+     "rect": {
+      "left": 624,
+      "top": 520,
+      "right": 660,
+      "bottom": 530
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "O ربص",
+   "rect": {
+    "left": 382,
+    "top": 522,
+    "right": 440,
+    "bottom": 541
+   },
+   "words": [
+    {
+     "text": "O",
+     "rect": {
+      "left": 421,
+      "top": 522,
+      "right": 440,
+      "bottom": 541
+     }
+    },
+    {
+     "text": "ربص",
+     "rect": {
+      "left": 382,
+      "top": 529,
+      "right": 415,
+      "bottom": 539
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "• أربن اوفيس اورج كالك",
+   "rect": {
+    "left": 1287,
+    "top": 528,
+    "right": 1421,
+    "bottom": 546
+   },
+   "words": [
+    {
+     "text": "•",
+     "rect": {
+      "left": 1415,
+      "top": 535,
+      "right": 1421,
+      "bottom": 541
+     }
+    },
+    {
+     "text": "أربن",
+     "rect": {
+      "left": 1383,
+      "top": 528,
+      "right": 1405,
+      "bottom": 544
+     }
+    },
+    {
+     "text": "اوفيس",
+     "rect": {
+      "left": 1344,
+      "top": 528,
+      "right": 1377,
+      "bottom": 544
+     }
+    },
+    {
+     "text": "اورج",
+     "rect": {
+      "left": 1314,
+      "top": 528,
+      "right": 1343,
+      "bottom": 546
+     }
+    },
+    {
+     "text": "كالك",
+     "rect": {
+      "left": 1287,
+      "top": 529,
+      "right": 1310,
+      "bottom": 540
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "نسبية لألانحليزهق",
+   "rect": {
+    "left": 678,
+    "top": 541,
+    "right": 742,
+    "bottom": 556
+   },
+   "words": [
+    {
+     "text": "نسبية",
+     "rect": {
+      "left": 718,
+      "top": 544,
+      "right": 742,
+      "bottom": 556
+     }
+    },
+    {
+     "text": "لألانحليزهق",
+     "rect": {
+      "left": 678,
+      "top": 541,
+      "right": 714,
+      "bottom": 552
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "الثزامن المتلم (\"لانملزية)",
+   "rect": {
+    "left": 637,
+    "top": 562,
+    "right": 741,
+    "bottom": 578
+   },
+   "words": [
+    {
+     "text": "الثزامن",
+     "rect": {
+      "left": 709,
+      "top": 564,
+      "right": 741,
+      "bottom": 577
+     }
+    },
+    {
+     "text": "المتلم",
+     "rect": {
+      "left": 677,
+      "top": 564,
+      "right": 705,
+      "bottom": 578
+     }
+    },
+    {
+     "text": "(\"لانملزية)",
+     "rect": {
+      "left": 637,
+      "top": 562,
+      "right": 673,
+      "bottom": 572
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "اللون (تجريبية)",
+   "rect": {
+    "left": 371,
+    "top": 567,
+    "right": 439,
+    "bottom": 581
+   },
+   "words": [
+    {
+     "text": "اللون",
+     "rect": {
+      "left": 417,
+      "top": 567,
+      "right": 439,
+      "bottom": 580
+     }
+    },
+    {
+     "text": "(تجريبية)",
+     "rect": {
+      "left": 371,
+      "top": 568,
+      "right": 413,
+      "bottom": 581
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "مرأجع نعل السدر)",
+   "rect": {
+    "left": 1269,
+    "top": 574,
+    "right": 1427,
+    "bottom": 598
+   },
+   "words": [
+    {
+     "text": "مرأجع",
+     "rect": {
+      "left": 1377,
+      "top": 574,
+      "right": 1427,
+      "bottom": 598
+     }
+    },
+    {
+     "text": "نعل",
+     "rect": {
+      "left": 1310,
+      "top": 582,
+      "right": 1363,
+      "bottom": 596
+     }
+    },
+    {
+     "text": "السدر)",
+     "rect": {
+      "left": 1269,
+      "top": 582,
+      "right": 1308,
+      "bottom": 596
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "توجهية البيلات لأنحنررة",
+   "rect": {
+    "left": 653,
+    "top": 583,
+    "right": 761,
+    "bottom": 598
+   },
+   "words": [
+    {
+     "text": "توجهية",
+     "rect": {
+      "left": 729,
+      "top": 586,
+      "right": 761,
+      "bottom": 598
+     }
+    },
+    {
+     "text": "البيلات",
+     "rect": {
+      "left": 693,
+      "top": 585,
+      "right": 725,
+      "bottom": 598
+     }
+    },
+    {
+     "text": "لأنحنررة",
+     "rect": {
+      "left": 653,
+      "top": 583,
+      "right": 689,
+      "bottom": 594
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "في",
+   "rect": {
+    "left": 390,
+    "top": 601,
+    "right": 440,
+    "bottom": 620
+   },
+   "words": [
+    {
+     "text": "في",
+     "rect": {
+      "left": 390,
+      "top": 601,
+      "right": 440,
+      "bottom": 620
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "• تعريفة (عكسها: أمرية)",
+   "rect": {
+    "left": 655,
+    "top": 606,
+    "right": 777,
+    "bottom": 621
+   },
+   "words": [
+    {
+     "text": "•",
+     "rect": {
+      "left": 772,
+      "top": 612,
+      "right": 777,
+      "bottom": 617
+     }
+    },
+    {
+     "text": "تعريفة",
+     "rect": {
+      "left": 727,
+      "top": 608,
+      "right": 761,
+      "bottom": 621
+     }
+    },
+    {
+     "text": "(عكسها:",
+     "rect": {
+      "left": 688,
+      "top": 608,
+      "right": 726,
+      "bottom": 621
+     }
+    },
+    {
+     "text": "أمرية)",
+     "rect": {
+      "left": 655,
+      "top": 606,
+      "right": 684,
+      "bottom": 621
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Charles Babcock, \"What's The Greatest Software Ever Writtenl\" Information Week, 11 A .1",
+   "rect": {
+    "left": 815,
+    "top": 622,
+    "right": 1395,
+    "bottom": 634
+   },
+   "words": [
+    {
+     "text": "Charles",
+     "rect": {
+      "left": 815,
+      "top": 622,
+      "right": 864,
+      "bottom": 633
+     }
+    },
+    {
+     "text": "Babcock,",
+     "rect": {
+      "left": 869,
+      "top": 622,
+      "right": 926,
+      "bottom": 634
+     }
+    },
+    {
+     "text": "\"What's",
+     "rect": {
+      "left": 932,
+      "top": 622,
+      "right": 980,
+      "bottom": 633
+     }
+    },
+    {
+     "text": "The",
+     "rect": {
+      "left": 984,
+      "top": 622,
+      "right": 1008,
+      "bottom": 633
+     }
+    },
+    {
+     "text": "Greatest",
+     "rect": {
+      "left": 1013,
+      "top": 622,
+      "right": 1068,
+      "bottom": 633
+     }
+    },
+    {
+     "text": "Software",
+     "rect": {
+      "left": 1072,
+      "top": 622,
+      "right": 1128,
+      "bottom": 633
+     }
+    },
+    {
+     "text": "Ever",
+     "rect": {
+      "left": 1133,
+      "top": 622,
+      "right": 1163,
+      "bottom": 633
+     }
+    },
+    {
+     "text": "Writtenl\"",
+     "rect": {
+      "left": 1166,
+      "top": 622,
+      "right": 1225,
+      "bottom": 632
+     }
+    },
+    {
+     "text": "Information",
+     "rect": {
+      "left": 1233,
+      "top": 622,
+      "right": 1304,
+      "bottom": 632
+     }
+    },
+    {
+     "text": "Week,",
+     "rect": {
+      "left": 1310,
+      "top": 622,
+      "right": 1348,
+      "bottom": 634
+     }
+    },
+    {
+     "text": "11",
+     "rect": {
+      "left": 1354,
+      "top": 622,
+      "right": 1366,
+      "bottom": 632
+     }
+    },
+    {
+     "text": "A",
+     "rect": {
+      "left": 1373,
+      "top": 622,
+      "right": 1380,
+      "bottom": 628
+     }
+    },
+    {
+     "text": ".1",
+     "rect": {
+      "left": 1385,
+      "top": 622,
+      "right": 1395,
+      "bottom": 633
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Aug Accessed.2OO6 25 June 2014 نسخة محفوظة 25 يونيو 2017 على موفع واي باك مشين",
+   "rect": {
+    "left": 886,
+    "top": 644,
+    "right": 1380,
+    "bottom": 660
+   },
+   "words": [
+    {
+     "text": "Aug",
+     "rect": {
+      "left": 1158,
+      "top": 645,
+      "right": 1183,
+      "bottom": 659
+     }
+    },
+    {
+     "text": "Accessed.2OO6",
+     "rect": {
+      "left": 1188,
+      "top": 645,
+      "right": 1289,
+      "bottom": 656
+     }
+    },
+    {
+     "text": "25",
+     "rect": {
+      "left": 1294,
+      "top": 645,
+      "right": 1309,
+      "bottom": 656
+     }
+    },
+    {
+     "text": "June",
+     "rect": {
+      "left": 1314,
+      "top": 645,
+      "right": 1344,
+      "bottom": 656
+     }
+    },
+    {
+     "text": "2014",
+     "rect": {
+      "left": 1349,
+      "top": 645,
+      "right": 1380,
+      "bottom": 656
+     }
+    },
+    {
+     "text": "نسخة",
+     "rect": {
+      "left": 1129,
+      "top": 646,
+      "right": 1154,
+      "bottom": 655
+     }
+    },
+    {
+     "text": "محفوظة",
+     "rect": {
+      "left": 1089,
+      "top": 645,
+      "right": 1126,
+      "bottom": 657
+     }
+    },
+    {
+     "text": "25",
+     "rect": {
+      "left": 1069,
+      "top": 645,
+      "right": 1084,
+      "bottom": 656
+     }
+    },
+    {
+     "text": "يونيو",
+     "rect": {
+      "left": 1042,
+      "top": 647,
+      "right": 1066,
+      "bottom": 658
+     }
+    },
+    {
+     "text": "2017",
+     "rect": {
+      "left": 1006,
+      "top": 645,
+      "right": 1037,
+      "bottom": 656
+     }
+    },
+    {
+     "text": "على",
+     "rect": {
+      "left": 983,
+      "top": 644,
+      "right": 1002,
+      "bottom": 658
+     }
+    },
+    {
+     "text": "موفع",
+     "rect": {
+      "left": 956,
+      "top": 646,
+      "right": 979,
+      "bottom": 659
+     }
+    },
+    {
+     "text": "واي",
+     "rect": {
+      "left": 934,
+      "top": 646,
+      "right": 953,
+      "bottom": 660
+     }
+    },
+    {
+     "text": "باك",
+     "rect": {
+      "left": 915,
+      "top": 644,
+      "right": 931,
+      "bottom": 657
+     }
+    },
+    {
+     "text": "مشين",
+     "rect": {
+      "left": 886,
+      "top": 646,
+      "right": 911,
+      "bottom": 658
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "ظيفية ملطقية",
+   "rect": {
+    "left": 657,
+    "top": 655,
+    "right": 716,
+    "bottom": 667
+   },
+   "words": [
+    {
+     "text": "ظيفية",
+     "rect": {
+      "left": 691,
+      "top": 655,
+      "right": 716,
+      "bottom": 667
+     }
+    },
+    {
+     "text": "ملطقية",
+     "rect": {
+      "left": 657,
+      "top": 655,
+      "right": 688,
+      "bottom": 667
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": ".13-12-2017 -Rene Pardo — Personal Web Page\". renepardo.com\" A .2",
+   "rect": {
+    "left": 838,
+    "top": 670,
+    "right": 1396,
+    "bottom": 684
+   },
+   "words": [
+    {
+     "text": ".13-12-2017",
+     "rect": {
+      "left": 838,
+      "top": 670,
+      "right": 914,
+      "bottom": 681
+     }
+    },
+    {
+     "text": "-Rene",
+     "rect": {
+      "left": 1029,
+      "top": 670,
+      "right": 1066,
+      "bottom": 681
+     }
+    },
+    {
+     "text": "Pardo",
+     "rect": {
+      "left": 1072,
+      "top": 670,
+      "right": 1109,
+      "bottom": 680
+     }
+    },
+    {
+     "text": "—",
+     "rect": {
+      "left": 1113,
+      "top": 676,
+      "right": 1121,
+      "bottom": 678
+     }
+    },
+    {
+     "text": "Personal",
+     "rect": {
+      "left": 1126,
+      "top": 670,
+      "right": 1182,
+      "bottom": 680
+     }
+    },
+    {
+     "text": "Web",
+     "rect": {
+      "left": 1186,
+      "top": 670,
+      "right": 1215,
+      "bottom": 681
+     }
+    },
+    {
+     "text": "Page\".",
+     "rect": {
+      "left": 1220,
+      "top": 670,
+      "right": 1261,
+      "bottom": 684
+     }
+    },
+    {
+     "text": "renepardo.com\"",
+     "rect": {
+      "left": 1267,
+      "top": 670,
+      "right": 1368,
+      "bottom": 683
+     }
+    },
+    {
+     "text": "A",
+     "rect": {
+      "left": 1373,
+      "top": 670,
+      "right": 1380,
+      "bottom": 676
+     }
+    },
+    {
+     "text": ".2",
+     "rect": {
+      "left": 1385,
+      "top": 670,
+      "right": 1396,
+      "bottom": 681
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "وظيفية دحثة لانصزهة)",
+   "rect": {
+    "left": 628,
+    "top": 674,
+    "right": 722,
+    "bottom": 689
+   },
+   "words": [
+    {
+     "text": "وظيفية",
+     "rect": {
+      "left": 691,
+      "top": 677,
+      "right": 722,
+      "bottom": 689
+     }
+    },
+    {
+     "text": "دحثة",
+     "rect": {
+      "left": 667,
+      "top": 677,
+      "right": 688,
+      "bottom": 686
+     }
+    },
+    {
+     "text": "لانصزهة)",
+     "rect": {
+      "left": 628,
+      "top": 674,
+      "right": 664,
+      "bottom": 685
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "HarperCollins .(12th -L) Collins English Dictionary — Complete and Unabridged A .3",
+   "rect": {
+    "left": 869,
+    "top": 695,
+    "right": 1397,
+    "bottom": 709
+   },
+   "words": [
+    {
+     "text": "HarperCollins",
+     "rect": {
+      "left": 869,
+      "top": 695,
+      "right": 956,
+      "bottom": 708
+     }
+    },
+    {
+     "text": ".(12th",
+     "rect": {
+      "left": 961,
+      "top": 695,
+      "right": 996,
+      "bottom": 709
+     }
+    },
+    {
+     "text": "-L)",
+     "rect": {
+      "left": 1001,
+      "top": 695,
+      "right": 1017,
+      "bottom": 708
+     }
+    },
+    {
+     "text": "Collins",
+     "rect": {
+      "left": 1023,
+      "top": 695,
+      "right": 1065,
+      "bottom": 706
+     }
+    },
+    {
+     "text": "English",
+     "rect": {
+      "left": 1069,
+      "top": 695,
+      "right": 1116,
+      "bottom": 709
+     }
+    },
+    {
+     "text": "Dictionary",
+     "rect": {
+      "left": 1120,
+      "top": 695,
+      "right": 1185,
+      "bottom": 709
+     }
+    },
+    {
+     "text": "—",
+     "rect": {
+      "left": 1188,
+      "top": 701,
+      "right": 1196,
+      "bottom": 703
+     }
+    },
+    {
+     "text": "Complete",
+     "rect": {
+      "left": 1201,
+      "top": 695,
+      "right": 1262,
+      "bottom": 708
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 1266,
+      "top": 695,
+      "right": 1290,
+      "bottom": 705
+     }
+    },
+    {
+     "text": "Unabridged",
+     "rect": {
+      "left": 1295,
+      "top": 695,
+      "right": 1369,
+      "bottom": 708
+     }
+    },
+    {
+     "text": "A",
+     "rect": {
+      "left": 1373,
+      "top": 695,
+      "right": 1380,
+      "bottom": 701
+     }
+    },
+    {
+     "text": ".3",
+     "rect": {
+      "left": 1385,
+      "top": 695,
+      "right": 1397,
+      "bottom": 706
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Publishers. 2014. \"(Computer Science) a computer program that allows easy entry and",
+   "rect": {
+    "left": 829,
+    "top": 719,
+    "right": 1380,
+    "bottom": 733
+   },
+   "words": [
+    {
+     "text": "Publishers.",
+     "rect": {
+      "left": 829,
+      "top": 719,
+      "right": 898,
+      "bottom": 730
+     }
+    },
+    {
+     "text": "2014.",
+     "rect": {
+      "left": 903,
+      "top": 719,
+      "right": 938,
+      "bottom": 730
+     }
+    },
+    {
+     "text": "\"(Computer",
+     "rect": {
+      "left": 943,
+      "top": 719,
+      "right": 1017,
+      "bottom": 732
+     }
+    },
+    {
+     "text": "Science)",
+     "rect": {
+      "left": 1021,
+      "top": 719,
+      "right": 1076,
+      "bottom": 732
+     }
+    },
+    {
+     "text": "a",
+     "rect": {
+      "left": 1081,
+      "top": 721,
+      "right": 1088,
+      "bottom": 730
+     }
+    },
+    {
+     "text": "computer",
+     "rect": {
+      "left": 1093,
+      "top": 719,
+      "right": 1153,
+      "bottom": 732
+     }
+    },
+    {
+     "text": "program",
+     "rect": {
+      "left": 1157,
+      "top": 721,
+      "right": 1210,
+      "bottom": 733
+     }
+    },
+    {
+     "text": "that",
+     "rect": {
+      "left": 1214,
+      "top": 719,
+      "right": 1238,
+      "bottom": 730
+     }
+    },
+    {
+     "text": "allows",
+     "rect": {
+      "left": 1243,
+      "top": 719,
+      "right": 1282,
+      "bottom": 730
+     }
+    },
+    {
+     "text": "easy",
+     "rect": {
+      "left": 1286,
+      "top": 721,
+      "right": 1317,
+      "bottom": 733
+     }
+    },
+    {
+     "text": "entry",
+     "rect": {
+      "left": 1321,
+      "top": 719,
+      "right": 1353,
+      "bottom": 733
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 1357,
+      "top": 719,
+      "right": 1380,
+      "bottom": 730
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "منطقية ادئية",
+   "rect": {
+    "left": 661,
+    "top": 721,
+    "right": 722,
+    "bottom": 734
+   },
+   "words": [
+    {
+     "text": "منطقية",
+     "rect": {
+      "left": 692,
+      "top": 722,
+      "right": 722,
+      "bottom": 734
+     }
+    },
+    {
+     "text": "ادئية",
+     "rect": {
+      "left": 661,
+      "top": 721,
+      "right": 688,
+      "bottom": 734
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "\"manipulation of figures, equations, and text, used esp for financial planning and budgeting",
+   "rect": {
+    "left": 803,
+    "top": 742,
+    "right": 1380,
+    "bottom": 756
+   },
+   "words": [
+    {
+     "text": "\"manipulation",
+     "rect": {
+      "left": 803,
+      "top": 742,
+      "right": 889,
+      "bottom": 755
+     }
+    },
+    {
+     "text": "of",
+     "rect": {
+      "left": 894,
+      "top": 742,
+      "right": 907,
+      "bottom": 753
+     }
+    },
+    {
+     "text": "figures,",
+     "rect": {
+      "left": 910,
+      "top": 742,
+      "right": 956,
+      "bottom": 756
+     }
+    },
+    {
+     "text": "equations,",
+     "rect": {
+      "left": 961,
+      "top": 742,
+      "right": 1027,
+      "bottom": 756
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 1032,
+      "top": 742,
+      "right": 1055,
+      "bottom": 753
+     }
+    },
+    {
+     "text": "text,",
+     "rect": {
+      "left": 1060,
+      "top": 742,
+      "right": 1086,
+      "bottom": 754
+     }
+    },
+    {
+     "text": "used",
+     "rect": {
+      "left": 1091,
+      "top": 742,
+      "right": 1121,
+      "bottom": 753
+     }
+    },
+    {
+     "text": "esp",
+     "rect": {
+      "left": 1126,
+      "top": 744,
+      "right": 1149,
+      "bottom": 756
+     }
+    },
+    {
+     "text": "for",
+     "rect": {
+      "left": 1153,
+      "top": 742,
+      "right": 1170,
+      "bottom": 753
+     }
+    },
+    {
+     "text": "financial",
+     "rect": {
+      "left": 1174,
+      "top": 742,
+      "right": 1227,
+      "bottom": 753
+     }
+    },
+    {
+     "text": "planning",
+     "rect": {
+      "left": 1232,
+      "top": 742,
+      "right": 1285,
+      "bottom": 756
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 1290,
+      "top": 742,
+      "right": 1313,
+      "bottom": 753
+     }
+    },
+    {
+     "text": "budgeting",
+     "rect": {
+      "left": 1318,
+      "top": 742,
+      "right": 1380,
+      "bottom": 756
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "• مجمعة احبة",
+   "rect": {
+    "left": 650,
+    "top": 743,
+    "right": 737,
+    "bottom": 756
+   },
+   "words": [
+    {
+     "text": "•",
+     "rect": {
+      "left": 732,
+      "top": 747,
+      "right": 737,
+      "bottom": 752
+     }
+    },
+    {
+     "text": "مجمعة",
+     "rect": {
+      "left": 684,
+      "top": 743,
+      "right": 722,
+      "bottom": 755
+     }
+    },
+    {
+     "text": "احبة",
+     "rect": {
+      "left": 650,
+      "top": 743,
+      "right": 680,
+      "bottom": 756
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "منطقة متزامنة لانحررف)",
+   "rect": {
+    "left": 615,
+    "top": 761,
+    "right": 722,
+    "bottom": 776
+   },
+   "words": [
+    {
+     "text": "منطقة",
+     "rect": {
+      "left": 691,
+      "top": 764,
+      "right": 722,
+      "bottom": 776
+     }
+    },
+    {
+     "text": "متزامنة",
+     "rect": {
+      "left": 654,
+      "top": 764,
+      "right": 689,
+      "bottom": 776
+     }
+    },
+    {
+     "text": "لانحررف)",
+     "rect": {
+      "left": 615,
+      "top": 761,
+      "right": 651,
+      "bottom": 772
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "وظيفية ملطقية",
+   "rect": {
+    "left": 657,
+    "top": 785,
+    "right": 722,
+    "bottom": 797
+   },
+   "words": [
+    {
+     "text": "وظيفية",
+     "rect": {
+      "left": 691,
+      "top": 785,
+      "right": 722,
+      "bottom": 797
+     }
+    },
+    {
+     "text": "ملطقية",
+     "rect": {
+      "left": 657,
+      "top": 785,
+      "right": 688,
+      "bottom": 797
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "ملطية استقراثية",
+   "rect": {
+    "left": 648,
+    "top": 806,
+    "right": 722,
+    "bottom": 819
+   },
+   "words": [
+    {
+     "text": "ملطية",
+     "rect": {
+      "left": 691,
+      "top": 806,
+      "right": 722,
+      "bottom": 818
+     }
+    },
+    {
+     "text": "استقراثية",
+     "rect": {
+      "left": 648,
+      "top": 806,
+      "right": 688,
+      "bottom": 819
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "فددية لانحزيق",
+   "rect": {
+    "left": 680,
+    "top": 824,
+    "right": 741,
+    "bottom": 839
+   },
+   "words": [
+    {
+     "text": "فددية",
+     "rect": {
+      "left": 721,
+      "top": 827,
+      "right": 741,
+      "bottom": 839
+     }
+    },
+    {
+     "text": "لانحزيق",
+     "rect": {
+      "left": 680,
+      "top": 824,
+      "right": 717,
+      "bottom": 835
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "ملطية تقييدية \"لانملزية)",
+   "rect": {
+    "left": 620,
+    "top": 848,
+    "right": 722,
+    "bottom": 863
+   },
+   "words": [
+    {
+     "text": "ملطية",
+     "rect": {
+      "left": 691,
+      "top": 851,
+      "right": 722,
+      "bottom": 863
+     }
+    },
+    {
+     "text": "تقييدية",
+     "rect": {
+      "left": 660,
+      "top": 851,
+      "right": 688,
+      "bottom": 863
+     }
+    },
+    {
+     "text": "\"لانملزية)",
+     "rect": {
+      "left": 620,
+      "top": 848,
+      "right": 656,
+      "bottom": 859
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "منطقة فيدية متزامنة نهية",
+   "rect": {
+    "left": 571,
+    "top": 872,
+    "right": 702,
+    "bottom": 888
+   },
+   "words": [
+    {
+     "text": "منطقة",
+     "rect": {
+      "left": 672,
+      "top": 875,
+      "right": 702,
+      "bottom": 887
+     }
+    },
+    {
+     "text": "فيدية",
+     "rect": {
+      "left": 647,
+      "top": 876,
+      "right": 669,
+      "bottom": 888
+     }
+    },
+    {
+     "text": "متزامنة",
+     "rect": {
+      "left": 610,
+      "top": 876,
+      "right": 644,
+      "bottom": 887
+     }
+    },
+    {
+     "text": "نهية",
+     "rect": {
+      "left": 571,
+      "top": 872,
+      "right": 606,
+      "bottom": 883
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "نقل الفعطيات",
+   "rect": {
+    "left": 681,
+    "top": 895,
+    "right": 741,
+    "bottom": 908
+   },
+   "words": [
+    {
+     "text": "نقل",
+     "rect": {
+      "left": 727,
+      "top": 895,
+      "right": 741,
+      "bottom": 907
+     }
+    },
+    {
+     "text": "الفعطيات",
+     "rect": {
+      "left": 681,
+      "top": 895,
+      "right": 723,
+      "bottom": 908
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "تفاعلية لأنحنزية",
+   "rect": {
+    "left": 652,
+    "top": 938,
+    "right": 722,
+    "bottom": 953
+   },
+   "words": [
+    {
+     "text": "تفاعلية",
+     "rect": {
+      "left": 692,
+      "top": 940,
+      "right": 722,
+      "bottom": 953
+     }
+    },
+    {
+     "text": "لأنحنزية",
+     "rect": {
+      "left": 652,
+      "top": 938,
+      "right": 688,
+      "bottom": 949
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "تفأعغية وظيفية الاحننرة)",
+   "rect": {
+    "left": 598,
+    "top": 962,
+    "right": 702,
+    "bottom": 977
+   },
+   "words": [
+    {
+     "text": "تفأعغية",
+     "rect": {
+      "left": 672,
+      "top": 964,
+      "right": 702,
+      "bottom": 977
+     }
+    },
+    {
+     "text": "وظيفية",
+     "rect": {
+      "left": 638,
+      "top": 965,
+      "right": 669,
+      "bottom": 977
+     }
+    },
+    {
+     "text": "الاحننرة)",
+     "rect": {
+      "left": 598,
+      "top": 962,
+      "right": 634,
+      "bottom": 972
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "انطولوجية ن) (انظر: نطولوجية)",
+   "rect": {
+    "left": 570,
+    "top": 983,
+    "right": 741,
+    "bottom": 1000
+   },
+   "words": [
+    {
+     "text": "انطولوجية",
+     "rect": {
+      "left": 695,
+      "top": 984,
+      "right": 741,
+      "bottom": 999
+     }
+    },
+    {
+     "text": "ن)",
+     "rect": {
+      "left": 656,
+      "top": 983,
+      "right": 692,
+      "bottom": 993
+     }
+    },
+    {
+     "text": "(انظر:",
+     "rect": {
+      "left": 622,
+      "top": 984,
+      "right": 652,
+      "bottom": 1000
+     }
+    },
+    {
+     "text": "نطولوجية)",
+     "rect": {
+      "left": 570,
+      "top": 986,
+      "right": 617,
+      "bottom": 1000
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "استعلامية",
+   "rect": {
+    "left": 699,
+    "top": 1008,
+    "right": 741,
+    "bottom": 1020
+   },
+   "words": [
+    {
+     "text": "استعلامية",
+     "rect": {
+      "left": 699,
+      "top": 1008,
+      "right": 741,
+      "bottom": 1020
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  }
+ ]
+}
