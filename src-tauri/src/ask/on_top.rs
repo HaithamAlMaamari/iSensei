@@ -11,7 +11,7 @@ use super::flow::ScreenPoint;
 use super::recheck::{Chosen, same_text};
 use crate::see::is_browser;
 use crate::see::platform::{PointedElement, SeeError};
-use crate::see::types::{Rect, Source, WindowInfo};
+use crate::see::types::{Rect, Source, UiNode, WindowInfo};
 
 /// What was found at the control's place.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -134,24 +134,53 @@ const TAKES_PRESS: &[&str] = &[
 /// Boxes made of smaller controls that belong to them.
 const MADE_OF_PARTS: &[&str] = &["ComboBox", "Edit", "Spinner"];
 
+/// `at`, inside the control, does something of its own when pressed, such as "Remove" in
+/// a row. Not the arrow of a drop-down, nor a link that fills the row.
+pub(super) fn has_own_press(chosen: &Chosen, at: &UiNode) -> bool {
+    let share = at.rect.area() as f64 / chosen.rect.area().max(1) as f64;
+    TAKES_PRESS.contains(&at.control_type.as_str())
+        && !MADE_OF_PARTS.contains(&chosen.control_type.as_str())
+        && !(share >= 0.5
+            && [chosen.control_type.as_str(), "Hyperlink"].contains(&at.control_type.as_str()))
+}
+
 /// `at` lies inside the control's box. Is it a part of the control (its text, its
 /// icon), or something small on top of a big one, such as a pop-up over a product card?
 fn is_part(chosen: &Chosen, rect: &Rect, at: &PointedElement, shown: &Rect) -> bool {
     let share = shown.area() as f64 / rect.area().max(1) as f64;
-    if share >= 0.5 || MADE_OF_PARTS.contains(&chosen.control_type.as_str()) {
-        return true;
-    }
     let inside_it = at.containers.iter().any(|c| same_text(c, &chosen.name));
     let kind = at.node.control_type.as_str();
+    if MADE_OF_PARTS.contains(&chosen.control_type.as_str()) {
+        // Its own buttons are inside it. Text can be what is typed in it, so only a big
+        // field needs more to tell it from a pop-up's.
+        // The box to type in of a drop-down or number box can have no name.
+        let own_box = kind == "Edit" && at.node.name.trim().is_empty() && share >= 0.5;
+        let other = TAKES_PRESS.contains(&kind) && kind != chosen.control_type && !own_box;
+        return inside_it || !other && (share >= 0.25 || rect.height() <= BIG_CONTROL);
+    }
+    let named_after = !at.node.name.trim().is_empty()
+        && chosen
+            .name
+            .to_lowercase()
+            .contains(&at.node.name.trim().to_lowercase());
+    let small = rect.height() <= BIG_CONTROL && rect.width() <= WIDE_CONTROL;
+    if kind == "Text" && !small && !at.node.name.trim().is_empty() {
+        return inside_it || named_after; // of any size: a pop-up's can be as wide
+    }
+    if share >= 0.5 {
+        return true;
+    }
     if TAKES_PRESS.contains(&kind) {
         // A link in a row is the row; a button on a card is not the card.
         return kind == "Hyperlink" && inside_it;
     }
-    inside_it || share >= 0.25 || rect.height() <= BIG_CONTROL
+    inside_it || named_after || share >= 0.25 || small
 }
 
 /// Taller controls than this (pixels) can have something else lying over a part of them.
 const BIG_CONTROL: i32 = 64;
+/// So can wider ones, such as a row of a table.
+const WIDE_CONTROL: i32 = 320;
 
 /// A styled check box or radio button: the page draws its label over the real one.
 fn is_its_label(chosen: &Chosen, rect: &Rect, at: &PointedElement) -> bool {
@@ -240,7 +269,6 @@ fn is_control(chosen: &Chosen, place: &Place, at: &PointedElement, same_window: 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::see::types::UiNode;
 
     const APP: u64 = 7;
     const US: u32 = 1;
@@ -462,6 +490,49 @@ mod tests {
         };
         assert!(matches!(check(&card, &at, own(line)), OnTop::Clear(_)));
         assert_eq!(check(&card, &at, own(button)), OnTop::Covered);
+    }
+
+    #[test]
+    fn a_pop_up_over_a_field_or_a_wide_row_is_not_part_of_it() {
+        let over = |t: &str, name: &str, control: (&str, Rect), at: Rect, inside: &[&str]| {
+            let chosen = Chosen {
+                control_type: control.0.into(),
+                name: "Message".into(),
+                rect: control.1,
+                source: Some(Source::Uia),
+            };
+            let mut place = place(true);
+            place.rect = control.1;
+            let mut el = el(t, name, at);
+            el.containers = inside.iter().map(|c| (*c).to_owned()).collect();
+            matches!(check(&chosen, &place, el), OnTop::Clear(_))
+        };
+        let field = ("Edit", Rect::new(100, 100, 400, 140));
+        let area = ("Edit", Rect::new(100, 100, 700, 400));
+        let row = ("ListItem", Rect::new(100, 100, 900, 150));
+        let button = Rect::new(200, 105, 300, 135);
+        let words = Rect::new(300, 110, 420, 130);
+        assert!(!over("Button", "Accept", field, button, &[]));
+        assert!(!over("Button", "Accept", area, button, &["Cookies"]));
+        assert!(!over("Text", "We use cookies", area, words, &["Cookies"]));
+        assert!(!over("Text", "We use cookies", row, words, &["Cookies"]));
+        let wide_words = Rect::new(150, 105, 700, 145);
+        assert!(!over(
+            "Text",
+            "We use cookies",
+            row,
+            wide_words,
+            &["Cookies"]
+        ));
+        // Their own parts.
+        assert!(over("Button", "Clear", field, button, &["Message"]));
+        assert!(over("Text", "Hello", field, words, &[]));
+        assert!(over("Text", "Hello", area, words, &["Message"]));
+        let list = ("ComboBox", Rect::new(100, 100, 400, 140));
+        let typed = Rect::new(104, 104, 360, 136);
+        assert!(over("Edit", "", list, typed, &["Country"])); // named by a label beside it
+        assert!(!over("Edit", "Email", list, typed, &["Sign up"]));
+        assert!(over("Text", "From Ali", row, words, &["Message"]));
     }
 
     #[test]

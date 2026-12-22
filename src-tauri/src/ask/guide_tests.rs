@@ -34,6 +34,10 @@ struct Fake {
     shown: RefCell<Vec<Shown>>,
     /// The spot does not say what kind of control is there, as in LibreOffice's boxes.
     vague: bool,
+    /// Another window of the app lies over it here.
+    over: Option<Rect>,
+    /// Names of what holds the control at the spot.
+    inside: Vec<&'static str>,
 }
 
 impl Fake {
@@ -50,6 +54,8 @@ impl Fake {
             running: Cell::new(true),
             shown: RefCell::default(),
             vague: false,
+            over: None,
+            inside: vec![],
         }
     }
 
@@ -89,8 +95,11 @@ impl Eyes for Fake {
         }
         Ok(hit.map(|node| PointedElement {
             node,
-            containers: vec![],
-            window: w.handle,
+            containers: self.inside.iter().map(|c| (*c).to_owned()).collect(),
+            window: match &self.over {
+                Some(r) if x >= r.left && x < r.right && y >= r.top && y < r.bottom => 99,
+                _ => w.handle,
+            },
             process_id: w.process_id,
         }))
     }
@@ -698,12 +707,18 @@ fn page(title: &str, link: &str) -> (WindowInfo, Vec<UiNode>) {
     (w, all)
 }
 
-fn on_a_page(at: (i32, i32), stop: Vec<(f64, Act)>, replies: Vec<Value>) -> (Fake, usize) {
+fn on_a_page(
+    at: (i32, i32),
+    over: Option<Rect>,
+    stop: Vec<(f64, Act)>,
+    replies: Vec<Value>,
+) -> (Fake, usize) {
     let (_, mail) = page("Mail", "Inbox");
     let mail = Act::Screen(page("Mail", "Inbox").0, mail);
     let mut acts = vec![(3.0, press(at)), (3.1, mail)];
     acts.extend(stop);
-    let fake = Fake::new(acts);
+    let mut fake = Fake::new(acts);
+    fake.over = over;
     let (shop, nodes) = page("Shop", "Cart");
     fake.window.replace(shop.clone());
     fake.nodes.replace(nodes);
@@ -726,14 +741,14 @@ fn on_a_page(at: (i32, i32), stop: Vec<(f64, Act)>, replies: Vec<Value>) -> (Fak
 fn a_click_on_another_browser_tab_asks_nothing() {
     let (w, nodes) = page("Shop", "Cart");
     let back = vec![(20.0, Act::Screen(w, nodes)), (30.0, Act::Stop)];
-    let (fake, asked) = on_a_page((150, 105), back, vec![]);
+    let (fake, asked) = on_a_page((150, 105), None, back, vec![]);
     assert_eq!(asked, 0);
     assert_eq!(fake.states(), [State::Unsure, State::Moved]); // and back again
 }
 
 #[test]
 fn a_press_on_something_else_in_the_page_goes_on_from_there() {
-    let (fake, asked) = on_a_page((170, 140), vec![], vec![done()]);
+    let (fake, asked) = on_a_page((170, 140), None, vec![], vec![done()]);
     assert_eq!(asked, 1);
     assert_eq!(fake.last().state, State::Done);
 }
@@ -755,28 +770,98 @@ fn a_hint_that_shows_in_an_empty_field_is_not_typing() {
     assert!(fake.clock() >= Duration::from_secs(22));
 }
 
-#[test]
-fn a_list_that_scrolls_while_the_models_think_is_not_pointed_at() {
-    struct ScrollsMeanwhile<'a>(&'a Fake);
-    impl Brain for ScrollsMeanwhile<'_> {
-        fn point_ask(&self, _: Value) -> Result<Value, SidecarError> {
-            self.0.nodes.replace(list(["Blue", "Green", "Black"]));
-            Ok(red())
-        }
+/// The window changes to this while the models think of their answer.
+struct Meanwhile<'a>(&'a Fake, Vec<UiNode>, Value);
+impl Brain for Meanwhile<'_> {
+    fn point_ask(&self, _: Value) -> Result<Value, SidecarError> {
+        self.0.nodes.replace(self.1.clone());
+        Ok(self.2.clone())
     }
+}
+fn asked_meanwhile(before: Vec<UiNode>, after: Vec<UiNode>, reply: Value) -> Outcome {
     let fake = Fake::new(vec![]);
-    fake.nodes.replace(list(["Red", "Blue", "Green"]));
+    fake.nodes.replace(before);
     let q = Question {
-        text: "pick red".into(),
+        text: "pick it".into(),
         target: Target::Handle(7),
         prefetched: None,
         guide: None,
     };
-    let out = flow::run(&fake, &ScrollsMeanwhile(&fake), &q, &mut |_| {});
-    assert_eq!(
-        (out.kind, out.reason.as_str()),
-        (Kind::Changed, "control_gone")
-    );
+    flow::run(&fake, &Meanwhile(&fake, after, reply), &q, &mut |_| {})
+}
+
+/// A list so long that nothing near a row stays in place.
+fn only_rows(mut all: Vec<UiNode>) -> Vec<UiNode> {
+    all.retain(|n| n.name != "Close");
+    all
+}
+
+#[test]
+fn a_press_right_after_a_full_page_scroll_is_not_the_step() {
+    for (beside, id) in [(true, 2), (false, 1)] {
+        let rows = |names| {
+            if beside {
+                list(names)
+            } else {
+                only_rows(list(names))
+            }
+        };
+        let fake = Fake::new(vec![
+            (3.1, Act::Screen(window(), rows(["Pink", "Grey", "Brown"]))),
+            (3.2, press(RED)),
+            (40.0, Act::Stop),
+        ]);
+        fake.nodes.replace(rows(["Red", "Blue", "Green"]));
+        let mut first = red();
+        first["target"]["id"] = json!(id);
+        let unsure = json!({"action": "not_sure", "reason": "disagree", "language": "en"});
+        let brain = guide(&fake, vec![first, unsure]);
+        assert!(brain.guide(0).is_null()); // "Red" was not done
+    }
+}
+
+#[test]
+fn a_list_that_scrolls_while_the_models_think_is_not_pointed_at() {
+    let row = |i: i32| Rect::from_xywh(104, 112 + i * 12, 60, 12);
+    for after in [["Blue", "Green", "Black"], ["Pink", "Grey", "Brown"]] {
+        // With a button beside the list that stays in place, and without.
+        for (i, name) in (0..).zip(["Red", "Blue", "Green"]) {
+            let id = u32::try_from(i).unwrap();
+            let before = list(["Red", "Blue", "Green"]);
+            let beside = asked_meanwhile(
+                before.clone(),
+                list(after),
+                point(id + 2, name, "ListItem", row(i)),
+            );
+            let alone = asked_meanwhile(
+                only_rows(before),
+                only_rows(list(after)),
+                point(id + 1, name, "ListItem", row(i)),
+            );
+            for out in [beside, alone] {
+                let got = (out.kind, out.reason.as_str());
+                assert_eq!(got, (Kind::Changed, "control_gone"), "{name}");
+            }
+        }
+    }
+}
+
+#[test]
+fn a_button_that_stays_while_the_list_beside_it_changes_is_pointed_at() {
+    let close = || point(1, "Close", "Button", Rect::from_xywh(180, 100, 16, 10));
+    let before = list(["Red", "Blue", "Green"]);
+    let after = list(["Pink", "Grey", "Brown"]);
+    let out = asked_meanwhile(before.clone(), after.clone(), close());
+    assert_eq!(out.kind, Kind::Point, "{out:?}");
+
+    let fake = Fake::new(vec![
+        (3.0, Act::Screen(window(), after)),
+        (12.0, press((188, 105))),
+    ]);
+    fake.nodes.replace(before);
+    let brain = guide(&fake, vec![close(), done()]);
+    assert_eq!(fake.states(), [State::Looking, State::Done]);
+    assert_eq!(brain.guide(0)["steps"][0]["name"], "Close");
 }
 
 #[test]
@@ -857,4 +942,64 @@ fn a_window_that_does_not_answer_is_not_typing() {
     let brain = guide(&fake, vec![first]);
     assert_eq!(brain.count(), 0);
     assert!(fake.states().is_empty());
+}
+
+#[test]
+fn a_click_on_what_the_address_bar_suggests_asks_nothing() {
+    let suggestions = Some(Rect::from_xywh(140, 130, 50, 18));
+    let stop = vec![(20.0, Act::Stop)];
+    let (fake, asked) = on_a_page((170, 140), suggestions, stop, vec![]);
+    assert_eq!(asked, 0);
+    assert_eq!(fake.states(), [State::Unsure]);
+}
+
+#[test]
+fn a_press_on_words_inside_the_row_is_the_step() {
+    for inside in [vec!["Red"], vec![]] {
+        let mut rows = list(["Red", "Blue", "Green"]);
+        rows.push(node("Text", "2 left", Rect::from_xywh(140, 114, 20, 8), 2));
+        let mut fake = Fake::new(vec![(5.0, press((150, 118)))]);
+        fake.nodes.replace(rows);
+        fake.inside = inside;
+        let brain = guide(&fake, vec![red(), done()]);
+        assert_eq!(brain.guide(0)["steps"][0]["name"], "Red");
+        assert!(fake.clock() < Duration::from_secs(10));
+    }
+}
+
+#[test]
+fn a_press_on_a_button_inside_the_row_is_not_the_step() {
+    let small = Rect::from_xywh(140, 114, 20, 8);
+    let most_of_it = Rect::from_xywh(108, 112, 50, 12);
+    for (inside, kind, place) in [
+        (vec!["Red"], "Button", small),
+        (vec![], "Button", small),
+        (vec!["Red"], "CheckBox", small),
+        (vec!["Red"], "Button", most_of_it),
+    ] {
+        let mut rows = list(["Red", "Blue", "Green"]);
+        rows.push(node(kind, "Remove", place, 2));
+        let mut fake = Fake::new(vec![(5.0, press((150, 118))), (20.0, Act::Stop)]);
+        fake.nodes.replace(rows);
+        fake.inside = inside;
+        let brain = guide(&fake, vec![red()]);
+        assert_eq!(brain.count(), 0);
+        assert!(fake.states().is_empty()); // still pointing at the row
+    }
+}
+
+#[test]
+fn a_press_on_the_arrow_of_a_number_box_is_in_the_box() {
+    let mut with_arrow = number_box(Some("5"));
+    with_arrow.push(node("Button", "Up", Rect::from_xywh(154, 124, 10, 8), 2));
+    let mut after = number_box(Some("6"));
+    after.push(node("Button", "Up", Rect::from_xywh(154, 124, 10, 8), 2));
+    let fake = Fake::new(vec![
+        (4.0, press((158, 127))),
+        (4.2, Act::Screen(window(), after)),
+    ]);
+    fake.nodes.replace(with_arrow);
+    let first = point(4, "Name", "Spinner", Rect::from_xywh(104, 124, 60, 16));
+    let brain = guide(&fake, vec![first, done()]);
+    assert_eq!(brain.guide(0)["steps"][0]["name"], "Name");
 }

@@ -17,7 +17,7 @@ use serde_json::{Value, json};
 
 use super::again::{self, Place, value_at};
 use super::flow::{self, Brain, Eyes, Kind, Outcome, Question, recheck_options};
-use super::on_top::{OnTop, on_top};
+use super::on_top::{OnTop, has_own_press, on_top};
 use super::recheck::{Chosen, Recheck, recheck, same_text};
 use crate::see::is_browser;
 use crate::see::platform::{PointedElement, SeeError, Target};
@@ -378,7 +378,7 @@ impl Guide<'_> {
                     last = now;
                     if lost.is_none()
                         && self.hits(&pointed.window, &pointed.place.rect, x, y)
-                        && !self.scrolled_under(&pointed, x, y)
+                        && !self.on_something_else(&pointed, named, x, y)
                     {
                         let greyed = out.target.as_ref().is_some_and(|t| !t.enabled)
                             && !matches!(look(x, y), Ok(Some(e)) if e.node.enabled);
@@ -390,7 +390,10 @@ impl Guide<'_> {
                         }
                         pressed = true;
                     } else {
-                        other_press = Some((now, x, y));
+                        // A list the browser opened over its page is a window of its own.
+                        let apart = pointed.place.web
+                            && matches!(look(x, y), Ok(Some(e)) if e.window != pointed.window.handle);
+                        other_press = (!apart).then_some((now, x, y));
                         checks = AFTER_OTHER_PRESS.iter().map(|d| now + *d).collect();
                     }
                 }
@@ -475,7 +478,7 @@ impl Guide<'_> {
                         self.show(State::Moved, "", Some(out));
                         continue;
                     }
-                    (Found::Gone { scrolled, page }, None) => {
+                    (Found::Gone { scrolled, page, .. }, None) => {
                         // Typing or pressing in it closed it: that was the step.
                         if field.changed() || pressed && !scrolled {
                             return End::Done {
@@ -575,8 +578,10 @@ impl Guide<'_> {
             ))
     }
 
-    /// The page scrolled and this press was on what is at the control's old place now.
-    fn scrolled_under(&self, p: &flow::Pointed, x: i32, y: i32) -> bool {
+    /// The press was in the control's place but not on it: on a button inside it, or on
+    /// what a scroll has brought there.
+    /// `named`: the spot gave the control's own name before.
+    fn on_something_else(&self, p: &flow::Pointed, named: bool, x: i32, y: i32) -> bool {
         // On another page the press has already done its work.
         let same_page = |w: &WindowInfo| w.handle == p.window.handle && w.title == p.window.title;
         if !self.stage.front().as_ref().is_some_and(same_page) {
@@ -584,7 +589,19 @@ impl Guide<'_> {
         }
         match self.stage.element_at(x, y) {
             Ok(Some(e)) if !same_text(&e.node.name, &p.chosen.name) => {
+                if has_own_press(&p.chosen, &e.node) {
+                    return true;
+                }
+                // Words inside the control are the control.
+                if e.containers.iter().any(|c| same_text(c, &p.chosen.name)) {
+                    return false;
+                }
+                // A new row of the same kind, or another name than this spot had before.
+                let own = p.around.own_name && !e.node.name.trim().is_empty();
+                let another = e.node.control_type == p.chosen.control_type
+                    || named && e.node.control_type != "ToolTip";
                 p.around.was_elsewhere(&e.node)
+                    || own && another && !matches!(self.find(p), Found::Same(_))
             }
             _ if p.around.twins => match self.find(p) {
                 Found::Moved(rect, ..) => !contains(&rect, x, y),
