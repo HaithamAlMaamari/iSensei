@@ -271,6 +271,9 @@ def describe(c: Candidate) -> dict[str, Any]:
         d["in"] = [_clean(t, 40) for t in c.containers[:3]]
     if c.value and not c.masked:
         d["value"] = _clean(c.value, 40)
+    if c.choose_only:
+        # The app calls it a text box, because that is what shows the choice.
+        d |= {"type": "ComboBox", "choose_only": True}
     if not c.enabled:
         d["disabled"] = True
     if c.masked:
@@ -280,12 +283,21 @@ def describe(c: Candidate) -> dict[str, Any]:
     return d
 
 
+# Said only when there is such a list, so other screens are asked about as before.
+CHOOSE_ONLY = (
+    '"choose_only" marks a list that offers only the app\'s ready-made entries: '
+    "the person can't type a value of their own in it."
+)
+
+
 def boxes_text(candidates: tuple[Candidate, ...]) -> str:
     """The box list. It comes before the question: it stays the same for every
     question about one screen, so that part of the prompt can be cached."""
     lines = ["Numbered boxes (app data, one JSON object per line):", "<boxes>"]
     lines.extend(json.dumps(describe(c), ensure_ascii=False) for c in candidates)
     lines.append("</boxes>")
+    if any(c.choose_only for c in candidates):
+        lines.append(CHOOSE_ONLY)
     return "\n".join(lines)
 
 

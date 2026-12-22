@@ -611,6 +611,7 @@ fn cache_request(a: &IUIAutomation) -> Result<IUIAutomationCacheRequest, SeeErro
         UIA_ClassNamePropertyId,
         UIA_HelpTextPropertyId,
         UIA_IsValuePatternAvailablePropertyId,
+        UIA_ValueIsReadOnlyPropertyId,
     ];
     for p in props {
         unsafe { c.AddProperty(p) }.map_err(|e| os("AddProperty", e))?;
@@ -663,6 +664,13 @@ fn node_of(el: &IUIAutomationElement, depth: u32, parent: Option<usize>) -> UiNo
             enabled: flag(el.CachedIsEnabled()),
             offscreen: flag(el.CachedIsOffscreen()),
             is_password,
+            // Windows says "read-only" for what has no value too.
+            read_only: has_value
+                && el
+                    .GetCachedPropertyValue(UIA_ValueIsReadOnlyPropertyId)
+                    .ok()
+                    .and_then(|v| bool::try_from(&v).ok())
+                    .unwrap_or(false),
             keyboard_focusable: flag(el.CachedIsKeyboardFocusable()),
             depth,
             parent,

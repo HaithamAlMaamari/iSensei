@@ -52,6 +52,7 @@ class Candidate:
     containers: tuple[str, ...] = ()
     ocr_text: str | None = None
     value: str | None = None
+    choose_only: bool = False  # a list of ready-made entries: nothing can be typed in it
     automation_id: str = ""
     enabled: bool = True
     actionable: bool = True
@@ -79,6 +80,7 @@ class Candidate:
             containers=_strs(obj, "containers"),
             ocr_text=ocr if isinstance(ocr, str) else None,
             value=value if isinstance(value, str) and not obj.get("masked") else None,
+            choose_only=obj.get("choose_only") is True,
             automation_id=_str(obj, "automation_id"),
             enabled=obj.get("enabled", True) is not False,
             actionable=obj.get("actionable", True) is not False,

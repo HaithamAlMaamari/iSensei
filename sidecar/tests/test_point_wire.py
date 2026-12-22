@@ -20,7 +20,9 @@ from isensei_sidecar.point import PointRequest, RequestError
 from isensei_sidecar.point.eval import main as eval_main
 from isensei_sidecar.point.geometry import Rect
 from isensei_sidecar.point.prompt import (
+    CHOOSE_ONLY,
     BadReplyError,
+    boxes_text,
     describe,
     detect_language,
     parse_point,
@@ -90,6 +92,28 @@ def test_parse_point_shapes() -> None:
     for bad in ['{"x": 2000, "y": 1}', "nothing", '{"x": true, "y": 1}']:
         with pytest.raises(BadReplyError):
             parse_point(bad)
+
+
+def test_a_list_you_can_only_choose_from_is_not_called_a_text_box() -> None:
+    def margins(**more: Any) -> Candidate:
+        rect = {"left": 0, "top": 0, "right": 150, "bottom": 20}
+        box = {"id": 3, "control_type": "Edit", "name": "Margins:", "value": "Normal", "rect": rect}
+        return Candidate.from_json(box | more)
+
+    c = margins(choose_only=True)
+    assert describe(c) == {
+        "box": 3,
+        "type": "ComboBox",
+        "name": "Margins:",
+        "value": "Normal",
+        "choose_only": True,
+    }
+    assert c.control_type == "Edit"  # what the app goes by stays
+    lines = boxes_text((c,)).splitlines()
+    assert lines[-2:] == ["</boxes>", CHOOSE_ONLY]
+    # Other screens are asked about exactly as before.
+    assert boxes_text((margins(),)).endswith("</boxes>")
+    assert "choose_only" not in boxes_text((margins(),))
 
 
 def test_box_list_is_text_and_screen_text_cannot_break_out() -> None:

@@ -71,6 +71,7 @@ fn cand(source: Source, control_type: &str, name: &str, rect: Rect) -> Candidate
         enabled: true,
         actionable: true,
         masked: false,
+        choose_only: false,
         script: "latin".into(),
     }
 }

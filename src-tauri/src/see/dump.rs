@@ -175,6 +175,7 @@ mod tests {
             containers: vec![],
             ocr_text: None,
             value: None,
+            choose_only: false,
             automation_id: String::new(),
             rect: Rect::from_xywh(110, 220, 50, 20),
             enabled: true,

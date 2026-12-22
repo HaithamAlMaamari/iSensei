@@ -46,6 +46,7 @@ fn candidate(id: u32, t: &str, name: &str, r: Rect) -> Candidate {
         enabled: true,
         actionable: true,
         masked: false,
+        choose_only: false,
         script: "latin".into(),
     }
 }

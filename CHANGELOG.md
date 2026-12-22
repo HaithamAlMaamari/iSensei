@@ -13,11 +13,13 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ### Fixed
 
+- LibreOffice Writer: a drop-down list with ready-made entries only, such as **Margins** in the sidebar, was described to your models as a box to type in, so a goal like "make the top margin 3 cm" could end in "not sure". It is now described as a list to choose from.
 - LibreOffice Calc names its sheet area after the open file's full address, so the folder path, often with the Windows user name in it, was sent to your models although it isn't on screen, and was saved in a lesson when you recorded a click on a cell. Now only the file's name is read. If you recorded a lesson on Calc with an earlier version, open its file and look for `file://` before you share it.
 - A long answer that has to be cut now ends after a whole sentence where it can, followed by "…".
 - Just before pointing, iSensei looks at what is on top at that spot. If a pop-up, an open list or another window covers the control, it says so and doesn't point. Controls behind a web page's pop-up are still in the list a browser gives, so a wrong point was possible there.
 - Chrome Incognito windows are treated as private, like Edge InPrivate and Firefox private windows: iSensei does not capture or read them. Chrome says a window is Incognito only in the name it gives accessibility tools, so that name is now checked before anything is captured, and again after reading.
 - Open menus are read: iSensei adds an app's open menu and its submenus to the picture of the window and lists their items, including Paint's, which it could not see before. Controls hidden behind an open menu are left out. A browser's own menus and pop-ups are not captured, because they can hold saved addresses, cards and passwords.
+- LibreOffice Writer's side panel has a "More Options" button in every section. iSensei now also reads the section's title beside each one, so the models can tell them apart.
 - LibreOffice in Arabic: open submenus get their true place on screen (they were reported on the wrong side), and every other control is placed more exactly (boxes could be about 20 pixels off).
 - The first question after Chrome starts: iSensei now waits a moment (up to about 2 seconds) for the page, where it used to see only the browser's toolbar.
 - Long web pages: the parts of a page scrolled out of view are left for last, so they no longer use up the reading limit before the part on screen is reached. A busy page can list 300 controls instead of 200, and unnamed table cells are dropped before anything with words.

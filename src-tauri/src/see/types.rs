@@ -234,6 +234,9 @@ pub struct UiNode {
     pub offscreen: bool,
     #[serde(default)]
     pub is_password: bool,
+    /// Its value can't be typed over: the text of a list you can only choose from.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub read_only: bool,
     #[serde(default)]
     pub keyboard_focusable: bool,
     pub depth: u32,
@@ -297,6 +300,9 @@ pub struct Candidate {
     /// Current value of a box (combo selection, short edit text). Never for passwords.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
+    /// A drop-down list with ready-made entries only: nothing can be typed in it.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub choose_only: bool,
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub automation_id: String,
     /// Clipped to the window, physical screen pixels.

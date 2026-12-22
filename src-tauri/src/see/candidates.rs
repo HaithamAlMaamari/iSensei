@@ -145,6 +145,43 @@ struct Work {
     priority: u8,
 }
 
+/// LibreOffice Writer's sidebar puts the same "More Options" button in every section, and
+/// the section's title is a tick box on the same row, not a group around it. Without that
+/// title nothing tells the buttons apart.
+fn name_sections(work: &mut [Work], scale: f64) {
+    let is_button = |c: &Candidate| is_one_of(&c.control_type, &["Button", "SplitButton"]);
+    let titles: Vec<(Rect, String)> = work
+        .iter()
+        .filter(|w| w.c.control_type == "CheckBox" && !w.c.name.is_empty())
+        .map(|w| (w.c.rect, w.c.name.clone()))
+        .collect();
+    let same = |a: &Candidate, b: &Candidate| {
+        a.control_type == b.control_type
+            && same_text(&a.name, &b.name)
+            && a.containers == b.containers
+    };
+    let shared: Vec<usize> = (0..work.len())
+        .filter(|&i| is_button(&work[i].c) && !work[i].c.name.is_empty())
+        .filter(|&i| (0..work.len()).any(|j| j != i && same(&work[i].c, &work[j].c)))
+        .collect();
+    let reach = (400.0 * scale).round() as i32;
+    for i in shared {
+        let r = work[i].c.rect;
+        let title = titles
+            .iter()
+            .filter(|(t, _)| {
+                let overlap = r.bottom.min(t.bottom) - r.top.max(t.top);
+                overlap * 2 >= r.height().min(t.height())
+            })
+            .map(|(t, name)| ((t.left - r.right).max(r.left - t.right), name))
+            .filter(|(gap, _)| (0..=reach).contains(gap))
+            .min_by_key(|(gap, _)| *gap);
+        if let Some((_, name)) = title {
+            push_unique(&mut work[i].c.nearby_text, name.clone());
+        }
+    }
+}
+
 /// Builds the candidate list for one window.
 pub fn build(window: &WindowInfo, nodes: &[UiNode], ocr: &[OcrLine], opts: &Options) -> Built {
     let win = window.rect;
@@ -249,6 +286,13 @@ pub fn build(window: &WindowInfo, nodes: &[UiNode], ocr: &[OcrLine], opts: &Opti
                 .map(|v| text::clean(v, 60))
                 .filter(|v| !v.is_empty() && text::normalize(v) != text::normalize(&name))
         };
+        // Writer's lists come as a list with a text box in it, and the text box is kept
+        // below. Left at that, a list of ready-made entries looks like a box to type in.
+        let choose_only = window.app_module() == "writer"
+            && t == "Edit"
+            && n.read_only
+            && n.parent
+                .is_some_and(|p| nodes[p].control_type == "ComboBox");
         let mut c = Candidate {
             id: 0,
             source: Source::Uia,
@@ -258,6 +302,7 @@ pub fn build(window: &WindowInfo, nodes: &[UiNode], ocr: &[OcrLine], opts: &Opti
             containers: containers[i].clone(),
             ocr_text: None,
             value,
+            choose_only,
             automation_id: n.automation_id.clone(),
             rect,
             enabled: n.enabled,
@@ -423,6 +468,7 @@ pub fn build(window: &WindowInfo, nodes: &[UiNode], ocr: &[OcrLine], opts: &Opti
                 containers: Vec::new(),
                 ocr_text: None,
                 value: None,
+                choose_only: false,
                 automation_id: String::new(),
                 rect,
                 enabled: true,
@@ -461,6 +507,12 @@ pub fn build(window: &WindowInfo, nodes: &[UiNode], ocr: &[OcrLine], opts: &Opti
                 push_unique(&mut w.c.nearby_text, label);
             }
         }
+    }
+
+    // Buttons that share a name take the title of the section they sit in. Only Writer:
+    // elsewhere a tick box on the row can be a list entry, not a title.
+    if window.app_module() == "writer" {
+        name_sections(&mut work, scale);
     }
 
     // Masking, script.
@@ -1000,6 +1052,145 @@ mod tests {
         assert_eq!(b.collapsed_items, 200);
         assert_eq!(b.candidates[1].ocr_text.as_deref(), Some("1234"));
         assert!(b.candidates[1].nearby_text[0].starts_with("200 items"));
+    }
+
+    fn window_of(process: &str, title: &str) -> WindowInfo {
+        WindowInfo {
+            process_name: process.into(),
+            title: title.into(),
+            ..window(false)
+        }
+    }
+
+    /// A side panel: each row is a tick box and a button, `(tick, button)`.
+    fn panel(rows: &[(&str, &str)], tick_x: i32, button_x: i32) -> Vec<UiNode> {
+        let whole = Rect::from_xywh(0, 0, 1000, 800);
+        let mut nodes = vec![
+            node("Window", "Letter", whole, 0, None),
+            node("Group", "Page", whole, 1, Some(0)),
+        ];
+        for (y, (tick, button)) in (100..).step_by(60).zip(rows) {
+            let at = |x, w| Rect::from_xywh(x, y, w, 20);
+            nodes.push(node("CheckBox", tick, at(tick_x, 60), 2, Some(1)));
+            nodes.push(node("Button", button, at(button_x, 20), 2, Some(1)));
+        }
+        nodes
+    }
+
+    fn near(window: &WindowInfo, nodes: &[UiNode], name: &str) -> Vec<Vec<String>> {
+        build(window, nodes, &[], &Options::default())
+            .candidates
+            .iter()
+            .filter(|c| c.control_type == "Button" && c.name == name)
+            .map(|c| c.nearby_text.clone())
+            .collect()
+    }
+
+    #[test]
+    fn section_titles_tell_writers_identical_buttons_apart() {
+        let writer = window_of("soffice.bin", "Untitled 1 — LibreOffice Writer");
+        let mut nodes = panel(
+            &[
+                ("Format", "More Options"),
+                ("Styles", "More Options"),
+                // Only one of these, so its name says enough.
+                ("Mirrored", "Preview"),
+            ],
+            720,
+            960,
+        );
+        // The same name twice, with no title beside it.
+        for x in [720, 760] {
+            let at = Rect::from_xywh(x, 500, 20, 20);
+            nodes.push(node("Button", "Increase", at, 2, Some(1)));
+        }
+        let none = Vec::<String>::new;
+        assert_eq!(
+            near(&writer, &nodes, "More Options"),
+            [["Format"], ["Styles"]]
+        );
+        assert_eq!(near(&writer, &nodes, "Preview"), [none()]);
+        assert_eq!(near(&writer, &nodes, "Increase"), [none(), none()]);
+    }
+
+    #[test]
+    fn section_titles_are_read_right_to_left_in_arabic() {
+        // Arabic puts the title on the right of its button.
+        let writer = window_of("soffice.bin", "بدون عنوان 1 — LibreOffice Writer");
+        let rows = [("التنسيق", "خيارات أكثر"), ("الطُرُز", "خيارات أكثر")];
+        assert_eq!(
+            near(&writer, &panel(&rows, 200, 40), "خيارات أكثر"),
+            [["التنسيق"], ["الطُرُز"]]
+        );
+    }
+
+    #[test]
+    fn a_list_you_can_only_choose_from_is_told_apart_in_writer() {
+        let list = |name: &str, x: i32, read_only: bool| {
+            let at = Rect::from_xywh(x, 100, 150, 20);
+            let inside = UiNode {
+                read_only,
+                value: Some("Normal".into()),
+                ..node("Edit", name, at, 2, None)
+            };
+            [node("ComboBox", name, at, 1, Some(0)), inside]
+        };
+        let mut nodes = vec![node(
+            "Window",
+            "Letter",
+            Rect::from_xywh(0, 0, 1000, 800),
+            0,
+            None,
+        )];
+        for (name, x, read_only) in [("Margins:", 100, true), ("Font Name", 400, false)] {
+            let [list, mut inside] = list(name, x, read_only);
+            inside.parent = Some(nodes.len());
+            nodes.extend([list, inside]);
+        }
+        // Read-only text that isn't in a list.
+        nodes.push(UiNode {
+            read_only: true,
+            ..node(
+                "Edit",
+                "Path",
+                Rect::from_xywh(700, 100, 150, 20),
+                1,
+                Some(0),
+            )
+        });
+        let chosen = |title: &str| -> Vec<String> {
+            build(
+                &window_of("soffice.bin", title),
+                &nodes,
+                &[],
+                &Options::default(),
+            )
+            .candidates
+            .into_iter()
+            .filter(|c| c.choose_only)
+            .map(|c| c.name)
+            .collect()
+        };
+        assert_eq!(chosen("Untitled 1 — LibreOffice Writer"), ["Margins:"]);
+        assert!(chosen("Budget — LibreOffice Calc").is_empty());
+    }
+
+    #[test]
+    fn section_titles_are_only_for_writer() {
+        // A list with a tick box and the same button on every row, as in a mail list.
+        let nodes = panel(&[("Format", "More"), ("Styles", "More")], 720, 960);
+        for (process, title) in [
+            ("soffice.bin", "Budget — LibreOffice Calc"),
+            ("mail.exe", "Inbox"),
+            ("chrome.exe", "Tasks - Google Chrome"),
+            ("chrome.exe", "LibreOffice Writer - Google Chrome"),
+        ] {
+            assert_eq!(
+                near(&window_of(process, title), &nodes, "More"),
+                [Vec::<String>::new(), Vec::new()],
+                "{title}"
+            );
+        }
     }
 
     #[test]
