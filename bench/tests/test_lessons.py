@@ -50,7 +50,8 @@ def test_cases_cover_every_screen_of_each_lesson_app(
 ) -> None:
     assert {c.lesson for c in cases} == set(lessons)
     # Screens without questions belong to the step-by-step guide tasks.
-    asked = {(i.app, i.state) for i in real.items}
+    # So does the open size grid of Writer's Table button, which has questions of its own.
+    asked = {(i.app, i.state) for i in real.items} - {("writer", "table_grid")}
     for lid, lesson in lessons.items():
         app = next(c.screen.split("/")[0] for c in cases if c.lesson == lid)
         screens = {f"{a}/{s}.{u}" for (a, s, u) in real.screens if a == app and (a, s) in asked}
