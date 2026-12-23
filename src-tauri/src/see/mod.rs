@@ -25,8 +25,8 @@ use std::time::{Duration, Instant};
 
 use tauri::App;
 
-use self::platform::{SeeError, Target, WalkLimits, WindowReader};
-use self::types::{Snapshot, Status, Timings, WindowInfo};
+use self::platform::{PointedElement, SeeError, Target, WalkLimits, WindowReader};
+use self::types::{Snapshot, Status, Timings, UiNode, WindowInfo};
 
 /// Called once at startup from [`crate::run`].
 pub fn setup(_app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
@@ -134,6 +134,49 @@ pub fn pick_languages(installed: &[String], wanted: &[String]) -> (Vec<String>, 
         }
     }
     (found, missing)
+}
+
+/// The control that is drawn at a screen point. An app that reports its boxes unmirrored
+/// (see [`geometry`]) also answers for the unmirrored place, so in a window known to do
+/// that it is asked about the mirror image of the point, and the box is turned back.
+pub fn element_at<R: WindowReader>(
+    reader: &R,
+    x: i32,
+    y: i32,
+) -> Result<Option<PointedElement>, SeeError> {
+    let Some(at) = reader.element_at(x, y)? else {
+        return Ok(None);
+    };
+    if at.node.control_type == "TitleBar" || !geometry::known_mirrored(at.window) {
+        return Ok(Some(at));
+    }
+    let Some(window) = reader.find_window(Target::Handle(at.window))? else {
+        return Ok(Some(at));
+    };
+    let Some(geometry::Verdict::Mirrored { axis }) = geometry::recall(&window) else {
+        return Ok(Some(at));
+    };
+    // The pixel that `mirror` puts at `x`.
+    let there = (2.0 * axis).round() as i32 - 1 - x;
+    let mut answer = match reader.element_at(there, y)? {
+        Some(e) if e.window == at.window => e,
+        // Another window lies over the mirror image. Which control is here can't be told,
+        // only that nothing else is on top of the window.
+        _ => PointedElement {
+            node: UiNode {
+                control_type: "Pane".into(),
+                rect: window.rect,
+                enabled: true,
+                ..Default::default()
+            },
+            containers: Vec::new(),
+            ..at
+        },
+    };
+    if answer.node.rect != window.rect {
+        answer.node.rect = geometry::mirror(&answer.node.rect, axis);
+    }
+    Ok(Some(answer))
 }
 
 /// Reads one window with the given backend. Blocking; run it off the UI thread
@@ -420,7 +463,7 @@ pub async fn see_snapshot() -> Result<dump::DebugDump, String> {
 mod tests {
     use super::ocr::RawLine;
     use super::platform::Captured;
-    use super::types::{Image, OcrWord, Rect, UiNode, WindowInfo};
+    use super::types::{Image, OcrWord, Rect};
     use super::*;
 
     /// A fake OS for testing the pipeline anywhere.
@@ -714,6 +757,88 @@ mod tests {
         let again = read_window(&MirrorFake, Target::Handle(99), &quick).unwrap();
         let bold_again = again.nodes.iter().find(|n| n.name == "غامق").unwrap();
         assert_eq!(bold_again.rect, bold.rect);
+    }
+
+    /// The same window, with another one over the unmirrored place of "Bold".
+    struct MirrorPoint {
+        handle: u64,
+        dialog: Option<Rect>,
+    }
+
+    impl WindowReader for MirrorPoint {
+        fn platform(&self) -> &'static str {
+            "fake"
+        }
+        fn find_window(&self, _t: Target) -> Result<Option<WindowInfo>, SeeError> {
+            Ok(Some(WindowInfo {
+                handle: self.handle,
+                ..geometry::tests::win(false)
+            }))
+        }
+        fn capture(&self, _w: &WindowInfo) -> Result<Captured, SeeError> {
+            Err(SeeError::NotSupported)
+        }
+        fn accessibility_tree(
+            &self,
+            _w: &WindowInfo,
+            _l: &WalkLimits,
+        ) -> Result<Vec<UiNode>, SeeError> {
+            Ok(Vec::new())
+        }
+        fn ocr_languages(&self) -> Vec<String> {
+            Vec::new()
+        }
+        fn ocr_max_dimension(&self) -> u32 {
+            1
+        }
+        fn ocr(&self, _img: &Image, _lang: &str) -> Result<Vec<RawLine>, SeeError> {
+            Ok(Vec::new())
+        }
+        fn element_at(&self, x: i32, y: i32) -> Result<Option<PointedElement>, SeeError> {
+            let inside = |r: &Rect| x >= r.left && x < r.right && y >= r.top && y < r.bottom;
+            let over = self.dialog.is_some_and(|r| inside(&r));
+            let nodes = geometry::tests::mirrored_calc().0;
+            let node = nodes.into_iter().rev().find(|n| inside(&n.rect));
+            Ok(node.map(|node| PointedElement {
+                node: if over { UiNode::default() } else { node },
+                containers: vec![],
+                window: if over { 5 } else { self.handle },
+                process_id: 5,
+            }))
+        }
+    }
+
+    #[test]
+    fn what_is_at_a_point_of_a_mirrored_window_is_what_is_drawn_there() {
+        let bold = |handle, dialog| {
+            let reader = MirrorPoint { handle, dialog };
+            let window = reader.find_window(Target::Handle(handle)).unwrap().unwrap();
+            let (mut nodes, ocr) = geometry::tests::mirrored_calc();
+            let told = nodes.iter().find(|n| n.name == "غامق").unwrap().rect;
+            let axis = window.rect.center().0;
+            geometry::apply(&window, &mut nodes, &ocr, axis);
+            let drawn = nodes.iter().find(|n| n.name == "غامق").unwrap().rect;
+            (reader, window, axis, told, drawn)
+        };
+        let (reader, window, axis, told, drawn) = bold(4101, None);
+        geometry::remember(&window, geometry::Verdict::Mirrored { axis });
+        for x in [drawn.left, drawn.right - 1] {
+            let at = element_at(&reader, x, drawn.top + 1).unwrap().unwrap();
+            assert_eq!((at.node.name.as_str(), at.node.rect), ("غامق", drawn));
+        }
+        // Another window over the place the app would be asked about: not taken for Bold's.
+        let (reader, window, axis, ..) = bold(4102, Some(told));
+        geometry::remember(&window, geometry::Verdict::Mirrored { axis });
+        let (x, y) = (drawn.left + 2, drawn.top + 2);
+        let at = element_at(&reader, x, y).unwrap().unwrap();
+        assert_eq!((at.node.name.as_str(), at.window), ("", 4102));
+        // A window that is not mirrored is asked as it is.
+        let (reader, window, _, told, _) = bold(4103, None);
+        geometry::remember(&window, geometry::Verdict::Trusted);
+        let at = element_at(&reader, told.left + 1, told.top + 1)
+            .unwrap()
+            .unwrap();
+        assert_eq!((at.node.name.as_str(), at.node.rect), ("غامق", told));
     }
 
     #[test]
