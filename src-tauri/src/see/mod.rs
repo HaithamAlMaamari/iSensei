@@ -330,7 +330,8 @@ pub fn read_window<R: WindowReader>(
     // Check the tree against OCR (true pixels); reuse the verdict on quick
     // re-reads without OCR.
     let mut mirrored = false;
-    let mut assumed = false;
+    // Password boxes at the other place they could be, while the direction is only assumed.
+    let mut maybe_secret: Vec<types::Rect> = Vec::new();
     let mut told: Option<Vec<UiNode>> = None;
     if nodes.len() > 1 {
         let verdict = if opts.skip_ocr {
@@ -339,7 +340,6 @@ pub fn read_window<R: WindowReader>(
             let (mut v, votes) = geometry::check(&window, &nodes, &snap.ocr_lines);
             if let Some(known) = geometry::from_the_app(&window, votes) {
                 v = known;
-                assumed = votes.mirrored < geometry::MIN_VOTES;
             }
             geometry::remember(&window, v, votes);
             if votes.direct + votes.mirrored > 0 {
@@ -357,6 +357,11 @@ pub fn read_window<R: WindowReader>(
             Some(geometry::Verdict::Mirrored { axis }) => {
                 mirrored = true;
                 // Too little text to go by: no control stays because a word seems to be at it.
+                let assumed = !geometry::known_for_sure(window.handle);
+                if assumed {
+                    let secret = nodes.iter().filter(|n| n.is_password);
+                    maybe_secret.extend(secret.map(|n| n.rect));
+                }
                 let ocr: &[_] = if assumed { &[] } else { &snap.ocr_lines };
                 geometry::apply(&window, &mut nodes, ocr, axis);
                 snap.warnings.push("geometry_mirrored_fixed".into());
@@ -399,6 +404,8 @@ pub fn read_window<R: WindowReader>(
     if is_browser(&window.process_name) {
         build_opts.max_candidates = build_opts.max_candidates.max(MAX_WEB_CANDIDATES);
     }
+    snap.ocr_lines
+        .retain(|l| !maybe_secret.iter().any(|m| l.rect.fraction_inside(m) > 0.3));
     let built = candidates::build(&view, &nodes, &snap.ocr_lines, &build_opts);
     timings.candidates = ms(t);
     if built.dropped_by_cap > 0 {
@@ -422,6 +429,7 @@ pub fn read_window<R: WindowReader>(
         .iter()
         .filter(|c| c.masked)
         .map(|c| c.rect)
+        .chain(maybe_secret)
         .collect();
     snap.ocr_lines
         .retain(|l| !masked.iter().any(|m| l.rect.fraction_inside(m) > 0.3));
@@ -788,6 +796,113 @@ mod tests {
         let again = read_window(&MirrorFake(99), Target::Handle(99), &quick).unwrap();
         let bold_again = again.nodes.iter().find(|n| n.name == "غامق").unwrap();
         assert_eq!(bold_again.rect, bold.rect);
+    }
+
+    /// A small Arabic dialog with a password box and nothing to read.
+    struct SecretDialog {
+        handle: u64,
+        process_id: u32,
+    }
+
+    const TOLD: Rect = Rect::new(120, 60, 220, 80);
+    const DRAWN: Rect = Rect::new(380, 60, 480, 80);
+
+    impl WindowReader for SecretDialog {
+        fn platform(&self) -> &'static str {
+            "fake"
+        }
+        fn find_window(&self, _t: Target) -> Result<Option<WindowInfo>, SeeError> {
+            Ok(Some(WindowInfo {
+                handle: self.handle,
+                process_id: self.process_id,
+                class_name: "SALSUBFRAME".into(),
+                rect: Rect::new(0, 0, 600, 200),
+                ..geometry::tests::win(true)
+            }))
+        }
+        fn capture(&self, _w: &WindowInfo) -> Result<Captured, SeeError> {
+            let mut image = Image::filled(600, 200, [255, 255, 255, 255]);
+            image.bgra[..4000].fill(0); // not a blank picture
+            Ok(Captured {
+                image,
+                from_screen: false,
+            })
+        }
+        fn accessibility_tree(
+            &self,
+            _w: &WindowInfo,
+            _l: &WalkLimits,
+        ) -> Result<Vec<UiNode>, SeeError> {
+            let node = |t: &str, rect, parent| UiNode {
+                control_type: t.into(),
+                rect,
+                enabled: true,
+                parent,
+                ..Default::default()
+            };
+            let mut secret = node("Edit", TOLD, Some(0));
+            secret.name = "Password".into();
+            secret.is_password = true;
+            secret.depth = 1;
+            Ok(vec![
+                node("Window", Rect::new(0, 0, 600, 200), None),
+                secret,
+            ])
+        }
+        fn ocr_languages(&self) -> Vec<String> {
+            vec!["ar-SA".into()]
+        }
+        fn ocr_max_dimension(&self) -> u32 {
+            600
+        }
+        fn ocr(&self, _img: &Image, _lang: &str) -> Result<Vec<RawLine>, SeeError> {
+            let word = |rect| RawLine {
+                words: vec![types::OcrWord {
+                    text: "hunter2".into(),
+                    rect,
+                }],
+            };
+            Ok(vec![word(TOLD), word(DRAWN)])
+        }
+        fn element_at(&self, _x: i32, _y: i32) -> Result<Option<PointedElement>, SeeError> {
+            Ok(None)
+        }
+    }
+
+    #[test]
+    fn a_password_box_is_covered_at_both_places_while_the_mirror_is_only_assumed() {
+        let main = WindowInfo {
+            handle: 6301,
+            process_id: 6300,
+            class_name: "SALFRAME".into(),
+            ..geometry::tests::win(false)
+        };
+        let votes = geometry::Votes {
+            direct: 0,
+            mirrored: 5,
+        };
+        geometry::remember(&main, geometry::Verdict::Mirrored { axis: 960.0 }, votes);
+        let dialog = SecretDialog {
+            handle: 6302,
+            process_id: 6300,
+        };
+        for skip_ocr in [false, true] {
+            let opts = ReadOptions {
+                keep_image: true,
+                skip_ocr,
+                ..ReadOptions::default()
+            };
+            let snap = read_window(&dialog, Target::Handle(6302), &opts).unwrap();
+            let boxes: Vec<_> = snap.candidates.iter().map(|c| c.rect).collect();
+            assert_eq!(boxes, [DRAWN], "one box to point at");
+            assert_eq!(snap.ocr_lines, []);
+            let image = snap.image.unwrap();
+            for place in [TOLD, DRAWN] {
+                let (x, y) = place.center();
+                let at = (y as usize * 600 + x as usize) * 4;
+                assert_ne!(image.bgra[at..at + 3], [255, 255, 255], "{place:?}");
+            }
+        }
     }
 
     #[test]

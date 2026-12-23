@@ -45,7 +45,7 @@ pub struct Votes {
 }
 
 /// Fewest agreeing elements for a verdict.
-pub(super) const MIN_VOTES: usize = 3;
+const MIN_VOTES: usize = 3;
 
 pub(super) fn mirror(r: &Rect, axis: f64) -> Rect {
     let l = (2.0 * axis - f64::from(r.right)).round() as i32;
