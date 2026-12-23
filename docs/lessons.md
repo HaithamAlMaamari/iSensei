@@ -143,6 +143,8 @@ doesn't score.
 
 Known limits:
 
+- Don't record lessons in LibreOffice in Arabic yet: a click on a toolbar button can be saved
+  as the button at the mirrored place.
 - A lesson recorded with the app in one language, used with the app in the other, often
   gets "not sure", most of all in the middle of a dialog. Record lessons in the language
   the app is used in.
