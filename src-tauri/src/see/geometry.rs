@@ -194,6 +194,32 @@ pub fn check(window: &WindowInfo, nodes: &[UiNode], ocr: &[OcrLine]) -> (Verdict
     }
 }
 
+/// The windows LibreOffice draws itself start with this class name. Its file dialogs are
+/// drawn by Windows and are never mirrored by the app.
+const LIBREOFFICE_CLASS: &str = "SAL";
+
+/// For a small LibreOffice dialog whose own text doesn't settle [`check`]: mirrored, when
+/// another of the app's windows has shown lately that it is. The app mirrors all of its
+/// windows or none, and a new language needs a restart.
+pub fn from_the_app(window: &WindowInfo, votes: Votes) -> Option<Verdict> {
+    let against = votes.direct >= MIN_VOTES || votes.direct > votes.mirrored;
+    if against || !window.class_name.starts_with(LIBREOFFICE_CLASS) {
+        return None;
+    }
+    let guard = CACHE.lock().ok()?;
+    let mut sure = guard
+        .as_ref()?
+        .values()
+        .filter(|c| c.process_id == window.process_id && c.sure && c.at.elapsed() < CACHE_TTL)
+        .peekable();
+    sure.peek()?;
+    // One window that is surely not mirrored is enough to doubt the rest.
+    sure.all(|c| c.axis_from_left.is_some())
+        .then_some(Verdict::Mirrored {
+            axis: window.rect.center().0,
+        })
+}
+
 /// Flips mirrored rectangles in place. The window itself, the title bar (drawn
 /// by Windows), open menus ([`popups::place`] moves those) and elements whose text OCR
 /// found exactly where they say stay put, unless they would lie [`on_another`] there.
@@ -300,7 +326,7 @@ pub fn remember(window: &WindowInfo, verdict: Verdict, votes: Votes) {
             },
             trusted: verdict == Verdict::Trusted,
             sure: match verdict {
-                Verdict::Mirrored { .. } => true,
+                Verdict::Mirrored { .. } => votes.mirrored >= MIN_VOTES,
                 Verdict::Trusted => votes.direct >= MIN_VOTES,
                 Verdict::Unverified => false,
             },
@@ -577,6 +603,43 @@ pub(crate) mod tests {
             }
         );
         assert_eq!(verdict, Verdict::Unverified);
+    }
+
+    #[test]
+    fn a_small_dialog_goes_by_the_rest_of_the_app() {
+        let window = |process_id, handle, class: &str| WindowInfo {
+            handle,
+            process_id,
+            class_name: class.into(),
+            ..win(false)
+        };
+        let of = |direct, mirrored| Votes { direct, mirrored };
+        let dialog = window(6201, 6202, "SALSUBFRAME");
+        assert_eq!(from_the_app(&dialog, of(1, 1)), None, "nothing known yet");
+
+        let main = window(6201, 6203, "SALFRAME");
+        let mirrored = Verdict::Mirrored { axis: 960.0 };
+        remember(&main, mirrored, of(0, 11));
+        assert_eq!(from_the_app(&dialog, of(1, 1)), Some(mirrored));
+        assert_eq!(from_the_app(&dialog, of(0, 0)), Some(mirrored));
+        // Its own text says otherwise.
+        assert_eq!(from_the_app(&dialog, of(1, 0)), None);
+        assert_eq!(from_the_app(&dialog, of(3, 3)), None);
+        // Another app, and a dialog drawn by Windows.
+        let other = window(6204, 6202, "SALSUBFRAME");
+        assert_eq!(from_the_app(&other, of(0, 0)), None);
+        assert_eq!(from_the_app(&window(6201, 6205, "#32770"), of(0, 0)), None);
+        // What was only assumed proves nothing about a third window.
+        let first = window(6206, 6207, "SALFRAME");
+        remember(&first, mirrored, of(0, 1));
+        assert!(known_mirrored(6207) && !known_for_sure(6207));
+        assert_eq!(
+            from_the_app(&window(6206, 6208, "SALSUBFRAME"), of(0, 0)),
+            None
+        );
+        // Two windows that disagree.
+        remember(&window(6201, 6209, "SALFRAME"), Verdict::Trusted, of(5, 0));
+        assert_eq!(from_the_app(&dialog, of(0, 0)), None);
     }
 
     #[test]

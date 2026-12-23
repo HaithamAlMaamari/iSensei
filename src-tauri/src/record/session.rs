@@ -206,6 +206,10 @@ impl Session {
             // The first click in this window, and only this read showed that the app reports
             // its boxes unmirrored: `el` is the control on the other side. Ask again.
             self.mirrored = true;
+            if !known_for_sure(el.window) {
+                self.leave_out(); // only assumed from the app's other windows
+                return Ok(());
+            }
             match eyes.element_at(x, y) {
                 Ok(Some(again)) if again.window == el.window => el = again,
                 _ => {
