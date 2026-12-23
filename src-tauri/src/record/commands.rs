@@ -21,7 +21,7 @@ struct OsEyes;
 
 impl Eyes for OsEyes {
     fn element_at(&self, x: i32, y: i32) -> Result<Option<PointedElement>, SeeError> {
-        crate::see::platform::backend().element_at(x, y)
+        crate::see::element_at(&crate::see::platform::backend(), x, y)
     }
 
     fn read(&self, target: Target, opts: &ReadOptions) -> Result<Snapshot, SeeError> {

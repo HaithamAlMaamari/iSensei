@@ -7,6 +7,7 @@ use serde_json::{Value, json};
 use super::platform::{Button, Input};
 use super::session::{Eyes, Session, Sink, State};
 use crate::see::ReadOptions;
+use crate::see::geometry::{self, Verdict};
 use crate::see::platform::{PointedElement, SeeError, Target};
 use crate::see::types::{Candidate, Image, Rect, Snapshot, Source, Status, UiNode, WindowInfo};
 use crate::sidecar::SidecarError;
@@ -105,6 +106,8 @@ fn element(t: &str, name: &str, r: Rect, pid: u32) -> PointedElement {
 struct FakeEyes {
     under: RefCell<Option<PointedElement>>,
     status: Status,
+    /// The next read finds out that this window is mirrored; this is then at the point.
+    learns: RefCell<Option<(u64, Option<PointedElement>)>>,
 }
 
 impl FakeEyes {
@@ -112,6 +115,7 @@ impl FakeEyes {
         Self {
             under: RefCell::new(None),
             status: Status::Ok,
+            learns: RefCell::new(None),
         }
     }
 
@@ -126,6 +130,14 @@ impl Eyes for FakeEyes {
     }
 
     fn read(&self, target: Target, _opts: &ReadOptions) -> Result<Snapshot, SeeError> {
+        if let Some((handle, then)) = self.learns.take() {
+            assert_eq!(target, Target::Handle(handle));
+            let mut window = window(APP_PID);
+            window.handle = handle;
+            geometry::remember(&window, Verdict::Mirrored { axis: 100.0 });
+            *self.under.borrow_mut() = then;
+            return Ok(snapshot(self.status));
+        }
         assert_eq!(target, Target::Handle(7));
         Ok(snapshot(self.status))
     }
@@ -324,4 +336,33 @@ fn no_picture_when_the_control_has_gone_from_the_window() {
     assert_eq!(p["target"]["name"], "Freeze First Row");
     assert_eq!(p["target"]["containers"], json!(["Menu Bar"])); // from the OS
     assert!(p.get("image").is_none() && p.get("target_rect").is_none());
+}
+
+#[test]
+fn the_first_click_in_a_mirrored_window_is_not_saved_as_the_control_on_the_other_side() {
+    let in_window = |el: PointedElement, handle| PointedElement {
+        window: handle,
+        ..el
+    };
+    let other_side = element(
+        "Button",
+        "Cancel",
+        Rect::from_xywh(150, 80, 30, 15),
+        APP_PID,
+    );
+    let clicked = element("MenuItem", "View", VIEW, APP_PID);
+    let (mut s, eyes, sink) = started();
+    // A dialog opened: nothing is known of it until it has been read.
+    eyes.at(in_window(other_side.clone(), 4201));
+    let found = in_window(clicked.clone(), 4201);
+    eyes.learns.replace(Some((4201, Some(found))));
+    s.handle(click(1000), &eyes, &sink).unwrap();
+    assert_eq!(sink.calls.borrow()[1].1["target"]["name"], "View");
+
+    // It closed on the click, so what was clicked can't be told any more: no step.
+    eyes.at(in_window(other_side, 4202));
+    eyes.learns.replace(Some((4202, Some(clicked))));
+    s.handle(click(5000), &eyes, &sink).unwrap();
+    assert_eq!(sink.calls.borrow().len(), 2);
+    assert_eq!((s.status().steps, s.status().skipped), (1, 1));
 }

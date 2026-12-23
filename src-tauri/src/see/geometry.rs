@@ -250,7 +250,7 @@ pub fn remember(window: &WindowInfo, verdict: Verdict) {
 pub fn known_mirrored(handle: u64) -> bool {
     let guard = CACHE.lock().ok();
     let cached = guard.as_ref().and_then(|g| g.as_ref()?.get(&handle));
-    cached.is_some_and(|c| c.axis_from_left.is_some())
+    cached.is_some_and(|c| c.axis_from_left.is_some() && c.at.elapsed() < CACHE_TTL)
 }
 
 /// The last verdict for this window, if recent.

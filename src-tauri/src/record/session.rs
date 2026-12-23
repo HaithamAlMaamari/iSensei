@@ -11,6 +11,7 @@ use serde_json::{Value, json};
 use super::platform::{Button, Input};
 use crate::privacy::detect::{scrub, sensitive_label};
 use crate::see::ReadOptions;
+use crate::see::geometry::known_mirrored;
 use crate::see::platform::{PointedElement, SeeError, Target, WalkLimits};
 use crate::see::types::{Candidate, Rect, Snapshot};
 use crate::sidecar::SidecarError;
@@ -170,7 +171,7 @@ impl Session {
         eyes: &dyn Eyes,
         sink: &dyn Sink,
     ) -> Result<(), SidecarError> {
-        let Ok(Some(el)) = eyes.element_at(x, y) else {
+        let Ok(Some(mut el)) = eyes.element_at(x, y) else {
             self.in_app = false;
             return Ok(());
         };
@@ -188,7 +189,20 @@ impl Session {
         self.in_app = true;
         self.typing = false;
 
+        let known = known_mirrored(el.window);
         let snap = eyes.read(Target::Handle(el.window), &step_options()).ok();
+        if !known && known_mirrored(el.window) {
+            // The first click in this window, and only this read showed that the app reports
+            // its boxes unmirrored: `el` is the control on the other side. Ask again.
+            match eyes.element_at(x, y) {
+                Ok(Some(again)) if again.window == el.window => el = again,
+                _ => {
+                    // It closed on the click. No step is better than a wrong one.
+                    self.skipped += 1;
+                    return Ok(());
+                }
+            }
+        }
         if snap.as_ref().is_some_and(|s| !s.status.can_point()) {
             // A private window (passwords, sign-in): never recorded.
             self.skipped += 1;
