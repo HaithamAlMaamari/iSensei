@@ -7,6 +7,7 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 ### Changed
 
 - After you type and pause in a guide, the next step comes about half a second sooner: the app already had 3 seconds to react, so iSensei no longer waits for it again.
+- The first answer after iSensei starts comes sooner: it loads the libraries for your models in the background at start, where the first question used to wait for them.
 
 ## [0.1.4] - 2026-12-23
 

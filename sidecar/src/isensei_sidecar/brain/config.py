@@ -78,6 +78,12 @@ class ModelsConfig:
             raise AdapterError("config", f"no model is set for role '{name}'")
         return role, self.providers[role.provider]
 
+    def kinds_in_use(self) -> list[str]:
+        """The provider families that a question may call, the picker's first."""
+        roles = sorted(self.roles.values(), key=lambda r: r.name != "picker")
+        used = [self.providers[r.provider] for r in roles]
+        return list(dict.fromkeys(p.kind for p in used if p.is_local or not self.local_only))
+
     def summary(self) -> dict[str, Any]:
         """What the app may show: no secrets here, only key names."""
         return {

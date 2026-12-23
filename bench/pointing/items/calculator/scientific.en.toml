@@ -7,7 +7,7 @@ ui = ["en"]
 
 [[items]]
 id = "calculator.scientific.en.001"
-q = "What's the sine of 30?"
+q = "Where is the sine function?"
 targets = ["trig"]
 kind = "first_step"
 
