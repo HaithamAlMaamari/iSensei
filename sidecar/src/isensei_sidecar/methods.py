@@ -40,7 +40,7 @@ from isensei_sidecar.brain.types import parse_request
 from isensei_sidecar.docs import Docs
 from isensei_sidecar.keys import KeyStore, KeyStoreError, TrialStore
 from isensei_sidecar.lessons import Lessons, Recorder, RecordError
-from isensei_sidecar.point import PointRequest, RequestError, decide
+from isensei_sidecar.point import PointRequest, RequestError, SizeAhead, decide
 from isensei_sidecar.rpc import APP_ERROR, INVALID_PARAMS, Handler, RpcError
 from isensei_sidecar.voice import Speaker, VoiceConfig
 from isensei_sidecar.voice.config import voice_config_path
@@ -66,6 +66,7 @@ def build_methods(
     lessons = lessons if lessons is not None else Lessons()
     docs = docs if docs is not None else Docs()
     recorder = Recorder()
+    ahead = SizeAhead()
 
     async def ping(_: dict[str, Any]) -> dict[str, Any]:
         return {"version": __version__}
@@ -120,11 +121,16 @@ def build_methods(
         # A recorded lesson answers first, then the team's docs; with neither, the
         # models answer from their own knowledge (labelled a best guess). A guide in
         # progress ("guide" in the params) stays with what its first step used.
+        if request.guide is None:
+            ahead.drop()  # another guide, or none
         answer = await lessons.answer(brain, request)
         if answer is None:
             answer = await docs.answer(brain, request)
         if answer is None:
-            answer = await decide(brain, request)
+            answer = await decide(brain, request, ahead)
+            ahead.start(brain, request, answer)
+        else:
+            ahead.drop()
         return answer.to_json()
 
     async def lessons_list(params: dict[str, Any]) -> dict[str, Any]:

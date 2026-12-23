@@ -222,6 +222,7 @@ mod tests {
             ],
             warnings: vec![],
             ocr_languages: vec!["en-US".into()],
+            as_told: None,
             timings: Timings::default(),
         };
         let d = DebugDump::from_snapshot(&snap);

@@ -76,9 +76,26 @@ describe("guide card", () => {
     expect(said(c)).toEqual(["guide.maybeDone", "guide.lookAgain"]);
   });
 
-  it("offers to look again when something covers the control", () => {
-    const c = card("unsure", { kind: "changed", reason: "covered" });
-    expect(said(c)).toEqual(["guide.covered", "guide.lookAgain"]);
+  it("names what covers the control on screen, but never aloud", () => {
+    const covered = { kind: "changed" as const, reason: "covered" };
+    const c = card("unsure", covered);
+    const by = (name: string, ours = false) => ({
+      ...c,
+      cover: { name, ours },
+    });
+    expect(said(c)).toEqual(["guide.covered", "guide.keys"]);
+    expect(said(by("", true))[0]).toBe("guide.coveredByUs");
+    const named = by("Find and Replace");
+    expect(cardLines(named, "en")[0]).toEqual({
+      key: "guide.coveredBy",
+      options: { name: "\u2068Find and Replace\u2069" },
+    });
+    const spoken = guideSpeech(named, "en", (k, o) => `${k} ${o?.name ?? ""}`);
+    expect(spoken?.text.trim()).toBe("guide.covered");
+    // The same while a step is shown, when there is no answer to go with it.
+    const later = { ...card("unsure", null, "covered"), cover: named.cover };
+    expect(said(later)[0]).toBe("guide.coveredBy");
+    expect(guideSpeech(later, "en", (k) => k)?.text).toBe("guide.covered");
   });
 
   it("never offers to tick off words that are not a step", () => {
@@ -86,6 +103,14 @@ describe("guide card", () => {
     expect(said(card("unsure", cannot)).at(-1)).toBe("guide.lookAgain");
     const step = { kind: "not_sure" as const, stepInWords: true };
     expect(said(card("unsure", step)).at(-1)).toBe("guide.nextWhenDone");
+  });
+
+  it("says when it will look again by itself", () => {
+    const step = { kind: "answer" as const, stepInWords: true };
+    for (const c of [card("words", step), card("unsure", {})]) {
+      expect(said({ ...c, looksAgain: true }).at(-1)).toBe("guide.looksAgain");
+      expect(said(c).at(-1)).not.toBe("guide.looksAgain");
+    }
   });
 
   it("says when the control went out of view", () => {

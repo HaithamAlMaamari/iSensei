@@ -53,6 +53,10 @@ export const en = {
       "You switched to another window, so I won't point. Go back to it and ask again.",
     covered:
       "Something is covering that control, so I won't point. Close the pop-up or list on top of it, then ask again.",
+    coveredBy:
+      "The “{{name}}” window is on top of that control, so I won't point. Close it, then ask again.",
+    coveredByUs:
+      "iSensei's own window is on top of that control. Close it or move it, then ask again.",
     noWindow: "Click the app you want help with, then ask again.",
     minimized: "That window is minimized. Open it, then ask again.",
     privateWindow:
@@ -90,15 +94,21 @@ export const en = {
     selectFirst:
       "If your task is about a cell, some text or a picture, select it before you ask.",
     optionNote:
-      "After each step I look again and point at the next one. Every step is another paid question with a new screenshot. While I guide you, I notice where you click. I don't watch your keyboard, but text you've typed shows in the screenshot, except passwords and other secrets I hide.",
+      "After each step I look again and point at the next one. Every look is another paid question with a new screenshot. When I'm not sure, I look again by myself after you click something and the window changes, 3 times in a row at most. While I guide you, I notice where you click. I don't watch your keyboard, but text you've typed shows in the screenshot, except passwords and other secrets I hide.",
     keys: "Next step: {{next}} · Stop: {{stop}}",
     typing: "I'll go on when you've finished typing.",
     looking: "Looking for the next step…",
     nextWhenDone: "Press {{next}} when it's done, or {{stop}} to stop.",
     lookAgain: "Press {{next}} and I'll look again, or {{stop}} to stop.",
+    looksAgain:
+      "When you click and the window changes, I'll look again. Or press {{next}}. Stop: {{stop}}",
     maybeDone: "This may already be finished. Check the result.",
     covered:
-      "Something is covering the next control, so I won't point. Close the pop-up or list on top of it.",
+      "Something is on top of the next control. Close it or move it and I'll point.",
+    coveredBy:
+      "The “{{name}}” window is on top of the next control. Close it and I'll point.",
+    coveredByUs:
+      "iSensei's own window is on top of the next control. Close it or move it and I'll point.",
     moved: "The window changed while I was looking, so I won't point.",
     gone: "The next control is out of view. Scroll or go back to it.",
     done: "All done.",

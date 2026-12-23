@@ -7,7 +7,7 @@ use std::time::{Duration, Instant};
 use serde_json::Value;
 use tauri::{AppHandle, Emitter, Manager};
 
-use super::flow::{self, Brain, Eyes, Kind, Outcome, Phase, Question};
+use super::flow::{self, Brain, Cover, Eyes, Kind, Outcome, Phase, Pointed, Question, ScreenPoint};
 use super::guide::{self, Event, Shown, Stage, State};
 use super::on_top::{OnTop, on_top};
 use super::{
@@ -33,6 +33,10 @@ impl Eyes for OsEyes {
 
     fn element_at(&self, x: i32, y: i32) -> Result<Option<PointedElement>, SeeError> {
         element_at_within(x, y, Duration::from_secs(2))
+    }
+
+    fn window(&self, handle: u64) -> Option<WindowInfo> {
+        window_of(Target::Handle(handle))
     }
 }
 
@@ -77,6 +81,7 @@ pub async fn ask_question(
             target,
             prefetched,
             guide: None,
+            guiding: guide.unwrap_or(false),
         };
         let sidecar = worker.state::<SidecarState>();
         let mut progress = |phase: Phase| {
@@ -127,6 +132,9 @@ pub async fn ask_question(
         spawn_guide(&app, id, guide, goal, window, outcome.clone(), false);
         return Ok(outcome);
     }
+    if outcome.hidden.is_some() {
+        return covered(&app, id, outcome, guide, goal);
+    }
     if outcome.kind == Kind::Point
         && let Some(p) = outcome.point
     {
@@ -134,23 +142,18 @@ pub async fn ask_question(
         let mut p = p;
         if let Some(at) = outcome.pointed.clone().filter(|p| p.behind_us) {
             // The box was over the control; now that it is hidden, look again.
-            let found = tauri::async_runtime::spawn_blocking(move || {
-                std::thread::sleep(BOX_GONE);
-                on_top(&at.chosen, &at.place, std::process::id(), |x, y| {
-                    OsEyes.element_at(x, y)
-                })
-            })
-            .await
-            .unwrap_or(OnTop::Covered);
+            let found =
+                tauri::async_runtime::spawn_blocking(move || once_box_is_gone(&OsEyes, &at))
+                    .await
+                    .unwrap_or_else(|_| Err(Cover::default()));
             if !state.is_current(id) {
                 return Ok(Outcome::new(Kind::Cancelled, "cancelled"));
             }
             match found {
-                OnTop::Clear(at) => p = at,
-                OnTop::Covered | OnTop::BehindUs(_) => {
-                    outcome.cover();
-                    overlay::windows::show_question_box(&app, None).map_err(|e| e.to_string())?;
-                    return Ok(outcome);
+                Ok(at) => p = at,
+                Err(by) => {
+                    outcome.cover(by);
+                    return covered(&app, id, outcome, guide, goal);
                 }
             }
         }
@@ -179,6 +182,49 @@ pub async fn ask_question(
     Ok(outcome)
 }
 
+/// The first answer's control has something on top of it. A guide says what, and points
+/// once it is gone. Without one the question box says it.
+fn covered(
+    app: &AppHandle,
+    id: u64,
+    mut outcome: Outcome,
+    guide: bool,
+    goal: String,
+) -> Result<Outcome, String> {
+    let window = outcome.hidden.as_ref().map(|p| p.window.clone());
+    if let Some(window) = window.filter(|_| guide)
+        && let Ok(begun) = begin_guide(app, id)
+    {
+        overlay::windows::hide_question_box(app).map_err(|e| e.to_string())?;
+        outcome.guiding = true;
+        spawn_guide(app, id, begun, goal, window, outcome.clone(), false);
+    } else {
+        overlay::windows::show_question_box(app, None).map_err(|e| e.to_string())?;
+    }
+    Ok(outcome)
+}
+
+/// Where to point once the question box has left the screen, or what is still on top of
+/// the control. The box can take a moment to go, so it is looked at more than once.
+fn once_box_is_gone(eyes: &dyn Eyes, p: &Pointed) -> Result<ScreenPoint, Cover> {
+    let started = Instant::now();
+    loop {
+        std::thread::sleep(BOX_GONE);
+        let look = |x, y| eyes.element_at(x, y);
+        match on_top(&p.chosen, &p.place, std::process::id(), look) {
+            OnTop::Clear(at) => return Ok(at),
+            OnTop::Covered => return Err(flow::cover_of(eyes, p)),
+            OnTop::BehindUs(_) if started.elapsed() < BOX_GONE_BY => {}
+            OnTop::BehindUs(_) => {
+                return Err(Cover {
+                    name: String::new(),
+                    ours: true,
+                });
+            }
+        }
+    }
+}
+
 /// The bubble beside the pointer. `guide`: the person asked to be guided step by step.
 fn note_for(outcome: &Outcome, guide: bool, next: &str) -> PointNote {
     let pointed = outcome.pointed.as_ref();
@@ -190,7 +236,7 @@ fn note_for(outcome: &Outcome, guide: bool, next: &str) -> PointNote {
         less_sure: outcome.less_sure,
         one_model_only: outcome.one_model_only,
         disabled: outcome.target.as_ref().is_some_and(|t| !t.enabled),
-        beside: pointed.and_then(|p| p.place.part.map(|_| p.place.rect)),
+        beside: pointed.and_then(Pointed::keep_clear),
         opens: pointed.is_some_and(|p| opens_a_list(&p.chosen.control_type)),
         voice_missing: outcome.voice_missing,
         lesson: outcome.lesson.clone(),
@@ -235,6 +281,10 @@ impl Eyes for GuideStage {
 
     fn element_at(&self, x: i32, y: i32) -> Result<Option<PointedElement>, SeeError> {
         OsEyes.element_at(x, y)
+    }
+
+    fn window(&self, handle: u64) -> Option<WindowInfo> {
+        OsEyes.window(handle)
     }
 }
 
@@ -334,6 +384,8 @@ fn window_of(target: Target) -> Option<WindowInfo> {
 
 /// Time for a hidden question box to leave the screen.
 const BOX_GONE: Duration = Duration::from_millis(80);
+/// Longest it is waited for. After that it is another of iSensei's windows.
+const BOX_GONE_BY: Duration = Duration::from_secs(1);
 
 /// How often, and for how long, the pointed-at window is watched. Matches the
 /// overlay's own 60 s before it hides a landed answer.
@@ -439,5 +491,93 @@ mod watch_tests {
     #[test]
     fn pointer_stays_when_it_cant_tell() {
         assert!(!pointer_should_hide(&Ok(Some(window(10, false))), None));
+    }
+}
+
+#[cfg(test)]
+mod box_tests {
+    use std::cell::Cell;
+
+    use super::*;
+    use crate::ask::again::Around;
+    use crate::ask::on_top::Place;
+    use crate::ask::recheck::Chosen;
+    use crate::ask::tests::{node, window};
+    use crate::see::types::Rect;
+
+    /// Whose window is on top: iSensei's for the first looks, then `then`.
+    struct Top {
+        ours_for: Cell<u32>,
+        then: (u32, u64),
+    }
+
+    impl Eyes for Top {
+        fn read(&self, _: Target, _: &ReadOptions) -> Result<Snapshot, SeeError> {
+            Err(SeeError::NotSupported)
+        }
+        fn foreground(&self) -> Option<u64> {
+            None
+        }
+        fn element_at(&self, _: i32, _: i32) -> Result<Option<PointedElement>, SeeError> {
+            let left = self.ours_for.get();
+            self.ours_for.set(left.saturating_sub(1));
+            let (process_id, handle) = if left > 0 {
+                (std::process::id(), 50)
+            } else {
+                self.then
+            };
+            let (kind, name) = if handle == window().handle {
+                ("Button", "Bold")
+            } else {
+                ("Window", "Another window")
+            };
+            Ok(Some(PointedElement {
+                node: node(kind, name, Rect::from_xywh(124, 104, 16, 16), 1),
+                containers: vec![],
+                window: handle,
+                process_id,
+            }))
+        }
+    }
+
+    fn look(ours_for: u32, then: (u32, u64)) -> Result<ScreenPoint, Cover> {
+        let rect = Rect::from_xywh(124, 104, 16, 16);
+        let chosen = Chosen {
+            name: "Bold".into(),
+            control_type: "Button".into(),
+            rect,
+            source: None,
+        };
+        let pointed = Pointed {
+            around: Around::new(&chosen, &[]),
+            chosen,
+            place: Place::new(rect, &window(), &[]),
+            window: window(),
+            menus: vec![],
+            seen: 0,
+            beside: None,
+            behind_us: true,
+        };
+        let eyes = Top {
+            ours_for: Cell::new(ours_for),
+            then,
+        };
+        once_box_is_gone(&eyes, &pointed)
+    }
+
+    #[test]
+    fn a_box_that_is_slow_to_go_is_waited_for() {
+        let app = (window().process_id, window().handle);
+        // Five spots a look: gone at the first look, and at the fourth.
+        assert!(look(0, app).is_ok());
+        assert!(look(15, app).is_ok());
+    }
+
+    #[test]
+    fn what_is_still_on_top_after_it_is_told_apart() {
+        let ours = look(u32::MAX, (0, 0)).expect_err("pointed under iSensei's window");
+        assert!(ours.ours);
+        let other = look(5, (window().process_id, 99)).expect_err("pointed at a covered one");
+        assert!(!other.ours);
     }
 }

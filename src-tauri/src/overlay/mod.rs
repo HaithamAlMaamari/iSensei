@@ -85,8 +85,8 @@ pub struct PointNote {
     pub one_model_only: bool,
     /// The control is greyed out right now.
     pub disabled: bool,
-    /// The control's box, when the pointer is on one square of it: the person needs to
-    /// see the squares around that one too, so the bubble stays beside the box.
+    /// What the bubble must not cover: the control's box when the pointer is on one square
+    /// of it, or the open menu or the app's small window that the control is in.
     pub beside: Option<crate::see::types::Rect>,
     /// Pressing the control opens a list or a menu next to it.
     pub opens: bool,

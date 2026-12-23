@@ -286,6 +286,8 @@ class PointRequest:
     context: str = ""
     # Set while guiding step by step: the models then also say when the task is done.
     guide: Guide | None = None
+    # The person asked to be guided, also at the first question. Not told to the models.
+    guiding: bool = False
 
     @classmethod
     def from_json(cls, obj: Any) -> PointRequest:
@@ -305,6 +307,7 @@ class PointRequest:
             language=lang,
             settings=PointSettings.from_json(obj.get("settings")),
             guide=Guide.from_json(obj.get("guide")),
+            guiding=obj.get("guiding") is True,
         )
 
 

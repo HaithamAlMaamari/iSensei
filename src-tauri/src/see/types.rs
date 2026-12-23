@@ -152,6 +152,11 @@ const SHARED_PROCESSES: &[(&str, &[(&str, &str)])] = &[(
 )];
 
 impl WindowInfo {
+    /// A window that another one owns: a dialog, not an app's main window.
+    pub fn is_dialog(&self) -> bool {
+        !self.owner_title.trim().is_empty()
+    }
+
     /// Which app of a shared process this is ("calc" for LibreOffice Calc), or empty
     /// when the process is one app. Read from the main window's title (the owner's for
     /// a dialog), matching only fixed product names, so it holds no document or personal
@@ -361,6 +366,10 @@ pub struct Snapshot {
     pub nodes: Vec<UiNode>,
     pub ocr_lines: Vec<OcrLine>,
     pub candidates: Vec<Candidate>,
+    /// The candidates with the boxes as the app told them, when a quick read (no OCR) had
+    /// to correct or drop boxes. Whether an app mirrors its boxes is only known after a
+    /// full read, so this is what a quick read from before it can be compared with.
+    pub as_told: Option<Vec<Candidate>>,
     /// Short machine-readable notes, e.g. `capture_fallback_screen`, `ocr_arabic_missing`.
     pub warnings: Vec<String>,
     pub ocr_languages: Vec<String>,

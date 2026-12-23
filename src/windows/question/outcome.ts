@@ -2,7 +2,7 @@
 // Mirrors Rust `ask::flow::Outcome`. Pure functions, tested in outcome.test.ts.
 
 import type { DocPage, LessonStep } from "../overlay/flight";
-import { docLine, lessonOptions } from "../overlay/note";
+import { docLine, isolate, lessonOptions } from "../overlay/note";
 
 /** Phase of the loop, sent as `isensei://ask-progress`. */
 export type Phase = "reading" | "thinking" | "checking";
@@ -15,6 +15,25 @@ export type OutcomeKind =
   | "changed"
   | "error"
   | "cancelled";
+
+/** A window on top of a control. Shown on screen, never spoken: speech can go to a
+ * cloud voice, and a window's title can be private. */
+export interface Cover {
+  name: string;
+  /** One of iSensei's own windows. */
+  ours: boolean;
+}
+
+/** `answer.covered` or `guide.covered`, with the name of what is there when known. */
+export function coverLine(
+  section: "answer" | "guide",
+  by?: Cover | null,
+): Line {
+  if (by?.ours) return { key: `${section}.coveredByUs` };
+  return by?.name
+    ? { key: `${section}.coveredBy`, options: { name: isolate(by.name) } }
+    : { key: `${section}.covered` };
+}
 
 export interface Outcome {
   kind: OutcomeKind;
@@ -35,6 +54,8 @@ export interface Outcome {
   lesson?: LessonStep | null;
   /** The team's how-to page the answer came from, if any. */
   doc?: DocPage | null;
+  /** What is on top of the control, when that is why it isn't pointed at. */
+  cover?: Cover | null;
   /** In a guide: the explanation is a step to do, with nothing to point at. */
   stepInWords?: boolean;
   /** A step-by-step guide goes on from this answer: the box has nothing to show. */
@@ -122,7 +143,6 @@ const CANNOT_SEE_KEYS: Record<string, string> = {
 const CHANGED_KEYS: Record<string, string> = {
   not_in_front: "answer.notInFront",
   minimized: "answer.minimized",
-  covered: "answer.covered",
 };
 
 /** Notes that qualify an answer: how sure, and how it was found. */
@@ -213,6 +233,9 @@ export function describeOutcome(o: Outcome, uiLang: "ar" | "en"): View | null {
         lines: [{ key: CANNOT_SEE_KEYS[o.reason] ?? "answer.unreadable" }],
       };
     case "changed":
+      if (o.reason === "covered") {
+        return { tone: "warn", lines: [coverLine("answer", o.cover)] };
+      }
       return {
         tone: "warn",
         lines: [{ key: CHANGED_KEYS[o.reason] ?? "answer.moved" }],
@@ -248,6 +271,9 @@ export const ALL_KEYS: string[] = [
   "answer.openSettings",
   "answer.openSetup",
   ...Object.values(ERROR_KEYS),
+  "answer.covered",
+  "answer.coveredBy",
+  "answer.coveredByUs",
   ...Object.values(CANNOT_SEE_KEYS),
   ...Object.values(CHANGED_KEYS),
 ];
