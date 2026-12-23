@@ -82,6 +82,7 @@ fn snapshot(status: Status) -> Snapshot {
         ],
         warnings: Vec::new(),
         ocr_languages: Vec::new(),
+        as_told: None,
         timings: Default::default(),
     }
 }

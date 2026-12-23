@@ -100,6 +100,7 @@ fn empty(platform: &'static str, status: Status) -> Snapshot {
         nodes: Vec::new(),
         ocr_lines: Vec::new(),
         candidates: Vec::new(),
+        as_told: None,
         warnings: Vec::new(),
         ocr_languages: Vec::new(),
         timings: Timings::default(),
@@ -329,6 +330,7 @@ pub fn read_window<R: WindowReader>(
     // Check the tree against OCR (true pixels); reuse the verdict on quick
     // re-reads without OCR.
     let mut mirrored = false;
+    let mut told: Option<Vec<UiNode>> = None;
     if nodes.len() > 1 {
         let verdict = if opts.skip_ocr {
             geometry::recall(&window)
@@ -343,6 +345,9 @@ pub fn read_window<R: WindowReader>(
             }
             Some(v)
         };
+        if opts.skip_ocr && !matches!(verdict, None | Some(geometry::Verdict::Trusted)) {
+            told = Some(nodes.clone());
+        }
         match verdict {
             Some(geometry::Verdict::Mirrored { axis }) => {
                 mirrored = true;
@@ -372,10 +377,13 @@ pub fn read_window<R: WindowReader>(
         }
     }
 
-    popups::place(&mut nodes, &popups, window.scale, mirrored);
-    popups::hide_covered(&mut nodes, &popups);
-    popups::hide_behind_drop_downs(&mut nodes, &popups);
-    popups::name_table_grid(&mut nodes, &popups);
+    let with_popups = |nodes: &mut Vec<UiNode>, mirrored: bool| {
+        popups::place(nodes, &popups, window.scale, mirrored);
+        popups::hide_covered(nodes, &popups);
+        popups::hide_behind_drop_downs(nodes, &popups);
+        popups::name_table_grid(nodes, &popups);
+    };
+    with_popups(&mut nodes, mirrored);
 
     // Candidates.
     let t = Instant::now();
@@ -416,6 +424,17 @@ pub fn read_window<R: WindowReader>(
     snap.image = if opts.keep_image { image } else { None };
     // WP7: hide secret-looking text and secret fields in text and image.
     crate::privacy::scrub_snapshot(&mut snap);
+    snap.as_told = told.map(|mut nodes| {
+        with_popups(&mut nodes, false);
+        let mut s = Snapshot {
+            candidates: candidates::build(&view, &nodes, &[], &build_opts).candidates,
+            nodes,
+            ..empty(snap.platform, snap.status)
+        };
+        s.window = snap.window.clone();
+        crate::privacy::scrub_snapshot(&mut s);
+        s.candidates
+    });
     timings.total = ms(start);
     snap.timings = timings;
     Ok(snap)
@@ -699,14 +718,17 @@ mod tests {
     }
 
     /// Arabic LibreOffice: tree boxes unmirrored, pixels mirrored.
-    struct MirrorFake;
+    struct MirrorFake(u64);
 
     impl WindowReader for MirrorFake {
         fn platform(&self) -> &'static str {
             "fake"
         }
         fn find_window(&self, _t: Target) -> Result<Option<WindowInfo>, SeeError> {
-            Ok(Some(geometry::tests::win(false)))
+            Ok(Some(WindowInfo {
+                handle: self.0,
+                ..geometry::tests::win(false)
+            }))
         }
         fn capture(&self, _w: &WindowInfo) -> Result<Captured, SeeError> {
             let mut img = Image::filled(1920, 1040, [255, 255, 255, 255]);
@@ -742,7 +764,8 @@ mod tests {
 
     #[test]
     fn mirrored_arabic_window_is_corrected_and_remembered() {
-        let snap = read_window(&MirrorFake, Target::Handle(99), &ReadOptions::default()).unwrap();
+        let snap =
+            read_window(&MirrorFake(99), Target::Handle(99), &ReadOptions::default()).unwrap();
         assert!(
             snap.warnings
                 .contains(&"geometry_mirrored_fixed".to_string())
@@ -754,9 +777,30 @@ mod tests {
             skip_ocr: true,
             ..ReadOptions::default()
         };
-        let again = read_window(&MirrorFake, Target::Handle(99), &quick).unwrap();
+        let again = read_window(&MirrorFake(99), Target::Handle(99), &quick).unwrap();
         let bold_again = again.nodes.iter().find(|n| n.name == "غامق").unwrap();
         assert_eq!(bold_again.rect, bold.rect);
+    }
+
+    #[test]
+    fn a_quick_read_is_the_same_screen_before_and_after_the_mirror_is_known() {
+        use crate::ask::guide::signature;
+        let quick = ReadOptions {
+            skip_ocr: true,
+            ..ReadOptions::default()
+        };
+        let read = |opts: &ReadOptions| {
+            read_window(&MirrorFake(4104), Target::Handle(4104), opts).unwrap()
+        };
+        let before = read(&quick);
+        read(&ReadOptions::default());
+        let after = read(&quick);
+        let bold = |s: &Snapshot| {
+            let found = s.candidates.iter().find(|c| c.name == "غامق");
+            found.unwrap().rect
+        };
+        assert_ne!(bold(&before), bold(&after));
+        assert_eq!(signature(&before), signature(&after));
     }
 
     /// The same window, with another one over the unmirrored place of "Bold".

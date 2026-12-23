@@ -21,7 +21,7 @@ use super::on_top::{OnTop, has_own_press, on_top};
 use super::recheck::{Chosen, Recheck, recheck, same_text};
 use crate::see::is_browser;
 use crate::see::platform::{PointedElement, SeeError, Target};
-use crate::see::types::{Rect, Snapshot, UiNode, WindowInfo};
+use crate::see::types::{Candidate, Rect, Snapshot, UiNode, WindowInfo};
 
 /// Most paid questions in one guide, the first included.
 pub const MAX_STEPS: u32 = 15;
@@ -1124,21 +1124,22 @@ fn still_there(
 }
 
 /// A number that changes when what is on screen changes: which window, and the names,
-/// places and states of its controls. Kept in memory only.
+/// places and states of its controls. Kept in memory only. It goes by the boxes the app
+/// told, so learning that they are mirrored does not make it another screen.
 pub fn signature(s: &Snapshot) -> u64 {
-    hash_of(s, None)
+    hash_of(s, s.as_told.as_ref().unwrap_or(&s.candidates), None)
 }
 
 /// The same without the controls that lie inside `over`.
 pub fn signature_beside(s: &Snapshot, over: &Rect) -> u64 {
-    hash_of(s, Some(over))
+    hash_of(s, &s.candidates, Some(over))
 }
 
-fn hash_of(s: &Snapshot, without: Option<&Rect>) -> u64 {
+fn hash_of(s: &Snapshot, all: &[Candidate], without: Option<&Rect>) -> u64 {
     let mut h = DefaultHasher::new();
     s.window.as_ref().map(|w| w.handle).hash(&mut h);
     let shows = |r: &Rect| without.is_none_or(|w| r.fraction_inside(w) < 1.0);
-    for c in s.candidates.iter().filter(|c| shows(&c.rect)) {
+    for c in all.iter().filter(|c| shows(&c.rect)) {
         c.control_type.hash(&mut h);
         c.name.hash(&mut h);
         c.enabled.hash(&mut h);

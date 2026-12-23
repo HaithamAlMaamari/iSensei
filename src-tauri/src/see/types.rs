@@ -366,6 +366,10 @@ pub struct Snapshot {
     pub nodes: Vec<UiNode>,
     pub ocr_lines: Vec<OcrLine>,
     pub candidates: Vec<Candidate>,
+    /// The candidates with the boxes as the app told them, when a quick read (no OCR) had
+    /// to correct or drop boxes. Whether an app mirrors its boxes is only known after a
+    /// full read, so this is what a quick read from before it can be compared with.
+    pub as_told: Option<Vec<Candidate>>,
     /// Short machine-readable notes, e.g. `capture_fallback_screen`, `ocr_arabic_missing`.
     pub warnings: Vec<String>,
     pub ocr_languages: Vec<String>,

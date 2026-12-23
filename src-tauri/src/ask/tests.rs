@@ -546,6 +546,7 @@ fn snapshot_status_reads_as_snake_case() {
         candidates: vec![],
         warnings: vec![],
         ocr_languages: vec![],
+        as_told: None,
         timings: Default::default(),
     };
     assert_eq!(json!(s.status), json!("no_app_window"));
