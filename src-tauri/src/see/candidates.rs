@@ -722,6 +722,7 @@ pub(crate) mod tests {
             title: "Test".into(),
             class_name: "TestWindow".into(),
             owner_title: String::new(),
+            owner_rect: None,
             rect: Rect::from_xywh(0, 0, 1000, 800),
             scale: 1.0,
             rtl_layout: rtl,

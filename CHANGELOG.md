@@ -23,6 +23,7 @@ First answers come sooner, and LibreOffice in Arabic is read more exactly. No ne
 - Recording a lesson: a click on something with no name, no ID and no text near it is left out and counted. It used to be saved as a step without a name.
 - In a guide, the words beside Writer's **Table** button now say that a grid of squares opens. They sometimes said the Insert Table window would open. The pointer was right.
 - LibreOffice in Arabic: the Left, Right and Gutter margins in Writer's Page Style window are now read where they are drawn. Their boxes were put on the lists beside them, because those lists hold the same words, so iSensei could not point at them. Six more controls had the same fault: Name and Category in Page Style, and in Calc Indent in Format Cells, the result field in Insert Function, the first column list in Sort and Find All in Find and Replace.
+- LibreOffice in Arabic: small windows are read where they are drawn after you move them. LibreOffice mirrors their controls around the middle of the window they were opened from, and iSensei turned them back around the middle of the small one, so it could point beside a control or at another one. If the text on the screen doesn't fit, iSensei leaves that window's controls out. The entries of an open list in such a window are read where they are drawn too, and a control behind the list is left out.
 
 ## [0.1.4] - 2026-12-23
 

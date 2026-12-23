@@ -125,6 +125,10 @@ pub struct WindowInfo {
     /// Title of the window that owns this one (a dialog's main window), or empty.
     #[serde(default)]
     pub owner_title: String,
+    /// The visible frame of the window right above this one: the main window, or the
+    /// small window it was opened from. None for a window without an owner.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub owner_rect: Option<Rect>,
     /// The visible frame in physical screen pixels (no invisible resize borders).
     pub rect: Rect,
     /// Monitor scale for this window (DPI / 96).
@@ -432,6 +436,7 @@ mod tests {
             title: "budget-ar.fods \u{200f} \u{2014} LibreOffice Calc".into(),
             class_name: "SALFRAME".into(),
             owner_title: String::new(),
+            owner_rect: None,
             rect: Rect::new(0, 0, 10, 10),
             scale: 1.0,
             rtl_layout: false,

@@ -37,6 +37,7 @@ pub(super) fn window() -> WindowInfo {
         title: "Untitled 1 - LibreOffice Calc".into(),
         class_name: "SALFRAME".into(),
         owner_title: String::new(),
+        owner_rect: None,
         rect: Rect::from_xywh(100, 100, 96, 48),
         scale: 1.0,
         rtl_layout: false,

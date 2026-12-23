@@ -25,6 +25,7 @@ fn window(pid: u32) -> WindowInfo {
         title: "Budget.ods - LibreOffice Calc".into(),
         class_name: "SALFRAME".into(),
         owner_title: String::new(),
+        owner_rect: None,
         rect: Rect::from_xywh(0, 0, 200, 100),
         scale: 1.0,
         rtl_layout: false,
