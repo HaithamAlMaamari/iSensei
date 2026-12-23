@@ -11,7 +11,7 @@ use super::session::{Eyes, Session, Sink};
 use super::{RecordState, Running, STATUS_EVENT};
 use crate::ask::READ_TIMEOUT;
 use crate::ask::flow::error_code;
-use crate::see::platform::{PointedElement, SeeError, Target, WindowReader};
+use crate::see::platform::{PointedElement, SeeError, Target};
 use crate::see::types::Snapshot;
 use crate::see::{ReadOptions, read_window_blocking};
 use crate::settings::MAIN_LABEL;
