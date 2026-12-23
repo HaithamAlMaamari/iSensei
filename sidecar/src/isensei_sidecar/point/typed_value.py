@@ -27,6 +27,7 @@ _UNITS = {
     "pixels": "px",
     "٪": "%",
 }
+_KNOWN = frozenset({*_UNITS.values(), "m", "km", "pc", "pi", "°"})
 
 
 def _plain(text: str) -> str:
@@ -53,7 +54,8 @@ def holds(expected: str | None, now: str | None, before: str | None) -> bool:
     a, b, old = _number(want), _number(have), _number(_plain(before or ""))
     if a is None or b is None:
         return want == have
-    unit = b[1] or (old[1] if old else "")
+    # Only a unit of measure stays: "20" typed over "18 May" is half a date.
+    unit = b[1] or (old[1] if old and old[1] in _KNOWN else "")
     return a == (b[0], unit)
 
 

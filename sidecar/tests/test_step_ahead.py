@@ -210,6 +210,9 @@ def test_a_value_they_did_not_expect_is_looked_at(
         ("0199", "199", None, False),
         ("0199", "0199", None, True),
         ("Garden", "Gard", None, False),
+        ("20 May", "20", "18 May", False),
+        ("20 مايو", "20", "18 مايو", False),
+        ("20 May", "20 May", "18 May", True),
         ("", "", None, False),
     ],
 )
