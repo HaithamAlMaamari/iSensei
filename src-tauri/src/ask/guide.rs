@@ -334,6 +334,7 @@ impl Guide<'_> {
             target: Target::Handle(window),
             prefetched: None,
             guide: trail.to_json(),
+            guiding: true,
         };
         let mut out = flow::run(self.stage, self.brain, &q, &mut |_| {});
         if out.pointed.as_ref().is_some_and(|p| p.behind_us) {

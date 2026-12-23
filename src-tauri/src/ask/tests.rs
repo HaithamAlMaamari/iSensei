@@ -191,6 +191,7 @@ fn question(text: &str) -> Question {
         target: Target::Handle(7),
         prefetched: None,
         guide: None,
+        guiding: false,
     }
 }
 

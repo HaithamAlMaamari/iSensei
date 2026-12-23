@@ -81,6 +81,7 @@ pub async fn ask_question(
             target,
             prefetched,
             guide: None,
+            guiding: guide.unwrap_or(false),
         };
         let sidecar = worker.state::<SidecarState>();
         let mut progress = |phase: Phase| {

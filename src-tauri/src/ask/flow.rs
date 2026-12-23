@@ -268,6 +268,9 @@ pub struct Question {
     pub prefetched: Option<Snapshot>,
     /// The steps done so far, when this is a later question of a step-by-step guide.
     pub guide: Option<Value>,
+    /// The person asked to be guided, also at the first question. Lets the sidecar get
+    /// ready for the next step; the models aren't told.
+    pub guiding: bool,
 }
 
 /// Longest question the sidecar accepts.
@@ -528,6 +531,9 @@ pub fn request(q: &Question, snap: &Snapshot) -> Value {
     let mut request = json!({ "question": text, "snapshot": snapshot });
     if let Some(guide) = &q.guide {
         request["guide"] = guide.clone();
+    }
+    if q.guiding {
+        request["guiding"] = json!(true);
     }
     request
 }

@@ -232,10 +232,12 @@ fn guide(fake: &Fake, mut replies: Vec<Value>) -> Replies {
         target: Target::Handle(7),
         prefetched: None,
         guide: None,
+        guiding: true,
     };
     let out: Outcome = flow::run(fake, &first, &q, &mut |_| {});
     assert!(matches!(out.kind, Kind::Point | Kind::Answer), "{out:?}");
     assert!(first.asked.borrow()[0].get("guide").is_none());
+    assert_eq!(first.asked.borrow()[0]["guiding"], json!(true));
     let brain = Replies::new(replies);
     let pointed = out.kind == Kind::Point;
     guide::run(fake, &brain, "make it bold", &window(), out, pointed);
@@ -552,6 +554,7 @@ fn it_stops_at_a_private_window_without_asking_a_model() {
         target: Target::Handle(7),
         prefetched: None,
         guide: None,
+        guiding: true,
     };
     let out = flow::run(&fake, &Replies::new(vec![sum()]), &q, &mut |_| {});
     fake.window.replace(private);
@@ -578,6 +581,7 @@ fn stopping_while_the_models_think_shows_nothing_more() {
         target: Target::Handle(7),
         prefetched: None,
         guide: None,
+        guiding: true,
     };
     let out = flow::run(&fake, &Replies::new(vec![sum()]), &q, &mut |_| {});
     guide::run(&fake, &StopsMeanwhile(&fake), "x", &window(), out, true);
@@ -690,6 +694,7 @@ fn nothing_found_on_a_screen_that_changed_since_is_asked_once_more() {
         target: Target::Handle(7),
         prefetched: None,
         guide: None,
+        guiding: true,
     };
     let out = flow::run(&fake, &Replies::new(vec![sum()]), &q, &mut |_| {});
     let brain = SlowScreen(&fake, Replies::new(vec![none.clone(), none]));
@@ -869,6 +874,7 @@ fn on_a_page(
         target: Target::Handle(7),
         prefetched: None,
         guide: None,
+        guiding: true,
     };
     let cart = point(4, "Cart", "Hyperlink", Rect::from_xywh(104, 116, 30, 10));
     let out = flow::run(&fake, &Replies::new(vec![cart]), &q, &mut |_| {});
@@ -928,6 +934,7 @@ fn asked_meanwhile(before: Vec<UiNode>, after: Vec<UiNode>, reply: Value) -> Out
         target: Target::Handle(7),
         prefetched: None,
         guide: None,
+        guiding: true,
     };
     flow::run(&fake, &Meanwhile(&fake, after, reply), &q, &mut |_| {})
 }
@@ -1023,6 +1030,7 @@ fn a_page_that_keeps_moving_gets_one_extra_look_in_the_whole_guide() {
         target: Target::Handle(7),
         prefetched: None,
         guide: None,
+        guiding: true,
     };
     let out = flow::run(&fake, &Replies::new(vec![sum()]), &q, &mut |_| {});
     let brain = Carousel(&fake, Replies::new(vec![none; 3]));
@@ -1157,6 +1165,7 @@ fn covered(process: Option<u32>, acts: Vec<(f64, Act)>, replies: Vec<Value>) -> 
         target: Target::Handle(7),
         prefetched: None,
         guide: None,
+        guiding: true,
     };
     let mut out = flow::run(&fake, &first, &q, &mut |_| {});
     if out.pointed.as_ref().is_some_and(|p| p.behind_us) {
