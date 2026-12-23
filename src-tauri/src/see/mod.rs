@@ -338,7 +338,9 @@ pub fn read_window<R: WindowReader>(
             geometry::recall(&window)
         } else {
             let (mut v, votes) = geometry::check(&window, &nodes, &snap.ocr_lines);
-            if let Some(known) = geometry::from_the_app(&window, votes) {
+            if let Some(known) = geometry::from_the_app(&window, votes)
+                && geometry::line_fits(&window, &nodes, &snap.ocr_lines)
+            {
                 v = known;
             }
             geometry::remember(&window, v, votes);
@@ -369,7 +371,7 @@ pub fn read_window<R: WindowReader>(
             Some(geometry::Verdict::Unverified) => {
                 // A wrong point is worse than none: keep only what pixels prove.
                 // Password fields stay, masked at both possible places.
-                let axis = window.rect.center().0;
+                let axis = geometry::mirror_line(&window).unwrap_or(window.rect.center().0);
                 let mut kept = vec![nodes[0].clone()];
                 for n in nodes.iter().skip(1).filter(|n| n.is_password) {
                     let mut a = n.clone();
@@ -517,6 +519,7 @@ mod tests {
             title: "Untitled 1 - LibreOffice Calc".into(),
             class_name: "SALFRAME".into(),
             owner_title: String::new(),
+            owner_rect: None,
             rect: Rect::from_xywh(100, 100, 400, 300),
             scale: 1.0,
             rtl_layout: false,

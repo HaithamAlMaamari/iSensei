@@ -19,6 +19,7 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 - Recording a lesson: a click on something with no name, no ID and no text near it is left out and counted. It used to be saved as a step without a name.
 - In a guide, the words beside Writer's **Table** button now say that a grid of squares opens. They sometimes said the Insert Table window would open. The pointer was right.
 - LibreOffice in Arabic: the Left, Right and Gutter margins in Writer's Page Style window are now read where they are drawn. Their boxes were put on the lists beside them, because those lists hold the same words, so iSensei could not point at them. The Indent field in Calc's Format Cells window had the same fault, and so did the result field in Insert Function.
+- LibreOffice in Arabic: small windows that don't sit in the middle of the main window are read where they are drawn. LibreOffice mirrors their controls around the middle of the main window, and iSensei turned them back around the middle of the small one, so after moving such a window it could point beside a control or at another one. If the text on the screen doesn't fit, iSensei leaves that window's controls out.
 
 ## [0.1.4] - 2026-12-23
 
