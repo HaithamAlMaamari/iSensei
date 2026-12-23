@@ -6,9 +6,10 @@ from dataclasses import replace
 from typing import Any
 
 import httpx2
+import pytest
 
-from isensei_sidecar.brain import Brain
-from isensei_sidecar.brain.config import RoleConfig
+from isensei_sidecar.brain import Brain, providers
+from isensei_sidecar.brain.config import RoleConfig, builtin_config
 from isensei_sidecar.brain.providers.anthropic_provider import AnthropicProvider
 from isensei_sidecar.brain.types import ChatRequest, ImagePart, Message, TextPart
 from tests.conftest import KEYS, PNG_1PX, FakeServer, question, recorded
@@ -255,3 +256,20 @@ def test_gemini_counts_thinking_as_output(brain: Brain, server: FakeServer) -> N
     server.routes[GEMINI] = lambda _req: httpx2.Response(status, json=body)
     result = asyncio.run(brain.ask("checker", question(schema=True)))
     assert result.usage.output_tokens == 19 + 300
+
+
+def test_the_libraries_of_the_models_in_use_load_ahead(monkeypatch: pytest.MonkeyPatch) -> None:
+    loaded: list[str] = []
+
+    def load(kind: str) -> None:
+        loaded.append(kind)
+        if kind == "gemini":
+            raise ImportError("broken install")
+
+    monkeypatch.setattr(providers, "_provider_class", load)
+    config = builtin_config()
+    providers.load_ahead(config.kinds_in_use()).join(5)
+    # The picker's first, each once, and a broken one doesn't stop the rest.
+    assert loaded == ["anthropic", "gemini", "openai"]
+    # With local models only, no cloud library is needed.
+    assert replace(config, local_only=True).kinds_in_use() == []
