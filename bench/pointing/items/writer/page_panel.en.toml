@@ -7,7 +7,7 @@ ui = ["en"]
 
 # 001 and 002 name a size that the Margins list does not offer, 003 and 004 one that it does.
 # 005 to 007 are sizes it does not offer, 008 to 010 are in it. 008 and 009 can be typed in the dialog too.
-# 011 to 014 are sizes it does not offer, 015 and 016 are in it and can be set in the dialog too.
+# 011 to 015 are sizes it does not offer, 016 is in it and can be set in the dialog too.
 
 [[items]]
 id = "writer.page_panel.en.001"
@@ -95,8 +95,8 @@ kind = "task"
 
 [[items]]
 id = "writer.page_panel.en.015"
-q = "Give the page 3.18 cm margins all around"
-targets = ["w_sb_margins", "w_format_more", "menu_format"]
+q = "Set the top and bottom margins to 1.5 cm"
+targets = ["w_format_more", "menu_format"]
 kind = "task"
 
 [[items]]

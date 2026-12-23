@@ -320,5 +320,5 @@ Decided before any answer of that test, by the rule of 2026-12-11.
 
 011 to 016 on `writer/page_panel`, for one more test of the margins fix after 005 to 010 gave
 16 right of 18, none wrong and 2 "not sure" where 17 were needed. Written before any answer to
-them was seen. Same key: 1, 2.5, 3.5 and 4 cm are not in the Margins list; 3.18 cm and
-Mirrored are, and the page dialog sets them too.
+them was seen. Same key: 1, 1.5, 2.5, 3.5 and 4 cm are not in the Margins list; Mirrored is,
+and the page dialog sets it too.

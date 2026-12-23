@@ -7,7 +7,7 @@ ui = ["ar", "en"]
 
 # 001 and 002 name a size that the Margins list does not offer, 003 and 004 one that it does.
 # 005 to 007 are sizes it does not offer, 008 to 010 are in it. 008 and 009 can be typed in the dialog too.
-# 011 to 014 are sizes it does not offer, 015 and 016 are in it and can be set in the dialog too.
+# 011 to 015 are sizes it does not offer, 016 is in it and can be set in the dialog too.
 
 [[items]]
 id = "writer.page_panel.ar.001"
@@ -95,8 +95,8 @@ kind = "task"
 
 [[items]]
 id = "writer.page_panel.ar.015"
-q = "أبغى هوامش 3.18 سم من كل الجهات"
-targets = ["w_sb_margins", "w_format_more", "menu_format"]
+q = "خلّ الهامش العلوي والهامش السفلي 1.5 سم"
+targets = ["w_format_more", "menu_format"]
 kind = "task"
 
 [[items]]
