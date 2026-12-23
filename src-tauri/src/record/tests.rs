@@ -109,6 +109,8 @@ struct FakeEyes {
     status: Status,
     /// The next read finds out that this window is mirrored; this is then at the point.
     learns: RefCell<Option<(u64, Option<PointedElement>)>>,
+    /// How many words in that window show it.
+    words: usize,
     /// Windows that close on the click, before they can be read.
     closed: Vec<u64>,
 }
@@ -119,6 +121,7 @@ impl FakeEyes {
             under: RefCell::new(None),
             status: Status::Ok,
             learns: RefCell::new(None),
+            words: 5,
             closed: vec![4301, 4303],
         }
     }
@@ -428,6 +431,21 @@ fn a_click_on_something_with_nothing_to_find_it_by_is_left_out() {
     eyes.at(canvas);
     s.handle(click(5000), &eyes, &sink).unwrap();
     assert_eq!((s.status().steps, s.status().skipped), (1, 1));
+}
+
+#[test]
+fn a_click_in_a_window_only_assumed_to_be_mirrored_is_left_out() {
+    let (mut s, mut eyes, sink) = started();
+    eyes.words = 1;
+    let ok = PointedElement {
+        window: 4306,
+        ..element("Button", "OK", VIEW, APP_PID)
+    };
+    eyes.at(ok.clone());
+    eyes.learns.replace(Some((4306, Some(ok))));
+    s.handle(click(1000), &eyes, &sink).unwrap();
+    assert!(geometry::known_mirrored(4306) && !geometry::known_for_sure(4306));
+    assert_eq!((s.status().steps, s.status().skipped), (0, 1));
 }
 
 /// An open menu as LibreOffice in Arabic shows it: a small window of its own that holds
