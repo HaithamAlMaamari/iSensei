@@ -4,6 +4,10 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
+### Fixed
+
+- When both models end up preferring one button but also say that the one first proposed with high confidence works, iSensei points at that one. It used to say "not sure".
+
 ## [0.1.4] - 2026-12-23
 
 Adds "Guide me step by step" as a preview, for desktop apps and websites in Chrome, and stops LibreOffice Calc's folder paths from being sent to your models.

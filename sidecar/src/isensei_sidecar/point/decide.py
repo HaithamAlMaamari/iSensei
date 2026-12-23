@@ -11,7 +11,8 @@ Accuracy first (a wrong point is far worse than "not sure"):
 4. They disagree: show both models only the boxes that were proposed, close up,
    and ask each again on its own. Both pick the same one, and it was first proposed
    with high confidence: point. If each keeps its own box but both say the other's
-   box also works (same action), point at that box under the same condition.
+   box also works (same action), point at that box under the same condition. The same
+   when both now prefer one box and both say that the other works.
    Otherwise say "not sure" and name the boxes, without pointing.
 5. The checker failed (no key, no credit, network): never point on the picker
    alone. Say "not sure" so the person can fix the checker. Only with no checker
@@ -558,6 +559,12 @@ class _Run:
             for x in (p2.box, c2.box):  # the picker's choice first
                 if self.endorses(p2, x) and self.endorses(c2, x) and confident(x):
                     return self.point(self.by_id[x], [p2, c2], "agreed_same_action")
+        # Both now prefer the box that nobody was sure of at first, but both also say that
+        # the one proposed with high confidence works.
+        if p2.ok and c2.ok and p2.box is not None and c2.box is not None:
+            for x in proposed:
+                if self.endorses(p2, x) and self.endorses(c2, x) and confident(x):
+                    return self.point(self.by_id[x], [p2, c2, p, c], "agreed_same_action")
         return self.not_sure("disagree")
 
     def agree(self, p: Pick, c: Pick) -> bool:
