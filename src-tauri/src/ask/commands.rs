@@ -236,7 +236,7 @@ fn note_for(outcome: &Outcome, guide: bool, next: &str) -> PointNote {
         less_sure: outcome.less_sure,
         one_model_only: outcome.one_model_only,
         disabled: outcome.target.as_ref().is_some_and(|t| !t.enabled),
-        beside: pointed.and_then(|p| p.place.part.map(|_| p.place.rect)),
+        beside: pointed.and_then(Pointed::keep_clear),
         opens: pointed.is_some_and(|p| opens_a_list(&p.chosen.control_type)),
         voice_missing: outcome.voice_missing,
         lesson: outcome.lesson.clone(),

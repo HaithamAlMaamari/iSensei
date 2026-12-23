@@ -190,6 +190,31 @@ pub struct Pointed {
     pub behind_us: bool,
 }
 
+impl Pointed {
+    /// What the words must leave in view: the grid a square is in, else [`opened`].
+    pub fn keep_clear(&self) -> Option<Rect> {
+        if self.place.part.is_some() {
+            return Some(self.place.rect);
+        }
+        let menus = if self.place.in_menu {
+            &self.menus[..]
+        } else {
+            &[]
+        };
+        opened(&self.window, menus)
+    }
+}
+
+/// The open menus and the window itself when it is a dialog, as one box.
+pub fn opened(window: &WindowInfo, menus: &[Rect]) -> Option<Rect> {
+    let dialog = window.is_dialog().then_some(window.rect);
+    menus
+        .iter()
+        .copied()
+        .chain(dialog)
+        .reduce(|a, b| a.union(&b))
+}
+
 /// Milliseconds per step of one question.
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
 #[serde(rename_all = "camelCase")]

@@ -1,7 +1,7 @@
 // What a step-by-step guide says when it is not pointing: looking, a step in words,
 // not sure, done, stopped. Mirrors Rust `ask::guide::Shown`. Pure, tested in guide.test.ts.
 
-import type { Monitor } from "./flight";
+import type { Monitor, ScreenRect } from "./flight";
 import { guideKeys } from "./keys";
 import { isolate } from "./note";
 import {
@@ -27,6 +27,8 @@ export interface GuideCard {
   outcome: Outcome | null;
   /** What is on top of the control, when it is covered. */
   cover?: Cover | null;
+  /** The menu or window that the last press opened, while looking for the next step. */
+  opened?: ScreenRect | null;
   /** iSensei looks again by itself after the person's next press. */
   looksAgain?: boolean;
   /** Name of the "next step" shortcut. */

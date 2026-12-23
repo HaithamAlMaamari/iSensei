@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ar } from "./locales/ar";
 import { en } from "./locales/en";
-import { bubbleLayout, withHeight } from "./bubble";
+import { boxOf, bubbleLayout, withHeight, type Box } from "./bubble";
 import { detectLanguage, formatNumber, i18n, initI18n } from "./index";
 import { textDirection } from "./direction";
 
@@ -154,22 +154,63 @@ describe("bubbleLayout", () => {
   });
 
   it("stays beside a whole grid of squares, on either side", () => {
-    const grid = { left: 900, right: 1050 };
+    const grid = { left: 900, top: 300, right: 1050, bottom: 540 };
     const size = withHeight(100);
     const r = bubbleLayout(mid, screen, "ltr", size, grid);
     expect([r.side, r.x]).toEqual(["right", 1062]);
     const l = bubbleLayout(mid, screen, "rtl", size, grid);
     expect([l.side, l.x]).toEqual(["left", 888]);
     // No room to its right: the other side, not over it.
-    const edge = { left: 1600, right: 1760 };
+    const edge = { left: 1600, top: 120, right: 1760, bottom: 360 };
     const at = { x: 1610, y: 160 };
     const f = bubbleLayout(at, screen, "ltr", size, edge);
     expect([f.side, f.x]).toEqual(["left", 1588]);
-    // No room on either side: next to the pointer, as always.
+    // No room anywhere: next to the pointer, as always.
     const small = { width: 500, height: 400 };
-    const wide = { left: 100, right: 400 };
+    const wide = { left: 0, top: 0, right: 500, bottom: 400 };
     expect(bubbleLayout({ x: 110, y: 90 }, small, "ltr", size, wide)).toEqual(
       bubbleLayout({ x: 110, y: 90 }, small, "ltr", size),
+    );
+  });
+
+  it("covers no open menu or window, wherever there is room", () => {
+    const size = withHeight(150);
+    // LibreOffice Writer in Arabic: the Format menu, and the Page Style window.
+    const menu = { left: 1552, top: 45, right: 1753, bottom: 687 };
+    const page = { left: 554, top: 235, right: 1366, bottom: 789 };
+    const cases: [{ x: number; y: number }, Box][] = [
+      [{ x: 1652, y: 312 }, menu],
+      [{ x: 1730, y: 670 }, menu],
+      [{ x: 1200, y: 400 }, page],
+      [{ x: 600, y: 700 }, page],
+      [{ x: 1652, y: 312 }, page], // it opened after the press on the menu
+    ];
+    for (const [at, clear] of cases) {
+      for (const dir of ["ltr", "rtl"] as const) {
+        const b = boxOf(bubbleLayout(at, screen, dir, size, clear), size);
+        const apart =
+          b.right <= clear.left ||
+          b.left >= clear.right ||
+          b.bottom <= clear.top ||
+          b.top >= clear.bottom;
+        expect(apart, `${dir} ${at.x},${at.y}`).toBe(true);
+        expect(b.left >= 0 && b.right <= 1920).toBe(true);
+        expect(b.top >= 0 && b.bottom <= 1080).toBe(true);
+        const onTip =
+          b.left < at.x + 1 &&
+          b.right > at.x &&
+          b.top <= at.y &&
+          b.bottom > at.y;
+        expect(onTip).toBe(false);
+      }
+    }
+  });
+
+  it("stays by the pointer when that covers nothing that opened", () => {
+    const size = withHeight(100);
+    const far = { left: 100, top: 100, right: 500, bottom: 300 };
+    expect(bubbleLayout(mid, screen, "ltr", size, far)).toEqual(
+      bubbleLayout(mid, screen, "ltr", size),
     );
   });
 

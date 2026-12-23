@@ -1358,3 +1358,52 @@ fn a_lessons_step_in_words_waits_for_next() {
     assert!(!fake.shown.borrow()[1].looks_again);
     assert!(fake.clock() >= Duration::from_secs(60));
 }
+
+#[test]
+fn a_window_that_opens_is_kept_clear_of_the_last_steps_words() {
+    let dialog = WindowInfo {
+        handle: 8,
+        title: "Page Style".into(),
+        owner_title: "Untitled 1".into(),
+        rect: Rect::from_xywh(90, 90, 300, 200),
+        ..window()
+    };
+    let rect = dialog.rect;
+    let fake = Fake::new(vec![
+        (3.0, press(SUM)),
+        (3.5, Act::Screen(dialog, moved_by(1))),
+        (20.0, Act::Stop),
+    ]);
+    guide(&fake, vec![sum(), bold()]);
+    assert_eq!(fake.states(), [State::Looking, State::Looking, State::Step]);
+    let shown = fake.shown.borrow();
+    assert_eq!((shown[0].opened, shown[1].opened), (None, Some(rect)));
+    // The step in it is shown beside it too.
+    let step = shown[2].outcome.as_ref().and_then(|o| o.pointed.as_ref());
+    assert_eq!(step.and_then(flow::Pointed::keep_clear), Some(rect));
+}
+
+#[test]
+fn the_words_keep_clear_of_the_open_menu_or_the_whole_grid() {
+    let menus = [
+        Rect::from_xywh(120, 100, 60, 90),
+        Rect::from_xywh(180, 120, 50, 40),
+    ];
+    let fake = Fake::new(vec![]);
+    let first = Replies::new(vec![bold()]);
+    let q = Question {
+        text: "make it bold".into(),
+        target: Target::Handle(7),
+        prefetched: None,
+        guide: None,
+        guiding: false,
+    };
+    let mut at = flow::run(&fake, &first, &q, &mut |_| {}).pointed.unwrap();
+    assert_eq!(at.keep_clear(), None); // the app's main window
+    at.menus = menus.to_vec();
+    assert_eq!(at.keep_clear(), None); // not in the menu
+    at.place.in_menu = true;
+    assert_eq!(at.keep_clear(), Some(menus[0].union(&menus[1])));
+    at.place.part = Some(Rect::from_xywh(124, 104, 4, 4));
+    assert_eq!(at.keep_clear(), Some(at.place.rect));
+}

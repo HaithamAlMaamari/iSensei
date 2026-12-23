@@ -96,6 +96,9 @@ pub struct Shown {
     pub outcome: Option<Outcome>,
     /// What is on top of the control, with the reason `covered`.
     pub cover: Option<Cover>,
+    /// While looking: the menu or the dialog that is open now, so that the last step's
+    /// words don't cover it.
+    pub opened: Option<Rect>,
     /// Nothing to point at: iSensei looks again by itself once the person has pressed
     /// something and the window has changed.
     pub looks_again: bool,
@@ -399,6 +402,23 @@ impl Guide<'_> {
                 outcome: outcome.cloned(),
                 cover,
                 looks_again,
+                opened: None,
+                next: "",
+            });
+        }
+    }
+
+    /// Still looking, and this has opened meanwhile.
+    fn show_opened(&self, opened: Option<Rect>) {
+        if self.stage.running() {
+            self.stage.show(Shown {
+                state: State::Looking,
+                reason: "",
+                language: self.language.clone(),
+                outcome: None,
+                cover: None,
+                opened,
+                looks_again: false,
                 next: "",
             });
         }
@@ -856,6 +876,7 @@ impl Guide<'_> {
         read.ok().map(|s| Look {
             all: signature(&s),
             shape: hash_of(&s, false),
+            opened: s.window.as_ref().and_then(|w| flow::opened(w, &s.menus)),
         })
     }
 
@@ -864,6 +885,7 @@ impl Guide<'_> {
     fn settle(&self, before: Option<u64>) -> Result<(u64, Option<u64>), End> {
         let start = self.stage.clock();
         let mut last: Option<u64> = None;
+        let mut opened: Option<Rect> = None;
         let mut window = self.app.handle;
         let mut away = 0;
         loop {
@@ -893,7 +915,12 @@ impl Guide<'_> {
             if let Some(w) = front {
                 window = w.handle;
             }
-            let now = self.sign(window);
+            let look = self.look(window);
+            if let Some(l) = look.filter(|l| l.opened != opened) {
+                opened = l.opened;
+                self.show_opened(opened);
+            }
+            let now = look.map(|l| l.all);
             let same = now.is_some() && now == last;
             let enough = if before.is_some() {
                 SETTLE_SAME
@@ -916,6 +943,8 @@ struct Look {
     all: u64,
     /// The same without what is in its fields.
     shape: u64,
+    /// The menus open in it, and the window itself when it is a dialog.
+    opened: Option<Rect>,
 }
 
 /// Where the pointed control is now.

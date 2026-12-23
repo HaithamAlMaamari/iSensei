@@ -152,6 +152,11 @@ const SHARED_PROCESSES: &[(&str, &[(&str, &str)])] = &[(
 )];
 
 impl WindowInfo {
+    /// A window that another one owns: a dialog, not an app's main window.
+    pub fn is_dialog(&self) -> bool {
+        !self.owner_title.trim().is_empty()
+    }
+
     /// Which app of a shared process this is ("calc" for LibreOffice Calc), or empty
     /// when the process is one app. Read from the main window's title (the owner's for
     /// a dialog), matching only fixed product names, so it holds no document or personal
