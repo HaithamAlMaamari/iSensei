@@ -8,6 +8,7 @@ import {
   type FlightEvent,
   type FrameState,
   type Point,
+  type ScreenRect,
 } from "./flight";
 import {
   i18n,
@@ -18,7 +19,7 @@ import {
 } from "../../i18n";
 import { bubbleSide, lookingLines, noteLines } from "./note";
 import { cardFades, cardLines, cardStays, type GuideCardEvent } from "./guide";
-import { bubbleLayout, withHeight } from "../../i18n/bubble";
+import { bubbleLayout, withHeight, type Box } from "../../i18n/bubble";
 import { loadFonts } from "../../i18n/fonts";
 import { directionOf } from "../../lib/app";
 import "../../lib/theme.css";
@@ -136,7 +137,7 @@ function OverlayWindow() {
   // The step is done: its words stay, the pointer goes.
   if (card) {
     return at && frame.kind === "landed" && event.note ? (
-      <NoteBubble at={at} event={event} looking />
+      <NoteBubble at={at} event={event} looking opened={card.card.opened} />
     ) : null;
   }
 
@@ -267,10 +268,13 @@ function NoteBubble({
   at,
   event,
   looking = false,
+  opened,
 }: {
   at: Point;
   event: FlightEvent;
   looking?: boolean;
+  /** What the last press opened, which the words must not cover. */
+  opened?: ScreenRect | null;
 }) {
   const note = event.note;
   const [ref, height] = useHeight();
@@ -280,17 +284,13 @@ function NoteBubble({
   const lines = looking ? lookingLines(note) : noteLines(note);
   const dir = lang === "ar" ? "rtl" : "ltr";
   const monitor = event.monitor;
+  const clear = opened ?? note.beside;
   const b = bubbleLayout(
     at,
     { width: window.innerWidth, height: window.innerHeight },
     bubbleSide(note, dir, looking),
     withHeight(height),
-    note.beside
-      ? {
-          left: toLocal({ x: note.beside.left, y: 0 }, monitor).x,
-          right: toLocal({ x: note.beside.right, y: 0 }, monitor).x,
-        }
-      : undefined,
+    clear ? localBox(clear, monitor) : undefined,
   );
   return (
     <div
@@ -312,6 +312,12 @@ function NoteBubble({
       ))}
     </div>
   );
+}
+
+function localBox(r: ScreenRect, monitor: FlightEvent["monitor"]): Box {
+  const from = toLocal({ x: r.left, y: r.top }, monitor);
+  const to = toLocal({ x: r.right, y: r.bottom }, monitor);
+  return { left: from.x, top: from.y, right: to.x, bottom: to.y };
 }
 
 /** A guide's message with no pointer, near the bottom of the screen. */

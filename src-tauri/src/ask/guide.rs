@@ -16,12 +16,12 @@ use serde::Serialize;
 use serde_json::{Value, json};
 
 use super::again::{self, Place, value_at};
-use super::flow::{self, Brain, Eyes, Kind, Outcome, Question, recheck_options};
+use super::flow::{self, Brain, Cover, Eyes, Kind, Outcome, Question, recheck_options};
 use super::on_top::{OnTop, has_own_press, on_top};
 use super::recheck::{Chosen, Recheck, recheck, same_text};
 use crate::see::is_browser;
 use crate::see::platform::{PointedElement, SeeError, Target};
-use crate::see::types::{Rect, Snapshot, UiNode, WindowInfo};
+use crate::see::types::{Candidate, Rect, Snapshot, UiNode, WindowInfo};
 
 /// Most paid questions in one guide, the first included.
 pub const MAX_STEPS: u32 = 15;
@@ -49,6 +49,13 @@ const SETTLE_SAME: Duration = Duration::from_millis(1500);
 /// The same, when there is nothing to compare the window with.
 const SETTLE_BLIND: Duration = Duration::from_millis(1000);
 const SETTLE_MAX: Duration = Duration::from_secs(10);
+
+/// Paid looks in a row that iSensei takes by itself while it finds nothing to point at.
+/// After that it waits for the "next" shortcut.
+const MAX_OWN_LOOKS: u32 = 3;
+/// How long a changed window must stay the same before such a look, and how long when only
+/// what is in its fields changed: the person may still be typing.
+const REST: Duration = Duration::from_secs(1);
 
 /// What the person did.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -87,6 +94,14 @@ pub struct Shown {
     /// Language of the question, for the fixed wording.
     pub language: String,
     pub outcome: Option<Outcome>,
+    /// What is on top of the control, with the reason `covered`.
+    pub cover: Option<Cover>,
+    /// While looking: the menu or the dialog that is open now, so that the last step's
+    /// words don't cover it.
+    pub opened: Option<Rect>,
+    /// Nothing to point at: iSensei looks again by itself once the person has pressed
+    /// something and the window has changed.
+    pub looks_again: bool,
     /// Name of the "next step" shortcut; the stage knows it.
     pub next: &'static str,
 }
@@ -186,7 +201,7 @@ impl Trail {
 }
 
 /// How waiting for one step ended.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 enum End {
     /// The person did it.
     Done {
@@ -194,6 +209,11 @@ enum End {
     },
     /// It is no longer on screen, or can't be shown: look again.
     Again,
+    /// The person went on by themselves and the window shows something new: look again.
+    /// Whether they did the step isn't known, so it is never told as done.
+    Changed,
+    /// Nothing is on top of it any more: point at it.
+    Clear(flow::ScreenPoint),
     Stop(&'static str),
     /// Stopped by the person: show nothing more.
     Quiet,
@@ -235,26 +255,51 @@ impl Guide<'_> {
         let mut asked = 1;
         // A second look that found nothing: this page keeps moving, so don't pay for more.
         let mut in_vain = false;
+        // Looks iSensei took by itself since it last had something to point at, and the
+        // screens on which the models found nothing meanwhile.
+        let mut own_looks = 0;
+        let mut found_nothing: Vec<u64> = Vec::new();
+        let mut asked_about: Option<u64> = None;
         loop {
             trail.follow(&out);
+            if out.kind == Kind::Point {
+                own_looks = 0;
+                found_nothing.clear();
+            } else if let Some(screen) = asked_about {
+                found_nothing.push(screen);
+            }
             let end = if out.kind == Kind::Point {
                 if !shown {
                     self.show(State::Step, "", Some(&out));
                 }
                 self.wait_for_press(&mut out)
+            } else if out.hidden.is_some() {
+                self.show(State::Unsure, "", Some(&out));
+                found_nothing.extend(out.hidden.as_ref().map(|p| p.seen));
+                let looks = (own_looks < MAX_OWN_LOOKS).then_some(&found_nothing);
+                self.wait_for_clear(&mut out, looks)
             } else {
                 let state = if out.step_in_words && out.kind == Kind::Answer {
                     State::Words
                 } else {
                     State::Unsure
                 };
-                self.show(state, "", Some(&out));
-                self.wait_for_next(&out)
+                // A lesson or a page goes from step to step: it can't tell from the window
+                // that a step in words was done.
+                let follows = out.step_in_words && (out.lesson.is_some() || out.doc.is_some());
+                let looks = own_looks < MAX_OWN_LOOKS && !follows;
+                self.show_with(state, "", Some(&out), None, looks);
+                self.wait_for_next(&out, looks.then_some(&found_nothing), false)
             };
             shown = false;
             match end {
                 End::Done { typed } => trail.push(&out, typed),
-                End::Again => {}
+                End::Again => own_looks = 0,
+                End::Changed => own_looks += 1,
+                End::Clear(at) => {
+                    out.uncover(at);
+                    continue;
+                }
                 End::Stop(why) => return self.show(State::Stopped, why, None),
                 End::Quiet => return,
             }
@@ -275,6 +320,7 @@ impl Guide<'_> {
                     Err(_) => return,
                 };
                 asked += 1;
+                asked_about = before;
                 let settled = self.stage.clock();
                 out = self.ask(window, &trail);
                 let t = &out.timings;
@@ -305,6 +351,7 @@ impl Guide<'_> {
                 if !look_again {
                     break;
                 }
+                found_nothing.extend(before);
             }
             if out.done {
                 return self.show(State::Done, "", Some(&out));
@@ -323,22 +370,57 @@ impl Guide<'_> {
             target: Target::Handle(window),
             prefetched: None,
             guide: trail.to_json(),
+            guiding: true,
         };
         let mut out = flow::run(self.stage, self.brain, &q, &mut |_| {});
         if out.pointed.as_ref().is_some_and(|p| p.behind_us) {
             // One of iSensei's own windows is over the control and stays there.
-            out.cover();
+            out.cover(Cover {
+                name: String::new(),
+                ours: true,
+            });
         }
         out
     }
 
     fn show(&self, state: State, reason: &'static str, outcome: Option<&Outcome>) {
+        let cover = outcome.and_then(|o| o.cover.clone());
+        self.show_with(state, reason, outcome, cover, false);
+    }
+
+    fn show_with(
+        &self,
+        state: State,
+        reason: &'static str,
+        outcome: Option<&Outcome>,
+        cover: Option<Cover>,
+        looks_again: bool,
+    ) {
         if self.stage.running() {
             self.stage.show(Shown {
                 state,
                 reason,
                 language: self.language.clone(),
                 outcome: outcome.cloned(),
+                cover,
+                looks_again,
+                opened: None,
+                next: "",
+            });
+        }
+    }
+
+    /// Still looking, and this has opened meanwhile.
+    fn show_opened(&self, opened: Option<Rect>) {
+        if self.stage.running() {
+            self.stage.show(Shown {
+                state: State::Looking,
+                reason: "",
+                language: self.language.clone(),
+                outcome: None,
+                cover: None,
+                opened,
+                looks_again: false,
                 next: "",
             });
         }
@@ -536,7 +618,8 @@ impl Guide<'_> {
                 if let Some(why) = trouble {
                     if lost != trouble && (why == "gone" || missing >= SURE) {
                         lost = trouble;
-                        self.show(State::Unsure, why, None);
+                        let by = (why == "covered").then(|| flow::cover_of(self.stage, &pointed));
+                        self.show_with(State::Unsure, why, None, by, false);
                     }
                     continue;
                 }
@@ -552,8 +635,89 @@ impl Guide<'_> {
         }
     }
 
-    /// Nothing to point at: wait until the person says "next".
-    fn wait_for_next(&self, out: &Outcome) -> End {
+    /// Something is on top of the control: wait until it is gone. The models chose the
+    /// control on another screen if anything else has changed meanwhile: then there is
+    /// nothing to point at, as in [`Self::wait_for_next`].
+    fn wait_for_clear(&self, out: &mut Outcome, seen: Option<&Vec<u64>>) -> End {
+        let Some(p) = out.hidden.clone() else {
+            return End::Again;
+        };
+        let mut pressed = false;
+        let mut last = self.stage.clock();
+        let mut next_look = last + LOOK_EVERY;
+        let mut away = 0;
+        loop {
+            let event = self.stage.wait(POLL);
+            if !self.stage.running() {
+                return End::Quiet;
+            }
+            let now = self.stage.clock();
+            match event {
+                Some(Event::Next) => return End::Again,
+                Some(Event::Press { .. }) => {
+                    last = now;
+                    pressed = true;
+                }
+                None => {}
+            }
+            if now.saturating_sub(last) >= IDLE {
+                return End::Stop("idle");
+            }
+            if now < next_look {
+                continue;
+            }
+            next_look = now + LOOK_EVERY;
+            away = if self.other_app(self.stage.front().as_ref()) {
+                away + 1
+            } else {
+                0
+            };
+            if away >= SURE {
+                return End::Stop("other_app");
+            }
+            if away > 0 {
+                continue;
+            }
+            let look = |x: i32, y: i32| self.stage.element_at(x, y);
+            if let OnTop::Clear(at) = on_top(&p.chosen, &p.place, std::process::id(), look) {
+                let read = Target::Handle(p.window.handle);
+                let unchanged = self
+                    .stage
+                    .read(read, &recheck_options())
+                    .is_ok_and(|now| match p.beside {
+                        Some(b) => signature_beside(&now, &b.over) == b.seen,
+                        None => signature(&now) == p.seen,
+                    });
+                let same = unchanged && matches!(self.find(&p), Found::Same(_));
+                if same {
+                    return End::Clear(at);
+                }
+                out.reason = "window_changed".into();
+                (out.hidden, out.cover) = (None, None);
+                if !pressed || seen.is_none() {
+                    self.show_with(State::Unsure, "", Some(out), None, seen.is_some());
+                }
+                return self.wait_for_next(out, seen, pressed);
+            }
+        }
+    }
+
+    /// Nothing to point at: wait until the person says "next", or has pressed something
+    /// and the window shows a screen the models haven't seen yet. `seen`: the screens on
+    /// which they found nothing; `None` to wait for "next" only. `pressed`: the person has
+    /// already pressed something since.
+    fn wait_for_next(&self, out: &Outcome, seen: Option<&Vec<u64>>, mut pressed: bool) -> End {
+        let mut known = seen.cloned().unwrap_or_default();
+        // The last read of the window, and until when it has to stay like that.
+        let mut still: Option<(Look, Duration)> = None;
+        if seen.is_some()
+            && let Some(look) = self.stage.front().and_then(|w| self.look(w.handle))
+        {
+            if known.is_empty() {
+                known.push(look.all);
+            }
+            still = Some((look, self.stage.clock() + REST));
+        }
         let start = self.stage.clock();
         let mut next_look = start + LOOK_EVERY;
         let (mut away, mut last) = (0, start);
@@ -569,23 +733,49 @@ impl Guide<'_> {
                     return End::Done { typed: false };
                 }
                 Some(Event::Next) => return End::Again,
-                Some(Event::Press { .. }) => last = now,
+                Some(Event::Press { .. }) => {
+                    last = now;
+                    pressed = true;
+                }
                 None => {}
             }
             if now.saturating_sub(last) >= IDLE {
                 return End::Stop("idle");
             }
-            if now >= next_look {
-                next_look = now + LOOK_EVERY;
-                away = if self.other_app(self.stage.front().as_ref()) {
-                    away + 1
-                } else {
-                    0
-                };
-                if away >= SURE {
-                    return End::Stop("other_app");
-                }
+            if now < next_look {
+                continue;
             }
+            next_look = now + LOOK_EVERY;
+            let front = self.stage.front();
+            away = if self.other_app(front.as_ref()) {
+                away + 1
+            } else {
+                0
+            };
+            if away >= SURE {
+                return End::Stop("other_app");
+            }
+            if away > 0 || !pressed || seen.is_none() {
+                continue;
+            }
+            let Some(look) = front.and_then(|w| self.look(w.handle)) else {
+                still = None;
+                continue;
+            };
+            still = match still {
+                Some((before, until)) if before == look => {
+                    if now >= until && !known.contains(&look.all) {
+                        return End::Changed;
+                    }
+                    Some((before, until))
+                }
+                // They may still be typing, whatever else changes with it (a word count).
+                Some((before, until)) if before.other_text(&look) => {
+                    Some((look, until.max(now + TYPING_REST)))
+                }
+                Some((_, until)) => Some((look, until.max(now + REST))),
+                None => Some((look, now + REST)),
+            };
         }
     }
 
@@ -701,8 +891,16 @@ impl Guide<'_> {
     }
 
     fn sign(&self, window: u64) -> Option<u64> {
+        self.look(window).map(|l| l.all)
+    }
+
+    fn look(&self, window: u64) -> Option<Look> {
         let read = self.stage.read(Target::Handle(window), &recheck_options());
-        read.ok().map(|s| signature(&s))
+        read.ok().map(|s| Look {
+            all: signature(&s),
+            texts: texts(&s),
+            opened: s.window.as_ref().and_then(|w| flow::opened(w, &s.menus)),
+        })
     }
 
     /// Waits until the app has reacted and two looks in a row are the same, and returns
@@ -710,6 +908,7 @@ impl Guide<'_> {
     fn settle(&self, before: Option<u64>) -> Result<(u64, Option<u64>), End> {
         let start = self.stage.clock();
         let mut last: Option<u64> = None;
+        let mut opened: Option<Rect> = None;
         let mut window = self.app.handle;
         let mut away = 0;
         loop {
@@ -739,7 +938,12 @@ impl Guide<'_> {
             if let Some(w) = front {
                 window = w.handle;
             }
-            let now = self.sign(window);
+            let look = self.look(window);
+            if let Some(l) = look.as_ref().filter(|l| l.opened != opened) {
+                opened = l.opened;
+                self.show_opened(opened);
+            }
+            let now = look.map(|l| l.all);
             let same = now.is_some() && now == last;
             let enough = if before.is_some() {
                 SETTLE_SAME
@@ -754,6 +958,41 @@ impl Guide<'_> {
             last = now;
         }
     }
+}
+
+/// What a window shows, as [`signature`] tells it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct Look {
+    all: u64,
+    /// Which control has a text, and what the text is, in this window. Hashes only.
+    texts: Vec<(u64, u64)>,
+    /// The menus open in it, and the window itself when it is a dialog.
+    opened: Option<Rect>,
+}
+
+impl Look {
+    /// A field that is in both has another text.
+    fn other_text(&self, then: &Self) -> bool {
+        let differs = |(c, t): &(u64, u64)| then.texts.iter().any(|(d, u)| c == d && t != u);
+        self.texts.iter().any(differs)
+    }
+}
+
+/// The texts in the fields of a window, each with which field it is.
+fn texts(s: &Snapshot) -> Vec<(u64, u64)> {
+    let window = s.window.as_ref().map(|w| w.handle);
+    let fields = s.candidates.iter().filter(|c| {
+        c.value.is_some() || matches!(c.control_type.as_str(), "Edit" | "ComboBox" | "Spinner")
+    });
+    let mut same = std::collections::HashMap::new();
+    fields
+        .map(|c| {
+            let nth = same.entry((&c.control_type, &c.name)).or_insert(0u32);
+            *nth += 1;
+            let which = hash(&(window, &c.control_type, &c.name, *nth));
+            (which, hash(&c.value.clone().unwrap_or_default()))
+        })
+        .collect()
 }
 
 /// Where the pointed control is now.
@@ -885,11 +1124,22 @@ fn still_there(
 }
 
 /// A number that changes when what is on screen changes: which window, and the names,
-/// places and states of its controls. Kept in memory only.
+/// places and states of its controls. Kept in memory only. It goes by the boxes the app
+/// told, so learning that they are mirrored does not make it another screen.
 pub fn signature(s: &Snapshot) -> u64 {
+    hash_of(s, s.as_told.as_ref().unwrap_or(&s.candidates), None)
+}
+
+/// The same without the controls that lie inside `over`.
+pub fn signature_beside(s: &Snapshot, over: &Rect) -> u64 {
+    hash_of(s, &s.candidates, Some(over))
+}
+
+fn hash_of(s: &Snapshot, all: &[Candidate], without: Option<&Rect>) -> u64 {
     let mut h = DefaultHasher::new();
     s.window.as_ref().map(|w| w.handle).hash(&mut h);
-    for c in &s.candidates {
+    let shows = |r: &Rect| without.is_none_or(|w| r.fraction_inside(w) < 1.0);
+    for c in all.iter().filter(|c| shows(&c.rect)) {
         c.control_type.hash(&mut h);
         c.name.hash(&mut h);
         c.enabled.hash(&mut h);

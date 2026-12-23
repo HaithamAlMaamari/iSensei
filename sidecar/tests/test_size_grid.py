@@ -4,15 +4,16 @@ from __future__ import annotations
 
 import asyncio
 import json
+import sys
 from typing import Any
 
 import pytest
 
 from isensei_sidecar.brain.types import ImagePart
-from isensei_sidecar.point import Decision, PointRequest, decide
+from isensei_sidecar.point import Decision, PointRequest, SizeAhead, decide
 from isensei_sidecar.point.geometry import Rect
 from isensei_sidecar.point.replay import ReplayBrain
-from isensei_sidecar.point.size_grid import SizeGrid
+from isensei_sidecar.point.size_grid import SIZE_SYSTEM, SizeGrid
 from tests.point_fixtures import WINDOW, reply, snapshot
 
 GRID = 20
@@ -107,3 +108,151 @@ def test_no_square_unless_both_read_the_same_size(picker: str, checker: str, rea
 def test_only_the_size_grid_is_one() -> None:
     snap = PointRequest.from_json({"question": "x", "snapshot": snapshot("en")}).snapshot
     assert not any(SizeGrid.of(c) for c in snap.candidates)
+
+
+# --- the size read while the person presses the Table button ---
+
+PRESSED = {"name": "table", "control_type": "SplitButton", "typed": False}
+GOAL = "A table with 5 columns"
+
+
+def writer(grids: int = 0, button: str = "Table", module: str = "writer") -> dict[str, Any]:
+    snap: dict[str, Any] = snapshot("en")
+    snap["window"]["module"] = module
+    snap["candidates"][6] |= {"name": button, "control_type": "SplitButton"}
+    grid = {
+        "source": "uia",
+        "control_type": "Custom",
+        "name": "Table",
+        "value": LTR,
+        "rect": AT.to_json(),
+    }
+    snap["candidates"] += [{"id": GRID + i, **grid} for i in range(grids)]
+    return snap
+
+
+def table_guide(
+    then: list[tuple[str, str]],
+    sizes: tuple[str, str] = (size(5, None), size(5, None)),
+    first: dict[str, Any] | None = None,
+    second: dict[str, Any] | None = None,
+    **guide: Any,
+) -> tuple[Decision, list[str]]:
+    """Two questions of a guide, with time for the size in between. Returns the second
+    answer and what the models were asked: `full` questions and `size` ones."""
+    replies = [(reply(7), reply(7)), sizes, *then]
+    brain = ReplayBrain({"picker": [r[0] for r in replies], "checker": [r[1] for r in replies]})
+    one = {"question": GOAL, "snapshot": writer(), "guiding": True, **(first or {})}
+    two = {
+        "question": GOAL,
+        "snapshot": writer(1),
+        "guiding": True,
+        "guide": {"steps": [PRESSED], **guide},
+        **(second or {}),
+    }
+
+    async def go() -> Decision:
+        ahead = SizeAhead()
+        request = PointRequest.from_json(one)
+        ahead.start(brain, request, await decide(brain, request, ahead))
+        await asyncio.sleep(0)
+        await asyncio.sleep(0)
+        return await decide(brain, PointRequest.from_json(two), ahead)
+
+    d = asyncio.run(go())
+    asked = ["size" if r.system == SIZE_SYSTEM else "full" for _, r in brain.requests]
+    return d, asked
+
+
+GRID_REPLY = (reply(GRID), reply(GRID))
+BOLD_REPLY = (reply(7), reply(7))
+
+
+def test_the_size_is_read_while_the_person_presses_the_button() -> None:
+    d, asked = table_guide([GRID_REPLY], doc={"file": "tables.md", "section": "Add"})
+    assert d.action == "point" and "column 5, row 2" in d.explanation
+    assert asked == ["full", "size", "full"]
+
+
+def test_a_size_that_could_not_be_read_ahead_is_asked_for_again() -> None:
+    again = (size(5, None), size(5, None))
+    d, asked = table_guide([GRID_REPLY, again], sizes=("!timeout", size(5, None)))
+    assert d.action == "point" and asked == ["full", "size", "full", "size"]
+
+
+@pytest.mark.parametrize(
+    "first",
+    [
+        {"guiding": False},
+        {"snapshot": writer(button="Jumble")},
+        {"snapshot": writer(module="calc")},
+        {"snapshot": writer(1)},
+    ],
+)
+def test_the_size_is_read_ahead_only_for_the_table_button(first: dict[str, Any]) -> None:
+    sizes = (size(5, None), size(5, None))
+    d, asked = table_guide([sizes], (reply(GRID), reply(GRID)), first)
+    assert d.action == "point" and asked == ["full", "full", "size"]
+
+
+def test_a_size_read_for_another_goal_is_not_used() -> None:
+    ten = (size(10, None), size(10, None))
+    d, asked = table_guide([GRID_REPLY, ten], second={"question": "A table with 10 columns"})
+    assert "column 10" in d.explanation and asked == ["full", "size", "full", "size"]
+
+
+def test_a_slow_size_is_not_waited_for(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(sys.modules[SizeAhead.__module__], "SIZE_AHEAD_SECONDS", 0.01)
+
+    async def go() -> Any:
+        ahead = SizeAhead()
+        ahead._question = GOAL
+        ahead._task = asyncio.create_task(asyncio.sleep(5, ()))
+        return await ahead.take(GOAL)
+
+    assert asyncio.run(go()) is None
+
+
+# --- the square of the grid that the Table button has just opened ---
+
+
+def test_the_square_shows_after_the_press_without_asking_about_the_screen() -> None:
+    d, asked = table_guide([])
+    assert d.action == "point" and d.reason == "opened_grid"
+    assert d.explanation.startswith("Press the square in column 5, row 2,")
+    assert [r.kind for r in d.rounds] == ["size"]
+    assert asked == ["full", "size"]
+
+
+@pytest.mark.parametrize(
+    "sizes",
+    [
+        (size(None, None), size(None, None)),
+        (size(5, None), size(5, 5)),
+        (size(5, None, "low"), size(5, None)),
+        (size(12, None), size(12, None)),
+    ],
+)
+def test_without_an_agreed_size_the_screen_is_asked_about(sizes: tuple[str, str]) -> None:
+    d, asked = table_guide([BOLD_REPLY], sizes)
+    assert d.target is not None and d.target.id == 7
+    assert [r.kind for r in d.rounds] == ["full"] and asked == ["full", "size", "full"]
+
+
+@pytest.mark.parametrize(
+    "guide",
+    [
+        {"steps": [PRESSED, {"name": "Bold", "control_type": "Button"}]},
+        {"steps": [{"name": "Table", "control_type": "MenuItem"}]},
+        {"doc": {"file": "tables.md", "section": "Add"}},
+        {"lesson": {"id": "tables", "step": 1}},
+    ],
+)
+def test_a_grid_opened_some_other_way_is_asked_about(guide: dict[str, Any]) -> None:
+    d, asked = table_guide([BOLD_REPLY], **guide)
+    assert d.target is not None and d.target.id == 7 and asked == ["full", "size", "full"]
+
+
+def test_two_grids_are_asked_about() -> None:
+    d, asked = table_guide([BOLD_REPLY], second={"snapshot": writer(2)})
+    assert d.target is not None and d.target.id == 7 and asked == ["full", "size", "full"]

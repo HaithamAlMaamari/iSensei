@@ -13,12 +13,16 @@ from typing import Any
 
 from isensei_sidecar.point.geometry import Rect
 from isensei_sidecar.point.prompt import BadReplyError, clean_question, json_object
-from isensei_sidecar.point.types import Candidate, Language
+from isensei_sidecar.point.types import Candidate, Language, Snapshot
 
 # What `see` writes as the grid's value (`popups.rs`, TABLE_SIZES).
 _SIZES = re.compile(r"sizes: (\d+) columns x (\d+) rows(, from right)?")
 # A table with no size given gets this many of each: small, and easy to add to.
 UNSAID = 2
+
+# The toolbar button that opens the grid. The grid takes its name (`popups.rs`).
+GRID_OPENERS = ("Button", "SplitButton")
+_TABLE_BUTTONS = ("table", "جدول")
 
 
 @dataclass(frozen=True)
@@ -42,6 +46,16 @@ class SizeGrid:
             grid.left + round((column + 1) * w),
             grid.top + round(rows * h),
         )
+
+
+def opens_size_grid(snap: Snapshot, control_type: str, name: str) -> bool:
+    """Whether pressing this control in Writer opens the grid. Used to read the size ahead;
+    a wrong guess costs two short questions and points at nothing."""
+    return (
+        snap.module == "writer"
+        and control_type in GRID_OPENERS
+        and name.strip().casefold() in _TABLE_BUTTONS
+    )
 
 
 SIZE_SCHEMA: dict[str, Any] = {

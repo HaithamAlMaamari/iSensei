@@ -199,6 +199,7 @@ mod tests {
             candidates: vec![],
             warnings: vec![],
             ocr_languages: vec![],
+            as_told: None,
             timings: Timings::default(),
         }
     }

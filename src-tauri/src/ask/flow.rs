@@ -10,7 +10,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
 use super::again::Around;
-use super::guide::signature;
+use super::guide::{signature, signature_beside};
 use super::on_top::{OnTop, Place, on_top};
 use super::recheck::{Chosen, Recheck, recheck};
 use crate::see::ReadOptions;
@@ -27,6 +27,11 @@ pub trait Eyes {
     fn element_at(&self, x: i32, y: i32) -> Result<Option<PointedElement>, SeeError> {
         let _ = (x, y);
         Err(SeeError::NotSupported)
+    }
+    /// This top-level window, to say what is on top of a control.
+    fn window(&self, handle: u64) -> Option<WindowInfo> {
+        let _ = handle;
+        None
     }
 }
 
@@ -151,6 +156,29 @@ pub struct Outcome {
     /// What `point` is on, to check it again and to follow it in a guide.
     #[serde(skip)]
     pub pointed: Option<Pointed>,
+    /// What is on top of the control, when that is why it isn't pointed at.
+    pub cover: Option<Cover>,
+    /// That control, to point at once nothing is on top of it.
+    #[serde(skip)]
+    pub hidden: Option<Pointed>,
+}
+
+/// What is on top of a control. Shown on this screen only: never spoken, sent or kept.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
+pub struct Cover {
+    /// The window's title when it is the same app's, else only the name of its app: a
+    /// title can say what the person is reading there. Empty when it can't be told.
+    pub name: String,
+    /// It is one of iSensei's own windows.
+    pub ours: bool,
+}
+
+/// What an app's window showed around another window that lay over it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Beside {
+    pub over: Rect,
+    /// [`super::guide::signature_beside`] of the app's window.
+    pub seen: u64,
 }
 
 /// The control the pointer is on, as last checked. Never leaves the core.
@@ -165,9 +193,37 @@ pub struct Pointed {
     pub around: Around,
     /// [`super::guide::signature`] of that window, to tell when it changes.
     pub seen: u64,
+    /// The same without what lies under the window on top of the control, whose own
+    /// buttons can be listed with the app's. Set when it is known.
+    pub beside: Option<Beside>,
     /// One of iSensei's own windows hid the control from the check, so look again once
     /// the question box is hidden, before pointing.
     pub behind_us: bool,
+}
+
+impl Pointed {
+    /// What the words must leave in view: the grid a square is in, else [`opened`].
+    pub fn keep_clear(&self) -> Option<Rect> {
+        if self.place.part.is_some() {
+            return Some(self.place.rect);
+        }
+        let menus = if self.place.in_menu {
+            &self.menus[..]
+        } else {
+            &[]
+        };
+        opened(&self.window, menus)
+    }
+}
+
+/// The open menus and the window itself when it is a dialog, as one box.
+pub fn opened(window: &WindowInfo, menus: &[Rect]) -> Option<Rect> {
+    let dialog = window.is_dialog().then_some(window.rect);
+    menus
+        .iter()
+        .copied()
+        .chain(dialog)
+        .reduce(|a, b| a.union(&b))
 }
 
 /// Milliseconds per step of one question.
@@ -212,17 +268,29 @@ impl Outcome {
             step_in_words: false,
             guiding: false,
             pointed: None,
+            cover: None,
+            hidden: None,
         }
     }
 }
 
 impl Outcome {
     /// Something else would take the press: say so instead of pointing.
-    pub fn cover(&mut self) {
+    pub fn cover(&mut self, by: Cover) {
         self.kind = Kind::Changed;
         self.reason = "covered".into();
         self.point = None;
-        self.pointed = None;
+        self.hidden = self.pointed.take();
+        self.cover = Some(by);
+    }
+
+    /// Nothing is on top of the control any more: point at it after all.
+    pub fn uncover(&mut self, at: ScreenPoint) {
+        self.kind = Kind::Point;
+        self.reason.clear();
+        self.point = Some(at);
+        self.pointed = self.hidden.take();
+        self.cover = None;
     }
 }
 
@@ -236,6 +304,9 @@ pub struct Question {
     pub prefetched: Option<Snapshot>,
     /// The steps done so far, when this is a later question of a step-by-step guide.
     pub guide: Option<Value>,
+    /// The person asked to be guided, also at the first question. Lets the sidecar get
+    /// ready for the next step; the models aren't told.
+    pub guiding: bool,
 }
 
 /// Longest question the sidecar accepts.
@@ -389,23 +460,36 @@ fn run_timed(
             place.part = part_of(&chosen.rect, &picked.rect, &rect);
             let look = |x, y| eyes.element_at(x, y);
             let found = on_top(&chosen, &place, std::process::id(), look);
+            // Where it is now: the window may have moved since the first read.
+            let chosen = Chosen { rect, ..chosen };
+            let beside = matches!(found, OnTop::Covered)
+                .then(|| window_over(eyes, &place))
+                .flatten()
+                .map(|w| Beside {
+                    over: w.rect,
+                    seen: signature_beside(&after, &w.rect),
+                });
+            let pointed = Pointed {
+                beside,
+                around: Around::new(&chosen, &after.nodes),
+                chosen,
+                place,
+                seen: signature(&after),
+                window: after.window.unwrap_or(window),
+                menus: after.menus,
+                behind_us: matches!(found, OnTop::BehindUs(_)),
+            };
             match found {
                 OnTop::Clear(p) | OnTop::BehindUs(p) => {
                     out.kind = Kind::Point;
                     out.point = Some(p);
-                    // Where it is now: the window may have moved since the first read.
-                    let chosen = Chosen { rect, ..chosen };
-                    out.pointed = Some(Pointed {
-                        around: Around::new(&chosen, &after.nodes),
-                        chosen,
-                        place,
-                        seen: signature(&after),
-                        window: after.window.unwrap_or(window),
-                        menus: after.menus,
-                        behind_us: matches!(found, OnTop::BehindUs(_)),
-                    });
+                    out.pointed = Some(pointed);
                 }
-                OnTop::Covered => out.cover(),
+                OnTop::Covered => {
+                    let by = cover_of(eyes, &pointed);
+                    out.pointed = Some(pointed);
+                    out.cover(by);
+                }
             }
         }
         Recheck::Changed(code) => {
@@ -415,6 +499,38 @@ fn run_timed(
     }
     t.recheck = ms(step);
     out
+}
+
+/// The window that lies over a control, when it isn't the control's own.
+fn window_over(eyes: &dyn Eyes, place: &Place) -> Option<WindowInfo> {
+    let (x, y) = place.part.unwrap_or(place.rect).center();
+    let at = eyes.element_at(x.round() as i32, y.round() as i32).ok()??;
+    (at.window != place.window)
+        .then(|| eyes.window(at.window))
+        .flatten()
+}
+
+/// What is on top of a control that can't be pointed at.
+pub fn cover_of(eyes: &dyn Eyes, p: &Pointed) -> Cover {
+    let (x, y) = p.place.part.unwrap_or(p.place.rect).center();
+    let Ok(Some(at)) = eyes.element_at(x.round() as i32, y.round() as i32) else {
+        return Cover::default();
+    };
+    if at.process_id == std::process::id() {
+        return Cover {
+            name: String::new(),
+            ours: true,
+        };
+    }
+    if at.window == p.place.window {
+        return Cover::default(); // a pop-up inside the page or the window
+    }
+    let name = match eyes.window(at.window) {
+        Some(w) if w.process_id == p.window.process_id => w.title.trim().to_owned(),
+        Some(w) => w.app_label(),
+        None => String::new(),
+    };
+    Cover { name, ours: false }
 }
 
 /// The brain can choose a part of a control, such as one square of a size grid. Where that
@@ -468,6 +584,9 @@ pub fn request(q: &Question, snap: &Snapshot) -> Value {
     let mut request = json!({ "question": text, "snapshot": snapshot });
     if let Some(guide) = &q.guide {
         request["guide"] = guide.clone();
+    }
+    if q.guiding {
+        request["guiding"] = json!(true);
     }
     request
 }

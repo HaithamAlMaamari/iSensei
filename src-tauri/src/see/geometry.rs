@@ -47,7 +47,7 @@ pub struct Votes {
 /// Fewest agreeing elements for a verdict.
 const MIN_VOTES: usize = 3;
 
-fn mirror(r: &Rect, axis: f64) -> Rect {
+pub(super) fn mirror(r: &Rect, axis: f64) -> Rect {
     let l = (2.0 * axis - f64::from(r.right)).round() as i32;
     let rr = (2.0 * axis - f64::from(r.left)).round() as i32;
     Rect::new(l, r.top, rr, r.bottom)
@@ -243,6 +243,14 @@ pub fn remember(window: &WindowInfo, verdict: Verdict) {
             at: Instant::now(),
         },
     );
+}
+
+/// Whether [`recall`] has a mirrored verdict for this window: a quick look first, without
+/// asking the OS about the window.
+pub fn known_mirrored(handle: u64) -> bool {
+    let guard = CACHE.lock().ok();
+    let cached = guard.as_ref().and_then(|g| g.as_ref()?.get(&handle));
+    cached.is_some_and(|c| c.axis_from_left.is_some())
 }
 
 /// The last verdict for this window, if recent.

@@ -289,7 +289,11 @@ pub fn element_at_within(
     std::thread::Builder::new()
         .name("isensei-on-top".into())
         .spawn(move || {
-            let _ = tx.send(crate::see::platform::backend().element_at(x, y));
+            let _ = tx.send(crate::see::element_at(
+                &crate::see::platform::backend(),
+                x,
+                y,
+            ));
         })
         .map_err(|e| SeeError::Os(e.to_string()))?;
     rx.recv_timeout(timeout)

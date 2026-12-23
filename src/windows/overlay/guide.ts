@@ -1,10 +1,16 @@
 // What a step-by-step guide says when it is not pointing: looking, a step in words,
 // not sure, done, stopped. Mirrors Rust `ask::guide::Shown`. Pure, tested in guide.test.ts.
 
-import type { Monitor } from "./flight";
+import type { Monitor, ScreenRect } from "./flight";
 import { guideKeys } from "./keys";
 import { isolate } from "./note";
-import { describeOutcome, type Line, type Outcome } from "../question/outcome";
+import {
+  coverLine,
+  describeOutcome,
+  type Cover,
+  type Line,
+  type Outcome,
+} from "../question/outcome";
 import { spokenText, type Lookup, type Speech } from "../question/speech";
 
 export type GuideState =
@@ -19,6 +25,12 @@ export interface GuideCard {
   /** Language of the question; the card's fixed wording follows it. */
   language: string;
   outcome: Outcome | null;
+  /** What is on top of the control, when it is covered. */
+  cover?: Cover | null;
+  /** The menu or window that the last press opened, while looking for the next step. */
+  opened?: ScreenRect | null;
+  /** iSensei looks again by itself after the person's next press. */
+  looksAgain?: boolean;
   /** Name of the "next step" shortcut. */
   next: string;
 }
@@ -54,12 +66,23 @@ export function cardLines(card: GuideCard, lang: "ar" | "en"): Line[] {
         ? [...said, { key: "guide.stopped" }]
         : [{ key: STOPPED_KEYS[card.reason] ?? "guide.stopped" }];
     case "words":
-      return [...said, { key: "guide.nextWhenDone", options: keys }];
+      return [
+        ...said,
+        {
+          key: card.looksAgain ? "guide.looksAgain" : "guide.nextWhenDone",
+          options: keys,
+        },
+      ];
     case "unsure": {
-      const covered = card.reason === "covered" || o?.reason === "covered";
-      const lines: Line[] = covered
-        ? [{ key: "guide.covered" }]
-        : card.reason === "gone"
+      if (isCovered(card)) {
+        // It points by itself once nothing is on top.
+        return [
+          coverLine("guide", card.cover),
+          { key: "guide.keys", options: keys },
+        ];
+      }
+      const lines: Line[] =
+        card.reason === "gone"
           ? [{ key: "guide.gone" }]
           : o?.reason === "done_unsure"
             ? [{ key: "guide.maybeDone" }]
@@ -69,7 +92,11 @@ export function cardLines(card: GuideCard, lang: "ar" | "en"): Line[] {
       return [
         ...lines,
         {
-          key: o?.stepInWords ? "guide.nextWhenDone" : "guide.lookAgain",
+          key: card.looksAgain
+            ? "guide.looksAgain"
+            : o?.stepInWords
+              ? "guide.nextWhenDone"
+              : "guide.lookAgain",
           options: keys,
         },
       ];
@@ -78,6 +105,10 @@ export function cardLines(card: GuideCard, lang: "ar" | "en"): Line[] {
     case "moved":
       return [];
   }
+}
+
+function isCovered(card: GuideCard): boolean {
+  return card.reason === "covered" || card.outcome?.reason === "covered";
 }
 
 /** The person asked for a place, and its form is open: nothing was done for them yet. */
@@ -121,7 +152,9 @@ export function guideSpeech(
     case "done":
     case "unsure":
     case "stopped": {
-      const first = cardLines(card, lang)
+      const unnamed = isCovered(card) && !card.cover?.ours;
+      const said = unnamed ? { ...card, cover: null } : card;
+      const first = cardLines(said, lang)
         .slice(0, card.state === "done" ? 2 : 1)
         .map((l) => ("text" in l ? l.text : t(l.key, l.options ?? {})))
         .join(" ");
@@ -142,8 +175,12 @@ export const GUIDE_KEYS: string[] = [
   "guide.stopped",
   "guide.nextWhenDone",
   "guide.lookAgain",
+  "guide.looksAgain",
   "guide.maybeDone",
   "guide.covered",
+  "guide.coveredBy",
+  "guide.coveredByUs",
+  "guide.keys",
   "guide.gone",
   "guide.moved",
   ...Object.values(STOPPED_KEYS),

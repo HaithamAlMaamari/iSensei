@@ -85,6 +85,7 @@ fn snap(candidates: Vec<Candidate>, ocr_lines: Vec<OcrLine>) -> Snapshot {
         nodes: Vec::new(),
         ocr_lines,
         candidates,
+        as_told: None,
         warnings: Vec::new(),
         ocr_languages: Vec::new(),
         timings: Timings::default(),

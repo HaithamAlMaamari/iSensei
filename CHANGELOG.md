@@ -4,22 +4,33 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
+### Changed
+
+- The first answer after iSensei starts comes sooner: it loads the libraries for your models in the background at start, where the first question used to wait for them.
+
+## [0.1.4] - 2026-12-23
+
+Adds "Guide me step by step" as a preview, for desktop apps and websites in Chrome, and stops LibreOffice Calc's folder paths from being sent to your models.
+
 ### Added
 
 - **Guide me step by step** (preview): tick it under the question, ask once, and iSensei points at each next control after you've done the step before it. It is off by default, and you still do all the clicking. Both models must agree on every step and on "done"; if only one thinks the task is finished, iSensei says it isn't sure. For typing steps it goes on when the field has not changed for 3 seconds or you press something else, and **Ctrl+Shift+Enter** (or Ctrl+Shift+F9 when another app uses that) says "next" for shortcut keys, passwords and steps with nothing to point at. It follows a recorded lesson or a company page to the end when the first step came from one.
 - A guide stops with **Ctrl+Shift+Space**, a new question, another app, a private window, after 15 questions or after 5 quiet minutes. Every step is another question to your models, with a new screenshot. Scrolling costs nothing: the pointer follows its control. After you press, the words stay where they are until the next step shows. Mouse presses are watched only while a guide runs, and the keyboard is not watched: see [docs/privacy.md](docs/privacy.md).
 - In a guide, Gemini checks each next step with less thinking first, and is asked again with its usual thinking when the two models don't agree. Both must still agree before iSensei points.
+- When a guide isn't sure, or a step has nothing to point at, it looks again by itself once you have pressed something and the window has changed and is still. Each look is another question to your models. It does this 3 times in a row at most, never twice for the same screen, and never counts the step as done. Then it waits for the shortcut.
+- Pressing Writer's **Table** button in a guide: the size in your question is read by both models while you press, so the square shows soon after the grid opens.
 - Ask a guide where something is ("where do I change my phone number?") and it ends at the form with "You're there" and the name of the field to start with. When it reaches a field you haven't typed in, both models are asked, in text only, whether you just wanted to get there. If they don't both say so within 5 seconds, it points at the field and goes on.
 
 ### Fixed
 
-- The grid of squares under Writer's **Table** button: iSensei can now point at it, and points at the one square for the size you asked for, also in Arabic, where the columns start on the right. LibreOffice reports the grid without a name, so it was missing from the list. Both models must read the same size in your question. Buttons behind an open LibreOffice drop-down are left out. The words stay beside the whole grid, so the other squares can be seen.
-- In a guide, after you press a button that opens a list or a menu, the words move to its other side, so they don't cover what opened.
-- LibreOffice Calc names its sheet area after the open file's full address, so the folder path, often with the Windows user name in it, was sent to your models although it isn't on screen, and was saved in a lesson when you recorded a click on a cell. Now only the file's name is read. If you recorded a lesson on Calc with an earlier version, open its file and look for `file://` before you share it.
+- The grid of squares under Writer's **Table** button: iSensei can now point at it, and points at the one square for the size you asked for, also in Arabic, where the columns start on the right. LibreOffice reports the grid without a name, so it was missing from the list. If you give no size, it points at 2 by 2 and says you can add more later. Both models must read the same size in your question. Buttons behind an open LibreOffice drop-down are left out. The words stay beside the whole grid, so the other squares can be seen.
+- In a guide, after you press a button that opens a list or a menu, the words move to its other side, so they don't cover what opened. They also stay clear of the open menu or small window that the control is in, and move aside when a window opens while iSensei looks for the next step. If there is no room, they cover as little as they can.
+- LibreOffice Calc names its sheet area after the open file's full address, so the folder path, often with the Windows user name in it, was sent to your models although it isn't on screen, and was saved in a lesson when you recorded a click on a cell. Now only the file's name is read. If you recorded a lesson on Calc with an earlier version, open its file and look for `file://` before you share it. If you find it, record the lesson again, or delete the folders and leave only the file's name.
 - A long answer that has to be cut now ends after a whole sentence where it can, followed by "…".
-- Just before pointing, iSensei looks at what is on top at that spot. If a pop-up, an open list or another window covers the control, it says so and doesn't point. Controls behind a web page's pop-up are still in the list a browser gives, so a wrong point was possible there.
+- Just before pointing, iSensei looks at what is on top at that spot. If a pop-up, an open list or another window covers the control, it doesn't point and names the window on top (for another app only the app's name; the name is never read aloud). A guide then points by itself once nothing is on top. The question box gets up to a second to leave the screen first. Controls behind a web page's pop-up are still in the list a browser gives, so a wrong point was possible there.
 - Chrome Incognito windows are treated as private, like Edge InPrivate and Firefox private windows: iSensei does not capture or read them. Chrome says a window is Incognito only in the name it gives accessibility tools, so that name is now checked before anything is captured, and again after reading.
 - Open menus are read: iSensei adds an app's open menu and its submenus to the picture of the window and lists their items, including Paint's, which it could not see before. Controls hidden behind an open menu are left out. A browser's own menus and pop-ups are not captured, because they can hold saved addresses, cards and passwords.
+- LibreOffice in Arabic: a press on a toolbar button is now recognised as that button. LibreOffice answers for the mirror image of a point, so a guide took many of these presses for another button and waited for the shortcut.
 - LibreOffice in Arabic: open submenus get their true place on screen (they were reported on the wrong side), and every other control is placed more exactly (boxes could be about 20 pixels off).
 - The first question after Chrome starts: iSensei now waits a moment (up to about 2 seconds) for the page, where it used to see only the browser's toolbar.
 - Long web pages: the parts of a page scrolled out of view are left for last, so they no longer use up the reading limit before the part on screen is reached. A busy page can list 300 controls instead of 200, and unnamed table cells are dropped before anything with words.
@@ -109,7 +120,8 @@ First release, for Windows 10 and 11.
 - Per-user installer (no administrator rights), in English and Arabic.
 - Accuracy on the LibreOffice Calc test set (213 questions per language): English 96.7% right and 0% wrong, Arabic 93.9% right and 0.5% wrong.
 
-[Unreleased]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.0...v0.1.2
 [0.1.0]: https://github.com/HaithamAlMaamari/iSensei/releases/tag/v0.1.0

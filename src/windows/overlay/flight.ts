@@ -44,6 +44,14 @@ export interface FlightEvent {
   note?: PointNote | null;
 }
 
+/** Global physical pixels. */
+export interface ScreenRect {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+
 /** What the bubble says beside the pointer for an answer (WP5). */
 export interface PointNote {
   /** Language of the question; the bubble's fixed wording follows it. */
@@ -54,9 +62,9 @@ export interface PointNote {
   lessSure: boolean;
   oneModelOnly: boolean;
   disabled: boolean;
-  /** The whole control, when the pointer is on one square of it: keep it in view.
-   * Global physical pixels. Mirrors Rust. */
-  beside?: { left: number; top: number; right: number; bottom: number } | null;
+  /** What to keep in view: the whole control when the pointer is on one square of it, or
+   * the open menu or the window the control is in. Mirrors Rust. */
+  beside?: ScreenRect | null;
   /** Pressing the control opens a list or a menu next to it. Mirrors Rust. */
   opens?: boolean;
   /** This answer can't be read aloud: no voice for its language. Mirrors Rust. */

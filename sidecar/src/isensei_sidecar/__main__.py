@@ -21,6 +21,7 @@ from pathlib import Path
 
 from isensei_sidecar import __version__
 from isensei_sidecar.brain import AdapterError, Brain, ModelsConfig, load_config
+from isensei_sidecar.brain.providers import load_ahead
 from isensei_sidecar.brain.types import parse_request
 from isensei_sidecar.keys import KeyringStore, KeyStoreError
 from isensei_sidecar.methods import build_methods
@@ -57,6 +58,7 @@ def _serve(config_path: Path | None) -> int:
     speaker = Speaker(_load_voice(), keys, lambda: brain.config.local_only)
     methods = build_methods(brain, keys, reload=lambda: load_config(config_path), speaker=speaker)
     log.info("isensei-sidecar %s ready (stdio)", __version__)
+    load_ahead(brain.config.kinds_in_use())
     asyncio.run(Server(methods).serve(sys.stdin.buffer, sys.stdout.buffer))
     return 0
 
