@@ -6,6 +6,7 @@ import argparse
 import asyncio
 import datetime as dt
 import json
+import random
 import re
 import sys
 from collections import Counter
@@ -196,6 +197,25 @@ def cmd_run(args: argparse.Namespace) -> int:
         except (RuntimeError, ValueError) as exc:
             print(f"cannot start pointer: {exc}", file=sys.stderr)
             return 2
+    if args.saved:
+        from isensei_bench.pointers.saved import SavedRuns
+
+        if args.pointer != "wp4":
+            print("--saved works with --pointer wp4 only", file=sys.stderr)
+            return 2
+        pointer.saved = saved = SavedRuns(args.saved)
+        known = [c for c in cases if saved.decision(c)]
+        print(f"{len(known)} of {len(cases)} cases have a saved answer on the same screen")
+        cases = known
+        if args.part:
+            cases = [c for c in cases if saved.disagreed(c) == (args.part == "disagreed")]
+    if args.sample:
+        drawn = random.Random(args.seed).sample(cases, min(args.sample, len(cases)))  # noqa: S311
+        cases = [c for c in cases if c in drawn]
+    if args.list:
+        print("\n".join(c.id for c in cases))
+        print(f"{len(cases)} cases, nothing asked")
+        return 0
     label = args.label or f"{args.pointer}-{dt.datetime.now():%Y%m%d-%H%M}"
     out = args.out or RESULTS_DIR / f"{_slug(label)}.jsonl"
     print(f"running {len(cases)} cases with {args.pointer} ({len(pending)} waiting for screens)")
@@ -651,6 +671,22 @@ def parser() -> argparse.ArgumentParser:
         type=Path,
         help="replay: a recorded results file to play back through the current WP4 logic",
     )
+    run.add_argument(
+        "--saved",
+        type=Path,
+        nargs="+",
+        metavar="RESULTS",
+        help="wp4: play back what these runs hold and ask only the quick checker live "
+        "(the last file counts); cases without a saved answer are left out",
+    )
+    run.add_argument(
+        "--part",
+        choices=["disagreed", "agreed"],
+        help="with --saved: only cases where the two models' first full answers differed, or not",
+    )
+    run.add_argument("--sample", type=int, help="draw this many of the cases by lot")
+    run.add_argument("--seed", type=int, default=1, help="for --sample: the same seed, same draw")
+    run.add_argument("--list", action="store_true", help="only list the cases, ask nothing")
     run.add_argument("--config", type=Path, help="models config TOML (see bench/pointing/configs)")
     run.add_argument(
         "--roles",

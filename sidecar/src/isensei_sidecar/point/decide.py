@@ -486,10 +486,15 @@ class _Run:
 
         roles = [self.picker] + ([self.checker] if self.checker else [])
         view = marks.full_view(self.snap, cands)
+        # The checker answers sooner when it thinks less. Its quick answer only counts when
+        # it agrees with the picker; otherwise it is asked again in full. Lesson steps and
+        # company docs keep the full question: they have their own test sets.
         light = (
-            self.req.guide is not None
-            and self.checker is not None
+            self.checker is not None
             and can_think_less(self.brain.config.roles[self.checker])
+            and (
+                self.req.guide is not None or (self.req.reference is None and not self.req.context)
+            )
         )
         first = await self.ask("full", roles, view, zoomed=False, light=light)
         p = first[self.picker]
