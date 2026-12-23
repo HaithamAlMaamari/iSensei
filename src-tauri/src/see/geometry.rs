@@ -222,7 +222,7 @@ pub fn from_the_app(window: &WindowInfo, votes: Votes) -> Option<Verdict> {
 
 /// Flips mirrored rectangles in place. The window itself, the title bar (drawn
 /// by Windows), open menus ([`popups::place`] moves those) and elements whose text OCR
-/// found exactly where they say stay put.
+/// found exactly where they say stay put, unless they would lie [`on_another`] there.
 pub fn apply(window: &WindowInfo, nodes: &mut [UiNode], ocr: &[OcrLine], axis: f64) {
     let scale = if window.scale > 0.0 {
         window.scale
@@ -238,6 +238,63 @@ pub fn apply(window: &WindowInfo, nodes: &mut [UiNode], ocr: &[OcrLine], axis: f
         }
         nodes[i].rect = mirror(&nodes[i].rect, axis);
     }
+    // The text was another control's: "Left:" also reads in the list "Right and left",
+    // which is drawn where the field Left says it is.
+    let wrong: Vec<usize> = direct
+        .iter()
+        .copied()
+        .filter(|&i| !system[i] && !in_menu[i])
+        .filter(|&i| {
+            on_another(nodes, i, &nodes[i].rect, &direct)
+                && !on_another(nodes, i, &mirror(&nodes[i].rect, axis), &direct)
+        })
+        .collect();
+    for i in wrong {
+        nodes[i].rect = mirror(&nodes[i].rect, axis);
+    }
+}
+
+/// Control types that hold others, so lying over them says nothing.
+const HOLDERS: &[&str] = &[
+    "Window",
+    "Pane",
+    "Group",
+    "Document",
+    "List",
+    "Tree",
+    "Table",
+    "DataGrid",
+    "Tab",
+    "ToolBar",
+    "MenuBar",
+    "StatusBar",
+    "TitleBar",
+    "Custom",
+];
+
+/// Whether node `i`, placed at `rect`, would lie on a control that is neither around nor
+/// inside it. Those in `unsure` don't count.
+fn on_another(nodes: &[UiNode], i: usize, rect: &Rect, unsure: &[usize]) -> bool {
+    let above = |mut k: usize, top: usize| {
+        while let Some(p) = nodes[k].parent.filter(|&p| p < k) {
+            if p == top {
+                return true;
+            }
+            k = p;
+        }
+        false
+    };
+    (1..nodes.len()).any(|k| {
+        let n = &nodes[k];
+        k != i
+            && !n.offscreen
+            && !n.rect.is_empty()
+            && !HOLDERS.contains(&n.control_type.as_str())
+            && !unsure.contains(&k)
+            && 10 * n.rect.intersection(rect).area() >= 3 * n.rect.area().min(rect.area())
+            && !above(i, k)
+            && !above(k, i)
+    })
 }
 
 /// Recent verdicts per window, so a quick re-read without OCR (the check just
@@ -425,6 +482,81 @@ pub(crate) mod tests {
         let (again, votes) = check(&w, &nodes, &ocr);
         assert_eq!(again, Verdict::Trusted);
         assert_eq!(votes.direct, 5);
+    }
+
+    /// Writer's Page Style window in Arabic, by the numbers. The margin "Left:" reports the
+    /// place where the list "Right and left" is drawn.
+    #[test]
+    fn a_field_is_not_left_on_the_control_that_holds_its_name() {
+        let w = win(false);
+        let (mut nodes, mut ocr) = mirrored_calc();
+        let left_label = nodes.len();
+        nodes.push(node(
+            "Text",
+            "يسار:",
+            Rect::new(698, 473, 755, 495),
+            Some(0),
+        ));
+        nodes.push(node(
+            "Spinner",
+            "يسار:",
+            Rect::new(761, 473, 867, 495),
+            Some(0),
+        ));
+        nodes.push(node(
+            "Edit",
+            "تخطيط الصفحة:",
+            Rect::new(1113, 473, 1289, 496),
+            Some(0),
+        ));
+        // Calc's Insert Function: the field reports the place of its own label.
+        nodes.push(node(
+            "Text",
+            "نتيجة الدالة:",
+            Rect::new(844, 247, 918, 269),
+            Some(0),
+        ));
+        nodes.push(node(
+            "Edit",
+            "نتيجة الدالة:",
+            Rect::new(923, 247, 1076, 269),
+            Some(0),
+        ));
+        ocr.push(line(&[
+            ("نتيجة", Rect::new(1045, 251, 1074, 265)),
+            ("الدالة:", Rect::new(1006, 251, 1042, 265)),
+        ]));
+        // A field with a list around it, as LibreOffice nests them: no other control.
+        nodes.push(node(
+            "ComboBox",
+            "Find",
+            Rect::new(400, 200, 600, 224),
+            Some(0),
+        ));
+        nodes.push(node(
+            "Edit",
+            "Find",
+            Rect::new(402, 201, 580, 223),
+            Some(left_label + 5),
+        ));
+        ocr.push(line(&[
+            ("يمين", Rect::new(775, 480, 805, 493)),
+            ("و", Rect::new(768, 480, 773, 493)),
+            ("يسار", Rect::new(747, 480, 765, 493)),
+        ]));
+        ocr.push(line(&[("Find", Rect::new(410, 204, 440, 220))]));
+        let (_, votes) = check(&w, &nodes, &ocr);
+        assert!(votes.direct >= 3, "the word fooled the count: {votes:?}");
+        apply(&w, &mut nodes, &ocr, 960.0);
+        let at = |i: usize| nodes[left_label + i].rect;
+        assert_eq!(at(0), Rect::new(1165, 473, 1222, 495));
+        assert_eq!(at(1), Rect::new(1053, 473, 1159, 495));
+        assert_eq!(at(2), Rect::new(631, 473, 807, 496));
+        assert_eq!(at(3), Rect::new(1002, 247, 1076, 269));
+        assert_eq!(at(4), Rect::new(844, 247, 997, 269));
+        // Text where they say, and nothing else there: these stay.
+        assert_eq!(at(5), Rect::new(400, 200, 600, 224));
+        assert_eq!(at(6), Rect::new(402, 201, 580, 223));
     }
 
     #[test]
