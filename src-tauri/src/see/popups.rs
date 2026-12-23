@@ -190,6 +190,57 @@ pub fn show_button_lists(nodes: &mut [UiNode], popups: &[Popup], scale: f64) {
     }
 }
 
+/// The lists open under a combo box, each with its rows. A closed one has none.
+pub fn open_lists(nodes: &[UiNode]) -> Vec<Vec<usize>> {
+    (1..nodes.len())
+        .filter(|&i| {
+            let combo = nodes[i].parent.map(|p| nodes[p].control_type.as_str());
+            nodes[i].control_type == "List" && combo == Some("ComboBox")
+        })
+        .map(|list| {
+            let within = descendants(nodes, list);
+            let rows = (list + 1..nodes.len()).filter(|&i| within[i]);
+            std::iter::once(list).chain(rows).collect()
+        })
+        .collect()
+}
+
+/// Puts the open `lists` of a small mirrored LibreOffice window where they are drawn. A
+/// list is a window of its own, opened from the small one, so it is mirrored around the
+/// middle of that one (`centre`) and not around the line of the other controls. `told`
+/// holds the boxes as reported. What a list covers is hidden, and so are its rows that are
+/// scrolled out of view, and a list that fits no open window.
+pub fn place_lists(
+    nodes: &mut [UiNode],
+    told: &[Rect],
+    lists: &[Vec<usize>],
+    popups: &[Popup],
+    centre: f64,
+    scale: f64,
+) {
+    let slack = EDGE_SLACK * if scale > 0.0 { scale } else { 1.0 };
+    let near = |a: i32, b: i32| f64::from((a - b).abs()) <= slack;
+    for list in lists {
+        let drawn = super::geometry::mirror(&told[list[0]], centre);
+        let popup = popups.iter().find(|p| {
+            near(drawn.left, p.rect.left)
+                && near(drawn.right, p.rect.right)
+                && near(drawn.top, p.rect.top)
+                && near(drawn.bottom, p.rect.bottom)
+        });
+        for &i in list {
+            nodes[i].rect = super::geometry::mirror(&told[i], centre);
+            nodes[i].offscreen = !popup.is_some_and(|p| holds(p, &nodes[i].rect));
+        }
+        let Some(popup) = popup else { continue };
+        for (i, n) in nodes.iter_mut().enumerate().skip(1) {
+            if !list.contains(&i) && !n.is_password && holds(popup, &n.rect) {
+                n.offscreen = true;
+            }
+        }
+    }
+}
+
 /// Hides controls that an open menu covers. Only for popups known to hold a menu:
 /// in any other drop-down the content cannot be told from what is behind it.
 pub fn hide_covered(nodes: &mut [UiNode], popups: &[Popup]) {
@@ -391,6 +442,45 @@ mod tests {
         // Front to back: the submenu, then the menu.
         let popups = vec![popup(795, 52, 986, 544), popup(984, 53, 1185, 677)];
         (nodes, popups)
+    }
+
+    /// Calc's Sort in Arabic, moved 60 px to the right with its first list open, as measured.
+    #[test]
+    fn an_open_list_goes_by_the_window_it_was_opened_from() {
+        let told = vec![
+            node("Window", "فرز", Rect::new(607, 226, 1112, 726), None),
+            node("ComboBox", "عمود", Rect::new(713, 300, 905, 323), Some(0)),
+            node("List", "عمود", Rect::new(833, 322, 1025, 443), Some(1)),
+            node("ListItem", "الشهر", Rect::new(833, 339, 1025, 356), Some(2)),
+            node("ListItem", "الدخل", Rect::new(833, 356, 1025, 373), Some(2)),
+            // Scrolled out of view.
+            node("ListItem", "آخر", Rect::new(833, 492, 1025, 509), Some(2)),
+            // The second column's field, behind the list.
+            node("ComboBox", "عمود", Rect::new(713, 372, 905, 395), Some(0)),
+            node("Edit", "عمود", Rect::new(713, 372, 905, 395), Some(6)),
+            node("Button", "حسنا", Rect::new(803, 682, 888, 712), Some(0)),
+        ];
+        let boxes: Vec<Rect> = told.iter().map(|n| n.rect).collect();
+        let lists = open_lists(&told);
+        assert_eq!(lists, [vec![2, 3, 4, 5]]);
+        let place = |popups: &[Popup]| {
+            let mut nodes = told.clone();
+            for n in nodes.iter_mut().skip(1) {
+                n.rect = crate::see::geometry::mirror(&n.rect, 800.0);
+            }
+            place_lists(&mut nodes, &boxes, &lists, popups, 859.5, 1.0);
+            nodes
+        };
+        let nodes = place(&[popup(694, 322, 886, 443)]);
+        assert_eq!(nodes[1].rect, Rect::new(695, 300, 887, 323));
+        assert_eq!(nodes[3].rect, Rect::new(694, 339, 886, 356));
+        assert_eq!(nodes[4].rect, Rect::new(694, 356, 886, 373));
+        let hidden: Vec<usize> = (0..nodes.len()).filter(|&i| nodes[i].offscreen).collect();
+        assert_eq!(hidden, [5, 6, 7], "a row out of view and the covered field");
+        // No open window fits the list: its rows aren't used.
+        let nodes = place(&[]);
+        let hidden: Vec<usize> = (0..nodes.len()).filter(|&i| nodes[i].offscreen).collect();
+        assert_eq!(hidden, [2, 3, 4, 5]);
     }
 
     /// Arabic Calc as measured, with the list under Select Function open. The boxes are

@@ -333,13 +333,23 @@ pub fn read_window<R: WindowReader>(
     // Password boxes at the other place they could be, while the direction is only assumed.
     let mut maybe_secret: Vec<types::Rect> = Vec::new();
     let mut told: Option<Vec<UiNode>> = None;
+    let lists = if geometry::small_libreoffice(&window) {
+        popups::open_lists(&nodes)
+    } else {
+        Vec::new()
+    };
     if nodes.len() > 1 {
         let verdict = if opts.skip_ocr {
             geometry::recall(&window)
         } else {
-            let (mut v, votes) = geometry::check(&window, &nodes, &snap.ocr_lines);
+            // An open list has a line of its own, so its rows have no say.
+            let mut asked = nodes.clone();
+            for &i in lists.iter().flatten() {
+                asked[i].offscreen = true;
+            }
+            let (mut v, votes) = geometry::check(&window, &asked, &snap.ocr_lines);
             if let Some(known) = geometry::from_the_app(&window, votes)
-                && geometry::line_fits(&window, &nodes, &snap.ocr_lines)
+                && geometry::line_fits(&window, &asked, &snap.ocr_lines)
             {
                 v = known;
             }
@@ -365,7 +375,10 @@ pub fn read_window<R: WindowReader>(
                     maybe_secret.extend(secret.map(|n| n.rect));
                 }
                 let ocr: &[_] = if assumed { &[] } else { &snap.ocr_lines };
+                let boxes: Vec<_> = nodes.iter().map(|n| n.rect).collect();
                 geometry::apply(&window, &mut nodes, ocr, axis);
+                let centre = window.rect.center().0;
+                popups::place_lists(&mut nodes, &boxes, &lists, &popups, centre, window.scale);
                 snap.warnings.push("geometry_mirrored_fixed".into());
             }
             Some(geometry::Verdict::Unverified) => {

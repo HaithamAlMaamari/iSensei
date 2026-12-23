@@ -170,7 +170,7 @@ pub fn looks_rtl(window: &WindowInfo, ocr: &[OcrLine]) -> bool {
 }
 
 /// A small window that LibreOffice draws: a dialog, not a main window.
-fn small_libreoffice(window: &WindowInfo) -> bool {
+pub fn small_libreoffice(window: &WindowInfo) -> bool {
     window.class_name.starts_with(LIBREOFFICE_CLASS)
         && (window.owner_rect.is_some() || window.is_dialog())
 }
