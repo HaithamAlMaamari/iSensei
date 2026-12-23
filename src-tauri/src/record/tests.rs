@@ -414,3 +414,17 @@ fn in_a_mirrored_app_a_click_in_a_window_that_tells_nothing_is_left_out() {
     s.handle(click(13000), &eyes, &sink).unwrap();
     assert_eq!((s.status().steps, s.status().skipped), (2, 3));
 }
+
+#[test]
+fn a_click_on_something_with_nothing_to_find_it_by_is_left_out() {
+    let (mut s, eyes, sink) = started();
+    eyes.at(element("Pane", " ", VIEW, APP_PID));
+    s.handle(click(1000), &eyes, &sink).unwrap();
+    assert_eq!((s.status().steps, s.status().skipped), (0, 1));
+    // An ID is enough.
+    let mut canvas = element("Pane", "", VIEW, APP_PID);
+    canvas.node.automation_id = "canvas".into();
+    eyes.at(canvas);
+    s.handle(click(5000), &eyes, &sink).unwrap();
+    assert_eq!((s.status().steps, s.status().skipped), (1, 1));
+}
