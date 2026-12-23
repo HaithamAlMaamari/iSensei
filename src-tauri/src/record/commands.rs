@@ -11,7 +11,7 @@ use super::session::{Eyes, Session, Sink};
 use super::{RecordState, Running, STATUS_EVENT};
 use crate::ask::READ_TIMEOUT;
 use crate::ask::flow::error_code;
-use crate::see::platform::{PointedElement, SeeError, Target, WindowReader};
+use crate::see::platform::{PointedElement, SeeError, Target};
 use crate::see::types::Snapshot;
 use crate::see::{ReadOptions, read_window_blocking};
 use crate::settings::MAIN_LABEL;
@@ -21,7 +21,7 @@ struct OsEyes;
 
 impl Eyes for OsEyes {
     fn element_at(&self, x: i32, y: i32) -> Result<Option<PointedElement>, SeeError> {
-        crate::see::platform::backend().element_at(x, y)
+        crate::see::element_at(&crate::see::platform::backend(), x, y)
     }
 
     fn read(&self, target: Target, opts: &ReadOptions) -> Result<Snapshot, SeeError> {
