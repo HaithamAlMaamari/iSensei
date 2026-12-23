@@ -165,6 +165,7 @@ def table_guide(
 
 
 GRID_REPLY = (reply(GRID), reply(GRID))
+BOLD_REPLY = (reply(7), reply(7))
 
 
 def test_the_size_is_read_while_the_person_presses_the_button() -> None:
@@ -210,3 +211,48 @@ def test_a_slow_size_is_not_waited_for(monkeypatch: pytest.MonkeyPatch) -> None:
         return await ahead.take(GOAL)
 
     assert asyncio.run(go()) is None
+
+
+# --- the square of the grid that the Table button has just opened ---
+
+
+def test_the_square_shows_after_the_press_without_asking_about_the_screen() -> None:
+    d, asked = table_guide([])
+    assert d.action == "point" and d.reason == "opened_grid"
+    assert d.explanation.startswith("Press the square in column 5, row 2,")
+    assert [r.kind for r in d.rounds] == ["size"]
+    assert asked == ["full", "size"]
+
+
+@pytest.mark.parametrize(
+    "sizes",
+    [
+        (size(None, None), size(None, None)),
+        (size(5, None), size(5, 5)),
+        (size(5, None, "low"), size(5, None)),
+        (size(12, None), size(12, None)),
+    ],
+)
+def test_without_an_agreed_size_the_screen_is_asked_about(sizes: tuple[str, str]) -> None:
+    d, asked = table_guide([BOLD_REPLY], sizes)
+    assert d.target is not None and d.target.id == 7
+    assert [r.kind for r in d.rounds] == ["full"] and asked == ["full", "size", "full"]
+
+
+@pytest.mark.parametrize(
+    "guide",
+    [
+        {"steps": [PRESSED, {"name": "Bold", "control_type": "Button"}]},
+        {"steps": [{"name": "Table", "control_type": "MenuItem"}]},
+        {"doc": {"file": "tables.md", "section": "Add"}},
+        {"lesson": {"id": "tables", "step": 1}},
+    ],
+)
+def test_a_grid_opened_some_other_way_is_asked_about(guide: dict[str, Any]) -> None:
+    d, asked = table_guide([BOLD_REPLY], **guide)
+    assert d.target is not None and d.target.id == 7 and asked == ["full", "size", "full"]
+
+
+def test_two_grids_are_asked_about() -> None:
+    d, asked = table_guide([BOLD_REPLY], second={"snapshot": writer(2)})
+    assert d.target is not None and d.target.id == 7 and asked == ["full", "size", "full"]

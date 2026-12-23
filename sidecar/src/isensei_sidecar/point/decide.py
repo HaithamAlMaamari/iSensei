@@ -373,12 +373,36 @@ class _Run:
     async def run(self) -> Decision:
         if self.ahead is not None and _grids(self.snap):
             self.sizes = await self.ahead.take(self.req.question)
+        if (quick := await self.opened_grid()) is not None:
+            return quick
         decision = await self.answer()
         grid = self.by_id.get(decision.target.id) if decision.target else None
         if decision.action == "point" and grid is not None and (sizes := SizeGrid.of(grid)):
             return await self.square(decision, grid, sizes)
         field = self.new_field(decision)
         return decision if field is None else await self.arrival(decision, field)
+
+    async def opened_grid(self) -> Decision | None:
+        """The square, when the last step was the button that opened this grid. Both models
+        chose that button for this goal and both read the same size in it, so there is
+        nothing left to ask about the screen, and the person doesn't wait for it. With no
+        number given the grid may not be what they need: the whole screen is asked about."""
+        guide, grids = self.req.guide, _grids(self.snap)
+        if guide is None or guide.lesson or guide.doc_file:
+            return None
+        if self.sizes is None or self.snap.status not in READABLE or len(grids) != 1:
+            return None
+        last, (grid, sizes) = guide.steps[-1], grids[0]
+        if not opens_size_grid(self.snap, last.control_type, last.name):
+            return None
+        if _norm(last.name) != _norm(grid.name) or self.sizes[0].size in (None, (None, None)):
+            return None
+        target = Target(grid.id, grid.name, grid.control_type, grid.rect, grid.enabled)
+        found = await self.square(self.decision("point", "opened_grid", target=target), grid, sizes)
+        if found.action == "point":
+            return found
+        self.rounds.clear()
+        return None
 
     async def square(self, decision: Decision, grid: Candidate, sizes: SizeGrid) -> Decision:
         """The one square to press in a grid of table sizes. Both must read the same size
