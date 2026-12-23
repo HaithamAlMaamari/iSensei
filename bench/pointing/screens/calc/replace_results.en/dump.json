@@ -1,0 +1,873 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "soffice.bin",
+  "title": "Search Results",
+  "class_name": "SALSUBFRAME",
+  "owner_title": "budget-en.fods — LibreOffice Calc",
+  "rect": {
+   "left": 801,
+   "top": 294,
+   "right": 1119,
+   "bottom": 731
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  318,
+  437
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 8 mirrored 0"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 2,
+  "accessibility": 52,
+  "ocr": 72,
+  "candidates": 0,
+  "total": 129
+ },
+ "counts": {
+  "accessibility_nodes": 30,
+  "ocr_lines": 18,
+  "candidates": 21,
+  "from_accessibility": 21,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimise",
+   "rect": {
+    "left": 979,
+    "top": 295,
+    "right": 1026,
+    "bottom": 325
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Maximise",
+   "rect": {
+    "left": 1026,
+    "top": 295,
+    "right": 1072,
+    "bottom": 325
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "rect": {
+    "left": 1072,
+    "top": 295,
+    "right": 1119,
+    "bottom": 325
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Header",
+   "name": "Sheet",
+   "containers": [
+    "Search Results"
+   ],
+   "rect": {
+    "left": 810,
+    "top": 333,
+    "right": 870,
+    "bottom": 355
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Header",
+   "name": "Cell",
+   "containers": [
+    "Search Results"
+   ],
+   "rect": {
+    "left": 870,
+    "top": 333,
+    "right": 930,
+    "bottom": 355
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Header",
+   "name": "Content",
+   "containers": [
+    "Search Results"
+   ],
+   "rect": {
+    "left": 930,
+    "top": 333,
+    "right": 1119,
+    "bottom": 355
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Budget",
+   "containers": [
+    "Search Results"
+   ],
+   "rect": {
+    "left": 810,
+    "top": 355,
+    "right": 870,
+    "bottom": 377
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "$C$2",
+   "containers": [
+    "Search Results"
+   ],
+   "ocr_text": "scs2",
+   "rect": {
+    "left": 870,
+    "top": 355,
+    "right": 930,
+    "bottom": 377
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "1600",
+   "containers": [
+    "Search Results"
+   ],
+   "rect": {
+    "left": 930,
+    "top": 355,
+    "right": 1119,
+    "bottom": 377
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Budget",
+   "containers": [
+    "Search Results"
+   ],
+   "rect": {
+    "left": 810,
+    "top": 374,
+    "right": 870,
+    "bottom": 396
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "$C$3",
+   "containers": [
+    "Search Results"
+   ],
+   "ocr_text": "scg",
+   "rect": {
+    "left": 870,
+    "top": 374,
+    "right": 930,
+    "bottom": 396
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "1600",
+   "containers": [
+    "Search Results"
+   ],
+   "rect": {
+    "left": 930,
+    "top": 374,
+    "right": 1119,
+    "bottom": 396
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Budget",
+   "containers": [
+    "Search Results"
+   ],
+   "rect": {
+    "left": 810,
+    "top": 393,
+    "right": 870,
+    "bottom": 415
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "$C$4",
+   "containers": [
+    "Search Results"
+   ],
+   "ocr_text": "SCS4",
+   "rect": {
+    "left": 870,
+    "top": 393,
+    "right": 930,
+    "bottom": 415
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "1600",
+   "containers": [
+    "Search Results"
+   ],
+   "rect": {
+    "left": 930,
+    "top": 393,
+    "right": 1119,
+    "bottom": 415
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "Budget",
+   "containers": [
+    "Search Results"
+   ],
+   "rect": {
+    "left": 810,
+    "top": 412,
+    "right": 870,
+    "bottom": 434
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "$C$5",
+   "containers": [
+    "Search Results"
+   ],
+   "ocr_text": "scs5",
+   "rect": {
+    "left": 870,
+    "top": 412,
+    "right": 930,
+    "bottom": 434
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "DataItem",
+   "name": "1600",
+   "containers": [
+    "Search Results"
+   ],
+   "rect": {
+    "left": 930,
+    "top": 412,
+    "right": 1119,
+    "bottom": 434
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "4 results found",
+   "containers": [
+    "Search Results"
+   ],
+   "ocr_text": "4 found",
+   "rect": {
+    "left": 810,
+    "top": 654,
+    "right": 889,
+    "bottom": 670
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Show this dialog",
+   "containers": [
+    "Search Results"
+   ],
+   "rect": {
+    "left": 815,
+    "top": 687,
+    "right": 922,
+    "bottom": 717
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "Search Results"
+   ],
+   "rect": {
+    "left": 998,
+    "top": 687,
+    "right": 1105,
+    "bottom": 717
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "Search Results",
+   "rect": {
+    "left": 811,
+    "top": 305,
+    "right": 887,
+    "bottom": 315
+   },
+   "words": [
+    {
+     "text": "Search",
+     "rect": {
+      "left": 811,
+      "top": 305,
+      "right": 846,
+      "bottom": 315
+     }
+    },
+    {
+     "text": "Results",
+     "rect": {
+      "left": 850,
+      "top": 305,
+      "right": 887,
+      "bottom": 315
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Sheet",
+   "rect": {
+    "left": 812,
+    "top": 340,
+    "right": 842,
+    "bottom": 350
+   },
+   "words": [
+    {
+     "text": "Sheet",
+     "rect": {
+      "left": 812,
+      "top": 340,
+      "right": 842,
+      "bottom": 350
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Cell",
+   "rect": {
+    "left": 872,
+    "top": 340,
+    "right": 891,
+    "bottom": 349
+   },
+   "words": [
+    {
+     "text": "Cell",
+     "rect": {
+      "left": 872,
+      "top": 340,
+      "right": 891,
+      "bottom": 349
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Content",
+   "rect": {
+    "left": 932,
+    "top": 340,
+    "right": 975,
+    "bottom": 349
+   },
+   "words": [
+    {
+     "text": "Content",
+     "rect": {
+      "left": 932,
+      "top": 340,
+      "right": 975,
+      "bottom": 349
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "scs2",
+   "rect": {
+    "left": 871,
+    "top": 360,
+    "right": 897,
+    "bottom": 371
+   },
+   "words": [
+    {
+     "text": "scs2",
+     "rect": {
+      "left": 871,
+      "top": 360,
+      "right": 897,
+      "bottom": 371
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Budget",
+   "rect": {
+    "left": 814,
+    "top": 361,
+    "right": 852,
+    "bottom": 374
+   },
+   "words": [
+    {
+     "text": "Budget",
+     "rect": {
+      "left": 814,
+      "top": 361,
+      "right": 852,
+      "bottom": 374
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "1600",
+   "rect": {
+    "left": 932,
+    "top": 361,
+    "right": 956,
+    "bottom": 371
+   },
+   "words": [
+    {
+     "text": "1600",
+     "rect": {
+      "left": 932,
+      "top": 361,
+      "right": 956,
+      "bottom": 371
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "scg",
+   "rect": {
+    "left": 871,
+    "top": 379,
+    "right": 897,
+    "bottom": 390
+   },
+   "words": [
+    {
+     "text": "scg",
+     "rect": {
+      "left": 871,
+      "top": 379,
+      "right": 897,
+      "bottom": 390
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Budget",
+   "rect": {
+    "left": 814,
+    "top": 380,
+    "right": 852,
+    "bottom": 393
+   },
+   "words": [
+    {
+     "text": "Budget",
+     "rect": {
+      "left": 814,
+      "top": 380,
+      "right": 852,
+      "bottom": 393
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "1600",
+   "rect": {
+    "left": 932,
+    "top": 380,
+    "right": 956,
+    "bottom": 390
+   },
+   "words": [
+    {
+     "text": "1600",
+     "rect": {
+      "left": 932,
+      "top": 380,
+      "right": 956,
+      "bottom": 390
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "SCS4",
+   "rect": {
+    "left": 871,
+    "top": 398,
+    "right": 897,
+    "bottom": 409
+   },
+   "words": [
+    {
+     "text": "SCS4",
+     "rect": {
+      "left": 871,
+      "top": 398,
+      "right": 897,
+      "bottom": 409
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Budget",
+   "rect": {
+    "left": 813,
+    "top": 399,
+    "right": 852,
+    "bottom": 411
+   },
+   "words": [
+    {
+     "text": "Budget",
+     "rect": {
+      "left": 813,
+      "top": 399,
+      "right": 852,
+      "bottom": 411
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "1600",
+   "rect": {
+    "left": 932,
+    "top": 399,
+    "right": 956,
+    "bottom": 409
+   },
+   "words": [
+    {
+     "text": "1600",
+     "rect": {
+      "left": 932,
+      "top": 399,
+      "right": 956,
+      "bottom": 409
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "scs5",
+   "rect": {
+    "left": 871,
+    "top": 417,
+    "right": 897,
+    "bottom": 428
+   },
+   "words": [
+    {
+     "text": "scs5",
+     "rect": {
+      "left": 871,
+      "top": 417,
+      "right": 897,
+      "bottom": 428
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Budget",
+   "rect": {
+    "left": 814,
+    "top": 418,
+    "right": 852,
+    "bottom": 431
+   },
+   "words": [
+    {
+     "text": "Budget",
+     "rect": {
+      "left": 814,
+      "top": 418,
+      "right": 852,
+      "bottom": 431
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "1600",
+   "rect": {
+    "left": 932,
+    "top": 418,
+    "right": 956,
+    "bottom": 428
+   },
+   "words": [
+    {
+     "text": "1600",
+     "rect": {
+      "left": 932,
+      "top": 418,
+      "right": 956,
+      "bottom": 428
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "4 found",
+   "rect": {
+    "left": 810,
+    "top": 658,
+    "right": 888,
+    "bottom": 668
+   },
+   "words": [
+    {
+     "text": "4",
+     "rect": {
+      "left": 810,
+      "top": 658,
+      "right": 817,
+      "bottom": 668
+     }
+    },
+    {
+     "text": "found",
+     "rect": {
+      "left": 856,
+      "top": 658,
+      "right": 888,
+      "bottom": 668
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "this dialog",
+   "rect": {
+    "left": 864,
+    "top": 698,
+    "right": 919,
+    "bottom": 711
+   },
+   "words": [
+    {
+     "text": "this",
+     "rect": {
+      "left": 864,
+      "top": 698,
+      "right": 883,
+      "bottom": 708
+     }
+    },
+    {
+     "text": "dialog",
+     "rect": {
+      "left": 886,
+      "top": 698,
+      "right": 919,
+      "bottom": 711
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}

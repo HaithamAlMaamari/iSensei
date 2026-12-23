@@ -215,7 +215,7 @@ def test_the_step_after_typing_is_asked_on_the_screen_before_it(real: TestSet) -
 def test_the_real_tasks_are_complete(real: TestSet) -> None:
     tasks = gb.load_tasks()
     assert gb.check(real, tasks) == []
-    assert Counter(t.app == "chrome" for t in tasks) == {True: 32, False: 20}
+    assert Counter(t.app == "chrome" for t in tasks) == {True: 32, False: 28}
     # Decided after answers had been seen, so it must stay out of the main score.
     assert {t.id for t in tasks if t.end_reviewed} == {"mdn_properties"}
     # Every made-up screen a task needs exists on the sample page.
@@ -223,3 +223,17 @@ def test_the_real_tasks_are_complete(real: TestSet) -> None:
     for t in tasks:
         if t.id.split("_")[0] in ("clinic", "library", "store", "board", "school", "parcel"):
             assert [s for s in t.states if f"{s}: () =>" not in page] == []
+
+
+def test_a_screen_the_pressed_control_does_not_open_is_found(real: TestSet) -> None:
+    tasks = {t.id: t for t in gb.load_tasks()}
+    for tid, button in (("calc_currency_open", "fmt_currency"), ("writer_table_open", "w_table")):
+        task = tasks[tid]
+        wrong = replace(task, steps=(replace(task.steps[0], target=button), *task.steps[1:]))
+        assert [p for p in gb.check(real, [wrong]) if "doesn't open" in p]
+
+
+def test_each_office_screen_says_what_opens_it(real: TestSet) -> None:
+    for t in gb.load_tasks():
+        if t.app in ("calc", "writer"):
+            assert all(real.states[(t.app, s)].opened_by for s in t.states[1:]), t.id

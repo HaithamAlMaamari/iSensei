@@ -148,6 +148,11 @@ def check(ts: TestSet, tasks: Iterable[Task]) -> list[str]:
         problems += [
             f"{t.id}: unknown state {t.app}/{s}" for s in t.states if (t.app, s) not in ts.states
         ]
+        # The models are told what was pressed, so the next screen must be what that opens.
+        for n, (step, state) in enumerate(zip(t.steps, t.states[1:], strict=True), 1):
+            known = ts.states.get((t.app, state))
+            if known and known.opened_by and step.target not in known.opened_by:
+                problems.append(f"{t.id}: step {n}: {step.target} doesn't open {t.app}/{state}")
         presses = [(f"step {n}", s.state, (s.target, *s.also)) for n, s in enumerate(t.steps, 1)]
         for at, state, fair in (*presses, ("end", t.end, (*t.end_also, *t.end_fields))):
             for tid in fair:

@@ -2,13 +2,16 @@
 
 import asyncio
 import json
+import threading
+import time
 from dataclasses import replace
 from typing import Any
 
 import httpx2
+import pytest
 
-from isensei_sidecar.brain import Brain
-from isensei_sidecar.brain.config import RoleConfig
+from isensei_sidecar.brain import Brain, providers
+from isensei_sidecar.brain.config import RoleConfig, builtin_config
 from isensei_sidecar.brain.providers.anthropic_provider import AnthropicProvider
 from isensei_sidecar.brain.types import ChatRequest, ImagePart, Message, TextPart
 from tests.conftest import KEYS, PNG_1PX, FakeServer, question, recorded
@@ -255,3 +258,50 @@ def test_gemini_counts_thinking_as_output(brain: Brain, server: FakeServer) -> N
     server.routes[GEMINI] = lambda _req: httpx2.Response(status, json=body)
     result = asyncio.run(brain.ask("checker", question(schema=True)))
     assert result.usage.output_tokens == 19 + 300
+
+
+def test_the_libraries_of_the_models_in_use_load_ahead(monkeypatch: pytest.MonkeyPatch) -> None:
+    loaded: list[str] = []
+
+    def load(kind: str) -> None:
+        loaded.append(kind)
+        if kind == "gemini":
+            raise ImportError("broken install")
+
+    monkeypatch.setattr(providers, "_provider_class", load)
+    config = builtin_config()
+    providers.load_ahead(config.kinds_in_use()).join(5)
+    # The picker's first, each once, and a broken one doesn't stop the rest.
+    assert loaded == ["anthropic", "gemini", "openai"]
+    # With local models only, no cloud library is needed.
+    assert replace(config, local_only=True).kinds_in_use() == []
+
+
+def test_a_question_does_not_wait_for_the_libraries_it_does_not_need(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    done: list[str] = []
+    started, go_on = threading.Event(), threading.Event()
+
+    def load(kind: str) -> Any:
+        with providers._importing:
+            if not done:
+                started.set()
+                go_on.wait(5)
+            done.append(kind)
+        return lambda *_: kind
+
+    monkeypatch.setattr(providers, "_provider_class", load)
+    loading = providers.load_ahead(["anthropic", "gemini", "openai"])
+    assert started.wait(5)
+    config = replace(next(iter(builtin_config().providers.values())), kind="anthropic")
+    asked = threading.Thread(
+        target=lambda: done.append(f"asked {providers.make_provider(config, None, None)}")
+    )
+    asked.start()
+    while not providers._asking:
+        time.sleep(0.001)
+    go_on.set()
+    asked.join(5)
+    loading.join(5)
+    assert done == ["anthropic", "anthropic", "asked anthropic", "gemini", "openai"]

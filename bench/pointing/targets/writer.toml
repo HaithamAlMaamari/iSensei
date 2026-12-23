@@ -642,3 +642,51 @@ where = "Page Style dialog tabs"
 types = ["TabItem", "ListItem"]
 en = ["Page"]
 ar = ["صفحة", "الصفحة", "Page"]
+
+[targets.menu_file]
+where = "Menu bar"
+types = ["MenuItem", "Text"]
+en = ["File"]
+ar = ["ملف"]
+
+[targets.w_sb_find]
+where = "Sidebar tab bar"
+types = ["Button", "TabItem", "RadioButton", "CheckBox"]
+en = ["Find"]
+ar = ["Find"]
+
+[targets.ls_double]
+where = "Under the Line Spacing button"
+types = ["Button"]
+en = ["Spacing: 2"]
+ar = ["التباعد: 2"]
+
+[targets.ls_custom]
+where = "Under the Line Spacing button: its own list of spacings"
+types = ["ComboBox", "Edit"]
+en = ["Line Spacing*"]
+ar = ["تباعد الأسطر*"]
+
+[targets.mi_word_count]
+where = "Tools menu"
+types = ["MenuItem"]
+en = ["Word Count"]
+ar = ["عدد الكلمات"]
+
+[targets.fr_find]
+where = "Find & Replace dialog"
+types = ["ComboBox", "Edit"]
+en = ["Find*"]
+ar = ["جِد*"]
+
+[targets.fr_replace_box]
+where = "Find & Replace dialog"
+types = ["ComboBox", "Edit"]
+en = ["Replace*"]
+ar = ["استبدل*"]
+
+[targets.fr_replace_all]
+where = "Find & Replace dialog"
+types = ["Button"]
+en = ["Replace All"]
+ar = ["استبدل الكل"]

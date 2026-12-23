@@ -55,11 +55,11 @@ Recorded lessons are a preview: in our lesson test they pointed wrong 0 times in
 
 Company docs answers are a preview. In the 0.1.3 docs test (98 questions, 5 apps, asked live on the release code) they were right 35 of 39 times in English and 24 of 26 in Arabic on questions that have a page, with 1 wrong answer in Arabic and none in English; all 33 questions that should get no docs answer got none. When a page's next control isn't on screen yet, iSensei answers as a best guess instead of from the page. Details: [docs/company-docs.md](docs/company-docs.md).
 
-Step-by-step guides are a preview. In the main test, 512 questions on saved screens, English was right 247 of 256 times with 2 wrong, and Arabic 246 of 256 with 3 wrong. All 5 wrong answers were on a last screen: it kept pointing when it should have said the task was done. Guides work best when you name the menu or the button: on 76 new Calc and Writer questions that don't, English was right 34 of 38 times with 2 wrong, and Arabic 33 of 38 with 3 wrong, below our bar. On 56 more, English was right 28 of 28 times and Arabic 27 of 28, with none wrong. All figures: [0.1.4 release notes](docs/releases/v0.1.4.md#test-results).
+Step-by-step guides are a preview. In the main test, 512 questions on saved screens, English was right 247 of 256 times with 2 wrong, and Arabic 246 of 256 with 3 wrong. All 5 wrong answers were on a last screen: it kept pointing when it should have said the task was done. Guides work best when you name the menu or the button: on 76 new Calc and Writer questions that don't, English was right 34 of 38 times with 2 wrong, and Arabic 33 of 38 with 3 wrong, below our bar. On 56 more, English was right 28 of 28 times and Arabic 27 of 28, with none wrong. On the final code, 11 live guides in Writer and on a made-up website all finished, with 36 of 36 steps right. A test script made the presses, and 11 guides are too few to show that under 2% are wrong. All figures: [0.1.4 release notes](docs/releases/v0.1.4.md#test-results).
 
 ## Roadmap
 
-macOS, spoken questions, better recorded lessons, and an API so other tools can build iSensei in.
+macOS, better recorded lessons, and an API so other tools can build iSensei in.
 
 ## Build from source
 

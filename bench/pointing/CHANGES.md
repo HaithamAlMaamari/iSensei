@@ -303,3 +303,39 @@ Decided before any answer of that test, by the rule of 2026-12-11.
 - `writer.page.*.013` "Use A4 paper": the page is A4 already, so OK is right too.
 - `calc.fc_borders.*.010` "Set the same padding on all sides": Synchronize is ticked
   already, so any of the four padding boxes sets all four. They are right too.
+
+## 2026-12-23: guide steps whose screen another button opens
+
+Two guide tasks told the models that a toolbar button had been pressed, while the next
+screen showed a menu that button doesn't open: `calc_currency_open` (Currency, then the
+Format menu) and `writer_table_open` (Table, then the Table menu). Step 1 now names the
+menu; the button stays fair. Answers to their second step from before this day don't count.
+A screen now says which control opens it (`opened_by`), and `isensei-bench guide` checks it.
+
+`calc_box_open`, step 2: the Borders button beside the open menu is fair as well.
+
+## 2026-12-23: eight more goals that don't name a menu
+
+Fourteen goals were written before any was tried, and 4 per app drawn by a hash. Two Calc
+goals that were drawn (a wider column, hiding a column) could not be used: on their screens
+iSensei misses the entries of Format > Columns in English and the whole Column Width window
+in Arabic. The next in the draw, a chart, took the place.
+
+## 2026-12-23: questions about something that is already so
+
+Four questions asked for a state the screen already has, or for a control that waits for
+another one first. Reworded or re-keyed before being asked again. Ids stay; results recorded
+with the old wording are left out.
+
+| Item                           | Old question                      | New question                                 | Why                                                                                               |
+| ------------------------------ | --------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `calc.fc_borders.en.010`       | Set the same padding on all sides | Leave 0.3 cm between the text and the border | Synchronize is ticked already, and pressing it would turn it off. Any of the four boxes is right. |
+| `calc.fc_borders.ar.010`       | أبي نفس الحشوة من كل الجهات       | خلّ الكتابة بعيدة عن الإطار 0.3 سم            | Same                                                                                              |
+| `calculator.scientific.en.001` | What's the sine of 30?            | Where is the sine function?                  | 1250 is on the display, so 30 has to be typed first.                                              |
+| `calculator.scientific.ar.001` | كم جيب الزاوية 30؟                | وين ألقى دالة الجيب (sin)؟                   | Same                                                                                              |
+| `writer.insert_table.en.003`   | No header row please              | I want a header row at the top of it         | Header is not ticked, so there was nothing to press.                                              |
+| `writer.insert_table.ar.003`   | بدون صف عناوين لو سمحت            | أبغى صف عناوين فوق الجدول                    | Same                                                                                              |
+
+`writer.insert_table.{en,ar}.004` "Repeat the header row on every page" keeps its words.
+"Repeat header rows" is greyed until Header is ticked, so Header is right there too. Results already saved
+for it are scored with this wider key, which turns one Arabic answer from wrong to right.

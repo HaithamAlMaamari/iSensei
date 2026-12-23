@@ -77,14 +77,14 @@ def test_a_number_that_was_not_said_becomes_a_small_one() -> None:
     d, _ = run(size(5, None), size(5, None), "حط لي جدول فيه 5 أعمدة", RTL)
     assert d.action == "point"
     assert d.explanation.startswith("اضغط المربع في العمود 5 والصف 2")
-    assert "لاحقًا" in d.explanation
+    assert "جدولًا أكبر" in d.explanation
 
 
 def test_a_table_with_no_size_given_is_two_by_two_however_sure_they_are() -> None:
     d, _ = run(size(None, None, "low"), size(None, None), "Put a table here")
     assert d.action == "point"
     assert d.explanation.startswith("Press the square in column 2, row 2")
-    assert "add more rows or columns later" in d.explanation
+    assert "For a bigger table, press a square further along or down" in d.explanation
 
 
 @pytest.mark.parametrize(
@@ -172,6 +172,39 @@ def test_the_size_is_read_while_the_person_presses_the_button() -> None:
     d, asked = table_guide([GRID_REPLY], doc={"file": "tables.md", "section": "Add"})
     assert d.action == "point" and "column 5, row 2" in d.explanation
     assert asked == ["full", "size", "full"]
+
+
+def press_table(language: str = "en", **more: Any) -> Decision:
+    says = reply(7, "Press Table to open the Insert Table window.")
+    brain = ReplayBrain({"picker": [says], "checker": [reply(7)]})
+    params = {"question": GOAL, "language": language, "snapshot": writer(), "guiding": True}
+    return asyncio.run(decide(brain, PointRequest.from_json(params | more)))
+
+
+@pytest.mark.parametrize(
+    ("language", "words"),
+    [
+        ("en", "Press the Table button. A grid of squares opens, where you pick the table's size."),
+        ("ar", "اضغط زر الجدول. ستظهر شبكة مربعات تختار منها حجم الجدول."),
+    ],
+)
+def test_a_guide_says_that_the_table_button_opens_the_grid(language: str, words: str) -> None:
+    d = press_table(language)
+    assert d.action == "point" and d.target is not None and d.target.id == 7
+    assert d.explanation == words
+
+
+@pytest.mark.parametrize(
+    "other",
+    [
+        {"guiding": False},
+        {"snapshot": writer(button="Jumble")},
+        {"snapshot": writer(module="calc")},
+        {"snapshot": writer(1)},
+    ],
+)
+def test_any_other_button_keeps_the_words_of_the_models(other: dict[str, Any]) -> None:
+    assert "Insert Table window" in press_table(**other).explanation
 
 
 def test_a_size_that_could_not_be_read_ahead_is_asked_for_again() -> None:

@@ -207,6 +207,8 @@ enum End {
     Done {
         typed: bool,
     },
+    /// They typed, and nothing happened for [`TYPING_REST`].
+    Rested,
     /// It is no longer on screen, or can't be shown: look again.
     Again,
     /// The person went on by themselves and the window shows something new: look again.
@@ -294,6 +296,7 @@ impl Guide<'_> {
             shown = false;
             match end {
                 End::Done { typed } => trail.push(&out, typed),
+                End::Rested => trail.push(&out, true),
                 End::Again => own_looks = 0,
                 End::Changed => own_looks += 1,
                 End::Clear(at) => {
@@ -305,7 +308,13 @@ impl Guide<'_> {
             }
             // After typing, the window differs by the text alone, which says nothing about
             // whether the app has reacted.
-            let typed = end == End::Done { typed: true };
+            let typed = matches!(end, End::Done { typed: true } | End::Rested);
+            // The app had its time to react while the field rested.
+            let at_least = if end == End::Rested {
+                Duration::ZERO
+            } else {
+                SETTLE_BLIND
+            };
             let seen = out.pointed.as_ref().map(|p| p.seen).filter(|_| !typed);
             let mut tries = 0;
             loop {
@@ -314,7 +323,12 @@ impl Guide<'_> {
                 }
                 self.show(State::Looking, "", None);
                 let started = self.stage.clock();
-                let (window, before) = match self.settle(if tries == 0 { seen } else { None }) {
+                let (seen, at_least) = if tries == 0 {
+                    (seen, at_least)
+                } else {
+                    (None, SETTLE_BLIND)
+                };
+                let (window, before) = match self.settle(seen, at_least) {
                     Ok(w) => w,
                     Err(End::Stop(why)) => return self.show(State::Stopped, why, None),
                     Err(_) => return,
@@ -629,7 +643,7 @@ impl Guide<'_> {
                     last = now;
                 }
                 if field.changed() && now.saturating_sub(field.since) >= TYPING_REST {
-                    return End::Done { typed: true };
+                    return End::Rested;
                 }
             }
         }
@@ -905,7 +919,8 @@ impl Guide<'_> {
 
     /// Waits until the app has reacted and two looks in a row are the same, and returns
     /// the window to read (a dialog the step opened is a new one) with its signature.
-    fn settle(&self, before: Option<u64>) -> Result<(u64, Option<u64>), End> {
+    /// With no `before` to compare with, it waits `at_least` that long.
+    fn settle(&self, before: Option<u64>, at_least: Duration) -> Result<(u64, Option<u64>), End> {
         let start = self.stage.clock();
         let mut last: Option<u64> = None;
         let mut opened: Option<Rect> = None;
@@ -948,7 +963,7 @@ impl Guide<'_> {
             let enough = if before.is_some() {
                 SETTLE_SAME
             } else {
-                SETTLE_BLIND
+                at_least
             };
             if same && (before.is_some_and(|b| now != Some(b)) || waited >= enough)
                 || waited >= SETTLE_MAX
