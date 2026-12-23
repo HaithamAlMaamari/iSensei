@@ -242,14 +242,9 @@ impl Session {
             .map(|c| scrub(c).0)
             .collect();
         let nearby: Vec<String> = seen.map(|(_, c)| c.nearby_text.clone()).unwrap_or_default();
-        if self.mirrored
-            && node.control_type == "Pane"
-            && name.is_empty()
-            && node.automation_id.is_empty()
-            && nearby.is_empty()
-        {
-            // An open menu of such an app names only its window, not the entry. A step
-            // with nothing to find it by helps nobody.
+        if name.is_empty() && node.automation_id.is_empty() && nearby.is_empty() {
+            // Nothing to find it by later. LibreOffice in Arabic answers with an empty
+            // pane for the entries of an open menu.
             self.leave_out();
             return Ok(());
         }
