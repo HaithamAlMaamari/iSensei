@@ -561,7 +561,7 @@ class _Run:
                     return self.point(self.by_id[x], [p2, c2], "agreed_same_action")
         # Both now prefer the box that nobody was sure of at first, but both also say that
         # the one proposed with high confidence works.
-        if p2.ok and c2.ok:
+        if p2.ok and c2.ok and p2.box is not None and c2.box is not None:
             for x in proposed:
                 if self.endorses(p2, x) and self.endorses(c2, x) and confident(x):
                     return self.point(self.by_id[x], [p2, c2, p, c], "agreed_same_action")

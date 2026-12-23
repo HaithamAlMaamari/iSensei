@@ -140,6 +140,19 @@ def test_the_sure_proposal_counts_when_both_prefer_the_other_but_accept_it() -> 
     assert d.action == "not_sure" and d.reason == "picker_unsure"
 
 
+@pytest.mark.parametrize(
+    ("picker", "checker"),
+    [
+        (reply(None, also_ok=[8]), reply(None, also_ok=[8])),
+        (reply(None, also_ok=[8]), reply(8)),
+        (reply(8), reply(None, also_ok=[8])),
+    ],
+)
+def test_a_model_that_picks_neither_box_accepts_none(picker: str, checker: str) -> None:
+    d, _ = run({"picker": [reply(7, confidence="medium"), picker], "checker": [reply(8), checker]})
+    assert d.action == "not_sure" and d.target is None
+
+
 def test_same_action_needs_both_to_endorse_a_confident_proposal() -> None:
     # The picker says the checker's box also works: both now back 8.
     d, _ = run({"picker": [reply(7), reply(7, also_ok=[8])], "checker": [reply(8), reply(8)]})
