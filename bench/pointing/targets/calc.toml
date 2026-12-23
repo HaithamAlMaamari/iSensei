@@ -1060,3 +1060,45 @@ where = "Format Cells, Borders tab: the four padding boxes"
 types = ["Spinner", "Edit"]
 en = ["Left*", "Right*", "Top*", "Bottom*"]
 ar = ["اليسار*", "اليمين*", "الأعلى*", "الأسفل*"]
+
+[targets.mi_sheet_end]
+where = "Sheet menu"
+types = ["MenuItem"]
+en = ["Insert Sheet at End"]
+ar = ["أدرج ورقة في النهاية"]
+
+[targets.mi_insert_sheet]
+where = "Sheet menu"
+types = ["MenuItem"]
+en = ["Insert Sheet"]
+ar = ["إدراج ورقة"]
+
+[targets.formula_accept]
+where = "Formula bar, while a cell is edited"
+types = ["Button"]
+en = ["Accept"]
+ar = ["قبول"]
+
+[targets.cw_finish]
+where = "Chart Wizard"
+types = ["Button"]
+en = ["Finish"]
+ar = ["إنهاء"]
+
+[targets.cw_next]
+where = "Chart Wizard"
+types = ["Button"]
+en = ["Next >"]
+ar = ["التالي >"]
+
+[targets.cw_type]
+where = "Chart Wizard: any chart type in its lists"
+types = ["ListItem"]
+en = ["Column", "Bar", "Normal", "Stacked", "Percent Stacked", "Pie", "Of-Pie", "Area", "Line", "XY (Scatter)", "Bubble", "Net", "Stock", "Column and Line"]
+ar = ["عمود", "شريط", "عادي", "مكدّس", "نسبة مئوية مكدّسة", "فطيرة", "Of-Pie", "منطقة", "الخط", "س‏‌ص (الانتشار)", "فقاعة", "شبكة", "أصول", "عمود وخطّ"]
+
+[targets.sheet_name]
+where = "Append Sheet dialog"
+types = ["Edit"]
+en = ["Name"]
+ar = ["الاسم"]

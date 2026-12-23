@@ -7,6 +7,7 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 ### Changed
 
 - First answers come sooner: Gemini checks an ordinary question with less thinking first, as it already does in a guide, and is asked again with its usual thinking when the two models don't agree. Both must still agree before iSensei points. Lesson steps and company docs are asked as before.
+- When your question gives no size for a Writer table ("a big table"), iSensei still points at 2 by 2, and now tells you to press a square further along or down for a bigger one.
 - After you type and pause in a guide, the next step comes about half a second sooner: the app already had 3 seconds to react, so iSensei no longer waits for it again.
 - The first answer after iSensei starts comes sooner: it loads the libraries for your models in the background at start, where the first question used to wait for them.
 

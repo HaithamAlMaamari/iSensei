@@ -1,0 +1,681 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "soffice.bin",
+  "title": "Find and Replace",
+  "class_name": "SALSUBFRAME",
+  "owner_title": "letter-en.fodt — LibreOffice Writer",
+  "rect": {
+   "left": 677,
+   "top": 360,
+   "right": 1243,
+   "bottom": 665
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  566,
+  305
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 3 mirrored 0"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 7,
+  "accessibility": 62,
+  "ocr": 75,
+  "candidates": 0,
+  "total": 146
+ },
+ "counts": {
+  "accessibility_nodes": 35,
+  "ocr_lines": 10,
+  "candidates": 17,
+  "from_accessibility": 17,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "rect": {
+    "left": 1209,
+    "top": 361,
+    "right": 1243,
+    "bottom": 391
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Find:",
+   "containers": [
+    "Search For",
+    "Find and Replace"
+   ],
+   "ocr_text": "FiuE",
+   "rect": {
+    "left": 698,
+    "top": 409,
+    "right": 744,
+    "bottom": 425
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "ComboBox",
+   "name": "Find:",
+   "containers": [
+    "Search For",
+    "Find and Replace"
+   ],
+   "rect": {
+    "left": 756,
+    "top": 405,
+    "right": 1228,
+    "bottom": 429
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Find:",
+   "containers": [
+    "Search For",
+    "Find and Replace"
+   ],
+   "value": "garden",
+   "rect": {
+    "left": 757,
+    "top": 406,
+    "right": 1210,
+    "bottom": 428
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Match case",
+   "containers": [
+    "Search For",
+    "Find and Replace"
+   ],
+   "rect": {
+    "left": 756,
+    "top": 435,
+    "right": 836,
+    "bottom": 451
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Whole words only",
+   "containers": [
+    "Search For",
+    "Find and Replace"
+   ],
+   "rect": {
+    "left": 848,
+    "top": 435,
+    "right": 963,
+    "bottom": 451
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Replace:",
+   "containers": [
+    "Replace With",
+    "Find and Replace"
+   ],
+   "ocr_text": "ماجه",
+   "rect": {
+    "left": 698,
+    "top": 505,
+    "right": 744,
+    "bottom": 521
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "ComboBox",
+   "name": "Replace:",
+   "containers": [
+    "Replace With",
+    "Find and Replace"
+   ],
+   "rect": {
+    "left": 756,
+    "top": 501,
+    "right": 1228,
+    "bottom": 525
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Replace:",
+   "containers": [
+    "Replace With",
+    "Find and Replace"
+   ],
+   "value": "park",
+   "rect": {
+    "left": 757,
+    "top": 502,
+    "right": 1210,
+    "bottom": 524
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Find All",
+   "containers": [
+    "Find and Replace"
+   ],
+   "rect": {
+    "left": 696,
+    "top": 546,
+    "right": 792,
+    "bottom": 576
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Find Previous",
+   "containers": [
+    "Find and Replace"
+   ],
+   "rect": {
+    "left": 804,
+    "top": 546,
+    "right": 900,
+    "bottom": 576
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Find Next",
+   "containers": [
+    "Find and Replace"
+   ],
+   "rect": {
+    "left": 912,
+    "top": 546,
+    "right": 1008,
+    "bottom": 576
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Replace",
+   "containers": [
+    "Find and Replace"
+   ],
+   "rect": {
+    "left": 1020,
+    "top": 546,
+    "right": 1116,
+    "bottom": 576
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Replace All",
+   "containers": [
+    "Find and Replace"
+   ],
+   "ocr_text": "AN",
+   "rect": {
+    "left": 1128,
+    "top": 546,
+    "right": 1224,
+    "bottom": 576
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "Other options",
+   "containers": [
+    "Find and Replace"
+   ],
+   "ocr_text": "Oth« 0f*i01'b",
+   "rect": {
+    "left": 692,
+    "top": 593,
+    "right": 788,
+    "bottom": 609
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Help",
+   "containers": [
+    "Find and Replace"
+   ],
+   "rect": {
+    "left": 691,
+    "top": 621,
+    "right": 776,
+    "bottom": 651
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "Find and Replace"
+   ],
+   "rect": {
+    "left": 1144,
+    "top": 621,
+    "right": 1229,
+    "bottom": 651
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "Find and Replace",
+   "rect": {
+    "left": 687,
+    "top": 371,
+    "right": 776,
+    "bottom": 383
+   },
+   "words": [
+    {
+     "text": "Find",
+     "rect": {
+      "left": 687,
+      "top": 371,
+      "right": 708,
+      "bottom": 381
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 712,
+      "top": 371,
+      "right": 732,
+      "bottom": 381
+     }
+    },
+    {
+     "text": "Replace",
+     "rect": {
+      "left": 736,
+      "top": 371,
+      "right": 776,
+      "bottom": 383
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "FiuE",
+   "rect": {
+    "left": 698,
+    "top": 413,
+    "right": 725,
+    "bottom": 423
+   },
+   "words": [
+    {
+     "text": "FiuE",
+     "rect": {
+      "left": 698,
+      "top": 413,
+      "right": 725,
+      "bottom": 423
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "garden",
+   "rect": {
+    "left": 759,
+    "top": 413,
+    "right": 796,
+    "bottom": 425
+   },
+   "words": [
+    {
+     "text": "garden",
+     "rect": {
+      "left": 759,
+      "top": 413,
+      "right": 796,
+      "bottom": 425
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Match case",
+   "rect": {
+    "left": 774,
+    "top": 439,
+    "right": 834,
+    "bottom": 449
+   },
+   "words": [
+    {
+     "text": "Match",
+     "rect": {
+      "left": 774,
+      "top": 439,
+      "right": 807,
+      "bottom": 449
+     }
+    },
+    {
+     "text": "case",
+     "rect": {
+      "left": 810,
+      "top": 442,
+      "right": 834,
+      "bottom": 449
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Whole words on9",
+   "rect": {
+    "left": 865,
+    "top": 439,
+    "right": 961,
+    "bottom": 452
+   },
+   "words": [
+    {
+     "text": "Whole",
+     "rect": {
+      "left": 865,
+      "top": 439,
+      "right": 900,
+      "bottom": 449
+     }
+    },
+    {
+     "text": "words",
+     "rect": {
+      "left": 902,
+      "top": 439,
+      "right": 934,
+      "bottom": 449
+     }
+    },
+    {
+     "text": "on9",
+     "rect": {
+      "left": 937,
+      "top": 439,
+      "right": 961,
+      "bottom": 452
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "ماجه",
+   "rect": {
+    "left": 698,
+    "top": 505,
+    "right": 784,
+    "bottom": 521
+   },
+   "words": [
+    {
+     "text": "ماجه",
+     "rect": {
+      "left": 698,
+      "top": 505,
+      "right": 784,
+      "bottom": 521
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Find Previous",
+   "rect": {
+    "left": 816,
+    "top": 557,
+    "right": 888,
+    "bottom": 567
+   },
+   "words": [
+    {
+     "text": "Find",
+     "rect": {
+      "left": 816,
+      "top": 557,
+      "right": 839,
+      "bottom": 567
+     }
+    },
+    {
+     "text": "Previous",
+     "rect": {
+      "left": 843,
+      "top": 557,
+      "right": 888,
+      "bottom": 567
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Find Next",
+   "rect": {
+    "left": 934,
+    "top": 557,
+    "right": 986,
+    "bottom": 567
+   },
+   "words": [
+    {
+     "text": "Find",
+     "rect": {
+      "left": 934,
+      "top": 557,
+      "right": 957,
+      "bottom": 567
+     }
+    },
+    {
+     "text": "Next",
+     "rect": {
+      "left": 961,
+      "top": 557,
+      "right": 986,
+      "bottom": 567
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "AN",
+   "rect": {
+    "left": 1191,
+    "top": 557,
+    "right": 1205,
+    "bottom": 566
+   },
+   "words": [
+    {
+     "text": "AN",
+     "rect": {
+      "left": 1191,
+      "top": 557,
+      "right": 1205,
+      "bottom": 566
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Oth« 0f*i01'b",
+   "rect": {
+    "left": 709,
+    "top": 596,
+    "right": 786,
+    "bottom": 608
+   },
+   "words": [
+    {
+     "text": "Oth«",
+     "rect": {
+      "left": 709,
+      "top": 596,
+      "right": 742,
+      "bottom": 605
+     }
+    },
+    {
+     "text": "0f*i01'b",
+     "rect": {
+      "left": 744,
+      "top": 596,
+      "right": 786,
+      "bottom": 608
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}
