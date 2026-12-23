@@ -20,6 +20,7 @@ from isensei_sidecar.redact import redact
 
 from isensei_bench.docs import Meter
 from isensei_bench.model import Case, Decision
+from isensei_bench.pointers.saved import SavedReplies, SavedRuns
 
 
 def snapshot_json(case: Case) -> dict[str, Any]:
@@ -86,6 +87,7 @@ def to_decision(result: Any) -> Decision:
                     "confidence": _get(pick, "confidence"),
                     "also_ok": list(_get(pick, "also_ok") or []),
                     "error": _get(pick, "error"),
+                    "ms": _get(pick, "latency_ms"),
                     # Per call, so cost and cache hits can be split by model.
                     "usage": dict(_get(pick, "usage") or {}),
                 }
@@ -110,9 +112,13 @@ def to_decision(result: Any) -> Decision:
 class Wp4Pointer:
     name = "wp4"
 
-    def __init__(self, brain: Any, roles: list[str] | None = None) -> None:
+    def __init__(
+        self, brain: Any, roles: list[str] | None = None, saved: SavedRuns | None = None
+    ) -> None:
         # A Brain, or anything with .config.roles and ask_roles (tests); its cost is kept.
         self._brain = Meter(brain)
+        # Play back what these runs hold and ask only the quick checker live.
+        self.saved = saved
         # Optional role names: picker, checker, grounder ("-" for none).
         self._settings: dict[str, Any] = {}
         for key, value in zip(("picker", "checker", "grounder"), roles or [], strict=False):
@@ -137,7 +143,8 @@ class Wp4Pointer:
         if used:
             roles = {k: roles.get(v, "?") if v else "off" for k, v in used.items()}
         source = getattr(self._brain.config, "source", "")
-        return {"pointer": self.name, "roles": roles, "config": source}
+        out = {"pointer": self.name, "roles": roles, "config": source}
+        return out | {"saved_from": self.saved.names} if self.saved else out
 
     def _request(self, case: Case) -> PointRequest:
         obj = request_json(case)
@@ -148,7 +155,9 @@ class Wp4Pointer:
     async def decide(self, case: Case) -> Decision:
         started = time.monotonic()
         try:
-            result = await decide(self._brain, self._request(case))
+            before = self.saved.decision(case) if self.saved else None
+            brain = SavedReplies(self._brain, before) if before else self._brain
+            result = await decide(brain, self._request(case))
             d = to_decision(result)
         except Exception as exc:  # one failing case must not stop the run
             d = Decision("error", error=redact(f"{type(exc).__name__}: {exc}"))

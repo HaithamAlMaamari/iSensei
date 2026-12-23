@@ -28,8 +28,8 @@ loadFonts();
 
 // Typed-question box (small, focusable window). Owned by WP1; strings by WP6;
 // the ask loop (Enter → read the window → brain → point or say why not) by WP5.
-// Typed questions only in v1; spoken questions come later. Answers are read
-// aloud (v0.1.3): the same words the screen shows, in the answer's language.
+// Questions are typed. Answers are read aloud (v0.1.3): the same words the
+// screen shows, in the answer's language.
 
 interface TestPoint {
   x: number;

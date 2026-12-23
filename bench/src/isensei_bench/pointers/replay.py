@@ -16,46 +16,15 @@ Grounder points are not in the trace, so grounder rounds cannot be replayed.
 
 from __future__ import annotations
 
-import json
-from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
 from isensei_sidecar.point.replay import ReplayBrain
 
 from isensei_bench.model import Case, Decision
+from isensei_bench.pointers.saved import replies_from_trace
 from isensei_bench.pointers.wp4 import Wp4Pointer
 from isensei_bench.run import read_results
-
-
-def _reply(step: dict[str, Any]) -> str:
-    if step.get("error"):
-        return "!" + str(step["error"])
-    return json.dumps(
-        {
-            "box": step.get("pick"),
-            "answer": "",
-            "risk": [],
-            "confidence": step.get("confidence") or "low",
-            "unmarked_visible": False,
-            "also_ok": step.get("also_ok") or [],
-        }
-    )
-
-
-def replies_from_trace(trace: list[dict[str, Any]]) -> tuple[dict[str, list[str]], list[str]]:
-    """Role -> recorded replies in call order, and the roles in first-round order
-    (picker first, then checker)."""
-    replies: dict[str, list[str]] = defaultdict(list)
-    order: list[str] = []
-    for step in sorted(trace, key=lambda s: int(s.get("round", 0))):
-        role = str(step.get("role", "?"))
-        if step.get("kind") == "ground":
-            continue
-        if step.get("round") == 1 and role not in order:
-            order.append(role)
-        replies[role].append(_reply(step))
-    return dict(replies), order
 
 
 def _kinds(trace: list[dict[str, Any]]) -> list[str]:

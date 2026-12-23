@@ -89,9 +89,26 @@ def test_a_hasty_checker_that_disagrees_is_asked_again_properly(hasty: str) -> N
     ]
 
 
-def test_only_a_guide_with_a_quick_checker_is_asked_that_way() -> None:
+def test_a_first_question_is_asked_that_way_too() -> None:
+    brain = RealRoles({"picker": [reply(10)], "checker": [reply(7), reply(10)]})
+    d = asyncio.run(decide(brain, request(None, snapshot())))
+    assert d.action == "point" and d.reason == "agreed"
+    assert [(roles, r.light) for roles, r in brain.requests] == [
+        (("picker", "checker"), ("checker",)),
+        (("checker",), ()),
+    ]
+
+
+def test_a_hasty_checker_never_settles_a_disagreement() -> None:
+    brain = RealRoles({"picker": [reply(10)] * 2, "checker": [reply(None), reply(7), reply(7)]})
+    d = asyncio.run(decide(brain, request(None, snapshot())))
+    assert d.action == "not_sure"
+    assert [r.light for _, r in brain.requests] == [("checker",), (), ()]
+
+
+def test_docs_and_a_checker_with_an_effort_of_its_own_get_the_full_question() -> None:
     brain = RealRoles({"picker": [reply(10)], "checker": [reply(10)]})
-    asyncio.run(decide(brain, request(None, snapshot())))
+    asyncio.run(decide(brain, replace(request(None, snapshot()), context="From the docs: ...")))
     assert brain.requests[0][1].light == ()
 
     class OwnEffort(RealRoles):

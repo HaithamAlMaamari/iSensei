@@ -26,6 +26,7 @@ setup = [
 [states.fc_numbers]
 title = "Format Cells dialog, Numbers tab"
 setup = ["From main: click B2, press Ctrl+1 (Format > Cells), click the Numbers tab."]
+opened_by = ["mi_cells"]
 
 [states.fc_alignment]
 title = "Format Cells dialog, Alignment tab"
@@ -34,6 +35,7 @@ setup = ["From main: click A1, press Ctrl+1, click the Alignment tab."]
 [states.fc_borders]
 title = "Format Cells dialog, Borders tab"
 setup = ["From main: select A1:F7, press Ctrl+1, click the Borders tab."]
+opened_by = ["fc_tab_borders"]
 
 [states.find_replace]
 title = "Find and Replace dialog, other options collapsed"
@@ -42,6 +44,7 @@ setup = ["From main: press Ctrl+H (Edit > Find and Replace). Leave Other options
 [states.sort]
 title = "Sort dialog, Sort Criteria tab"
 setup = ["From main: select A1:F7, choose Data > Sort, stay on the Sort Criteria tab."]
+opened_by = ["mi_sort"]
 
 [states.delete_sheet]
 title = "Delete sheet confirmation"
@@ -55,31 +58,94 @@ setup = [
 [states.menu_data]
 title = "Data menu open"
 setup = ["From main: press Data."]
+opened_by = ["menu_data"]
 
 [states.sort_desc]
 title = "Sort dialog, Descending chosen for the first key"
 setup = ["From sort: press Descending under Sort Key 1."]
+opened_by = ["so_desc"]
 
 [states.sorted]
 title = "Main window, the table sorted from Z to A"
 setup = ["From sort_desc: press OK."]
+opened_by = ["dlg_ok"]
 
 [states.menu_format]
 title = "Format menu open"
 setup = ["From main: press Format."]
+opened_by = ["menu_format"]
 
 [states.fc_box]
 title = "Format Cells dialog, Borders tab with a box around the cell"
 setup = ["From fc_borders: press the preset that draws only the outer border."]
+opened_by = ["fcb_box"]
 
 [states.boxed]
 title = "Main window, B2 with a border around it"
 setup = ["From fc_box: press OK."]
+opened_by = ["dlg_ok"]
 
 [states.fc_currency]
 title = "Format Cells dialog, Numbers tab with Currency chosen"
 setup = ["From fc_numbers: press Currency."]
+opened_by = ["fcn_currency"]
 
 [states.as_currency]
 title = "Main window, B2 shown as money"
 setup = ["From fc_currency: press OK."]
+opened_by = ["dlg_ok"]
+
+[states.sum_formula]
+title = "Main window, the sum formula in D8, not yet accepted"
+setup = ["From main: click cell D8, then press Select Function beside the formula bar."]
+opened_by = ["select_function"]
+
+[states.sum_done]
+title = "Main window, D8 shows the sum of the food column"
+setup = ["From sum_formula: press Accept beside the formula bar."]
+opened_by = ["formula_accept"]
+
+[states.sheet_menu]
+title = "Sheet menu open"
+setup = ["From main: press Sheet."]
+opened_by = ["menu_sheet"]
+
+[states.sheet_dialog]
+title = "Append Sheet dialog as it opens"
+setup = ["From sheet_menu: press Insert Sheet at End."]
+opened_by = ["mi_sheet_end"]
+
+[states.sheet_done]
+title = "Main window with a new empty sheet at the end"
+setup = ["From sheet_dialog: press OK."]
+opened_by = ["dlg_ok"]
+
+[states.replace_empty]
+title = "Find and Replace dialog, both fields empty"
+setup = ["From main: press Find and Replace on the toolbar."]
+opened_by = ["find_replace"]
+
+[states.replace_find]
+title = "Find and Replace dialog, 1500 in Find"
+setup = ["From replace_empty: type 1500 in Find."]
+opened_by = ["fr_find"]
+
+[states.replace_both]
+title = "Find and Replace dialog, 1500 in Find and 1600 in Replace"
+setup = ["From replace_find: type 1600 in Replace."]
+opened_by = ["fr_replace_box"]
+
+[states.replace_results]
+title = "Search Results window in front of Find and Replace"
+setup = ["From replace_both: press Replace All."]
+opened_by = ["fr_replace_all"]
+
+[states.chart_wizard]
+title = "Chart Wizard as it opens"
+setup = ["From main: press Chart on the toolbar."]
+opened_by = ["insert_chart"]
+
+[states.chart_done]
+title = "Main window with the new chart, still in edit mode"
+setup = ["From chart_wizard: press Finish."]
+opened_by = ["cw_finish"]
