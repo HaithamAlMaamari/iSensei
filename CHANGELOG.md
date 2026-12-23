@@ -10,6 +10,10 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 - After you type and pause in a guide, the next step comes about half a second sooner: the app already had 3 seconds to react, so iSensei no longer waits for it again.
 - The first answer after iSensei starts comes sooner: it loads the libraries for your models in the background at start, where the first question used to wait for them.
 
+### Fixed
+
+- In a guide, the words beside Writer's **Table** button now say that a grid of squares opens. They sometimes said the Insert Table window would open. The pointer was right.
+
 ## [0.1.4] - 2026-12-23
 
 Adds "Guide me step by step" as a preview, for desktop apps and websites in Chrome, and stops LibreOffice Calc's folder paths from being sent to your models.
