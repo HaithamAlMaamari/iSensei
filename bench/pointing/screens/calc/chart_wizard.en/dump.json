@@ -1,0 +1,1485 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "soffice.bin",
+  "title": "Chart Wizard",
+  "class_name": "SALSUBFRAME",
+  "owner_title": "budget-en.fods — LibreOffice Calc",
+  "rect": {
+   "left": 607,
+   "top": 319,
+   "right": 1313,
+   "bottom": 705
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  706,
+  386
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 11 mirrored 1"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 4,
+  "accessibility": 88,
+  "ocr": 141,
+  "candidates": 0,
+  "total": 238
+ },
+ "counts": {
+  "accessibility_nodes": 61,
+  "ocr_lines": 24,
+  "candidates": 39,
+  "from_accessibility": 39,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimise",
+   "rect": {
+    "left": 1173,
+    "top": 320,
+    "right": 1220,
+    "bottom": 350
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Maximise",
+   "rect": {
+    "left": 1220,
+    "top": 320,
+    "right": 1266,
+    "bottom": 350
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "rect": {
+    "left": 1266,
+    "top": 320,
+    "right": 1313,
+    "bottom": 350
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Choose a Chart Type",
+   "containers": [
+    "Chart Type",
+    "Chart Wizard"
+   ],
+   "ocr_text": "a (hut Twe",
+   "rect": {
+    "left": 784,
+    "top": 356,
+    "right": 1306,
+    "bottom": 372
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Column",
+   "containers": [
+    "Chart Type",
+    "Chart Wizard"
+   ],
+   "rect": {
+    "left": 784,
+    "top": 378,
+    "right": 921,
+    "bottom": 397
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "1.",
+   "containers": [
+    "Steps",
+    "Chart Wizard"
+   ],
+   "rect": {
+    "left": 616,
+    "top": 404,
+    "right": 625,
+    "bottom": 422
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Chart Type",
+   "containers": [
+    "Steps",
+    "Chart Wizard"
+   ],
+   "rect": {
+    "left": 625,
+    "top": 404,
+    "right": 685,
+    "bottom": 422
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Bar",
+   "containers": [
+    "Chart Type",
+    "Chart Wizard"
+   ],
+   "rect": {
+    "left": 784,
+    "top": 397,
+    "right": 921,
+    "bottom": 416
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Normal",
+   "containers": [
+    "Chart Type",
+    "Chart Wizard"
+   ],
+   "ocr_text": "ا",
+   "rect": {
+    "left": 936,
+    "top": 379,
+    "right": 1028,
+    "bottom": 461
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Stacked",
+   "containers": [
+    "Chart Type",
+    "Chart Wizard"
+   ],
+   "rect": {
+    "left": 1028,
+    "top": 379,
+    "right": 1120,
+    "bottom": 461
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Percent Stacked",
+   "containers": [
+    "Chart Type",
+    "Chart Wizard"
+   ],
+   "ocr_text": "I@Y",
+   "rect": {
+    "left": 1120,
+    "top": 379,
+    "right": 1212,
+    "bottom": 461
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Pie",
+   "containers": [
+    "Chart Type",
+    "Chart Wizard"
+   ],
+   "rect": {
+    "left": 784,
+    "top": 416,
+    "right": 921,
+    "bottom": 435
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "2.",
+   "containers": [
+    "Steps",
+    "Chart Wizard"
+   ],
+   "rect": {
+    "left": 616,
+    "top": 428,
+    "right": 625,
+    "bottom": 446
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Data Range",
+   "containers": [
+    "Steps",
+    "Chart Wizard"
+   ],
+   "ocr_text": "2 Chta",
+   "rect": {
+    "left": 625,
+    "top": 428,
+    "right": 689,
+    "bottom": 446
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Of-Pie",
+   "containers": [
+    "Chart Type",
+    "Chart Wizard"
+   ],
+   "rect": {
+    "left": 784,
+    "top": 435,
+    "right": 921,
+    "bottom": 454
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "3.",
+   "containers": [
+    "Steps",
+    "Chart Wizard"
+   ],
+   "rect": {
+    "left": 616,
+    "top": 452,
+    "right": 625,
+    "bottom": 470
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Data Series",
+   "containers": [
+    "Steps",
+    "Chart Wizard"
+   ],
+   "ocr_text": "3. Ekta Series",
+   "rect": {
+    "left": 625,
+    "top": 452,
+    "right": 686,
+    "bottom": 470
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Area",
+   "containers": [
+    "Chart Type",
+    "Chart Wizard"
+   ],
+   "rect": {
+    "left": 784,
+    "top": 454,
+    "right": 921,
+    "bottom": 473
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "4.",
+   "containers": [
+    "Steps",
+    "Chart Wizard"
+   ],
+   "rect": {
+    "left": 616,
+    "top": 476,
+    "right": 625,
+    "bottom": 494
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Chart Elements",
+   "containers": [
+    "Steps",
+    "Chart Wizard"
+   ],
+   "ocr_text": "4. Chart Elenzlts",
+   "rect": {
+    "left": 625,
+    "top": 476,
+    "right": 707,
+    "bottom": 494
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Line",
+   "containers": [
+    "Chart Type",
+    "Chart Wizard"
+   ],
+   "rect": {
+    "left": 784,
+    "top": 473,
+    "right": 921,
+    "bottom": 492
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "XY (Scatter)",
+   "containers": [
+    "Chart Type",
+    "Chart Wizard"
+   ],
+   "rect": {
+    "left": 784,
+    "top": 492,
+    "right": 921,
+    "bottom": 511
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "CheckBox",
+   "name": "3D Look",
+   "containers": [
+    "Chart Type",
+    "Chart Wizard"
+   ],
+   "ocr_text": "O3DLook",
+   "rect": {
+    "left": 935,
+    "top": 486,
+    "right": 998,
+    "bottom": 509
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 24,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "3D Look",
+   "containers": [
+    "Chart Type",
+    "Chart Wizard"
+   ],
+   "value": "Realistic",
+   "rect": {
+    "left": 1004,
+    "top": 486,
+    "right": 1306,
+    "bottom": 509
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 25,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Bubble",
+   "containers": [
+    "Chart Type",
+    "Chart Wizard"
+   ],
+   "ocr_text": "عاطاه عث",
+   "rect": {
+    "left": 784,
+    "top": 511,
+    "right": 921,
+    "bottom": 530
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 26,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Shape",
+   "containers": [
+    "Chart Type",
+    "Chart Wizard"
+   ],
+   "rect": {
+    "left": 935,
+    "top": 512,
+    "right": 1306,
+    "bottom": 528
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 27,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Net",
+   "containers": [
+    "Chart Type",
+    "Chart Wizard"
+   ],
+   "rect": {
+    "left": 784,
+    "top": 530,
+    "right": 921,
+    "bottom": 549
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 28,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Bar",
+   "containers": [
+    "Shape",
+    "Chart Type",
+    "Chart Wizard"
+   ],
+   "rect": {
+    "left": 935,
+    "top": 531,
+    "right": 1304,
+    "bottom": 550
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 29,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Stock",
+   "containers": [
+    "Chart Type",
+    "Chart Wizard"
+   ],
+   "rect": {
+    "left": 784,
+    "top": 549,
+    "right": 921,
+    "bottom": 568
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 30,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Cylinder",
+   "containers": [
+    "Shape",
+    "Chart Type",
+    "Chart Wizard"
+   ],
+   "rect": {
+    "left": 935,
+    "top": 550,
+    "right": 1304,
+    "bottom": 569
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 31,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Column and Line",
+   "containers": [
+    "Chart Type",
+    "Chart Wizard"
+   ],
+   "rect": {
+    "left": 784,
+    "top": 568,
+    "right": 921,
+    "bottom": 587
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 32,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Cone",
+   "containers": [
+    "Shape",
+    "Chart Type",
+    "Chart Wizard"
+   ],
+   "rect": {
+    "left": 935,
+    "top": 569,
+    "right": 1304,
+    "bottom": 588
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 33,
+   "source": "uia",
+   "control_type": "List",
+   "name": "Shape",
+   "containers": [
+    "Chart Type",
+    "Chart Wizard"
+   ],
+   "rect": {
+    "left": 935,
+    "top": 531,
+    "right": 1306,
+    "bottom": 643
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 34,
+   "source": "uia",
+   "control_type": "ListItem",
+   "name": "Pyramid",
+   "containers": [
+    "Shape",
+    "Chart Type",
+    "Chart Wizard"
+   ],
+   "rect": {
+    "left": 935,
+    "top": 588,
+    "right": 1304,
+    "bottom": 607
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 35,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Help",
+   "containers": [
+    "Chart Wizard"
+   ],
+   "rect": {
+    "left": 620,
+    "top": 670,
+    "right": 720,
+    "bottom": 698
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 36,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "< Back",
+   "containers": [
+    "Chart Wizard"
+   ],
+   "rect": {
+    "left": 885,
+    "top": 670,
+    "right": 985,
+    "bottom": 698
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 37,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Next >",
+   "containers": [
+    "Chart Wizard"
+   ],
+   "rect": {
+    "left": 988,
+    "top": 670,
+    "right": 1088,
+    "bottom": 698
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 38,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Finish",
+   "containers": [
+    "Chart Wizard"
+   ],
+   "rect": {
+    "left": 1094,
+    "top": 670,
+    "right": 1194,
+    "bottom": 698
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 39,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Cancel",
+   "containers": [
+    "Chart Wizard"
+   ],
+   "rect": {
+    "left": 1200,
+    "top": 670,
+    "right": 1300,
+    "bottom": 698
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "Chart Wizard",
+   "rect": {
+    "left": 617,
+    "top": 330,
+    "right": 686,
+    "bottom": 340
+   },
+   "words": [
+    {
+     "text": "Chart",
+     "rect": {
+      "left": 617,
+      "top": 330,
+      "right": 646,
+      "bottom": 340
+     }
+    },
+    {
+     "text": "Wizard",
+     "rect": {
+      "left": 649,
+      "top": 330,
+      "right": 686,
+      "bottom": 340
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "a (hut Twe",
+   "rect": {
+    "left": 826,
+    "top": 360,
+    "right": 894,
+    "bottom": 372
+   },
+   "words": [
+    {
+     "text": "a",
+     "rect": {
+      "left": 826,
+      "top": 363,
+      "right": 833,
+      "bottom": 370
+     }
+    },
+    {
+     "text": "(hut",
+     "rect": {
+      "left": 835,
+      "top": 360,
+      "right": 865,
+      "bottom": 370
+     }
+    },
+    {
+     "text": "Twe",
+     "rect": {
+      "left": 868,
+      "top": 360,
+      "right": 894,
+      "bottom": 372
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "ا",
+   "rect": {
+    "left": 958,
+    "top": 399,
+    "right": 1097,
+    "bottom": 440
+   },
+   "words": [
+    {
+     "text": "ا",
+     "rect": {
+      "left": 958,
+      "top": 399,
+      "right": 1097,
+      "bottom": 440
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "I@Y",
+   "rect": {
+    "left": 1142,
+    "top": 399,
+    "right": 1188,
+    "bottom": 440
+   },
+   "words": [
+    {
+     "text": "I@Y",
+     "rect": {
+      "left": 1142,
+      "top": 399,
+      "right": 1188,
+      "bottom": 440
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "Bar",
+   "rect": {
+    "left": 809,
+    "top": 403,
+    "right": 826,
+    "bottom": 413
+   },
+   "words": [
+    {
+     "text": "Bar",
+     "rect": {
+      "left": 809,
+      "top": 403,
+      "right": 826,
+      "bottom": 413
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "2 Chta",
+   "rect": {
+    "left": 616,
+    "top": 432,
+    "right": 651,
+    "bottom": 442
+   },
+   "words": [
+    {
+     "text": "2",
+     "rect": {
+      "left": 616,
+      "top": 432,
+      "right": 625,
+      "bottom": 442
+     }
+    },
+    {
+     "text": "Chta",
+     "rect": {
+      "left": 627,
+      "top": 432,
+      "right": 651,
+      "bottom": 442
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "e Of-Pie",
+   "rect": {
+    "left": 787,
+    "top": 437,
+    "right": 843,
+    "bottom": 452
+   },
+   "words": [
+    {
+     "text": "e",
+     "rect": {
+      "left": 787,
+      "top": 437,
+      "right": 802,
+      "bottom": 452
+     }
+    },
+    {
+     "text": "Of-Pie",
+     "rect": {
+      "left": 808,
+      "top": 441,
+      "right": 843,
+      "bottom": 451
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "3. Ekta Series",
+   "rect": {
+    "left": 616,
+    "top": 456,
+    "right": 685,
+    "bottom": 466
+   },
+   "words": [
+    {
+     "text": "3.",
+     "rect": {
+      "left": 616,
+      "top": 456,
+      "right": 625,
+      "bottom": 466
+     }
+    },
+    {
+     "text": "Ekta",
+     "rect": {
+      "left": 627,
+      "top": 456,
+      "right": 651,
+      "bottom": 466
+     }
+    },
+    {
+     "text": "Series",
+     "rect": {
+      "left": 654,
+      "top": 456,
+      "right": 685,
+      "bottom": 466
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Area",
+   "rect": {
+    "left": 808,
+    "top": 460,
+    "right": 832,
+    "bottom": 470
+   },
+   "words": [
+    {
+     "text": "Area",
+     "rect": {
+      "left": 808,
+      "top": 460,
+      "right": 832,
+      "bottom": 470
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Line",
+   "rect": {
+    "left": 808,
+    "top": 479,
+    "right": 831,
+    "bottom": 489
+   },
+   "words": [
+    {
+     "text": "Line",
+     "rect": {
+      "left": 808,
+      "top": 479,
+      "right": 831,
+      "bottom": 489
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "4. Chart Elenzlts",
+   "rect": {
+    "left": 616,
+    "top": 480,
+    "right": 706,
+    "bottom": 490
+   },
+   "words": [
+    {
+     "text": "4.",
+     "rect": {
+      "left": 616,
+      "top": 480,
+      "right": 625,
+      "bottom": 490
+     }
+    },
+    {
+     "text": "Chart",
+     "rect": {
+      "left": 627,
+      "top": 480,
+      "right": 656,
+      "bottom": 490
+     }
+    },
+    {
+     "text": "Elenzlts",
+     "rect": {
+      "left": 659,
+      "top": 480,
+      "right": 706,
+      "bottom": 490
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "O3DLook",
+   "rect": {
+    "left": 935,
+    "top": 490,
+    "right": 996,
+    "bottom": 504
+   },
+   "words": [
+    {
+     "text": "O3DLook",
+     "rect": {
+      "left": 935,
+      "top": 490,
+      "right": 996,
+      "bottom": 504
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "Realistic",
+   "rect": {
+    "left": 1007,
+    "top": 493,
+    "right": 1048,
+    "bottom": 502
+   },
+   "words": [
+    {
+     "text": "Realistic",
+     "rect": {
+      "left": 1007,
+      "top": 493,
+      "right": 1048,
+      "bottom": 502
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": false
+  },
+  {
+   "text": "XY (Scatter)",
+   "rect": {
+    "left": 808,
+    "top": 498,
+    "right": 869,
+    "bottom": 510
+   },
+   "words": [
+    {
+     "text": "XY",
+     "rect": {
+      "left": 808,
+      "top": 498,
+      "right": 822,
+      "bottom": 508
+     }
+    },
+    {
+     "text": "(Scatter)",
+     "rect": {
+      "left": 825,
+      "top": 498,
+      "right": 869,
+      "bottom": 510
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "عاطاه عث",
+   "rect": {
+    "left": 787,
+    "top": 513,
+    "right": 846,
+    "bottom": 530
+   },
+   "words": [
+    {
+     "text": "عاطاه",
+     "rect": {
+      "left": 808,
+      "top": 516,
+      "right": 846,
+      "bottom": 527
+     }
+    },
+    {
+     "text": "عث",
+     "rect": {
+      "left": 787,
+      "top": 513,
+      "right": 803,
+      "bottom": 530
+     }
+    }
+   ],
+   "engine": "ar-SA",
+   "rtl": true
+  },
+  {
+   "text": "Shape",
+   "rect": {
+    "left": 936,
+    "top": 516,
+    "right": 967,
+    "bottom": 528
+   },
+   "words": [
+    {
+     "text": "Shape",
+     "rect": {
+      "left": 936,
+      "top": 516,
+      "right": 967,
+      "bottom": 528
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Net",
+   "rect": {
+    "left": 809,
+    "top": 536,
+    "right": 828,
+    "bottom": 546
+   },
+   "words": [
+    {
+     "text": "Net",
+     "rect": {
+      "left": 809,
+      "top": 536,
+      "right": 828,
+      "bottom": 546
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Stock",
+   "rect": {
+    "left": 808,
+    "top": 555,
+    "right": 838,
+    "bottom": 565
+   },
+   "words": [
+    {
+     "text": "Stock",
+     "rect": {
+      "left": 808,
+      "top": 555,
+      "right": 838,
+      "bottom": 565
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Cylinder",
+   "rect": {
+    "left": 938,
+    "top": 556,
+    "right": 982,
+    "bottom": 568
+   },
+   "words": [
+    {
+     "text": "Cylinder",
+     "rect": {
+      "left": 938,
+      "top": 556,
+      "right": 982,
+      "bottom": 568
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Column uld Line",
+   "rect": {
+    "left": 808,
+    "top": 574,
+    "right": 898,
+    "bottom": 584
+   },
+   "words": [
+    {
+     "text": "Column",
+     "rect": {
+      "left": 808,
+      "top": 574,
+      "right": 849,
+      "bottom": 584
+     }
+    },
+    {
+     "text": "uld",
+     "rect": {
+      "left": 852,
+      "top": 574,
+      "right": 872,
+      "bottom": 584
+     }
+    },
+    {
+     "text": "Line",
+     "rect": {
+      "left": 876,
+      "top": 574,
+      "right": 898,
+      "bottom": 584
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Cone",
+   "rect": {
+    "left": 938,
+    "top": 575,
+    "right": 965,
+    "bottom": 584
+   },
+   "words": [
+    {
+     "text": "Cone",
+     "rect": {
+      "left": 938,
+      "top": 575,
+      "right": 965,
+      "bottom": 584
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Pyramid",
+   "rect": {
+    "left": 939,
+    "top": 594,
+    "right": 981,
+    "bottom": 606
+   },
+   "words": [
+    {
+     "text": "Pyramid",
+     "rect": {
+      "left": 939,
+      "top": 594,
+      "right": 981,
+      "bottom": 606
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Help",
+   "rect": {
+    "left": 657,
+    "top": 680,
+    "right": 683,
+    "bottom": 692
+   },
+   "words": [
+    {
+     "text": "Help",
+     "rect": {
+      "left": 657,
+      "top": 680,
+      "right": 683,
+      "bottom": 692
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "< Back",
+   "rect": {
+    "left": 919,
+    "top": 680,
+    "right": 953,
+    "bottom": 689
+   },
+   "words": [
+    {
+     "text": "<",
+     "rect": {
+      "left": 919,
+      "top": 682,
+      "right": 924,
+      "bottom": 688
+     }
+    },
+    {
+     "text": "Back",
+     "rect": {
+      "left": 929,
+      "top": 680,
+      "right": 953,
+      "bottom": 689
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}
