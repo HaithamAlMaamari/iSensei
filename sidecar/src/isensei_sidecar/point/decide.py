@@ -50,6 +50,7 @@ from isensei_sidecar.brain.types import ChatRequest, ImagePart, Message, TextPar
 from isensei_sidecar.point import marks
 from isensei_sidecar.point.geometry import Rect
 from isensei_sidecar.point.prompt import (
+    AHEAD_SCHEMA,
     ARRIVAL_SCHEMA,
     ARRIVAL_SYSTEM,
     CONTAINER_TYPES,
@@ -259,10 +260,13 @@ class _Run:
         parts.append(TextPart(question_text(self.req.question, self.lang, zoomed, proposed)))
         if guide is not None:
             parts.append(TextPart(guide_text(guide)))
+        schema = REPLY_SCHEMA
+        if guide is not None:
+            schema = AHEAD_SCHEMA if guide.still_typing else GUIDE_SCHEMA
         request = ChatRequest(
             system=system_prompt(self.lang),
             messages=(Message(role="user", parts=tuple(parts)),),
-            json_schema=REPLY_SCHEMA if guide is None else GUIDE_SCHEMA,
+            json_schema=schema,
             cache_system=True,
             light=(self.checker,) if light and self.checker else (),
         )

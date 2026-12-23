@@ -24,14 +24,16 @@ import datetime as dt
 import json
 import tomllib
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Literal
 
 from isensei_sidecar.brain.adapter import RoleOutcome
 from isensei_sidecar.brain.types import ChatResult, Usage
-from isensei_sidecar.point import PointRequest, decide
+from isensei_sidecar.point import Decision, PointRequest, StepAhead, decide
 from isensei_sidecar.point.decide import FIELD_TYPES
+from isensei_sidecar.point.step_ahead import only_typed, same_controls
+from isensei_sidecar.point.types import Candidate, Target
 
 from isensei_bench.docs import Meter
 from isensei_bench.load import DATA_DIR, DataError, TestSet
@@ -284,11 +286,71 @@ class Outcome:
         }
 
 
-async def ask(meter: Meter, ts: TestSet, case: GuideCase) -> Outcome:
+def _request(ts: TestSet, case: GuideCase, image: bool) -> PointRequest:
+    obj = request_json(ts, case) | {"guiding": True}
+    if not image:  # decoding it is slow
+        obj["snapshot"].pop("image", None)
+    return PointRequest.from_json(obj)
+
+
+def _typing(
+    ts: TestSet, case: GuideCase, image: bool = True
+) -> tuple[PointRequest, Candidate] | None:
+    """The question before this one and the field it leads to, when that step was typing."""
+    if case.at == 0 or not case.task.steps[case.at - 1].typed:
+        return None
+    then = replace(case, at=case.at - 1)
+    before = _request(ts, then, image)
+    target = ts.target(case.task.app, case.task.steps[then.at].target)
+    field = resolve(target, screen_of(ts, then))[0]
+    return before, next(c for c in before.snapshot.candidates if c.id == field)
+
+
+def typed_only(ts: TestSet, cases: Iterable[GuideCase]) -> list[GuideCase]:
+    """The steps that follow typing which changed nothing else on the screen: there the
+    product can use the answer it asked for while the person typed."""
+    known: dict[tuple[str, Lang, int], bool] = {}
+
+    def fits(case: GuideCase) -> bool:
+        # The list first: the pictures take long to decode.
+        for image, same in ((False, same_controls), (True, only_typed)):
+            was = _typing(ts, case, image)
+            if was is None:
+                return False
+            if not same(was[0].snapshot, _request(ts, case, image).snapshot, was[1]):
+                return False
+        return True
+
+    out = []
+    for c in cases:
+        key = (c.task.id, c.ui, c.at)  # the question's language changes no screen
+        if key not in known:
+            known[key] = fits(c)
+        if known[key]:
+            out.append(c)
+    return out
+
+
+async def _ask_ahead(meter: Meter, ts: TestSet, case: GuideCase) -> dict[str, Any]:
+    """Asks for this step on the screen before the typing, as the product does."""
+    was = _typing(ts, case)
+    assert was is not None  # noqa: S101 - see typed_only
+    before, c = was
+    at = Target(c.id, c.name, c.control_type, c.rect, c.enabled)
+    ahead = StepAhead()
+    ahead.start(meter, before, Decision("point", case.lang, "agreed", target=at))
+    found = await ahead.take(_request(ts, case, image=True), wait=120)
+    return found.to_json() if found else {"action": "not_sure", "reason": "asks_again"}
+
+
+async def ask(meter: Meter, ts: TestSet, case: GuideCase, ahead: bool = False) -> Outcome:
     before = meter.spent
     try:
-        d = await decide(meter, PointRequest.from_json(request_json(ts, case)))
-        decision = d.to_json()
+        if ahead:
+            decision = await _ask_ahead(meter, ts, case)
+        else:
+            d = await decide(meter, PointRequest.from_json(request_json(ts, case)))
+            decision = d.to_json()
     except Exception as exc:  # noqa: BLE001 - one broken case must not lose the run
         decision = {"action": "error", "reason": f"crashed: {type(exc).__name__}"}
     verdict, why = score(ts, case, decision)
@@ -388,6 +450,7 @@ def run_live(
     cap: float = CAP_DOLLARS,
     max_wrong: int = MAX_WRONG,
     sink: Callable[[Outcome], None] | None = None,
+    ahead: bool = False,
 ) -> Run:
     """Asks every case in turn, handing each result to ``sink`` at once. Stops before
     the spend could pass ``cap``, and once ``max_wrong`` answers in one language are
@@ -402,7 +465,7 @@ def run_live(
                 return
             if isinstance(brain, SavedPicker | SavedRounds):
                 brain.begin(case.id)
-            o = await ask(meter, ts, case)
+            o = await ask(meter, ts, case, ahead)
             run.outcomes.append(o)
             if sink:
                 sink(o)

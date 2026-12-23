@@ -12,7 +12,7 @@ from isensei_sidecar.point.replay import ReplayBrain
 
 from isensei_bench import guide as gb
 from isensei_bench.load import DATA_DIR, DataError, TestSet
-from isensei_bench.match import resolve
+from isensei_bench.match import resolve, screen_digest
 
 TASK = """
 [[task]]
@@ -192,6 +192,24 @@ def test_bad_tasks_are_found(synth: TestSet, tasks: list[gb.Task], tmp_path: Pat
     path.write_text(TASK.replace("goal.ar", "goal.fr"), encoding="utf-8")
     with pytest.raises(DataError):
         gb.load_tasks(path)
+
+
+def test_the_step_after_typing_is_asked_on_the_screen_before_it(real: TestSet) -> None:
+    (task,) = [t for t in gb.load_tasks() if t.id == "writer_bottom_margin"]
+    cases = [c for c in gb.cases_of(real, [task], ("en",)) if c.ui == "en"]
+    (after,) = gb.typed_only(real, cases)
+    assert task.steps[after.at - 1].typed and not after.last
+    before, now = (gb.screen_of(real, replace(after, at=n)) for n in (after.at - 1, after.at))
+    ok = resolve(real.target("writer", task.steps[after.at].target), before)[0]
+    says = {"box": ok, "answer": "Press OK.", "confidence": "high", "done": False}
+    for typed, verdict in (("2 cm", "refused"), ("1 cm", "right")):
+        text = json.dumps(says | {"typed": typed})
+        brain = ReplayBrain({"picker": [text], "checker": [text]})
+        (o,) = gb.run_live(brain, real, [after], ahead=True).outcomes
+        assert o.verdict == verdict, o.why
+    assert o.digest == screen_digest(now)
+    said = str(brain.requests[0][1].messages[0].parts[-1])
+    assert "is typing in that field now" in said
 
 
 def test_the_real_tasks_are_complete(real: TestSet) -> None:

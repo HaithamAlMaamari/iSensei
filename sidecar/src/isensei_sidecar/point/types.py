@@ -243,6 +243,9 @@ class Guide:
     doc_section: str = ""
     # Both models have said that the person wants something done, not just to get to a place.
     is_task: bool = False
+    # The last step is a field they are typing in now: the screen is from just before it.
+    # Set only when a step is asked ahead; never read from JSON.
+    still_typing: bool = field(default=False, compare=False)
 
     @classmethod
     def from_json(cls, obj: Any) -> Guide | None:
@@ -327,6 +330,7 @@ class Pick:
     size: tuple[int | None, int | None] | None = None  # size round only: columns, rows
     goal: str = ""  # arrival round only: "place" or "task"
     step_in_words: bool = False  # guide only: its answer is a step without a control
+    typed: str | None = None  # step asked ahead only: what the field should hold by then
     error: str | None = None  # adapter error code, or "bad_reply"
     model: str = ""
     latency_ms: int = 0
@@ -363,6 +367,8 @@ class Pick:
             out["done"] = True
         if self.goal:
             out["goal"] = self.goal
+        if self.typed is not None:
+            out["typed"] = self.typed
         if self.step_in_words:
             out["step_in_words"] = True
         return out

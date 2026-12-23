@@ -6,6 +6,7 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ### Changed
 
+- Guides move on sooner after you type: while you type in the field iSensei pointed at, it already asks both models for the step after it. The answer counts only if both models agree, the field holds the value both expected from your question, and nothing else on the screen has changed. Otherwise it asks again, as before. In that case the typing step costs one more question.
 - Most first answers come about a second and a half sooner: Gemini checks an ordinary question with less thinking first, as it already does in a guide, and is asked again with its usual thinking when the two models don't agree. Both must still agree before iSensei points. When they don't agree, about 1 answer in 10 in our test, it takes about 3 seconds longer than before. Lesson steps and company docs are asked as before.
 - When your question gives no size for a Writer table ("a big table"), iSensei still points at 2 by 2, and now tells you to press a square further along or down for a bigger one.
 - After you type and pause in a guide, the next step comes about half a second sooner: the app already had 3 seconds to react, so iSensei no longer waits for it again.
