@@ -1,0 +1,69 @@
+# writer / page_panel, questions in English.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "writer"
+state = "page_panel"
+lang = "en"
+ui = ["en"]
+
+# 001 and 002 name a size that the Margins list does not offer, 003 and 004 one that it does.
+# 005 to 007 are sizes it does not offer, 008 to 010 are in it. 009 can be typed in the dialog too.
+
+[[items]]
+id = "writer.page_panel.en.001"
+q = "Set the left margin to 4 cm"
+targets = ["w_format_more", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.en.002"
+q = "Use 1.5 cm margins on all four sides"
+targets = ["w_format_more", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.en.003"
+q = "Give the page narrow margins"
+targets = ["w_sb_margins"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.en.004"
+q = "I want wide margins"
+targets = ["w_sb_margins"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.en.005"
+q = "I need 5 cm of space on the right side of the page"
+targets = ["w_format_more", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.en.006"
+q = "Set the bottom margin to 1.2 cm"
+targets = ["w_format_more", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.en.007"
+q = "Use 3 cm margins on every side"
+targets = ["w_format_more", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.en.008"
+q = "Take the page margins away completely"
+targets = ["w_sb_margins"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.en.009"
+q = "Set all margins to 2.54 cm"
+targets = ["w_sb_margins", "w_format_more", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.en.010"
+q = "Give the page moderate margins"
+targets = ["w_sb_margins"]
+kind = "task"

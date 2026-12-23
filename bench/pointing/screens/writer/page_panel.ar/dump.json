@@ -1706,6 +1706,9 @@
    "source": "uia",
    "control_type": "Button",
    "name": "خيارات أكثر",
+   "nearby_text": [
+    "التنسيق"
+   ],
    "containers": [
     "الصفحة"
    ],
@@ -2035,6 +2038,9 @@
    "source": "uia",
    "control_type": "Button",
    "name": "خيارات أكثر",
+   "nearby_text": [
+    "الطُرُز"
+   ],
    "containers": [
     "الصفحة"
    ],
@@ -2306,6 +2312,9 @@
    "source": "uia",
    "control_type": "Button",
    "name": "خيارات أكثر",
+   "nearby_text": [
+    "الرأس"
+   ],
    "containers": [
     "الصفحة"
    ],
@@ -2344,6 +2353,9 @@
    "source": "uia",
    "control_type": "Button",
    "name": "خيارات أكثر",
+   "nearby_text": [
+    "تذييل"
+   ],
    "containers": [
     "الصفحة"
    ],
