@@ -1,0 +1,298 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "soffice.bin",
+  "title": "Append Sheet",
+  "class_name": "SALSUBFRAME",
+  "owner_title": "budget-en.fods — LibreOffice Calc",
+  "rect": {
+   "left": 812,
+   "top": 440,
+   "right": 1107,
+   "bottom": 584
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  295,
+  144
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 1 mirrored 0"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 4,
+  "accessibility": 32,
+  "ocr": 29,
+  "candidates": 0,
+  "total": 67
+ },
+ "counts": {
+  "accessibility_nodes": 14,
+  "ocr_lines": 4,
+  "candidates": 8,
+  "from_accessibility": 8,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimise",
+   "rect": {
+    "left": 967,
+    "top": 441,
+    "right": 1014,
+    "bottom": 471
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Maximise",
+   "ocr_text": "o",
+   "rect": {
+    "left": 1014,
+    "top": 441,
+    "right": 1060,
+    "bottom": 471
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "ocr_text": "x",
+   "rect": {
+    "left": 1060,
+    "top": 441,
+    "right": 1107,
+    "bottom": 471
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Name",
+   "containers": [
+    "Append Sheet"
+   ],
+   "rect": {
+    "left": 821,
+    "top": 479,
+    "right": 1098,
+    "bottom": 495
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Edit",
+   "name": "Name",
+   "containers": [
+    "Append Sheet"
+   ],
+   "value": "Sheet2",
+   "rect": {
+    "left": 821,
+    "top": 501,
+    "right": 1098,
+    "bottom": 523
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Help",
+   "containers": [
+    "Append Sheet"
+   ],
+   "rect": {
+    "left": 826,
+    "top": 540,
+    "right": 911,
+    "bottom": 570
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "OK",
+   "containers": [
+    "Append Sheet"
+   ],
+   "rect": {
+    "left": 917,
+    "top": 540,
+    "right": 1002,
+    "bottom": 570
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Cancel",
+   "containers": [
+    "Append Sheet"
+   ],
+   "rect": {
+    "left": 1008,
+    "top": 540,
+    "right": 1093,
+    "bottom": 570
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "o",
+   "rect": {
+    "left": 1032,
+    "top": 450,
+    "right": 1043,
+    "bottom": 461
+   },
+   "words": [
+    {
+     "text": "o",
+     "rect": {
+      "left": 1032,
+      "top": 450,
+      "right": 1043,
+      "bottom": 461
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "x",
+   "rect": {
+    "left": 1078,
+    "top": 450,
+    "right": 1089,
+    "bottom": 461
+   },
+   "words": [
+    {
+     "text": "x",
+     "rect": {
+      "left": 1078,
+      "top": 450,
+      "right": 1089,
+      "bottom": 461
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Append Sheet",
+   "rect": {
+    "left": 822,
+    "top": 451,
+    "right": 897,
+    "bottom": 463
+   },
+   "words": [
+    {
+     "text": "Append",
+     "rect": {
+      "left": 822,
+      "top": 451,
+      "right": 864,
+      "bottom": 463
+     }
+    },
+    {
+     "text": "Sheet",
+     "rect": {
+      "left": 868,
+      "top": 451,
+      "right": 897,
+      "bottom": 461
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Cancel",
+   "rect": {
+    "left": 1033,
+    "top": 551,
+    "right": 1068,
+    "bottom": 561
+   },
+   "words": [
+    {
+     "text": "Cancel",
+     "rect": {
+      "left": 1033,
+      "top": 551,
+      "right": 1068,
+      "bottom": 561
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}

@@ -155,13 +155,14 @@ def load_states(path: Path) -> dict[str, State]:
         where = f"{path}: states.{sid}"
         if not isinstance(s, dict):
             raise DataError(f"{where} must be a table")
-        _check_fields(s, {"title", "setup"}, where)
+        _check_fields(s, {"title", "setup", "opened_by"}, where)
         out[sid] = State(
             app=app,
             id=sid,
             title=str(s.get("title") or sid),
             setup=_str_tuple(s.get("setup"), f"{where}.setup"),
             processes=processes,
+            opened_by=_str_tuple(s.get("opened_by", []), f"{where}.opened_by"),
         )
     return out
 

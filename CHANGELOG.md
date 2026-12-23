@@ -7,6 +7,8 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 ### Changed
 
 - When a model's reply is far slower than usual (8 seconds, or 12 when Gemini uses its usual thinking), iSensei sends that model the same question once more and takes the first reply. Both models must still agree. You may pay for both replies: about 1 to 3 US cents more, on about 1 in 10 questions. Models on your own computer are not asked twice.
+- When your question gives no size for a Writer table ("a big table"), iSensei still points at 2 by 2, and now tells you to press a square further along or down for a bigger one.
+- After you type and pause in a guide, the next step comes about half a second sooner: the app already had 3 seconds to react, so iSensei no longer waits for it again.
 - The first answer after iSensei starts comes sooner: it loads the libraries for your models in the background at start, where the first question used to wait for them.
 
 ## [0.1.4] - 2026-12-23

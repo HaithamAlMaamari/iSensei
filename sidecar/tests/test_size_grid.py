@@ -77,14 +77,14 @@ def test_a_number_that_was_not_said_becomes_a_small_one() -> None:
     d, _ = run(size(5, None), size(5, None), "حط لي جدول فيه 5 أعمدة", RTL)
     assert d.action == "point"
     assert d.explanation.startswith("اضغط المربع في العمود 5 والصف 2")
-    assert "لاحقًا" in d.explanation
+    assert "جدولًا أكبر" in d.explanation
 
 
 def test_a_table_with_no_size_given_is_two_by_two_however_sure_they_are() -> None:
     d, _ = run(size(None, None, "low"), size(None, None), "Put a table here")
     assert d.action == "point"
     assert d.explanation.startswith("Press the square in column 2, row 2")
-    assert "add more rows or columns later" in d.explanation
+    assert "For a bigger table, press a square further along or down" in d.explanation
 
 
 @pytest.mark.parametrize(
