@@ -128,6 +128,7 @@ impl Eyes for Fake {
             process_id: self.over_process,
             process_name: "mail.exe".into(),
             title: "Find and Replace".into(),
+            rect: self.over.borrow().unwrap_or_default(),
             ..window()
         })
     }
@@ -1160,7 +1161,10 @@ fn a_press_on_the_arrow_of_a_number_box_is_in_the_box() {
 
 /// A guide whose first answer has another window on top of it.
 fn covered(process: Option<u32>, acts: Vec<(f64, Act)>, replies: Vec<Value>) -> (Fake, Replies) {
-    let mut fake = Fake::new(acts);
+    covered_in(Fake::new(acts), process, replies)
+}
+
+fn covered_in(mut fake: Fake, process: Option<u32>, replies: Vec<Value>) -> (Fake, Replies) {
     fake.over.replace(Some(Rect::from_xywh(120, 100, 40, 30)));
     fake.over_process = process.unwrap_or(fake.over_process);
     let first = Replies::new(vec![bold()]);
@@ -1466,4 +1470,34 @@ fn typing_is_waited_for_also_when_something_else_changes_with_it() {
     assert_eq!(brain.count(), 2);
     let at = fake.shown_at.borrow()[2];
     assert!(at >= Duration::from_secs(26), "asked at {at:?}");
+}
+
+#[test]
+fn a_button_of_the_window_on_top_listed_with_the_apps_is_no_change() {
+    // LibreOffice lists the "Close" button of its open window with the main window's.
+    let with_close = || {
+        let mut all = nodes();
+        all.push(node(
+            "Button",
+            "Close",
+            Rect::from_xywh(146, 102, 10, 10),
+            1,
+        ));
+        all
+    };
+    let run = |closed: Vec<UiNode>| {
+        let acts = vec![
+            (4.9, press((150, 106))),
+            (5.0, Act::Screen(window(), closed)),
+            (5.0, Act::Over(None)),
+            (12.0, Act::Stop),
+        ];
+        let fake = Fake::new(acts);
+        fake.nodes.replace(with_close());
+        let (fake, brain) = covered_in(fake, None, vec![bold()]);
+        (fake.states(), brain.count())
+    };
+    assert_eq!(run(nodes()), (vec![State::Unsure, State::Step], 0));
+    // Something else changed too: a new look.
+    assert_eq!(run(moved_by(1)).1, 1);
 }

@@ -39,7 +39,7 @@ export interface BubbleSize {
 export const DEFAULT_BUBBLE: BubbleSize = {
   pointerW: 24,
   pointerH: 30,
-  maxW: 352,
+  maxW: 382, // 22rem of text, with the padding and the edge in bubble.css
   maxH: 120,
   gap: 12,
 };

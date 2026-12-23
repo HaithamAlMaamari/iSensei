@@ -555,6 +555,7 @@ mod box_tests {
             window: window(),
             menus: vec![],
             seen: 0,
+            beside: None,
             behind_us: true,
         };
         let eyes = Top {

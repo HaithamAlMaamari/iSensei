@@ -680,8 +680,15 @@ impl Guide<'_> {
             }
             let look = |x: i32, y: i32| self.stage.element_at(x, y);
             if let OnTop::Clear(at) = on_top(&p.chosen, &p.place, std::process::id(), look) {
-                let same = self.sign(p.window.handle) == Some(p.seen)
-                    && matches!(self.find(&p), Found::Same(_));
+                let read = Target::Handle(p.window.handle);
+                let unchanged = self
+                    .stage
+                    .read(read, &recheck_options())
+                    .is_ok_and(|now| match p.beside {
+                        Some(b) => signature_beside(&now, &b.over) == b.seen,
+                        None => signature(&now) == p.seen,
+                    });
+                let same = unchanged && matches!(self.find(&p), Found::Same(_));
                 if same {
                     return End::Clear(at);
                 }
@@ -1119,9 +1126,19 @@ fn still_there(
 /// A number that changes when what is on screen changes: which window, and the names,
 /// places and states of its controls. Kept in memory only.
 pub fn signature(s: &Snapshot) -> u64 {
+    hash_of(s, None)
+}
+
+/// The same without the controls that lie inside `over`.
+pub fn signature_beside(s: &Snapshot, over: &Rect) -> u64 {
+    hash_of(s, Some(over))
+}
+
+fn hash_of(s: &Snapshot, without: Option<&Rect>) -> u64 {
     let mut h = DefaultHasher::new();
     s.window.as_ref().map(|w| w.handle).hash(&mut h);
-    for c in &s.candidates {
+    let shows = |r: &Rect| without.is_none_or(|w| r.fraction_inside(w) < 1.0);
+    for c in s.candidates.iter().filter(|c| shows(&c.rect)) {
         c.control_type.hash(&mut h);
         c.name.hash(&mut h);
         c.enabled.hash(&mut h);

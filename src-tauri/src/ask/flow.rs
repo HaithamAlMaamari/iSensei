@@ -10,7 +10,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
 use super::again::Around;
-use super::guide::signature;
+use super::guide::{signature, signature_beside};
 use super::on_top::{OnTop, Place, on_top};
 use super::recheck::{Chosen, Recheck, recheck};
 use crate::see::ReadOptions;
@@ -173,6 +173,14 @@ pub struct Cover {
     pub ours: bool,
 }
 
+/// What an app's window showed around another window that lay over it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Beside {
+    pub over: Rect,
+    /// [`super::guide::signature_beside`] of the app's window.
+    pub seen: u64,
+}
+
 /// The control the pointer is on, as last checked. Never leaves the core.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Pointed {
@@ -185,6 +193,9 @@ pub struct Pointed {
     pub around: Around,
     /// [`super::guide::signature`] of that window, to tell when it changes.
     pub seen: u64,
+    /// The same without what lies under the window on top of the control, whose own
+    /// buttons can be listed with the app's. Set when it is known.
+    pub beside: Option<Beside>,
     /// One of iSensei's own windows hid the control from the check, so look again once
     /// the question box is hidden, before pointing.
     pub behind_us: bool,
@@ -451,7 +462,15 @@ fn run_timed(
             let found = on_top(&chosen, &place, std::process::id(), look);
             // Where it is now: the window may have moved since the first read.
             let chosen = Chosen { rect, ..chosen };
+            let beside = matches!(found, OnTop::Covered)
+                .then(|| window_over(eyes, &place))
+                .flatten()
+                .map(|w| Beside {
+                    over: w.rect,
+                    seen: signature_beside(&after, &w.rect),
+                });
             let pointed = Pointed {
+                beside,
                 around: Around::new(&chosen, &after.nodes),
                 chosen,
                 place,
@@ -480,6 +499,15 @@ fn run_timed(
     }
     t.recheck = ms(step);
     out
+}
+
+/// The window that lies over a control, when it isn't the control's own.
+fn window_over(eyes: &dyn Eyes, place: &Place) -> Option<WindowInfo> {
+    let (x, y) = place.part.unwrap_or(place.rect).center();
+    let at = eyes.element_at(x.round() as i32, y.round() as i32).ok()??;
+    (at.window != place.window)
+        .then(|| eyes.window(at.window))
+        .flatten()
 }
 
 /// What is on top of a control that can't be pointed at.
