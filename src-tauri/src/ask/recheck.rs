@@ -165,6 +165,7 @@ mod tests {
             title: "Untitled 1 - LibreOffice Calc".into(),
             class_name: "SALFRAME".into(),
             owner_title: String::new(),
+            owner_rect: None,
             rect: Rect::from_xywh(x, y, w, h),
             scale: 1.0,
             rtl_layout: false,

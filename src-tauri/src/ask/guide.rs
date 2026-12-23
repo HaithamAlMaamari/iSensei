@@ -569,7 +569,7 @@ impl Guide<'_> {
                     pointed.around = around.clone();
                     pointed.around.value = value;
                     pointed.place.frame = window.rect;
-                    pointed.window = window.clone();
+                    pointed.window = (**window).clone();
                     pointed.chosen.rect = *rect;
                     pointed.place.part = pointed
                         .place
@@ -894,7 +894,11 @@ impl Guide<'_> {
         if rect == p.place.rect && window.rect == p.window.rect {
             Found::Same(value_at(&chosen, &after.nodes))
         } else {
-            Found::Moved(rect, window, again::Around::new(&chosen, &after.nodes))
+            Found::Moved(
+                rect,
+                Box::new(window),
+                again::Around::new(&chosen, &after.nodes),
+            )
         }
     }
 
@@ -1014,7 +1018,7 @@ fn texts(s: &Snapshot) -> Vec<(u64, u64)> {
 enum Found {
     /// Where it was, with the text in it when it is a field.
     Same(Option<String>),
-    Moved(Rect, WindowInfo, again::Around),
+    Moved(Rect, Box<WindowInfo>, again::Around),
     Gone {
         /// What was around it is still there, further up or down.
         scrolled: bool,

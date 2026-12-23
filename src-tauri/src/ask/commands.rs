@@ -454,6 +454,7 @@ mod watch_tests {
             title: String::new(),
             class_name: String::new(),
             owner_title: String::new(),
+            owner_rect: None,
             rect: Default::default(),
             scale: 1.0,
             rtl_layout: false,

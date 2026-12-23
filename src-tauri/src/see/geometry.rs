@@ -169,6 +169,36 @@ pub fn looks_rtl(window: &WindowInfo, ocr: &[OcrLine]) -> bool {
     arabic_lines >= 3 && text::arabic_share(&all) >= 0.6
 }
 
+/// A small window that LibreOffice draws: a dialog, not a main window.
+pub fn small_libreoffice(window: &WindowInfo) -> bool {
+    window.class_name.starts_with(LIBREOFFICE_CLASS)
+        && (window.owner_rect.is_some() || window.is_dialog())
+}
+
+/// The vertical line a window's boxes are mirrored around: its own middle, or for a small
+/// LibreOffice window the middle of the window it was opened from. The app works out its
+/// place in there, so the two differ as soon as the small one isn't in the middle. None
+/// when that window can't be seen: then the line isn't known.
+pub fn mirror_line(window: &WindowInfo) -> Option<f64> {
+    if small_libreoffice(window) {
+        return window.owner_rect.map(|r| r.center().0);
+    }
+    Some(window.rect.center().0)
+}
+
+/// Whether the text on the screen agrees with [`mirror_line`]: it doesn't when more of it
+/// is where the window's own middle would put it.
+pub fn line_fits(window: &WindowInfo, nodes: &[UiNode], ocr: &[OcrLine]) -> bool {
+    let centre = window.rect.center().0;
+    let scale = if window.scale > 0.0 {
+        window.scale
+    } else {
+        1.0
+    };
+    let around = |axis| count(nodes, ocr, axis, scale).0.mirrored;
+    mirror_line(window).is_some_and(|l| l == centre || around(centre) <= around(l))
+}
+
 /// Decides whether the tree's rectangles can be trusted, using OCR as ground truth.
 pub fn check(window: &WindowInfo, nodes: &[UiNode], ocr: &[OcrLine]) -> (Verdict, Votes) {
     let scale = if window.scale > 0.0 {
@@ -177,17 +207,37 @@ pub fn check(window: &WindowInfo, nodes: &[UiNode], ocr: &[OcrLine]) -> (Verdict
         1.0
     };
     let centre = window.rect.center().0;
-    let (votes, _) = count(nodes, ocr, centre, scale);
+    let line = mirror_line(window);
+    let (votes, _) = count(nodes, ocr, line.unwrap_or(centre), scale);
     if votes.mirrored >= MIN_VOTES && votes.mirrored > 2 * votes.direct {
-        // The window's centre is the mirror line. Working it out from the text
-        // instead is off by several pixels, because text is rarely centred in its
-        // box, and twice that error lands on the control next door.
-        return (Verdict::Mirrored { axis: centre }, votes);
+        // The line is not worked out from the text: that is off by several pixels,
+        // because text is rarely centred in its box, and twice that error lands on the
+        // control next door. The text only has the last word on whether the line is right.
+        return match line {
+            Some(axis) if line_fits(window, nodes, ocr) => (Verdict::Mirrored { axis }, votes),
+            _ => (Verdict::Unverified, votes),
+        };
     }
     if votes.direct >= MIN_VOTES && votes.direct > 2 * votes.mirrored {
-        return (Verdict::Trusted, votes);
+        // The app mirrors all of its windows or none, so in one that is known to, a few
+        // words that lie right are chance.
+        let chance = small_libreoffice(window) && app_is_mirrored(window);
+        let verdict = if chance {
+            Verdict::Unverified
+        } else {
+            Verdict::Trusted
+        };
+        return (verdict, votes);
     }
-    if looks_rtl(window, ocr) {
+    // Some Arabic windows of LibreOffice are half in English, so one line is enough there.
+    // The names count too: a short "Yes" and "No" are often not read from the screen.
+    let some_arabic = || {
+        let read = ocr.iter().map(|l| l.text.as_str());
+        let named = nodes.iter().skip(1).map(|n| n.name.as_str());
+        read.chain(named).any(|t| text::arabic_share(t) >= 0.5)
+    };
+    if looks_rtl(window, ocr) || small_libreoffice(window) && (votes.mirrored > 0 || some_arabic())
+    {
         (Verdict::Unverified, votes)
     } else {
         (Verdict::Trusted, votes)
@@ -206,30 +256,41 @@ pub fn from_the_app(window: &WindowInfo, votes: Votes) -> Option<Verdict> {
     if against || !window.class_name.starts_with(LIBREOFFICE_CLASS) {
         return None;
     }
-    let guard = CACHE.lock().ok()?;
+    if !app_is_mirrored(window) {
+        return None;
+    }
+    mirror_line(window).map(|axis| Verdict::Mirrored { axis })
+}
+
+/// Whether the app's windows have lately shown by their text that they are mirrored.
+fn app_is_mirrored(window: &WindowInfo) -> bool {
+    let Ok(guard) = CACHE.lock() else {
+        return false;
+    };
     let mut sure = guard
-        .as_ref()?
-        .values()
+        .iter()
+        .flat_map(HashMap::values)
         .filter(|c| c.process_id == window.process_id && c.sure && c.at.elapsed() < CACHE_TTL)
         .peekable();
-    sure.peek()?;
     // One window that is surely not mirrored is enough to doubt the rest.
-    sure.all(|c| c.axis_from_left.is_some())
-        .then_some(Verdict::Mirrored {
-            axis: window.rect.center().0,
-        })
+    sure.peek().is_some() && sure.all(|c| c.axis_from_line.is_some())
 }
 
 /// Flips mirrored rectangles in place. The window itself, the title bar (drawn
 /// by Windows), open menus ([`popups::place`] moves those) and elements whose text OCR
-/// found exactly where they say stay put, unless they would lie [`on_another`] there.
+/// found exactly where they say stay put, unless they would lie [`on_another`] there. In a
+/// small LibreOffice window everything turns: a word there lies right by chance.
 pub fn apply(window: &WindowInfo, nodes: &mut [UiNode], ocr: &[OcrLine], axis: f64) {
     let scale = if window.scale > 0.0 {
         window.scale
     } else {
         1.0
     };
-    let (_, direct) = count(nodes, ocr, axis, scale);
+    let direct = if small_libreoffice(window) {
+        Vec::new()
+    } else {
+        count(nodes, ocr, axis, scale).1
+    };
     let system = system_drawn(nodes);
     let in_menu = popups::under_menu_item(nodes);
     for i in 1..nodes.len() {
@@ -301,8 +362,8 @@ fn on_another(nodes: &[UiNode], i: usize, rect: &Rect, unsure: &[usize]) -> bool
 /// before pointing) applies the same correction.
 struct Cached {
     process_id: u32,
-    /// Axis relative to the window's left edge, so it follows a moved window.
-    axis_from_left: Option<f64>,
+    /// Axis relative to the window's [`mirror_line`], so it follows a moved window.
+    axis_from_line: Option<f64>,
     trusted: bool,
     /// Text on the screen showed which way the boxes are, and it wasn't only assumed.
     sure: bool,
@@ -320,8 +381,8 @@ pub fn remember(window: &WindowInfo, verdict: Verdict, votes: Votes) {
         window.handle,
         Cached {
             process_id: window.process_id,
-            axis_from_left: match verdict {
-                Verdict::Mirrored { axis } => Some(axis - f64::from(window.rect.left)),
+            axis_from_line: match verdict {
+                Verdict::Mirrored { axis } => mirror_line(window).map(|line| axis - line),
                 _ => None,
             },
             trusted: verdict == Verdict::Trusted,
@@ -340,7 +401,7 @@ pub fn remember(window: &WindowInfo, verdict: Verdict, votes: Votes) {
 pub fn known_mirrored(handle: u64) -> bool {
     let guard = CACHE.lock().ok();
     let cached = guard.as_ref().and_then(|g| g.as_ref()?.get(&handle));
-    cached.is_some_and(|c| c.axis_from_left.is_some() && c.at.elapsed() < CACHE_TTL)
+    cached.is_some_and(|c| c.axis_from_line.is_some() && c.at.elapsed() < CACHE_TTL)
 }
 
 /// Whether the text in this window has shown lately which way its boxes are.
@@ -357,9 +418,10 @@ pub fn recall(window: &WindowInfo) -> Option<Verdict> {
     if c.process_id != window.process_id || c.at.elapsed() >= CACHE_TTL {
         return None;
     }
-    Some(match c.axis_from_left {
-        Some(a) => Verdict::Mirrored {
-            axis: a + f64::from(window.rect.left),
+    Some(match c.axis_from_line {
+        Some(a) => match mirror_line(window) {
+            Some(line) => Verdict::Mirrored { axis: a + line },
+            None => Verdict::Unverified,
         },
         None if c.trusted => Verdict::Trusted,
         None => Verdict::Unverified,
@@ -379,6 +441,7 @@ pub(crate) mod tests {
             title: "Calc".into(),
             class_name: "SALFRAME".into(),
             owner_title: String::new(),
+            owner_rect: None,
             rect: Rect::from_xywh(0, 0, 1920, 1040),
             scale: 1.0,
             rtl_layout,
@@ -640,6 +703,184 @@ pub(crate) mod tests {
         // Two windows that disagree.
         remember(&window(6201, 6209, "SALFRAME"), Verdict::Trusted, of(5, 0));
         assert_eq!(from_the_app(&dialog, of(0, 0)), None);
+    }
+
+    /// Calc's Find and Replace in Arabic with its options open, by the numbers, `moved` to
+    /// the side. It opens 8 px left of the main window's middle.
+    fn off_centre_dialog(moved: i32) -> (WindowInfo, Vec<UiNode>, Vec<OcrLine>, Vec<Rect>) {
+        let window = WindowInfo {
+            handle: 4343,
+            title: "جد واستبدل".into(),
+            class_name: "SALSUBFRAME".into(),
+            owner_title: "LibreOffice Calc".into(),
+            owner_rect: Some(Rect::new(0, 0, 1920, 1032)),
+            rect: Rect::new(649 + moved, 300, 1255 + moved, 770),
+            ..win(false)
+        };
+        // Where the controls are drawn.
+        let places = [
+            ("ابحث عن الكل", Rect::new(1132, 486, 1236, 516)),
+            ("ابحث عن السابق", Rect::new(1016, 486, 1120, 516)),
+            ("استبدل", Rect::new(784, 486, 888, 516)),
+            ("استبدل الكل", Rect::new(668, 486, 772, 516)),
+            ("أغلق", Rect::new(663, 726, 748, 756)),
+        ];
+        let mut nodes = vec![node("Window", "جد واستبدل", window.rect, None)];
+        let mut ocr = Vec::new();
+        let mut drawn = Vec::new();
+        for (name, at) in places {
+            let r = Rect::new(at.left + moved, at.top, at.right + moved, at.bottom);
+            nodes.push(node("Button", name, mirror(&r, 960.0), Some(0)));
+            drawn.push(r);
+            let mut right = r.right - 20;
+            let words: Vec<_> = name
+                .split(' ')
+                .map(|w| {
+                    right -= 24;
+                    (w, Rect::new(right, r.top + 10, right + 20, r.top + 22))
+                })
+                .collect();
+            ocr.push(line(&words));
+        }
+        (window, nodes, ocr, drawn)
+    }
+
+    #[test]
+    fn a_small_window_is_turned_around_the_middle_of_its_main_window() {
+        for moved in [0, 60, -100] {
+            let (w, mut nodes, ocr, drawn) = off_centre_dialog(moved);
+            let (verdict, votes) = check(&w, &nodes, &ocr);
+            assert_eq!(verdict, Verdict::Mirrored { axis: 960.0 }, "{votes:?}");
+            apply(&w, &mut nodes, &ocr, 960.0);
+            let found: Vec<_> = nodes[1..].iter().map(|n| n.rect).collect();
+            assert_eq!(found, drawn, "moved by {moved}");
+        }
+    }
+
+    #[test]
+    fn a_small_window_moved_after_the_check_keeps_its_line() {
+        let (mut w, nodes, ocr, _) = off_centre_dialog(0);
+        let (verdict, votes) = check(&w, &nodes, &ocr);
+        remember(&w, verdict, votes);
+        w.rect = Rect::new(709, 300, 1315, 770);
+        assert_eq!(recall(&w), Some(Verdict::Mirrored { axis: 960.0 }));
+        // The main window moved too.
+        w.owner_rect = Some(Rect::new(100, 0, 1500, 900));
+        assert_eq!(recall(&w), Some(Verdict::Mirrored { axis: 800.0 }));
+        w.owner_rect = None;
+        assert_eq!(recall(&w), Some(Verdict::Unverified));
+    }
+
+    #[test]
+    fn a_small_window_whose_line_is_not_known_is_not_used() {
+        // No main window to go by.
+        let (mut w, nodes, ocr, _) = off_centre_dialog(0);
+        w.owner_rect = None;
+        assert_eq!(check(&w, &nodes, &ocr).0, Verdict::Unverified);
+        w.handle = 4344;
+        w.process_id = 4345;
+        let main = WindowInfo {
+            handle: 4346,
+            process_id: 4345,
+            ..win(false)
+        };
+        let mirrored = Verdict::Mirrored { axis: 960.0 };
+        let votes = Votes {
+            direct: 0,
+            mirrored: 9,
+        };
+        remember(&main, mirrored, votes);
+        assert_eq!(from_the_app(&w, Votes::default()), None);
+        w.owner_rect = Some(main.rect);
+        assert_eq!(from_the_app(&w, Votes::default()), Some(mirrored));
+        // The text says another line: the boxes are turned around its own middle.
+        let (w, mut nodes, ocr, drawn) = off_centre_dialog(60);
+        for (n, r) in nodes[1..].iter_mut().zip(&drawn) {
+            n.rect = mirror(r, w.rect.center().0);
+        }
+        assert_eq!(check(&w, &nodes, &ocr).0, Verdict::Unverified);
+        assert!(
+            !line_fits(&w, &nodes, &ocr),
+            "so the rest of the app can't settle it"
+        );
+    }
+
+    /// Calc's Protect Sheet: mostly English in an Arabic LibreOffice.
+    #[test]
+    fn a_small_window_that_is_half_english_is_not_simply_trusted() {
+        let (mut w, nodes, ocr, _) = off_centre_dialog(60);
+        w.process_id = 4350;
+        w.handle = 4351;
+        let english = line(&[("Select", Rect::new(1000, 600, 1040, 612))]);
+        let one = [english.clone(), ocr[4].clone()];
+        assert!(!looks_rtl(&w, &one));
+        assert_eq!(check(&w, &nodes[..1], &one).0, Verdict::Unverified);
+        assert_eq!(check(&w, &nodes[..1], &[english]).0, Verdict::Trusted);
+    }
+
+    /// Calc's question before deleting a sheet, by the numbers: Arabic buttons, no Arabic read.
+    #[test]
+    fn arabic_names_are_enough_to_doubt_a_small_window() {
+        let w = WindowInfo {
+            handle: 4371,
+            process_id: 4370,
+            class_name: "SALSUBFRAME".into(),
+            owner_title: "LibreOffice Calc".into(),
+            owner_rect: Some(Rect::new(0, 0, 1920, 1032)),
+            rect: Rect::new(796, 443, 1122, 581),
+            ..win(false)
+        };
+        let question = "Are you sure you want to delete the selected sheet?";
+        let mut nodes = vec![node("Window", "التأكيد", w.rect, None)];
+        for (kind, name, r) in [
+            ("Edit", question, Rect::new(846, 479, 1116, 495)),
+            ("Button", "نعم", Rect::new(935, 540, 1020, 570)),
+            ("Button", "لا", Rect::new(1026, 540, 1111, 570)),
+        ] {
+            nodes.push(node(kind, name, r, Some(0)));
+        }
+        let ocr = [
+            line(&[("usi-Lll", Rect::new(806, 450, 836, 464))]),
+            line(&[(question, Rect::new(802, 483, 1072, 496))]),
+            line(&[("concz", Rect::new(808, 541, 983, 570))]),
+        ];
+        assert_eq!(check(&w, &nodes, &ocr).0, Verdict::Unverified);
+        for n in &mut nodes[2..] {
+            n.name = "OK".into();
+        }
+        assert_eq!(check(&w, &nodes, &ocr).0, Verdict::Trusted);
+    }
+
+    #[test]
+    fn chance_words_do_not_make_a_small_window_of_a_mirrored_app_trusted() {
+        let (mut w, mut nodes, ocr, drawn) = off_centre_dialog(0);
+        w.process_id = 4360;
+        w.handle = 4361;
+        for (n, r) in nodes[1..].iter_mut().zip(&drawn) {
+            n.rect = *r;
+        }
+        assert_eq!(check(&w, &nodes, &ocr).0, Verdict::Trusted);
+        let main = WindowInfo {
+            handle: 4362,
+            process_id: 4360,
+            ..win(false)
+        };
+        let votes = Votes {
+            direct: 0,
+            mirrored: 9,
+        };
+        remember(&main, Verdict::Mirrored { axis: 960.0 }, votes);
+        assert_eq!(check(&w, &nodes, &ocr).0, Verdict::Unverified);
+    }
+
+    #[test]
+    fn a_word_that_lies_right_by_chance_leaves_no_box_behind() {
+        let (w, mut nodes, mut ocr, drawn) = off_centre_dialog(0);
+        // A button's name also reads where its box is reported.
+        let told = nodes[5].rect;
+        ocr.push(line(&[("أغلق", told)]));
+        apply(&w, &mut nodes, &ocr, 960.0);
+        assert_eq!(nodes[5].rect, drawn[4]);
     }
 
     #[test]
