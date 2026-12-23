@@ -10,7 +10,7 @@ First answers come sooner, and LibreOffice in Arabic is read more exactly. No ne
 
 ### Changed
 
-- Most first answers come about a second and a half sooner: Gemini checks an ordinary question with less thinking first, as it already does in a guide, and is asked again with its usual thinking when the two models don't agree. Both must still agree before iSensei points. When they don't agree, about 1 answer in 10 in our test, it takes about 3 seconds longer than before. Lesson steps and company docs are asked as before.
+- First answers come about 1 to 1.5 seconds sooner in the middle of our tests, measured on different days: Gemini checks an ordinary question with less thinking first, as it already does in a guide, and is asked again with its usual thinking when the two models don't agree. Both must still agree before iSensei points. When they don't agree, about 1 answer in 10 in our test, it takes about 3 seconds longer than before. Lesson steps and company docs are asked as before.
 - When your question gives no size for a Writer table ("a big table"), iSensei still points at 2 by 2, and now tells you to press a square further along or down for a bigger one.
 - After you type and pause in a guide, iSensei waits half a second less before it looks for the next step: the app already had 3 seconds to react.
 - The first answer after iSensei starts comes sooner: it loads the libraries for your models in the background at start, where the first question used to wait for them.
