@@ -447,7 +447,7 @@ pub(crate) mod tests {
     /// Writer's Page Style window in Arabic, by the numbers. The margin "Left:" reports the
     /// place where the list "Right and left" is drawn.
     #[test]
-    fn a_field_is_not_left_on_the_list_that_holds_its_name() {
+    fn a_field_is_not_left_on_the_control_that_holds_its_name() {
         let w = win(false);
         let (mut nodes, mut ocr) = mirrored_calc();
         let left_label = nodes.len();
@@ -469,6 +469,23 @@ pub(crate) mod tests {
             Rect::new(1113, 473, 1289, 496),
             Some(0),
         ));
+        // Calc's Insert Function: the field reports the place of its own label.
+        nodes.push(node(
+            "Text",
+            "نتيجة الدالة:",
+            Rect::new(844, 247, 918, 269),
+            Some(0),
+        ));
+        nodes.push(node(
+            "Edit",
+            "نتيجة الدالة:",
+            Rect::new(923, 247, 1076, 269),
+            Some(0),
+        ));
+        ocr.push(line(&[
+            ("نتيجة", Rect::new(1045, 251, 1074, 265)),
+            ("الدالة:", Rect::new(1006, 251, 1042, 265)),
+        ]));
         // A field with a list around it, as LibreOffice nests them: no other control.
         nodes.push(node(
             "ComboBox",
@@ -480,7 +497,7 @@ pub(crate) mod tests {
             "Edit",
             "Find",
             Rect::new(402, 201, 580, 223),
-            Some(left_label + 3),
+            Some(left_label + 5),
         ));
         ocr.push(line(&[
             ("يمين", Rect::new(775, 480, 805, 493)),
@@ -495,9 +512,11 @@ pub(crate) mod tests {
         assert_eq!(at(0), Rect::new(1165, 473, 1222, 495));
         assert_eq!(at(1), Rect::new(1053, 473, 1159, 495));
         assert_eq!(at(2), Rect::new(631, 473, 807, 496));
+        assert_eq!(at(3), Rect::new(1002, 247, 1076, 269));
+        assert_eq!(at(4), Rect::new(844, 247, 997, 269));
         // Text where they say, and nothing else there: these stay.
-        assert_eq!(at(3), Rect::new(400, 200, 600, 224));
-        assert_eq!(at(4), Rect::new(402, 201, 580, 223));
+        assert_eq!(at(5), Rect::new(400, 200, 600, 224));
+        assert_eq!(at(6), Rect::new(402, 201, 580, 223));
     }
 
     #[test]
