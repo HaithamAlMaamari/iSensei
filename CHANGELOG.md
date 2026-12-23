@@ -7,6 +7,8 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 ### Fixed
 
 - Recording a lesson in LibreOffice in Arabic: a click on a toolbar button is saved as that button, not as the one at the mirrored place. When a small window closes on the very first click in it, or has too little text to tell which way it is drawn, that click is left out and counted under the recording as not saved.
+- Small LibreOffice dialogs in Arabic with only a few words, such as Calc's Column Width: their buttons and fields are now read. Such a dialog has too little text to show that LibreOffice draws it mirrored, so iSensei goes by the app's main window, once it has read that one.
+- The list under Calc's **Select Function** button is read in Arabic too.
 
 ## [0.1.4] - 2026-12-23
 

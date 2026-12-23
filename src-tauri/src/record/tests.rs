@@ -137,7 +137,11 @@ impl Eyes for FakeEyes {
             assert_eq!(target, Target::Handle(handle));
             let mut window = window(APP_PID);
             window.handle = handle;
-            geometry::remember(&window, Verdict::Mirrored { axis: 100.0 }, Votes::default());
+            let votes = Votes {
+                direct: 0,
+                mirrored: 5,
+            };
+            geometry::remember(&window, Verdict::Mirrored { axis: 100.0 }, votes);
             *self.under.borrow_mut() = then;
             return Ok(snapshot(self.status));
         }

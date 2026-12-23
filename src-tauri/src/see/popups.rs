@@ -150,6 +150,46 @@ pub fn place(nodes: &mut [UiNode], popups: &[Popup], scale: f64, mirrored: bool)
     }
 }
 
+/// Shows the rows of a list that opened under a button, such as Calc's Select Function.
+/// LibreOffice in Arabic reports them as off screen. Rows that fill an open window from
+/// top to bottom and from side to side are the ones in it.
+pub fn show_button_lists(nodes: &mut [UiNode], popups: &[Popup], scale: f64) {
+    let scale = if scale > 0.0 { scale } else { 1.0 };
+    let in_menu = under_menu_item(nodes);
+    for parent in 0..nodes.len() {
+        let rows: Vec<usize> = (parent + 1..nodes.len())
+            .filter(|&i| {
+                nodes[i].parent == Some(parent)
+                    && nodes[i].control_type == "MenuItem"
+                    && !nodes[i].rect.is_empty()
+                    && !in_menu[i]
+            })
+            .collect();
+        if rows.len() < 2 || !rows.iter().all(|&i| nodes[i].offscreen) {
+            continue;
+        }
+        let list = rows
+            .iter()
+            .fold(Rect::default(), |a, &i| a.union(&nodes[i].rect));
+        let Some(popup) = popups.iter().find(|p| {
+            let near = |a: i32, b: i32, slack: f64| f64::from((a - b).abs()) <= slack * scale;
+            near(list.top, p.rect.top, EDGE_SLACK)
+                && near(list.bottom, p.rect.bottom, EDGE_SLACK)
+                && near(list.left, p.rect.left, EDGE_SLACK)
+                && near(list.right, p.rect.right, EDGE_SLACK)
+        }) else {
+            continue;
+        };
+        for (i, n) in nodes.iter_mut().enumerate().skip(1) {
+            if rows.contains(&i) {
+                n.offscreen = false;
+            } else if !n.is_password && holds(popup, &n.rect) {
+                n.offscreen = true;
+            }
+        }
+    }
+}
+
 /// Hides controls that an open menu covers. Only for popups known to hold a menu:
 /// in any other drop-down the content cannot be told from what is behind it.
 pub fn hide_covered(nodes: &mut [UiNode], popups: &[Popup]) {
@@ -351,6 +391,49 @@ mod tests {
         // Front to back: the submenu, then the menu.
         let popups = vec![popup(795, 52, 986, 544), popup(984, 53, 1185, 677)];
         (nodes, popups)
+    }
+
+    /// Arabic Calc as measured, with the list under Select Function open. The boxes are
+    /// already flipped; the rows are reported as off screen.
+    #[test]
+    fn a_list_under_a_button_is_read() {
+        let calc = || {
+            let mut nodes = vec![
+                node("Window", "Calc", Rect::new(0, 0, 1920, 1032), None),
+                node(
+                    "Button",
+                    "اختر دالة",
+                    Rect::new(1712, 128, 1738, 152),
+                    Some(0),
+                ),
+                node("DataItem", "B3", Rect::new(1640, 200, 1700, 220), Some(0)),
+            ];
+            for k in 0..11 {
+                let top = 154 + k * 22;
+                let r = Rect::new(1632, top, 1736, top + 22);
+                nodes.push(node("MenuItem", &format!("دالة {k}"), r, Some(1)));
+                nodes.last_mut().unwrap().offscreen = true;
+            }
+            nodes
+        };
+        let shown = |nodes: &[UiNode]| nodes[3..].iter().filter(|n| !n.offscreen).count();
+
+        let mut nodes = calc();
+        show_button_lists(&mut nodes, &[popup(1632, 152, 1738, 400)], 1.0);
+        assert_eq!(shown(&nodes), 11);
+        assert!(nodes[2].offscreen, "covered by the list");
+        assert!(!nodes[1].offscreen);
+        // No such window is open, or it is another one.
+        for popups in [
+            vec![],
+            vec![popup(182, 152, 288, 400)],
+            vec![popup(1632, 152, 1738, 300)],
+        ] {
+            let mut nodes = calc();
+            show_button_lists(&mut nodes, &popups, 1.0);
+            assert_eq!(shown(&nodes), 0);
+            assert!(!nodes[2].offscreen);
+        }
     }
 
     #[test]

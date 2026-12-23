@@ -330,12 +330,17 @@ pub fn read_window<R: WindowReader>(
     // Check the tree against OCR (true pixels); reuse the verdict on quick
     // re-reads without OCR.
     let mut mirrored = false;
+    let mut assumed = false;
     let mut told: Option<Vec<UiNode>> = None;
     if nodes.len() > 1 {
         let verdict = if opts.skip_ocr {
             geometry::recall(&window)
         } else {
-            let (v, votes) = geometry::check(&window, &nodes, &snap.ocr_lines);
+            let (mut v, votes) = geometry::check(&window, &nodes, &snap.ocr_lines);
+            if let Some(known) = geometry::from_the_app(&window, votes) {
+                v = known;
+                assumed = votes.mirrored < geometry::MIN_VOTES;
+            }
             geometry::remember(&window, v, votes);
             if votes.direct + votes.mirrored > 0 {
                 snap.warnings.push(format!(
@@ -351,7 +356,9 @@ pub fn read_window<R: WindowReader>(
         match verdict {
             Some(geometry::Verdict::Mirrored { axis }) => {
                 mirrored = true;
-                geometry::apply(&window, &mut nodes, &snap.ocr_lines, axis);
+                // Too little text to go by: no control stays because a word seems to be at it.
+                let ocr: &[_] = if assumed { &[] } else { &snap.ocr_lines };
+                geometry::apply(&window, &mut nodes, ocr, axis);
                 snap.warnings.push("geometry_mirrored_fixed".into());
             }
             Some(geometry::Verdict::Unverified) => {
@@ -379,6 +386,7 @@ pub fn read_window<R: WindowReader>(
 
     let with_popups = |nodes: &mut Vec<UiNode>, mirrored: bool| {
         popups::place(nodes, &popups, window.scale, mirrored);
+        popups::show_button_lists(nodes, &popups, window.scale);
         popups::hide_covered(nodes, &popups);
         popups::hide_behind_drop_downs(nodes, &popups);
         popups::name_table_grid(nodes, &popups);
