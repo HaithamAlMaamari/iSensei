@@ -49,8 +49,8 @@ class SizeGrid:
 
 
 def opens_size_grid(snap: Snapshot, control_type: str, name: str) -> bool:
-    """Whether pressing this control in Writer opens the grid. Used to read the size ahead;
-    a wrong guess costs two short questions and points at nothing."""
+    """Whether pressing this control in Writer opens the grid. Used to read the size ahead
+    and to say what the press opens; it never decides where to point."""
     return (
         snap.module == "writer"
         and control_type in GRID_OPENERS
@@ -101,6 +101,13 @@ def parse_size(text: str) -> dict[str, Any]:
         "size": size,
         "confidence": confidence if confidence in ("high", "medium", "low") else "low",
     }
+
+
+def opener_words(language: Language) -> str:
+    """What the Table button does. The square itself comes with the next step."""
+    if language == "ar":
+        return "اضغط زر الجدول. ستظهر شبكة مربعات تختار منها حجم الجدول."
+    return "Press the Table button. A grid of squares opens, where you pick the table's size."
 
 
 def size_words(language: Language, columns: int, rows: int, all_said: bool) -> str:
