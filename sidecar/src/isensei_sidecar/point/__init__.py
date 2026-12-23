@@ -5,6 +5,7 @@ See :mod:`isensei_sidecar.point.decide` for the agreement rule.
 """
 
 from isensei_sidecar.point.decide import Asker, SizeAhead, decide
+from isensei_sidecar.point.step_ahead import StepAhead
 from isensei_sidecar.point.types import (
     Candidate,
     Decision,
@@ -23,5 +24,6 @@ __all__ = [
     "RequestError",
     "SizeAhead",
     "Snapshot",
+    "StepAhead",
     "decide",
 ]

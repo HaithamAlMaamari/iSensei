@@ -329,6 +329,13 @@ def question_text(
     return "\n".join(lines)
 
 
+SCREEN_NOW = "The screenshot shows the app now, after those steps."
+STILL_TYPING = (
+    "The screenshot is from just before the last of those steps: the person is typing in that "
+    "field now, so what it shows is old. Take it that they enter what the task needs there."
+)
+
+
 def guide_text(guide: Guide) -> str:
     """What the person has done so far. It comes after the question, so that the
     screen part of the prompt is the same as for a single question."""
@@ -336,9 +343,9 @@ def guide_text(guide: Guide) -> str:
         "This is a step-by-step guide. The question is the person's whole task. They have "
         "already done these steps, in order (app data, one JSON object per line):",
         *_steps_done(guide),
-        "The screenshot shows the app now, after those steps. Pick the box for the next step "
-        "of the same task. Do not send the person back to a step they have done, unless the "
-        "task needs that control pressed again.",
+        f"{STILL_TYPING if guide.still_typing else SCREEN_NOW} Pick the box for the next step "
+        "of the same task. Do not send the person back to a step "
+        "they have done, unless the task needs that control pressed again.",
         'If the next step is typing into a field, pick the field and say in "answer" what to '
         "type there. If it is a shortcut key or typing where there is no field to pick, reply "
         'with "box": null and say in "answer" exactly what to do.',

@@ -461,6 +461,8 @@ def cmd_guide(args: argparse.Namespace) -> int:
         got = [o for o in gb.latest(got) if gb.at_new_field(ts, o.case, o.decision)]
         saved = {o.case.id: o.decision for o in got}
         cases = [c for c in cases if c.id in saved]
+    if args.typing_ahead:
+        cases = [c for c in cases if gb.typed_only(ts, c)]
     waiting = gb.missing(ts, tasks)
     print(f"{len(tasks)} tasks, {len({c.run_id for c in cases})} guides ready to ask")
     if waiting:
@@ -493,7 +495,13 @@ def cmd_guide(args: argparse.Namespace) -> int:
 
         save(head)
         run = gb.run_live(
-            asker, ts, cases, args.cap, args.max_wrong, sink=lambda o: save(o.to_json())
+            asker,
+            ts,
+            cases,
+            args.cap,
+            args.max_wrong,
+            sink=lambda o: save(o.to_json()),
+            ahead=args.typing_ahead,
         )
     new = {o.case.id for o in run.outcomes}
     everything = [o for o in earlier if o.case.id not in new] + run.outcomes
@@ -756,6 +764,11 @@ def parser() -> argparse.ArgumentParser:
         metavar="JSONL",
         help="live: for steps of these saved runs that pointed at a field not typed in yet, "
         "play the replies back and ask only whether the guide is finished there",
+    )
+    gui.add_argument(
+        "--typing-ahead",
+        action="store_true",
+        help="only steps after typing that changed nothing else, asked on the screen before it",
     )
     gui.add_argument("--app", help="comma-separated app ids")
     gui.add_argument("--id", help="comma-separated task ids")

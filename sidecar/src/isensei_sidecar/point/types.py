@@ -243,6 +243,9 @@ class Guide:
     doc_section: str = ""
     # Both models have said that the person wants something done, not just to get to a place.
     is_task: bool = False
+    # The last step is a field they are typing in now: the screen is from just before it.
+    # Set only when a step is asked ahead; never read from JSON.
+    still_typing: bool = field(default=False, compare=False)
 
     @classmethod
     def from_json(cls, obj: Any) -> Guide | None:
