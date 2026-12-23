@@ -143,7 +143,7 @@ impl Eyes for FakeEyes {
             window.handle = handle;
             let votes = Votes {
                 direct: 0,
-                mirrored: 5,
+                mirrored: self.words,
             };
             geometry::remember(&window, Verdict::Mirrored { axis: 100.0 }, votes);
             *self.under.borrow_mut() = then;
