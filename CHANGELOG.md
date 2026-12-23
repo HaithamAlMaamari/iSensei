@@ -6,7 +6,7 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ### Fixed
 
-- Recording a lesson in LibreOffice in Arabic: a click on a toolbar button is saved as that button, not as the one at the mirrored place. When a small window closes on the very first click in it, what was clicked can't be told, so that click is left out and counted under the recording as not saved.
+- Recording a lesson in LibreOffice in Arabic: a click on a toolbar button is saved as that button, not as the one at the mirrored place. When a small window closes on the very first click in it, or has too little text to tell which way it is drawn, that click is left out and counted under the recording as not saved.
 
 ## [0.1.4] - 2026-12-23
 

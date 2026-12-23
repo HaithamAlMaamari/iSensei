@@ -11,7 +11,7 @@ use serde_json::{Value, json};
 use super::platform::{Button, Input};
 use crate::privacy::detect::{scrub, sensitive_label};
 use crate::see::ReadOptions;
-use crate::see::geometry::known_mirrored;
+use crate::see::geometry::{known_for_sure, known_mirrored};
 use crate::see::platform::{PointedElement, SeeError, Target, WalkLimits};
 use crate::see::types::{Candidate, Rect, Snapshot};
 use crate::sidecar::SidecarError;
@@ -85,6 +85,8 @@ pub struct Session {
     in_app: bool,
     last_field: Option<Value>,
     typing: bool,
+    /// The recorded app reports its boxes unmirrored in at least one window.
+    mirrored: bool,
     steps: u32,
     skipped: u32,
 }
@@ -101,6 +103,7 @@ impl Session {
             in_app: false,
             last_field: None,
             typing: false,
+            mirrored: false,
             steps: 0,
             skipped: 0,
         }
@@ -154,6 +157,14 @@ impl Session {
         }
     }
 
+    /// What was clicked can't be told. No step is better than a wrong one, and what is
+    /// typed next belongs to no known field.
+    fn leave_out(&mut self) {
+        self.skipped += 1;
+        self.last_click = None;
+        self.last_field = None;
+    }
+
     fn step(&mut self, sink: &dyn Sink, params: Value) -> Result<(), SidecarError> {
         let out = sink.call("lessons.record.step", params)?;
         if let Some(n) = out.get("steps").and_then(Value::as_u64) {
@@ -189,19 +200,29 @@ impl Session {
         self.in_app = true;
         self.typing = false;
 
-        let known = known_mirrored(el.window);
+        let known = known_for_sure(el.window);
         let snap = eyes.read(Target::Handle(el.window), &step_options()).ok();
         if !known && known_mirrored(el.window) {
             // The first click in this window, and only this read showed that the app reports
             // its boxes unmirrored: `el` is the control on the other side. Ask again.
+            self.mirrored = true;
             match eyes.element_at(x, y) {
                 Ok(Some(again)) if again.window == el.window => el = again,
                 _ => {
-                    // It closed on the click. No step is better than a wrong one.
-                    self.skipped += 1;
+                    self.leave_out(); // it closed on the click
                     return Ok(());
                 }
             }
+        } else if self.mirrored
+            && !known
+            && !known_for_sure(el.window)
+            && el.node.control_type != "MenuItem"
+        {
+            // The app mirrors its windows, and this one closed before it could be read, or
+            // says too little to tell. `el` may be the control on the other side. A menu's
+            // entry is as wide as the menu, so there it is the same one either way.
+            self.leave_out();
+            return Ok(());
         }
         if snap.as_ref().is_some_and(|s| !s.status.can_point()) {
             // A private window (passwords, sign-in): never recorded.
@@ -294,6 +315,7 @@ impl Session {
             "candidates": snap.candidates,
         });
         sink.call("lessons.record.start", params)?;
+        self.mirrored = known_mirrored(el.window);
         self.app = Some(App {
             pid: window.process_id,
             process,

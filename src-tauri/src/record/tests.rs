@@ -7,7 +7,7 @@ use serde_json::{Value, json};
 use super::platform::{Button, Input};
 use super::session::{Eyes, Session, Sink, State};
 use crate::see::ReadOptions;
-use crate::see::geometry::{self, Verdict};
+use crate::see::geometry::{self, Verdict, Votes};
 use crate::see::platform::{PointedElement, SeeError, Target};
 use crate::see::types::{Candidate, Image, Rect, Snapshot, Source, Status, UiNode, WindowInfo};
 use crate::sidecar::SidecarError;
@@ -108,6 +108,8 @@ struct FakeEyes {
     status: Status,
     /// The next read finds out that this window is mirrored; this is then at the point.
     learns: RefCell<Option<(u64, Option<PointedElement>)>>,
+    /// Windows that close on the click, before they can be read.
+    closed: Vec<u64>,
 }
 
 impl FakeEyes {
@@ -116,6 +118,7 @@ impl FakeEyes {
             under: RefCell::new(None),
             status: Status::Ok,
             learns: RefCell::new(None),
+            closed: vec![4301, 4303],
         }
     }
 
@@ -134,11 +137,17 @@ impl Eyes for FakeEyes {
             assert_eq!(target, Target::Handle(handle));
             let mut window = window(APP_PID);
             window.handle = handle;
-            geometry::remember(&window, Verdict::Mirrored { axis: 100.0 });
+            geometry::remember(&window, Verdict::Mirrored { axis: 100.0 }, Votes::default());
             *self.under.borrow_mut() = then;
             return Ok(snapshot(self.status));
         }
-        assert_eq!(target, Target::Handle(7));
+        if matches!(target, Target::Handle(h) if self.closed.contains(&h)) {
+            return Err(SeeError::WindowGone);
+        }
+        if target != Target::Handle(7) {
+            // A window with too little text to tell which way its boxes are.
+            return Ok(snapshot(self.status));
+        }
         Ok(snapshot(self.status))
     }
 }
@@ -365,4 +374,37 @@ fn the_first_click_in_a_mirrored_window_is_not_saved_as_the_control_on_the_other
     s.handle(click(5000), &eyes, &sink).unwrap();
     assert_eq!(sink.calls.borrow().len(), 2);
     assert_eq!((s.status().steps, s.status().skipped), (1, 1));
+}
+
+#[test]
+fn in_a_mirrored_app_a_click_in_a_window_that_tells_nothing_is_left_out() {
+    let in_window = |t, name, window| PointedElement {
+        window,
+        ..element(t, name, VIEW, APP_PID)
+    };
+    let (mut s, eyes, sink) = started();
+    // Nothing says that this app is mirrored: a dialog that closes is saved as before.
+    eyes.at(in_window("Button", "OK", 4301));
+    s.handle(click(1000), &eyes, &sink).unwrap();
+    assert_eq!((s.status().steps, s.status().skipped), (1, 0));
+
+    let field = in_window("Edit", "Width", 4302);
+    eyes.at(field.clone());
+    eyes.learns.replace(Some((4302, Some(field))));
+    s.handle(click(5000), &eyes, &sink).unwrap();
+    assert_eq!((s.status().steps, s.status().skipped), (2, 0));
+
+    // Now it does. One closes on the click, the other can be read but has too little text.
+    for (window, skipped) in [(4303, 1), (4304, 2)] {
+        eyes.at(in_window("Button", "Cancel", window));
+        s.handle(click(9000), &eyes, &sink).unwrap();
+        assert_eq!((s.status().steps, s.status().skipped), (2, skipped));
+    }
+    // What is typed next doesn't go to the field from before.
+    s.handle(Input::Typed, &eyes, &sink).unwrap();
+    assert_eq!(s.status().steps, 2);
+    // A menu closes on every click, and its entries are the same from both sides.
+    eyes.at(in_window("MenuItem", "Rows", 4303));
+    s.handle(click(13000), &eyes, &sink).unwrap();
+    assert_eq!((s.status().steps, s.status().skipped), (3, 2));
 }
