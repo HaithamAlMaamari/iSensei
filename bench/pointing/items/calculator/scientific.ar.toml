@@ -8,7 +8,7 @@ ui = ["en"]
 
 [[items]]
 id = "calculator.scientific.ar.001"
-q = "كم جيب الزاوية 30؟"
+q = "وين ألقى دالة الجيب (sin)؟"
 targets = ["trig"]
 kind = "first_step"
 
