@@ -75,6 +75,7 @@ from isensei_sidecar.point.size_grid import (
     SIZE_SYSTEM,
     UNSAID,
     SizeGrid,
+    opener_words,
     opens_size_grid,
     parse_size,
     size_text,
@@ -162,12 +163,8 @@ class SizeAhead:
         """Called with each answer. Reads ahead only when a guide points at that button and
         both models chose it on the screen themselves."""
         self.drop()
-        t, s = decision.target, req.settings
-        if decision.action != "point" or t is None or not req.guiding:
-            return
-        if decision.lesson or decision.doc or decision.less_sure:
-            return
-        if not opens_size_grid(req.snapshot, t.control_type, t.name) or _grids(req.snapshot):
+        s = req.settings
+        if not _opens_the_grid(req, decision):
             return
         if s.checker is None or s.checker not in brain.config.roles:
             return
@@ -193,6 +190,17 @@ class SizeAhead:
         if self._task is not None:
             self._task.cancel()
             self._task = None
+
+
+def _opens_the_grid(req: PointRequest, decision: Decision) -> bool:
+    """Whether a guide points at the button that opens the size grid, chosen by both models
+    on the screen themselves."""
+    t = decision.target
+    if decision.action != "point" or t is None or not req.guiding:
+        return False
+    if decision.lesson or decision.doc or decision.less_sure:
+        return False
+    return opens_size_grid(req.snapshot, t.control_type, t.name) and not _grids(req.snapshot)
 
 
 def _grids(snap: Snapshot) -> list[tuple[Candidate, SizeGrid]]:
@@ -379,6 +387,9 @@ class _Run:
         grid = self.by_id.get(decision.target.id) if decision.target else None
         if decision.action == "point" and grid is not None and (sizes := SizeGrid.of(grid)):
             return await self.square(decision, grid, sizes)
+        if _opens_the_grid(self.req, decision):
+            # The models can't see what the press opens, and often name a window instead.
+            return replace(decision, explanation=opener_words(self.lang))
         field = self.new_field(decision)
         return decision if field is None else await self.arrival(decision, field)
 
