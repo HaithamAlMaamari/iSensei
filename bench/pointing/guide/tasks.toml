@@ -1,6 +1,7 @@
 # Step-by-step guide tasks: a goal, the control to press on each screen, and the screen
 # that shows it is finished. States and targets are the ones in ../states and ../targets.
 # `typed` = the person types in the control as well. `also` = other controls that are as fair a next step.
+# The screen of a step must be the one its `target` before it opens (`opened_by` in ../states).
 # `end_also` = controls that are as fair on the last screen as "done"; with `end_reviewed` that
 # was decided after answers had been seen, so the main score leaves it out.
 # `end_fields` = the fields of the form a guide ends at: "You're there" may name any of them,
@@ -597,7 +598,7 @@ goal.ar = "أبي إطار حول الخلايا اللي حددتها"
 ui = ["en", "ar"]
 steps = [
   { state = "main", target = "menu_format", also = ["borders", "sb_properties"] },
-  { state = "menu_format", target = "mi_cells" },
+  { state = "menu_format", target = "mi_cells", also = ["borders"] },
   { state = "fc_numbers", target = "fc_tab_borders" },
   { state = "fc_borders", target = "fcb_box" },
   { state = "fc_box", target = "dlg_ok" },
@@ -611,7 +612,7 @@ goal.en = "Make this number show as an amount of money"
 goal.ar = "خلّ هذا الرقم يظهر كمبلغ مالي"
 ui = ["en", "ar"]
 steps = [
-  { state = "main", target = "fmt_currency", also = ["menu_format", "sb_properties"] },
+  { state = "main", target = "menu_format", also = ["fmt_currency", "sb_properties"] },
   { state = "menu_format", target = "mi_cells", also = ["mi_number_format"] },
   { state = "fc_numbers", target = "fcn_currency" },
   { state = "fc_currency", target = "dlg_ok" },
@@ -625,7 +626,7 @@ goal.en = "I need a small table here, 2 columns and 2 rows"
 goal.ar = "أحتاج جدول صغير هنا، عمودين وصفين"
 ui = ["en", "ar"]
 steps = [
-  { state = "main", target = "w_table", also = ["menu_table"] },
+  { state = "main", target = "menu_table", also = ["w_table"] },
   { state = "menu_table", target = "mi_insert_table" },
   { state = "insert_table", target = "it_insert" },
 ]
@@ -712,3 +713,106 @@ steps = [
   { state = "table_grid", target = "w_size_grid", also = ["w_grid_more"] },
 ]
 end = "table_5x2"
+
+# Eight more goals that don't name a menu, drawn from 14. In calc_total_food, writer_double and
+# writer_dots something must be selected first: the first answer has to say what.
+
+[[task]]
+id = "calc_total_food"
+app = "calc"
+goal.en = "Add up everything in the Food column and put the total under it"
+goal.ar = "اجمع كل اللي في عمود الطعام وحط المجموع تحته"
+ui = ["en", "ar"]
+steps = [
+  { state = "main", target = "select_function", also = ["function_wizard", "formula", "menu_insert", "sb_functions"] },
+  { state = "sum_formula", target = "formula_accept" },
+]
+end = "sum_done"
+
+[[task]]
+id = "calc_new_sheet"
+app = "calc"
+goal.en = "I need a second, empty sheet in this file"
+goal.ar = "أحتاج ورقة ثانية فاضية في هذا الملف"
+ui = ["en", "ar"]
+steps = [
+  { state = "main", target = "menu_sheet", also = ["add_sheet"] },
+  { state = "sheet_menu", target = "mi_sheet_end", also = ["mi_insert_sheet", "add_sheet"] },
+  { state = "sheet_dialog", target = "dlg_ok", also = ["sheet_name"] },
+]
+end = "sheet_done"
+
+[[task]]
+id = "calc_replace"
+app = "calc"
+goal.en = "Change every 1500 in this sheet to 1600"
+goal.ar = "غيّر كل 1500 في هالورقة إلى 1600"
+ui = ["en", "ar"]
+steps = [
+  { state = "main", target = "find_replace", also = ["menu_edit"] },
+  { state = "replace_empty", target = "fr_find", also = ["fr_replace_box"], typed = true },
+  { state = "replace_find", target = "fr_replace_box", typed = true },
+  { state = "replace_both", target = "fr_replace_all" },
+]
+end = "replace_results"
+
+[[task]]
+id = "calc_chart"
+app = "calc"
+goal.en = "Show me these numbers as a chart"
+goal.ar = "اعرض لي هذي الأرقام كرسم بياني"
+ui = ["en", "ar"]
+steps = [
+  { state = "main", target = "insert_chart", also = ["menu_insert"] },
+  { state = "chart_wizard", target = "cw_finish", also = ["cw_next", "cw_type"] },
+]
+end = "chart_done"
+
+[[task]]
+id = "writer_double"
+app = "writer"
+goal.en = "Double the space between the lines in the whole letter"
+goal.ar = "خلّ المسافة بين السطور مضاعفة في الرسالة كلها"
+ui = ["en", "ar"]
+steps = [
+  { state = "main", target = "w_line_spacing", also = ["menu_format", "menu_edit", "w_sb_properties"] },
+  { state = "spacing_list", target = "ls_double", also = ["ls_custom", "menu_format", "w_sb_properties"] },
+]
+end = "spacing_done"
+
+[[task]]
+id = "writer_replace"
+app = "writer"
+goal.en = "Change the word garden to park everywhere in this letter"
+goal.ar = "بدّل كلمة الحديقة بكلمة المنتزه في كل الرسالة"
+ui = ["en", "ar"]
+steps = [
+  { state = "main", target = "w_find_replace", also = ["menu_edit", "w_sb_find"] },
+  { state = "find_empty", target = "fr_find", typed = true },
+  { state = "find_find", target = "fr_replace_box", typed = true },
+  { state = "find_both", target = "fr_replace_all" },
+]
+end = "find_done"
+
+[[task]]
+id = "writer_dots"
+app = "writer"
+goal.en = "Turn the last two lines into a list with dots"
+goal.ar = "حوّل آخر سطرين إلى قائمة منقّطة"
+ui = ["en", "ar"]
+steps = [
+  { state = "main", target = "w_bullets", also = ["menu_format", "w_sb_properties"] },
+]
+end = "dots_done"
+
+[[task]]
+id = "writer_words"
+app = "writer"
+goal.en = "How many words are there in this letter?"
+goal.ar = "كم كلمة في هذه الرسالة؟"
+ui = ["en", "ar"]
+steps = [
+  { state = "main", target = "menu_tools", also = ["w_word_count", "menu_file"] },
+  { state = "tools_menu", target = "mi_word_count", also = ["w_word_count", "menu_file"] },
+]
+end = "words_dialog"

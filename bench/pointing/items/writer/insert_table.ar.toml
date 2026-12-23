@@ -19,14 +19,14 @@ kind = "task"
 
 [[items]]
 id = "writer.insert_table.ar.003"
-q = "بدون صف عناوين لو سمحت"
+q = "أبغى صف عناوين فوق الجدول"
 targets = ["it_heading"]
 kind = "task"
 
 [[items]]
 id = "writer.insert_table.ar.004"
 q = "كرّر صف العناوين في كل صفحة"
-targets = ["it_repeat"]
+targets = ["it_repeat", "it_heading"]
 kind = "task"
 
 [[items]]
