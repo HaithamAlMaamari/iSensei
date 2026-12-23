@@ -22,6 +22,8 @@ enum Act {
     Do(Event),
     /// The window in front becomes this one.
     Screen(WindowInfo, Vec<UiNode>),
+    /// Another window comes over a part of it, or goes.
+    Over(Option<Rect>),
     Stop,
 }
 
@@ -34,8 +36,10 @@ struct Fake {
     shown: RefCell<Vec<Shown>>,
     /// The spot does not say what kind of control is there, as in LibreOffice's boxes.
     vague: bool,
-    /// Another window of the app lies over it here.
-    over: Option<Rect>,
+    /// Another window lies over it here.
+    over: RefCell<Option<Rect>>,
+    /// The process of that window; the app's own unless a test says otherwise.
+    over_process: u32,
     /// Names of what holds the control at the spot.
     inside: Vec<&'static str>,
 }
@@ -54,7 +58,8 @@ impl Fake {
             running: Cell::new(true),
             shown: RefCell::default(),
             vague: false,
-            over: None,
+            over: RefCell::default(),
+            over_process: window().process_id,
             inside: vec![],
         }
     }
@@ -93,15 +98,35 @@ impl Eyes for Fake {
             n.control_type = "Custom".into();
             n.value = None;
         }
+        let over = matches!(*self.over.borrow(), Some(r)
+            if x >= r.left && x < r.right && y >= r.top && y < r.bottom);
+        if let Some(n) = hit.as_mut().filter(|_| over) {
+            *n = node(
+                "Window",
+                "Find and Replace",
+                Rect::from_xywh(90, 90, 80, 60),
+                0,
+            );
+        }
         Ok(hit.map(|node| PointedElement {
             node,
             containers: self.inside.iter().map(|c| (*c).to_owned()).collect(),
-            window: match &self.over {
-                Some(r) if x >= r.left && x < r.right && y >= r.top && y < r.bottom => 99,
-                _ => w.handle,
+            window: if over { 99 } else { w.handle },
+            process_id: if over {
+                self.over_process
+            } else {
+                w.process_id
             },
-            process_id: w.process_id,
         }))
+    }
+    fn window(&self, handle: u64) -> Option<WindowInfo> {
+        (handle == 99).then(|| WindowInfo {
+            handle,
+            process_id: self.over_process,
+            process_name: "mail.exe".into(),
+            title: "Find and Replace".into(),
+            ..window()
+        })
     }
 }
 
@@ -127,6 +152,9 @@ impl Stage for Fake {
                 Act::Screen(w, n) => {
                     self.window.replace(w);
                     self.nodes.replace(n);
+                }
+                Act::Over(rect) => {
+                    self.over.replace(rect);
                 }
                 Act::Stop => {
                     self.running.set(false);
@@ -831,8 +859,8 @@ fn on_a_page(
     let mail = Act::Screen(page("Mail", "Inbox").0, mail);
     let mut acts = vec![(3.0, press(at)), (3.1, mail)];
     acts.extend(stop);
-    let mut fake = Fake::new(acts);
-    fake.over = over;
+    let fake = Fake::new(acts);
+    fake.over.replace(over);
     let (shop, nodes) = page("Shop", "Cart");
     fake.window.replace(shop.clone());
     fake.nodes.replace(nodes);
@@ -1116,4 +1144,80 @@ fn a_press_on_the_arrow_of_a_number_box_is_in_the_box() {
     let first = point(4, "Name", "Spinner", Rect::from_xywh(104, 124, 60, 16));
     let brain = guide(&fake, vec![first, done()]);
     assert_eq!(brain.guide(0)["steps"][0]["name"], "Name");
+}
+
+/// A guide whose first answer has another window on top of it.
+fn covered(process: Option<u32>, acts: Vec<(f64, Act)>, replies: Vec<Value>) -> (Fake, Replies) {
+    let mut fake = Fake::new(acts);
+    fake.over.replace(Some(Rect::from_xywh(120, 100, 40, 30)));
+    fake.over_process = process.unwrap_or(fake.over_process);
+    let first = Replies::new(vec![bold()]);
+    let q = Question {
+        text: "make it bold".into(),
+        target: Target::Handle(7),
+        prefetched: None,
+        guide: None,
+    };
+    let mut out = flow::run(&fake, &first, &q, &mut |_| {});
+    if out.pointed.as_ref().is_some_and(|p| p.behind_us) {
+        out.cover(flow::Cover {
+            name: String::new(),
+            ours: true,
+        });
+    }
+    assert_eq!((out.kind, out.reason.as_str()), (Kind::Changed, "covered"));
+    let brain = Replies::new(replies);
+    guide::run(&fake, &brain, "make it bold", &window(), out, false);
+    (fake, brain)
+}
+
+#[test]
+fn a_covered_button_is_pointed_at_for_free_once_the_window_on_top_is_gone() {
+    let acts = vec![(5.0, Act::Over(None)), (9.0, press(BOLD))];
+    let (fake, brain) = covered(None, acts, vec![done()]);
+    assert_eq!(
+        fake.states(),
+        [State::Unsure, State::Step, State::Looking, State::Done]
+    );
+    let shown = fake.shown.borrow();
+    let by = shown[0].cover.clone().expect("not said what is on top");
+    assert_eq!((by.name.as_str(), by.ours), ("Find and Replace", false));
+    assert_eq!(shown[1].cover, None);
+    assert!(shown[1].outcome.as_ref().is_some_and(|o| o.point.is_some()));
+    // The one question is the one after the press.
+    assert_eq!(brain.count(), 1);
+    assert_eq!(brain.guide(0)["steps"][0]["name"], "Bold");
+}
+
+#[test]
+fn a_button_uncovered_on_another_screen_is_asked_about_again() {
+    let acts = vec![
+        (5.0, Act::Screen(window(), without_sum())),
+        (5.0, Act::Over(None)),
+        (20.0, Act::Stop),
+    ];
+    let (fake, brain) = covered(None, acts, vec![bold()]);
+    assert_eq!(fake.states(), [State::Unsure, State::Looking, State::Step]);
+    // Nothing is told as done.
+    assert_eq!(brain.count(), 1);
+    assert!(brain.guide(0).is_null());
+}
+
+#[test]
+fn a_button_that_stays_covered_costs_nothing() {
+    let (fake, brain) = covered(None, vec![], vec![]);
+    assert_eq!(fake.states(), [State::Unsure, State::Stopped]);
+    assert_eq!(fake.last().reason, "idle");
+    assert_eq!(brain.count(), 0);
+}
+
+#[test]
+fn another_app_on_top_is_named_without_its_window_title() {
+    let stop = || vec![(3.0, Act::Stop)];
+    let (fake, _) = covered(Some(4321), stop(), vec![]);
+    let by = fake.last().cover.expect("not said what is on top");
+    assert_eq!((by.name.as_str(), by.ours), ("mail", false));
+    let (fake, _) = covered(Some(std::process::id()), stop(), vec![]);
+    let by = fake.last().cover.expect("not said what is on top");
+    assert_eq!((by.name.as_str(), by.ours), ("", true));
 }

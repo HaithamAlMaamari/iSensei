@@ -28,6 +28,11 @@ pub trait Eyes {
         let _ = (x, y);
         Err(SeeError::NotSupported)
     }
+    /// This top-level window, to say what is on top of a control.
+    fn window(&self, handle: u64) -> Option<WindowInfo> {
+        let _ = handle;
+        None
+    }
 }
 
 /// Asks the sidecar's `point.ask`. The real one wraps the sidecar; tests replay.
@@ -151,6 +156,21 @@ pub struct Outcome {
     /// What `point` is on, to check it again and to follow it in a guide.
     #[serde(skip)]
     pub pointed: Option<Pointed>,
+    /// What is on top of the control, when that is why it isn't pointed at.
+    pub cover: Option<Cover>,
+    /// That control, to point at once nothing is on top of it.
+    #[serde(skip)]
+    pub hidden: Option<Pointed>,
+}
+
+/// What is on top of a control. Shown on this screen only: never spoken, sent or kept.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
+pub struct Cover {
+    /// The window's title when it is the same app's, else only the name of its app: a
+    /// title can say what the person is reading there. Empty when it can't be told.
+    pub name: String,
+    /// It is one of iSensei's own windows.
+    pub ours: bool,
 }
 
 /// The control the pointer is on, as last checked. Never leaves the core.
@@ -212,17 +232,29 @@ impl Outcome {
             step_in_words: false,
             guiding: false,
             pointed: None,
+            cover: None,
+            hidden: None,
         }
     }
 }
 
 impl Outcome {
     /// Something else would take the press: say so instead of pointing.
-    pub fn cover(&mut self) {
+    pub fn cover(&mut self, by: Cover) {
         self.kind = Kind::Changed;
         self.reason = "covered".into();
         self.point = None;
-        self.pointed = None;
+        self.hidden = self.pointed.take();
+        self.cover = Some(by);
+    }
+
+    /// Nothing is on top of the control any more: point at it after all.
+    pub fn uncover(&mut self, at: ScreenPoint) {
+        self.kind = Kind::Point;
+        self.reason.clear();
+        self.point = Some(at);
+        self.pointed = self.hidden.take();
+        self.cover = None;
     }
 }
 
@@ -389,23 +421,28 @@ fn run_timed(
             place.part = part_of(&chosen.rect, &picked.rect, &rect);
             let look = |x, y| eyes.element_at(x, y);
             let found = on_top(&chosen, &place, std::process::id(), look);
+            // Where it is now: the window may have moved since the first read.
+            let chosen = Chosen { rect, ..chosen };
+            let pointed = Pointed {
+                around: Around::new(&chosen, &after.nodes),
+                chosen,
+                place,
+                seen: signature(&after),
+                window: after.window.unwrap_or(window),
+                menus: after.menus,
+                behind_us: matches!(found, OnTop::BehindUs(_)),
+            };
             match found {
                 OnTop::Clear(p) | OnTop::BehindUs(p) => {
                     out.kind = Kind::Point;
                     out.point = Some(p);
-                    // Where it is now: the window may have moved since the first read.
-                    let chosen = Chosen { rect, ..chosen };
-                    out.pointed = Some(Pointed {
-                        around: Around::new(&chosen, &after.nodes),
-                        chosen,
-                        place,
-                        seen: signature(&after),
-                        window: after.window.unwrap_or(window),
-                        menus: after.menus,
-                        behind_us: matches!(found, OnTop::BehindUs(_)),
-                    });
+                    out.pointed = Some(pointed);
                 }
-                OnTop::Covered => out.cover(),
+                OnTop::Covered => {
+                    let by = cover_of(eyes, &pointed);
+                    out.pointed = Some(pointed);
+                    out.cover(by);
+                }
             }
         }
         Recheck::Changed(code) => {
@@ -415,6 +452,29 @@ fn run_timed(
     }
     t.recheck = ms(step);
     out
+}
+
+/// What is on top of a control that can't be pointed at.
+pub fn cover_of(eyes: &dyn Eyes, p: &Pointed) -> Cover {
+    let (x, y) = p.place.part.unwrap_or(p.place.rect).center();
+    let Ok(Some(at)) = eyes.element_at(x.round() as i32, y.round() as i32) else {
+        return Cover::default();
+    };
+    if at.process_id == std::process::id() {
+        return Cover {
+            name: String::new(),
+            ours: true,
+        };
+    }
+    if at.window == p.place.window {
+        return Cover::default(); // a pop-up inside the page or the window
+    }
+    let name = match eyes.window(at.window) {
+        Some(w) if w.process_id == p.window.process_id => w.title.trim().to_owned(),
+        Some(w) => w.app_label(),
+        None => String::new(),
+    };
+    Cover { name, ours: false }
 }
 
 /// The brain can choose a part of a control, such as one square of a size grid. Where that

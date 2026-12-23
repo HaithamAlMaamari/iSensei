@@ -53,6 +53,10 @@ export const en = {
       "You switched to another window, so I won't point. Go back to it and ask again.",
     covered:
       "Something is covering that control, so I won't point. Close the pop-up or list on top of it, then ask again.",
+    coveredBy:
+      "The “{{name}}” window is on top of that control, so I won't point. Close it or move it, then ask again.",
+    coveredByUs:
+      "iSensei's own window is on top of that control. Close it or move it, then ask again.",
     noWindow: "Click the app you want help with, then ask again.",
     minimized: "That window is minimized. Open it, then ask again.",
     privateWindow:
@@ -98,7 +102,11 @@ export const en = {
     lookAgain: "Press {{next}} and I'll look again, or {{stop}} to stop.",
     maybeDone: "This may already be finished. Check the result.",
     covered:
-      "Something is covering the next control, so I won't point. Close the pop-up or list on top of it.",
+      "Something is on top of the next control. Close it or move it and I'll point.",
+    coveredBy:
+      "The “{{name}}” window is on top of the next control. Close it or move it and I'll point.",
+    coveredByUs:
+      "iSensei's own window is on top of the next control. Close it or move it and I'll point.",
     moved: "The window changed while I was looking, so I won't point.",
     gone: "The next control is out of view. Scroll or go back to it.",
     done: "All done.",

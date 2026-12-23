@@ -16,7 +16,7 @@ use serde::Serialize;
 use serde_json::{Value, json};
 
 use super::again::{self, Place, value_at};
-use super::flow::{self, Brain, Eyes, Kind, Outcome, Question, recheck_options};
+use super::flow::{self, Brain, Cover, Eyes, Kind, Outcome, Question, recheck_options};
 use super::on_top::{OnTop, has_own_press, on_top};
 use super::recheck::{Chosen, Recheck, recheck, same_text};
 use crate::see::is_browser;
@@ -87,6 +87,8 @@ pub struct Shown {
     /// Language of the question, for the fixed wording.
     pub language: String,
     pub outcome: Option<Outcome>,
+    /// What is on top of the control, with the reason `covered`.
+    pub cover: Option<Cover>,
     /// Name of the "next step" shortcut; the stage knows it.
     pub next: &'static str,
 }
@@ -186,7 +188,7 @@ impl Trail {
 }
 
 /// How waiting for one step ended.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 enum End {
     /// The person did it.
     Done {
@@ -194,6 +196,8 @@ enum End {
     },
     /// It is no longer on screen, or can't be shown: look again.
     Again,
+    /// Nothing is on top of it any more: point at it.
+    Clear(flow::ScreenPoint),
     Stop(&'static str),
     /// Stopped by the person: show nothing more.
     Quiet,
@@ -242,6 +246,9 @@ impl Guide<'_> {
                     self.show(State::Step, "", Some(&out));
                 }
                 self.wait_for_press(&mut out)
+            } else if out.hidden.is_some() {
+                self.show(State::Unsure, "", Some(&out));
+                self.wait_for_clear(&out)
             } else {
                 let state = if out.step_in_words && out.kind == Kind::Answer {
                     State::Words
@@ -255,6 +262,10 @@ impl Guide<'_> {
             match end {
                 End::Done { typed } => trail.push(&out, typed),
                 End::Again => {}
+                End::Clear(at) => {
+                    out.uncover(at);
+                    continue;
+                }
                 End::Stop(why) => return self.show(State::Stopped, why, None),
                 End::Quiet => return,
             }
@@ -327,18 +338,33 @@ impl Guide<'_> {
         let mut out = flow::run(self.stage, self.brain, &q, &mut |_| {});
         if out.pointed.as_ref().is_some_and(|p| p.behind_us) {
             // One of iSensei's own windows is over the control and stays there.
-            out.cover();
+            out.cover(Cover {
+                name: String::new(),
+                ours: true,
+            });
         }
         out
     }
 
     fn show(&self, state: State, reason: &'static str, outcome: Option<&Outcome>) {
+        let cover = outcome.and_then(|o| o.cover.clone());
+        self.show_with(state, reason, outcome, cover);
+    }
+
+    fn show_with(
+        &self,
+        state: State,
+        reason: &'static str,
+        outcome: Option<&Outcome>,
+        cover: Option<Cover>,
+    ) {
         if self.stage.running() {
             self.stage.show(Shown {
                 state,
                 reason,
                 language: self.language.clone(),
                 outcome: outcome.cloned(),
+                cover,
                 next: "",
             });
         }
@@ -536,7 +562,8 @@ impl Guide<'_> {
                 if let Some(why) = trouble {
                     if lost != trouble && (why == "gone" || missing >= SURE) {
                         lost = trouble;
-                        self.show(State::Unsure, why, None);
+                        let by = (why == "covered").then(|| flow::cover_of(self.stage, &pointed));
+                        self.show_with(State::Unsure, why, None, by);
                     }
                     continue;
                 }
@@ -548,6 +575,54 @@ impl Guide<'_> {
                 if field.changed() && now.saturating_sub(field.since) >= TYPING_REST {
                     return End::Done { typed: true };
                 }
+            }
+        }
+    }
+
+    /// Something is on top of the control: wait until it is gone. The models chose the
+    /// control on another screen if anything else has changed meanwhile, so then they are
+    /// asked again.
+    fn wait_for_clear(&self, out: &Outcome) -> End {
+        let Some(p) = &out.hidden else {
+            return End::Again;
+        };
+        let mut last = self.stage.clock();
+        let mut next_look = last + LOOK_EVERY;
+        let mut away = 0;
+        loop {
+            let event = self.stage.wait(POLL);
+            if !self.stage.running() {
+                return End::Quiet;
+            }
+            let now = self.stage.clock();
+            match event {
+                Some(Event::Next) => return End::Again,
+                Some(Event::Press { .. }) => last = now,
+                None => {}
+            }
+            if now.saturating_sub(last) >= IDLE {
+                return End::Stop("idle");
+            }
+            if now < next_look {
+                continue;
+            }
+            next_look = now + LOOK_EVERY;
+            away = if self.other_app(self.stage.front().as_ref()) {
+                away + 1
+            } else {
+                0
+            };
+            if away >= SURE {
+                return End::Stop("other_app");
+            }
+            if away > 0 {
+                continue;
+            }
+            let look = |x: i32, y: i32| self.stage.element_at(x, y);
+            if let OnTop::Clear(at) = on_top(&p.chosen, &p.place, std::process::id(), look) {
+                let same = self.sign(p.window.handle) == Some(p.seen)
+                    && matches!(self.find(p), Found::Same(_));
+                return if same { End::Clear(at) } else { End::Again };
             }
         }
     }
