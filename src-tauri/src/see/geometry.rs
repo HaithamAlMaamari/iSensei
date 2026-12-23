@@ -278,13 +278,15 @@ struct Cached {
     /// Axis relative to the window's left edge, so it follows a moved window.
     axis_from_left: Option<f64>,
     trusted: bool,
+    /// Text on the screen showed which way the boxes are, and it wasn't only assumed.
+    sure: bool,
     at: Instant,
 }
 
 static CACHE: Mutex<Option<HashMap<u64, Cached>>> = Mutex::new(None);
 const CACHE_TTL: Duration = Duration::from_secs(600);
 
-pub fn remember(window: &WindowInfo, verdict: Verdict) {
+pub fn remember(window: &WindowInfo, verdict: Verdict, votes: Votes) {
     let Ok(mut guard) = CACHE.lock() else { return };
     let map = guard.get_or_insert_with(HashMap::new);
     map.retain(|_, c| c.at.elapsed() < CACHE_TTL);
@@ -297,6 +299,11 @@ pub fn remember(window: &WindowInfo, verdict: Verdict) {
                 _ => None,
             },
             trusted: verdict == Verdict::Trusted,
+            sure: match verdict {
+                Verdict::Mirrored { .. } => true,
+                Verdict::Trusted => votes.direct >= MIN_VOTES,
+                Verdict::Unverified => false,
+            },
             at: Instant::now(),
         },
     );
@@ -307,7 +314,14 @@ pub fn remember(window: &WindowInfo, verdict: Verdict) {
 pub fn known_mirrored(handle: u64) -> bool {
     let guard = CACHE.lock().ok();
     let cached = guard.as_ref().and_then(|g| g.as_ref()?.get(&handle));
-    cached.is_some_and(|c| c.axis_from_left.is_some())
+    cached.is_some_and(|c| c.axis_from_left.is_some() && c.at.elapsed() < CACHE_TTL)
+}
+
+/// Whether the text in this window has shown lately which way its boxes are.
+pub fn known_for_sure(handle: u64) -> bool {
+    let guard = CACHE.lock().ok();
+    let cached = guard.as_ref().and_then(|g| g.as_ref()?.get(&handle));
+    cached.is_some_and(|c| c.sure && c.at.elapsed() < CACHE_TTL)
 }
 
 /// The last verdict for this window, if recent.
@@ -582,7 +596,7 @@ pub(crate) mod tests {
     fn cache_follows_a_moved_window() {
         let mut w = win(false);
         w.handle = 4242;
-        remember(&w, Verdict::Mirrored { axis: 960.0 });
+        remember(&w, Verdict::Mirrored { axis: 960.0 }, Votes::default());
         w.rect = Rect::from_xywh(100, 0, 1920, 1040);
         assert_eq!(recall(&w), Some(Verdict::Mirrored { axis: 1060.0 }));
         w.process_id = 6;

@@ -336,7 +336,7 @@ pub fn read_window<R: WindowReader>(
             geometry::recall(&window)
         } else {
             let (v, votes) = geometry::check(&window, &nodes, &snap.ocr_lines);
-            geometry::remember(&window, v);
+            geometry::remember(&window, v, votes);
             if votes.direct + votes.mirrored > 0 {
                 snap.warnings.push(format!(
                     "geometry_votes: direct {} mirrored {}",
@@ -865,20 +865,32 @@ mod tests {
             (reader, window, axis, told, drawn)
         };
         let (reader, window, axis, told, drawn) = bold(4101, None);
-        geometry::remember(&window, geometry::Verdict::Mirrored { axis });
+        geometry::remember(
+            &window,
+            geometry::Verdict::Mirrored { axis },
+            geometry::Votes::default(),
+        );
         for x in [drawn.left, drawn.right - 1] {
             let at = element_at(&reader, x, drawn.top + 1).unwrap().unwrap();
             assert_eq!((at.node.name.as_str(), at.node.rect), ("غامق", drawn));
         }
         // Another window over the place the app would be asked about: not taken for Bold's.
         let (reader, window, axis, ..) = bold(4102, Some(told));
-        geometry::remember(&window, geometry::Verdict::Mirrored { axis });
+        geometry::remember(
+            &window,
+            geometry::Verdict::Mirrored { axis },
+            geometry::Votes::default(),
+        );
         let (x, y) = (drawn.left + 2, drawn.top + 2);
         let at = element_at(&reader, x, y).unwrap().unwrap();
         assert_eq!((at.node.name.as_str(), at.window), ("", 4102));
         // A window that is not mirrored is asked as it is.
         let (reader, window, _, told, _) = bold(4103, None);
-        geometry::remember(&window, geometry::Verdict::Trusted);
+        geometry::remember(
+            &window,
+            geometry::Verdict::Trusted,
+            geometry::Votes::default(),
+        );
         let at = element_at(&reader, told.left + 1, told.top + 1)
             .unwrap()
             .unwrap();

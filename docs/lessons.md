@@ -143,8 +143,10 @@ doesn't score.
 
 Known limits:
 
-- Don't record lessons in LibreOffice in Arabic yet: a click on a toolbar button can be saved
-  as the button at the mirrored place.
+- LibreOffice in Arabic: clicks on the entries of an open menu are left out, so don't record
+  a task that goes through menus there yet. A click on OK or Cancel that closes a small window
+  is left out when it is the first click in that window, and so are clicks in a window with
+  very little text. The main window says how many weren't saved.
 - A lesson recorded with the app in one language, used with the app in the other, often
   gets "not sure", most of all in the middle of a dialog. Record lessons in the language
   the app is used in.
