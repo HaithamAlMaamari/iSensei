@@ -123,6 +123,23 @@ def test_same_action_twins_point_when_both_endorse_the_box() -> None:
     assert d.target is not None and d.target.id == 7  # the picker's box first
 
 
+def test_the_sure_proposal_counts_when_both_prefer_the_other_but_accept_it() -> None:
+    # "Set the left margin to 4 cm": both settled on More Options, which nobody was sure of
+    # at first, and both said that the Format menu works too.
+    first = {"picker": reply(7, confidence="medium"), "checker": reply(8, "Use Italic.")}
+    both = {"picker": reply(7, also_ok=[8]), "checker": reply(7, also_ok=[8])}
+    d, _ = run({role: [first[role], both[role]] for role in first})
+    assert d.action == "point" and d.reason == "agreed_same_action"
+    assert d.target is not None and d.target.id == 8
+    assert d.explanation == "Use Italic."  # the words for the box it points at
+    # One of them doesn't accept it, or the picker isn't behind it at all: no point.
+    d, _ = run({"picker": [first["picker"], both["picker"]], "checker": [reply(8), reply(7)]})
+    assert d.action == "not_sure"
+    low = reply(7, confidence="low", also_ok=[8])
+    d, _ = run({"picker": [first["picker"], low], "checker": [first["checker"], both["checker"]]})
+    assert d.action == "not_sure" and d.reason == "picker_unsure"
+
+
 def test_same_action_needs_both_to_endorse_a_confident_proposal() -> None:
     # The picker says the checker's box also works: both now back 8.
     d, _ = run({"picker": [reply(7), reply(7, also_ok=[8])], "checker": [reply(8), reply(8)]})
