@@ -14,7 +14,12 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ### Fixed
 
+- Small LibreOffice dialogs in Arabic with only a few words, such as Calc's Column Width: their buttons and fields are now read. Such a dialog has too little text to show that LibreOffice draws it mirrored, so iSensei goes by the app's main window, once it has read that one.
+- The list under Calc's **Select Function** button is read in Arabic too.
+- Recording a lesson in LibreOffice in Arabic: a click on a toolbar button is saved as that button, not as the one at the mirrored place. When a small window closes on the very first click in it, or has too little text to tell which way it is drawn, that click is left out and counted under the recording as not saved. So are clicks on the entries of an open menu: don't record a task that goes through menus there yet.
+- Recording a lesson: a click on something with no name, no ID and no text near it is left out and counted. It used to be saved as a step without a name.
 - In a guide, the words beside Writer's **Table** button now say that a grid of squares opens. They sometimes said the Insert Table window would open. The pointer was right.
+- LibreOffice in Arabic: the Left, Right and Gutter margins in Writer's Page Style window are now read where they are drawn. Their boxes were put on the lists beside them, because those lists hold the same words, so iSensei could not point at them. The Indent field in Calc's Format Cells window had the same fault, and so did the result field in Insert Function.
 
 ## [0.1.4] - 2026-12-23
 

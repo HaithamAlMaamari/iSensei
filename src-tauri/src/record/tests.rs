@@ -7,7 +7,9 @@ use serde_json::{Value, json};
 use super::platform::{Button, Input};
 use super::session::{Eyes, Session, Sink, State};
 use crate::see::ReadOptions;
-use crate::see::platform::{PointedElement, SeeError, Target};
+use crate::see::geometry::{self, Verdict, Votes};
+use crate::see::ocr::RawLine;
+use crate::see::platform::{Captured, PointedElement, SeeError, Target, WalkLimits, WindowReader};
 use crate::see::types::{Candidate, Image, Rect, Snapshot, Source, Status, UiNode, WindowInfo};
 use crate::sidecar::SidecarError;
 
@@ -105,6 +107,12 @@ fn element(t: &str, name: &str, r: Rect, pid: u32) -> PointedElement {
 struct FakeEyes {
     under: RefCell<Option<PointedElement>>,
     status: Status,
+    /// The next read finds out that this window is mirrored; this is then at the point.
+    learns: RefCell<Option<(u64, Option<PointedElement>)>>,
+    /// How many words in that window show it.
+    words: usize,
+    /// Windows that close on the click, before they can be read.
+    closed: Vec<u64>,
 }
 
 impl FakeEyes {
@@ -112,6 +120,9 @@ impl FakeEyes {
         Self {
             under: RefCell::new(None),
             status: Status::Ok,
+            learns: RefCell::new(None),
+            words: 5,
+            closed: vec![4301, 4303],
         }
     }
 
@@ -126,7 +137,25 @@ impl Eyes for FakeEyes {
     }
 
     fn read(&self, target: Target, _opts: &ReadOptions) -> Result<Snapshot, SeeError> {
-        assert_eq!(target, Target::Handle(7));
+        if let Some((handle, then)) = self.learns.take() {
+            assert_eq!(target, Target::Handle(handle));
+            let mut window = window(APP_PID);
+            window.handle = handle;
+            let votes = Votes {
+                direct: 0,
+                mirrored: self.words,
+            };
+            geometry::remember(&window, Verdict::Mirrored { axis: 100.0 }, votes);
+            *self.under.borrow_mut() = then;
+            return Ok(snapshot(self.status));
+        }
+        if matches!(target, Target::Handle(h) if self.closed.contains(&h)) {
+            return Err(SeeError::WindowGone);
+        }
+        if target != Target::Handle(7) {
+            // A window with too little text to tell which way its boxes are.
+            return Ok(snapshot(self.status));
+        }
         Ok(snapshot(self.status))
     }
 }
@@ -324,4 +353,179 @@ fn no_picture_when_the_control_has_gone_from_the_window() {
     assert_eq!(p["target"]["name"], "Freeze First Row");
     assert_eq!(p["target"]["containers"], json!(["Menu Bar"])); // from the OS
     assert!(p.get("image").is_none() && p.get("target_rect").is_none());
+}
+
+#[test]
+fn the_first_click_in_a_mirrored_window_is_not_saved_as_the_control_on_the_other_side() {
+    let in_window = |el: PointedElement, handle| PointedElement {
+        window: handle,
+        ..el
+    };
+    let other_side = element(
+        "Button",
+        "Cancel",
+        Rect::from_xywh(150, 80, 30, 15),
+        APP_PID,
+    );
+    let clicked = element("MenuItem", "View", VIEW, APP_PID);
+    let (mut s, eyes, sink) = started();
+    // A dialog opened: nothing is known of it until it has been read.
+    eyes.at(in_window(other_side.clone(), 4201));
+    let found = in_window(clicked.clone(), 4201);
+    eyes.learns.replace(Some((4201, Some(found))));
+    s.handle(click(1000), &eyes, &sink).unwrap();
+    assert_eq!(sink.calls.borrow()[1].1["target"]["name"], "View");
+
+    // It closed on the click, so what was clicked can't be told any more: no step.
+    eyes.at(in_window(other_side, 4202));
+    eyes.learns.replace(Some((4202, Some(clicked))));
+    s.handle(click(5000), &eyes, &sink).unwrap();
+    assert_eq!(sink.calls.borrow().len(), 2);
+    assert_eq!((s.status().steps, s.status().skipped), (1, 1));
+}
+
+#[test]
+fn in_a_mirrored_app_a_click_in_a_window_that_tells_nothing_is_left_out() {
+    let in_window = |t, name, window| PointedElement {
+        window,
+        ..element(t, name, VIEW, APP_PID)
+    };
+    let (mut s, eyes, sink) = started();
+    // Nothing says that this app is mirrored: a dialog that closes is saved as before.
+    eyes.at(in_window("Button", "OK", 4301));
+    s.handle(click(1000), &eyes, &sink).unwrap();
+    assert_eq!((s.status().steps, s.status().skipped), (1, 0));
+
+    let field = in_window("Edit", "Width", 4302);
+    eyes.at(field.clone());
+    eyes.learns.replace(Some((4302, Some(field))));
+    s.handle(click(5000), &eyes, &sink).unwrap();
+    assert_eq!((s.status().steps, s.status().skipped), (2, 0));
+
+    // Now it does. One closes on the click, the other can be read but has too little text.
+    for (window, skipped) in [(4303, 1), (4304, 2)] {
+        eyes.at(in_window("Button", "Cancel", window));
+        s.handle(click(9000), &eyes, &sink).unwrap();
+        assert_eq!((s.status().steps, s.status().skipped), (2, skipped));
+    }
+    // What is typed next doesn't go to the field from before.
+    s.handle(Input::Typed, &eyes, &sink).unwrap();
+    assert_eq!(s.status().steps, 2);
+    // An open menu that names only itself, not the entry: no step without a name.
+    eyes.at(in_window("Pane", "", 4305));
+    let menu = in_window("Pane", "", 4305);
+    eyes.learns.replace(Some((4305, Some(menu))));
+    s.handle(click(13000), &eyes, &sink).unwrap();
+    assert_eq!((s.status().steps, s.status().skipped), (2, 3));
+}
+
+#[test]
+fn a_click_on_something_with_nothing_to_find_it_by_is_left_out() {
+    let (mut s, eyes, sink) = started();
+    eyes.at(element("Pane", " ", VIEW, APP_PID));
+    s.handle(click(1000), &eyes, &sink).unwrap();
+    assert_eq!((s.status().steps, s.status().skipped), (0, 1));
+    // An ID is enough.
+    let mut canvas = element("Pane", "", VIEW, APP_PID);
+    canvas.node.automation_id = "canvas".into();
+    eyes.at(canvas);
+    s.handle(click(5000), &eyes, &sink).unwrap();
+    assert_eq!((s.status().steps, s.status().skipped), (1, 1));
+}
+
+#[test]
+fn a_click_in_a_window_only_assumed_to_be_mirrored_is_left_out() {
+    let (mut s, mut eyes, sink) = started();
+    eyes.words = 1;
+    let ok = PointedElement {
+        window: 4306,
+        ..element("Button", "OK", VIEW, APP_PID)
+    };
+    eyes.at(ok.clone());
+    eyes.learns.replace(Some((4306, Some(ok))));
+    s.handle(click(1000), &eyes, &sink).unwrap();
+    assert!(geometry::known_mirrored(4306) && !geometry::known_for_sure(4306));
+    assert_eq!((s.status().steps, s.status().skipped), (0, 1));
+}
+
+/// An open menu as LibreOffice in Arabic shows it: a small window of its own that holds
+/// one empty pane, whatever entry is under the mouse.
+struct OpenMenu;
+
+const MENU: u64 = 4401;
+
+impl WindowReader for OpenMenu {
+    fn platform(&self) -> &'static str {
+        "fake"
+    }
+    fn find_window(&self, _t: Target) -> Result<Option<WindowInfo>, SeeError> {
+        Ok(Some(WindowInfo {
+            handle: MENU,
+            process_id: 4400,
+            process_name: "soffice.bin".into(),
+            class_name: "SALTMPSUBFRAME".into(),
+            ..window(4400)
+        }))
+    }
+    fn capture(&self, _w: &WindowInfo) -> Result<Captured, SeeError> {
+        let mut bgra = [240u8, 240, 240, 255].repeat(200 * 100);
+        bgra[..4000].fill(0); // not a blank picture
+        let image = Image {
+            width: 200,
+            height: 100,
+            bgra,
+        };
+        Ok(Captured {
+            image,
+            from_screen: false,
+        })
+    }
+    fn accessibility_tree(&self, w: &WindowInfo, _l: &WalkLimits) -> Result<Vec<UiNode>, SeeError> {
+        let mut pane = element("Pane", "", w.rect, w.process_id).node;
+        (pane.parent, pane.depth) = (Some(0), 1);
+        Ok(vec![element("Window", "", w.rect, w.process_id).node, pane])
+    }
+    fn ocr_languages(&self) -> Vec<String> {
+        vec!["ar-SA".into()]
+    }
+    fn ocr_max_dimension(&self) -> u32 {
+        200
+    }
+    fn ocr(&self, _img: &Image, _lang: &str) -> Result<Vec<RawLine>, SeeError> {
+        Ok(Vec::new())
+    }
+    fn element_at(&self, _x: i32, _y: i32) -> Result<Option<PointedElement>, SeeError> {
+        let rect = Rect::from_xywh(0, 0, 200, 100);
+        Ok(Some(PointedElement {
+            window: MENU,
+            containers: Vec::new(),
+            ..element("Pane", "", rect, APP_PID)
+        }))
+    }
+}
+
+impl Eyes for OpenMenu {
+    fn element_at(&self, x: i32, y: i32) -> Result<Option<PointedElement>, SeeError> {
+        crate::see::element_at(self, x, y)
+    }
+    fn read(&self, target: Target, opts: &ReadOptions) -> Result<Snapshot, SeeError> {
+        crate::see::read_window(self, target, opts)
+    }
+}
+
+#[test]
+fn an_entry_of_an_open_menu_in_a_mirrored_app_is_left_out() {
+    let mut main = window(4400);
+    (main.handle, main.rect) = (4402, Rect::from_xywh(0, 0, 1920, 1040));
+    let votes = Votes {
+        direct: 0,
+        mirrored: 5,
+    };
+    geometry::remember(&main, Verdict::Mirrored { axis: 960.0 }, votes);
+
+    let (mut s, _, sink) = started();
+    s.handle(click(1000), &OpenMenu, &sink).unwrap();
+    assert!(geometry::known_mirrored(MENU), "taken from the main window");
+    assert_eq!((s.status().steps, s.status().skipped), (0, 1));
+    assert_eq!(sink.calls.borrow().len(), 1); // only the start
 }
