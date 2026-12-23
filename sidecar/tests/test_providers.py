@@ -2,6 +2,8 @@
 
 import asyncio
 import json
+import threading
+import time
 from dataclasses import replace
 from typing import Any
 
@@ -273,3 +275,33 @@ def test_the_libraries_of_the_models_in_use_load_ahead(monkeypatch: pytest.Monke
     assert loaded == ["anthropic", "gemini", "openai"]
     # With local models only, no cloud library is needed.
     assert replace(config, local_only=True).kinds_in_use() == []
+
+
+def test_a_question_does_not_wait_for_the_libraries_it_does_not_need(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    done: list[str] = []
+    started, go_on = threading.Event(), threading.Event()
+
+    def load(kind: str) -> Any:
+        with providers._importing:
+            if not done:
+                started.set()
+                go_on.wait(5)
+            done.append(kind)
+        return lambda *_: kind
+
+    monkeypatch.setattr(providers, "_provider_class", load)
+    loading = providers.load_ahead(["anthropic", "gemini", "openai"])
+    assert started.wait(5)
+    config = replace(next(iter(builtin_config().providers.values())), kind="anthropic")
+    asked = threading.Thread(
+        target=lambda: done.append(f"asked {providers.make_provider(config, None, None)}")
+    )
+    asked.start()
+    while not providers._asking:
+        time.sleep(0.001)
+    go_on.set()
+    asked.join(5)
+    loading.join(5)
+    assert done == ["anthropic", "anthropic", "asked anthropic", "gemini", "openai"]

@@ -22,6 +22,8 @@ _MAX_ERROR_CHARS = 400
 
 # The SDKs share packages, so two threads must not import them at the same time.
 _importing = threading.Lock()
+# Questions waiting for a library. The loading in the background lets them go first.
+_asking = 0
 
 
 class Provider(Protocol):
@@ -47,18 +49,27 @@ def _provider_class(kind: str) -> Any:
 def make_provider(
     config: ProviderConfig, api_key: str | None, http_client: httpx2.AsyncClient | None
 ) -> Provider:
-    provider: Provider = _provider_class(config.kind)(config, api_key, http_client)
+    global _asking
+    _asking += 1
+    try:
+        cls = _provider_class(config.kind)
+    finally:
+        _asking -= 1
+    provider: Provider = cls(config, api_key, http_client)
     return provider
 
 
 def load_ahead(kinds: Iterable[str]) -> threading.Thread:
     """Imports the SDKs in the background, so that the first question doesn't wait for them.
-    A question asked meanwhile waits only for what is left. Calls no provider."""
+    A question asked meanwhile waits for the one being loaded and for its own, not for the
+    rest. Calls no provider."""
     wanted = list(dict.fromkeys(kinds))
 
     def load() -> None:
         started = time.monotonic()
         for kind in wanted:
+            while _asking:
+                time.sleep(0.02)
             try:
                 _provider_class(kind)
             except Exception:  # the question that needs it reports the problem
