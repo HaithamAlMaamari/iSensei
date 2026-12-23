@@ -59,7 +59,7 @@ Step-by-step guides are a preview. In the main test, 512 questions on saved scre
 
 ## Roadmap
 
-macOS, spoken questions, better recorded lessons, and an API so other tools can build iSensei in.
+macOS, better recorded lessons, and an API so other tools can build iSensei in.
 
 ## Build from source
 

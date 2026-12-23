@@ -4,6 +4,10 @@ that provider's SDK call and the reply back into a :class:`ChatResult`."""
 from __future__ import annotations
 
 import json
+import logging
+import threading
+import time
+from collections.abc import Iterable
 from typing import Any, Protocol
 
 import httpx2
@@ -12,27 +16,69 @@ from isensei_sidecar.brain.config import ProviderConfig, RoleConfig
 from isensei_sidecar.brain.types import AdapterError, ChatRequest, ChatResult
 from isensei_sidecar.redact import redact
 
+log = logging.getLogger(__name__)
+
 _MAX_ERROR_CHARS = 400
+
+# The SDKs share packages, so two threads must not import them at the same time.
+_importing = threading.Lock()
+# Questions waiting for a library. The loading in the background lets them go first.
+_asking = 0
 
 
 class Provider(Protocol):
     async def complete(self, role: RoleConfig, request: ChatRequest) -> ChatResult: ...
 
 
+def _provider_class(kind: str) -> Any:
+    """The class for a provider family. Imports its SDK, which takes seconds the first time."""
+    with _importing:
+        if kind == "anthropic":
+            from isensei_sidecar.brain.providers.anthropic_provider import AnthropicProvider
+
+            return AnthropicProvider
+        if kind == "gemini":
+            from isensei_sidecar.brain.providers.gemini_provider import GeminiProvider
+
+            return GeminiProvider
+        from isensei_sidecar.brain.providers.openai_provider import OpenAICompatProvider
+
+        return OpenAICompatProvider
+
+
 def make_provider(
     config: ProviderConfig, api_key: str | None, http_client: httpx2.AsyncClient | None
 ) -> Provider:
-    if config.kind == "anthropic":
-        from isensei_sidecar.brain.providers.anthropic_provider import AnthropicProvider
+    global _asking
+    _asking += 1
+    try:
+        cls = _provider_class(config.kind)
+    finally:
+        _asking -= 1
+    provider: Provider = cls(config, api_key, http_client)
+    return provider
 
-        return AnthropicProvider(config, api_key, http_client)
-    if config.kind == "gemini":
-        from isensei_sidecar.brain.providers.gemini_provider import GeminiProvider
 
-        return GeminiProvider(config, api_key, http_client)
-    from isensei_sidecar.brain.providers.openai_provider import OpenAICompatProvider
+def load_ahead(kinds: Iterable[str]) -> threading.Thread:
+    """Imports the SDKs in the background, so that the first question doesn't wait for them.
+    A question asked meanwhile waits for the one being loaded and for its own, not for the
+    rest. Calls no provider."""
+    wanted = list(dict.fromkeys(kinds))
 
-    return OpenAICompatProvider(config, api_key, http_client)
+    def load() -> None:
+        started = time.monotonic()
+        for kind in wanted:
+            while _asking:
+                time.sleep(0.02)
+            try:
+                _provider_class(kind)
+            except Exception:  # the question that needs it reports the problem
+                log.exception("could not load the %s library", kind)
+        log.info("model libraries ready after %d ms", (time.monotonic() - started) * 1000)
+
+    thread = threading.Thread(target=load, name="load-providers")
+    thread.start()
+    return thread
 
 
 # Words providers use when the account, not the request, is the problem. Checked
