@@ -19,14 +19,14 @@ kind = "task"
 
 [[items]]
 id = "writer.insert_table.en.003"
-q = "No header row please"
+q = "I want a header row at the top of it"
 targets = ["it_heading"]
 kind = "task"
 
 [[items]]
 id = "writer.insert_table.en.004"
 q = "Repeat the header row on every page"
-targets = ["it_repeat"]
+targets = ["it_repeat", "it_heading"]
 kind = "task"
 
 [[items]]

@@ -61,8 +61,8 @@ kind = "task"
 
 [[items]]
 id = "calc.fc_borders.ar.010"
-q = "أبي نفس الحشوة من كل الجهات"
-targets = ["fcb_padding_sync", "fcb_padding"]
+q = "خلّ بين الكتابة والإطار مسافة 0.3 سم"
+targets = ["fcb_padding"]
 kind = "task"
 
 [[items]]
