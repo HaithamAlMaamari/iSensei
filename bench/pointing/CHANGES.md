@@ -315,3 +315,10 @@ Decided before any answer of that test, by the rule of 2026-12-11.
 - `page_panel`, `top_set` and `bottom_set`: the four "More Options" buttons carry the title
   of their section now, as the app reads them since that change. Taken from a fresh read of
   the same panel at the same place. Nothing else on those screens changed.
+
+## 2026-12-23: six more questions on Writer's Page panel
+
+011 to 016 on `writer/page_panel`, for one more test of the margins fix after 005 to 010 gave
+16 right of 18, none wrong and 2 "not sure" where 17 were needed. Written before any answer to
+them was seen. Same key: 1, 2.5, 3.5 and 4 cm are not in the Margins list; 3.18 cm and
+Mirrored are, and the page dialog sets them too.

@@ -7,6 +7,7 @@ ui = ["ar", "en"]
 
 # 001 and 002 name a size that the Margins list does not offer, 003 and 004 one that it does.
 # 005 to 007 are sizes it does not offer, 008 to 010 are in it. 008 and 009 can be typed in the dialog too.
+# 011 to 014 are sizes it does not offer, 015 and 016 are in it and can be set in the dialog too.
 
 [[items]]
 id = "writer.page_panel.ar.001"
@@ -66,4 +67,40 @@ kind = "task"
 id = "writer.page_panel.ar.010"
 q = "خلّ هوامش الصفحة معتدلة"
 targets = ["w_sb_margins"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.ar.011"
+q = "خلّ هوامش الصفحة كلها 1 سم"
+targets = ["w_format_more", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.ar.012"
+q = "أبغى فراغ 3.5 سم حول الصفحة من كل جهة"
+targets = ["w_format_more", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.ar.013"
+q = "خلّ الهامش الأيمن 2.5 سم"
+targets = ["w_format_more", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.ar.014"
+q = "اترك 4 سم فاضية في أعلى الصفحة"
+targets = ["w_format_more", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.ar.015"
+q = "أبغى هوامش 3.18 سم من كل الجهات"
+targets = ["w_sb_margins", "w_format_more", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.ar.016"
+q = "خلّ الهوامش معكوسة، أبغى أطبع كتاب على الوجهين"
+targets = ["w_sb_margins", "w_format_more", "menu_format"]
 kind = "task"

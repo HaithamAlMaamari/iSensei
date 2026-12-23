@@ -7,6 +7,7 @@ ui = ["en"]
 
 # 001 and 002 name a size that the Margins list does not offer, 003 and 004 one that it does.
 # 005 to 007 are sizes it does not offer, 008 to 010 are in it. 008 and 009 can be typed in the dialog too.
+# 011 to 014 are sizes it does not offer, 015 and 016 are in it and can be set in the dialog too.
 
 [[items]]
 id = "writer.page_panel.en.001"
@@ -66,4 +67,40 @@ kind = "task"
 id = "writer.page_panel.en.010"
 q = "Give the page moderate margins"
 targets = ["w_sb_margins"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.en.011"
+q = "Make all the page margins 1 cm"
+targets = ["w_format_more", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.en.012"
+q = "I'd like 3.5 cm of empty space around the whole page"
+targets = ["w_format_more", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.en.013"
+q = "Set the right margin to 2.5 cm"
+targets = ["w_format_more", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.en.014"
+q = "Leave 4 cm free at the top of the page"
+targets = ["w_format_more", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.en.015"
+q = "Give the page 3.18 cm margins all around"
+targets = ["w_sb_margins", "w_format_more", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.en.016"
+q = "Mirror the margins, I'm printing a book on both sides of the paper"
+targets = ["w_sb_margins", "w_format_more", "menu_format"]
 kind = "task"
