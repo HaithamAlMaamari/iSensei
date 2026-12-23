@@ -3,8 +3,9 @@
 The product asks a checker that can think less for a quick answer first, and in full only
 when that disagrees with the picker. The picker's request and the full checker's request
 have not changed by that, so their saved replies still stand: the test pays for the quick
-answers alone. A saved case counts only for the same screen (``screen_digest``); without
-one, everything is asked live.
+answers alone. A saved case counts only for the same screen (``screen_digest``) and the
+same question; without one, everything is asked live. Runs from before 2026-12-16 evening
+put the question before the list of boxes: the same content in another order.
 
 Saved traces keep picks, not words, so "a control without a mark is visible" and risks are
 not played back.
@@ -92,20 +93,24 @@ class SavedReplies:
 
 
 class SavedRuns:
-    """The last saved answer of each case, over several result files."""
+    """The last saved answer of each case that fits its screen and its question of today,
+    over several result files."""
 
     def __init__(self, paths: Sequence[Path]) -> None:
         self.names = [p.name for p in paths]
-        self.records: dict[str, dict[str, Any]] = {}
+        self.records: dict[str, list[dict[str, Any]]] = defaultdict(list)
         for path in paths:
             _, records = read_results(path)
-            self.records |= {r["case"]: r for r in records if not r.get("broken")}
+            for rec in records:
+                if not rec.get("broken"):
+                    self.records[rec["case"]].append(rec)
 
     def decision(self, case: Case) -> dict[str, Any] | None:
-        rec = self.records.get(case.id)
-        if rec is None or rec.get("screen_digest") != screen_digest(case.screen):
-            return None
-        return dict(rec["decision"])
+        now = (screen_digest(case.screen), case.item.question)
+        for rec in reversed(self.records.get(case.id, [])):
+            if (rec.get("screen_digest"), rec.get("question")) == now:
+                return dict(rec["decision"])
+        return None
 
     def disagreed(self, case: Case) -> bool:
         """The two models' first full answers differed: only there can a quick checker

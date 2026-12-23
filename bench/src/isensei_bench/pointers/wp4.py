@@ -87,6 +87,7 @@ def to_decision(result: Any) -> Decision:
                     "confidence": _get(pick, "confidence"),
                     "also_ok": list(_get(pick, "also_ok") or []),
                     "error": _get(pick, "error"),
+                    "ms": _get(pick, "latency_ms"),
                     # Per call, so cost and cache hits can be split by model.
                     "usage": dict(_get(pick, "usage") or {}),
                 }

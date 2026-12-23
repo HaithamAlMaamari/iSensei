@@ -84,6 +84,32 @@ def test_a_saved_answer_for_another_screen_does_not_count(
     assert SavedRuns([path]).decision(case) is None
 
 
+def test_the_last_answer_that_fits_the_screen_and_the_words_counts(
+    synth: TestSet, tmp_path: Path, case: Case
+) -> None:
+    bold, italic = _mark(case, "Bold"), _mark(case, "Italic")
+    old = _saved(synth, tmp_path, case, [_reply(bold)], [_reply(bold)]).rename(tmp_path / "a")
+    new = _saved(synth, tmp_path, case, [_reply(italic)], [_reply(italic)]).rename(tmp_path / "b")
+
+    def pick(*paths: Path) -> Any:
+        decision = SavedRuns(paths).decision(case)
+        return decision and decision["candidate_id"]
+
+    assert pick(old, new) == italic
+    head, line = new.read_text().splitlines()
+    other_words = json.dumps(json.loads(line) | {"question": "Something else?"})
+    new.write_text(f"{head}\n{other_words}\n")
+    assert pick(old, new) == bold
+    assert pick(new) is None
+
+
+def test_the_time_of_every_live_call_is_kept(synth: TestSet, tmp_path: Path, case: Case) -> None:
+    bold = _mark(case, "Bold")
+    path = _saved(synth, tmp_path, case, [_reply(bold)], [_reply(bold)])
+    d, _ = _again(synth, path, case, _reply(bold))
+    assert {s["role"]: s["ms"] for s in d["trace"]} == {"picker": 0, "checker": 100}
+
+
 def test_only_a_saved_disagreement_can_change(synth: TestSet, tmp_path: Path, case: Case) -> None:
     bold, italic = _mark(case, "Bold"), _mark(case, "Italic")
     differ = _saved(synth, tmp_path, case, [_reply(bold)] * 2, [_reply(italic), _reply(bold)])
