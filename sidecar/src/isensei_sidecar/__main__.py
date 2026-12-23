@@ -54,7 +54,7 @@ def _load_voice() -> VoiceConfig:
 
 def _serve(config_path: Path | None) -> int:
     keys = KeyringStore()
-    brain = Brain(_load(config_path), keys)
+    brain = Brain(_load(config_path), keys, ask_again=True)
     speaker = Speaker(_load_voice(), keys, lambda: brain.config.local_only)
     methods = build_methods(brain, keys, reload=lambda: load_config(config_path), speaker=speaker)
     log.info("isensei-sidecar %s ready (stdio)", __version__)
