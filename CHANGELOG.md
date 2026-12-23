@@ -4,6 +4,10 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
+## [0.1.5] - not released yet
+
+First answers come sooner, and LibreOffice in Arabic is read more exactly. No new features.
+
 ### Changed
 
 - Most first answers come about a second and a half sooner: Gemini checks an ordinary question with less thinking first, as it already does in a guide, and is asked again with its usual thinking when the two models don't agree. Both must still agree before iSensei points. When they don't agree, about 1 answer in 10 in our test, it takes about 3 seconds longer than before. Lesson steps and company docs are asked as before.
@@ -132,7 +136,8 @@ First release, for Windows 10 and 11.
 - Per-user installer (no administrator rights), in English and Arabic.
 - Accuracy on the LibreOffice Calc test set (213 questions per language): English 96.7% right and 0% wrong, Arabic 93.9% right and 0.5% wrong.
 
-[Unreleased]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.4...HEAD
+[Unreleased]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.5...HEAD
+[0.1.5]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.0...v0.1.2

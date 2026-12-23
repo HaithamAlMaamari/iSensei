@@ -27,6 +27,8 @@ Calculator, Windows Settings and LibreOffice Writer were not re-tested for 0.1.3
 
 For 0.1.4, 100 questions on screens it now reads differently were asked again: 95 right, 1 wrong, 4 "not sure". The full test was not repeated.
 
+For 0.1.5, which checks a first answer in a quicker way, 100 saved questions were asked fresh: 93 right, none wrong, 7 "not sure" (English 23 of 25, Arabic 70 of 75). The full test was not repeated: [0.1.5 release notes](docs/releases/v0.1.5.md#test-results).
+
 One PC and screen size. The 0.1.3 wrong points are listed in the [0.1.3 release notes](docs/releases/v0.1.3.md#test-results).
 
 ## Get started
