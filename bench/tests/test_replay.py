@@ -10,7 +10,8 @@ from typing import Any
 from isensei_sidecar.point.replay import ReplayBrain
 
 from isensei_bench.load import TestSet
-from isensei_bench.pointers.replay import ReplayPointer, replies_from_trace
+from isensei_bench.pointers.replay import ReplayPointer
+from isensei_bench.pointers.saved import replies_from_trace
 from isensei_bench.pointers.wp4 import Wp4Pointer
 from isensei_bench.run import Selection, build_cases, run_cases, write_results
 
