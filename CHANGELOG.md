@@ -4,6 +4,10 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
+### Changed
+
+- When your question gives no size for a Writer table ("a big table"), iSensei still points at 2 by 2, and now tells you to press a square further along or down for a bigger one.
+
 ## [0.1.4] - 2026-12-23
 
 Adds "Guide me step by step" as a preview, for desktop apps and websites in Chrome, and stops LibreOffice Calc's folder paths from being sent to your models.
