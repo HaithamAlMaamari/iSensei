@@ -107,8 +107,8 @@ def size_words(language: Language, columns: int, rows: int, all_said: bool) -> s
     """What to press, in the app's own words so that they always match the square."""
     if language == "ar":
         text = f"اضغط المربع في العمود {columns} والصف {rows}، فيُضاف جدول بهذا الحجم."
-        more = " يمكنك إضافة صفوف أو أعمدة لاحقًا."
+        more = " إذا أردت جدولًا أكبر، فاضغط مربعًا أبعد في الشبكة."
     else:
         text = f"Press the square in column {columns}, row {rows}, to add a table of that size."
-        more = " You can add more rows or columns later."
+        more = " For a bigger table, press a square further along or down."
     return text if all_said else text + more

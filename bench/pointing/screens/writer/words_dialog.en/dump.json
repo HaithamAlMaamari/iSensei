@@ -1,0 +1,775 @@
+{
+ "schema": "isensei.see.dump/1",
+ "platform": "windows",
+ "status": "ok",
+ "window": {
+  "handle": 0,
+  "process_id": 0,
+  "process_name": "soffice.bin",
+  "title": "Word Count",
+  "class_name": "SALSUBFRAME",
+  "owner_title": "letter-en.fodt — LibreOffice Writer",
+  "rect": {
+   "left": 785,
+   "top": 388,
+   "right": 1134,
+   "bottom": 636
+  },
+  "scale": 1.0,
+  "rtl_layout": false,
+  "minimized": false,
+  "elevated_above_us": false
+ },
+ "menus": [],
+ "image_size": [
+  349,
+  248
+ ],
+ "ocr_languages": [
+  "ar-SA",
+  "en-GB"
+ ],
+ "warnings": [
+  "geometry_votes: direct 1 mirrored 0"
+ ],
+ "timings_ms": {
+  "find_window": 0,
+  "capture": 4,
+  "accessibility": 49,
+  "ocr": 78,
+  "candidates": 0,
+  "total": 135
+ },
+ "counts": {
+  "accessibility_nodes": 29,
+  "ocr_lines": 9,
+  "candidates": 23,
+  "from_accessibility": 23,
+  "from_ocr": 0,
+  "masked": 0
+ },
+ "candidates": [
+  {
+   "id": 1,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Minimise",
+   "rect": {
+    "left": 994,
+    "top": 389,
+    "right": 1041,
+    "bottom": 419
+   },
+   "enabled": false,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 2,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Maximise",
+   "rect": {
+    "left": 1041,
+    "top": 389,
+    "right": 1087,
+    "bottom": 419
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 3,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "rect": {
+    "left": 1087,
+    "top": 389,
+    "right": 1134,
+    "bottom": 419
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 4,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Selection",
+   "containers": [
+    "Word Count"
+   ],
+   "ocr_text": "Sd«tim",
+   "rect": {
+    "left": 997,
+    "top": 427,
+    "right": 1048,
+    "bottom": 443
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 5,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Document",
+   "containers": [
+    "Word Count"
+   ],
+   "ocr_text": "Docund\"t",
+   "rect": {
+    "left": 1060,
+    "top": 427,
+    "right": 1119,
+    "bottom": 443
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 6,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Words",
+   "containers": [
+    "Word Count"
+   ],
+   "rect": {
+    "left": 800,
+    "top": 449,
+    "right": 985,
+    "bottom": 465
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 7,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "1",
+   "containers": [
+    "Word Count"
+   ],
+   "rect": {
+    "left": 1029,
+    "top": 449,
+    "right": 1048,
+    "bottom": 465
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 8,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "89",
+   "containers": [
+    "Word Count"
+   ],
+   "rect": {
+    "left": 1100,
+    "top": 449,
+    "right": 1119,
+    "bottom": 465
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 9,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Characters including spaces",
+   "containers": [
+    "Word Count"
+   ],
+   "ocr_text": "includng spacz",
+   "rect": {
+    "left": 800,
+    "top": 471,
+    "right": 985,
+    "bottom": 487
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 10,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "8",
+   "containers": [
+    "Word Count"
+   ],
+   "rect": {
+    "left": 1029,
+    "top": 471,
+    "right": 1048,
+    "bottom": 487
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 11,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "476",
+   "containers": [
+    "Word Count"
+   ],
+   "rect": {
+    "left": 1100,
+    "top": 471,
+    "right": 1119,
+    "bottom": 487
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 12,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Characters excluding spaces",
+   "containers": [
+    "Word Count"
+   ],
+   "rect": {
+    "left": 800,
+    "top": 493,
+    "right": 985,
+    "bottom": 509
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 13,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "8",
+   "containers": [
+    "Word Count"
+   ],
+   "rect": {
+    "left": 1029,
+    "top": 493,
+    "right": 1048,
+    "bottom": 509
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 14,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "393",
+   "containers": [
+    "Word Count"
+   ],
+   "rect": {
+    "left": 1100,
+    "top": 493,
+    "right": 1119,
+    "bottom": 509
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 15,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Asian characters and Korean words",
+   "containers": [
+    "Word Count"
+   ],
+   "rect": {
+    "left": 800,
+    "top": 515,
+    "right": 985,
+    "bottom": 531
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 16,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "0",
+   "containers": [
+    "Word Count"
+   ],
+   "rect": {
+    "left": 1029,
+    "top": 515,
+    "right": 1048,
+    "bottom": 531
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 17,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "0",
+   "containers": [
+    "Word Count"
+   ],
+   "rect": {
+    "left": 1100,
+    "top": 515,
+    "right": 1119,
+    "bottom": 531
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 18,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Comments",
+   "containers": [
+    "Word Count"
+   ],
+   "ocr_text": "Cormzlts",
+   "rect": {
+    "left": 800,
+    "top": 537,
+    "right": 985,
+    "bottom": 553
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 19,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "0",
+   "containers": [
+    "Word Count"
+   ],
+   "rect": {
+    "left": 1112,
+    "top": 537,
+    "right": 1119,
+    "bottom": 553
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 20,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "Words before/after cursor",
+   "containers": [
+    "Word Count"
+   ],
+   "rect": {
+    "left": 800,
+    "top": 559,
+    "right": 985,
+    "bottom": 575
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 21,
+   "source": "uia",
+   "control_type": "Text",
+   "name": "7/82",
+   "containers": [
+    "Word Count"
+   ],
+   "rect": {
+    "left": 1095,
+    "top": 559,
+    "right": 1119,
+    "bottom": 575
+   },
+   "enabled": true,
+   "actionable": false,
+   "masked": false,
+   "script": "other"
+  },
+  {
+   "id": 22,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Help",
+   "containers": [
+    "Word Count"
+   ],
+   "rect": {
+    "left": 799,
+    "top": 592,
+    "right": 884,
+    "bottom": 622
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  },
+  {
+   "id": 23,
+   "source": "uia",
+   "control_type": "Button",
+   "name": "Close",
+   "containers": [
+    "Word Count"
+   ],
+   "rect": {
+    "left": 1035,
+    "top": 592,
+    "right": 1120,
+    "bottom": 622
+   },
+   "enabled": true,
+   "actionable": true,
+   "masked": false,
+   "script": "latin"
+  }
+ ],
+ "ocr_lines": [
+  {
+   "text": "Word Count",
+   "rect": {
+    "left": 795,
+    "top": 399,
+    "right": 860,
+    "bottom": 409
+   },
+   "words": [
+    {
+     "text": "Word",
+     "rect": {
+      "left": 795,
+      "top": 399,
+      "right": 824,
+      "bottom": 409
+     }
+    },
+    {
+     "text": "Count",
+     "rect": {
+      "left": 828,
+      "top": 399,
+      "right": 860,
+      "bottom": 409
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Sd«tim",
+   "rect": {
+    "left": 997,
+    "top": 431,
+    "right": 1048,
+    "bottom": 441
+   },
+   "words": [
+    {
+     "text": "Sd«tim",
+     "rect": {
+      "left": 997,
+      "top": 431,
+      "right": 1048,
+      "bottom": 441
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Docund\"t",
+   "rect": {
+    "left": 1060,
+    "top": 431,
+    "right": 1118,
+    "bottom": 441
+   },
+   "words": [
+    {
+     "text": "Docund\"t",
+     "rect": {
+      "left": 1060,
+      "top": 431,
+      "right": 1118,
+      "bottom": 441
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "includng spacz",
+   "rect": {
+    "left": 897,
+    "top": 475,
+    "right": 986,
+    "bottom": 488
+   },
+   "words": [
+    {
+     "text": "includng",
+     "rect": {
+      "left": 897,
+      "top": 475,
+      "right": 947,
+      "bottom": 488
+     }
+    },
+    {
+     "text": "spacz",
+     "rect": {
+      "left": 950,
+      "top": 478,
+      "right": 986,
+      "bottom": 487
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Characters excluding spacz",
+   "rect": {
+    "left": 837,
+    "top": 497,
+    "right": 986,
+    "bottom": 510
+   },
+   "words": [
+    {
+     "text": "Characters",
+     "rect": {
+      "left": 837,
+      "top": 497,
+      "right": 892,
+      "bottom": 507
+     }
+    },
+    {
+     "text": "excluding",
+     "rect": {
+      "left": 895,
+      "top": 497,
+      "right": 947,
+      "bottom": 510
+     }
+    },
+    {
+     "text": "spacz",
+     "rect": {
+      "left": 950,
+      "top": 500,
+      "right": 986,
+      "bottom": 509
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Asian characters and Korean words",
+   "rect": {
+    "left": 801,
+    "top": 519,
+    "right": 986,
+    "bottom": 529
+   },
+   "words": [
+    {
+     "text": "Asian",
+     "rect": {
+      "left": 801,
+      "top": 519,
+      "right": 830,
+      "bottom": 529
+     }
+    },
+    {
+     "text": "characters",
+     "rect": {
+      "left": 833,
+      "top": 519,
+      "right": 887,
+      "bottom": 529
+     }
+    },
+    {
+     "text": "and",
+     "rect": {
+      "left": 890,
+      "top": 519,
+      "right": 910,
+      "bottom": 529
+     }
+    },
+    {
+     "text": "Korean",
+     "rect": {
+      "left": 914,
+      "top": 519,
+      "right": 950,
+      "bottom": 529
+     }
+    },
+    {
+     "text": "words",
+     "rect": {
+      "left": 953,
+      "top": 519,
+      "right": 986,
+      "bottom": 529
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Cormzlts",
+   "rect": {
+    "left": 929,
+    "top": 541,
+    "right": 986,
+    "bottom": 551
+   },
+   "words": [
+    {
+     "text": "Cormzlts",
+     "rect": {
+      "left": 929,
+      "top": 541,
+      "right": 986,
+      "bottom": 551
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "Words before/after cursor",
+   "rect": {
+    "left": 849,
+    "top": 563,
+    "right": 986,
+    "bottom": 573
+   },
+   "words": [
+    {
+     "text": "Words",
+     "rect": {
+      "left": 849,
+      "top": 563,
+      "right": 883,
+      "bottom": 573
+     }
+    },
+    {
+     "text": "before/after",
+     "rect": {
+      "left": 886,
+      "top": 563,
+      "right": 950,
+      "bottom": 573
+     }
+    },
+    {
+     "text": "cursor",
+     "rect": {
+      "left": 952,
+      "top": 566,
+      "right": 986,
+      "bottom": 573
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  },
+  {
+   "text": "7/82",
+   "rect": {
+    "left": 1096,
+    "top": 563,
+    "right": 1120,
+    "bottom": 573
+   },
+   "words": [
+    {
+     "text": "7/82",
+     "rect": {
+      "left": 1096,
+      "top": 563,
+      "right": 1120,
+      "bottom": 573
+     }
+    }
+   ],
+   "engine": "en-GB",
+   "rtl": false
+  }
+ ]
+}

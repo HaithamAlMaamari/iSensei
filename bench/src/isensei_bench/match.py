@@ -19,6 +19,8 @@ _INVISIBLE = dict.fromkeys(
     [0x200B, 0x200C, 0x200D, 0x200E, 0x200F, 0xFEFF, *range(0x202A, 0x202F), *range(0x2066, 0x206A)]
 )
 _ARABIC_MARKS = re.compile("[ً-ٰٟـ]")  # diacritics and tatweel
+# LibreOffice writes some numbers in Arabic digits; targets always use 0 to 9.
+_ARABIC_DIGITS = {0x660 + n: str(n) for n in range(10)}
 _ARABIC_LETTERS = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي"})
 _SHORTCUT = re.compile(
     r"\s*[\(（]\s*(ctrl|alt|shift|win|cmd|f\d{1,2})\b[^)）]*[\)）]\s*$", re.IGNORECASE
@@ -35,7 +37,7 @@ def normalise(text: str) -> str:
     s = _SHORTCUT.sub("", s)
     s = _ACCEL.sub("", s)
     s = _ELLIPSIS.sub("", s)
-    s = _ARABIC_MARKS.sub("", s).translate(_ARABIC_LETTERS)
+    s = _ARABIC_MARKS.sub("", s).translate(_ARABIC_LETTERS | _ARABIC_DIGITS)
     s = _SPACES.sub(" ", s).strip()
     return s.casefold()
 

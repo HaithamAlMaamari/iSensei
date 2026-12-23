@@ -56,6 +56,7 @@ class State:
     title: str
     setup: tuple[str, ...]
     processes: tuple[str, ...]  # executable names the captured window may belong to
+    opened_by: tuple[str, ...] = ()  # targets that open this screen when pressed
 
 
 @dataclass(frozen=True)
