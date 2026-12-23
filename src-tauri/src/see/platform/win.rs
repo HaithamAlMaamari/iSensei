@@ -341,18 +341,21 @@ fn popup_windows(main: HWND) -> Vec<HWND> {
     found
 }
 
+/// The window right above `h` in the chain of owners.
+fn direct_owner(h: HWND) -> Option<HWND> {
+    unsafe { GetWindow(h, GW_OWNER) }
+        .ok()
+        .filter(|o| !o.is_invalid())
+}
+
 /// The top window that owns `h` (a dialog's main window).
 fn top_owner(h: HWND) -> Option<HWND> {
     let mut owner = None;
     let mut at = h;
     for _ in 0..4 {
-        match unsafe { GetWindow(at, GW_OWNER) } {
-            Ok(o) if !o.is_invalid() => {
-                owner = Some(o);
-                at = o;
-            }
-            _ => break,
-        }
+        let Some(o) = direct_owner(at) else { break };
+        owner = Some(o);
+        at = o;
     }
     owner
 }
@@ -367,7 +370,6 @@ fn describe(h: HWND) -> WindowInfo {
         pid = app;
         name = process_name(app);
     }
-    let owner = top_owner(h);
     let dpi = unsafe { GetDpiForWindow(h) };
     let ex = unsafe { GetWindowLongW(h, GWL_EXSTYLE) } as u32;
     WindowInfo {
@@ -376,8 +378,8 @@ fn describe(h: HWND) -> WindowInfo {
         process_name: name,
         title: window_text(h),
         class_name: class_name(h),
-        owner_title: owner.map(window_text).unwrap_or_default(),
-        owner_rect: owner.map(visible_frame).filter(|r| !r.is_empty()),
+        owner_title: top_owner(h).map(window_text).unwrap_or_default(),
+        owner_rect: direct_owner(h).map(visible_frame).filter(|r| !r.is_empty()),
         rect: visible_frame(h),
         scale: if dpi > 0 { f64::from(dpi) / 96.0 } else { 1.0 },
         rtl_layout: ex & WS_EX_LAYOUTRTL.0 != 0,

@@ -125,7 +125,8 @@ pub struct WindowInfo {
     /// Title of the window that owns this one (a dialog's main window), or empty.
     #[serde(default)]
     pub owner_title: String,
-    /// The visible frame of that owner, or none for a window without one.
+    /// The visible frame of the window right above this one: the main window, or the
+    /// small window it was opened from. None for a window without an owner.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub owner_rect: Option<Rect>,
     /// The visible frame in physical screen pixels (no invisible resize borders).
