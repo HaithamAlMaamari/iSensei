@@ -4,6 +4,11 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
+### Fixed
+
+- Writer's Page panel: iSensei tells both models what the closed **Margins** list holds, because Windows doesn't say. It has ready-made sizes only, so for "Make the top margin 3 cm" they no longer expect a "custom" entry in it. Nothing is said when the list shows a value iSensei doesn't know.
+- Writer's side panel has a "More Options" button in every section. iSensei now also reads the section's title beside each one, so the models can tell them apart.
+
 ## [0.1.4] - 2026-12-23
 
 Adds "Guide me step by step" as a preview, for desktop apps and websites in Chrome, and stops LibreOffice Calc's folder paths from being sent to your models.

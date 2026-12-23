@@ -1,0 +1,69 @@
+# writer / page_panel, questions in Arabic.
+# Append new items at the end with the next id; never renumber (results refer to ids).
+app = "writer"
+state = "page_panel"
+lang = "ar"
+ui = ["ar", "en"]
+
+# 001 and 002 name a size that the Margins list does not offer, 003 and 004 one that it does.
+# 005 to 007 are sizes it does not offer, 008 to 010 are in it. 008 and 009 can be typed in the dialog too.
+
+[[items]]
+id = "writer.page_panel.ar.001"
+q = "خلّ الهامش الأيسر 4 سم"
+targets = ["w_format_more", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.ar.002"
+q = "أبغى الهوامش 1.5 سم من كل الجهات"
+targets = ["w_format_more", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.ar.003"
+q = "خلّ هوامش الصفحة ضيقة"
+targets = ["w_sb_margins"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.ar.004"
+q = "أبغى هوامش عريضة"
+targets = ["w_sb_margins"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.ar.005"
+q = "أبغى مسافة 5 سم على يمين الصفحة"
+targets = ["w_format_more", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.ar.006"
+q = "خلّ الهامش السفلي 1.2 سم"
+targets = ["w_format_more", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.ar.007"
+q = "خلّ الهوامش كلها 3 سم"
+targets = ["w_format_more", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.ar.008"
+q = "شيل هوامش الصفحة كلها"
+targets = ["w_sb_margins", "w_format_more", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.ar.009"
+q = "خلّ كل الهوامش 2.54 سم"
+targets = ["w_sb_margins", "w_format_more", "menu_format"]
+kind = "task"
+
+[[items]]
+id = "writer.page_panel.ar.010"
+q = "خلّ هوامش الصفحة معتدلة"
+targets = ["w_sb_margins"]
+kind = "task"

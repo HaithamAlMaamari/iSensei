@@ -1635,6 +1635,9 @@
    "source": "uia",
    "control_type": "Button",
    "name": "More Options",
+   "nearby_text": [
+    "Format"
+   ],
    "containers": [
     "Page"
    ],
@@ -1965,6 +1968,9 @@
    "source": "uia",
    "control_type": "Button",
    "name": "More Options",
+   "nearby_text": [
+    "Styles"
+   ],
    "containers": [
     "Page"
    ],
@@ -2238,6 +2244,9 @@
    "source": "uia",
    "control_type": "Button",
    "name": "More Options",
+   "nearby_text": [
+    "Header"
+   ],
    "containers": [
     "Page"
    ],
@@ -2276,6 +2285,9 @@
    "source": "uia",
    "control_type": "Button",
    "name": "More Options",
+   "nearby_text": [
+    "Footer"
+   ],
    "containers": [
     "Page"
    ],

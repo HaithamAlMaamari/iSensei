@@ -303,3 +303,15 @@ Decided before any answer of that test, by the rule of 2026-12-11.
 - `writer.page.*.013` "Use A4 paper": the page is A4 already, so OK is right too.
 - `calc.fc_borders.*.010` "Set the same padding on all sides": Synchronize is ticked
   already, so any of the four padding boxes sets all four. They are right too.
+
+## 2026-12-23: Writer's Page panel gets questions of its own, and its section titles
+
+- New questions on `writer/page_panel`. 001 to 004 were asked once while looking into the
+  margin guide that stops. 005 to 010 are written before any answer to them was seen.
+- The key follows what the closed Margins list holds, read by hand in LibreOffice 26.8:
+  ready-made sizes only. A size it lacks is set through "More Options" of the Format
+  section or the Format menu. Those are right too for 008 and 009, whose sizes can be typed
+  there (0 and 2.54 cm).
+- `page_panel`, `top_set` and `bottom_set`: the four "More Options" buttons carry the title
+  of their section now, as the app reads them since that change. Taken from a fresh read of
+  the same panel at the same place. Nothing else on those screens changed.

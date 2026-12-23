@@ -7,12 +7,13 @@ point, at which candidate, what to say, and why.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, Literal
 
 from isensei_sidecar.point.geometry import Rect
 from isensei_sidecar.point.image import Bitmap, ImageError
 from isensei_sidecar.point.image import from_json as image_from_json
+from isensei_sidecar.point.known_lists import entries_of
 
 Language = Literal["ar", "en"]
 Action = Literal["point", "none", "not_sure", "cannot_see", "error"]
@@ -52,6 +53,7 @@ class Candidate:
     containers: tuple[str, ...] = ()
     ocr_text: str | None = None
     value: str | None = None
+    entries: tuple[str, ...] = ()  # all a closed list offers, when known (`known_lists.py`)
     automation_id: str = ""
     enabled: bool = True
     actionable: bool = True
@@ -87,6 +89,11 @@ class Candidate:
 
     def brief(self) -> dict[str, Any]:
         return {"id": self.id, "name": self.name, "control_type": self.control_type}
+
+
+def _with_entries(module: str, c: Candidate) -> Candidate:
+    entries = entries_of(module, c.control_type, c.name, c.value)
+    return replace(c, entries=entries) if entries else c
 
 
 @dataclass(frozen=True)
@@ -143,7 +150,8 @@ class Snapshot:
             raise RequestError("'candidates' must be a list")
         if len(raw_c) > MAX_CANDIDATES:
             raise RequestError(f"at most {MAX_CANDIDATES} candidates")
-        candidates = tuple(Candidate.from_json(c) for c in raw_c)
+        module = _str(window, "module")[:32].casefold()
+        candidates = tuple(_with_entries(module, Candidate.from_json(c)) for c in raw_c)
         if len({c.id for c in candidates}) != len(candidates):
             raise RequestError("candidate ids must be unique")
         raw_ctl = obj.get("controls") or []
@@ -167,7 +175,7 @@ class Snapshot:
             controls=controls,
             process=_str(window, "process")[:260],
             app=_str(window, "app")[:100],
-            module=_str(window, "module")[:32].casefold(),
+            module=module,
         )
 
 
