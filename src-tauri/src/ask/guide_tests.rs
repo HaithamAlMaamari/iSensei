@@ -460,6 +460,39 @@ fn a_typing_step_ends_when_the_field_rests() {
 }
 
 #[test]
+fn after_a_rest_the_app_is_not_waited_for_again() {
+    let looked = |acts| {
+        let fake = Fake::new(acts);
+        fake.nodes.replace(with_field(None));
+        let brain = guide(&fake, vec![field(), done()]);
+        assert_eq!(brain.count(), 1);
+        let shown = fake.shown_at.borrow();
+        let states = fake.states();
+        let at = |s| shown[states.iter().position(|x| *x == s).unwrap()];
+        at(State::Done) - at(State::Looking)
+    };
+    let typed = || (3.0, Act::Screen(window(), with_field(Some("Hall"))));
+    assert!(looked(vec![typed()]) < Duration::from_millis(600));
+    // Straight after a press somewhere else, it still gets its second.
+    assert!(looked(vec![typed(), (5.0, press(SUM))]) >= Duration::from_secs(1));
+}
+
+#[test]
+fn a_rested_field_is_still_looked_at_until_the_window_is_still() {
+    // The field rests from about 3 s to 6 s, and the results come right after.
+    let mut searched = with_field(Some("Hall"));
+    let place = Rect::from_xywh(170, 124, 20, 16);
+    searched.push(node("Button", "1 result", place, 2));
+    let fake = Fake::new(vec![
+        (3.0, Act::Screen(window(), with_field(Some("Hall")))),
+        (6.4, Act::Screen(window(), searched)),
+    ]);
+    fake.nodes.replace(with_field(None));
+    let brain = guide(&fake, vec![field(), done()]);
+    assert!(brain.asked.borrow()[0].to_string().contains("1 result"));
+}
+
+#[test]
 fn a_pause_in_the_middle_of_typing_is_waited_for() {
     let typing = |at: f64, text| (at, Act::Screen(window(), with_field(Some(text))));
     let fake = Fake::new(vec![typing(4.0, "Dubai"), typing(6.5, "Dubai Marina")]);
