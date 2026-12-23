@@ -4,7 +4,7 @@ window, decide which box to point at, or none, and what to say.
 See :mod:`isensei_sidecar.point.decide` for the agreement rule.
 """
 
-from isensei_sidecar.point.decide import Asker, decide
+from isensei_sidecar.point.decide import Asker, SizeAhead, decide
 from isensei_sidecar.point.types import (
     Candidate,
     Decision,
@@ -21,6 +21,7 @@ __all__ = [
     "PointRequest",
     "PointSettings",
     "RequestError",
+    "SizeAhead",
     "Snapshot",
     "decide",
 ]

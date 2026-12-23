@@ -75,6 +75,7 @@ from isensei_sidecar.point.size_grid import (
     SIZE_SYSTEM,
     UNSAID,
     SizeGrid,
+    opens_size_grid,
     parse_size,
     size_text,
     size_words,
@@ -89,6 +90,7 @@ from isensei_sidecar.point.types import (
     PointRequest,
     RiskKind,
     Round,
+    Snapshot,
     Target,
 )
 
@@ -133,8 +135,81 @@ def _pick(outcome: RoleOutcome, parse: Callable[[str], dict[str, Any]]) -> Pick:
     return Pick(**reply, **meta)
 
 
+async def read_size(brain: Asker, roles: Sequence[str], question: str) -> tuple[Pick, ...]:
+    """How many columns and rows the person wants, as each model reads the question."""
+    request = ChatRequest(
+        system=SIZE_SYSTEM,
+        messages=(Message(role="user", parts=(TextPart(size_text(question)),)),),
+        json_schema=SIZE_SCHEMA,
+    )
+    return tuple(_pick(o, parse_size) for o in await brain.ask_roles(roles, request))
+
+
+# How long an open grid waits for a size read ahead, before everything is asked.
+SIZE_AHEAD_SECONDS = 2.0
+
+
+class SizeAhead:
+    """Reads the size of a table while the person presses the Table button, so that its
+    square shows sooner once the grid is open. Holds the answer for one step of one guide:
+    the next question of any kind uses it or drops it."""
+
+    def __init__(self) -> None:
+        self._question = ""
+        self._task: asyncio.Task[tuple[Pick, ...]] | None = None
+
+    def start(self, brain: Asker, req: PointRequest, decision: Decision) -> None:
+        """Called with each answer. Reads ahead only when a guide points at that button and
+        both models chose it on the screen themselves."""
+        self.drop()
+        t, s = decision.target, req.settings
+        if decision.action != "point" or t is None or not req.guiding:
+            return
+        if decision.lesson or decision.doc or decision.less_sure:
+            return
+        if not opens_size_grid(req.snapshot, t.control_type, t.name) or _grids(req.snapshot):
+            return
+        if s.checker is None or s.checker not in brain.config.roles:
+            return
+        self._question = req.question
+        self._task = asyncio.create_task(read_size(brain, [s.picker, s.checker], req.question))
+
+    async def take(self, question: str) -> tuple[Pick, ...] | None:
+        """The answer read ahead for this question. `None` when there is none in time."""
+        task, self._task = self._task, None
+        if task is None:
+            return None
+        if question != self._question:
+            task.cancel()
+            return None
+        try:
+            picks = await asyncio.wait_for(task, SIZE_AHEAD_SECONDS)
+        except Exception:
+            log.info("point: no size read ahead")
+            return None
+        return picks if all(p.size is not None for p in picks) else None
+
+    def drop(self) -> None:
+        if self._task is not None:
+            self._task.cancel()
+            self._task = None
+
+
+def _grids(snap: Snapshot) -> list[tuple[Candidate, SizeGrid]]:
+    """The size grids that show in the window."""
+    return [
+        (c, sizes)
+        for c in snap.candidates
+        if (sizes := SizeGrid.of(c)) is not None and marks.visible(snap, c)
+    ]
+
+
 class _Run:
-    def __init__(self, brain: Asker, req: PointRequest, language: Language) -> None:
+    def __init__(
+        self, brain: Asker, req: PointRequest, language: Language, ahead: SizeAhead | None = None
+    ) -> None:
+        self.ahead = ahead
+        self.sizes: tuple[Pick, ...] | None = None  # read already for this question
         self.brain = brain
         self.req = req
         self.snap = req.snapshot
@@ -296,6 +371,8 @@ class _Run:
     # --- the flow ---
 
     async def run(self) -> Decision:
+        if self.ahead is not None and _grids(self.snap):
+            self.sizes = await self.ahead.take(self.req.question)
         decision = await self.answer()
         grid = self.by_id.get(decision.target.id) if decision.target else None
         if decision.action == "point" and grid is not None and (sizes := SizeGrid.of(grid)):
@@ -307,13 +384,7 @@ class _Run:
         """The one square to press in a grid of table sizes. Both must read the same size
         in the question; a size that isn't on the grid can't be pointed at."""
         roles = [self.picker] + ([self.checker] if self.checker else [])
-        request = ChatRequest(
-            system=SIZE_SYSTEM,
-            messages=(Message(role="user", parts=(TextPart(size_text(self.req.question)),)),),
-            json_schema=SIZE_SCHEMA,
-        )
-        outcomes = await self.brain.ask_roles(roles, request)
-        picks = tuple(_pick(o, parse_size) for o in outcomes)
+        picks = self.sizes or await read_size(self.brain, roles, self.req.question)
         self.rounds.append(Round(kind="size", picks=picks))
         size = picks[0].size
         # Both saying that no number was given leaves no doubt about a number.
@@ -636,11 +707,11 @@ def _pick_point(outcome: RoleOutcome) -> tuple[Pick, tuple[float, float] | None]
     return Pick(**meta), frac
 
 
-async def decide(brain: Asker, req: PointRequest) -> Decision:
+async def decide(brain: Asker, req: PointRequest, ahead: SizeAhead | None = None) -> Decision:
     """Decide where to point for one question. Never raises for model trouble:
     every failure becomes a decision that does not point."""
     language = req.language or detect_language(req.question)
-    return await _Run(brain, req, language).run()
+    return await _Run(brain, req, language, ahead).run()
 
 
-__all__ = ["Asker", "Rect", "decide"]
+__all__ = ["Asker", "Rect", "SizeAhead", "decide"]
