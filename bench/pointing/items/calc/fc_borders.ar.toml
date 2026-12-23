@@ -61,7 +61,7 @@ kind = "task"
 
 [[items]]
 id = "calc.fc_borders.ar.010"
-q = "خلّ بين الكتابة والإطار مسافة 0.3 سم"
+q = "خلّ الكتابة بعيدة عن الإطار 0.3 سم"
 targets = ["fcb_padding"]
 kind = "task"
 
