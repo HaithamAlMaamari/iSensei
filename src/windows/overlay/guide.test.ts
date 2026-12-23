@@ -105,6 +105,14 @@ describe("guide card", () => {
     expect(said(card("unsure", step)).at(-1)).toBe("guide.nextWhenDone");
   });
 
+  it("says when it will look again by itself", () => {
+    const step = { kind: "answer" as const, stepInWords: true };
+    for (const c of [card("words", step), card("unsure", {})]) {
+      expect(said({ ...c, looksAgain: true }).at(-1)).toBe("guide.looksAgain");
+      expect(said(c).at(-1)).not.toBe("guide.looksAgain");
+    }
+  });
+
   it("says when the control went out of view", () => {
     expect(said(card("unsure", null, "gone"))).toEqual([
       "guide.gone",

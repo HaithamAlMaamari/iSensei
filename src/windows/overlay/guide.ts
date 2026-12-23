@@ -27,6 +27,8 @@ export interface GuideCard {
   outcome: Outcome | null;
   /** What is on top of the control, when it is covered. */
   cover?: Cover | null;
+  /** iSensei looks again by itself after the person's next press. */
+  looksAgain?: boolean;
   /** Name of the "next step" shortcut. */
   next: string;
 }
@@ -62,7 +64,13 @@ export function cardLines(card: GuideCard, lang: "ar" | "en"): Line[] {
         ? [...said, { key: "guide.stopped" }]
         : [{ key: STOPPED_KEYS[card.reason] ?? "guide.stopped" }];
     case "words":
-      return [...said, { key: "guide.nextWhenDone", options: keys }];
+      return [
+        ...said,
+        {
+          key: card.looksAgain ? "guide.looksAgain" : "guide.nextWhenDone",
+          options: keys,
+        },
+      ];
     case "unsure": {
       if (isCovered(card)) {
         // It points by itself once nothing is on top.
@@ -82,7 +90,11 @@ export function cardLines(card: GuideCard, lang: "ar" | "en"): Line[] {
       return [
         ...lines,
         {
-          key: o?.stepInWords ? "guide.nextWhenDone" : "guide.lookAgain",
+          key: card.looksAgain
+            ? "guide.looksAgain"
+            : o?.stepInWords
+              ? "guide.nextWhenDone"
+              : "guide.lookAgain",
           options: keys,
         },
       ];
@@ -161,6 +173,7 @@ export const GUIDE_KEYS: string[] = [
   "guide.stopped",
   "guide.nextWhenDone",
   "guide.lookAgain",
+  "guide.looksAgain",
   "guide.maybeDone",
   "guide.covered",
   "guide.coveredBy",

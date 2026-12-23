@@ -50,6 +50,13 @@ const SETTLE_SAME: Duration = Duration::from_millis(1500);
 const SETTLE_BLIND: Duration = Duration::from_millis(1000);
 const SETTLE_MAX: Duration = Duration::from_secs(10);
 
+/// Paid looks in a row that iSensei takes by itself while it finds nothing to point at.
+/// After that it waits for the "next" shortcut.
+const MAX_OWN_LOOKS: u32 = 3;
+/// How long a changed window must stay the same before such a look, and how long when only
+/// what is in its fields changed: the person may still be typing.
+const REST: Duration = Duration::from_secs(1);
+
 /// What the person did.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Event {
@@ -89,6 +96,9 @@ pub struct Shown {
     pub outcome: Option<Outcome>,
     /// What is on top of the control, with the reason `covered`.
     pub cover: Option<Cover>,
+    /// Nothing to point at: iSensei looks again by itself once the person has pressed
+    /// something and the window has changed.
+    pub looks_again: bool,
     /// Name of the "next step" shortcut; the stage knows it.
     pub next: &'static str,
 }
@@ -196,6 +206,9 @@ enum End {
     },
     /// It is no longer on screen, or can't be shown: look again.
     Again,
+    /// The person went on by themselves and the window shows something new: look again.
+    /// Whether they did the step isn't known, so it is never told as done.
+    Changed,
     /// Nothing is on top of it any more: point at it.
     Clear(flow::ScreenPoint),
     Stop(&'static str),
@@ -239,8 +252,19 @@ impl Guide<'_> {
         let mut asked = 1;
         // A second look that found nothing: this page keeps moving, so don't pay for more.
         let mut in_vain = false;
+        // Looks iSensei took by itself since it last had something to point at, and the
+        // screens on which the models found nothing meanwhile.
+        let mut own_looks = 0;
+        let mut found_nothing: Vec<u64> = Vec::new();
+        let mut asked_about: Option<u64> = None;
         loop {
             trail.follow(&out);
+            if out.kind == Kind::Point {
+                own_looks = 0;
+                found_nothing.clear();
+            } else if let Some(screen) = asked_about {
+                found_nothing.push(screen);
+            }
             let end = if out.kind == Kind::Point {
                 if !shown {
                     self.show(State::Step, "", Some(&out));
@@ -255,13 +279,18 @@ impl Guide<'_> {
                 } else {
                     State::Unsure
                 };
-                self.show(state, "", Some(&out));
-                self.wait_for_next(&out)
+                // A lesson or a page goes from step to step: it can't tell from the window
+                // that a step in words was done.
+                let follows = out.step_in_words && (out.lesson.is_some() || out.doc.is_some());
+                let looks = own_looks < MAX_OWN_LOOKS && !follows;
+                self.show_with(state, "", Some(&out), None, looks);
+                self.wait_for_next(&out, looks.then_some(&found_nothing))
             };
             shown = false;
             match end {
                 End::Done { typed } => trail.push(&out, typed),
-                End::Again => {}
+                End::Again => own_looks = 0,
+                End::Changed => own_looks += 1,
                 End::Clear(at) => {
                     out.uncover(at);
                     continue;
@@ -286,6 +315,7 @@ impl Guide<'_> {
                     Err(_) => return,
                 };
                 asked += 1;
+                asked_about = before;
                 let settled = self.stage.clock();
                 out = self.ask(window, &trail);
                 let t = &out.timings;
@@ -316,6 +346,7 @@ impl Guide<'_> {
                 if !look_again {
                     break;
                 }
+                found_nothing.extend(before);
             }
             if out.done {
                 return self.show(State::Done, "", Some(&out));
@@ -349,7 +380,7 @@ impl Guide<'_> {
 
     fn show(&self, state: State, reason: &'static str, outcome: Option<&Outcome>) {
         let cover = outcome.and_then(|o| o.cover.clone());
-        self.show_with(state, reason, outcome, cover);
+        self.show_with(state, reason, outcome, cover, false);
     }
 
     fn show_with(
@@ -358,6 +389,7 @@ impl Guide<'_> {
         reason: &'static str,
         outcome: Option<&Outcome>,
         cover: Option<Cover>,
+        looks_again: bool,
     ) {
         if self.stage.running() {
             self.stage.show(Shown {
@@ -366,6 +398,7 @@ impl Guide<'_> {
                 language: self.language.clone(),
                 outcome: outcome.cloned(),
                 cover,
+                looks_again,
                 next: "",
             });
         }
@@ -564,7 +597,7 @@ impl Guide<'_> {
                     if lost != trouble && (why == "gone" || missing >= SURE) {
                         lost = trouble;
                         let by = (why == "covered").then(|| flow::cover_of(self.stage, &pointed));
-                        self.show_with(State::Unsure, why, None, by);
+                        self.show_with(State::Unsure, why, None, by, false);
                     }
                     continue;
                 }
@@ -623,13 +656,28 @@ impl Guide<'_> {
             if let OnTop::Clear(at) = on_top(&p.chosen, &p.place, std::process::id(), look) {
                 let same = self.sign(p.window.handle) == Some(p.seen)
                     && matches!(self.find(p), Found::Same(_));
-                return if same { End::Clear(at) } else { End::Again };
+                return if same { End::Clear(at) } else { End::Changed };
             }
         }
     }
 
-    /// Nothing to point at: wait until the person says "next".
-    fn wait_for_next(&self, out: &Outcome) -> End {
+    /// Nothing to point at: wait until the person says "next", or has pressed something
+    /// and the window shows a screen the models haven't seen yet. `seen`: the screens on
+    /// which they found nothing; `None` to wait for "next" only.
+    fn wait_for_next(&self, out: &Outcome, seen: Option<&Vec<u64>>) -> End {
+        let mut known = seen.cloned().unwrap_or_default();
+        let mut pressed = false;
+        // The last read of the window: what it showed, since when, and for how long it
+        // has to stay like that.
+        let mut still: Option<(Look, Duration, Duration)> = None;
+        if seen.is_some()
+            && let Some(look) = self.stage.front().and_then(|w| self.look(w.handle))
+        {
+            still = Some((look, self.stage.clock(), REST));
+            if known.is_empty() {
+                known.push(look.all);
+            }
+        }
         let start = self.stage.clock();
         let mut next_look = start + LOOK_EVERY;
         let (mut away, mut last) = (0, start);
@@ -645,22 +693,45 @@ impl Guide<'_> {
                     return End::Done { typed: false };
                 }
                 Some(Event::Next) => return End::Again,
-                Some(Event::Press { .. }) => last = now,
+                Some(Event::Press { .. }) => {
+                    last = now;
+                    pressed = true;
+                }
                 None => {}
             }
             if now.saturating_sub(last) >= IDLE {
                 return End::Stop("idle");
             }
-            if now >= next_look {
-                next_look = now + LOOK_EVERY;
-                away = if self.other_app(self.stage.front().as_ref()) {
-                    away + 1
-                } else {
-                    0
-                };
-                if away >= SURE {
-                    return End::Stop("other_app");
+            if now < next_look {
+                continue;
+            }
+            next_look = now + LOOK_EVERY;
+            let front = self.stage.front();
+            away = if self.other_app(front.as_ref()) {
+                away + 1
+            } else {
+                0
+            };
+            if away >= SURE {
+                return End::Stop("other_app");
+            }
+            if away > 0 || !pressed || seen.is_none() {
+                continue;
+            }
+            let Some(look) = front.and_then(|w| self.look(w.handle)) else {
+                still = None;
+                continue;
+            };
+            match still {
+                Some((before, since, rest)) if before == look => {
+                    if now.saturating_sub(since) >= rest && !known.contains(&look.all) {
+                        return End::Changed;
+                    }
                 }
+                Some((before, ..)) if before.shape == look.shape => {
+                    still = Some((look, now, TYPING_REST));
+                }
+                _ => still = Some((look, now, REST)),
             }
         }
     }
@@ -777,8 +848,15 @@ impl Guide<'_> {
     }
 
     fn sign(&self, window: u64) -> Option<u64> {
+        self.look(window).map(|l| l.all)
+    }
+
+    fn look(&self, window: u64) -> Option<Look> {
         let read = self.stage.read(Target::Handle(window), &recheck_options());
-        read.ok().map(|s| signature(&s))
+        read.ok().map(|s| Look {
+            all: signature(&s),
+            shape: hash_of(&s, false),
+        })
     }
 
     /// Waits until the app has reacted and two looks in a row are the same, and returns
@@ -830,6 +908,14 @@ impl Guide<'_> {
             last = now;
         }
     }
+}
+
+/// What a window shows, as [`signature`] tells it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct Look {
+    all: u64,
+    /// The same without what is in its fields.
+    shape: u64,
 }
 
 /// Where the pointed control is now.
@@ -963,13 +1049,19 @@ fn still_there(
 /// A number that changes when what is on screen changes: which window, and the names,
 /// places and states of its controls. Kept in memory only.
 pub fn signature(s: &Snapshot) -> u64 {
+    hash_of(s, true)
+}
+
+fn hash_of(s: &Snapshot, values: bool) -> u64 {
     let mut h = DefaultHasher::new();
     s.window.as_ref().map(|w| w.handle).hash(&mut h);
     for c in &s.candidates {
         c.control_type.hash(&mut h);
         c.name.hash(&mut h);
         c.enabled.hash(&mut h);
-        c.value.hash(&mut h);
+        if values {
+            c.value.hash(&mut h);
+        }
         (c.rect.left, c.rect.top, c.rect.right, c.rect.bottom).hash(&mut h);
     }
     h.finish()

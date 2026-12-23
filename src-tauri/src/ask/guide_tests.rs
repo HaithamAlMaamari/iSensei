@@ -34,6 +34,8 @@ struct Fake {
     nodes: RefCell<Vec<UiNode>>,
     running: Cell<bool>,
     shown: RefCell<Vec<Shown>>,
+    /// When each of those was shown.
+    shown_at: RefCell<Vec<Duration>>,
     /// The spot does not say what kind of control is there, as in LibreOffice's boxes.
     vague: bool,
     /// Another window lies over it here.
@@ -57,6 +59,7 @@ impl Fake {
             nodes: RefCell::new(nodes()),
             running: Cell::new(true),
             shown: RefCell::default(),
+            shown_at: RefCell::default(),
             vague: false,
             over: RefCell::default(),
             over_process: window().process_id,
@@ -173,6 +176,7 @@ impl Stage for Fake {
     }
     fn show(&self, shown: Shown) {
         self.shown.borrow_mut().push(shown);
+        self.shown_at.borrow_mut().push(self.now.get());
     }
 }
 
@@ -1229,4 +1233,128 @@ fn another_app_on_top_is_named_without_its_window_title() {
     let (fake, _) = covered(Some(std::process::id()), stop(), vec![]);
     let by = fake.last().cover.expect("not said what is on top");
     assert_eq!((by.name.as_str(), by.ours), ("", true));
+}
+
+fn not_sure() -> Value {
+    json!({"action": "not_sure", "language": "en", "reason": "disagree"})
+}
+
+/// A guide whose second answer is "not sure"; what happens after that, 10 s in.
+fn stuck(acts: Vec<(f64, Act)>, mut replies: Vec<Value>) -> (Fake, Replies) {
+    let mut all = vec![(3.0, press(SUM))];
+    all.extend(acts);
+    let fake = Fake::new(all);
+    replies.splice(0..0, [sum(), not_sure()]);
+    let brain = guide(&fake, replies);
+    (fake, brain)
+}
+
+#[test]
+fn after_not_sure_a_press_that_changes_the_window_leads_to_a_new_look() {
+    let acts = vec![
+        (12.0, press((160, 140))),
+        (12.5, Act::Screen(window(), moved_by(1))),
+        (25.0, press(BOLD)),
+    ];
+    let (fake, brain) = stuck(acts, vec![bold(), done()]);
+    let states = fake.states();
+    assert_eq!(states[..2], [State::Looking, State::Unsure]);
+    assert_eq!(states[2..4], [State::Looking, State::Step]);
+    assert_eq!(states.last(), Some(&State::Done));
+    assert!(fake.shown.borrow()[1].looks_again);
+    // The person may have done the step or not: only the pressed button is told.
+    let told = brain.guide(1);
+    assert_eq!(told["steps"].as_array().map(Vec::len), Some(1));
+    assert_eq!(told["steps"][0]["name"], "Sum");
+}
+
+#[test]
+fn a_change_without_a_press_or_a_press_without_a_change_asks_nothing() {
+    let end = |acts| stuck(acts, vec![]).1.count();
+    assert_eq!(end(vec![(12.0, Act::Screen(window(), without_sum()))]), 1);
+    assert_eq!(end(vec![(12.0, press((160, 140)))]), 1);
+    // Back to a screen on which nothing was found.
+    let there_and_back = vec![
+        (12.0, press((160, 140))),
+        (12.1, Act::Screen(window(), without_sum())),
+        (12.9, Act::Screen(window(), nodes())),
+    ];
+    assert_eq!(end(there_and_back), 1);
+}
+
+#[test]
+fn a_window_that_keeps_changing_is_waited_for() {
+    let mut acts = vec![(12.0, press((160, 140)))];
+    for i in 0..20 {
+        acts.push((12.5 + f64::from(i), Act::Screen(window(), moved_by(1 + i))));
+    }
+    acts.push((50.0, Act::Stop));
+    let mut fake = Fake::new(vec![(3.0, press(SUM))]);
+    fake.acts.get_mut().extend(
+        acts.into_iter()
+            .map(|(s, a)| (Duration::from_secs_f64(s), a)),
+    );
+    let brain = guide(&fake, vec![sum(), not_sure(), bold()]);
+    assert_eq!(brain.count(), 2);
+    let at = fake.shown_at.borrow()[2];
+    assert!(at >= Duration::from_secs(32), "asked at {at:?}");
+}
+
+#[test]
+fn someone_still_typing_is_not_interrupted() {
+    let mut acts = vec![
+        (9.0, Act::Screen(window(), with_field(Some("")))),
+        (12.0, press((160, 112))),
+    ];
+    for (i, text) in ["1", "12", "123", "1234"].into_iter().enumerate() {
+        let at = 13.0 + 2.5 * f64::from(u32::try_from(i).unwrap());
+        acts.push((at, Act::Screen(window(), with_field(Some(text)))));
+    }
+    acts.push((40.0, Act::Stop));
+    let (fake, brain) = stuck(acts, vec![bold()]);
+    assert_eq!(brain.count(), 2);
+    let at = fake.shown_at.borrow()[2];
+    assert!(at >= Duration::from_secs_f64(23.5), "asked at {at:?}");
+}
+
+#[test]
+fn it_looks_by_itself_three_times_in_a_row_at_most() {
+    let mut acts = Vec::new();
+    for i in 0..5 {
+        let at = 20.0 * f64::from(i + 1);
+        acts.push((at, press((160, 140))));
+        acts.push((at + 0.5, Act::Screen(window(), moved_by(1 + i))));
+    }
+    acts.push((130.0, next()));
+    acts.push((150.0, Act::Stop));
+    let (fake, brain) = stuck(acts, vec![not_sure(), not_sure(), not_sure(), not_sure()]);
+    // One after the press on Sum, three by itself, one with the shortcut.
+    assert_eq!(brain.count(), 5);
+    let looks: Vec<bool> = fake
+        .shown
+        .borrow()
+        .iter()
+        .filter(|s| s.state == State::Unsure)
+        .map(|s| s.looks_again)
+        .collect();
+    assert_eq!(looks, [true, true, true, false, true]);
+}
+
+#[test]
+fn a_lessons_step_in_words_waits_for_next() {
+    let words = json!({
+        "action": "none", "language": "en", "explanation": "Press Ctrl+B.",
+        "step_in_words": true,
+        "lesson": {"id": "bold", "title": "Bold", "step": 2, "steps": 3},
+    });
+    let fake = Fake::new(vec![
+        (3.0, press(SUM)),
+        (12.0, press((160, 140))),
+        (12.5, Act::Screen(window(), without_sum())),
+        (60.0, next()),
+    ]);
+    let brain = guide(&fake, vec![sum(), words, done()]);
+    assert_eq!(brain.count(), 2);
+    assert!(!fake.shown.borrow()[1].looks_again);
+    assert!(fake.clock() >= Duration::from_secs(60));
 }
