@@ -310,7 +310,8 @@ Decided before any answer of that test, by the rule of 2026-12-11.
   margin guide that stops. 005 to 010 are written before any answer to them was seen.
 - The key follows what the closed Margins list holds, read by hand in LibreOffice 26.8:
   ready-made sizes only. A size it lacks is set through "More Options" of the Format
-  section or the Format menu.
+  section or the Format menu. Those are right too for 008 and 009, whose sizes can be typed
+  there (0 and 2.54 cm).
 - `page_panel`, `top_set` and `bottom_set`: the four "More Options" buttons carry the title
   of their section now, as the app reads them since that change. Taken from a fresh read of
   the same panel at the same place. Nothing else on those screens changed.

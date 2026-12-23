@@ -6,7 +6,7 @@ lang = "en"
 ui = ["en"]
 
 # 001 and 002 name a size that the Margins list does not offer, 003 and 004 one that it does.
-# 005 to 007 are sizes it does not offer, 008 to 010 are in it. 009 can be typed in the dialog too.
+# 005 to 007 are sizes it does not offer, 008 to 010 are in it. 008 and 009 can be typed in the dialog too.
 
 [[items]]
 id = "writer.page_panel.en.001"
@@ -53,7 +53,7 @@ kind = "task"
 [[items]]
 id = "writer.page_panel.en.008"
 q = "Take the page margins away completely"
-targets = ["w_sb_margins"]
+targets = ["w_sb_margins", "w_format_more", "menu_format"]
 kind = "task"
 
 [[items]]
