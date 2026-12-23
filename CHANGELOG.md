@@ -4,9 +4,10 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
-### Fixed
+### Changed
 
 - The words of a guide step no longer promise which window or menu a button opens. They were sometimes wrong while the pointer was right, as with Writer's **Table** button.
+- The first answer after iSensei starts comes sooner: it loads the libraries for your models in the background at start, where the first question used to wait for them.
 
 ## [0.1.4] - 2026-12-23
 
