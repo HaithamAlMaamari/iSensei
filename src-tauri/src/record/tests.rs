@@ -407,8 +407,10 @@ fn in_a_mirrored_app_a_click_in_a_window_that_tells_nothing_is_left_out() {
     // What is typed next doesn't go to the field from before.
     s.handle(Input::Typed, &eyes, &sink).unwrap();
     assert_eq!(s.status().steps, 2);
-    // A menu closes on every click, and its entries are the same from both sides.
-    eyes.at(in_window("MenuItem", "Rows", 4303));
+    // An open menu that names only itself, not the entry: no step without a name.
+    eyes.at(in_window("Pane", "", 4305));
+    let menu = in_window("Pane", "", 4305);
+    eyes.learns.replace(Some((4305, Some(menu))));
     s.handle(click(13000), &eyes, &sink).unwrap();
-    assert_eq!((s.status().steps, s.status().skipped), (3, 2));
+    assert_eq!((s.status().steps, s.status().skipped), (2, 3));
 }

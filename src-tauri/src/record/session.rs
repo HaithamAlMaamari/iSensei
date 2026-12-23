@@ -213,14 +213,9 @@ impl Session {
                     return Ok(());
                 }
             }
-        } else if self.mirrored
-            && !known
-            && !known_for_sure(el.window)
-            && el.node.control_type != "MenuItem"
-        {
+        } else if self.mirrored && !known && !known_for_sure(el.window) {
             // The app mirrors its windows, and this one closed before it could be read, or
-            // says too little to tell. `el` may be the control on the other side. A menu's
-            // entry is as wide as the menu, so there it is the same one either way.
+            // says too little to tell. `el` may be the control on the other side.
             self.leave_out();
             return Ok(());
         }
@@ -247,6 +242,17 @@ impl Session {
             .map(|c| scrub(c).0)
             .collect();
         let nearby: Vec<String> = seen.map(|(_, c)| c.nearby_text.clone()).unwrap_or_default();
+        if self.mirrored
+            && node.control_type == "Pane"
+            && name.is_empty()
+            && node.automation_id.is_empty()
+            && nearby.is_empty()
+        {
+            // An open menu of such an app names only its window, not the entry. A step
+            // with nothing to find it by helps nobody.
+            self.leave_out();
+            return Ok(());
+        }
         let target = json!({
             "name": name,
             "control_type": node.control_type,
