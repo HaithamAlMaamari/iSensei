@@ -275,7 +275,9 @@ impl Guide<'_> {
                 self.wait_for_press(&mut out)
             } else if out.hidden.is_some() {
                 self.show(State::Unsure, "", Some(&out));
-                self.wait_for_clear(&out)
+                found_nothing.extend(out.hidden.as_ref().map(|p| p.seen));
+                let looks = (own_looks < MAX_OWN_LOOKS).then_some(&found_nothing);
+                self.wait_for_clear(&mut out, looks)
             } else {
                 let state = if out.step_in_words && out.kind == Kind::Answer {
                     State::Words
@@ -287,7 +289,7 @@ impl Guide<'_> {
                 let follows = out.step_in_words && (out.lesson.is_some() || out.doc.is_some());
                 let looks = own_looks < MAX_OWN_LOOKS && !follows;
                 self.show_with(state, "", Some(&out), None, looks);
-                self.wait_for_next(&out, looks.then_some(&found_nothing))
+                self.wait_for_next(&out, looks.then_some(&found_nothing), false)
             };
             shown = false;
             match end {
@@ -634,12 +636,13 @@ impl Guide<'_> {
     }
 
     /// Something is on top of the control: wait until it is gone. The models chose the
-    /// control on another screen if anything else has changed meanwhile, so then they are
-    /// asked again.
-    fn wait_for_clear(&self, out: &Outcome) -> End {
-        let Some(p) = &out.hidden else {
+    /// control on another screen if anything else has changed meanwhile: then there is
+    /// nothing to point at, as in [`Self::wait_for_next`].
+    fn wait_for_clear(&self, out: &mut Outcome, seen: Option<&Vec<u64>>) -> End {
+        let Some(p) = out.hidden.clone() else {
             return End::Again;
         };
+        let mut pressed = false;
         let mut last = self.stage.clock();
         let mut next_look = last + LOOK_EVERY;
         let mut away = 0;
@@ -651,7 +654,10 @@ impl Guide<'_> {
             let now = self.stage.clock();
             match event {
                 Some(Event::Next) => return End::Again,
-                Some(Event::Press { .. }) => last = now,
+                Some(Event::Press { .. }) => {
+                    last = now;
+                    pressed = true;
+                }
                 None => {}
             }
             if now.saturating_sub(last) >= IDLE {
@@ -675,28 +681,35 @@ impl Guide<'_> {
             let look = |x: i32, y: i32| self.stage.element_at(x, y);
             if let OnTop::Clear(at) = on_top(&p.chosen, &p.place, std::process::id(), look) {
                 let same = self.sign(p.window.handle) == Some(p.seen)
-                    && matches!(self.find(p), Found::Same(_));
-                return if same { End::Clear(at) } else { End::Changed };
+                    && matches!(self.find(&p), Found::Same(_));
+                if same {
+                    return End::Clear(at);
+                }
+                out.reason = "window_changed".into();
+                (out.hidden, out.cover) = (None, None);
+                if !pressed || seen.is_none() {
+                    self.show_with(State::Unsure, "", Some(out), None, seen.is_some());
+                }
+                return self.wait_for_next(out, seen, pressed);
             }
         }
     }
 
     /// Nothing to point at: wait until the person says "next", or has pressed something
     /// and the window shows a screen the models haven't seen yet. `seen`: the screens on
-    /// which they found nothing; `None` to wait for "next" only.
-    fn wait_for_next(&self, out: &Outcome, seen: Option<&Vec<u64>>) -> End {
+    /// which they found nothing; `None` to wait for "next" only. `pressed`: the person has
+    /// already pressed something since.
+    fn wait_for_next(&self, out: &Outcome, seen: Option<&Vec<u64>>, mut pressed: bool) -> End {
         let mut known = seen.cloned().unwrap_or_default();
-        let mut pressed = false;
-        // The last read of the window: what it showed, since when, and for how long it
-        // has to stay like that.
-        let mut still: Option<(Look, Duration, Duration)> = None;
+        // The last read of the window, and until when it has to stay like that.
+        let mut still: Option<(Look, Duration)> = None;
         if seen.is_some()
             && let Some(look) = self.stage.front().and_then(|w| self.look(w.handle))
         {
-            still = Some((look, self.stage.clock(), REST));
             if known.is_empty() {
                 known.push(look.all);
             }
+            still = Some((look, self.stage.clock() + REST));
         }
         let start = self.stage.clock();
         let mut next_look = start + LOOK_EVERY;
@@ -742,17 +755,20 @@ impl Guide<'_> {
                 still = None;
                 continue;
             };
-            match still {
-                Some((before, since, rest)) if before == look => {
-                    if now.saturating_sub(since) >= rest && !known.contains(&look.all) {
+            still = match still {
+                Some((before, until)) if before == look => {
+                    if now >= until && !known.contains(&look.all) {
                         return End::Changed;
                     }
+                    Some((before, until))
                 }
-                Some((before, ..)) if before.shape == look.shape => {
-                    still = Some((look, now, TYPING_REST));
+                // They may still be typing, whatever else changes with it (a word count).
+                Some((before, until)) if before.other_text(&look) => {
+                    Some((look, until.max(now + TYPING_REST)))
                 }
-                _ => still = Some((look, now, REST)),
-            }
+                Some((_, until)) => Some((look, until.max(now + REST))),
+                None => Some((look, now + REST)),
+            };
         }
     }
 
@@ -875,7 +891,7 @@ impl Guide<'_> {
         let read = self.stage.read(Target::Handle(window), &recheck_options());
         read.ok().map(|s| Look {
             all: signature(&s),
-            shape: hash_of(&s, false),
+            texts: texts(&s),
             opened: s.window.as_ref().and_then(|w| flow::opened(w, &s.menus)),
         })
     }
@@ -916,7 +932,7 @@ impl Guide<'_> {
                 window = w.handle;
             }
             let look = self.look(window);
-            if let Some(l) = look.filter(|l| l.opened != opened) {
+            if let Some(l) = look.as_ref().filter(|l| l.opened != opened) {
                 opened = l.opened;
                 self.show_opened(opened);
             }
@@ -938,13 +954,38 @@ impl Guide<'_> {
 }
 
 /// What a window shows, as [`signature`] tells it.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 struct Look {
     all: u64,
-    /// The same without what is in its fields.
-    shape: u64,
+    /// Which control has a text, and what the text is, in this window. Hashes only.
+    texts: Vec<(u64, u64)>,
     /// The menus open in it, and the window itself when it is a dialog.
     opened: Option<Rect>,
+}
+
+impl Look {
+    /// A field that is in both has another text.
+    fn other_text(&self, then: &Self) -> bool {
+        let differs = |(c, t): &(u64, u64)| then.texts.iter().any(|(d, u)| c == d && t != u);
+        self.texts.iter().any(differs)
+    }
+}
+
+/// The texts in the fields of a window, each with which field it is.
+fn texts(s: &Snapshot) -> Vec<(u64, u64)> {
+    let window = s.window.as_ref().map(|w| w.handle);
+    let fields = s.candidates.iter().filter(|c| {
+        c.value.is_some() || matches!(c.control_type.as_str(), "Edit" | "ComboBox" | "Spinner")
+    });
+    let mut same = std::collections::HashMap::new();
+    fields
+        .map(|c| {
+            let nth = same.entry((&c.control_type, &c.name)).or_insert(0u32);
+            *nth += 1;
+            let which = hash(&(window, &c.control_type, &c.name, *nth));
+            (which, hash(&c.value.clone().unwrap_or_default()))
+        })
+        .collect()
 }
 
 /// Where the pointed control is now.
@@ -1078,19 +1119,13 @@ fn still_there(
 /// A number that changes when what is on screen changes: which window, and the names,
 /// places and states of its controls. Kept in memory only.
 pub fn signature(s: &Snapshot) -> u64 {
-    hash_of(s, true)
-}
-
-fn hash_of(s: &Snapshot, values: bool) -> u64 {
     let mut h = DefaultHasher::new();
     s.window.as_ref().map(|w| w.handle).hash(&mut h);
     for c in &s.candidates {
         c.control_type.hash(&mut h);
         c.name.hash(&mut h);
         c.enabled.hash(&mut h);
-        if values {
-            c.value.hash(&mut h);
-        }
+        c.value.hash(&mut h);
         (c.rect.left, c.rect.top, c.rect.right, c.rect.bottom).hash(&mut h);
     }
     h.finish()

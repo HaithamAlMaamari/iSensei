@@ -107,6 +107,9 @@ function beside(
   return { x, y, side, vertical, shift };
 }
 
+/** Farthest from the pointer the bubble goes to cover nothing, in CSS px. */
+const FARTHEST = 450;
+
 /** Where the bubble is drawn, at its widest. */
 export function boxOf(b: BubbleLayout, s: BubbleSize): Box {
   const left = b.side === "right" ? b.x : b.x - s.maxW;
@@ -117,6 +120,12 @@ function overlap(a: Box, b: Box): number {
   const w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
   const h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
   return Math.max(0, w) * Math.max(0, h);
+}
+
+function distance(at: Point, b: Box): number {
+  const dx = Math.max(b.left - at.x, at.x - b.right, 0);
+  const dy = Math.max(b.top - at.y, at.y - b.bottom, 0);
+  return Math.hypot(dx, dy);
 }
 
 /**
@@ -150,11 +159,9 @@ function around(
   let cost = costOf(boxOf(near, s));
   /** Pixels of `clear` it covers, then how far it is, in pixels too. */
   function costOf(b: Box): [number, number] {
-    const dx = Math.max(b.left - at.x, at.x - b.right, 0);
-    const dy = Math.max(b.top - at.y, at.y - b.bottom, 0);
     const reading = dir === "rtl" ? b.right <= at.x : b.left >= at.x;
     const level = b.top === near.y;
-    const far = Math.hypot(dx, dy) + (reading ? 0 : 250) + (level ? 0 : 150);
+    const far = distance(at, b) + (reading ? 0 : 250) + (level ? 0 : 150);
     return [overlap(b, clear), far];
   }
   for (const top of tops) {
@@ -166,6 +173,7 @@ function around(
         b.right <= viewport.width &&
         b.bottom <= viewport.height;
       if (!onScreen || overlap(b, pointer) > 0) continue;
+      if (distance(at, b) > FARTHEST) continue;
       const c = costOf(b);
       if (c[0] > cost[0] || (c[0] === cost[0] && c[1] >= cost[1])) continue;
       cost = c;

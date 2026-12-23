@@ -206,6 +206,16 @@ describe("bubbleLayout", () => {
     }
   });
 
+  it("doesn't go far from the pointer to cover nothing", () => {
+    const size = withHeight(150);
+    // A wide window that leaves room only at its far end.
+    const wide = { left: 0, top: 20, right: 1540, bottom: 1060 };
+    const at = { x: 300, y: 500 };
+    expect(bubbleLayout(at, screen, "ltr", size, wide)).toEqual(
+      bubbleLayout(at, screen, "ltr", size),
+    );
+  });
+
   it("stays by the pointer when that covers nothing that opened", () => {
     const size = withHeight(100);
     const far = { left: 100, top: 100, right: 500, bottom: 300 };

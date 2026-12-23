@@ -54,7 +54,7 @@ export const en = {
     covered:
       "Something is covering that control, so I won't point. Close the pop-up or list on top of it, then ask again.",
     coveredBy:
-      "The “{{name}}” window is on top of that control, so I won't point. Close it or move it, then ask again.",
+      "The “{{name}}” window is on top of that control, so I won't point. Close it, then ask again.",
     coveredByUs:
       "iSensei's own window is on top of that control. Close it or move it, then ask again.",
     noWindow: "Click the app you want help with, then ask again.",
@@ -106,7 +106,7 @@ export const en = {
     covered:
       "Something is on top of the next control. Close it or move it and I'll point.",
     coveredBy:
-      "The “{{name}}” window is on top of the next control. Close it or move it and I'll point.",
+      "The “{{name}}” window is on top of the next control. Close it and I'll point.",
     coveredByUs:
       "iSensei's own window is on top of the next control. Close it or move it and I'll point.",
     moved: "The window changed while I was looking, so I won't point.",

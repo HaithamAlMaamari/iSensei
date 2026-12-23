@@ -1205,7 +1205,8 @@ fn a_covered_button_is_pointed_at_for_free_once_the_window_on_top_is_gone() {
 #[test]
 fn a_button_uncovered_on_another_screen_is_asked_about_again() {
     let acts = vec![
-        (5.0, Act::Screen(window(), without_sum())),
+        (4.9, press((160, 140))),
+        (5.0, Act::Screen(window(), moved_by(1))),
         (5.0, Act::Over(None)),
         (20.0, Act::Stop),
     ];
@@ -1406,4 +1407,63 @@ fn the_words_keep_clear_of_the_open_menu_or_the_whole_grid() {
     assert_eq!(at.keep_clear(), Some(menus[0].union(&menus[1])));
     at.place.part = Some(Rect::from_xywh(124, 104, 4, 4));
     assert_eq!(at.keep_clear(), Some(at.place.rect));
+}
+
+#[test]
+fn a_cover_that_comes_and_goes_by_itself_asks_nothing() {
+    let mut acts = Vec::new();
+    for i in 0..10 {
+        let at = 10.0 * f64::from(i + 1);
+        acts.push((at, Act::Screen(window(), moved_by(1 + i))));
+        acts.push((at, Act::Over(None)));
+        acts.push((at + 5.0, Act::Over(Some(Rect::from_xywh(120, 100, 40, 30)))));
+    }
+    acts.push((130.0, Act::Stop));
+    let (fake, brain) = covered(None, acts, vec![]);
+    assert_eq!(brain.count(), 0);
+    assert_eq!(fake.states(), [State::Unsure, State::Unsure]);
+    assert!(fake.last().looks_again && fake.last().cover.is_none());
+}
+
+#[test]
+fn covered_again_and_again_it_still_looks_three_times_at_most() {
+    let over = Some(Rect::from_xywh(120, 100, 40, 40));
+    let mut acts = Vec::new();
+    for i in 0..6 {
+        let at = 20.0 * f64::from(i + 1);
+        acts.push((at, press((160, 140))));
+        acts.push((at, Act::Screen(window(), moved_by(1 + i))));
+        acts.push((at, Act::Over(None)));
+        acts.push((at + 2.6, Act::Over(over)));
+    }
+    acts.push((150.0, Act::Stop));
+    let (fake, brain) = covered(None, acts, vec![bold(), bold(), bold()]);
+    assert_eq!(brain.count(), 3);
+    assert!(!fake.last().looks_again);
+}
+
+#[test]
+fn typing_is_waited_for_also_when_something_else_changes_with_it() {
+    let typed = |i: i32| {
+        let mut all = with_field(Some(&"a".repeat(usize::try_from(i).unwrap())));
+        all.push(node(
+            "Button",
+            &format!("{i} words"),
+            Rect::from_xywh(170, 124, 20, 16),
+            1,
+        ));
+        all
+    };
+    let mut acts = vec![
+        (12.0, press((160, 130))),
+        (12.1, Act::Screen(window(), typed(0))),
+    ];
+    for i in 1..=5 {
+        acts.push((11.0 + 2.4 * f64::from(i), Act::Screen(window(), typed(i))));
+    }
+    acts.push((50.0, Act::Stop));
+    let (fake, brain) = stuck(acts, vec![bold()]);
+    assert_eq!(brain.count(), 2);
+    let at = fake.shown_at.borrow()[2];
+    assert!(at >= Duration::from_secs(26), "asked at {at:?}");
 }
