@@ -339,3 +339,12 @@ with the old wording are left out.
 `writer.insert_table.{en,ar}.004` "Repeat the header row on every page" keeps its words.
 "Repeat header rows" is greyed until Header is ticked, so Header is right there too. Results already saved
 for it are scored with this wider key, which turns one Arabic answer from wrong to right.
+
+## 2026-12-23: two saved Arabic screens with boxes in the wrong place
+
+`calc/delete_sheet.ar` and `calc/sheet_dialog.ar` were captured when a small LibreOffice
+window with little Arabic text was taken as it reported itself. Their buttons are drawn
+mirrored, so the saved boxes are off: No lies where nothing is drawn, and Cancel and Help
+are swapped. An answer that names the right control on them still counts as right in the
+results above, although the place was not. Don't score new answers on these two until they
+are captured again, after 0.1.5.

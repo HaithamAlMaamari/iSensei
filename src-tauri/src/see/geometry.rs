@@ -230,7 +230,12 @@ pub fn check(window: &WindowInfo, nodes: &[UiNode], ocr: &[OcrLine]) -> (Verdict
         return (verdict, votes);
     }
     // Some Arabic windows of LibreOffice are half in English, so one line is enough there.
-    let some_arabic = || ocr.iter().any(|l| text::arabic_share(&l.text) >= 0.5);
+    // The names count too: a short "Yes" and "No" are often not read from the screen.
+    let some_arabic = || {
+        let read = ocr.iter().map(|l| l.text.as_str());
+        let named = nodes.iter().skip(1).map(|n| n.name.as_str());
+        read.chain(named).any(|t| text::arabic_share(t) >= 0.5)
+    };
     if looks_rtl(window, ocr) || small_libreoffice(window) && (votes.mirrored > 0 || some_arabic())
     {
         (Verdict::Unverified, votes)
@@ -811,6 +816,39 @@ pub(crate) mod tests {
         assert!(!looks_rtl(&w, &one));
         assert_eq!(check(&w, &nodes[..1], &one).0, Verdict::Unverified);
         assert_eq!(check(&w, &nodes[..1], &[english]).0, Verdict::Trusted);
+    }
+
+    /// Calc's question before deleting a sheet, by the numbers: Arabic buttons, no Arabic read.
+    #[test]
+    fn arabic_names_are_enough_to_doubt_a_small_window() {
+        let w = WindowInfo {
+            handle: 4371,
+            process_id: 4370,
+            class_name: "SALSUBFRAME".into(),
+            owner_title: "LibreOffice Calc".into(),
+            owner_rect: Some(Rect::new(0, 0, 1920, 1032)),
+            rect: Rect::new(796, 443, 1122, 581),
+            ..win(false)
+        };
+        let question = "Are you sure you want to delete the selected sheet?";
+        let mut nodes = vec![node("Window", "التأكيد", w.rect, None)];
+        for (kind, name, r) in [
+            ("Edit", question, Rect::new(846, 479, 1116, 495)),
+            ("Button", "نعم", Rect::new(935, 540, 1020, 570)),
+            ("Button", "لا", Rect::new(1026, 540, 1111, 570)),
+        ] {
+            nodes.push(node(kind, name, r, Some(0)));
+        }
+        let ocr = [
+            line(&[("usi-Lll", Rect::new(806, 450, 836, 464))]),
+            line(&[(question, Rect::new(802, 483, 1072, 496))]),
+            line(&[("concz", Rect::new(808, 541, 983, 570))]),
+        ];
+        assert_eq!(check(&w, &nodes, &ocr).0, Verdict::Unverified);
+        for n in &mut nodes[2..] {
+            n.name = "OK".into();
+        }
+        assert_eq!(check(&w, &nodes, &ocr).0, Verdict::Trusted);
     }
 
     #[test]
