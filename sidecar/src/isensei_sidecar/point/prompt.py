@@ -339,6 +339,9 @@ def guide_text(guide: Guide) -> str:
         "The screenshot shows the app now, after those steps. Pick the box for the next step "
         "of the same task. Do not send the person back to a step they have done, unless the "
         "task needs that control pressed again.",
+        'In "answer", say what to press in this step and what it is for. Do not say which '
+        "window, menu or list it opens, because that can't be seen yet, and do not name "
+        "another control beside it.",
         'If the next step is typing into a field, pick the field and say in "answer" what to '
         "type there. If it is a shortcut key or typing where there is no field to pick, reply "
         'with "box": null and say in "answer" exactly what to do.',

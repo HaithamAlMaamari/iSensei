@@ -166,7 +166,7 @@ def test_a_step_is_asked_in_the_same_words() -> None:
     _, brain = run({"steps": [SHEET]}, picker=[reply(10)], checker=[reply(10)])
     asked = brain.requests[0][1]
     words = (asked.system or "") + text_of(brain, 0)
-    assert hashlib.sha256(words.encode()).hexdigest()[:16] == "612694fc70c35256"
+    assert hashlib.sha256(words.encode()).hexdigest()[:16] == "8e7786fa5b383797"
 
 
 # ------------------------------------------------------------- arriving at a form

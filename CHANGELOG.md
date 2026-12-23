@@ -4,6 +4,10 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
+### Fixed
+
+- The words of a guide step no longer promise which window or menu a button opens. They were sometimes wrong while the pointer was right, as with Writer's **Table** button.
+
 ## [0.1.4] - 2026-12-23
 
 Adds "Guide me step by step" as a preview, for desktop apps and websites in Chrome, and stops LibreOffice Calc's folder paths from being sent to your models.
