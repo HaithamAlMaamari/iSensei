@@ -462,7 +462,7 @@ def cmd_guide(args: argparse.Namespace) -> int:
         saved = {o.case.id: o.decision for o in got}
         cases = [c for c in cases if c.id in saved]
     if args.typing_ahead:
-        cases = [c for c in cases if gb.typed_only(ts, c)]
+        cases = gb.typed_only(ts, cases)
     waiting = gb.missing(ts, tasks)
     print(f"{len(tasks)} tasks, {len({c.run_id for c in cases})} guides ready to ask")
     if waiting:

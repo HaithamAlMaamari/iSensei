@@ -6,7 +6,7 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ### Changed
 
-- Guides move on sooner after you type: while you type in the field iSensei pointed at, it already asks both models for the step after it. The answer counts only if nothing but your text has changed on the screen and both models agree. Otherwise it asks again, as before. In that case the typing step costs one more question.
+- Guides move on sooner after you type: while you type in the field iSensei pointed at, it already asks both models for the step after it. The answer counts only if both models agree, the field holds the value both expected from your question, and nothing else on the screen has changed. Otherwise it asks again, as before. In that case the typing step costs one more question.
 
 ## [0.1.4] - 2026-12-23
 

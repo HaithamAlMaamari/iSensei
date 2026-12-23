@@ -164,6 +164,13 @@ GUIDE_SCHEMA: dict[str, Any] = {
     "required": [*REPLY_SCHEMA["required"], "done", "step_in_words"],
 }
 
+# For the step after a field they are typing in now: also what that field should hold.
+AHEAD_SCHEMA: dict[str, Any] = {
+    **GUIDE_SCHEMA,
+    "properties": {**GUIDE_SCHEMA["properties"], "typed": {"type": ["string", "null"]}},
+    "required": [*GUIDE_SCHEMA["required"], "typed"],
+}
+
 # Asked when a guide reaches a field: is getting here all the person asked for?
 ARRIVAL_SCHEMA: dict[str, Any] = {
     "type": "object",
@@ -334,6 +341,11 @@ STILL_TYPING = (
     "The screenshot is from just before the last of those steps: the person is typing in that "
     "field now, so what it shows is old. Take it that they enter what the task needs there."
 )
+TYPED_VALUE = (
+    'Also reply with "typed": exactly what that field should hold once they have finished typing, '
+    "taken from the task, with a unit only if the field shows one. Set it to null if the task "
+    "leaves the words open or you are not sure."
+)
 
 
 def guide_text(guide: Guide) -> str:
@@ -359,6 +371,8 @@ def guide_text(guide: Guide) -> str:
         'answer false. When it is done, "answer" says in one short sentence what the '
         "person has achieved.",
     ]
+    if guide.still_typing:
+        lines.append(TYPED_VALUE)
     return "\n".join(lines)
 
 
@@ -474,6 +488,7 @@ def parse_reply(text: str, valid_ids: set[int]) -> dict[str, Any]:
         "also_ok": _also_ok(obj.get("also_ok"), valid_ids, box),
         "done": obj.get("done") is True,
         "step_in_words": obj.get("step_in_words") is True,
+        "typed": obj["typed"] if isinstance(obj.get("typed"), str) else None,
     }
 
 

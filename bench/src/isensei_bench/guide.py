@@ -32,7 +32,7 @@ from isensei_sidecar.brain.adapter import RoleOutcome
 from isensei_sidecar.brain.types import ChatResult, Usage
 from isensei_sidecar.point import Decision, PointRequest, StepAhead, decide
 from isensei_sidecar.point.decide import FIELD_TYPES
-from isensei_sidecar.point.step_ahead import only_typed
+from isensei_sidecar.point.step_ahead import only_typed, same_controls
 from isensei_sidecar.point.types import Candidate, Target
 
 from isensei_bench.docs import Meter
@@ -301,14 +301,29 @@ def _typing(
     return before, next(c for c in before.snapshot.candidates if c.id == field)
 
 
-def typed_only(ts: TestSet, case: GuideCase) -> bool:
-    """Whether this step follows typing that changed nothing else on the screen: there the
-    product uses the answer it asked for while the person typed."""
-    was = _typing(ts, case, image=False)
-    if was is None:
-        return False
-    before, field = was
-    return only_typed(before.snapshot, _request(ts, case, image=False).snapshot, field)
+def typed_only(ts: TestSet, cases: Iterable[GuideCase]) -> list[GuideCase]:
+    """The steps that follow typing which changed nothing else on the screen: there the
+    product can use the answer it asked for while the person typed."""
+    known: dict[tuple[str, Lang, int], bool] = {}
+
+    def fits(case: GuideCase) -> bool:
+        # The list first: the pictures take long to decode.
+        for image, same in ((False, same_controls), (True, only_typed)):
+            was = _typing(ts, case, image)
+            if was is None:
+                return False
+            if not same(was[0].snapshot, _request(ts, case, image).snapshot, was[1]):
+                return False
+        return True
+
+    out = []
+    for c in cases:
+        key = (c.task.id, c.ui, c.at)  # the question's language changes no screen
+        if key not in known:
+            known[key] = fits(c)
+        if known[key]:
+            out.append(c)
+    return out
 
 
 async def _ask_ahead(meter: Meter, ts: TestSet, case: GuideCase) -> dict[str, Any]:
