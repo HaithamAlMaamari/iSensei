@@ -348,3 +348,30 @@ mirrored, so the saved boxes are off: No lies where nothing is drawn, and Cancel
 are swapped. An answer that names the right control on them still counts as right in the
 results above, although the place was not. Don't score new answers on these two until they
 are captured again, after 0.1.5.
+
+## 2026-12-24: result on 0.1.5
+
+Every set was asked again of both models at 3e9b4a3, the code of 0.1.5: one answer per
+question, nothing replayed, no key changed after the answers were seen. The result was
+re-scored independently from the result files before publishing.
+
+| Set                                 | Questions in | Cases | Right       | Wrong    | Not sure |
+| ----------------------------------- | ------------ | ----: | ----------- | -------- | -------: |
+| Calc                                | English      |   213 | 97.2% (207) | 0        |        6 |
+| Calc                                | Arabic       |   422 | 96.0% (405) | 0.2% (1) |       16 |
+| Paint, Calculator, Settings, Writer | English      |   351 | 97.4% (342) | 0.9% (3) |        6 |
+| Paint, Calculator, Settings, Writer | Arabic       |   351 | 96.0% (337) | 1.1% (4) |       10 |
+| Guides                              | English      |   467 | 96.4% (450) | 0.4% (2) |       15 |
+| Guides                              | Arabic       |   467 | 94.6% (442) | 1.1% (5) |       20 |
+
+- `writer/table_grid` stands apart: 6 of 6 per language. The bench checks that the grid is
+  chosen. The square named in the words was read by hand.
+- Left out, because the screens above were not captured again: `calc.delete_sheet.ar.001`
+  to `.004` on Calc in Arabic, and step 3 of `calc_new_sheet` there (2 questions). If all 6
+  were wrong, every bar would still be met.
+- The 105 Arabic questions on Writer in English were not asked, as on 16 December.
+- `writer.page.ar.004`: the saved Arabic Page Style screen still has its left margin at the
+  old, wrong place.
+- Company docs: 36 of 39 and 23 of 26 right, 1 wrong, 33 of 33 without a fitting page quiet.
+
+The wrong points are in words in the [0.1.5 release notes](../../docs/releases/v0.1.5.md#test-results).
