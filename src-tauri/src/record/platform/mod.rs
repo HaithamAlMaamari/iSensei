@@ -1,8 +1,9 @@
 //! Platform boundary for watching a person's own clicks and keys: both while they record
 //! a lesson, mouse presses only while iSensei guides them step by step.
 //!
-//! Watching only. Nothing here can send a click or a key, and input that another
-//! program injected is ignored, so a lesson is always what a person did.
+//! Watching only. Nothing here can send a click or a key. A recording ignores input that
+//! another program injected, so a lesson is always what a person did. A guide takes
+//! injected presses: over remote desktop the person's own presses arrive like that.
 //! Typed characters are never reported, only that something was typed.
 //!
 //! Mapping for later: low-level hooks on Windows ↔ CGEventTap (listen-only) on macOS
