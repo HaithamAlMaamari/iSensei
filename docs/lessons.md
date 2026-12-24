@@ -146,8 +146,9 @@ How to read it:
 - Of the 13 times it should have pointed and didn't, 9 were in Arabic with a lesson
   recorded on the English app: 6 of the 14 plain cases of that kind, and 3 with an
   outdated lesson.
-- The test lessons have no pictures. A lesson you record has them, and its steps are
-  checked with the usual setting, not the quicker one this test measured.
+- The test lessons have no pictures. A lesson you record has them, and a question about it
+  is checked with the usual setting, not the quicker one this test measured. In a
+  step-by-step guide, the steps after the first use the quicker setting too.
 - The cases were used before, and the check of the control's kind was built after two of
   them had gone wrong. 0 wrong is what we measured, not proof: the true rate could be up to
   2.9% in English and 2.7% in Arabic.
