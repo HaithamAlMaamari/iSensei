@@ -375,3 +375,8 @@ re-scored independently from the result files before publishing.
 - Company docs: 36 of 39 and 23 of 26 right, 1 wrong, 33 of 33 without a fitting page quiet.
 
 The wrong points are in words in the [0.1.5 release notes](../../docs/releases/v0.1.5.md#test-results).
+
+Recorded lessons, the same day, at 76f3bd8 (the app's code is that of 0.1.5; only the
+bench's dollar stop is newer): 270 cases, 257 right, 0 wrong, 13 without the point they
+should have had. The 5 cases on `calc/delete_sheet.ar` were left out. Table and limits:
+[docs/lessons.md](../../docs/lessons.md#how-well-it-works).

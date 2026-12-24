@@ -127,19 +127,35 @@ off by default, kept so the test bench can measure it (`isensei-bench lessons`).
 
 ## How well it works
 
-Live test on 17 December 2026: 26 lessons in Calc, Writer, Paint, Calculator and
-Windows Settings, asked on every captured screen of their app (275 cases that reach the
-models: right state, wrong dialog or tab, stale lesson, other app language, follow-up
-questions). Method and cases: [bench/](../bench/README.md).
+Live test on version 0.1.5, 24 December 2026: 26 lessons in Calc, Writer, Paint,
+Calculator and Windows Settings, asked on captured screens of their app (270 cases that
+reach the models: right state, wrong dialog or tab, stale lesson, other app language,
+follow-up questions). Method and cases: [bench/](../bench/README.md).
 
 | question language | wrong points | right, all cases | pointed, of cases that should point |
 | ----------------- | ------------ | ---------------- | ----------------------------------- |
-| English           | 0 of 129     | 93.0%            | 79 of 88 (89.8%)                    |
-| Arabic            | 0 of 146     | 90.4%            | 80 of 94 (85.1%)                    |
+| English           | 0 of 129     | 97.7% (126)      | 85 of 88 (96.6%)                    |
+| Arabic            | 0 of 141     | 92.9% (131)      | 84 of 94 (89.4%)                    |
 
 "Right, all cases" counts a correct "no point" as right, as the main pointing test does.
 When no lesson applies, iSensei answers through the normal model path, which this test
 doesn't score.
+
+How to read it:
+
+- Of the 13 times it should have pointed and didn't, 9 were in Arabic with a lesson
+  recorded on the English app: 6 of the 14 plain cases of that kind, and 3 with an
+  outdated lesson.
+- The test lessons have no pictures. A lesson you record has them, and a question about it
+  is checked with the usual setting, not the quicker one this test measured. In a
+  step-by-step guide, the steps after the first use the quicker setting too.
+- The cases were used before, and the check of the control's kind was built after two of
+  them had gone wrong. 0 wrong is what we measured, not proof: the true rate could be up to
+  2.9% in English and 2.7% in Arabic.
+- 5 Arabic cases on one Calc window were left out, because its saved screen is faulty.
+- On 17 December, before a fix to how a lesson is picked: 0 wrong in 275 cases, pointed
+  79 of 88 times in English and 80 of 94 in Arabic. The quicker setting is new since
+  then too, so the change can't be put down to one of them.
 
 Known limits:
 
