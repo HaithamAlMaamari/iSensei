@@ -1,7 +1,7 @@
 //! Windows backend: low-level mouse and keyboard hooks on a thread of their own.
 //! The hooks only read: every event is passed on unchanged, nothing is ever sent,
-//! and events injected by other programs (`LLMHF_INJECTED`, `LLKHF_INJECTED`) are
-//! ignored. Typed characters are reported only as "something was typed".
+//! and a recording ignores events injected by other programs (`LLMHF_INJECTED`,
+//! `LLKHF_INJECTED`). Typed characters are reported only as "something was typed".
 
 use std::sync::Mutex;
 use std::sync::mpsc::{self, Sender};
@@ -35,9 +35,18 @@ enum Sink {
 
 pub struct Backend;
 
-fn send(input: Input) {
+impl Sink {
+    /// A guide takes injected presses too: over remote desktop, and with some
+    /// accessibility tools, that is how the person's own presses arrive. It only looks for
+    /// the next step after one. A lesson must be what a person did, so a recording doesn't.
+    fn takes(&self, injected: bool) -> bool {
+        !injected || matches!(self, Sink::Presses(_))
+    }
+}
+
+fn send(input: Input, injected: bool) {
     if let Ok(slot) = SINK.lock()
-        && let Some(sink) = slot.as_ref()
+        && let Some(sink) = slot.as_ref().filter(|s| s.takes(injected))
     {
         match (sink, input) {
             (Sink::Recording(tx), input) => {
@@ -149,20 +158,19 @@ unsafe extern "system" fn mouse_proc(code: i32, wparam: WPARAM, lparam: LPARAM) 
     if code == HC_ACTION as i32 {
         // SAFETY: for HC_ACTION, lparam points to an MSLLHOOKSTRUCT for this call.
         let info = unsafe { &*(lparam as *const MSLLHOOKSTRUCT) };
-        if info.flags & LLMHF_INJECTED == 0 {
-            let button = match wparam as u32 {
-                WM_LBUTTONDOWN => Some(Button::Left),
-                WM_RBUTTONDOWN => Some(Button::Right),
-                _ => None,
+        let button = match wparam as u32 {
+            WM_LBUTTONDOWN => Some(Button::Left),
+            WM_RBUTTONDOWN => Some(Button::Right),
+            _ => None,
+        };
+        if let Some(button) = button {
+            let click = Input::Click {
+                x: info.pt.x,
+                y: info.pt.y,
+                button,
+                time_ms: info.time,
             };
-            if let Some(button) = button {
-                send(Input::Click {
-                    x: info.pt.x,
-                    y: info.pt.y,
-                    button,
-                    time_ms: info.time,
-                });
-            }
+            send(click, info.flags & LLMHF_INJECTED != 0);
         }
     }
     // SAFETY: passes the event on unchanged.
@@ -173,10 +181,8 @@ unsafe extern "system" fn key_proc(code: i32, wparam: WPARAM, lparam: LPARAM) ->
     if code == HC_ACTION as i32 && matches!(wparam as u32, WM_KEYDOWN | WM_SYSKEYDOWN) {
         // SAFETY: for HC_ACTION, lparam points to a KBDLLHOOKSTRUCT for this call.
         let info = unsafe { &*(lparam as *const KBDLLHOOKSTRUCT) };
-        if info.flags & LLKHF_INJECTED == 0
-            && let Some(input) = classify(info.vkCode as u16)
-        {
-            send(input);
+        if let Some(input) = classify(info.vkCode as u16) {
+            send(input, info.flags & LLKHF_INJECTED != 0);
         }
     }
     // SAFETY: passes the event on unchanged.
@@ -286,6 +292,14 @@ mod tests {
         assert_eq!(key_name(VK_SPACE, false), None);
         assert_eq!(key_name(VK_LEFT, false), None);
         assert_eq!(key_name(VK_LEFT, true).as_deref(), Some("Left"));
+    }
+
+    #[test]
+    fn injected_presses_count_in_a_guide_and_not_in_a_recording() {
+        let guide = Sink::Presses(Box::new(|_, _| {}));
+        let recording = Sink::Recording(mpsc::channel().0);
+        assert!(guide.takes(false) && guide.takes(true));
+        assert!(recording.takes(false) && !recording.takes(true));
     }
 
     #[test]
