@@ -285,16 +285,16 @@ def cmd_lessons(args: argparse.Namespace) -> int:
 
     ts = _ts(args)
     lessons = lb.load_lessons()
-    cases = lb.load_cases()
+    cases = cases_all = lb.load_cases()
     title = "Product path: recorded lessons with both models (shortcut off)"
     if args.results:
         # Saved live runs, scored again and reported together (both stages in one table).
-        heads, outcomes = [], []
+        heads, saved = [], []
         for path in args.results:
             head, got = lb.read_results(path, cases)
             heads.append(head)
-            outcomes += got
-        md = "\n\n".join([lb.report(title, outcomes), "Runs:", lb.runs_line(heads)])
+            saved.append(got)
+        md = "\n\n".join([lb.report(title, lb.merged(saved)), "Runs:", lb.runs_line(heads)])
         print(md)
         if args.out:
             args.out.write_text(md + "\n", encoding="utf-8", newline="\n")
@@ -304,6 +304,18 @@ def cmd_lessons(args: argparse.Namespace) -> int:
         cases = [c for c in cases if c.kind in lb.STAGES[args.stage]]
     if args.kind:
         cases = [c for c in cases if c.kind in args.kind.split(",")]
+    if args.app:
+        cases = [c for c in cases if c.screen.split("/")[0] in args.app.split(",")]
+    if args.lang:
+        cases = [c for c in cases if c.lang == args.lang]
+    if args.skip_screen:
+        cases = [c for c in cases if c.screen not in args.skip_screen.split(",")]
+    spent_before = 0.0
+    if args.after:
+        earlier = [lb.read_results(path, cases_all)[1] for path in args.after]
+        spent_before = sum(o.dollars for got in earlier for o in got)
+        done = {o.case.id for o in lb.merged(earlier) if not o.missing}
+        cases = [c for c in cases if c.id not in done]
     if args.limit:
         cases = cases[: args.limit]
     n, cost = lb.live_cost(ts, lessons, cases)
@@ -322,7 +334,11 @@ def cmd_lessons(args: argparse.Namespace) -> int:
             f"models, about ${cost:.2f} at most (--live --yes)."
         )
         return 0
-    print(f"live run: {n} of {len(cases)} cases reach the models, about ${cost:.2f} at most")
+    cases = [c for c in cases if lb.reaches_lesson(lessons[c.lesson], lb.screen_of(ts, c))]
+    print(
+        f"live run: {n} cases, about ${cost:.2f} at most; ${spent_before:.2f} spent before, "
+        f"stops before ${args.cap:.2f} in all"
+    )
     if not args.yes:
         print("add --yes to spend it")
         return 2
@@ -332,18 +348,29 @@ def cmd_lessons(args: argparse.Namespace) -> int:
     brain = Brain(load_config(args.config), KeyringStore())
     label = args.label or f"lessons-{args.stage or 'all'}-{dt.datetime.now():%Y%m%d-%H%M}"
     out = args.out or RESULTS_DIR / f"{_slug(label)}.jsonl"
-    selection = {"stage": args.stage, "kind": args.kind, "limit": args.limit}
-    head = lb.header(label, lb.describe_brain(brain), selection)
+    names = ("stage", "kind", "app", "lang", "skip_screen", "limit")
+    selection = {k: getattr(args, k) for k in names}
+    head = lb.header(label, lb.describe_brain(brain), selection, args.cap)
 
-    def progress(done: int, total: int) -> None:
+    def progress(done: int, total: int, spent: float) -> None:
         if done % 10 == 0 or done == total:
-            print(f"  {done}/{total}", flush=True)
+            print(f"  {done}/{total}, ${spent_before + spent:.2f}", flush=True)
 
-    outcomes = lb.run_live(brain, ts, lessons, cases, progress, max_wrong=args.max_wrong)
-    if len(outcomes) < len(cases):
-        print(f"stopped after {len(outcomes)} cases: more than {args.max_wrong} wrong")
-    lb.write_results(out, head, outcomes)
-    md = "\n\n".join([lb.report(title, outcomes), "Runs:", lb.runs_line([head])])
+    results = lb.ResultsFile(out, head)
+    run = lb.run_live(
+        brain,
+        ts,
+        lessons,
+        cases,
+        progress,
+        max_wrong=args.max_wrong,
+        cap=args.cap - spent_before,
+        sink=results.case,
+    )
+    results.close(run)
+    if run.stopped:
+        print(f"stopped after {len(run.outcomes)} of {len(cases)} cases: {run.stopped}")
+    md = "\n\n".join([lb.report(title, run.outcomes), "Runs:", lb.runs_line([head])])
     out.with_suffix(".md").write_text(md + "\n", encoding="utf-8", newline="\n")
     print(md)
     print(f"wrote {out}\nwrote {out.with_suffix('.md')}")
@@ -726,6 +753,21 @@ def parser() -> argparse.ArgumentParser:
     les.add_argument("--kind", help="only these case kinds, comma separated")
     les.add_argument(
         "--max-wrong", type=int, default=None, help="live: stop once more points are wrong"
+    )
+    les.add_argument("--app", help="only these apps, comma separated")
+    les.add_argument("--lang", choices=["en", "ar"], help="only questions in this language")
+    les.add_argument(
+        "--skip-screen", help="leave out these screens, comma separated, e.g. calc/delete_sheet.ar"
+    )
+    les.add_argument(
+        "--cap", type=float, default=12.0, help="live: stop before spending more, --after included"
+    )
+    les.add_argument(
+        "--after",
+        type=Path,
+        nargs="+",
+        metavar="JSONL",
+        help="live: go on from saved runs; answered cases aren't asked again",
     )
     les.add_argument("--limit", type=int, default=0)
     les.add_argument("--config", type=Path, help="models config (live)")
