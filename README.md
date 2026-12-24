@@ -56,7 +56,7 @@ Full guide: [docs/installing.md](docs/installing.md).
 
 iSensei is Windows 10 and 11 only, takes typed questions only (it can read its answers aloud), and can't see apps running as administrator. A question costs about 4 US cents with the default models.
 
-Recorded lessons are a preview: in our lesson test they pointed wrong 0 times in 275 cases, but pointed when they should only 89.8% of the time in English and 85.1% in Arabic (tested on 17 December 2026, before a later fix to how a lesson is picked), and a lesson recorded with the app in one language often says "not sure" on the other. Details: [docs/lessons.md](docs/lessons.md).
+Recorded lessons are a preview: asked on version 0.1.5, they pointed wrong 0 times in 270 cases, and pointed when they should 85 of 88 times in English and 84 of 94 in Arabic. A lesson recorded with the app in one language often says "not sure" on the other (6 of 14 here). Details: [docs/lessons.md](docs/lessons.md).
 
 Company docs answers are a preview. In the 0.1.5 test (98 questions, 5 apps) they were right 36 of 39 times in English and 23 of 26 in Arabic on questions that have a page, with 1 wrong answer in Arabic and none in English; all 33 questions without a fitting page got no docs answer. When a page's next control isn't on screen yet, iSensei answers as a best guess instead of from the page. Details: [docs/company-docs.md](docs/company-docs.md).
 
