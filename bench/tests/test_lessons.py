@@ -206,7 +206,8 @@ def test_live_run_stops_once_too_many_points_are_wrong(
     replies = [pick, point] * len(picked)
     brain = ReplayBrain({"picker": replies, "checker": replies})
     out = lb.run_live(brain, real, lessons, picked, max_wrong=0)
-    assert len(out) == 1 and out[0].verdict == "wrong"
+    assert len(out.outcomes) == 1 and out.outcomes[0].verdict == "wrong"
+    assert out.stopped == "1 wrong points"
     assert set(lb.STAGES["risky"]) | set(lb.STAGES["normal"]) == set(lb.KINDS) - {"wrong_app"}
 
 
@@ -269,3 +270,61 @@ def test_live_results_are_saved_and_can_be_reported_again(
     assert "Should have pointed, did not:" in md
     assert "lesson: picker calc-decimal-places, checker none" in md
     assert "checker google:y" in lb.runs_line([head2])
+
+
+def test_live_run_keeps_under_the_dollar_cap_and_can_go_on(
+    real: TestSet,
+    lessons: dict[str, Lesson],
+    cases: list[lb.LessonCase],
+    tmp_path: Path,
+) -> None:
+    """A run stops before a case that could pass the cap, keeps what was answered, and
+    leaves a case without a reply from both models to be asked again."""
+    case = _case(cases, "calc-decimal-places", "calc/fc_numbers.en")
+    try:
+        lb.screen_of(real, case)
+    except DataError:
+        pytest.skip("calc/fc_numbers.en is not captured")
+    agree = json.dumps({"lesson": "calc-decimal-places", "confidence": "high"})
+    other = json.dumps({"lesson": None, "confidence": "high"})
+    replies = {"picker": [agree] * 9, "checker": [other] * 9}
+
+    run = lb.run_live(ReplayBrain(replies), real, lessons, [case], cap=0.03)
+    assert not run.outcomes and run.stopped.startswith("dollar cap")
+
+    run = lb.run_live(ReplayBrain(replies), real, lessons, [case], cap=0.05)
+    assert len(run.outcomes) == 1 and not run.stopped and not run.outcomes[0].missing
+
+    silent = ReplayBrain({"picker": [agree] * 9, "checker": []})
+    lost = lb.run_live(silent, real, lessons, [case] * 5)
+    assert len(lost.outcomes) == 3 and "without a reply" in lost.stopped
+    assert all(o.missing for o in lost.outcomes)
+    assert lb.merged([run.outcomes, lost.outcomes]) == run.outcomes
+    assert lb.merged([lost.outcomes, run.outcomes]) == run.outcomes
+
+    path = tmp_path / "run.jsonl"
+    lb.write_results(path, lb.header("t", {}, {}), run.outcomes)
+    with pytest.raises(FileExistsError):
+        lb.write_results(path, lb.header("t", {}, {}), run.outcomes)
+
+
+def test_what_counts_as_a_missing_reply(cases: list[lb.LessonCase]) -> None:
+    def outcome(*rounds: dict[str, str | None]) -> lb.Outcome:
+        picks = [
+            {"kind": "x", "picks": [{"role": r, "error": e} for r, e in x.items()]} for x in rounds
+        ]
+        return lb.Outcome(cases[0], None, None, "none/x", {"rounds": picks[1:]}, picks[0])
+
+    both: dict[str, str | None] = {"picker": None, "checker": None}
+    assert not outcome(both, both).missing
+    # The optional grounder has no key: both models did answer.
+    assert not outcome(both, both, {"grounder": "no_key"}).missing
+    assert outcome(both, {"picker": None, "checker": "timeout"}).missing
+    assert outcome(both, {"picker": None, "checker": "no_key"}, {"grounder": "no_key"}).missing
+    assert outcome({"picker": "timeout", "checker": None}).missing
+    # A quick check that failed and was asked again is the app's own way.
+    assert not outcome(both, {"picker": None, "checker": "timeout"}, {"checker": None}).missing
+    # A reply that came but couldn't be read is an answer, listed in the report.
+    odd = outcome(both, {"picker": None, "checker": "bad_reply"})
+    assert not odd.missing and odd.unreadable
+    assert "couldn't be read (scored as it fell): 1" in lb.report("t", [odd])

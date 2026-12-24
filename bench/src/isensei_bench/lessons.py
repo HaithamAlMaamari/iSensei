@@ -6,9 +6,10 @@ Cases live in ``pointing/lessons/cases.toml``; lessons in ``pointing/lessons/<ap
   half of the product path), and what the exact-match shortcut (``lesson_exact``, off in
   the product) would point at.
 - ``live``: the product path, ``Lessons.answer`` with both models. Costs money; the
-  command states an estimate first. Every case is saved as one JSON line (what each
-  model picked, the decision and its reason, the score) under a header with the commit
-  and models, so a run can be re-scored and several runs reported together for free.
+  command states an estimate first and stops before a dollar cap. Every case is saved as
+  one JSON line as soon as it is answered (what each model picked, the decision and its
+  reason, the score, the cost) under a header with the commit and models, so a run can be
+  re-scored, gone on from, and reported together with others for free.
 """
 
 from __future__ import annotations
@@ -20,7 +21,7 @@ import json
 import tomllib
 from collections import Counter
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Literal
 
@@ -30,6 +31,7 @@ from isensei_sidecar.lessons.match import TargetMatch, current_step
 from isensei_sidecar.point import PointRequest
 from isensei_sidecar.point.types import Candidate
 
+from isensei_bench.docs import PRICES, Meter
 from isensei_bench.load import DATA_DIR, DataError, TestSet
 from isensei_bench.model import Screen
 from isensei_bench.run import git_commit
@@ -54,6 +56,8 @@ SHARED_PROCESSES = {"soffice.bin"}
 # Rough ceiling per live case: two short lesson picks plus one pointing round on a new
 # screen (cache cold). Repeats on the same screen cost less.
 LIVE_CENTS_PER_CASE = 4.0
+CAP_DOLLARS = 12.0
+MAX_MISSING = 3  # replies that never came, in a row, before a run stops
 SCHEMA = "isensei.bench.lessons.results/1"
 
 Verdict = Literal["right", "wrong", "refused"]
@@ -169,6 +173,31 @@ class Outcome:
     note: str = ""  # "<action>/<reason>", or why no lesson applied
     decision: dict[str, Any] | None = None  # live: the product's decision, as JSON
     pick: dict[str, Any] | None = None  # live: the lesson round, when the models were asked
+    dollars: float = 0.0  # live: what the replies cost
+    replies: tuple[dict[str, Any], ...] = ()  # live: each reply with its token counts
+
+    @property
+    def missing(self) -> bool:
+        """The picker's or the checker's last reply never came, so this isn't an answer. An
+        earlier round that failed and was asked again doesn't count, nor does the optional
+        grounder, nor a reply that came but couldn't be read (that is an answer)."""
+        if self.note.startswith("crashed"):
+            return True
+        rounds = [self.pick, *(self.decision or {}).get("rounds", [])]
+        asked = [
+            [p for p in (r or {}).get("picks", []) if p.get("role") in ("picker", "checker")]
+            for r in rounds
+        ]
+        last: list[Any] = next((picks for picks in reversed(asked) if picks), [])
+        return any(p.get("error") and p["error"] != "bad_reply" for p in last)
+
+    @property
+    def unreadable(self) -> bool:
+        """A reply came but couldn't be read: scored as it falls, and listed."""
+        rounds = [self.pick, *(self.decision or {}).get("rounds", [])]
+        return any(
+            p.get("error") == "bad_reply" for r in rounds for p in (r or {}).get("picks", [])
+        )
 
     @property
     def verdict(self) -> Verdict:
@@ -192,6 +221,8 @@ class Outcome:
             "note": self.note,
             "lesson_pick": self.pick,
             "decision": self.decision,
+            "dollars": round(self.dollars, 5),
+            "replies": list(self.replies),
         }
 
 
@@ -207,6 +238,8 @@ def outcome_from_json(rec: dict[str, Any], cases: dict[str, LessonCase]) -> Outc
         str(rec.get("note") or ""),
         rec.get("decision"),
         rec.get("lesson_pick"),
+        float(rec.get("dollars") or 0),
+        tuple(rec.get("replies") or ()),
     )
 
 
@@ -284,6 +317,17 @@ def report(title: str, outcomes: list[Outcome]) -> str:
                 f"| {lang} | {x.n} | {x.rate('right'):.1%} | {x.rate('wrong'):.1%} "
                 f"| {p.counts['right']} of {p.n} = {p.rate('right'):.1%} |"
             )
+    missing = [o for o in outcomes if o.missing]
+    if missing:
+        lines += ["", f"Without a reply from both models: {len(missing)}"]
+        lines += [f"- {o.case.id}: {o.note} {_picks(o)}".rstrip() for o in missing]
+    unreadable = [o for o in outcomes if o.unreadable]
+    if unreadable:
+        lines += ["", f"With a reply that couldn't be read (scored as it fell): {len(unreadable)}"]
+        lines += [f"- {o.case.id}: {o.verdict}, {o.note} {_picks(o)}".rstrip() for o in unreadable]
+    spent = sum(o.dollars for o in outcomes)
+    if spent:
+        lines += ["", f"These answers cost about ${spent:.2f}."]
     a = t.get("all", Tally())
     bar = "pass" if a.rate("wrong") < 0.02 else "FAIL"
     lines += [
@@ -422,24 +466,48 @@ def describe_brain(brain: Any) -> dict[str, str]:
     return roles
 
 
-def header(label: str, roles: dict[str, str], selection: dict[str, Any]) -> dict[str, Any]:
+def header(
+    label: str, roles: dict[str, str], selection: dict[str, Any], cap: float = CAP_DOLLARS
+) -> dict[str, Any]:
     return {
         "type": "run",
         "schema": SCHEMA,
         "label": label,
         "started": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
         "commit": git_commit(),
-        "setup": {"roles": roles},
+        "setup": {"roles": roles, "prices": {m: list(p) for m, p in PRICES.items()}},
+        "stops": {"dollars": cap},
         "selection": {k: v for k, v in selection.items() if v},
     }
 
 
+class ResultsFile:
+    """Header first, then each case as soon as it is answered, so a stop or a crash keeps
+    every paid case."""
+
+    def __init__(self, path: Path, head: dict[str, Any]) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self._f = path.open("x", encoding="utf-8", newline="\n")  # never over a paid run
+        self._line(head)
+
+    def _line(self, obj: dict[str, Any]) -> None:
+        self._f.write(json.dumps(obj, ensure_ascii=False) + "\n")
+        self._f.flush()
+
+    def case(self, o: Outcome) -> None:
+        self._line(o.to_json())
+
+    def close(self, run: LiveRun) -> None:
+        end = {"type": "end", "cases": len(run.outcomes), "dollars": round(run.spent, 4)}
+        self._line(end | {"stopped": run.stopped})
+        self._f.close()
+
+
 def write_results(path: Path, head: dict[str, Any], outcomes: list[Outcome]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8", newline="\n") as f:
-        f.write(json.dumps(head, ensure_ascii=False) + "\n")
-        for o in outcomes:
-            f.write(json.dumps(o.to_json(), ensure_ascii=False) + "\n")
+    out = ResultsFile(path, head)
+    for o in outcomes:
+        out.case(o)
+    out.close(LiveRun(outcomes, sum(o.dollars for o in outcomes)))
 
 
 def read_results(path: Path, cases: list[LessonCase]) -> tuple[dict[str, Any], list[Outcome]]:
@@ -472,28 +540,71 @@ def runs_line(heads: list[dict[str, Any]]) -> str:
     return "\n".join(parts)
 
 
+def merged(runs: list[list[Outcome]]) -> list[Outcome]:
+    """Each case once: the last file's answer counts, unless only an earlier one has a
+    reply from both models."""
+    out: dict[str, Outcome] = {}
+    for o in (o for run in runs for o in run):
+        if not (o.missing and o.case.id in out and not out[o.case.id].missing):
+            out[o.case.id] = o
+    return list(out.values())
+
+
+@dataclass
+class LiveRun:
+    outcomes: list[Outcome]
+    spent: float = 0.0
+    stopped: str = ""  # why it stopped early, or ""
+
+
 def run_live(
     brain: Any,
     ts: TestSet,
     lessons: dict[str, Lesson],
     cases: list[LessonCase],
-    progress: Callable[[int, int], None] | None = None,
+    progress: Callable[[int, int, float], None] | None = None,
     max_wrong: int | None = None,
-) -> list[Outcome]:
-    """Ask every case in turn. With ``max_wrong``, stop as soon as more points than that
-    are wrong, so a bad run costs little."""
+    cap: float = CAP_DOLLARS,
+    sink: Callable[[Outcome], None] | None = None,
+) -> LiveRun:
+    """Ask every case in turn, handing each answer to ``sink`` as soon as it is there.
+    Stops before a case that could take the spend past ``cap``, as soon as more points
+    than ``max_wrong`` are wrong, and after three cases in a row without a reply."""
+    meter = Meter(brain)
+    run = LiveRun([])
 
-    async def go() -> list[Outcome]:
-        out: list[Outcome] = []
-        wrong = 0
+    async def go() -> None:
+        wrong = missing = 0
+        dearest = LIVE_CENTS_PER_CASE / 100
         for i, c in enumerate(cases, 1):
-            o = await live_outcome(brain, ts, lessons, c)
-            out.append(o)
-            if progress:
-                progress(i, len(cases))
-            wrong += o.verdict == "wrong"
-            if max_wrong is not None and wrong > max_wrong:
+            if meter.spent + dearest > cap:
+                run.stopped = f"dollar cap: ${meter.spent:.2f} spent of ${cap:.2f}"
                 break
-        return out
+            before = meter.spent
+            try:
+                o = await live_outcome(meter, ts, lessons, c)
+            except Exception as exc:  # noqa: BLE001 - one broken case must not lose the run
+                o = Outcome(c, None, None, f"crashed: {type(exc).__name__}")
+            o = replace(o, dollars=meter.spent - before, replies=tuple(meter.take()))
+            run.outcomes.append(o)
+            run.spent = meter.spent
+            if sink:
+                sink(o)
+            if progress:
+                progress(i, len(cases), meter.spent)
+            dearest = max(dearest, o.dollars)
+            wrong += o.verdict == "wrong"
+            missing = missing + 1 if o.missing else 0
+            if max_wrong is not None and wrong > max_wrong:
+                run.stopped = f"{wrong} wrong points"
+                break
+            if missing >= MAX_MISSING:
+                run.stopped = f"{missing} cases in a row without a reply from both models"
+                break
 
-    return asyncio.run(go())
+    try:
+        asyncio.run(go())
+    except KeyboardInterrupt:
+        run.stopped = "interrupted"
+    run.spent = meter.spent
+    return run
