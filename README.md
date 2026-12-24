@@ -25,7 +25,7 @@ Asked on version 0.1.5 (24 December 2026), on saved screens, each question once:
 The bar is counted for Calc alone, and for the other four apps together: 351 questions per language, 97.4% right in English and 96.0% in Arabic, 3 and 4 wrong points. Both pass. That is about the same as in 0.1.2.
 
 - "Under 2% wrong" is what we measured, not proof: with 3 and 4 wrong of 351, the true rate could be up to 2.5% in English and 2.9% in Arabic.
-- The screens were saved on 11 and 16 December, and the questions were used in earlier tests. Later changes in how iSensei reads screens are not in these figures.
+- The screens were saved on 11 and 16 December, and the questions were used in earlier tests, and part of the answer key was corrected in December, before this test. Later changes in how iSensei reads screens are not in these figures.
 - Arabic questions were asked on Calc in English and in Arabic, on Writer in Arabic, and on the three Windows apps in English.
 - Four Arabic questions on one Calc window were left out, because its saved screen is faulty.
 - Writer's table grid was tested apart: 6 of 6 right in each language.
