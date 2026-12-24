@@ -178,13 +178,26 @@ class Outcome:
 
     @property
     def missing(self) -> bool:
-        """A model's last reply never came or couldn't be read, so this isn't an answer.
-        An earlier round that failed and was asked again doesn't count."""
+        """The picker's or the checker's last reply never came, so this isn't an answer. An
+        earlier round that failed and was asked again doesn't count, nor does the optional
+        grounder, nor a reply that came but couldn't be read (that is an answer)."""
         if self.note.startswith("crashed"):
             return True
-        rounds = [r for r in (self.decision or {}).get("rounds", []) if r.get("picks")]
-        last = rounds[-1] if rounds else self.pick
-        return any(p.get("error") for p in (last or {}).get("picks", []))
+        rounds = [self.pick, *(self.decision or {}).get("rounds", [])]
+        asked = [
+            [p for p in (r or {}).get("picks", []) if p.get("role") in ("picker", "checker")]
+            for r in rounds
+        ]
+        last: list[Any] = next((picks for picks in reversed(asked) if picks), [])
+        return any(p.get("error") and p["error"] != "bad_reply" for p in last)
+
+    @property
+    def unreadable(self) -> bool:
+        """A reply came but couldn't be read: scored as it falls, and listed."""
+        rounds = [self.pick, *(self.decision or {}).get("rounds", [])]
+        return any(
+            p.get("error") == "bad_reply" for r in rounds for p in (r or {}).get("picks", [])
+        )
 
     @property
     def verdict(self) -> Verdict:
@@ -308,6 +321,10 @@ def report(title: str, outcomes: list[Outcome]) -> str:
     if missing:
         lines += ["", f"Without a reply from both models: {len(missing)}"]
         lines += [f"- {o.case.id}: {o.note} {_picks(o)}".rstrip() for o in missing]
+    unreadable = [o for o in outcomes if o.unreadable]
+    if unreadable:
+        lines += ["", f"With a reply that couldn't be read (scored as it fell): {len(unreadable)}"]
+        lines += [f"- {o.case.id}: {o.verdict}, {o.note} {_picks(o)}".rstrip() for o in unreadable]
     spent = sum(o.dollars for o in outcomes)
     if spent:
         lines += ["", f"These answers cost about ${spent:.2f}."]
