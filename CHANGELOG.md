@@ -4,11 +4,15 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-24
+
+First answers come sooner, and LibreOffice in Arabic is read more exactly. No new features.
+
 ### Changed
 
-- Most first answers come about a second and a half sooner: Gemini checks an ordinary question with less thinking first, as it already does in a guide, and is asked again with its usual thinking when the two models don't agree. Both must still agree before iSensei points. When they don't agree, about 1 answer in 10 in our test, it takes about 3 seconds longer than before. Lesson steps and company docs are asked as before.
+- First answers come about 1 to 1.5 seconds sooner in the middle of our tests, measured on different days: Gemini checks an ordinary question with less thinking first, as it already does in a guide, and is asked again with its usual thinking when the two models don't agree. Both must still agree before iSensei points. When they don't agree, about 1 answer in 10 in our test, it takes about 3 seconds longer than before. Lesson steps and company docs are asked as before.
 - When your question gives no size for a Writer table ("a big table"), iSensei still points at 2 by 2, and now tells you to press a square further along or down for a bigger one.
-- After you type and pause in a guide, the next step comes about half a second sooner: the app already had 3 seconds to react, so iSensei no longer waits for it again.
+- After you type and pause in a guide, iSensei waits half a second less before it looks for the next step: the app already had 3 seconds to react.
 - The first answer after iSensei starts comes sooner: it loads the libraries for your models in the background at start, where the first question used to wait for them.
 
 ### Fixed
@@ -18,7 +22,7 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 - Recording a lesson in LibreOffice in Arabic: a click on a toolbar button is saved as that button, not as the one at the mirrored place. When a small window closes on the very first click in it, or has too little text to tell which way it is drawn, that click is left out and counted under the recording as not saved. So are clicks on the entries of an open menu: don't record a task that goes through menus there yet.
 - Recording a lesson: a click on something with no name, no ID and no text near it is left out and counted. It used to be saved as a step without a name.
 - In a guide, the words beside Writer's **Table** button now say that a grid of squares opens. They sometimes said the Insert Table window would open. The pointer was right.
-- LibreOffice in Arabic: the Left, Right and Gutter margins in Writer's Page Style window are now read where they are drawn. Their boxes were put on the lists beside them, because those lists hold the same words, so iSensei could not point at them. The Indent field in Calc's Format Cells window had the same fault, and so did the result field in Insert Function.
+- LibreOffice in Arabic: the Left, Right and Gutter margins in Writer's Page Style window are now read where they are drawn. Their boxes were put on the lists beside them, because those lists hold the same words, so iSensei could not point at them. Six more controls had the same fault: Name and Category in Page Style, and in Calc Indent in Format Cells, the result field in Insert Function, the first column list in Sort and Find All in Find and Replace.
 - LibreOffice in Arabic: small windows are read where they are drawn after you move them. LibreOffice mirrors their controls around the middle of the window they were opened from, and iSensei turned them back around the middle of the small one, so it could point beside a control or at another one. If the text on the screen doesn't fit, iSensei leaves that window's controls out. The entries of an open list in such a window are read where they are drawn too, and a control behind the list is left out.
 
 ## [0.1.4] - 2026-12-23
@@ -133,7 +137,8 @@ First release, for Windows 10 and 11.
 - Per-user installer (no administrator rights), in English and Arabic.
 - Accuracy on the LibreOffice Calc test set (213 questions per language): English 96.7% right and 0% wrong, Arabic 93.9% right and 0.5% wrong.
 
-[Unreleased]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.4...HEAD
+[Unreleased]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.5...HEAD
+[0.1.5]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.0...v0.1.2
