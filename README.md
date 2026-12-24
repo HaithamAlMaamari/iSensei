@@ -12,24 +12,27 @@ An AI teacher for Windows that points at the button you need and tells you what 
 
 Two models from different companies must agree on the control before iSensei points. If they don't, it says "not sure". The bar, per language: at least 90% right and under 2% wrong. "Not sure" never counts as wrong.
 
-Asked live on version 0.1.3 (21 December 2026):
+Asked on version 0.1.5 (24 December 2026), on saved screens, each question once:
 
-| App              | Questions (EN / AR) | English right | Arabic right | Wrong (EN / AR) |
-| ---------------- | ------------------: | ------------: | -----------: | --------------: |
-| LibreOffice Calc |         213 / 426\* |         96.2% |        96.2% |           0 / 1 |
-| Paint\*\*        |             82 / 82 |         98.8% |        97.6% |           1 / 2 |
+| App                | Questions (EN / AR) | English right | Arabic right | Wrong (EN / AR) |
+| ------------------ | ------------------: | ------------: | -----------: | --------------: |
+| LibreOffice Calc   |           213 / 422 |         97.2% |        96.0% |           0 / 1 |
+| Paint              |             82 / 82 |         98.8% |        98.8% |           1 / 1 |
+| Calculator         |             87 / 87 |         97.7% |        97.7% |           1 / 2 |
+| Windows Settings   |             83 / 83 |         96.4% |        90.4% |           0 / 1 |
+| LibreOffice Writer |             99 / 99 |         97.0% |        97.0% |           1 / 0 |
 
-\* The 213 Arabic questions were asked twice: with Calc in English and with Calc in Arabic. \*\* Arabic questions on Paint were asked on Paint in English, as in the 0.1.2 test.
+The bar is counted for Calc alone, and for the other four apps together: 351 questions per language, 97.4% right in English and 96.0% in Arabic, 3 and 4 wrong points. Both pass. That is about the same as in 0.1.2.
 
-Calc passes the bar in both languages. Paint is part of a four-app set (Paint, Calculator, Windows Settings, LibreOffice Writer) whose bar is counted over all four apps together; only Paint was asked again for 0.1.3, so that set is not re-proven for this version.
+- "Under 2% wrong" is what we measured, not proof: with 3 and 4 wrong of 351, the true rate could be up to 2.5% in English and 2.9% in Arabic.
+- The screens were saved on 11 and 16 December, and the questions were used in earlier tests. Later changes in how iSensei reads screens are not in these figures.
+- Arabic questions were asked on Calc in English and in Arabic, on Writer in Arabic, and on the three Windows apps in English.
+- Four Arabic questions on one Calc window were left out, because its saved screen is faulty.
+- Writer's table grid was tested apart: 6 of 6 right in each language.
 
-Calculator, Windows Settings and LibreOffice Writer were not re-tested for 0.1.3. Their latest result is from the 0.1.2 test, counted together with Paint: 351 questions per language, 97.2% right in English and 95.4% in Arabic, 2 and 4 wrong points. That run replayed earlier answers through the current rules, part of its answer key was fixed after the first run, and Arabic questions on the Windows apps ran with Windows in English: [bench/pointing/CHANGES.md](bench/pointing/CHANGES.md).
+Step-by-step guides, company docs and recorded lessons have their own tests: see [Limits](#limits).
 
-For 0.1.4, 100 questions on screens it now reads differently were asked again: 95 right, 1 wrong, 4 "not sure". The full test was not repeated.
-
-For 0.1.5, which checks a first answer in a quicker way, 100 saved questions were asked fresh: 93 right, none wrong, 7 "not sure" (English 23 of 25, Arabic 70 of 75), nearly all of them in Chrome and Writer. The full test was not repeated: [0.1.5 release notes](docs/releases/v0.1.5.md#test-results).
-
-One PC and screen size. The 0.1.3 wrong points are listed in the [0.1.3 release notes](docs/releases/v0.1.3.md#test-results).
+All wrong points are listed in the [0.1.5 release notes](docs/releases/v0.1.5.md#test-results). One PC and screen size.
 
 ## Get started
 
@@ -53,11 +56,11 @@ Full guide: [docs/installing.md](docs/installing.md).
 
 iSensei is Windows 10 and 11 only, takes typed questions only (it can read its answers aloud), and can't see apps running as administrator. A question costs about 4 US cents with the default models.
 
-Recorded lessons are a preview: in our lesson test they pointed wrong 0 times in 275 cases, but pointed when they should only 89.8% of the time in English and 85.1% in Arabic (measured before a later fix to how a lesson is picked), and a lesson recorded with the app in one language often says "not sure" on the other. Details: [docs/lessons.md](docs/lessons.md).
+Recorded lessons are a preview: in our lesson test they pointed wrong 0 times in 275 cases, but pointed when they should only 89.8% of the time in English and 85.1% in Arabic (tested on 17 December 2026, before a later fix to how a lesson is picked), and a lesson recorded with the app in one language often says "not sure" on the other. Details: [docs/lessons.md](docs/lessons.md).
 
-Company docs answers are a preview. In the 0.1.3 docs test (98 questions, 5 apps, asked live on the release code) they were right 35 of 39 times in English and 24 of 26 in Arabic on questions that have a page, with 1 wrong answer in Arabic and none in English; all 33 questions that should get no docs answer got none. When a page's next control isn't on screen yet, iSensei answers as a best guess instead of from the page. Details: [docs/company-docs.md](docs/company-docs.md).
+Company docs answers are a preview. In the 0.1.5 test (98 questions, 5 apps) they were right 36 of 39 times in English and 23 of 26 in Arabic on questions that have a page, with 1 wrong answer in Arabic and none in English; all 33 questions without a fitting page got no docs answer. When a page's next control isn't on screen yet, iSensei answers as a best guess instead of from the page. Details: [docs/company-docs.md](docs/company-docs.md).
 
-Step-by-step guides are a preview. In the main test, 512 questions on saved screens, English was right 247 of 256 times with 2 wrong, and Arabic 246 of 256 with 3 wrong. All 5 wrong answers were on a last screen: it kept pointing when it should have said the task was done. Guides work best when you name the menu or the button: on 76 new Calc and Writer questions that don't, English was right 34 of 38 times with 2 wrong, and Arabic 33 of 38 with 3 wrong, below our bar. On 56 more, English was right 28 of 28 times and Arabic 27 of 28, with none wrong. On 0.1.4, 11 live guides in Writer and on a made-up website all finished, with 36 of 36 steps right. A test script made the presses, and 11 guides are too few to show that under 2% are wrong. All figures: [0.1.4 release notes](docs/releases/v0.1.4.md#test-results).
+Step-by-step guides are a preview. In the 0.1.5 test, 467 questions per language on saved screens, English was right 96.4% of the time with 2 wrong, and Arabic 94.6% with 5 wrong. 95 of 111 guides in English and 90 of 111 in Arabic ran to the end without a stop. Guides work best when you name the menu or the button: Arabic goals that name none had 4 wrong of 147 (2.7%), above our 2% bar on their own. 11 live guides in Writer and on a made-up website all finished, with 36 of 36 points right, but 11 are too few to show that under 2% are wrong. All figures: [0.1.5 release notes](docs/releases/v0.1.5.md#test-results).
 
 ## Roadmap
 
