@@ -15,7 +15,8 @@ app and we don't claim the 90% bar for them yet. Figures and limits:
 ## Where lessons live
 
 One folder per lesson, under `lessons/` in the iSensei data folder
-(`%APPDATA%\iSensei\lessons` on Windows). To add more folders, for example a git repo
+(`%APPDATA%\iSensei\lessons` on Windows). **Open folder** under Recorded lessons in the
+main window opens it. To add more folders, for example a git repo
 of your team's lessons, set `ISENSEI_LESSONS_DIRS` to a list of folders separated like
 `PATH`. New recordings are saved in the first folder.
 
@@ -188,8 +189,9 @@ Known limits:
 
 Recording only watches: iSensei notes which control the teacher clicked, in one app
 window, and cuts a small picture around it. The click position is used for the picture
-and then dropped. Typed text is never kept, only that the teacher typed into a field;
-shortcut keys are kept (AltGr characters count as typing). Password and hidden fields,
+and then dropped. What the teacher types on the keyboard is never kept, only that they typed into a field;
+shortcut keys are kept (AltGr characters count as typing). A picture can show text that is
+already on the screen, such as what a field held when it was clicked. Password and hidden fields,
 and secret-looking text on screen such as a card number, are painted over in the picture.
 Nothing is written until the teacher stops, and cancelling throws everything away.
 After stopping, one model call drafts the step wording in English and Arabic; if it

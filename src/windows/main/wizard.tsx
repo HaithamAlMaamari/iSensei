@@ -15,7 +15,9 @@ import {
   keyProblemKey,
   keySteps,
   missingSetupKeys,
+  modelChecks,
   type KeyStep,
+  type ModelCheck,
 } from "./setup";
 
 // First-run setup (v0.1.1): a short guided walk through the API keys a new user
@@ -96,19 +98,10 @@ export async function tryAndSaveKey(
   return { saved: true, error };
 }
 
-/** Where each required key stands on the last step. */
-type KeyCheck = "checking" | "ok" | "missing" | CmdError;
+/** Where each required model stands on the last step. */
+type CheckState = "checking" | "ok" | "missing" | CmdError;
 
-export function SetupWizard({
-  models,
-  keys,
-  shortcut,
-  arabicOcrMissing,
-  arabicVoiceMissing,
-  onKeys,
-  onClose,
-  onUseLocal,
-}: {
+interface WizardProps {
   models: ModelsInfo;
   keys: KeysStatus;
   /** Opens the question box; `null` when no shortcut could be had ("Before you start" says so). */
@@ -116,56 +109,94 @@ export function SetupWizard({
   arabicOcrMissing: boolean;
   /** Arabic answers would go unheard: no Arabic voice and no cloud voice. */
   arabicVoiceMissing: boolean;
-  onKeys: (k: KeysStatus) => void;
+  onStored: (name: string) => void;
   /** `finished` is true when both keys passed and the user pressed Finish; setup opens again at the next start otherwise. */
   onClose: (finished: boolean) => void;
   onUseLocal: () => void;
+}
+
+/** Starts again when the models change to ones that need other keys. With no key to
+ * add there is only the test, so any other model starts it again. */
+export function SetupWizard(props: WizardProps) {
+  const steps = keySteps(props.models);
+  const { picker, checker } = props.models.roles;
+  const id = JSON.stringify(steps.length > 0 ? steps : [picker, checker]);
+  const [openedWith] = useState(id);
+  return <WizardSteps key={id} {...props} takeFocus={id === openedWith} />;
+}
+
+function WizardSteps({
+  models,
+  keys,
+  shortcut,
+  arabicOcrMissing,
+  arabicVoiceMissing,
+  onStored,
+  onClose,
+  onUseLocal,
+  takeFocus,
+}: WizardProps & {
+  /** False when it starts again while the user works in another section. */
+  takeFocus: boolean;
 }) {
   const { t, lang } = useLanguage();
   const steps = keySteps(models);
-  const total = steps.length + 2; // welcome, one per key, done
+  // Welcome, one per key, done. With no key to add, only the last page is left.
+  const total = steps.length > 0 ? steps.length + 2 : 1;
   const [index, setIndex] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);
 
   // Move focus to each step's heading so screen readers announce it.
+  const focused = useRef(takeFocus ? -1 : 0);
   useEffect(() => {
-    heading.current?.focus();
+    if (focused.current !== index) heading.current?.focus();
+    focused.current = index;
   }, [index]);
 
   const step = index >= 1 && index <= steps.length ? steps[index - 1] : null;
   const isDone = index === total - 1;
   const missing = missingSetupKeys(models, keys);
-  const [checks, setChecks] = useState<Record<string, KeyCheck>>({});
+  const toCheck = modelChecks(models);
+  const [checks, setChecks] = useState<Record<string, CheckState>>({});
 
-  // Arriving at the last step tests every saved key again, so "ready" is only
-  // said when both models really answer (right key, credit, model name).
+  // Arriving at the last step tests both models, saved keys and local ones alike, so
+  // "ready" is only said when both really answer (key, credit, model name, running).
   const runId = useRef(0);
-  const go = (i: number) => {
-    setIndex(i);
-    if (i !== total - 1) return;
+  const missingKey = (c: ModelCheck) => c.key !== null && !keys[c.key];
+  const startTests = () => {
     const id = ++runId.current;
-    const start: Record<string, KeyCheck> = {};
-    for (const s of steps) start[s.key] = keys[s.key] ? "checking" : "missing";
-    setChecks(start);
-    for (const s of steps) {
-      if (!keys[s.key]) continue;
-      void testRoles(s.roles).then((err) => {
+    for (const c of toCheck) {
+      if (missingKey(c)) continue;
+      void testRoles(c.roles).then((err) => {
         if (runId.current === id) {
-          setChecks((c) => ({ ...c, [s.key]: err ?? "ok" }));
+          setChecks((all) => ({ ...all, [c.id]: err ?? "ok" }));
         }
       });
     }
   };
+  const runChecks = () => {
+    setChecks(
+      Object.fromEntries(
+        toCheck.map((c) => [c.id, missingKey(c) ? "missing" : "checking"]),
+      ),
+    );
+    startTests();
+  };
+  const go = (i: number) => {
+    setIndex(i);
+    if (i === total - 1) runChecks();
+  };
+  // With no key to add, the last step is the first one shown.
+  useEffect(() => {
+    if (total === 1) startTests();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when it opens
+  }, []);
 
-  const checking = Object.values(checks).includes("checking");
-  const failed = steps.filter(
-    (s) => typeof checks[s.key] === "object" && checks[s.key] !== null,
-  );
+  const failed = toCheck.filter((c) => typeof checks[c.id] === "object");
   const ready =
-    isDone &&
-    !checking &&
-    steps.length > 0 &&
-    steps.every((s) => checks[s.key] === "ok");
+    isDone && toCheck.length > 0 && toCheck.every((c) => checks[c.id] === "ok");
+  const checking =
+    isDone && toCheck.some((c) => (checks[c.id] ?? "checking") === "checking");
   const list = (names: string[]) =>
     names.map(providerInText).join(lang === "ar" ? "، " : " and ");
 
@@ -182,13 +213,14 @@ export function SetupWizard({
       aria-labelledby="wizard-title"
     >
       <p className="muted">
-        {t("wizard.title")} · {t("wizard.stepOf", { n: index + 1, total })}
+        {t("wizard.title")}
+        {total > 1 && ` · ${t("wizard.stepOf", { n: index + 1, total })}`}
       </p>
       <h2 id="wizard-title" ref={heading} tabIndex={-1}>
         {title}
       </h2>
 
-      {index === 0 && (
+      {index === 0 && !isDone && (
         <>
           <p>{t("wizard.intro1")}</p>
           <p>{t("wizard.intro2")}</p>
@@ -217,7 +249,7 @@ export function SetupWizard({
           key={step.key}
           step={step}
           stored={keys[step.key] === true}
-          onStored={(v) => onKeys({ ...keys, [step.key]: v })}
+          onStored={() => onStored(step.key)}
           onBack={() => setIndex(index - 1)}
           onNext={() => go(index + 1)}
         />
@@ -236,15 +268,26 @@ export function SetupWizard({
             </p>
           )}
           {!checking &&
-            failed.map((s) => (
-              <p key={s.key} className="note" data-tone="error" role="alert">
-                {t(errorKey((checks[s.key] as CmdError).code), {
-                  provider: providerInText(s.key),
+            failed.map((c) => (
+              <p key={c.id} className="note" data-tone="error" role="alert">
+                {t(errorKey((checks[c.id] as CmdError).code), {
+                  provider: providerInText(c.id),
                 })}
               </p>
             ))}
           {!checking && failed.length > 0 && (
-            <p className="muted">{t("wizard.doneFix")}</p>
+            <p className="row">
+              <span className="grow muted">
+                {t(
+                  failed.some((c) => c.key !== null)
+                    ? "wizard.doneFix"
+                    : "wizard.doneFixLocal",
+                )}
+              </span>
+              <button type="button" className="quiet" onClick={runChecks}>
+                {t("wizard.testAgain")}
+              </button>
+            </p>
           )}
           {ready && (
             <p className="note" data-tone="ok">
@@ -269,13 +312,15 @@ export function SetupWizard({
             )}
           </p>
           <div className="row">
-            <button
-              type="button"
-              className="quiet"
-              onClick={() => setIndex(index - 1)}
-            >
-              {t("wizard.back")}
-            </button>
+            {index > 0 && (
+              <button
+                type="button"
+                className="quiet"
+                onClick={() => setIndex(index - 1)}
+              >
+                {t("wizard.back")}
+              </button>
+            )}
             <span className="grow" />
             <button type="button" onClick={() => onClose(ready)}>
               {t("wizard.finish")}
@@ -296,11 +341,11 @@ function KeyStepView({
 }: {
   step: KeyStep;
   stored: boolean;
-  onStored: (stored: boolean) => void;
+  onStored: () => void;
   onBack: () => void;
   onNext: () => void;
 }) {
-  const { t } = useLanguage();
+  const { t, dir } = useLanguage();
   const provider = providerInText(step.key);
   const [value, setValue] = useState("");
   const [busy, setBusy] = useState(false);
@@ -340,7 +385,7 @@ function KeyStepView({
     setBusy(false);
     if (r.saved) {
       setValue(""); // the key never stays in the page
-      onStored(true);
+      onStored();
     }
     if (!r.error) {
       setResult({ tone: "ok", key: "wizard.works" });
@@ -395,13 +440,13 @@ function KeyStepView({
           id={id}
           className="grow"
           type="password"
-          dir="ltr"
+          dir={value ? "ltr" : dir}
           autoComplete="off"
           spellCheck={false}
           value={value}
           placeholder={t("settings.keyPlaceholder")}
           onChange={(e) => setValue(e.target.value)}
-          disabled={busy}
+          readOnly={busy}
         />
         <button type="submit" disabled={busy || !value.trim()}>
           {t(busy ? "wizard.testing" : "wizard.saveTest")}
@@ -423,12 +468,22 @@ function KeyStepView({
         </p>
       )}
       <div className="row">
-        <button type="button" className="quiet" onClick={onBack}>
+        <button
+          type="button"
+          className="quiet"
+          disabled={busy}
+          onClick={onBack}
+        >
           {t("wizard.back")}
         </button>
         <span className="grow" />
         {!works && !stored && (
-          <button type="button" className="quiet" onClick={onNext}>
+          <button
+            type="button"
+            className="quiet"
+            disabled={busy}
+            onClick={onNext}
+          >
             {t("wizard.skip")}
           </button>
         )}

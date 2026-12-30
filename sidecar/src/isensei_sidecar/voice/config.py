@@ -15,7 +15,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Literal
 
-from isensei_sidecar.brain.config import default_config_path
+from isensei_sidecar.brain.config import default_config_path, read_toml
 from isensei_sidecar.brain.types import AdapterError
 
 Engine = Literal["auto", "builtin", "azure", "elevenlabs"]
@@ -167,13 +167,7 @@ def load_voice_config(path: Path | None = None) -> VoiceConfig:
     path = path or voice_config_path()
     if not path.is_file():
         return VoiceConfig()
-    try:
-        data = tomllib.loads(path.read_text(encoding="utf-8"))
-    except OSError as exc:
-        raise AdapterError("config", f"{path}: cannot read ({exc.strerror})") from None
-    except tomllib.TOMLDecodeError as exc:
-        raise AdapterError("config", f"{path}: not valid TOML ({exc})") from None
-    return parse_voice_config(data, str(path))
+    return parse_voice_config(read_toml(path), str(path))
 
 
 def to_toml(config: VoiceConfig) -> str:

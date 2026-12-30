@@ -225,6 +225,18 @@ def builtin_config() -> ModelsConfig:
     return parse_config(tomllib.loads(text.read_text(encoding="utf-8")), "built-in defaults")
 
 
+def read_toml(path: Path) -> dict[str, Any]:
+    """A settings file. Notepad may put a byte order mark before the text (utf-8-sig)."""
+    try:
+        return tomllib.loads(path.read_text(encoding="utf-8-sig"))
+    except OSError as exc:
+        raise AdapterError("config", f"{path}: cannot read ({exc.strerror})") from None
+    except UnicodeDecodeError:
+        raise AdapterError("config", f"{path}: not saved as UTF-8") from None
+    except tomllib.TOMLDecodeError as exc:
+        raise AdapterError("config", f"{path}: not valid TOML ({exc})") from None
+
+
 def load_config(path: Path | None = None) -> ModelsConfig:
     """Load the models config: explicit path, then ``ISENSEI_MODELS_CONFIG``, then the
     user's config file if it exists, then the built-in defaults."""
@@ -234,13 +246,7 @@ def load_config(path: Path | None = None) -> ModelsConfig:
         path = default_config_path()
     if path is None:
         return builtin_config()
-    try:
-        data = tomllib.loads(path.read_text(encoding="utf-8"))
-    except OSError as exc:
-        raise AdapterError("config", f"{path}: cannot read ({exc.strerror})") from None
-    except tomllib.TOMLDecodeError as exc:
-        raise AdapterError("config", f"{path}: not valid TOML ({exc})") from None
-    return parse_config(data, str(path))
+    return parse_config(read_toml(path), str(path))
 
 
 def config_path_for_saving() -> Path:

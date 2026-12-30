@@ -3,9 +3,7 @@ adapter (recorded HTTP replies), and the eval CLI."""
 
 from __future__ import annotations
 
-import asyncio
 import base64
-import io
 import json
 from pathlib import Path
 from typing import Any
@@ -29,8 +27,7 @@ from isensei_sidecar.point.prompt import (
     user_text,
 )
 from isensei_sidecar.point.types import Candidate
-from isensei_sidecar.rpc import Server
-from tests.conftest import FakeServer, recorded
+from tests.conftest import FakeServer, recorded, talk
 from tests.point_fixtures import reply, snapshot, window_image
 
 ANTHROPIC = "api.anthropic.com"
@@ -64,6 +61,55 @@ def test_detect_language(text: str, lang: str) -> None:
         ("كيف أدفع الفاتورة؟", ("pay",)),
         ("Make the title bold", ()),
         ("Sort descending", ()),
+        # Moving a picture behind the others sends nothing.
+        ("Send to Back", ()),
+        ("Send Backward", ()),
+        ("Bring Forward", ()),
+        ("How do I send the picture to the back?", ()),
+        ("إرسال إلى الخلف", ()),
+        ("كيف أرسل الصورة للخلف؟", ()),
+        ("Forward", ("send",)),
+        ("Send it to the back office", ("send",)),
+        ("Send to back and delete", ("delete",)),
+        ("إرسال", ("send",)),
+        # Converting is not a payment.
+        ("تحويل النص إلى جدول", ()),
+        ("تحويل إلى PDF", ()),
+        ("تحويل العملات", ()),
+        ("كيف أحوّل هذا الملف إلى صورة؟", ()),
+        ("كيف أحوّل 5 كيلو إلى رطل؟", ()),
+        ("تحويل الوحدات", ()),
+        ("حوّل من لتر إلى جالون", ()),
+        ("كيف أحوّل ويندوز للوضع الداكن؟", ()),
+        ("تحويل", ("pay",)),
+        ("تأكيد التحويل", ("pay",)),
+        ("تحويل الأموال", ("pay",)),
+        ("تحويل مبلغ إلى أحمد", ("pay",)),
+        ("تحويل 500 درهم إلى أحمد", ("pay",)),
+        ("التحويل البنكي", ("pay",)),
+        ("تحويل لحساب آخر", ("pay",)),
+        ("حوالة جديدة", ("pay",)),
+        ("تحويل دولي", ("pay",)),
+        ("تحويل محلي", ("pay",)),
+        ("تحويل سريع", ("pay",)),
+        ("تحويل جديد", ("pay",)),
+        ("تحويل بين البنوك", ("pay",)),
+        ("تحويل AED 500", ("pay",)),
+        ("تحويل 500 ر.س", ("pay",)),
+        ("تنفيذ التحويل التالي", ("pay",)),
+        ("أبغى أحوّل لأخوي 200 درهم", ("pay",)),
+        ("تحويل إلى أحمد", ("pay",)),
+        ("تحويل العملات إلى حساب آخر", ("pay",)),
+        ("تحويل ملف الرواتب إلى البنك", ("pay",)),
+        # A presentation, a scan and the end of a subscription.
+        ("عرض تقديمي جديد", ()),
+        ("تقديم الطلب", ("send",)),
+        ("تقديم النموذج", ("send",)),
+        ("مسح ضوئي", ()),
+        ("المسح الضوئي", ()),
+        ("مسح الكل", ("delete",)),
+        ("إلغاء الاشتراك", ()),
+        ("تجديد الاشتراك", ("pay",)),
     ],
 )
 def test_risk_words(text: str, kinds: tuple[str, ...]) -> None:
@@ -167,10 +213,8 @@ def _gemini_says(text: str) -> dict[str, Any]:
 
 def _rpc(brain: Brain, keys: MemoryStore, params: Any) -> dict[str, Any]:
     msg = {"jsonrpc": "2.0", "id": 1, "method": "point.ask", "params": params}
-    out = io.BytesIO()
-    inp = io.BytesIO(json.dumps(msg).encode() + b"\n")
-    asyncio.run(Server(build_methods(brain, keys)).serve(inp, out))
-    reply_obj: dict[str, Any] = json.loads(out.getvalue().splitlines()[0])
+    out = talk(build_methods(brain, keys), json.dumps(msg).encode())
+    reply_obj: dict[str, Any] = json.loads(out.splitlines()[0])
     return reply_obj
 
 

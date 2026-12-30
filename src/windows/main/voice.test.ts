@@ -4,9 +4,14 @@ import {
   ALL_KEYS,
   AZURE_SUGGESTIONS,
   activeEngine,
+  azureProblem,
+  changesToSend,
+  keyTestLanguage,
+  playedKey,
   voiceLabel,
   cleanRegion,
   regionProblem,
+  sameSettings,
   arabicUnheard,
   cleanEdits,
   editsFrom,
@@ -101,6 +106,13 @@ describe("voice settings", () => {
     expect(isDirty(v, { ...e, enabled: false })).toBe(true);
   });
 
+  it("sees that other settings were saved while a key was tested", () => {
+    const v = info();
+    expect(sameSettings(v, info({ stored: v.stored }))).toBe(true);
+    expect(sameSettings(v, info({ enabled: !v.enabled }))).toBe(false);
+    expect(sameSettings(v, null)).toBe(false); // the section is gone
+  });
+
   it("knows when Arabic answers would go unheard", () => {
     const englishOnly = info({
       system: {
@@ -135,6 +147,64 @@ describe("voice settings", () => {
     expect(regionProblem("https://x")).toBe("voice.regionInvalid");
   });
 
+  it("names a mistyped region or missing voice whenever Azure is on screen", () => {
+    const e = editsFrom(info());
+    const azure = (part: Partial<typeof e.azure>, over = {}) =>
+      azureProblem({ ...e, ...over, azure: { ...e.azure, ...part } });
+    expect(azure({ region: "uae(north)" })).toBe("voice.regionInvalid");
+    expect(azure({ region: "uae(north)" }, { engine: "azure" })).toBe(
+      "voice.regionInvalid",
+    );
+    expect(azure({ region: "" })).toBe(null); // automatic works without Azure
+    expect(azure({ region: "" }, { engine: "azure" })).toBe(
+      "voice.regionMissing",
+    );
+    expect(azure({ voice_en: " " })).toBe("voice.nameMissing");
+    expect(azure({ region: "uae(north)" }, { enabled: false })).toBe(null);
+    expect(azure({ voice_ar: "" }, { engine: "elevenlabs" })).toBe(null);
+  });
+
+  it("can turn voice off whatever is mistyped", () => {
+    const v = info({
+      azure: { region: "uaenorth", voices: info().azure.voices },
+    });
+    const e = editsFrom(v);
+    const typed = {
+      ...e,
+      azure: { region: "uae(north)", voice_en: "", voice_ar: "ar-EG-X" },
+      elevenlabs: { model: "", voice_en: "", voice_ar: "<id>" },
+    };
+    expect(changesToSend(v, { ...typed, enabled: false })).toEqual({
+      ...e,
+      enabled: false,
+      azure: { ...e.azure, voice_ar: "ar-EG-X" },
+      elevenlabs: { ...e.elevenlabs, voice_en: "" },
+    });
+    // The Azure fields are hidden here too.
+    const eleven = changesToSend(v, { ...typed, engine: "elevenlabs" });
+    expect(eleven.azure.region).toBe("uaenorth");
+    expect(eleven.elevenlabs).toEqual(typed.elevenlabs);
+    // On screen, what was typed is sent as it is.
+    expect(changesToSend(v, typed).azure).toEqual(typed.azure);
+  });
+
+  it("tries an ElevenLabs key in a language that has a voice", () => {
+    const v = info({
+      elevenlabs: { ...info().elevenlabs, voices: { en: "x", ar: "" } },
+    });
+    const e = editsFrom(v);
+    expect(keyTestLanguage(e, "elevenlabs", "ar")).toBe("en");
+    expect(keyTestLanguage(e, "azure", "ar")).toBe("ar");
+    const added = { ...e, elevenlabs: { ...e.elevenlabs, voice_ar: "y" } };
+    expect(keyTestLanguage(added, "elevenlabs", "ar")).toBe("ar");
+  });
+
+  it("claims no sound when a question's answer took over the test", () => {
+    expect(playedKey("off")).toBe(null);
+    expect(playedKey("builtin")).toBe("voice.playedBuiltin");
+    expect(playedKey("azure")).toBe("voice.played");
+  });
+
   it("doesn't warn about Arabic once Azure will read it", () => {
     const v = info({
       stored: { azure: true, elevenlabs: false },
@@ -148,12 +218,26 @@ describe("voice settings", () => {
   });
 
   it("labels voices readably and lists the defaults first", () => {
-    expect(voiceLabel("en-US-AndrewMultilingualNeural")).toBe(
+    initI18n("en");
+    // Without the invisible marks that keep names in order.
+    const label = (name: string, lang: "en" | "ar") =>
+      voiceLabel(
+        name,
+        i18n.getFixedT(lang)("voice.multilingual"),
+        lang,
+      ).replace(/[\u2068\u2069]/g, "");
+    expect(label("en-US-AndrewMultilingualNeural", "en")).toBe(
       "Andrew (en-US, multilingual)",
     );
-    expect(voiceLabel("ar-AE-HamdanNeural")).toBe("Hamdan (ar-AE)");
-    expect(voiceLabel("en-US-Ava:DragonHDLatestNeural")).toBe(
+    expect(label("en-US-AndrewMultilingualNeural", "ar")).toBe(
+      "Andrew (en-US، متعدد اللغات)",
+    );
+    expect(label("ar-AE-HamdanNeural", "en")).toBe("Hamdan (ar-AE)");
+    expect(label("en-US-Ava:DragonHDLatestNeural", "en")).toBe(
       "en-US-Ava:DragonHDLatestNeural",
+    );
+    expect(voiceLabel("ar-AE-HamdanNeural", "", "ar")).toBe(
+      "\u2068Hamdan\u2069 (\u2068ar-AE\u2069)",
     );
     expect(AZURE_SUGGESTIONS.en[0]).toBe("en-US-AndrewMultilingualNeural");
     expect(AZURE_SUGGESTIONS.ar[0]).toBe("ar-AE-HamdanNeural");
@@ -161,7 +245,16 @@ describe("voice settings", () => {
 
   it("voice errors have their own wording, others reuse the key wording", () => {
     expect(voiceErrorKey("no_voice")).toBe("voice.errNoVoice");
-    expect(voiceErrorKey("auth")).toBe("settings.errAuth");
+    expect(voiceErrorKey("no_credit")).toBe("settings.errNoCredit");
+    // A wrong region looks like a bad key or no connection, so these name it.
+    initI18n("en");
+    for (const code of ["auth", "unavailable"]) {
+      for (const lng of ["en", "ar"]) {
+        const text = i18n.t(voiceErrorKey(code), { lng, provider: "Acme" });
+        expect(text).toContain("Acme");
+        expect(text).toMatch(lng === "en" ? /region/ : /المنطقة/);
+      }
+    }
     expect(voiceErrorKey(undefined)).toBe("settings.errFailed");
   });
 

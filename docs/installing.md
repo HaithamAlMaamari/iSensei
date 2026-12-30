@@ -25,7 +25,7 @@ For each key, **Open the key page** takes you to the company's site. Create a ke
 
 The last step tests both keys again and says you're ready only when both models answer.
 
-You can choose **Set up later** or **Use local models instead**. Setup opens again at the next start until it is finished, and whenever a required key goes missing. **Run setup again** in the main window reopens it any time.
+You can choose **Set up later** or **Use local models instead**. Setup opens again at the next start until it is finished, and whenever a required key goes missing. **Run setup again** in the main window reopens it any time. When both models run on your computer there is no key to add, so setup doesn't open.
 
 The main window has a side menu for its sections:
 

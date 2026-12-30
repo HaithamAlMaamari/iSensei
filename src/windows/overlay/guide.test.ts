@@ -77,6 +77,16 @@ describe("guide card", () => {
     expect(said(c)).toEqual(["guide.maybeDone", "guide.lookAgain"]);
   });
 
+  it("says only one model answered, and doesn't tell the person to ask again", () => {
+    const c = card("unsure", { kind: "not_sure", reason: "checker_failed" });
+    expect(said(c)).toEqual([
+      "answer.oneAnswered",
+      "guide.checkerDown",
+      "guide.lookAgain",
+    ]);
+    expect(guideSpeech(c, "en", t)?.text).toBe("answer.oneAnswered");
+  });
+
   it("names what covers the control on screen, but never aloud", () => {
     const covered = { kind: "changed" as const, reason: "covered" };
     const c = card("unsure", covered);

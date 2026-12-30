@@ -39,6 +39,11 @@ export function lessonTitle(l: LessonInfo, lang: "en" | "ar"): string {
   return l.title[lang] || l.title[other] || l.id;
 }
 
+/** The title box after stopping: kept unless the lesson was saved, to try again. */
+export function titleAfterStop(title: string, out: SavedLesson): string {
+  return out.saved ? "" : title;
+}
+
 /** Lessons sorted by app, then title, for the list. */
 export function sortLessons(
   lessons: LessonInfo[],

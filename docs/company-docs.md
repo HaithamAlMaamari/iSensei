@@ -14,6 +14,7 @@ bar for them yet. Figures and limits: [How well it works](#how-well-it-works).
 ## Where the pages live
 
 Put pages in `docs/` in the iSensei data folder (`%APPDATA%\iSensei\docs` on Windows).
+**Open folder** under Company docs in the main window opens it, and creates it the first time.
 To add more folders, for example a git repo of your team's how-to pages, set
 `ISENSEI_DOCS_DIRS` to a list of folders separated like `PATH`. Subfolders are read;
 hidden folders such as `.git` are not. The main window lists the pages it found and any
@@ -68,7 +69,8 @@ Good pages say one task per heading and name controls as the app shows them
 4. At most 4 passages are sent to both models, text only. Both must pick the same
    passage, neither with low confidence. If they don't, iSensei answers as it would
    without docs. If only one model is set up there is no docs answer, and if the
-   Checker can't run, iSensei says it is not sure and offers setup, as everywhere else.
+   Checker can't run, iSensei says only one model could answer and offers setup, as everywhere
+   else.
 5. Both models then look for the control for the passage's next step on the screen,
    with the passage attached, under the usual rule: they must agree before it points.
    They are told pages can be out of date or written for another app, and to answer

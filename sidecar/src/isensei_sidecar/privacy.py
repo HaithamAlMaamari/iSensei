@@ -85,7 +85,7 @@ class _Group:
     sep: str | None
 
 
-_DIGIT_SEPS = (" ", "-", " ")
+_DIGIT_SEPS = (" ", "-", "\u00a0", "\u202f")
 _CARD_LAYOUTS = ([4, 4, 4, 4], [4, 4, 4, 4, 3], [4, 6, 5], [4, 6, 4])
 
 
@@ -169,8 +169,9 @@ def _iban_valid(alnum: list[str]) -> bool:
     rem = 0
     for c in alnum[4:] + alnum[:4]:
         u = c.upper()
-        if "0" <= u <= "9":
-            v = ord(u) - 48
+        d = _digit(c)
+        if d is not None:
+            v = d
         elif "A" <= u <= "Z":
             v = ord(u) - 65 + 10
         else:
@@ -186,7 +187,10 @@ def _find_ibans(text: str, out: list[Found]) -> None:
         return c.isascii() and c.isalpha()
 
     def digit(c: str) -> bool:
-        return "0" <= c <= "9"
+        return _digit(c) is not None
+
+    def alnum_char(c: str) -> bool:
+        return alpha(c) or digit(c)
 
     i = 0
     while i + 4 <= n:
@@ -202,14 +206,25 @@ def _find_ibans(text: str, out: list[Found]) -> None:
             continue
         alnum: list[str] = []
         ends: list[tuple[int, int]] = []
+        # Single spaces between groups, or dashes between groups of four (product codes
+        # and GUIDs have dashes too).
+        group, dashed = 0, False
         j = i
         while j < n and len(alnum) < 34:
-            if _ascii_alnum(text[j]):
+            if alnum_char(text[j]):
                 alnum.append(text[j])
                 j += 1
-                if j >= n or not _ascii_alnum(text[j]):
+                if dashed and len(alnum) - group > 4:
+                    break
+                if j >= n or not alnum_char(text[j]):
                     ends.append((len(alnum), j))
-            elif text[j] == " " and j + 1 < n and _ascii_alnum(text[j + 1]):
+            elif (
+                text[j] in _DIGIT_SEPS
+                and j + 1 < n
+                and alnum_char(text[j + 1])
+                and (text[j] != "-" or len(alnum) - group == 4)
+            ):
+                group, dashed = len(alnum), text[j] == "-"
                 j += 1
             else:
                 break
@@ -226,7 +241,19 @@ def _find_ibans(text: str, out: list[Found]) -> None:
             i += 1
 
 
-_TOKEN_BREAKS = set(",;:=()<>[]{}\"'")
+# Invisible direction marks, short vowels and the letter stretcher (tatweel). They
+# change how Arabic looks, not what it says.
+_DIRECTION_MARKS = {
+    *range(0x200B, 0x2010),
+    *range(0x202A, 0x202F),
+    *range(0x2066, 0x206A),
+    0x061C,
+    0xFEFF,
+}
+_MARKS = {*_DIRECTION_MARKS, 0x0640, *range(0x064B, 0x0660), 0x0670}
+_NO_MARKS = dict.fromkeys(_MARKS)
+
+_TOKEN_BREAKS = set(",;:=()<>[]{}\"'") | set("،؛؟«»“”‘’…") | {chr(m) for m in _DIRECTION_MARKS}
 
 
 def _token_break(c: str) -> bool:
@@ -326,10 +353,28 @@ _SECRET_LABELS = (
     "كلمة المرور",
     "كلمة السر",
     "الرقم السري",
+    "كلمة مرور",
+    "كلمة مرور جديدة",
+    "كلمة المرور الجديدة",
+    "رمز المرور",
+    "رقم التعريف الشخصي",
 )
 
 
 def _find_labelled(text: str, out: list[Found]) -> None:
+    plain = text.translate(_NO_MARKS)
+    if len(plain) == len(text):
+        _find_labelled_plain(text, out)
+        return
+    # Look without the marks, then find the same place in ``text``.
+    at = [i for i, c in enumerate(text) if ord(c) not in _MARKS]
+    at.append(len(text))
+    found: list[Found] = []
+    _find_labelled_plain(plain, found)
+    out.extend(Found(at[f.start], at[f.end], f.kind) for f in found)
+
+
+def _find_labelled_plain(text: str, out: list[Found]) -> None:
     lower = text.lower()
     if len(lower) != len(text):
         return

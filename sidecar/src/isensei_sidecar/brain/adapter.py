@@ -16,7 +16,7 @@ from typing import Any
 import httpx2
 
 from isensei_sidecar.brain.config import ModelsConfig, ProviderConfig
-from isensei_sidecar.brain.connections import KeptClient, open_ahead
+from isensei_sidecar.brain.connections import DirectClient, KeptClient, open_ahead
 from isensei_sidecar.brain.providers import make_provider
 from isensei_sidecar.brain.types import AdapterError, ChatRequest, ChatResult
 from isensei_sidecar.keys import KeyStore, KeyStoreError
@@ -84,11 +84,12 @@ class Brain:
         except KeyStoreError:
             return False
 
-    def _http_client(self) -> httpx2.AsyncClient | None:
+    def _http_client(self, provider: ProviderConfig) -> httpx2.AsyncClient | None:
         if self._client is not None:
             return self._client
         if self._transport is None:
-            return None  # each SDK's own default client
+            # Each SDK's own default client, which would take a local question to the proxy.
+            return DirectClient(follow_redirects=True) if provider.is_local else None
         return httpx2.AsyncClient(transport=self._transport)
 
     async def ask(self, role_name: str, request: ChatRequest) -> ChatResult:
@@ -112,7 +113,7 @@ class Brain:
                 raise AdapterError(
                     "no_key", f"no API key stored as '{provider_cfg.key}' for '{provider_cfg.id}'"
                 )
-        provider = make_provider(provider_cfg, api_key, self._http_client())
+        provider = make_provider(provider_cfg, api_key, self._http_client(provider_cfg))
         started = self._clock()
         result = await provider.complete(role, request)
         latency = int((self._clock() - started) * 1000)

@@ -35,6 +35,26 @@
     { "text": "Invoice INV-2026-000123", "scrubbed": "Invoice INV-2026-000123" },
     { "text": "C:\\Users\\Public\\Documents\\Budget2026.ods", "scrubbed": "C:\\Users\\Public\\Documents\\Budget2026.ods" },
     { "text": "3f2504e0-4f89-11d3-9a0c-0305e82c3301", "scrubbed": "3f2504e0-4f89-11d3-9a0c-0305e82c3301" },
-    { "text": "إدراج رمز", "scrubbed": "إدراج رمز" }
+    { "text": "إدراج رمز", "scrubbed": "إدراج رمز" },
+    { "text": "راسلني على user@example.com، شكرا", "scrubbed": "راسلني على [hidden email]، شكرا" },
+    { "text": "user@example.com؛ a.b@example.ae؟", "scrubbed": "[hidden email]؛ [hidden email]؟" },
+    { "text": "«user@example.com» “user@example.com” user@example.com…", "scrubbed": "«[hidden email]» “[hidden email]” [hidden email]…" },
+    { "text": "\u200euser@example.com\u200e", "scrubbed": "\u200e[hidden email]\u200e" },
+    { "text": "\u2068user@example.com\u2069", "scrubbed": "\u2068[hidden email]\u2069" },
+    { "text": "\u202aghp_abcdefghijklmnopqrstuvwxyz0123456789\u202c", "scrubbed": "\u202a[hidden secret key]\u202c" },
+    { "text": "رقم الآيبان AE٠٧ ٠٣٣١ ٢٣٤٥ ٦٧٨٩ ٠١٢٣ ٤٥٦", "scrubbed": "رقم الآيبان [hidden bank account]" },
+    { "text": "AE07\u00a00331\u00a02345\u00a06789\u00a00123\u00a0456", "scrubbed": "[hidden bank account]" },
+    { "text": "AE07\u202f0331\u202f2345\u202f6789\u202f0123\u202f456", "scrubbed": "[hidden bank account]" },
+    { "text": "AE07-0331-2345-6789-0123-456", "scrubbed": "[hidden bank account]" },
+    { "text": "4111\u202f1111\u202f1111\u202f1111", "scrubbed": "[hidden card number]" },
+    { "text": "كلمة مرور: secret12", "scrubbed": "كلمة مرور: [hidden password]" },
+    { "text": "كلمة المرور الجديدة: secret12", "scrubbed": "كلمة المرور الجديدة: [hidden password]" },
+    { "text": "كلمةُ المُرور: secret12 شكرا", "scrubbed": "كلمةُ المُرور: [hidden password] شكرا" },
+    { "text": "\u200fكلمة المـــرور\u200f: secret12", "scrubbed": "\u200fكلمة المـــرور\u200f: [hidden password]" },
+    { "text": "رمز المرور: 4821", "scrubbed": "رمز المرور: [hidden password]" },
+    { "text": "AE07-03-31234567890123456", "scrubbed": "AE07-03-31234567890123456" },
+    { "text": "AE07-0331-2345678901234-56", "scrubbed": "AE07-0331-2345678901234-56" },
+    { "text": "رمز: 4821", "scrubbed": "رمز: 4821" },
+    { "text": "نسيت كلمة المرور؟", "scrubbed": "نسيت كلمة المرور؟" }
   ]
 }

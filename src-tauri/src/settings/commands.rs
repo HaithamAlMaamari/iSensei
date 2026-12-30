@@ -152,6 +152,20 @@ pub fn open_key_page(provider: String) -> Result<(), String> {
     platform::open_url(url)
 }
 
+/// Open the folder for company docs (`docs`) or recorded lessons (`lessons`), made
+/// first if it isn't there yet. The sidecar says where it is, never the window.
+#[tauri::command]
+pub async fn open_folder(app: AppHandle, which: String) -> Result<(), SettingsError> {
+    let failed = |message: String| SettingsError {
+        code: "failed".into(),
+        message,
+    };
+    let method = super::folder_method(&which).ok_or_else(|| failed("no such folder".into()))?;
+    let reply = sidecar(&app, method, json!({}), QUICK_TIMEOUT).await?;
+    let folder = super::ready_folder(&reply).map_err(failed)?;
+    platform::open_folder(&folder).map_err(failed)
+}
+
 /// Show the main window at a part of the settings (`setup`, `keys`, `models` or `ocr`).
 /// Called from the question box when a key is missing or a model refused.
 #[tauri::command]

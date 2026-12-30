@@ -104,7 +104,7 @@ pub fn private_accessible_name(name: &str) -> bool {
     let clean: String = name
         .to_lowercase()
         .chars()
-        .filter(|c| !is_invisible_mark(*c))
+        .filter(|c| !detect::is_mark(*c))
         .collect();
     let clean = clean.trim();
     let Some(body) = clean.strip_suffix([')', '）']) else {
@@ -124,20 +124,6 @@ pub fn private_accessible_name(name: &str) -> bool {
         .unwrap_or(before)
         .trim_end();
     BROWSER_NAMES.iter().any(|b| before.ends_with(b))
-}
-
-/// Direction marks and Arabic short vowels.
-fn is_invisible_mark(c: char) -> bool {
-    matches!(
-        c,
-        '\u{200B}'..='\u{200F}'
-            | '\u{202A}'..='\u{202E}'
-            | '\u{2066}'..='\u{2069}'
-            | '\u{061C}'
-            | '\u{064B}'..='\u{0652}'
-            | '\u{0670}'
-            | '\u{FEFF}'
-    )
 }
 
 /// Why a window must not be read, or `None` if it may be.
@@ -164,25 +150,35 @@ pub struct Report {
 }
 
 impl Report {
-    fn scrub(&mut self, s: &mut String) -> bool {
-        let (clean, kinds) = detect::scrub(s);
-        if kinds.is_empty() {
-            return false;
+    /// Hides the secrets in `s`. Returns their kinds, with those of secrets that were
+    /// already hidden when the text was shortened.
+    fn scrub(&mut self, s: &mut String) -> Vec<Kind> {
+        let mut kinds: Vec<Kind> = detect::tokens(s).iter().map(|t| t.kind).collect();
+        let (clean, found) = detect::scrub(s);
+        if !found.is_empty() {
+            *s = clean;
+            kinds.extend(found);
         }
-        *s = clean;
-        self.hidden += 1;
-        self.kinds.extend(kinds);
-        true
+        if !kinds.is_empty() {
+            self.hidden += 1;
+            self.kinds.extend(&kinds);
+        }
+        kinds
     }
 
-    fn scrub_opt(&mut self, s: &mut Option<String>) -> bool {
-        s.as_mut().is_some_and(|v| self.scrub(v))
+    fn scrub_opt(&mut self, s: &mut Option<String>) -> Vec<Kind> {
+        s.as_mut().map(|v| self.scrub(v)).unwrap_or_default()
     }
 }
 
 /// Controls a person types into.
 fn is_input(control_type: &str) -> bool {
     matches!(control_type, "Edit" | "ComboBox" | "Spinner")
+}
+
+/// Controls that show their name as text on screen, and little else.
+fn shows_its_name(control_type: &str) -> bool {
+    matches!(control_type, "Text" | "ListItem" | "DataItem" | "Hyperlink")
 }
 
 /// A field whose value must not leave the machine, by its label.
@@ -211,6 +207,7 @@ pub fn without_folders(mut text: String) -> String {
 pub fn scrub_snapshot(snap: &mut Snapshot) -> Report {
     let mut report = Report::default();
     let window_rect = snap.window.as_ref().map(|w| w.rect).unwrap_or_default();
+    let view = snap.view();
     let small = |r: &Rect| (r.area() as f64) < window_rect.area() as f64 * 0.05;
 
     if let Some(w) = snap.window.as_mut() {
@@ -218,6 +215,9 @@ pub fn scrub_snapshot(snap: &mut Snapshot) -> Report {
     }
 
     // Accessibility nodes: drop values of secret-labelled inputs, scrub all text.
+    // Candidates hold only the start of a long text, so where a secret is, is noted here.
+    let mut held_fields = Vec::new();
+    let mut held_names = Vec::new();
     for n in &mut snap.nodes {
         if is_input(&n.control_type)
             && n.value.is_some()
@@ -226,9 +226,24 @@ pub fn scrub_snapshot(snap: &mut Snapshot) -> Report {
             n.value = None;
             report.hidden += 1;
         }
-        report.scrub(&mut n.name);
+        let mut kinds = report.scrub(&mut n.name);
         report.scrub(&mut n.help_text);
-        report.scrub_opt(&mut n.value);
+        let in_value = report.scrub_opt(&mut n.value);
+        let rect = n.rect.intersection(&view);
+        if n.offscreen || rect.is_empty() || !small(&rect) {
+            continue;
+        }
+        if is_input(&n.control_type) {
+            if !kinds.is_empty() || !in_value.is_empty() {
+                held_fields.push(rect);
+            }
+        } else if shows_its_name(&n.control_type) {
+            // Email addresses are all over a mail list; without OCR their pixels stay.
+            kinds.retain(|k| *k != Kind::Email);
+            if !kinds.is_empty() {
+                held_names.push((rect, kinds));
+            }
+        }
     }
 
     // Fields to empty and paint over whole.
@@ -240,7 +255,8 @@ pub fn scrub_snapshot(snap: &mut Snapshot) -> Report {
         let value_secret = c
             .value
             .as_deref()
-            .is_some_and(|v| !detect::find(v).is_empty());
+            .is_some_and(|v| !detect::find(v).is_empty() || !detect::tokens(v).is_empty())
+            || is_input(&c.control_type) && held_fields.contains(&c.rect);
         let labelled = secret_field(c);
         if labelled || (value_secret && (is_input(&c.control_type) || small(&c.rect))) {
             if labelled {
@@ -272,15 +288,15 @@ pub fn scrub_snapshot(snap: &mut Snapshot) -> Report {
         let before = c.nearby_text.len();
         c.nearby_text.retain(|t| !dropped.contains(t));
         let mut changed = c.nearby_text.len() != before;
-        changed |= report.scrub(&mut c.name);
+        changed |= !report.scrub(&mut c.name).is_empty();
         for t in &mut c.nearby_text {
-            changed |= report.scrub(t);
+            changed |= !report.scrub(t).is_empty();
         }
         for t in &mut c.containers {
-            changed |= report.scrub(t);
+            changed |= !report.scrub(t).is_empty();
         }
-        changed |= report.scrub_opt(&mut c.ocr_text);
-        changed |= report.scrub_opt(&mut c.value);
+        changed |= !report.scrub_opt(&mut c.ocr_text).is_empty();
+        changed |= !report.scrub_opt(&mut c.value).is_empty();
         if changed {
             c.masked = true;
             if c.source == Source::Uia && is_input(&c.control_type) {
@@ -307,12 +323,12 @@ pub fn scrub_snapshot(snap: &mut Snapshot) -> Report {
             cursor = e;
             if let Some(f) = found.iter().find(|f| f.start < e && s < f.end) {
                 w.text = f.kind.token();
-                word_rects.push(w.rect);
+                word_rects.push((w.rect, f.kind));
             }
         }
         if !mapped {
             // Could not line words up with the text: hide the whole line.
-            word_rects.push(line.rect);
+            word_rects.extend(found.iter().map(|f| (line.rect, f.kind)));
             for w in &mut line.words {
                 w.text = detect::scrub(&w.text).0;
             }
@@ -320,9 +336,18 @@ pub fn scrub_snapshot(snap: &mut Snapshot) -> Report {
         report.scrub(&mut line.text);
     }
 
+    // A secret in the name of a small control that OCR did not read: paint the control.
+    held_names.retain(|(r, kinds)| {
+        !kinds.iter().all(|k| {
+            word_rects
+                .iter()
+                .any(|(w, kind)| kind == k && w.fraction_inside(r) > 0.5)
+        })
+    });
+
     report.painted = field_rects;
-    report.painted.extend(word_rects);
-    let view = snap.view();
+    report.painted.extend(word_rects.iter().map(|(r, _)| *r));
+    report.painted.extend(held_names.iter().map(|(r, _)| *r));
     if let Some(img) = snap.image.as_mut() {
         image::mask(img, (view.left, view.top), &report.painted);
     }

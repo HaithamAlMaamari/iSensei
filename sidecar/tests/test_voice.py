@@ -80,6 +80,16 @@ def test_defaults_without_a_file(tmp_path: Path) -> None:
     assert config.builtin_voices == {"en": "", "ar": ""}
 
 
+def test_a_file_from_notepad(tmp_path: Path) -> None:
+    path = tmp_path / "voice.toml"
+    path.write_text("# صوت\nenabled = false\n", encoding="utf-8-sig")
+    assert load_voice_config(path).enabled is False
+    path.write_bytes("# صوت\nenabled = false\n".encode("cp1256"))
+    with pytest.raises(AdapterError) as info:
+        load_voice_config(path)
+    assert info.value.code == "config" and "UTF-8" in info.value.message
+
+
 def test_region_as_azure_shows_it() -> None:
     for written in ("UAE North", "uae-north", " uaenorth "):
         config = parse_voice_config({"azure": {"region": written}}, "test")
@@ -260,6 +270,10 @@ def test_trying_a_key_does_not_save_it() -> None:
 def test_test_raises_instead_of_falling_back() -> None:
     fake = FakeVoice(401)
     s = speaker(fake, VoiceConfig(azure_region="uaenorth"), {"azure-speech": AZURE_KEY})
+    with pytest.raises(AdapterError) as err:
+        run(s.test("azure", "Hello", "en"))
+    assert err.value.code == "auth"
+    s = speaker(FakeVoice(403), VoiceConfig(azure_region="uaenorth"), {"azure-speech": AZURE_KEY})
     with pytest.raises(AdapterError) as err:
         run(s.test("azure", "Hello", "en"))
     assert err.value.code == "auth"

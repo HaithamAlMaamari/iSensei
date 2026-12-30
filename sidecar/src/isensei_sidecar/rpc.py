@@ -10,10 +10,11 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import re
 from collections.abc import Awaitable, Callable
 from typing import Any, BinaryIO
 
-from isensei_sidecar.redact import redact
+from isensei_sidecar.redact import redact, redact_values
 
 log = logging.getLogger(__name__)
 
@@ -25,8 +26,11 @@ INTERNAL_ERROR = -32603
 # Application errors: -32000 to -32099.
 APP_ERROR = -32000
 
-# One window screenshot as base64 fits easily; anything bigger is a bug.
-MAX_LINE_BYTES = 64 * 1024 * 1024
+# A window's picture comes as raw pixels in base64: 79 MB on a 5K screen, 109 MB on a 6K
+# one and 177 MB on an 8K one. That and the window's controls fit; anything bigger is a bug.
+MAX_LINE_BYTES = 192 * 1024 * 1024
+# The app writes the id before the params, so it can be read from the start of a line.
+_ID = re.compile(rb'"id"\s*:\s*(\d{1,20})\s*,')
 
 Handler = Callable[[dict[str, Any]], Awaitable[Any]]
 
@@ -40,15 +44,19 @@ class RpcError(Exception):
 
 
 class Server:
-    def __init__(self, methods: dict[str, Handler]) -> None:
+    """``on_closed`` is called as soon as stdin closes, from another thread."""
+
+    def __init__(
+        self, methods: dict[str, Handler], on_closed: Callable[[], None] = lambda: None
+    ) -> None:
         self._methods = methods
+        self._on_closed = on_closed
         self._write_lock = asyncio.Lock()
         self._tasks: set[asyncio.Task[None]] = set()
 
     async def _send(self, out: BinaryIO, message: dict[str, Any]) -> None:
-        line = json.dumps(message, ensure_ascii=False, separators=(",", ":"))
         # Belt and braces: a result must never carry a key out, even by mistake.
-        line = redact(line)
+        line = json.dumps(redact_values(message), ensure_ascii=False, separators=(",", ":"))
         async with self._write_lock:
             out.write(line.encode("utf-8") + b"\n")
             out.flush()
@@ -97,15 +105,22 @@ class Server:
         if response is not None:
             await self._send(out, response)
 
+    def _read(self, inp: BinaryIO) -> bytes:
+        line = inp.readline(MAX_LINE_BYTES + 1)
+        if not line:
+            self._on_closed()
+        return line
+
     async def serve(self, inp: BinaryIO, out: BinaryIO) -> None:
-        """Read requests until stdin closes (the app quit). Requests run concurrently."""
+        """Read requests until stdin closes: the app quit, so nobody waits for the
+        answers still on their way. Requests run concurrently."""
         while True:
             # A blocking read in a worker thread works with pipes on every OS.
-            line = await asyncio.to_thread(inp.readline, MAX_LINE_BYTES + 1)
+            line = await asyncio.to_thread(self._read, inp)
             if not line:
                 break
             if len(line) > MAX_LINE_BYTES:
-                await self._send(out, _error(None, INVALID_REQUEST, "request too large"))
+                await self._send(out, _error(_early_id(line), INVALID_REQUEST, "request too large"))
                 # Drop the rest of this oversized line.
                 while line and not line.endswith(b"\n"):
                     line = await asyncio.to_thread(inp.readline, MAX_LINE_BYTES)
@@ -115,8 +130,14 @@ class Server:
             task = asyncio.create_task(self._run_one(line, out))
             self._tasks.add(task)
             task.add_done_callback(self._tasks.discard)
-        if self._tasks:
-            await asyncio.gather(*self._tasks, return_exceptions=True)
+        for task in self._tasks:
+            task.cancel()
+        await asyncio.gather(*self._tasks, return_exceptions=True)
+
+
+def _early_id(line: bytes) -> int | None:
+    found = _ID.search(line[:200].split(b'"params"')[0])
+    return int(found[1]) if found else None
 
 
 def _error(req_id: Any, code: int, message: str, data: Any = None) -> dict[str, Any]:

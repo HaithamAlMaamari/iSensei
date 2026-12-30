@@ -3,7 +3,7 @@ import { ar } from "./locales/ar";
 import { en } from "./locales/en";
 import { boxOf, bubbleLayout, withHeight, type Box } from "./bubble";
 import { detectLanguage, formatNumber, i18n, initI18n } from "./index";
-import { textDirection } from "./direction";
+import { answerDirection, displayText, textDirection } from "./direction";
 
 const PLURAL = /_(zero|one|two|few|many|other)$/;
 
@@ -111,6 +111,94 @@ describe("textDirection", () => {
   });
 });
 
+describe("answerDirection", () => {
+  it("keeps an answer's own direction when it starts with an English name", () => {
+    expect(answerDirection("Format، ثم اختر «Cells».", "ar")).toBe("rtl");
+    expect(answerDirection("“إدراج” is the menu to open.", "en")).toBe("ltr");
+  });
+
+  it("leaves it to the words when the language doesn't fit them", () => {
+    expect(answerDirection("Ctrl+S", "ar")).toBe("auto");
+    expect(answerDirection("٣ صفوف", "en")).toBe("auto");
+    // A lesson recorded in Arabic only, asked about in English.
+    expect(answerDirection("اكتب القيمة ثم اضغط Enter.", "en")).toBe("auto");
+    expect(answerDirection("Click Save.", null)).toBe("auto");
+    expect(answerDirection("Click Save.", "")).toBe("auto");
+  });
+});
+
+describe("displayText", () => {
+  // Shown as ⟨…⟩, so a failure can be read.
+  const shown = (s: string) =>
+    displayText(s)
+      .replace(/[\u2066\u2068]/g, "⟨")
+      .replace(/\u2069/g, "⟩");
+
+  it("keeps formulas and signed numbers in order, without the full stop after them", () => {
+    expect(shown("اكتب =SUM(A1:A5) في هذه الخلية.")).toBe(
+      "اكتب ⟨=SUM(A1:A5)⟩ في هذه الخلية.",
+    );
+    expect(shown("اكتب =SUM(A1:A5).")).toBe("اكتب ⟨=SUM(A1:A5)⟩.");
+    expect(shown("اكتب -5، ثم اضغط Enter")).toBe("اكتب ⟨-5⟩، ثم اضغط Enter");
+    expect(shown("الصيغة (=A1+B1) تجمع.")).toBe("الصيغة (⟨=A1+B1⟩) تجمع.");
+    expect(shown("=$A$1*2")).toBe("⟨=$A$1*2⟩");
+  });
+
+  it("keeps a formula whole, spaces and quotes too", () => {
+    expect(shown('اكتب =IF(SUM(A1:A3) > 5, "نعم", "no")، ثم')).toBe(
+      'اكتب ⟨=IF(SUM(A1:A3) > 5, "نعم", "no")⟩، ثم',
+    );
+    // Never closed: only what is typed first, not the sentence after it.
+    expect(shown("اكتب =SUM( ثم حدّد الخلايا واكتب )")).toBe(
+      "اكتب ⟨=SUM(⟩ ثم حدّد الخلايا واكتب )",
+    );
+  });
+
+  it("keeps both sides of a formula in order when it has spaces", () => {
+    expect(shown("اكتب =A1 - B1 في الخلية")).toBe("اكتب ⟨=A1 - B1⟩ في الخلية");
+    expect(shown("اكتب =SUM(A1:A5) / 2.")).toBe("اكتب ⟨=SUM(A1:A5) / 2⟩.");
+    expect(shown('اكتب =A1 & " " & B1، ثم')).toBe('اكتب ⟨=A1 & " " & B1⟩، ثم');
+    expect(shown("اكتب =(A1 + B1) * -2 ثم اضغط Enter")).toBe(
+      "اكتب ⟨=(A1 + B1) * -2⟩ ثم اضغط Enter",
+    );
+    expect(shown("اكتب =A1- B1 >= $C$1 هنا")).toBe(
+      "اكتب ⟨=A1- B1 >= $C$1⟩ هنا",
+    );
+    expect(shown("اكتب =-A1 + 5 هنا")).toBe("اكتب ⟨=-A1 + 5⟩ هنا");
+    // The sentence goes on after the formula.
+    expect(shown("اكتب =A1 - ثم اضغط Enter")).toBe(
+      "اكتب ⟨=A1⟩ - ثم اضغط Enter",
+    );
+    expect(shown("اكتب =A1 Enter")).toBe("اكتب ⟨=A1⟩ Enter");
+  });
+
+  it("keeps a quoted name in order, once", () => {
+    expect(shown("اضغط «Save As...».")).toBe("اضغط «⟨Save As...⟩».");
+    expect(shown("Click “حفظ باسم...”.")).toBe("Click “⟨حفظ باسم...⟩”.");
+    const once = displayText("اضغط «Save As...» واكتب -5");
+    expect(displayText(once)).toBe(once);
+  });
+
+  it("shows Western digits, except in a name on the person's screen", () => {
+    expect(shown("اكتب ٢٥ في الصف ۳")).toBe("اكتب 25 في الصف 3");
+    expect(shown("اكتب -٥")).toBe("اكتب ⟨-5⟩");
+    expect(shown("١٬٢٣٤٫٥")).toBe("1,234.5");
+    expect(shown("افتح «ورقة ٢» واكتب ٣")).toBe("افتح «⟨ورقة ٢⟩» واكتب 3");
+    expect(shown('افتح "ورقة ٢"')).toBe('افتح "⟨ورقة ٢⟩"');
+  });
+
+  it("leaves plain words and dashes alone", () => {
+    for (const s of [
+      "Click Bold - the B on the toolbar.",
+      "اضغط Ctrl+S - للحفظ",
+      "Press Ctrl+- to zoom out.",
+      "",
+    ]) {
+      expect(displayText(s)).toBe(s);
+    }
+  });
+});
+
 describe("bubbleLayout", () => {
   const screen = { width: 1920, height: 1080 };
   const mid = { x: 960, y: 500 };
@@ -140,6 +228,28 @@ describe("bubbleLayout", () => {
       const l = bubbleLayout({ x: 960, y }, screen, "ltr", huge);
       expect(l.y).toBeGreaterThanOrEqual(0);
       expect(l.y + 700).toBeLessThanOrEqual(screen.height);
+    }
+  });
+
+  it("stays on a narrow screen when neither side has room for it", () => {
+    const size = withHeight(100);
+    for (const width of [683, 720]) {
+      const narrow = { width, height: 500 };
+      const at = { x: width / 2, y: 120 };
+      for (const dir of ["ltr", "rtl"] as const) {
+        const l = bubbleLayout(at, narrow, dir, size);
+        expect(l.side).toBe(dir === "ltr" ? "right" : "left");
+        const b = boxOf(l, size);
+        expect(b.left).toBeGreaterThanOrEqual(0);
+        expect(b.right).toBeLessThanOrEqual(width);
+        // It is under the pointer now, so it starts below the tail.
+        expect(b.top).toBeGreaterThanOrEqual(at.y + size.pointerH);
+        const low = boxOf(
+          bubbleLayout({ ...at, y: 480 }, narrow, dir, size),
+          size,
+        );
+        expect(low.bottom).toBeLessThan(480);
+      }
     }
   });
 

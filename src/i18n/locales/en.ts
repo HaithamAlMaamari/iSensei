@@ -9,6 +9,8 @@ export const en = {
   },
   question: {
     placeholder: "Ask how to do something…",
+    tooLong:
+      "This question is too long: {{length, n}} characters, and the limit is {{max, n}}. Shorten it to ask.",
     hintAsk: "to ask",
     hintClose: "to close",
     hintOpen: "to open",
@@ -35,6 +37,11 @@ export const en = {
       "From your company's docs: “{{title}}”, section “{{section}}” (preview)",
     sourceGuess: "Best guess, not from a lesson or docs",
     notSure: "I'm not sure which control that is, so I won't point.",
+    oneAnswered: "I won't point: only one of the two models could answer.",
+    sizeTooBig:
+      "That table is bigger than this grid allows. Open the Table menu, choose Insert Table and type the size.",
+    sizeUnclear:
+      "I couldn't work out the table's size. Ask again with the number of columns and rows, for example 4 columns and 3 rows.",
     cantSee: "I can't see this window. It may be running as administrator.",
     riskyDelete: "Careful: this step deletes something.",
     riskySend: "Careful: this step sends something.",
@@ -47,6 +54,9 @@ export const en = {
     clickHere: "Click here.",
     notFound: "I couldn't find a control for that in this window.",
     maybeOneOf: "It might be one of these: {{names}}.",
+    maybeThis: "It might be “{{name}}”.",
+    notOnScreen:
+      "I can't find this control on the screen. It may be in another tab or window, or your version may be different.",
     moved:
       "The window changed while I was looking, so I won't point. Ask again.",
     notInFront:
@@ -66,13 +76,24 @@ export const en = {
       "iSensei isn't set up yet. Add your API keys in setup, then ask again.",
     badKey:
       "The model company didn't accept your API key. Open setup to test it and paste it again.",
-    rateLimit: "The model is busy right now. Wait a moment and ask again.",
+    rateLimit:
+      "The model isn't taking more questions right now. Wait a moment and ask again. If it keeps happening, your account may have reached its daily limit.",
+    overloaded:
+      "The model company's service is busy or having trouble right now. Wait a moment and ask again.",
     timeout: "The model took too long to answer. Ask again.",
-    unreachable: "I couldn't reach the model. Check your internet connection.",
+    unreachable:
+      "I couldn't reach the model. Check your internet connection, or whether a firewall or VPN blocks it.",
+    localDown:
+      "The model on this computer isn't answering. Start Ollama or LM Studio, then ask again.",
     refused: "The model declined to answer. Try asking another way.",
+    badRequest:
+      "The model refused the request. Its name may be wrong, or it can't read pictures. Check it under Models in Settings.",
+    badReply:
+      "I couldn't use the model's answer. Ask again. If it keeps happening, choose another model in Settings.",
     configError: "The model settings need fixing (see models.toml).",
     localOnly: "Local-only mode is on, so I won't send this to a cloud model.",
-    sidecarDown: "iSensei's helper isn't running. Restart iSensei.",
+    sidecarDown:
+      "iSensei's helper stopped. Ask again and it will start by itself. If this keeps happening, install iSensei again.",
     notSupported: "Reading windows isn't supported on this system yet.",
     failed: "Something went wrong. Ask again.",
     oneModel: "Checked by one model only.",
@@ -81,7 +102,7 @@ export const en = {
     keyMissingNote:
       "One model has no API key, so the answer couldn't be double-checked. Add the key in setup.",
     checkerDown:
-      "The second model couldn't check this (key, credit or connection), so I won't point. Check it in setup.",
+      "The second model may be busy. Wait a moment and ask again. If it keeps happening, test its key and credit in setup.",
     lessSure: "Less sure: I found it from the picture only.",
     disabled: "This control is greyed out right now.",
     noCredit:
@@ -96,13 +117,15 @@ export const en = {
     optionNote:
       "After each step I look again and point at the next one. Every look is another paid question with a new screenshot. When I'm not sure, I look again by myself after you click something and the window changes, 3 times in a row at most. While I guide you, I notice where you click. I don't watch your keyboard, but text you've typed shows in the screenshot, except passwords and other secrets I hide.",
     keys: "Next step: {{next}} · Stop: {{stop}}",
-    typing: "I'll go on when you've finished typing.",
+    typing: "I'll go on when you're done with this field.",
     looking: "Looking for the next step…",
     nextWhenDone: "Press {{next}} when it's done, or {{stop}} to stop.",
     lookAgain: "Press {{next}} and I'll look again, or {{stop}} to stop.",
     looksAgain:
       "When you click and the window changes, I'll look again. Or press {{next}}. Stop: {{stop}}",
     maybeDone: "This may already be finished. Check the result.",
+    checkerDown:
+      "The second model may be busy. If it keeps happening, stop and test its key and credit in setup.",
     covered:
       "Something is on top of the next control. Close it or move it and I'll point.",
     coveredBy:
@@ -116,10 +139,10 @@ export const en = {
     arrivedHere: "You're there. Fill in the form from here.",
     stopped: "I've stopped guiding you.",
     stoppedOtherApp:
-      "You switched to another app, so I've stopped guiding you.",
+      "Another app came to the front, so I've stopped guiding you.",
     stoppedIdle: "Nothing happened for 5 minutes, so I've stopped guiding you.",
     stoppedSteps:
-      "That was 15 questions, my limit for one guide. Ask again to go on.",
+      "That was 15 questions, my limit for one guide. To go on, tick “Guide me step by step” and ask again.",
     unavailable: "I can't guide you step by step right now, only this step.",
     minimized: "The window is minimized. Open it and I'll point again.",
     windowClosed: "That window has closed. Press {{next}} and I'll look again.",
@@ -133,6 +156,7 @@ export const en = {
     quit: "Quit iSensei",
     closeHint:
       "Closing this window keeps iSensei running. Use Quit to stop it.",
+    openFolder: "Open folder",
   },
   setup: {
     title: "Before you start",
@@ -152,8 +176,13 @@ export const en = {
     englishMissing:
       "English text reading isn't installed. Add English in Language & region.",
     keysOk: "API keys are saved for the Picker and the Checker.",
+    keysNotNeeded:
+      "Both models run on this computer, so no API keys are needed.",
     keysMissing:
       "iSensei needs keys for both the Picker and the Checker before it can point. Run setup or add them below.",
+    localOnlyBlocks:
+      "Local models only is on, but the Picker or the Checker is still a cloud model, so iSensei can't answer. Choose local ones for both.",
+    chooseModels: "Choose models",
     notWindows: "Reading other apps works on Windows only in this version.",
     hotkeyTaken:
       "Another program uses {{first}} and {{second}}, so the shortcut doesn't work. Close that program, then restart iSensei.",
@@ -193,6 +222,9 @@ export const en = {
     testing: "Testing…",
     testOk: "Works.",
     localOnly: "Local models only (nothing leaves this computer)",
+    modelMissing: "Enter a model name.",
+    localOnlyBlocks:
+      "The Picker or the Checker is still a cloud model, so iSensei won't be able to answer. For both, choose a provider marked “on this computer”.",
     localOnlyForced: "Turned on by the ISENSEI_LOCAL_ONLY setting.",
     saveModels: "Save models",
     saved: "Saved.",
@@ -200,15 +232,19 @@ export const en = {
     file: "Settings file: {{path}}",
     builtIn: "Using the built-in defaults.",
     sidecarDown:
-      "iSensei's helper isn't running, so settings can't load. Restart iSensei.",
+      "iSensei's helper didn't answer, so settings can't load. Choose Quit iSensei, then open it again. If this keeps happening, install iSensei again.",
     theProvider: "The provider",
     errNoKey: "No {{provider}} key is saved yet. Add it under API keys.",
     errAuth:
-      "{{provider}} didn't accept this key. It may be mistyped, deleted or from another account. Copy it again from your {{provider}} account.",
+      "{{provider}} didn't accept this key. It may be mistyped or deleted, or your account or country may not be allowed to use this model. Check it in your {{provider}} account.",
     errNoCredit:
       "Your {{provider}} account has no credit left. Add credit or billing on the {{provider}} website, then test again.",
     errRateLimit:
-      "{{provider}} is busy right now. Wait a minute, then test again.",
+      "{{provider}} isn't taking more requests right now. Wait a minute, then test again. If it keeps happening, check your account's daily limit on the {{provider}} website.",
+    errOverloaded:
+      "{{provider}} is busy or having trouble right now. Wait a few minutes, then test again.",
+    errLocalDown:
+      "{{provider}} isn't running on this computer. Start it, then test again.",
     errTimeout:
       "{{provider}} took too long to answer. Check your internet connection and test again.",
     errUnavailable:
@@ -221,7 +257,8 @@ export const en = {
     errRefused: "{{provider}} declined to answer the test. Test again.",
     errBadResponse:
       "{{provider}} sent back an answer iSensei can't read. Check the model name under Models.",
-    errSidecar: "iSensei's helper stopped. Restart iSensei.",
+    errSidecar:
+      "iSensei's helper stopped. Try again and it will start by itself. If this keeps happening, install iSensei again.",
     errFailed:
       "Something went wrong. Try again, and restart iSensei if it keeps happening.",
   },
@@ -252,6 +289,7 @@ export const en = {
       "Azure's neural voices sound natural in Arabic and English. Its free tier covers 500,000 characters a month (about 2,500 answers); after that you pay Microsoft directly. Enter the region your Speech resource is in.",
     region: "Region",
     recommended: "recommended",
+    multilingual: "multilingual",
     otherVoice: "Other voice…",
     otherVoiceHint: "Azure voice name, e.g. en-US-BrianNeural",
     regionHint: "For example: uaenorth",
@@ -259,11 +297,13 @@ export const en = {
       "Enter the region of your Azure Speech resource first, for example uaenorth. It's on the resource's Keys and Endpoint page.",
     regionInvalid:
       "That doesn't look like an Azure region. Copy it from the resource's Keys and Endpoint page, for example uaenorth or westeurope.",
+    nameMissing: "Type an Azure voice name, or pick one from the list.",
     elevenIntro:
       "ElevenLabs voices are optional. Paste a voice ID for each language from its voice library; its multilingual model reads Arabic and English. Until you add an Arabic voice, Arabic answers use this computer's voice. You pay ElevenLabs directly.",
     voiceIdEnglish: "English voice ID",
     voiceIdArabic: "Arabic voice ID",
     pasteVoiceId: "Paste a voice ID",
+    arabicIdMissing: "Add an Arabic voice ID first.",
     azureGet:
       "In the Azure portal, create a Speech resource, then copy Key 1 and its region from Keys and Endpoint.",
     elevenGet: "In ElevenLabs, create an API key with text to speech allowed.",
@@ -284,6 +324,10 @@ export const en = {
       "{{provider}} refused the request. Check the region and the voice names.",
     errLocalOnly:
       "Local models only is on, so iSensei won't send answers to {{provider}}. Turn it off under Models to use it.",
+    errUnavailable:
+      "Couldn't reach {{provider}}. Check your internet connection. If you use Azure, also check the region's spelling.",
+    errAuth:
+      "{{provider}} didn't accept this key. Copy it again. If you use Azure, the region must be the one the key belongs to.",
   },
   wizard: {
     title: "Setup",
@@ -314,6 +358,8 @@ export const en = {
     savedEarlier: "Your {{provider}} key is already saved.",
     keyEmpty: "Paste the key first.",
     keySpaces: "The key has spaces in it. Copy it again in one piece.",
+    keyCharacters:
+      "The key has characters that don't belong in it. Copy it again with the website's copy button.",
     keyShort: "That's too short to be an API key. Copy the whole key.",
     keyOtherProvider:
       "This looks like a {{owner}} key. Paste your {{provider}} key here.",
@@ -323,9 +369,11 @@ export const en = {
     doneTitle: "You're ready",
     doneTitleNot: "Almost ready",
     doneReady: "Both models are set up and answered a test just now.",
-    doneChecking: "Testing your keys…",
+    doneChecking: "Testing both models…",
     doneFix:
       "iSensei won't point until both models answer. Go back to fix the key, or fix it later under API keys.",
+    doneFixLocal:
+      "iSensei won't point until both models answer. Fix this, then test again.",
     keptOld:
       "{{provider}} didn't accept this key, so your saved key was kept. Copy the key again from your {{provider}} account.",
     doneMissing:
@@ -347,7 +395,7 @@ export const en = {
     previewNote:
       "Lessons are a preview. iSensei points from a lesson only when both models agree on the step. In our tests it never pointed at the wrong control, but it often said it wasn't sure instead, most of all when the lesson was recorded with the app in another language. Record lessons with the app in the language you use it in.",
     intro:
-      "Do a task once while iSensei watches, and it answers from that lesson first. It saves which controls you used, never what you type.",
+      "Do a task once while iSensei watches, and it answers from that lesson first. It saves which controls you used, with a small picture of each, never what you type on the keyboard. A picture can show text that is already on the screen.",
     titleLabel: "Lesson title",
     titlePlaceholder: "What it teaches, e.g. Freeze the top row",
     record: "Record",

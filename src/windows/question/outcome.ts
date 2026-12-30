@@ -115,9 +115,14 @@ const ERROR_KEYS: Record<string, string> = {
   auth: "answer.badKey",
   no_credit: "answer.noCredit",
   rate_limit: "answer.rateLimit",
+  overloaded: "answer.overloaded",
   timeout: "answer.timeout",
   unavailable: "answer.unreachable",
+  local_down: "answer.localDown",
   refused: "answer.refused",
+  bad_request: "answer.badRequest",
+  bad_response: "answer.badReply",
+  bad_reply: "answer.badReply",
   config: "answer.configError",
   local_only: "answer.localOnly",
   sidecar: "answer.sidecarDown",
@@ -131,7 +136,28 @@ const SETTINGS_FOR: Record<string, SettingsSection> = {
   no_credit: "keys",
   config: "models",
   local_only: "models",
+  bad_request: "models",
+  bad_response: "models",
+  bad_reply: "models",
 };
+
+/** Why a table's size can't be shown on the grid. Its name says nothing new. */
+const SIZE_KEYS: Record<string, string> = {
+  size_too_big: "answer.sizeTooBig",
+  size_unclear: "answer.sizeUnclear",
+};
+
+/** The step is known, but its control isn't on the screen. Not `lesson_say`: that step
+ * is a shortcut key and never had a control. */
+const NOT_ON_SCREEN = new Set(["lesson_not_on_screen", "lesson_other_control"]);
+
+function notOnScreen(o: Outcome): boolean {
+  // A page's step in words can be a shortcut key too; the reason doesn't tell.
+  return (
+    NOT_ON_SCREEN.has(o.reason) ||
+    (o.reason === "docs_not_on_screen" && !o.stepInWords)
+  );
+}
 
 const CANNOT_SEE_KEYS: Record<string, string> = {
   window_elevated: "answer.cantSee",
@@ -157,13 +183,10 @@ function notes(o: Outcome): Line[] {
   } else if (o.bestGuess) {
     out.push({ key: "answer.sourceGuess" });
   }
+  if (notOnScreen(o)) out.push({ key: "answer.notOnScreen" });
   return out;
 }
 
-/**
- * What the box shows for an outcome, or `null` when it shows nothing
- * (the pointer flew, or the question was cancelled).
- */
 /**
  * What happens to the typed question once an answer comes back. After a point
  * it is cleared. Otherwise it is kept but selected, so the person can edit it,
@@ -179,6 +202,16 @@ export function questionAfter(
   return kind === "point" ? "clear" : "select";
 }
 
+/** Whether the box reads this answer aloud. A guide reads the steps it shows itself,
+ * all but the first one it points at. */
+export function boxSpeaks(o: Outcome): boolean {
+  return !o.guiding || o.kind === "point";
+}
+
+/**
+ * What the box shows for an outcome, or `null` when it shows nothing
+ * (the pointer flew, or the question was cancelled).
+ */
 export function describeOutcome(o: Outcome, uiLang: "ar" | "en"): View | null {
   switch (o.kind) {
     case "point":
@@ -197,7 +230,16 @@ export function describeOutcome(o: Outcome, uiLang: "ar" | "en"): View | null {
       return { tone: "info", lines: [words, ...notes(o), ...voice], settings };
     }
     case "not_sure": {
-      const lines: Line[] = [{ key: "answer.notSure" }];
+      const checkerDown = o.reason === "checker_failed";
+      const sizeKey = SIZE_KEYS[o.reason];
+      const lines: Line[] = [
+        {
+          key:
+            o.keyMissing || checkerDown
+              ? "answer.oneAnswered"
+              : (sizeKey ?? "answer.notSure"),
+        },
+      ];
       if (o.lesson && o.explanation) {
         // The lesson still knows the step, even if the control can't be pinned down.
         lines.push({ text: o.explanation, lang: o.language });
@@ -210,15 +252,15 @@ export function describeOutcome(o: Outcome, uiLang: "ar" | "en"): View | null {
         lines.push({ text: o.explanation, lang: o.language });
         lines.push(docLine(o.doc));
       }
-      if (o.alternatives.length > 0) {
+      const names = sizeKey ? [] : o.alternatives.map(isolate);
+      if (names.length === 1) {
+        lines.push({ key: "answer.maybeThis", options: { name: names[0] } });
+      } else if (names.length > 1) {
         lines.push({
           key: "answer.maybeOneOf",
-          options: {
-            names: o.alternatives.join(uiLang === "ar" ? "، " : ", "),
-          },
+          options: { names: names.join(uiLang === "ar" ? "، " : ", ") },
         });
       }
-      const checkerDown = o.reason === "checker_failed";
       if (o.keyMissing) lines.push({ key: "answer.keyMissingNote" });
       else if (checkerDown) lines.push({ key: "answer.checkerDown" });
       return {
@@ -256,7 +298,11 @@ export const ALL_KEYS: string[] = [
   "answer.checking",
   "answer.notFound",
   "answer.notSure",
+  ...Object.values(SIZE_KEYS),
+  "answer.oneAnswered",
   "answer.maybeOneOf",
+  "answer.maybeThis",
+  "answer.notOnScreen",
   "answer.keyMissingNote",
   "answer.noVoice",
   "answer.checkerDown",

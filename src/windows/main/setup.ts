@@ -34,6 +34,32 @@ export function keySteps(models: ModelsInfo): KeyStep[] {
   return steps;
 }
 
+/** What setup tests before it says "ready": every required model, once each. */
+export interface ModelCheck {
+  /** The provider's key name, or its id when it needs no key. */
+  id: string;
+  /** Null for a model on this computer. */
+  key: string | null;
+  roles: string[];
+}
+
+export function modelChecks(models: ModelsInfo): ModelCheck[] {
+  const checks: ModelCheck[] = keySteps(models).map((s) => ({
+    id: s.key,
+    key: s.key,
+    roles: s.roles,
+  }));
+  const keyed = new Set(checks.flatMap((c) => c.roles));
+  for (const role of REQUIRED_ROLES) {
+    const id = models.roles[role]?.provider;
+    if (!id || keyed.has(role)) continue;
+    const check = checks.find((c) => c.key === null && c.id === id);
+    if (check) check.roles.push(role);
+    else checks.push({ id, key: null, roles: [role] });
+  }
+  return checks;
+}
+
 /** Keys setup still needs, so the app can open setup when one is missing. */
 export function missingSetupKeys(
   models: ModelsInfo,
@@ -45,6 +71,11 @@ export function missingSetupKeys(
     .filter((k) => keys[k] !== true);
 }
 
+/** No key to add: both models are local, or only local models are allowed. */
+export function nothingToSetUp(models: ModelsInfo): boolean {
+  return models.local_only || keySteps(models).length === 0;
+}
+
 /** Open setup at start when a required key is missing or setup was never finished. */
 export function shouldOpenSetup(
   models: ModelsInfo,
@@ -52,7 +83,7 @@ export function shouldOpenSetup(
   finishedBefore: boolean,
 ): boolean {
   if (missingSetupKeys(models, keys).length > 0) return true;
-  return !finishedBefore && !models.local_only;
+  return !finishedBefore && !nothingToSetUp(models);
 }
 
 /**
@@ -76,9 +107,16 @@ function ownerOf(value: string): string | null {
   return null;
 }
 
-/** Trim spaces, line breaks and the quotes people copy along with a key. */
+/** Zero-width characters and direction marks that web pages add to copied text. */
+const INVISIBLE = /[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g;
+
+/**
+ * Trim spaces, line breaks, invisible characters and the quotes people copy
+ * along with a key.
+ */
 export function cleanKey(value: string): string {
   return value
+    .replace(INVISIBLE, "")
     .trim()
     .replace(/^["'`]+|["'`]+$/g, "")
     .trim();
@@ -87,6 +125,7 @@ export function cleanKey(value: string): string {
 export type KeyProblem =
   | { code: "empty" }
   | { code: "spaces" }
+  | { code: "characters" }
   | { code: "short" }
   | { code: "otherProvider"; owner: string };
 
@@ -98,6 +137,7 @@ export function keyProblem(name: string, raw: string): KeyProblem | null {
   const value = cleanKey(raw);
   if (!value) return { code: "empty" };
   if (/\s/.test(value)) return { code: "spaces" };
+  if (/[^\x21-\x7e]/.test(value)) return { code: "characters" };
   if (value.length < 20) return { code: "short" };
   const owner = ownerOf(value);
   if (owner && owner !== name && KEY_PAGES.includes(name)) {
@@ -113,6 +153,8 @@ export function keyProblemKey(p: KeyProblem): string {
       return "wizard.keyEmpty";
     case "spaces":
       return "wizard.keySpaces";
+    case "characters":
+      return "wizard.keyCharacters";
     case "short":
       return "wizard.keyShort";
     case "otherProvider":
@@ -124,6 +166,7 @@ export function keyProblemKey(p: KeyProblem): string {
 export const ALL_SETUP_KEYS: string[] = [
   "wizard.keyEmpty",
   "wizard.keySpaces",
+  "wizard.keyCharacters",
   "wizard.keyShort",
   "wizard.keyOtherProvider",
 ];

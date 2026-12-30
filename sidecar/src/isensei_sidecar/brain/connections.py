@@ -17,6 +17,7 @@ from typing import Any
 import httpx2
 
 from isensei_sidecar.brain.config import ProviderConfig
+from isensei_sidecar.privacy import is_local_url
 
 log = logging.getLogger(__name__)
 
@@ -35,7 +36,15 @@ _HOME = {
 }
 
 
-class KeptClient(httpx2.AsyncClient):
+class DirectClient(httpx2.AsyncClient):
+    """Goes straight to a server on this machine. Everything else takes the system's proxy,
+    if there is one: a company's proxy must not see what is asked of a local model."""
+
+    def _transport_for_url(self, url: httpx2.URL) -> httpx2.AsyncBaseTransport:
+        return self._transport if is_local_url(str(url)) else super()._transport_for_url(url)
+
+
+class KeptClient(DirectClient):
     """One client for all questions. The SDKs close the client they were given after each
     question; this one stays open until :meth:`close_for_good`. Use it in one event loop."""
 

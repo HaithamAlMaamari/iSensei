@@ -51,8 +51,8 @@ async def _post(
         try:
             body: object = response.json()
         except ValueError:
-            body = response.text[:400]
-        detail = body if isinstance(body, str) else str(body)
+            body = response.text[:400] or None  # Azure says no more than the status
+        detail = body if isinstance(body, str) else str(body or "")
         raise error_from_status(response.status_code, detail, body)
     audio = response.content
     if not audio:

@@ -97,6 +97,7 @@ pub fn run() {
             settings::commands::system_check,
             settings::commands::open_language_settings,
             settings::commands::open_key_page,
+            settings::commands::open_folder,
             settings::commands::open_settings,
             settings::commands::quit_app,
             voice::commands::voice_say,
