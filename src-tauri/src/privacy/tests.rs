@@ -211,6 +211,119 @@ fn big_pane_with_email_keeps_its_pixels_but_not_the_text() {
     assert_eq!(px(s.image.as_ref().unwrap(), 300, 300), [255; 4]);
 }
 
+/// The candidates `see` builds from these controls, and the nodes, after the gate.
+fn read(nodes: Vec<UiNode>, ocr_lines: Vec<OcrLine>) -> Snapshot {
+    let mut s = snap(vec![], ocr_lines);
+    s.nodes = vec![UiNode {
+        control_type: "Window".into(),
+        rect: Rect::from_xywh(100, 100, 400, 300),
+        ..Default::default()
+    }];
+    s.nodes.extend(nodes);
+    let window = s.window.clone().unwrap();
+    let options = crate::see::candidates::Options::default();
+    s.candidates =
+        crate::see::candidates::build(&window, &s.nodes, &s.ocr_lines, &options).candidates;
+    scrub_snapshot(&mut s);
+    s
+}
+
+fn control(control_type: &str, name: &str, value: Option<&str>, rect: Rect) -> UiNode {
+    UiNode {
+        control_type: control_type.into(),
+        name: name.into(),
+        value: value.map(str::to_owned),
+        rect,
+        enabled: true,
+        depth: 1,
+        parent: Some(0),
+        ..Default::default()
+    }
+}
+
+const KEY: &str = "sk-ant-api03-aB3dE5gH7jK9mN1pQ3sT5vW7aB3dE5gH7jK9mN1pQ3sT5vW7aB3dE5gH7jK9mN1p";
+
+#[test]
+fn a_secret_cut_short_is_still_hidden() {
+    let rect = Rect::from_xywh(120, 200, 200, 24);
+    let filler = "Copy your new key now and keep it safe. ".repeat(4);
+    for value in [
+        KEY.to_owned(),
+        "Please charge the whole order to this card: 4111 1111 1111 1111 thanks".into(),
+        "Send the money to this account today: GB82 WEST 1234 5698 7654 32 thanks".into(),
+        format!("{filler}{KEY}"), // past the part that is sent
+    ] {
+        let s = read(vec![control("Edit", "Notes", Some(&value), rect)], vec![]);
+        let c = &s.candidates[0];
+        assert!(c.masked && c.value.is_none(), "{:?}", c.value);
+        assert_eq!(px(s.image.as_ref().unwrap(), 150, 210), GREY, "{value}");
+    }
+
+    // The same in a name, in a group's name and in a line of text on screen.
+    for (at, _) in filler.match_indices(' ') {
+        let name = format!("{}{KEY}", &filler[..=at]);
+        let mut group = control("Group", &name, None, Rect::from_xywh(110, 150, 300, 100));
+        let mut inside = control("Button", "Copy", None, Rect::from_xywh(350, 200, 40, 20));
+        group.depth = 1;
+        (inside.depth, inside.parent) = (2, Some(1));
+        let mut unnamed = control("Button", "", None, Rect::from_xywh(400, 350, 40, 20));
+        unnamed.help_text = name.clone();
+        let words = [(name.as_str(), Rect::from_xywh(110, 300, 300, 20))];
+        let s = read(
+            vec![group, inside, control("Text", &name, None, rect), unnamed],
+            vec![line(&words)],
+        );
+        assert!(s.candidates.len() >= 4);
+        for c in &s.candidates {
+            let sent = format!("{c:?}").replace("[hidden secret key]", "");
+            assert!(!sent.contains("sk-") && !sent.contains("[hid"), "{sent}");
+        }
+        assert_eq!(px(s.image.as_ref().unwrap(), 150, 210), GREY, "at {at}");
+    }
+}
+
+#[test]
+fn a_secret_name_that_ocr_missed_is_painted_over() {
+    let row = Rect::from_xywh(120, 200, 200, 24);
+    let painted = |t: &str, name: &str, rect: Rect, ocr: Vec<OcrLine>| {
+        let s = read(vec![control(t, name, None, rect)], ocr);
+        px(s.image.as_ref().unwrap(), 300, 215) == GREY
+    };
+    for t in ["Text", "ListItem", "DataItem", "Hyperlink"] {
+        for name in [
+            "4111 1111 1111 1111",
+            "GB82 WEST 1234 5698 7654 32",
+            "784-1990-1234567-1",
+            KEY,
+            "PIN: 4821",
+        ] {
+            assert!(painted(t, name, row, vec![]), "{t} {name}");
+        }
+        assert!(!painted(t, "sara.k@example.com", row, vec![]), "{t}");
+        assert!(!painted(t, "+971 50 123 4567", row, vec![]), "{t}");
+    }
+    assert!(!painted("Button", "PIN: 4821", row, vec![]));
+    let big = Rect::from_xywh(120, 150, 300, 200);
+    assert!(!painted("ListItem", "PIN: 4821", big, vec![]));
+
+    // OCR read it: only its words are painted, the rest of the row stays.
+    let words = [
+        ("PIN:", Rect::from_xywh(122, 202, 30, 20)),
+        ("4821", Rect::from_xywh(160, 202, 40, 20)),
+    ];
+    assert!(!painted("Text", "PIN: 4821", row, vec![line(&words)]));
+    // It read another secret in the row, but not this one.
+    let words = [("sara.k@example.com", Rect::from_xywh(122, 202, 90, 20))];
+    let name = "sara.k@example.com PIN: 4821";
+    assert!(painted("ListItem", name, row, vec![line(&words)]));
+
+    // A control scrolled out of view paints nothing.
+    let mut gone = control("Text", "PIN: 4821", None, row);
+    gone.offscreen = true;
+    let s = read(vec![gone], vec![]);
+    assert_eq!(px(s.image.as_ref().unwrap(), 300, 215), [255; 4]);
+}
+
 #[test]
 fn accessibility_nodes_are_scrubbed_too() {
     let mut s = snap(vec![], vec![]);

@@ -116,16 +116,18 @@ pub fn is_actionable(control_type: &str) -> bool {
 /// The window itself (depth 0) is left out: its title is already known.
 pub fn container_titles(nodes: &[UiNode]) -> Vec<Vec<String>> {
     let mut out: Vec<Vec<String>> = Vec::with_capacity(nodes.len());
+    // Shortened once per group, not once per control in it.
+    let mut captions: Vec<Option<String>> = vec![None; nodes.len()];
     for (i, node) in nodes.iter().enumerate() {
         let titles = match node.parent {
             Some(p) if p < i => {
                 let parent = &nodes[p];
                 let inherited = out[p].clone();
-                let caption = text::clean(&parent.name, 60);
+                let caption = captions[p].get_or_insert_with(|| text::clean(&parent.name, 60));
                 if parent.depth == 0 || caption.is_empty() || is_actionable(&parent.control_type) {
                     inherited
                 } else {
-                    std::iter::once(caption)
+                    std::iter::once(caption.clone())
                         .chain(inherited)
                         .take(MAX_CONTAINER_TITLES)
                         .collect()

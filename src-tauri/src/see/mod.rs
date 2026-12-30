@@ -1,7 +1,7 @@
 //! See one app window. Owned by WP2.
 //!
-//! Capture only the foreground app window (never the overlay, never the whole
-//! screen), read its UI Automation tree, and run OCR in English and Arabic. The
+//! Capture only the foreground app window (its part of the screen when Windows
+//! can't draw it by itself), read its UI Automation tree, and run OCR in English and Arabic. The
 //! result is a numbered candidate list the pointing step picks from. Targets are
 //! described by name, type and nearby text; rectangles are for this moment only
 //! and are never stored in lessons.

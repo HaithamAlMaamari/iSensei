@@ -23,6 +23,15 @@ pub enum Kind {
 }
 
 impl Kind {
+    const ALL: [Kind; 6] = [
+        Kind::Card,
+        Kind::Iban,
+        Kind::IdNumber,
+        Kind::Email,
+        Kind::Key,
+        Kind::Password,
+    ];
+
     /// The words put in place of the secret, e.g. `[hidden card number]`.
     pub fn label(self) -> &'static str {
         match self {
@@ -85,7 +94,7 @@ struct Group {
     sep: Option<char>,
 }
 
-const DIGIT_SEPS: [char; 3] = [' ', '-', '\u{00A0}'];
+const DIGIT_SEPS: [char; 4] = [' ', '-', '\u{00A0}', '\u{202F}'];
 
 /// Runs of digit groups joined by single spaces or dashes, bounded by non-word chars.
 fn digit_runs(chars: &[(usize, char)], text_len: usize) -> Vec<Vec<Group>> {
@@ -206,9 +215,9 @@ fn iban_valid(alnum: &[char]) -> bool {
     }
     let mut rem: u32 = 0;
     for &c in alnum[4..].iter().chain(alnum[..4].iter()) {
-        let v = match c.to_ascii_uppercase() {
-            d @ '0'..='9' => d as u32 - '0' as u32,
-            l @ 'A'..='Z' => l as u32 - 'A' as u32 + 10,
+        let v = match (digit(c), c.to_ascii_uppercase()) {
+            (Some(d), _) => u32::from(d),
+            (None, l @ 'A'..='Z') => l as u32 - 'A' as u32 + 10,
             _ => return false,
         };
         rem = if v >= 10 {
@@ -222,31 +231,41 @@ fn iban_valid(alnum: &[char]) -> bool {
 
 fn find_ibans(chars: &[(usize, char)], text_len: usize, out: &mut Vec<Found>) {
     let byte_at = |i: usize| chars.get(i).map_or(text_len, |c| c.0);
-    let is_an = |c: char| c.is_ascii_alphanumeric();
+    let is_an = |c: char| c.is_ascii_alphabetic() || digit(c).is_some();
     let mut i = 0;
     while i + 4 <= chars.len() {
         let starts = (i == 0 || !is_word_char(chars[i - 1].1))
             && chars[i].1.is_ascii_alphabetic()
             && chars[i + 1].1.is_ascii_alphabetic()
-            && chars[i + 2].1.is_ascii_digit()
-            && chars[i + 3].1.is_ascii_digit();
+            && digit(chars[i + 2].1).is_some()
+            && digit(chars[i + 3].1).is_some();
         if !starts {
             i += 1;
             continue;
         }
-        // Collect alphanumerics, allowing single spaces between groups.
+        // Collect alphanumerics, allowing single spaces between groups, or dashes
+        // between groups of four (product codes and GUIDs have dashes too).
         let mut alnum = Vec::new();
         let mut ends = Vec::new(); // (alnum count, char index after) at group ends
+        let (mut group, mut dashed) = (0, false); // where the group starts, and a dash before it
         let mut j = i;
         while j < chars.len() && alnum.len() < 34 {
             if is_an(chars[j].1) {
                 alnum.push(chars[j].1);
                 j += 1;
                 let at_end = j >= chars.len() || !is_an(chars[j].1);
+                if dashed && alnum.len() - group > 4 {
+                    break;
+                }
                 if at_end {
                     ends.push((alnum.len(), j));
                 }
-            } else if chars[j].1 == ' ' && j + 1 < chars.len() && is_an(chars[j + 1].1) {
+            } else if DIGIT_SEPS.contains(&chars[j].1)
+                && j + 1 < chars.len()
+                && is_an(chars[j + 1].1)
+                && (chars[j].1 != '-' || alnum.len() - group == 4)
+            {
+                (group, dashed) = (alnum.len(), chars[j].1 == '-');
                 j += 1;
             } else {
                 break;
@@ -270,13 +289,32 @@ fn find_ibans(chars: &[(usize, char)], text_len: usize, out: &mut Vec<Found>) {
     }
 }
 
+/// Invisible direction marks, short vowels and the letter stretcher (tatweel). They
+/// change how Arabic looks, not what it says.
+pub fn is_mark(c: char) -> bool {
+    is_direction_mark(c) || matches!(c, '\u{0640}' | '\u{064B}'..='\u{065F}' | '\u{0670}')
+}
+
+fn is_direction_mark(c: char) -> bool {
+    matches!(
+        c,
+        '\u{200B}'..='\u{200F}'
+            | '\u{202A}'..='\u{202E}'
+            | '\u{2066}'..='\u{2069}'
+            | '\u{061C}'
+            | '\u{FEFF}'
+    )
+}
+
 /// Characters that end a token for email and key checks.
 fn token_break(c: char) -> bool {
     c.is_whitespace()
+        || is_direction_mark(c)
         || matches!(
             c,
             ',' | ';' | ':' | '=' | '(' | ')' | '<' | '>' | '[' | ']' | '{' | '}' | '"' | '\''
         )
+        || matches!(c, '،' | '؛' | '؟' | '«' | '»' | '“' | '”' | '‘' | '’' | '…')
 }
 
 fn is_email(t: &str) -> bool {
@@ -396,7 +434,7 @@ fn find_tokens(text: &str, out: &mut Vec<Found>) {
 }
 
 /// Labels after which the next word is a password or PIN, e.g. "Password: hunter2".
-const SECRET_LABELS: [&str; 8] = [
+const SECRET_LABELS: [&str; 13] = [
     "password",
     "passwd",
     "pwd",
@@ -405,9 +443,35 @@ const SECRET_LABELS: [&str; 8] = [
     "كلمة المرور",
     "كلمة السر",
     "الرقم السري",
+    "كلمة مرور",
+    "كلمة مرور جديدة",
+    "كلمة المرور الجديدة",
+    "رمز المرور",
+    "رقم التعريف الشخصي",
 ];
 
 fn find_labelled(text: &str, out: &mut Vec<Found>) {
+    if !text.contains(is_mark) {
+        return find_labelled_plain(text, out);
+    }
+    // Look without the marks, then find the same place in `text`.
+    let mut plain = String::with_capacity(text.len());
+    let mut at = Vec::with_capacity(text.len() + 1);
+    for (i, c) in text.char_indices().filter(|(_, c)| !is_mark(*c)) {
+        plain.push(c);
+        at.resize(plain.len(), i);
+    }
+    at.push(text.len());
+    let mut found = Vec::new();
+    find_labelled_plain(&plain, &mut found);
+    out.extend(found.into_iter().map(|f| Found {
+        start: at[f.start],
+        end: at[f.end],
+        kind: f.kind,
+    }));
+}
+
+fn find_labelled_plain(text: &str, out: &mut Vec<Found>) {
     let lower = text.to_lowercase();
     if lower.len() != text.len() {
         return; // case folding changed byte offsets; skip rather than guess
@@ -474,6 +538,22 @@ pub fn find(text: &str) -> Vec<Found> {
     merged
 }
 
+/// The `[hidden ...]` already in `text`, from secrets hidden before.
+pub fn tokens(text: &str) -> Vec<Found> {
+    let mut out = Vec::new();
+    for (start, _) in text.match_indices("[hidden ") {
+        let is_here = |k: &Kind| text[start..].starts_with(&k.token());
+        if let Some(kind) = Kind::ALL.into_iter().find(is_here) {
+            out.push(Found {
+                start,
+                end: start + kind.token().len(),
+                kind,
+            });
+        }
+    }
+    out
+}
+
 /// `text` with each secret replaced by `[hidden <kind>]`, and the kinds found.
 pub fn scrub(text: &str) -> (String, Vec<Kind>) {
     let found = find(text);
@@ -495,7 +575,7 @@ pub fn scrub(text: &str) -> (String, Vec<Kind>) {
 
 /// Labels of input fields whose value must never leave the machine, in
 /// English and Arabic. Matched as whole words (English) or phrases (Arabic).
-const FIELD_WORDS: [&str; 12] = [
+const FIELD_WORDS: [&str; 13] = [
     "pin",
     "cvv",
     "cvv2",
@@ -508,12 +588,15 @@ const FIELD_WORDS: [&str; 12] = [
     "ssn",
     "iban",
     "secret",
+    "token",
 ];
-const FIELD_PHRASES: [&str; 18] = [
+const FIELD_PHRASES: [&str; 29] = [
     "security code",
     "verification code",
     "one-time",
     "api key",
+    "api_key",
+    "api-key",
     "access key",
     "access token",
     "card number",
@@ -528,11 +611,24 @@ const FIELD_PHRASES: [&str; 18] = [
     "رمز التفعيل",
     "رقم البطاقة",
     "رقم الحساب",
+    "رقم بطاقة",
+    "كلمة مرور",
+    "رقم التعريف الشخصي",
+    "رمز المرور",
+    "رمز المصادقة",
+    "كود التحقق",
+    "مفتاح api",
+    "الآيبان",
+    "الايبان",
 ];
 
 /// True when a field label says its value is secret ("PIN", "CVV", "رمز التحقق").
 pub fn sensitive_label(label: &str) -> bool {
-    let lower = label.to_lowercase();
+    let lower: String = label
+        .to_lowercase()
+        .chars()
+        .filter(|c| !is_mark(*c))
+        .collect();
     if FIELD_PHRASES.iter().any(|p| lower.contains(p)) {
         return true;
     }
@@ -612,5 +708,29 @@ mod tests {
         assert!(!sensitive_label("Pinned items"));
         assert!(!sensitive_label("Font Name"));
         assert!(!sensitive_label("إدراج رمز"));
+        for label in [
+            "رقم بطاقة الائتمان",
+            "كلمة مرور",
+            "كلمة مرور جديدة",
+            "رقم التعريف الشخصي",
+            "رمز المرور",
+            "رمز المصادقة",
+            "كود التحقق",
+            "مفتاح API",
+            "رقم الآيبان",
+            "كلمةُ المُرور",
+            "رمز التحقّق",
+            "رمز التحقـــق",
+            "كلمة\u{200f} \u{202b}المرور\u{202c}",
+            "Token",
+            "API_KEY",
+            "API-key",
+        ] {
+            assert!(sensitive_label(label), "{label}");
+        }
+        for label in ["رمز", "الرمز البريدي", "One time", "Tokyo", "بطاقة", "Key"]
+        {
+            assert!(!sensitive_label(label), "{label}");
+        }
     }
 }

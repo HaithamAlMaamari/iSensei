@@ -494,8 +494,8 @@ fn print_window(h: HWND, frame: Rect) -> Result<Image, SeeError> {
     Ok(copy_out(&dib, frame.relative_to(&whole)))
 }
 
-/// Fallback: copy the window's area from the screen. Windows marked
-/// WDA_EXCLUDEFROMCAPTURE (the overlay) are left out by the OS.
+/// Fallback: copy the window's area from the screen, with whatever is on top of it:
+/// another app's window, or our own overlay (it is not marked as hidden from capture).
 fn screen_copy(frame: Rect) -> Result<Image, SeeError> {
     let screen = Dc {
         window: None,
