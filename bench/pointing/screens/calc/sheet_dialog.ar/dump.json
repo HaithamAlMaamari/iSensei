@@ -9,6 +9,12 @@
   "title": "ألحِق ورقة",
   "class_name": "SALSUBFRAME",
   "owner_title": "budget-ar.fods ‏ — LibreOffice Calc",
+  "owner_rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
   "rect": {
    "left": 812,
    "top": 440,
@@ -29,14 +35,16 @@
   "ar-SA",
   "en-GB"
  ],
- "warnings": [],
+ "warnings": [
+  "geometry_mirrored_fixed"
+ ],
  "timings_ms": {
   "find_window": 0,
-  "capture": 3,
-  "accessibility": 32,
-  "ocr": 27,
+  "capture": 6,
+  "accessibility": 19,
+  "ocr": 66,
   "candidates": 0,
-  "total": 64
+  "total": 94
  },
  "counts": {
   "accessibility_nodes": 14,
@@ -106,9 +114,9 @@
     "ألحِق ورقة"
    ],
    "rect": {
-    "left": 822,
+    "left": 821,
     "top": 479,
-    "right": 1099,
+    "right": 1098,
     "bottom": 495
    },
    "enabled": true,
@@ -126,9 +134,9 @@
    ],
    "value": "ورقة2",
    "rect": {
-    "left": 822,
+    "left": 821,
     "top": 501,
-    "right": 1099,
+    "right": 1098,
     "bottom": 523
    },
    "enabled": true,
@@ -140,14 +148,14 @@
    "id": 6,
    "source": "uia",
    "control_type": "Button",
-   "name": "ألغ",
+   "name": "مساعدة",
    "containers": [
     "ألحِق ورقة"
    ],
    "rect": {
-    "left": 1009,
+    "left": 1008,
     "top": 540,
-    "right": 1094,
+    "right": 1093,
     "bottom": 570
    },
    "enabled": true,
@@ -164,9 +172,9 @@
     "ألحِق ورقة"
    ],
    "rect": {
-    "left": 918,
+    "left": 917,
     "top": 540,
-    "right": 1003,
+    "right": 1002,
     "bottom": 570
    },
    "enabled": true,
@@ -178,14 +186,14 @@
    "id": 8,
    "source": "uia",
    "control_type": "Button",
-   "name": "مساعدة",
+   "name": "ألغ",
    "containers": [
     "ألحِق ورقة"
    ],
    "rect": {
-    "left": 827,
+    "left": 826,
     "top": 540,
-    "right": 912,
+    "right": 911,
     "bottom": 570
    },
    "enabled": true,
