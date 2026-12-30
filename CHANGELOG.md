@@ -4,15 +4,13 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
-### Fixed
-
-- Step-by-step guides: the first step no longer goes to a button that would act on the wrong thing. A guide moves on as soon as you press the control, so for "sort by the first column" it now opens the Sort window instead of pointing at **Sort Descending**, which sorts by the column you are in. It also no longer takes a similar button for the right one, such as text highlighting for a shadow.
 ### Changed
 
 - Answers and guide steps wait less for the network: iSensei keeps its connections to Anthropic, Google and OpenAI open between questions, and opens them when the question box opens. It used to open new ones for every question, about 0.25 to 0.4 seconds each time on the computer we measured. No key, question or picture is sent before you ask.
 
 ### Fixed
 
+- Step-by-step guides: the first step no longer goes to a button that would act on the wrong thing. A guide moves on as soon as you press the control, so for "sort by the first column" it now opens the Sort window instead of pointing at **Sort Descending**, which sorts by the column you are in. It also no longer takes a similar button for the right one, such as text highlighting for a shadow.
 - iSensei says it isn't sure in two more cases where it used to point, sometimes at the wrong control. One is when the first model found nothing on the whole screen and then only gave way to the other one's choice: it must now be highly confident of it. The other is when the words name the entry beside the one picked, such as "Click Header" with the pointer on Footer in Writer's Page Style window. On the saved answers of the 0.1.5 test, this stops 5 of 15 wrong points and costs 2 right ones.
 - LibreOffice in Arabic: buttons and options of a small window you have moved to the side are no longer missed. LibreOffice marks the ones it reports outside the window as hidden, though they are on the screen. iSensei now shows them to your models where they are drawn.
 - Lists in LibreOffice: rows scrolled out of view are left out. In Writer's **Attributes** window (Find and Replace), LibreOffice calls four such rows shown, and two of them lie on **OK**, so iSensei could point at OK for an attribute that wasn't in view.
