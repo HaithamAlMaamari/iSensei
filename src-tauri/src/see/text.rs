@@ -12,6 +12,7 @@
 //! Copyright (c) 2026 Prasanth Sasikumar and OpenClicky contributors, MIT.
 
 use super::types::{OcrWord, Rect};
+use crate::privacy::detect;
 
 /// Reading direction of a piece of text, from its strong characters.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -124,14 +125,28 @@ pub fn normalize(text: &str) -> String {
 }
 
 /// Text collapsed to one line, trimmed and cut to `max` characters with an ellipsis.
+///
+/// Secrets are hidden before the cut: half a card number or key no longer looks like
+/// one, so the privacy gate would let it through. A `[hidden ...]` at the cut stays whole.
 pub fn clean(text: &str, max: usize) -> String {
     let one_line = text.split_whitespace().collect::<Vec<_>>().join(" ");
     if one_line.chars().count() <= max {
-        one_line
-    } else {
-        let cut: String = one_line.chars().take(max.saturating_sub(1)).collect();
-        format!("{}…", cut.trim_end())
+        return one_line;
     }
+    let safe = detect::scrub(&one_line).0;
+    if safe.chars().count() <= max {
+        return safe;
+    }
+    let cut = safe.char_indices().nth(max.saturating_sub(1));
+    let cut = cut.map_or(safe.len(), |(i, _)| i);
+    let end = detect::tokens(&safe)
+        .into_iter()
+        .find(|t| t.start < cut && cut < t.end)
+        .map_or(cut, |t| t.end);
+    if end == safe.len() {
+        return safe;
+    }
+    format!("{}…", safe[..end].trim_end())
 }
 
 /// Folds the shapes OCR mixes up ("rn" read for "m", "0" for "o", "1" or "|"
@@ -410,5 +425,29 @@ mod tests {
     fn clean_cuts_long_text() {
         assert_eq!(clean("a\n b", 10), "a b");
         assert_eq!(clean("abcdefghij", 5), "abcd…");
+    }
+
+    #[test]
+    fn a_secret_at_the_cut_is_hidden_whole() {
+        let card = "Card for the order 4111 1111 1111 1111 thanks";
+        for max in 21..42 {
+            assert_eq!(
+                clean(card, max),
+                "Card for the order [hidden card number]…",
+                "{max}"
+            );
+        }
+        assert_eq!(
+            clean(card, 45),
+            card,
+            "short enough: the privacy gate reads it"
+        );
+        // Hidden before, and nothing after it: no dots.
+        assert_eq!(
+            clean("Pay with [hidden email]", 12),
+            "Pay with [hidden email]"
+        );
+        // A secret past the cut does not show.
+        assert_eq!(clean(card, 10), "Card for…");
     }
 }
