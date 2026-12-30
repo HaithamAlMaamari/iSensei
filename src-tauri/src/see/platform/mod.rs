@@ -149,6 +149,11 @@ pub trait WindowReader {
     /// own pixels; word order within a line may be screen order.
     fn ocr(&self, image: &Image, language: &str) -> Result<Vec<RawLine>, SeeError>;
 
+    /// [`WindowReader::ocr`] in each of these languages, in their order.
+    fn ocr_each(&self, image: &Image, languages: &[String]) -> Vec<Result<Vec<RawLine>, SeeError>> {
+        languages.iter().map(|l| self.ocr(image, l)).collect()
+    }
+
     /// The control under screen point (`x`, `y`) in physical pixels, or `Ok(None)`
     /// when there is none. Used while the person records a lesson, and to check that
     /// nothing covers a control before pointing at it.

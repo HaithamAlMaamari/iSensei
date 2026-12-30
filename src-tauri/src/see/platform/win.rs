@@ -1009,6 +1009,20 @@ impl WindowReader for Backend {
         }
         recognise(image, language)
     }
+
+    /// Side by side: reading a window waits for this more than for anything else.
+    fn ocr_each(&self, image: &Image, languages: &[String]) -> Vec<Result<Vec<RawLine>, SeeError>> {
+        std::thread::scope(|s| {
+            let runs: Vec<_> = languages
+                .iter()
+                .map(|l| s.spawn(move || Backend.ocr(image, l)))
+                .collect();
+            let gone = |_| Err(SeeError::Os("text recognition stopped".into()));
+            runs.into_iter()
+                .map(|r| r.join().unwrap_or_else(gone))
+                .collect()
+        })
+    }
 }
 
 /// Live tests on a real Windows desktop (CI's windows-latest runner and the
