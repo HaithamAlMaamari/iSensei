@@ -121,6 +121,8 @@ class Wp4Pointer:
         self.saved = saved
         # Optional role names: picker, checker, grounder ("-" for none).
         self._settings: dict[str, Any] = {}
+        # Ask each question as the first one of a step-by-step guide.
+        self.guiding = False
         for key, value in zip(("picker", "checker", "grounder"), roles or [], strict=False):
             self._settings[key] = None if value in ("-", "none") else value
 
@@ -144,11 +146,15 @@ class Wp4Pointer:
             roles = {k: roles.get(v, "?") if v else "off" for k, v in used.items()}
         source = getattr(self._brain.config, "source", "")
         out = {"pointer": self.name, "roles": roles, "config": source}
+        if self.guiding:
+            out["guiding"] = True
         return out | {"saved_from": self.saved.names} if self.saved else out
 
     def _request(self, case: Case) -> PointRequest:
         obj = request_json(case)
         obj["settings"] = self._settings | ONE_AT_A_TIME
+        if self.guiding:
+            obj["guiding"] = True
         return PointRequest.from_json(obj)
 
     async def decide(self, case: Case) -> Decision:

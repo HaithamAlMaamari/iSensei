@@ -22,6 +22,7 @@ from isensei_sidecar.docs import Docs
 from isensei_sidecar.docs import Library as DocLibrary
 from isensei_sidecar.lessons import Lessons, Library
 from isensei_sidecar.point import Decision, PointRequest, decide
+from isensei_sidecar.point.prompt import FIRST_STEP_TEXT
 from isensei_sidecar.point.replay import ReplayBrain
 from isensei_sidecar.point.types import RequestError
 from tests.point_fixtures import WINDOW, reply, snapshot
@@ -241,6 +242,17 @@ def test_a_step_is_asked_in_the_same_words() -> None:
     asked = brain.requests[0][1]
     words = (asked.system or "") + text_of(brain, 0)
     assert hashlib.sha256(words.encode()).hexdigest()[:16] == "612694fc70c35256"
+
+
+def test_only_the_first_question_of_a_guide_says_that_the_box_is_pressed_now() -> None:
+    def asked(**kw: Any) -> str:
+        brain = ReplayBrain({"picker": [reply(10, done=False)], "checker": [reply(10, done=False)]})
+        asyncio.run(decide(brain, request(kw.pop("guide", None), snapshot(), **kw)))
+        return text_of(brain, 0)
+
+    assert asked(guiding=True) == asked() + FIRST_STEP_TEXT
+    # The later steps have their own words, and an ordinary question has none.
+    assert asked(guiding=True, guide={"steps": [SHEET]}) == asked(guide={"steps": [SHEET]})
 
 
 # ------------------------------------------------------------- arriving at a form

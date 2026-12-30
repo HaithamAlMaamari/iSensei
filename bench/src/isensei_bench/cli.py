@@ -197,6 +197,11 @@ def cmd_run(args: argparse.Namespace) -> int:
         except (RuntimeError, ValueError) as exc:
             print(f"cannot start pointer: {exc}", file=sys.stderr)
             return 2
+    if args.guiding:
+        if args.pointer != "wp4" or args.saved:
+            print("--guiding works with --pointer wp4 only, without --saved", file=sys.stderr)
+            return 2
+        pointer.guiding = True
     if args.saved:
         from isensei_bench.pointers.saved import SavedRuns
 
@@ -725,6 +730,11 @@ def parser() -> argparse.ArgumentParser:
         "not, or cases without a saved answer (asked live); default: all with one",
     )
     run.add_argument("--case", metavar="IDS", help="only these cases, e.g. calc.main.en.001@ar")
+    run.add_argument(
+        "--guiding",
+        action="store_true",
+        help="wp4: ask each question as the first one of a step-by-step guide",
+    )
     run.add_argument("--sample", type=int, help="draw this many of the cases by lot")
     run.add_argument("--seed", type=int, default=1, help="for --sample: the same seed, same draw")
     run.add_argument("--list", action="store_true", help="only list the cases, ask nothing")

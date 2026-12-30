@@ -14,6 +14,7 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ### Fixed
 
+- Step-by-step guides: the first step no longer goes to a button that would act on the wrong thing. A guide moves on as soon as you press the control, so for "sort by the first column" it now opens the Sort window instead of pointing at **Sort Descending**, which sorts by the column you are in. It also no longer takes a similar button for the right one, such as text highlighting for a shadow.
 - Recorded lessons, used with the app in another language than they were recorded in (English and Arabic): when no control name matches, both models are first asked which step you are on. iSensei used to start from step 1 there, so it often said "not sure" in the middle of a dialog. Both must still agree on the control before it points.
 - Recorded lessons: with the menu of the next step open, a new question now goes on to the entry in that menu. It used to point at the menu itself again. Entries of a submenu are not covered yet.
 - iSensei says it isn't sure in two more cases where it used to point, sometimes at the wrong control. One is when the first model found nothing on the whole screen and then only gave way to the other one's choice: it must now be highly confident of it. The other is when the words name the entry beside the one picked, such as "Click Header" with the pointer on Footer in Writer's Page Style window. On the saved answers of the 0.1.5 test, this stops 5 of 15 wrong points and costs 2 right ones.

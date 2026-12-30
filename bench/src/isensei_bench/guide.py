@@ -198,6 +198,7 @@ def request_json(ts: TestSet, case: GuideCase) -> dict[str, Any]:
         "question": item.question,
         "language": item.lang,
         "snapshot": snapshot_json(Case(item, screen)),
+        "guiding": True,
         "settings": ONE_AT_A_TIME,
     }
     done = []

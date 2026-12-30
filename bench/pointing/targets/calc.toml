@@ -1043,6 +1043,12 @@ types = ["MenuItem"]
 en = ["Sort"]
 ar = ["فرز", "افرز", "رتب"]
 
+[targets.mi_sort_desc]
+where = "Data menu"
+types = ["MenuItem"]
+en = ["Sort Descending"]
+ar = ["فرز تنازلي"]
+
 [targets.mi_cells]
 where = "Format menu"
 types = ["MenuItem"]
