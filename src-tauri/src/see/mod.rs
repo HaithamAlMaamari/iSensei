@@ -289,6 +289,7 @@ pub fn read_window<R: WindowReader>(
             return Ok(private(snap, "private_browsing"));
         }
     }
+    geometry::hide_scrolled_rows(&window, &mut nodes);
     if nodes.len() >= opts.walk.max_nodes {
         snap.warnings.push("accessibility_node_cap_reached".into());
     }
@@ -377,6 +378,8 @@ pub fn read_window<R: WindowReader>(
                 let ocr: &[_] = if assumed { &[] } else { &snap.ocr_lines };
                 let boxes: Vec<_> = nodes.iter().map(|n| n.rect).collect();
                 geometry::apply(&window, &mut nodes, ocr, axis);
+                geometry::show_turned_into_view(&window, &mut nodes, &boxes);
+                geometry::hide_scrolled_rows(&window, &mut nodes);
                 let centre = window.rect.center().0;
                 popups::place_lists(&mut nodes, &boxes, &lists, &popups, centre, window.scale);
                 snap.warnings.push("geometry_mirrored_fixed".into());

@@ -308,7 +308,10 @@ pub fn remember_foreground(app: &AppHandle) {
     if let Some(state) = app.try_state::<AskState>() {
         state.set_remembered(handle);
         match handle {
-            Some(h) => state.start_prefetch(h),
+            Some(h) => {
+                state.start_prefetch(h);
+                crate::sidecar::connect_ahead(app);
+            }
             None => state.drop_prefetch(),
         }
     }

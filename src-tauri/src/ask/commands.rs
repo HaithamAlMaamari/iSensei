@@ -320,6 +320,10 @@ impl Stage for GuideStage {
 
     fn show(&self, mut shown: Shown) {
         shown.next = self.next;
+        if shown.state == State::Looking && shown.opened.is_none() {
+            // The next question follows once the window is still.
+            crate::sidecar::connect_ahead(&self.app);
+        }
         let drawn = match (&shown.state, &shown.outcome) {
             (State::Step | State::Moved, Some(o)) if o.point.is_some() => {
                 let mut o = o.clone();
