@@ -524,6 +524,21 @@ pub(crate) mod tests {
         }
     }
 
+    #[test]
+    fn the_picture_taken_last_has_the_last_word() {
+        let mut w = win(false);
+        w.handle = 6301;
+        let votes = Votes {
+            direct: 9,
+            mirrored: 0,
+        };
+        let early = Instant::now();
+        let late = early + Duration::from_millis(5);
+        remember_from(late, &w, Verdict::Trusted, votes);
+        remember_from(early, &w, Verdict::Unverified, Votes::default());
+        assert_eq!(recall(&w), Some(Verdict::Trusted));
+    }
+
     fn node(t: &str, name: &str, r: Rect, parent: Option<usize>) -> UiNode {
         UiNode {
             control_type: t.into(),
