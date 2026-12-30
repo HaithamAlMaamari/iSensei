@@ -53,8 +53,11 @@ const SETTLE_SAME: Duration = Duration::from_millis(1500);
 const SETTLE_BLIND: Duration = Duration::from_millis(1000);
 const SETTLE_MAX: Duration = Duration::from_secs(10);
 /// The app is closed when its windows have been gone for this long with nothing in front.
-/// Between a splash screen or a dialog and the next window there is none for a moment.
-const CLOSED: Duration = Duration::from_millis(1500);
+/// Between a splash screen or a sign-in window and the main one there can be none for
+/// several seconds.
+const CLOSED: Duration = Duration::from_secs(10);
+/// After this long without a window the pointer goes: it would be on the desktop.
+const NO_WINDOW: Duration = Duration::from_millis(1500);
 
 /// Paid looks in a row that iSensei takes by itself while it finds nothing to point at.
 /// After that it waits for the "next" shortcut.
@@ -305,7 +308,7 @@ impl Guide<'_> {
             if out.kind == Kind::Point {
                 own_looks = 0;
                 found_nothing.clear();
-            } else if let Some(screen) = asked_about {
+            } else if let Some(screen) = asked_about.filter(|_| !minimized(&out)) {
                 found_nothing.push(screen);
             }
             let end = if out.kind == Kind::Point {
@@ -406,7 +409,8 @@ impl Guide<'_> {
                 if !look_again {
                     break;
                 }
-                found_nothing.extend(before);
+                // Minimized meanwhile: what the models found there was never shown.
+                found_nothing.extend(before.filter(|_| !minimized(&out)));
             }
             if out.done {
                 return self.show(State::Done, "", Some(&out));
@@ -722,8 +726,11 @@ impl Guide<'_> {
                 if let Some(why) = trouble {
                     let sure = match why {
                         "gone" => true,
-                        // The whole app may be closing: that ends the guide.
-                        "window_closed" => self.closed_since.get().is_none(),
+                        // The app's next window may be on its way.
+                        "window_closed" => self
+                            .closed_since
+                            .get()
+                            .is_none_or(|since| now.saturating_sub(since) >= NO_WINDOW),
                         _ => missing >= SURE,
                     };
                     if lost != trouble && sure {
@@ -831,13 +838,13 @@ impl Guide<'_> {
     fn wait_for_next(&self, out: &Outcome, seen: Option<&Vec<u64>>, mut pressed: bool) -> End {
         let mut known = seen.cloned().unwrap_or_default();
         // A minimized window only has to be opened.
-        pressed |= out.reason == "window_minimized";
+        pressed |= minimized(out);
         // The last read of the window, and until when it has to stay like that.
         let mut still: Option<(Look, Duration)> = None;
         if seen.is_some()
             && let Some(look) = self.stage.front().and_then(|w| self.look(w.handle))
         {
-            if known.is_empty() {
+            if known.is_empty() && !minimized(out) {
                 known.push(look.all);
             }
             still = Some((look, self.stage.clock() + REST));
@@ -1124,6 +1131,10 @@ impl Guide<'_> {
                 at_least
             };
             let reacted = before.is_some_and(|b| now != Some(b));
+            if self.closed_since.get().is_some() {
+                last = None;
+                continue; // the next window comes, or the app is closed
+            }
             if same && (reacted || waited >= enough) || waited >= SETTLE_MAX {
                 return Ok(Settled {
                     window,
@@ -1143,6 +1154,11 @@ impl Guide<'_> {
             }
         }
     }
+}
+
+/// The window was minimized, before the question or while the models thought.
+fn minimized(out: &Outcome) -> bool {
+    matches!(out.reason.as_str(), "window_minimized" | "minimized")
 }
 
 /// The two pictures of a window show the same.

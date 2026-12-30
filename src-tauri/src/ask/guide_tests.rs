@@ -1870,12 +1870,15 @@ fn a_closed_app_ends_the_guide() {
     for (acts, states) in [
         (by_the_step, vec![State::Looking, State::Stopped]),
         (by_its_x, vec![State::Looking, State::Stopped]),
-        (by_the_keyboard, vec![State::Stopped]),
+        (by_the_keyboard, vec![State::Unsure, State::Stopped]),
     ] {
         let (fake, brain) = on_the_desktop(acts, 1000.0, true, vec![]);
         assert_eq!(fake.states(), states);
         assert_eq!(fake.last().reason, "closed");
-        assert!(fake.clock() < Duration::from_secs(9), "{:?}", fake.clock());
+        // The pointer doesn't stay on the desktop meanwhile.
+        let first = fake.shown_at.borrow()[0];
+        assert!(first < Duration::from_secs(8), "{first:?}");
+        assert!(fake.clock() < Duration::from_secs(17), "{:?}", fake.clock());
         assert_eq!(brain.count(), 0);
     }
 }
@@ -1902,16 +1905,48 @@ fn an_app_closed_while_nothing_was_pointed_at_ends_the_guide() {
     guide::run(&desktop, &brain, "make it bold", &window(), out, false);
     assert_eq!(fake.states(), [State::Unsure, State::Stopped]);
     assert_eq!(fake.last().reason, "closed");
-    assert!(fake.clock() < Duration::from_secs(9), "{:?}", fake.clock());
+    assert!(fake.clock() < Duration::from_secs(17), "{:?}", fake.clock());
 }
 
 #[test]
 fn an_app_without_a_window_for_a_moment_is_not_closed() {
-    // A splash screen has gone and the next window comes a second later.
-    let acts = vec![(4.0, press(SUM)), (20.0, Act::Stop)];
-    let (fake, brain) = on_the_desktop(acts, 5.1, true, vec![bold()]);
-    assert_eq!(brain.count(), 1);
-    assert_eq!(fake.states(), [State::Looking, State::Step]);
+    // A sign-in window has gone and the main one comes one, three or nine seconds later.
+    for back in [5.1, 7.0, 13.0] {
+        let acts = vec![(4.0, press(SUM)), (30.0, Act::Stop)];
+        let (fake, brain) = on_the_desktop(acts, back, true, vec![bold()]);
+        assert_eq!(brain.count(), 1, "{back}");
+        assert_eq!(fake.states(), [State::Looking, State::Step], "{back}");
+    }
+}
+
+#[test]
+fn a_window_minimized_while_the_models_think_is_read_again_once_it_is_open() {
+    // The models are asked about the window at about 6 s and take 5 s.
+    for back in [13.0, 30.0] {
+        let fake = Fake::new(vec![(4.0, press(SUM)), (60.0, Act::Stop)]);
+        let q = Question {
+            text: "make it bold".into(),
+            target: Target::Handle(7),
+            prefetched: None,
+            guide: None,
+            guiding: true,
+        };
+        let out = flow::run(&fake, &Replies::new(vec![sum()]), &q, &mut |_| {});
+        let desktop = Desktop {
+            fake: &fake,
+            from: Duration::from_secs(8),
+            until: Duration::from_secs_f64(back),
+            closed: false,
+        };
+        let brain = Slow {
+            fake: &fake,
+            replies: Replies::new(vec![bold(), bold()]),
+            secs: 5,
+        };
+        guide::run(&desktop, &brain, "make it bold", &window(), out, true);
+        assert_eq!(brain.replies.count(), 2, "{back}");
+        assert_eq!(fake.last().state, State::Step, "{back}");
+    }
 }
 
 #[test]
