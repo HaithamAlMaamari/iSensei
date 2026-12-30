@@ -380,3 +380,14 @@ Recorded lessons, the same day, at 76f3bd8 (the app's code is that of 0.1.5; onl
 bench's dollar stop is newer): 270 cases, 257 right, 0 wrong, 13 without the point they
 should have had. The 5 cases on `calc/delete_sheet.ar` were left out. Table and limits:
 [docs/lessons.md](../../docs/lessons.md#how-well-it-works).
+
+## 2026-12-30: lessons used in the other app language
+
+`lesson-languages/` is new: 8 Calc and Writer tasks, each as a lesson recorded in English and
+one recorded in Arabic, asked with the app in the other language (54 cases that should point,
+46 that should not). 12 more ask in the lesson's own language with a menu open. The names and
+pictures come from the saved screens, and the step words name controls as the app showed them
+while recording, as the recorder writes them. None of the cases has been asked of a model.
+States where the step's choice is already made are left out: iSensei can't tell that yet.
+`lessons/` is unchanged, and for the 223 cases there in the lesson's own app language the
+step proposed is the same as in 0.1.5.

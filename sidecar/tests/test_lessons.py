@@ -31,6 +31,7 @@ from isensei_sidecar.point.types import Candidate
 from tests.point_fixtures import WINDOW, bgra_json, reply, snapshot, window_image
 
 PROCESS = "scalc.exe"
+ROLES = ("picker", "checker")
 
 SORT_LESSON = """\
 format = 1
@@ -357,6 +358,76 @@ def test_answer_in_arabic_uses_the_arabic_step(lessons: Lessons) -> None:
     assert d.lesson.title == "ترتيب الصفوف من أ إلى ي"
 
 
+def step_reply(step: int | None, confidence: str = "high") -> str:
+    return json.dumps({"step": step, "confidence": confidence})
+
+
+def test_app_in_another_language_asks_both_models_for_the_step(lessons: Lessons) -> None:
+    # An English lesson, the Arabic app with its menu open: no name matches.
+    d, brain = ask(
+        lessons,
+        {r: [lesson_reply("sort-ascending"), step_reply(2), reply(13)] for r in ROLES},
+        snapshot=snap(menu_open=True, lang="ar"),
+    )
+    assert d.action == "point" and d.target.id == 13 and d.lesson.step == 2
+    assert [r.kind for r in d.rounds] == ["lesson", "lesson_step", "full"]
+    assert [p.lesson_step for p in d.rounds[1].picks] == [2, 2]
+    asked = brain.requests[1][1].messages[0].parts
+    assert len(asked) == 1 and isinstance(asked[0], TextPart)  # text only, no picture
+    assert "فرز تصاعدي" in asked[0].text and "Sort Ascending" in asked[0].text
+    assert '"left"' not in asked[0].text
+
+
+@pytest.mark.parametrize(
+    ("picker", "checker"),
+    [
+        (step_reply(2), step_reply(1)),
+        (step_reply(2), step_reply(None)),
+        (step_reply(2), step_reply(2, "low")),
+        (step_reply(2), step_reply(9)),
+        (step_reply(2), "!timeout"),
+        ("not json", step_reply(2)),
+        (step_reply(None), step_reply(None)),
+    ],
+)
+def test_no_agreement_on_the_step_keeps_the_local_one(
+    lessons: Lessons, picker: str, checker: str
+) -> None:
+    d, _ = ask(
+        lessons,
+        {
+            "picker": [lesson_reply("sort-ascending"), picker, reply(None)],
+            "checker": [lesson_reply("sort-ascending"), checker, reply(None)],
+        },
+        snapshot=snap(menu_open=True, lang="ar"),
+    )
+    assert d.action == "none" and d.lesson.step == 1
+
+
+def test_agreed_step_still_needs_both_models_to_agree_on_the_control(lessons: Lessons) -> None:
+    d, _ = ask(
+        lessons,
+        {
+            "picker": [lesson_reply("sort-ascending"), step_reply(2), reply(13)],
+            "checker": [lesson_reply("sort-ascending"), step_reply(2), reply(None), reply(None)],
+        },
+        snapshot=snap(menu_open=True, lang="ar"),
+    )
+    assert d.action != "point"
+
+
+@pytest.mark.parametrize("menu_open", [False, True])
+def test_app_in_the_lesson_language_is_not_asked_for_the_step(
+    lessons: Lessons, menu_open: bool
+) -> None:
+    d, _ = ask(
+        lessons,
+        {r: [lesson_reply("sort-ascending"), reply(13 if menu_open else 3)] for r in ROLES},
+        snapshot=snap(menu_open=menu_open),
+    )
+    assert d.action == "point" and [r.kind for r in d.rounds] == ["lesson", "full"]
+
+
 @pytest.mark.parametrize(
     "replies",
     [
@@ -411,16 +482,22 @@ def test_near_match_asks_both_models_with_the_step_picture(lessons: Lessons) -> 
     d, brain = ask(
         lessons,
         {
-            "picker": [lesson_reply("sort-ascending"), reply(13, "اختر فرز تصاعدي.")],
-            "checker": [lesson_reply("sort-ascending"), reply(13)],
+            "picker": [
+                lesson_reply("sort-ascending"),
+                step_reply(2),
+                reply(13, "اختر فرز تصاعدي."),
+            ],
+            "checker": [lesson_reply("sort-ascending"), step_reply(2), reply(13)],
         },
         question="كيف أرتب القائمة أبجديًا؟",
         snapshot=s,
     )
     assert d.action == "point" and d.reason == "lesson_agreed" and d.target.id == 13
     assert d.explanation == "اختر «فرز تصاعدي»."  # the lesson's words, not the model's
-    assert [r.kind for r in d.rounds] == ["lesson", "full"]
-    parts = brain.requests[1][1].messages[0].parts
+    assert [r.kind for r in d.rounds] == ["lesson", "lesson_step", "full"]
+    asked = brain.requests[1][1].messages[0].parts[0]
+    assert isinstance(asked, TextPart) and "Step 1 was shown" in asked.text
+    parts = brain.requests[2][1].messages[0].parts
     images = [p for p in parts if isinstance(p, ImagePart)]
     assert len(images) == 2  # the screen, then the step's small picture
     text = "".join(p.text for p in parts if isinstance(p, TextPart))
@@ -432,8 +509,8 @@ def test_near_match_disagreement_does_not_point(lessons: Lessons) -> None:
     d, _ = ask(
         lessons,
         {
-            "picker": [lesson_reply("sort-ascending"), reply(13), reply(13)],
-            "checker": [lesson_reply("sort-ascending"), reply(10), reply(10)],
+            "picker": [lesson_reply("sort-ascending"), step_reply(2), reply(13), reply(13)],
+            "checker": [lesson_reply("sort-ascending"), step_reply(2), reply(10), reply(10)],
         },
         snapshot=snap(menu_open=True, lang="ar"),
     )
@@ -445,8 +522,8 @@ def test_control_not_on_screen_says_the_step_in_words(lessons: Lessons) -> None:
     d, _ = ask(
         lessons,
         {
-            "picker": [lesson_reply("sort-ascending"), reply(None)],
-            "checker": [lesson_reply("sort-ascending"), reply(None)],
+            "picker": [lesson_reply("sort-ascending"), step_reply(1), reply(None)],
+            "checker": [lesson_reply("sort-ascending"), step_reply(1), reply(None)],
         },
         snapshot=snap(lang="ar"),
     )

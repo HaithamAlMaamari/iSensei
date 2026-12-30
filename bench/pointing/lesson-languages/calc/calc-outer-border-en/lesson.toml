@@ -1,0 +1,72 @@
+# iSensei lesson. Steps say what each control is, never where it was on screen.
+# Edit the wording freely; see docs/lessons.md for the format.
+format = 1
+id = "calc-outer-border-en"
+recorded = "2026-12-30"
+
+[app]
+name = "LibreOffice Calc"
+module = "calc"
+process = "soffice.bin"
+
+[title]
+en = "Put a border around the cells"
+ar = "وضع حد حول الخلايا"
+
+[questions]
+en = ["put a border around my table", "draw a box around the cells"]
+ar = ["كيف أحط إطار حول الجدول", "رسم حد خارجي للخلايا"]
+
+[[steps]]
+action = "click"
+say.en = "Open the \"Format\" menu."
+say.ar = "افتح قائمة «Format»."
+[steps.target]
+name = "Format"
+control_type = "MenuItem"
+image = "step-1.png"
+shown_at_start = true
+
+[[steps]]
+action = "click"
+say.en = "Choose \"Cells...\"."
+say.ar = "اختر «Cells...»."
+[steps.target]
+name = "Cells..."
+control_type = "MenuItem"
+containers = ["Format"]
+image = "step-2.png"
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Open the \"Border\" tab."
+say.ar = "افتح تبويب «Border»."
+[steps.target]
+name = "Border"
+control_type = "ListItem"
+containers = ["Format Cells"]
+image = "step-3.png"
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Under Presets, choose \"Outer Border Only\"."
+say.ar = "من الإعدادات الجاهزة اختر «Outer Border Only»."
+[steps.target]
+name = "Outer Border Only"
+control_type = "ListItem"
+containers = ["Presets:", "Line Arrangement", "Format Cells"]
+image = "step-4.png"
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Click \"OK\"."
+say.ar = "اضغط «OK»."
+[steps.target]
+name = "OK"
+control_type = "Button"
+containers = ["Format Cells"]
+image = "step-5.png"
+shown_at_start = false
