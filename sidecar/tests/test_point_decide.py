@@ -116,13 +116,15 @@ def _page_tabs(**names: str) -> dict[str, Any]:
         ("Click Footer, just below Header.", {}, True),
         ("Click this page on the left. It comes after Header.", {}, True),
         ("Click Save, then go on.", {}, True),  # not one of the pages
+        ("Choose this to add a header.", {"1": "A", "2": "Styles"}, True),
+        ("ابدأ بالتذييل، فهو أسفل رأس الصفحة.", {"1": "رأس الصفحة", "2": "تذييل"}, True),
     ],
 )
 def test_words_that_name_the_control_beside_it_are_not_shown_on_this_one(
     words: str, names: dict[str, str], points: bool
 ) -> None:
     # Recorded on "Add a header" (writer.page.en.006): both meant Header, both said Footer's number.
-    question = "أضف رأس صفحة" if names else "Add a header"
+    question = "أضف رأس صفحة" if not words.isascii() else "Add a header"
     d, _ = run(
         {"picker": [reply(2, words)], "checker": [reply(2, words)]},
         question=question,

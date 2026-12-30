@@ -7,19 +7,19 @@ key as it is now, so older results can be re-scored with `isensei-bench report`.
 ## 2026-12-30: two stricter rules for 0.1.6, checked on saved answers
 
 No new model calls and no change to the key. Both rules only turn a point into "not
-sure"; what the models are asked is the same, so the answers of earlier runs show what
-the rules do. They were tried on the 4,800 points in the saved runs that differ from
-each other (4,721 right, 79 wrong), over the ordinary questions and the guides. The rules
-were written after seeing these answers, so expect less on new questions.
+sure"; what the models are asked is the same, so the saved answers of the 0.1.5 test show
+what the rules do. That test had 15 wrong points, 8 on ordinary questions and 7 in guides.
 
 | Rule                                                                       | Wrong points stopped | Right points lost |
 | -------------------------------------------------------------------------- | -------------------: | ----------------: |
-| A picker that first found no box must be highly confident of the checker's |     10 (8 questions) |   9 (6 questions) |
-| The words must not name another control of the same kind beside it         |       1 (1 question) |                 0 |
+| A picker that first found no box must be highly confident of the checker's |                    4 |                 2 |
+| The words must not name another control of the same kind beside it         |                    1 |                 0 |
 
-With high confidence, giving way to the checker was right all 17 times. The second rule
-is for `writer.page.en.006`, "Add a header": both models wrote Header and gave
-Footer's number.
+In all saved runs since 11 December together, the first rule stops the points of 7
+questions that were wrong and 8 that were right, so such a point is wrong about half the
+time. With high confidence, giving way to the checker was never wrong. The second rule is
+for `writer.page.en.006`, "Add a header": both models wrote Header and gave Footer's number.
+The rules were written after seeing these answers, so expect less on new questions.
 
 ## 2026-12-16: Calc result under the current rules
 

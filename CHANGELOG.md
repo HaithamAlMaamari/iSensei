@@ -6,7 +6,7 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ### Fixed
 
-- iSensei says it isn't sure in two more cases where it used to point, sometimes at the wrong control. One is when the first model found nothing on the whole screen and then only gave way to the other one's choice: it must now be highly confident of it. The other is when the words name the entry beside the one picked, such as "Click Header" with the pointer on Footer in Writer's Page Style window. In the answers saved from all test runs, this stops 11 of 79 wrong points and costs 9 of 4,721 right ones.
+- iSensei says it isn't sure in two more cases where it used to point, sometimes at the wrong control. One is when the first model found nothing on the whole screen and then only gave way to the other one's choice: it must now be highly confident of it. The other is when the words name the entry beside the one picked, such as "Click Header" with the pointer on Footer in Writer's Page Style window. On the saved answers of the 0.1.5 test, this stops 5 of 15 wrong points and costs 2 right ones.
 
 ## [0.1.5] - 2026-12-24
 

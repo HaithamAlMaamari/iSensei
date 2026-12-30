@@ -358,15 +358,17 @@ class _Run:
         """True if the first sentence names another control of the same kind in the same
         place, and no part of the words names `c`."""
         own = [w for w in _plain(c.name).split() if len(w) > 2]
-        said = f" {_plain(words)} "
-        if not own or not c.containers or any(f" {w} " in said for w in own):
+        said = _plain(words)
+        # Also inside a longer word: Arabic joins "in" and "the" to the name.
+        if not own or not c.containers or any(w in said for w in own):
             return False
         first = f" {_plain(_SENTENCE_END.split(words, maxsplit=1)[0])} "
         return any(
             f" {name} " in first
             for d in self.by_id.values()
             if d.control_type == c.control_type and d.containers == c.containers
-            if (name := _plain(d.name))
+            # A one-letter name is also a word: "A" in "a cell".
+            if len(name := _plain(d.name)) > 2
         )
 
     def crosses_another_field(self, c: Candidate) -> bool:
@@ -585,7 +587,7 @@ class _Run:
         p2, c2 = second[self.picker], second[c.role]
         if p.box is None and p2.ok and p2.box is not None and p2.confidence != "high":
             # It found nothing on the whole screen and only gives way to the checker. Such
-            # points were wrong half the time in the test runs, and never at high confidence.
+            # points were wrong about half the time in the test runs, and never at high confidence.
             return self.not_sure("picker_unsure")
         if (
             p2.ok
