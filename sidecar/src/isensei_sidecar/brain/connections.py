@@ -11,6 +11,7 @@ import asyncio
 import logging
 import time
 from collections.abc import Iterable
+from http.cookiejar import CookieJar, DefaultCookiePolicy
 from typing import Any
 
 import httpx2
@@ -42,6 +43,8 @@ class KeptClient(httpx2.AsyncClient):
         super().__init__(
             transport=transport,
             follow_redirects=True,
+            # A cookie would tie one question to the next. None is taken from any site.
+            cookies=CookieJar(DefaultCookiePolicy(allowed_domains=[])),
             limits=httpx2.Limits(keepalive_expiry=KEEP_SECONDS),
         )
 

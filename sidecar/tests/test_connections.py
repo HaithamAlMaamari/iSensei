@@ -154,6 +154,23 @@ def test_a_late_failure_is_not_asked_again(monkeypatch: pytest.MonkeyPatch) -> N
     assert calls == 3
 
 
+def test_a_cookie_is_never_kept_or_sent_back() -> None:
+    sent: list[str | None] = []
+
+    def answer(request: httpx2.Request) -> httpx2.Response:
+        sent.append(request.headers.get("cookie"))
+        return httpx2.Response(200, headers={"Set-Cookie": "id=abc; Path=/; Max-Age=600"})
+
+    async def ask() -> None:
+        client = KeptClient(httpx2.MockTransport(answer))
+        for _ in range(3):
+            await client.get("https://api.example.org/v1")
+        assert not list(client.cookies.jar)
+
+    asyncio.run(ask())
+    assert sent == [None, None, None]
+
+
 class Seen:
     def __init__(self) -> None:
         self.requests: list[httpx2.Request] = []
