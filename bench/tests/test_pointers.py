@@ -36,6 +36,22 @@ def test_wp4_agreement_points_and_scores_right(synth: TestSet) -> None:
     assert d["input_tokens"] > 0
 
 
+def test_wp4_asks_as_the_first_question_of_a_guide(synth: TestSet) -> None:
+    case = one_case(synth, "calc.main.en.001")
+    reply = json.dumps({"box": None, "answer": "It can't.", "confidence": "high"})
+
+    def last_part(guiding: bool) -> str:
+        brain = ReplayBrain({"picker": [reply], "checker": [reply]})
+        pointer = Wp4Pointer(brain)
+        pointer.guiding = guiding
+        asyncio.run(run_cases(synth, pointer, [case]))
+        assert pointer.describe().get("guiding", False) is guiding
+        return str(brain.requests[0][1].messages[0].parts[-1])
+
+    assert "first step of a step-by-step guide" in last_part(True)
+    assert "step-by-step guide" not in last_part(False)
+
+
 def test_wp4_arabic_question_on_arabic_ui(synth: TestSet) -> None:
     cases, _ = build_cases(synth, Selection(ids=("calc.main.ar.001",), uis=("ar",)))
     case = cases[0]

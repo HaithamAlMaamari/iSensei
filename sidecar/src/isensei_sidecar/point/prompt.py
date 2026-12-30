@@ -340,7 +340,8 @@ FIRST_STEP_TEXT = "\n".join(
         "selected, pick the button, menu or dialog where the person can say what to act on. Only "
         "if there is none, pick the button and say what to select first.",
         "A control that does something similar to the task is not the control for it. If the "
-        "exact one is not on the screen, pick the menu it is most likely in.",
+        "exact one is not on the screen, pick the menu or dialog you are sure leads to it. If "
+        'you are not sure of one, or the app cannot do this, reply with "box": null.',
     ]
 )
 
