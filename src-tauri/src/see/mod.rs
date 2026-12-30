@@ -311,8 +311,9 @@ pub fn read_window<R: WindowReader>(
         let factor = image::ocr_scale(img.width, img.height, max_dim);
         let big = image::upscale(img, factor);
         let mut per_engine = Vec::new();
-        for lang in langs {
-            match reader.ocr(&big, &lang) {
+        let read = reader.ocr_each(&big, &langs);
+        for (lang, lines) in langs.into_iter().zip(read) {
+            match lines {
                 Ok(raw) => per_engine.push(ocr::finish_lines(
                     raw,
                     f64::from(factor),

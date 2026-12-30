@@ -4,6 +4,11 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
+### Changed
+
+- Guide steps come sooner: iSensei reads the window while it checks that the window is still, where it used to read it afterwards, and after typing it reads it during the pause it waits for anyway. If the window changes meanwhile, it is read again.
+- Text on the screen is recognised in English and Arabic at the same time instead of one after the other.
+
 ## [0.1.5] - 2026-12-24
 
 First answers come sooner, and LibreOffice in Arabic is read more exactly. No new features.
