@@ -657,9 +657,31 @@ fn the_text_is_read_while_the_next_look_is_taken() {
     guide(&fake, vec![sum(), done()]);
     let shown = fake.shown_at.borrow();
     let looked = shown[shown.len() - 1] - shown[shown.len() - 2];
-    // 200 ms, a look, and the read with the other look beside it.
-    assert!(looked <= Duration::from_millis(860), "{looked:?}");
+    // A pause and a look, twice. The read goes on beside the second.
+    assert!(looked <= Duration::from_millis(900), "{looked:?}");
     assert_eq!(fake.read_at.borrow().len(), 2);
+}
+
+#[test]
+fn a_window_drawn_just_after_a_slow_look_is_not_sent_undrawn() {
+    // The look ends at 3.45 s, and the menu is drawn after that.
+    let entry = Rect::from_xywh(170, 124, 20, 16);
+    let sent = |drawn_at: f64| {
+        let mut fake = Fake::new(vec![
+            (3.0, press(SUM)),
+            (3.1, menu("Average")),
+            (drawn_at, Act::Draw(entry)),
+        ]);
+        fake.read_takes = Duration::from_millis(400);
+        fake.take_takes = Duration::from_millis(250);
+        let brain = guide(&fake, vec![sum(), done()]);
+        let asked = brain.asked.borrow();
+        asked[0]["snapshot"]["image"].to_string()
+    };
+    let drawn = sent(3.1);
+    for at in [3.3, 3.47, 3.64] {
+        assert_eq!(sent(at), drawn, "{at}");
+    }
 }
 
 #[test]

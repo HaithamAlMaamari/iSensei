@@ -22,7 +22,7 @@ use super::recheck::{Chosen, Recheck, recheck, same_text};
 use crate::see::image::same_but_cursor;
 use crate::see::platform::{PointedElement, SeeError, Target};
 use crate::see::types::{Candidate, Rect, Snapshot, UiNode, WindowInfo};
-use crate::see::{Reading, Taken, is_browser};
+use crate::see::{ReadOptions, Reading, Taken, is_browser};
 
 /// Most paid questions in one guide, the first included.
 pub const MAX_STEPS: u32 = 15;
@@ -947,7 +947,14 @@ impl Guide<'_> {
     }
 
     fn sign(&self, window: u64) -> Option<u64> {
-        self.look(window).map(|l| l.all)
+        // As long as a look while waiting for the window to be still, whose result this
+        // is compared with.
+        let opts = ReadOptions {
+            walk: ReadOptions::default().walk,
+            ..recheck_options()
+        };
+        let read = self.stage.read(Target::Handle(window), &opts);
+        read.ok().map(|s| signature(&s))
     }
 
     fn look(&self, window: u64) -> Option<Look> {
@@ -1027,17 +1034,20 @@ impl Guide<'_> {
             let reacted = before.is_some_and(|b| now != Some(b));
             if same && (reacted || waited >= enough) || waited >= SETTLE_MAX {
                 let ended = self.stage.clock();
-                let read = ahead.take().and_then(|a| self.stage.finished(a.reading));
+                let mut read = ahead.take().and_then(|a| self.stage.finished(a.reading));
                 let mut shown = shown;
                 // The text took long to read: is the window still the same?
                 if read.is_some() && self.stage.clock() - ended >= SETTLE_EVERY {
                     let front = self.stage.front().map_or(window, |w| w.handle);
                     shown = self.stage.take(front).ok().map(|(s, _)| s);
                     let then = shown.as_ref().map(signature);
-                    if then != now && waited < SETTLE_MAX {
-                        looked = self.stage.clock();
-                        last = then;
-                        continue;
+                    if then != now {
+                        read = None;
+                        if waited < SETTLE_MAX {
+                            looked = self.stage.clock();
+                            last = then;
+                            continue;
+                        }
                     }
                 }
                 return Ok(Settled {
@@ -1053,6 +1063,9 @@ impl Guide<'_> {
                 && (reacted || waited + SETTLE_EVERY >= enough)
             {
                 ahead = self.read_ahead(taken, seen, looked);
+                // An app can draw a control a moment after it told of it: the pause counts
+                // from the end of this look, so that the next one sees the difference.
+                looked = self.stage.clock();
             }
         }
     }
