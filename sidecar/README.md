@@ -147,12 +147,14 @@ first: a wrong point is far worse than "not sure".
 1. Picker and checker (different model families) each pick a box on the marked
    screenshot plus a text list of the boxes, at the same time.
 2. Same control: point. A combo box and the text box inside it (same name, one
-   inside the other) count as one control. Both none: don't point.
+   inside the other) count as one control. Both none: don't point. "Not sure" when the
+   words name another control of the same kind beside it, and not the one picked.
 3. Different boxes: a runoff. Both models see only the proposed boxes, close up,
    are told what was proposed, and pick again on their own. They must agree on a
    box first proposed with `high` confidence (the picker's medium-confidence picks
    were wrong about half the time on the first PC run, and in the re-run both
-   models twice talked each other into one). Otherwise "not sure", naming the boxes.
+   models twice talked each other into one). A picker that found no box at first must
+   be highly confident of the checker's. Otherwise "not sure", naming the boxes.
 4. The checker failed (no key, no credit, network): never point on the picker
    alone; `not_sure` with reason `checker_failed` (or `none` /
    `checker_failed_none` when the picker found nothing). Only with no checker
@@ -201,6 +203,7 @@ step's, such as a tab when the step is a field on it; the step is said in words)
 `checker_failed_none`, `..._low_confidence`, `..._not_confirmed`, `..._no_zoom`,
 `no_candidates`, `picker_unsure`, `container_unsure`, `unclear_position` (the target is a field
 reported on top of another field, so the pointer could land on the wrong one),
+`words_name_another` (the words name the control beside the picked one),
 `unmarked` / `no_candidates` + `_ground_confirmed`,
 `_ground_none`, `_ground_off_target`, `_ground_not_confirmed`,
 `window_<status>` (`cannot_see`), `no_picker`, `picker_<error code>`.

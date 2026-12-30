@@ -10,6 +10,7 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ### Fixed
 
+- iSensei says it isn't sure in two more cases where it used to point, sometimes at the wrong control. One is when the first model found nothing on the whole screen and then only gave way to the other one's choice: it must now be highly confident of it. The other is when the words name the entry beside the one picked, such as "Click Header" with the pointer on Footer in Writer's Page Style window. On the saved answers of the 0.1.5 test, this stops 5 of 15 wrong points and costs 2 right ones.
 - LibreOffice in Arabic: buttons and options of a small window you have moved to the side are no longer missed. LibreOffice marks the ones it reports outside the window as hidden, though they are on the screen. iSensei now shows them to your models where they are drawn.
 - Lists in LibreOffice: rows scrolled out of view are left out. In Writer's **Attributes** window (Find and Replace), LibreOffice calls four such rows shown, and two of them lie on **OK**, so iSensei could point at OK for an attribute that wasn't in view.
 
