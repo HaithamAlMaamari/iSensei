@@ -93,7 +93,8 @@ is passed to the models as data, never as instructions.
 Nothing extra when there are no pages. When there are, a question may add a short
 search call and one text-only call to both models to pick a passage, roughly 1 to 2
 cents with the default cloud models. When the best match turns out not to be the page both
-models pick, the question that was asked early about it is wasted: about 1 to 4 cents more, the most on a screen that has not been asked about yet.
+models pick, the question that was asked early about it is wasted: about 1 to 4 cents more,
+the most on a screen that has not been asked about yet.
 
 ## Testing
 
