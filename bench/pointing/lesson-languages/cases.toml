@@ -394,6 +394,14 @@ kind = "wrong_state"
 
 [[case]]
 lesson = "calc-sort-newest-en"
+screen = "calc/main.ar"
+lang = "ar"
+expect = 12
+step = 1
+kind = "other_language"
+
+[[case]]
+lesson = "calc-sort-newest-en"
 screen = "calc/menu_data.ar"
 lang = "ar"
 expect = 25
@@ -441,6 +449,14 @@ lang = "en"
 expect = 24
 step = 2
 kind = "right_state"
+
+[[case]]
+lesson = "calc-sort-newest-ar"
+screen = "calc/main.en"
+lang = "en"
+expect = 12
+step = 1
+kind = "other_language"
 
 [[case]]
 lesson = "calc-sort-newest-ar"
@@ -834,6 +850,14 @@ kind = "wrong_state"
 
 [[case]]
 lesson = "writer-hidden-text-en"
+screen = "writer/main.ar"
+lang = "ar"
+expect = 9
+step = 1
+kind = "other_language"
+
+[[case]]
+lesson = "writer-hidden-text-en"
 screen = "writer/menu_format.ar"
 lang = "ar"
 expect = 82
@@ -871,6 +895,14 @@ lang = "en"
 expect = 79
 step = 2
 kind = "right_state"
+
+[[case]]
+lesson = "writer-hidden-text-ar"
+screen = "writer/main.en"
+lang = "en"
+expect = 9
+step = 1
+kind = "other_language"
 
 [[case]]
 lesson = "writer-hidden-text-ar"

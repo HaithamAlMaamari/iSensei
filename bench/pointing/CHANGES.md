@@ -384,7 +384,7 @@ should have had. The 5 cases on `calc/delete_sheet.ar` were left out. Table and 
 ## 2026-12-30: lessons used in the other app language
 
 `lesson-languages/` is new: 8 Calc and Writer tasks, each as a lesson recorded in English and
-one recorded in Arabic, asked with the app in the other language (54 cases that should point,
+one recorded in Arabic, asked with the app in the other language (58 cases that should point,
 46 that should not). 12 more ask in the lesson's own language with a menu open. The names and
 pictures come from the saved screens, and the step words name controls as the app showed them
 while recording, as the recorder writes them. None of the cases has been asked of a model.
