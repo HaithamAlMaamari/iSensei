@@ -9,6 +9,8 @@ export const en = {
   },
   question: {
     placeholder: "Ask how to do something…",
+    tooLong:
+      "This question is too long: {{length, n}} characters, and the limit is {{max, n}}. Shorten it to ask.",
     hintAsk: "to ask",
     hintClose: "to close",
     hintOpen: "to open",
@@ -35,6 +37,11 @@ export const en = {
       "From your company's docs: “{{title}}”, section “{{section}}” (preview)",
     sourceGuess: "Best guess, not from a lesson or docs",
     notSure: "I'm not sure which control that is, so I won't point.",
+    oneAnswered: "I won't point: only one of the two models could answer.",
+    sizeTooBig:
+      "That table is bigger than this grid allows. Open the Table menu, choose Insert Table and type the size.",
+    sizeUnclear:
+      "I couldn't work out the table's size. Ask again with the number of columns and rows, for example 4 columns and 3 rows.",
     cantSee: "I can't see this window. It may be running as administrator.",
     riskyDelete: "Careful: this step deletes something.",
     riskySend: "Careful: this step sends something.",
@@ -47,6 +54,9 @@ export const en = {
     clickHere: "Click here.",
     notFound: "I couldn't find a control for that in this window.",
     maybeOneOf: "It might be one of these: {{names}}.",
+    maybeThis: "It might be “{{name}}”.",
+    notOnScreen:
+      "I can't find this control on the screen. It may be in another tab or window, or your version may be different.",
     moved:
       "The window changed while I was looking, so I won't point. Ask again.",
     notInFront:
@@ -66,13 +76,24 @@ export const en = {
       "iSensei isn't set up yet. Add your API keys in setup, then ask again.",
     badKey:
       "The model company didn't accept your API key. Open setup to test it and paste it again.",
-    rateLimit: "The model is busy right now. Wait a moment and ask again.",
+    rateLimit:
+      "The model isn't taking more questions right now. Wait a moment and ask again. If it keeps happening, your account may have reached its daily limit.",
+    overloaded:
+      "The model company's service is busy or having trouble right now. Wait a moment and ask again.",
     timeout: "The model took too long to answer. Ask again.",
-    unreachable: "I couldn't reach the model. Check your internet connection.",
+    unreachable:
+      "I couldn't reach the model. Check your internet connection, or whether a firewall or VPN blocks it.",
+    localDown:
+      "The model on this computer isn't answering. Start Ollama or LM Studio, then ask again.",
     refused: "The model declined to answer. Try asking another way.",
+    badRequest:
+      "The model refused the request. Its name may be wrong, or it can't read pictures. Check it under Models in Settings.",
+    badReply:
+      "I couldn't use the model's answer. Ask again. If it keeps happening, choose another model in Settings.",
     configError: "The model settings need fixing (see models.toml).",
     localOnly: "Local-only mode is on, so I won't send this to a cloud model.",
-    sidecarDown: "iSensei's helper isn't running. Restart iSensei.",
+    sidecarDown:
+      "iSensei's helper stopped. Ask again and it will start by itself. If this keeps happening, install iSensei again.",
     notSupported: "Reading windows isn't supported on this system yet.",
     failed: "Something went wrong. Ask again.",
     oneModel: "Checked by one model only.",
@@ -81,7 +102,7 @@ export const en = {
     keyMissingNote:
       "One model has no API key, so the answer couldn't be double-checked. Add the key in setup.",
     checkerDown:
-      "The second model couldn't check this (key, credit or connection), so I won't point. Check it in setup.",
+      "The second model may be busy. Wait a moment and ask again. If it keeps happening, test its key and credit in setup.",
     lessSure: "Less sure: I found it from the picture only.",
     disabled: "This control is greyed out right now.",
     noCredit:
@@ -96,13 +117,15 @@ export const en = {
     optionNote:
       "After each step I look again and point at the next one. Every look is another paid question with a new screenshot. When I'm not sure, I look again by myself after you click something and the window changes, 3 times in a row at most. While I guide you, I notice where you click. I don't watch your keyboard, but text you've typed shows in the screenshot, except passwords and other secrets I hide.",
     keys: "Next step: {{next}} · Stop: {{stop}}",
-    typing: "I'll go on when you've finished typing.",
+    typing: "I'll go on when you're done with this field.",
     looking: "Looking for the next step…",
     nextWhenDone: "Press {{next}} when it's done, or {{stop}} to stop.",
     lookAgain: "Press {{next}} and I'll look again, or {{stop}} to stop.",
     looksAgain:
       "When you click and the window changes, I'll look again. Or press {{next}}. Stop: {{stop}}",
     maybeDone: "This may already be finished. Check the result.",
+    checkerDown:
+      "The second model may be busy. If it keeps happening, stop and test its key and credit in setup.",
     covered:
       "Something is on top of the next control. Close it or move it and I'll point.",
     coveredBy:
@@ -116,10 +139,10 @@ export const en = {
     arrivedHere: "You're there. Fill in the form from here.",
     stopped: "I've stopped guiding you.",
     stoppedOtherApp:
-      "You switched to another app, so I've stopped guiding you.",
+      "Another app came to the front, so I've stopped guiding you.",
     stoppedIdle: "Nothing happened for 5 minutes, so I've stopped guiding you.",
     stoppedSteps:
-      "That was 15 questions, my limit for one guide. Ask again to go on.",
+      "That was 15 questions, my limit for one guide. To go on, tick “Guide me step by step” and ask again.",
     unavailable: "I can't guide you step by step right now, only this step.",
   },
   main: {

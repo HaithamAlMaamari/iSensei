@@ -3,8 +3,10 @@ import ReactDOM from "react-dom/client";
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
 import { i18n, initI18n, isLanguage, useLanguage } from "../../i18n";
+import { answerDirection, displayText } from "../../i18n/direction";
 import { loadFonts } from "../../i18n/fonts";
 import {
+  boxSpeaks,
   describeOutcome,
   guideStarted,
   phaseKey,
@@ -47,6 +49,10 @@ function speak(speech: Speech | null) {
   if (speech) invoke("voice_say", { ...speech }).catch(() => {});
 }
 
+/** Longest question the sidecar accepts. */
+const MAX_QUESTION = 2000;
+const questionLength = (text: string) => [...text.trim()].length;
+
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 function QuestionWindow() {
@@ -88,8 +94,17 @@ function QuestionWindow() {
   }, []);
 
   const say = (o: Outcome) => {
+    if (!boxSpeaks(o)) return;
     const speechLang = isLanguage(o.language) ? o.language : lang;
     speak(spokenText(o, i18n.getFixedT(speechLang)));
+  };
+
+  // The last question asked. An answer only touches the field while it still holds
+  // that question: the person may be typing the next one by then.
+  const lastAsked = useRef("");
+  const clearAsked = () => setText((t) => (t === lastAsked.current ? "" : t));
+  const selectAsked = () => {
+    selectQuestion.current = input.current?.value === lastAsked.current;
   };
 
   // While a guide runs this box is hidden, but its page still reads each step aloud.
@@ -101,7 +116,7 @@ function QuestionWindow() {
           ? payload.language
           : lang;
         speak(guideSpeech(payload, speechLang, i18n.getFixedT(speechLang)));
-        if (payload.state === "done") setText("");
+        if (payload.state === "done") clearAsked();
       },
     );
     return () => {
@@ -113,6 +128,7 @@ function QuestionWindow() {
     setView(null);
     setStatus("");
     setBusy("reading");
+    lastAsked.current = question;
     invoke<Outcome>("ask_question", { text: question, guide })
       .then((o) => {
         if (o.kind === "cancelled") return;
@@ -120,14 +136,14 @@ function QuestionWindow() {
         setLast(o.timings);
         if (guideStarted(o)) setGuide(false);
         const next = questionAfter(o.kind, o.guiding);
-        if (next === "clear") setText("");
-        if (next === "select") selectQuestion.current = true;
+        if (next === "clear") clearAsked();
+        if (next === "select") selectAsked();
         setView(o.guiding ? null : describeOutcome(o, lang));
         say(o);
       })
       .catch(() => {
         setBusy(null);
-        selectQuestion.current = true;
+        selectAsked();
         setView({ tone: "error", lines: [{ key: "answer.failed" }] });
       });
   };
@@ -162,17 +178,24 @@ function QuestionWindow() {
       invoke("cancel_question").catch(report);
       setBusy(null);
       setView(null);
+      // The box can open again with this text. If it was asked, typing replaces it;
+      // a question never sent stays as it is.
+      if (input.current?.value === lastAsked.current) input.current.select();
       invoke("hide_question_box").catch(report);
     };
     window.addEventListener("keydown", onEsc);
     return () => window.removeEventListener("keydown", onEsc);
   }, []);
 
+  const length = questionLength(text);
+  const tooLong = length > MAX_QUESTION;
+
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (
       e.key === "Enter" &&
       !busy &&
       text.trim() &&
+      !tooLong &&
       !e.nativeEvent.isComposing
     ) {
       ask(text);
@@ -258,8 +281,18 @@ function QuestionWindow() {
           </span>
         </div>
       )}
-      {!busy && view && (
-        <div className="answer" data-tone={view.tone} role="status">
+      {!busy && tooLong && (
+        <div className="answer" data-tone="warn" role="status">
+          <p>{t("question.tooLong", { length, max: MAX_QUESTION })}</p>
+        </div>
+      )}
+      {!busy && !tooLong && view && (
+        <div
+          className="answer"
+          data-tone={view.tone}
+          role="status"
+          onCopy={copyPlain}
+        >
           <div className="lines">
             {view.lines.map((line, i) => (
               <AnswerLine key={i} line={line} />
@@ -268,11 +301,14 @@ function QuestionWindow() {
           {view.settings && (
             <button
               type="button"
-              onClick={() =>
+              onClick={() => {
+                // What it says may no longer be true after a visit there. An answer
+                // that only couldn't be read aloud still is.
+                if (view.settings !== "voice") setView(null);
                 invoke("open_settings", { section: view.settings }).catch(
                   report,
-                )
-              }
+                );
+              }}
             >
               {t(
                 view.settings === "setup"
@@ -285,8 +321,12 @@ function QuestionWindow() {
       )}
       <div className="row">
         <span className="grow hint">
-          <Key k="Enter" action={t("question.hintAsk")} />
-          <Key k="Esc" action={t("question.hintClose")} />
+          {!busy && (
+            <>
+              <Key k="Enter" action={t("question.hintAsk")} />
+              <Key k="Esc" action={t("question.hintClose")} />
+            </>
+          )}
           <Key k="Ctrl+Shift+Space" action={t("question.hintOpen")} />
         </span>
         <button
@@ -338,13 +378,24 @@ function QuestionWindow() {
   );
 }
 
+/** Copies an answer without the marks that keep its order on screen: a formula pasted
+ * with one in front is only text to a spreadsheet. */
+function copyPlain(e: React.ClipboardEvent) {
+  const text = String(window.getSelection() ?? "");
+  e.clipboardData.setData("text/plain", text.replace(/[\u2066-\u2069]/g, ""));
+  e.preventDefault();
+}
+
 /** One line of an answer: our own wording, or the model's words in their own language. */
 function AnswerLine({ line }: { line: Line }) {
   const { t } = useLanguage();
   if ("text" in line) {
     return (
-      <p dir="auto" lang={line.lang ?? undefined}>
-        {line.text}
+      <p
+        dir={answerDirection(line.text, line.lang)}
+        lang={line.lang ?? undefined}
+      >
+        {displayText(line.text)}
       </p>
     );
   }

@@ -91,8 +91,11 @@ function beside(
   if (dir === "rtl") side = fitsLeft || !fitsRight ? "left" : "right";
   else side = fitsRight || !fitsLeft ? "right" : "left";
 
-  const below = at.y + s.pointerH - 6; // top of a bubble under the tip
-  const above = at.y - s.gap; // bottom of a bubble over the tip
+  // No room at its widest on either side: move it in from the edge, and up or down past
+  // the pointer and its ring, which it would otherwise cover.
+  const tight = !fitsRight && !fitsLeft;
+  const below = at.y + s.pointerH + (tight ? 2 : -6); // top of a bubble under the tip
+  const above = at.y - s.gap - (tight ? 8 : 0); // bottom of a bubble over the tip
   const roomBelow = viewport.height - below;
   let vertical: "below" | "above";
   if (s.maxH <= roomBelow) vertical = "below";
@@ -102,7 +105,13 @@ function beside(
   // Too tall for either side: keep it on screen, top edge first.
   const y = Math.max(0, Math.min(top, viewport.height - s.maxH));
 
-  const x = side === "right" ? fromRight : fromLeft;
+  let x = side === "right" ? fromRight : fromLeft;
+  if (tight) {
+    x =
+      side === "right"
+        ? Math.max(0, viewport.width - s.maxW)
+        : Math.min(viewport.width, s.maxW);
+  }
   const shift = `${side === "left" ? "-100%" : "0"}, 0`;
   return { x, y, side, vertical, shift };
 }

@@ -3,6 +3,7 @@ import { en } from "../../i18n/locales/en";
 import { ar } from "../../i18n/locales/ar";
 import {
   ALL_KEYS,
+  boxSpeaks,
   describeOutcome,
   guideStarted,
   phaseKey,
@@ -79,13 +80,62 @@ describe("question box states", () => {
     expect(keys(v?.lines)).toEqual(["answer.notSure", "answer.maybeOneOf"]);
     expect(v?.lines[1]).toEqual({
       key: "answer.maybeOneOf",
-      options: { names: "Sum, Bold" },
+      options: { names: "\u2068Sum\u2069, \u2068Bold\u2069" },
     });
     const ar = describeOutcome(
       outcome({ kind: "not_sure", alternatives: ["جمع", "غامق"] }),
       "ar",
     );
-    expect(ar?.lines[1]).toMatchObject({ options: { names: "جمع، غامق" } });
+    expect(ar?.lines[1]).toMatchObject({
+      options: { names: "\u2068جمع\u2069، \u2068غامق\u2069" },
+    });
+    const one = describeOutcome(
+      outcome({ kind: "not_sure", alternatives: ["Bold"] }),
+      "en",
+    );
+    expect(one?.lines[1]).toEqual({
+      key: "answer.maybeThis",
+      options: { name: "\u2068Bold\u2069" },
+    });
+  });
+
+  it("says what is wrong with a table's size, not that it can't find the table", () => {
+    for (const [reason, key] of [
+      ["size_too_big", "answer.sizeTooBig"],
+      ["size_unclear", "answer.sizeUnclear"],
+    ]) {
+      const v = describeOutcome(
+        outcome({ kind: "not_sure", reason, alternatives: ["Table"] }),
+        "en",
+      );
+      expect(keys(v?.lines)).toEqual([key]);
+    }
+  });
+
+  it("says when a known step's control isn't on the screen, but not for a shortcut key", () => {
+    const lesson = { title: "Freeze the top row", step: 2, steps: 3 };
+    const doc = { title: "Calc how-to", section: "" };
+    const last = (o: Partial<Outcome>) =>
+      keys(
+        describeOutcome(
+          outcome({ kind: "answer", explanation: "Choose Sort.", ...o }),
+          "en",
+        )?.lines,
+      ).at(-1);
+    for (const reason of ["lesson_not_on_screen", "lesson_other_control"]) {
+      expect(last({ reason, lesson, stepInWords: true })).toBe(
+        "answer.notOnScreen",
+      );
+    }
+    expect(last({ reason: "docs_not_on_screen", doc })).toBe(
+      "answer.notOnScreen",
+    );
+    expect(last({ reason: "docs_not_on_screen", doc, stepInWords: true })).toBe(
+      "answer.docPage",
+    );
+    expect(last({ reason: "lesson_say", lesson, stepInWords: true })).toBe(
+      "answer.lessonStep",
+    );
   });
 
   it("an answer with nothing to point at shows the model's words and the best-guess label", () => {
@@ -111,6 +161,11 @@ describe("question box states", () => {
     expect(err("timeout")).toBe("answer.timeout");
     expect(err("sidecar")).toBe("answer.sidecarDown");
     expect(err("local_only")).toBe("answer.localOnly");
+    expect(err("overloaded")).toBe("answer.overloaded");
+    expect(err("local_down")).toBe("answer.localDown");
+    expect(err("bad_request")).toBe("answer.badRequest");
+    expect(err("bad_response")).toBe("answer.badReply");
+    expect(err("bad_reply")).toBe("answer.badReply");
     expect(err("something_new")).toBe("answer.failed");
     expect(
       describeOutcome(outcome({ kind: "error", reason: "no_key" }), "en")?.tone,
@@ -130,6 +185,9 @@ describe("question box states", () => {
     expect(settings({ kind: "error", reason: "no_key" })).toBe("setup");
     expect(settings({ kind: "error", reason: "auth" })).toBe("setup");
     expect(settings({ kind: "error", reason: "config" })).toBe("models");
+    for (const reason of ["bad_request", "bad_response", "bad_reply"]) {
+      expect(settings({ kind: "error", reason })).toBe("models");
+    }
     expect(settings({ kind: "error", reason: "timeout" })).toBeUndefined();
     expect(
       settings({ kind: "not_sure", reason: "disagree", keyMissing: true }),
@@ -137,19 +195,22 @@ describe("question box states", () => {
     expect(settings({ kind: "not_sure", reason: "disagree" })).toBeUndefined();
   });
 
-  it("a checker that failed means not sure, with a way to fix it", () => {
+  it("a checker that failed means it won't point, with a way to fix it", () => {
     const v = describeOutcome(
       outcome({ kind: "not_sure", reason: "checker_failed" }),
       "en",
     );
-    expect(keys(v?.lines)).toEqual(["answer.notSure", "answer.checkerDown"]);
+    expect(keys(v?.lines)).toEqual([
+      "answer.oneAnswered",
+      "answer.checkerDown",
+    ]);
     expect(v?.settings).toBe("setup");
     const noKey = describeOutcome(
       outcome({ kind: "not_sure", reason: "checker_failed", keyMissing: true }),
       "en",
     );
     expect(keys(noKey?.lines)).toEqual([
-      "answer.notSure",
+      "answer.oneAnswered",
       "answer.keyMissingNote",
     ]);
   });
@@ -267,6 +328,14 @@ describe("questionAfter", () => {
 
   it("leaves it alone when the question was cancelled", () => {
     expect(questionAfter("cancelled")).toBe("keep");
+  });
+});
+
+describe("boxSpeaks", () => {
+  it("leaves a guide's step in words to the guide, so it is read once", () => {
+    expect(boxSpeaks(outcome({ kind: "answer", guiding: true }))).toBe(false);
+    expect(boxSpeaks(outcome({ guiding: true }))).toBe(true);
+    expect(boxSpeaks(outcome({ kind: "answer" }))).toBe(true);
   });
 });
 

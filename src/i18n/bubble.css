@@ -12,6 +12,8 @@
   color: var(--on-ink);
   font: 16px/1.45 var(--isensei-font);
   white-space: pre-wrap;
+  /* A long name without spaces, such as a path, must not run off the edge. */
+  overflow-wrap: anywhere;
   unicode-bidi: plaintext;
   /* A light edge so the bubble still shows over dark apps. */
   border: 1px solid rgb(255 255 255 / 22%);
