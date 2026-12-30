@@ -17,7 +17,7 @@ use super::{
 use crate::overlay::{self, GuideNote, PointNote, geometry::Point, windows::QUESTION_LABEL};
 use crate::see::platform::{PointedElement, SeeError, Target, WindowReader, backend};
 use crate::see::types::{Snapshot, WindowInfo};
-use crate::see::{ReadOptions, read_window_blocking};
+use crate::see::{ReadOptions, Reading, Taken, read_window_blocking, take_window_blocking};
 use crate::sidecar::{ASK_TIMEOUT, SidecarError, SidecarState};
 
 struct OsEyes;
@@ -316,6 +316,24 @@ impl Stage for GuideStage {
 
     fn running(&self) -> bool {
         self.app.state::<AskState>().is_current(self.id)
+    }
+
+    fn take(&self, window: u64) -> Result<(Snapshot, Taken), SeeError> {
+        let walk = ReadOptions::default().walk;
+        take_window_blocking(
+            Target::Handle(window),
+            walk,
+            flow::watch_options(),
+            READ_TIMEOUT,
+        )
+    }
+
+    fn read_on(&self, taken: Taken) -> Option<Reading> {
+        Reading::start(taken, ReadOptions::default()).ok()
+    }
+
+    fn finished(&self, reading: Reading) -> Option<Snapshot> {
+        reading.done(READ_TIMEOUT).ok()
     }
 
     fn show(&self, mut shown: Shown) {

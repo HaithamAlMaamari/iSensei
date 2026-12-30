@@ -187,6 +187,49 @@ pub fn read_window<R: WindowReader>(
     target: Target,
     opts: &ReadOptions,
 ) -> Result<Snapshot, SeeError> {
+    let taken = take_window(reader, target, &opts.walk)?;
+    Ok(finish_window(reader, taken, opts))
+}
+
+/// A window as it was at one moment: its picture and what it told of its controls. The
+/// text in the picture is not read yet, which takes longer than all the rest.
+#[derive(Clone)]
+pub struct Taken {
+    start: Instant,
+    snap: Snapshot,
+    /// `None` when the window can't or must not be read: `snap` says why.
+    content: Option<Content>,
+}
+
+#[derive(Clone)]
+struct Content {
+    window: WindowInfo,
+    popups: Vec<popups::Popup>,
+    image: Option<types::Image>,
+    nodes: Vec<UiNode>,
+}
+
+impl Taken {
+    fn without_content(start: Instant, snap: Snapshot) -> Self {
+        Self {
+            start,
+            snap,
+            content: None,
+        }
+    }
+
+    #[cfg(test)]
+    pub fn image_mut(&mut self) -> Option<&mut types::Image> {
+        self.content.as_mut()?.image.as_mut()
+    }
+}
+
+/// The first half of [`read_window`]. [`finish_window`] is the other.
+pub fn take_window<R: WindowReader>(
+    reader: &R,
+    target: Target,
+    walk: &WalkLimits,
+) -> Result<Taken, SeeError> {
     let start = Instant::now();
     let platform = reader.platform();
     let t = Instant::now();
@@ -198,18 +241,18 @@ pub fn read_window<R: WindowReader>(
     let Some(window) = found else {
         let mut s = empty(platform, Status::NoAppWindow);
         s.timings = timings;
-        return Ok(s);
+        return Ok(Taken::without_content(start, s));
     };
     let mut snap = empty(platform, Status::Ok);
     snap.window = Some(window.clone());
     if window.minimized {
         snap.status = Status::Minimized;
-        return Ok(snap);
+        return Ok(Taken::without_content(start, snap));
     }
     if window.elevated_above_us == Some(true) {
         // The OS blocks reading it, and we must not pretend we can see it.
         snap.status = Status::Elevated;
-        return Ok(snap);
+        return Ok(Taken::without_content(start, snap));
     }
     // WP7: password managers, credential prompts, private browsing: never read.
     let check_name = crate::privacy::needs_accessible_name(&window);
@@ -222,7 +265,7 @@ pub fn read_window<R: WindowReader>(
         .then_some("private_browsing")
     });
     if let Some(why) = blocked {
-        return Ok(private(snap, why));
+        return Ok(Taken::without_content(start, private(snap, why)));
     }
 
     // Capture.
@@ -251,11 +294,6 @@ pub fn read_window<R: WindowReader>(
         snap.menus = drawn;
         img
     });
-    // What the picture shows. `window` stays the app window itself.
-    let view = WindowInfo {
-        rect: snap.view(),
-        ..window.clone()
-    };
     timings.capture = ms(t);
     let image_blank = image.as_ref().is_none_or(image::is_blank);
     if image_blank && image.is_some() {
@@ -264,7 +302,7 @@ pub fn read_window<R: WindowReader>(
 
     // Accessibility tree.
     let t = Instant::now();
-    let mut nodes = match reader.accessibility_tree(&window, &opts.walk) {
+    let mut nodes = match reader.accessibility_tree(&window, walk) {
         Ok(n) => n,
         Err(SeeError::WindowGone) => return Err(SeeError::WindowGone),
         Err(e) => {
@@ -278,7 +316,7 @@ pub fn read_window<R: WindowReader>(
         if nodes.len() <= 1 {
             // Without its tree there is no telling whether the window is private.
             snap.status = Status::Unreadable;
-            return Ok(snap);
+            return Ok(Taken::without_content(start, snap));
         }
         if nodes
             .iter()
@@ -286,16 +324,52 @@ pub fn read_window<R: WindowReader>(
             .any(|n| crate::privacy::private_accessible_name(&n.name))
         {
             // The browser had not named its window yet a moment ago.
-            return Ok(private(snap, "private_browsing"));
+            return Ok(Taken::without_content(
+                start,
+                private(snap, "private_browsing"),
+            ));
         }
     }
     geometry::hide_scrolled_rows(&window, &mut nodes);
-    if nodes.len() >= opts.walk.max_nodes {
+    if nodes.len() >= walk.max_nodes {
         snap.warnings.push("accessibility_node_cap_reached".into());
     }
     if nodes.len() <= 1 && window.elevated_above_us.is_none() {
         snap.warnings.push("maybe_elevated".into());
     }
+
+    snap.timings = timings;
+    Ok(Taken {
+        start,
+        snap,
+        content: Some(Content {
+            window,
+            popups,
+            image,
+            nodes,
+        }),
+    })
+}
+
+/// Reads the text in the picture if `opts` ask for it, and lists what can be pointed at.
+pub fn finish_window<R: WindowReader>(reader: &R, taken: Taken, opts: &ReadOptions) -> Snapshot {
+    let mut snap = taken.snap;
+    let Some(content) = taken.content else {
+        return snap;
+    };
+    let Content {
+        window,
+        popups,
+        image,
+        mut nodes,
+    } = content;
+    let mut timings = snap.timings.clone();
+    let image_blank = image.as_ref().is_none_or(image::is_blank);
+    // What the picture shows. `window` stays the app window itself.
+    let view = WindowInfo {
+        rect: snap.view(),
+        ..window.clone()
+    };
 
     // OCR in each language, merged.
     let t = Instant::now();
@@ -355,7 +429,7 @@ pub fn read_window<R: WindowReader>(
             {
                 v = known;
             }
-            geometry::remember(&window, v, votes);
+            geometry::remember_from(taken.start, &window, v, votes);
             if votes.direct + votes.mirrored > 0 {
                 snap.warnings.push(format!(
                     "geometry_votes: direct {} mirrored {}",
@@ -470,9 +544,9 @@ pub fn read_window<R: WindowReader>(
         crate::privacy::scrub_snapshot(&mut s);
         s.candidates
     });
-    timings.total = ms(start);
+    timings.total = ms(taken.start);
     snap.timings = timings;
-    Ok(snap)
+    snap
 }
 
 /// Reads one window on a fresh thread and gives up after `timeout`. A hung app
@@ -482,16 +556,64 @@ pub fn read_window_blocking(
     opts: ReadOptions,
     timeout: Duration,
 ) -> Result<Snapshot, SeeError> {
+    received(
+        &on_reader_thread(move |reader| read_window(reader, target, &opts))?,
+        timeout,
+    )?
+}
+
+/// Takes a window on a fresh thread, with what a read with `quick` makes of it.
+pub fn take_window_blocking(
+    target: Target,
+    walk: WalkLimits,
+    quick: ReadOptions,
+    timeout: Duration,
+) -> Result<(Snapshot, Taken), SeeError> {
+    let both = on_reader_thread(move |reader| {
+        let taken = take_window(reader, target, &walk)?;
+        Ok((finish_window(reader, taken.clone(), &quick), taken))
+    })?;
+    received(&both, timeout)?
+}
+
+/// The other half of a read, going on meanwhile on a thread of its own.
+pub struct Reading(mpsc::Receiver<Snapshot>);
+
+impl Reading {
+    /// Starts it.
+    pub fn start(taken: Taken, opts: ReadOptions) -> Result<Self, SeeError> {
+        on_reader_thread(move |reader| finish_window(reader, taken, &opts)).map(Self)
+    }
+
+    /// Waits for it, at most `timeout`.
+    pub fn done(self, timeout: Duration) -> Result<Snapshot, SeeError> {
+        received(&self.0, timeout)
+    }
+
+    #[cfg(test)]
+    pub fn already(read: Snapshot) -> Self {
+        let (tx, rx) = mpsc::channel();
+        tx.send(read).ok();
+        Self(rx)
+    }
+}
+
+fn on_reader_thread<T: Send + 'static>(
+    work: impl FnOnce(&platform::Backend) -> T + Send + 'static,
+) -> Result<mpsc::Receiver<T>, SeeError> {
     let (tx, rx) = mpsc::channel();
     std::thread::Builder::new()
         .name("isensei-see".into())
         .spawn(move || {
-            let reader = platform::backend();
-            let _ = tx.send(read_window(&reader, target, &opts));
+            let _ = tx.send(work(&platform::backend()));
         })
         .map_err(|e| SeeError::Os(format!("could not start reader thread: {e}")))?;
-    rx.recv_timeout(timeout)
-        .map_err(|_| SeeError::Os("reading the window timed out".into()))?
+    Ok(rx)
+}
+
+fn received<T>(from: &mpsc::Receiver<T>, timeout: Duration) -> Result<T, SeeError> {
+    from.recv_timeout(timeout)
+        .map_err(|_| SeeError::Os("reading the window timed out".into()))
 }
 
 /// Debug command: reads the app window in front and returns the dump (no image).

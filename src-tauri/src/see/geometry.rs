@@ -421,6 +421,8 @@ pub fn hide_scrolled_rows(window: &WindowInfo, nodes: &mut [UiNode]) {
 /// Recent verdicts per window, so a quick re-read without OCR (the check just
 /// before pointing) applies the same correction.
 struct Cached {
+    /// When the read it comes from began.
+    taken: Instant,
     process_id: u32,
     /// Axis relative to the window's [`mirror_line`], so it follows a moved window.
     axis_from_line: Option<f64>,
@@ -433,13 +435,25 @@ struct Cached {
 static CACHE: Mutex<Option<HashMap<u64, Cached>>> = Mutex::new(None);
 const CACHE_TTL: Duration = Duration::from_secs(600);
 
+#[cfg(test)]
 pub fn remember(window: &WindowInfo, verdict: Verdict, votes: Votes) {
+    remember_from(Instant::now(), window, verdict, votes);
+}
+
+/// Keeps the verdict of a read begun at `taken`, unless a later one is known: reads of a
+/// window that is being watched can overlap.
+pub fn remember_from(taken: Instant, window: &WindowInfo, verdict: Verdict, votes: Votes) {
     let Ok(mut guard) = CACHE.lock() else { return };
     let map = guard.get_or_insert_with(HashMap::new);
     map.retain(|_, c| c.at.elapsed() < CACHE_TTL);
+    let later = |c: &Cached| c.process_id == window.process_id && c.taken > taken;
+    if map.get(&window.handle).is_some_and(later) {
+        return;
+    }
     map.insert(
         window.handle,
         Cached {
+            taken,
             process_id: window.process_id,
             axis_from_line: match verdict {
                 Verdict::Mirrored { axis } => mirror_line(window).map(|line| axis - line),

@@ -22,7 +22,7 @@ use super::recheck::{Chosen, Recheck, recheck, same_text};
 use crate::see::image::same_but_cursor;
 use crate::see::platform::{PointedElement, SeeError, Target};
 use crate::see::types::{Candidate, Rect, Snapshot, UiNode, WindowInfo};
-use crate::see::{ReadOptions, is_browser};
+use crate::see::{Reading, Taken, is_browser};
 
 /// Most paid questions in one guide, the first included.
 pub const MAX_STEPS: u32 = 15;
@@ -121,6 +121,12 @@ pub trait Stage: Eyes {
     /// False once the person stopped the guide or asked something else.
     fn running(&self) -> bool;
     fn show(&self, shown: Shown);
+    /// Takes this window, with a quick look at it, picture included.
+    fn take(&self, window: u64) -> Result<(Snapshot, Taken), SeeError>;
+    /// Starts reading the rest of what a question needs from it. Doesn't wait.
+    fn read_on(&self, taken: Taken) -> Option<Reading>;
+    /// Waits for that read.
+    fn finished(&self, reading: Reading) -> Option<Snapshot>;
 }
 
 /// A step the person has done.
@@ -246,13 +252,13 @@ pub fn run(
     guide.run(first, first_shown);
 }
 
-/// A window that was read for the next question while it was still being watched. Used only
-/// if every look after the read shows the same as the one before it.
+/// A window that is read for the next question while it is still being watched. Used only
+/// if every look after this one shows the same.
 struct Ahead {
-    /// When the look before the read was taken.
+    /// When the look was taken.
     at: Duration,
     seen: u64,
-    snapshot: Snapshot,
+    reading: Reading,
 }
 
 /// A window that is still: which one, its signature, and its read if there is one already.
@@ -673,8 +679,8 @@ impl Guide<'_> {
                 let fresh = ahead.as_ref().is_some_and(|a| a.at >= field.since);
                 if field.changed() && rested >= READ_IN_REST && !fresh {
                     *ahead = self.stage.front().and_then(|w| {
-                        let seen = self.look(w.handle)?.all;
-                        self.read_ahead(w.handle, seen, now)
+                        let (shown, taken) = self.stage.take(w.handle).ok()?;
+                        self.read_ahead(taken, signature(&shown), now)
                     });
                 }
             }
@@ -945,40 +951,22 @@ impl Guide<'_> {
     }
 
     fn look(&self, window: u64) -> Option<Look> {
-        self.look_and_picture(window, false).0
+        let read = self.stage.read(Target::Handle(window), &recheck_options());
+        read.ok().map(|s| Look::of(&s))
     }
 
-    /// The same, with the window's picture if `picture`.
-    fn look_and_picture(&self, window: u64, picture: bool) -> (Option<Look>, Option<Snapshot>) {
-        let opts = ReadOptions {
-            keep_image: picture,
-            ..recheck_options()
-        };
-        let Ok(s) = self.stage.read(Target::Handle(window), &opts) else {
-            return (None, None);
-        };
-        let look = Look {
-            all: signature(&s),
-            texts: texts(&s),
-            opened: s.window.as_ref().and_then(|w| flow::opened(w, &s.menus)),
-        };
-        (Some(look), picture.then_some(s))
-    }
-
-    /// Reads the window as a question needs it, after a look at `at` that showed `seen`.
-    fn read_ahead(&self, window: u64, seen: u64, at: Duration) -> Option<Ahead> {
-        let read = self
-            .stage
-            .read(Target::Handle(window), &ReadOptions::default());
-        read.ok().map(|snapshot| Ahead { at, seen, snapshot })
+    /// Reads the rest of a window taken at `at`, when it showed `seen`.
+    fn read_ahead(&self, taken: Taken, seen: u64, at: Duration) -> Option<Ahead> {
+        let reading = self.stage.read_on(taken)?;
+        Some(Ahead { at, seen, reading })
     }
 
     /// Waits until the app has reacted and two looks in a row are the same, and returns
     /// the window to read (a dialog the step opened is a new one) with its signature.
     /// With no `before` to compare with, it waits `at_least` that long.
     ///
-    /// Reading the window for the question takes about as long as the time between two looks,
-    /// so it is done between them. An app can tell of its controls before it has drawn them, so
+    /// Reading the text in a window takes longer than a look at it, so it goes on while the
+    /// next look is taken. An app can tell of its controls before it has drawn them, so
     /// the picture must be the same in the last look too; if not, `read` is `None` and the
     /// window is read afresh. `ahead`:
     /// such a look and read from before, which leaves only the looks to wait for.
@@ -1022,7 +1010,8 @@ impl Guide<'_> {
             if let Some(w) = front {
                 window = w.handle;
             }
-            let (look, shown) = self.look_and_picture(window, ahead.is_some());
+            let (shown, taken) = self.stage.take(window).ok().unzip();
+            let look = shown.as_ref().map(Look::of);
             if let Some(l) = look.as_ref().filter(|l| l.opened != opened) {
                 opened = l.opened;
                 self.show_opened(opened);
@@ -1037,21 +1026,33 @@ impl Guide<'_> {
             };
             let reacted = before.is_some_and(|b| now != Some(b));
             if same && (reacted || waited >= enough) || waited >= SETTLE_MAX {
+                let ended = self.stage.clock();
+                let read = ahead.take().and_then(|a| self.stage.finished(a.reading));
+                let mut shown = shown;
+                // The text took long to read: is the window still the same?
+                if read.is_some() && self.stage.clock() - ended >= SETTLE_EVERY {
+                    let front = self.stage.front().map_or(window, |w| w.handle);
+                    shown = self.stage.take(front).ok().map(|(s, _)| s);
+                    let then = shown.as_ref().map(signature);
+                    if then != now && waited < SETTLE_MAX {
+                        looked = self.stage.clock();
+                        last = then;
+                        continue;
+                    }
+                }
                 return Ok(Settled {
                     window,
                     seen: now,
-                    read: ahead
-                        .map(|a| a.snapshot)
-                        .filter(|read| shown.is_some_and(|now| drawn_alike(read, &now))),
+                    read: read.filter(|read| shown.is_some_and(|now| drawn_alike(read, &now))),
                 });
             }
             last = now;
             // The next look can be the last one.
-            if let Some(seen) = now
+            if let (Some(seen), Some(taken)) = (now, taken)
                 && ahead.is_none()
                 && (reacted || waited + SETTLE_EVERY >= enough)
             {
-                ahead = self.read_ahead(window, seen, looked);
+                ahead = self.read_ahead(taken, seen, looked);
             }
         }
     }
@@ -1074,6 +1075,14 @@ struct Look {
 }
 
 impl Look {
+    fn of(s: &Snapshot) -> Self {
+        Self {
+            all: signature(s),
+            texts: texts(s),
+            opened: s.window.as_ref().and_then(|w| flow::opened(w, &s.menus)),
+        }
+    }
+
     /// A field that is in both has another text.
     fn other_text(&self, then: &Self) -> bool {
         let differs = |(c, t): &(u64, u64)| then.texts.iter().any(|(d, u)| c == d && t != u);

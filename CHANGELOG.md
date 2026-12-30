@@ -6,7 +6,7 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ### Changed
 
-- Guide steps come sooner: iSensei reads the window while it checks that the window is still, where it used to read it afterwards, and after typing it reads it during the pause it waits for anyway. If the window changes meanwhile, it is read again.
+- Guide steps come sooner: iSensei reads the text in the window while it checks that the window is still, where it used to read it afterwards, and after typing it reads it during the pause it waits for anyway. If the window changes meanwhile, it is read again.
 - Text on the screen is recognised in English and Arabic at the same time instead of one after the other.
 - Answers from company docs come sooner, about 3 seconds in the middle when worked out from our saved test runs: when one page is a strong match, iSensei looks for its control on the screen while both models still pick the page. Both must still pick that page and agree on the control. If they pick another page, the early question is dropped, which costs about 1 to 4 cents.
 - When the two models don't agree at first, the closer look at both suggestions starts while Gemini thinks again. It counts only if Gemini stays with its suggestion.
