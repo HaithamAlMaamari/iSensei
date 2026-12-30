@@ -336,9 +336,10 @@ FIRST_STEP_TEXT = "\n".join(
         "This is the first step of a step-by-step guide. The person will press the box you pick "
         "right away, with the screen as it is now, and is then shown the next step.",
         "Pick a box that works on what is selected now, or that opens the place where the task is "
-        "done. If a button would act on the wrong cells, words or object until something else is "
-        "selected, pick the button, menu or dialog where the person can say what to act on. Only "
-        "if there is none, pick the button and say what to select first.",
+        "done. If a button would act at once on the wrong cells, words or object, look for a "
+        "button or menu for the same job that opens a window where the person can say what to "
+        "act on, and pick that. If there is none, pick the button for the job and say what to "
+        "select first.",
         "A control that does something similar to the task is not the control for it. If the "
         "exact one is not on the screen, pick the menu or dialog you are sure leads to it. If "
         'you are not sure of one, or the app cannot do this, reply with "box": null.',
