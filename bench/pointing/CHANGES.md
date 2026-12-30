@@ -4,6 +4,15 @@ Changes to targets and items after they were checked against real captures. Item
 ids never change; only what an item accepts does. Results are scored against the
 key as it is now, so older results can be re-scored with `isensei-bench report`.
 
+## 2026-12-30: two Arabic Calc screens saved again
+
+No change to the key and no model calls. `calc/delete_sheet.ar` was saved on 11 December,
+before positions in Arabic LibreOffice windows were turned round, so its boxes lay on the
+wrong buttons. It and `calc/sheet_dialog.ar` are saved again on the same LibreOffice, with
+the main window read first as the app does. Both read as turned, and the boxes lie on the
+buttons in the picture. The Delete Sheet answers in Arabic from before this day were given
+on the faulty screen and don't count.
+
 ## 2026-12-30: two stricter rules for 0.1.6, checked on saved answers
 
 No new model calls and no change to the key. Both rules only turn a point into "not
