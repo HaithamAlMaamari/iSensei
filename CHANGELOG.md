@@ -8,6 +8,11 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 - Answers and guide steps wait less for the network: iSensei keeps its connections to Anthropic, Google and OpenAI open between questions, and opens them when the question box opens. It used to open new ones for every question, about 0.25 to 0.4 seconds each time on the computer we measured. No key, question or picture is sent before you ask.
 
+### Fixed
+
+- LibreOffice in Arabic: buttons and options of a small window you have moved to the side are no longer missed. LibreOffice marks the ones it reports outside the window as hidden, though they are on the screen. iSensei now shows them to your models where they are drawn.
+- Lists in LibreOffice: rows scrolled out of view are left out. In Writer's **Attributes** window (Find and Replace), LibreOffice calls four such rows shown, and two of them lie on **OK**, so iSensei could point at OK for an attribute that wasn't in view.
+
 ## [0.1.5] - 2026-12-24
 
 First answers come sooner, and LibreOffice in Arabic is read more exactly. No new features.
