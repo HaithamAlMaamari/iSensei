@@ -13,8 +13,9 @@ import json
 from pathlib import Path
 
 import pytest
+from isensei_sidecar.brain.types import TextPart
 from isensei_sidecar.lessons import Lesson, load_lesson
-from isensei_sidecar.lessons.match import current_step
+from isensei_sidecar.lessons.match import current_step, needs_step_question, step_request
 from isensei_sidecar.point.replay import ReplayBrain
 from isensei_sidecar.point.types import Candidate
 
@@ -233,7 +234,10 @@ def test_models_picking_the_tab_on_the_wrong_tab_is_not_a_point(
             "also_ok": [],
         }
     )
-    brain = ReplayBrain({"picker": [pick, point], "checker": [pick, point]})
+    replies = [pick, point]
+    if screen.endswith(".ar"):  # the app is in another language: the step is asked first
+        replies.insert(1, json.dumps({"step": 3, "confidence": "high"}))
+    brain = ReplayBrain({"picker": replies, "checker": replies})
     out = asyncio.run(lb.live_outcome(brain, real, lessons, case))
     assert out.pointed is None and out.verdict == "right"
     assert out.note == "none/lesson_other_control"
@@ -328,3 +332,40 @@ def test_what_counts_as_a_missing_reply(cases: list[lb.LessonCase]) -> None:
     odd = outcome(both, {"picker": None, "checker": "bad_reply"})
     assert not odd.missing and odd.unreadable
     assert "couldn't be read (scored as it fell): 1" in lb.report("t", [odd])
+
+
+# ------------------------------------------------- the app in another language
+
+
+@pytest.fixture(scope="module")
+def both_sets() -> list[tuple[dict[str, Lesson], list[lb.LessonCase]]]:
+    return [(lb.load_lessons(d), lb.load_cases(d / "cases.toml")) for d in lb.SETS.values()]
+
+
+def test_the_step_is_asked_only_when_the_app_is_in_another_language(
+    real: TestSet, both_sets: list[tuple[dict[str, Lesson], list[lb.LessonCase]]]
+) -> None:
+    for lessons, cases in both_sets:
+        for c in cases:
+            lesson, screen = lessons[c.lesson], lb.screen_of(real, c)
+            if not lb.reaches_lesson(lesson, screen):
+                continue
+            cands = tuple(Candidate.from_json(x) for x in screen.candidates)
+            _, found = lb._proposal(lesson, screen, c)
+            asked = needs_step_question(lesson, cands, found)
+            assert asked == lb.other_language(lesson, c), c.id
+            if asked and c.expect is not None:
+                # The control must be in the text the models read.
+                name = next(x.name for x in cands if x.id == c.expect)
+                part = step_request(lesson, "", cands).messages[0].parts[0]
+                assert isinstance(part, TextPart) and name in part.text, c.id
+
+
+def test_an_open_menu_moves_a_lesson_on(real: TestSet) -> None:
+    root = lb.SETS["languages"]
+    lessons = lb.load_lessons(root)
+    asked = [c for c in lb.load_cases(root / "cases.toml") if c.kind == "right_state"]
+    assert len(asked) >= 10
+    for c in asked:
+        idx, _ = lb._proposal(lessons[c.lesson], lb.screen_of(real, c), c)
+        assert idx + 1 == c.step == 2, c.id

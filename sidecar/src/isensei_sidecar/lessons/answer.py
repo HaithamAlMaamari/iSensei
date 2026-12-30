@@ -6,7 +6,9 @@
    checker configured there is no lesson answer, and a checker that fails means
    "not sure": iSensei never relies on one model.
 3. The current step is proposed locally
-   (:func:`~isensei_sidecar.lessons.match.current_step`).
+   (:func:`~isensei_sidecar.lessons.match.current_step`). When the app is in another
+   language than the lesson no name matches, so both models are asked, in text only,
+   which step the person is on. If they don't agree, the local proposal stands.
 4. Both models must then agree on the step's control under the normal pointing rule,
    with the lesson's small picture attached, and they are asked to answer "none" when
    the step does not fit the question on this screen (wrong tab, wrong dialog, an
@@ -34,12 +36,16 @@ from isensei_sidecar.lessons.format import Lesson, Step
 from isensei_sidecar.lessons.library import Library
 from isensei_sidecar.lessons.match import (
     LessonPick,
+    StepPick,
     current_step,
     lesson_request,
+    needs_step_question,
     next_step,
     parse_lesson_reply,
+    parse_step_reply,
     shortlist,
     step_question,
+    step_request,
 )
 from isensei_sidecar.point import marks
 from isensei_sidecar.point.decide import Asker, decide
@@ -48,6 +54,7 @@ from isensei_sidecar.point.prompt import detect_language, risk_from_text
 from isensei_sidecar.point.types import (
     READABLE,
     RISK_KINDS,
+    Candidate,
     Decision,
     Language,
     LessonStep,
@@ -202,6 +209,47 @@ class Lessons:
         ref = LessonStep(lesson.id, lesson.title_in(language), n, n)
         return LessonAnswer(replace(d, source="lesson", best_guess=False, lesson=ref))
 
+    async def _ask_step(
+        self,
+        brain: Asker,
+        req: PointRequest,
+        lesson: Lesson,
+        cands: tuple[Candidate, ...],
+        last: int | None,
+    ) -> tuple[int | None, Round]:
+        """The step both models say the person is on, or None when they don't agree. Only
+        a proposal, as the local one: both must still find the step's control."""
+        roles = [r for r in (req.settings.picker, req.settings.checker) if r is not None]
+        outcomes = await brain.ask_roles(roles, step_request(lesson, req.question, cands, last))
+        picks: list[StepPick] = []
+        meta: list[Pick] = []
+        for o in outcomes:
+            if o.result is None:
+                code = o.error.code if o.error else "bad_response"
+                picks.append(StepPick(error=code))
+                meta.append(Pick(role=o.role, error=code))
+                continue
+            pick = parse_step_reply(o.result.text, len(lesson.steps))
+            picks.append(pick)
+            meta.append(
+                Pick(
+                    role=o.role,
+                    model=o.result.model,
+                    confidence=pick.confidence,
+                    lesson_step=None if pick.step is None else pick.step + 1,
+                    error=pick.error,
+                    latency_ms=o.result.latency_ms,
+                    input_tokens=o.result.usage.input_tokens,
+                    output_tokens=o.result.usage.output_tokens,
+                    cache_read_tokens=o.result.usage.cache_read_tokens,
+                    cache_write_tokens=o.result.usage.cache_write_tokens,
+                )
+            )
+        steps = {p.step for p in picks}
+        sure = len(picks) == 2 and all(p.confidence != "low" for p in picks)
+        agreed = steps.pop() if sure and len(steps) == 1 else None
+        return agreed, Round(kind="lesson_step", picks=tuple(meta))
+
     async def _step(
         self,
         brain: Asker,
@@ -216,7 +264,13 @@ class Lessons:
         if req.guide is not None:
             idx, found = next_step(lesson, cands, req.guide.lesson_step)
         else:
-            idx, found = current_step(lesson, cands, self.last_step(lesson.id, app))
+            last = self.last_step(lesson.id, app)
+            idx, found = current_step(lesson, cands, last)
+            if needs_step_question(lesson, cands, found):
+                agreed, asked = await self._ask_step(brain, req, lesson, cands, last)
+                before = (*before, asked)
+                if agreed is not None:
+                    idx = agreed
         step = lesson.steps[idx]
         ref = LessonStep(lesson.id, lesson.title_in(language), idx + 1, len(lesson.steps))
         words = step.text(language)

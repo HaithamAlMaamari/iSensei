@@ -1,0 +1,61 @@
+# iSensei lesson. Steps say what each control is, never where it was on screen.
+# Edit the wording freely; see docs/lessons.md for the format.
+format = 1
+id = "calc-sort-newest-ar"
+recorded = "2026-12-30"
+
+[app]
+name = "LibreOffice Calc"
+module = "calc"
+process = "soffice.bin"
+
+[title]
+en = "Put the newest dates first"
+ar = "عرض أحدث التواريخ أولًا"
+
+[questions]
+en = ["put the newest dates at the top", "order the rows by date, latest first"]
+ar = ["كيف أخلي أحدث التواريخ فوق", "ترتيب الصفوف حسب التاريخ من الأحدث"]
+
+[[steps]]
+action = "click"
+say.en = "Open the \"بيانات\" menu."
+say.ar = "افتح قائمة «بيانات»."
+[steps.target]
+name = "بيانات"
+control_type = "MenuItem"
+image = "step-1.png"
+shown_at_start = true
+
+[[steps]]
+action = "click"
+say.en = "Choose \"فرز...\"."
+say.ar = "اختر «فرز...»."
+[steps.target]
+name = "فرز..."
+control_type = "MenuItem"
+containers = ["بيانات"]
+image = "step-2.png"
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Under the first sort key, choose \"تنازلي\"."
+say.ar = "تحت أول مفتاح فرز اختر «تنازلي»."
+[steps.target]
+name = "تنازلي"
+control_type = "RadioButton"
+containers = ["Sort Key 1", "فرز"]
+image = "step-3.png"
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Click \"حسنا\"."
+say.ar = "اضغط «حسنا»."
+[steps.target]
+name = "حسنا"
+control_type = "Button"
+containers = ["فرز"]
+image = "step-4.png"
+shown_at_start = false
