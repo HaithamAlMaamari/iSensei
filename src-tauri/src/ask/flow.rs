@@ -304,8 +304,8 @@ pub struct Question {
     pub prefetched: Option<Snapshot>,
     /// The steps done so far, when this is a later question of a step-by-step guide.
     pub guide: Option<Value>,
-    /// The person asked to be guided, also at the first question. Lets the sidecar get
-    /// ready for the next step; the models aren't told.
+    /// The person asked to be guided, also at the first question. The models are told
+    /// at that one, and the sidecar gets ready for the next step.
     pub guiding: bool,
 }
 

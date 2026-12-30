@@ -4,6 +4,10 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
+### Fixed
+
+- Step-by-step guides: the first step no longer goes to a button that would act on the wrong thing. A guide moves on as soon as you press the control, so for "sort by the first column" it now opens the Sort window instead of pointing at **Sort Descending**, which sorts by the column you are in. It also no longer takes a similar button for the right one, such as text highlighting for a shadow.
+
 ## [0.1.5] - 2026-12-24
 
 First answers come sooner, and LibreOffice in Arabic is read more exactly. No new features.

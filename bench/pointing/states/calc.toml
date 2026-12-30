@@ -31,6 +31,7 @@ opened_by = ["mi_cells"]
 [states.fc_alignment]
 title = "Format Cells dialog, Alignment tab"
 setup = ["From main: click A1, press Ctrl+1, click the Alignment tab."]
+opened_by = ["fc_tab_alignment"]
 
 [states.fc_borders]
 title = "Format Cells dialog, Borders tab"

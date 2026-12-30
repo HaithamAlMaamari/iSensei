@@ -21,6 +21,9 @@ Accuracy first (a wrong point is far worse than "not sure"):
    It counts only if it lands on a real control, and the picker and checker then
    both confirm that control on a zoomed view with only it marked.
 
+The first question of a guide says that the box they pick is pressed right away: one that
+first needs something else selected would act on the wrong thing.
+
 While guiding step by step (``req.guide``) both models also say whether the task is
 finished. "Done" needs both to say it; if only one does, the answer is "not sure".
 A person is waiting between two steps, so the checker first thinks less, where it can.
@@ -53,6 +56,7 @@ from isensei_sidecar.point.prompt import (
     ARRIVAL_SCHEMA,
     ARRIVAL_SYSTEM,
     CONTAINER_TYPES,
+    FIRST_STEP_TEXT,
     GROUND_SYSTEM,
     GUIDE_SCHEMA,
     REPLY_SCHEMA,
@@ -259,6 +263,8 @@ class _Run:
         parts.append(TextPart(question_text(self.req.question, self.lang, zoomed, proposed)))
         if guide is not None:
             parts.append(TextPart(guide_text(guide)))
+        elif self.req.guiding:
+            parts.append(TextPart(FIRST_STEP_TEXT))
         request = ChatRequest(
             system=system_prompt(self.lang),
             messages=(Message(role="user", parts=tuple(parts)),),

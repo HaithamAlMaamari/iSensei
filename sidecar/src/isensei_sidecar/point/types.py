@@ -286,7 +286,7 @@ class PointRequest:
     context: str = ""
     # Set while guiding step by step: the models then also say when the task is done.
     guide: Guide | None = None
-    # The person asked to be guided, also at the first question. Not told to the models.
+    # The person asked to be guided, also at the first question.
     guiding: bool = False
 
     @classmethod

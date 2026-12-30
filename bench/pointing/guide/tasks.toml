@@ -816,3 +816,85 @@ steps = [
   { state = "tools_menu", target = "mi_word_count", also = ["w_word_count", "menu_file"] },
 ]
 end = "words_dialog"
+
+# First steps where a toolbar button is close but not it: it works on another column than the
+# one asked for, or does something similar. In calc_top_income and calc_thousands the button is
+# the right one, so always choosing a menu doesn't count as better.
+
+[[task]]
+id = "calc_sort_food"
+app = "calc"
+goal.en = "Order the months by what I spent on food, lowest first"
+goal.ar = "رتّب الشهور حسب مصروف الأكل، من الأقل إلى الأكثر"
+ui = ["en", "ar"]
+steps = [
+  { state = "main", target = "menu_data", also = ["sort"] },
+  { state = "menu_data", target = "mi_sort" },
+]
+end = "sort"
+end_also = ["so_key1"]
+
+[[task]]
+id = "calc_top_income"
+app = "calc"
+goal.en = "Put the months with the highest income at the top"
+goal.ar = "خلّ الشهور الأعلى دخلًا في الأعلى"
+ui = ["en", "ar"]
+steps = [
+  { state = "main", target = "menu_data", also = ["sort_desc", "sort"] },
+]
+end = "menu_data"
+end_also = ["mi_sort_desc", "mi_sort", "sort_desc", "sort"]
+
+[[task]]
+id = "calc_slanted"
+app = "calc"
+goal.en = "Tilt the text in this cell by 45 degrees"
+goal.ar = "ميّل النص في هذه الخلية 45 درجة"
+ui = ["en", "ar"]
+steps = [
+  { state = "main", target = "menu_format", also = ["sb_properties"] },
+  { state = "menu_format", target = "mi_cells" },
+  { state = "fc_numbers", target = "fc_tab_alignment" },
+]
+end = "fc_alignment"
+end_also = ["fca_degrees"]
+
+[[task]]
+id = "calc_thousands"
+app = "calc"
+goal.en = "Show this number with a comma after the thousands"
+goal.ar = "أظهر هذا الرقم بفاصلة بعد الآلاف"
+ui = ["en", "ar"]
+steps = [
+  { state = "main", target = "menu_format", also = ["fmt_number", "sb_properties"] },
+  { state = "menu_format", target = "mi_cells", also = ["fmt_number", "mi_number_format"] },
+]
+end = "fc_numbers"
+end_also = ["fcn_thousands"]
+
+[[task]]
+id = "writer_line_above"
+app = "writer"
+goal.en = "Put a line above the word I selected"
+goal.ar = "حط خط فوق الكلمة اللي حددتها"
+ui = ["en", "ar"]
+steps = [
+  { state = "main", target = "menu_format", also = ["w_sb_properties"] },
+  { state = "menu_format", target = "mi_character", also = ["mi_text"] },
+]
+end = "font_effects"
+end_also = ["fe_overline"]
+
+[[task]]
+id = "writer_hollow"
+app = "writer"
+goal.en = "Make the letters of the selected word hollow, with only their outline"
+goal.ar = "خلّ حروف الكلمة المحددة مفرّغة، بحدودها الخارجية فقط"
+ui = ["en", "ar"]
+steps = [
+  { state = "main", target = "menu_format", also = ["w_sb_properties"] },
+  { state = "menu_format", target = "mi_character", also = ["mi_text"] },
+]
+end = "font_effects"
+end_also = ["fe_outline"]

@@ -329,6 +329,22 @@ def question_text(
     return "\n".join(lines)
 
 
+# A guide moves on as soon as the box is pressed, so "select this first, then press" goes
+# wrong there. An ordinary question can be answered that way and is asked without this.
+FIRST_STEP_TEXT = "\n".join(
+    [
+        "This is the first step of a step-by-step guide. The person will press the box you pick "
+        "right away, with the screen as it is now, and is then shown the next step.",
+        "Pick a box that works on what is selected now, or that opens the place where the task is "
+        "done. If a button would act on the wrong cells, words or object until something else is "
+        "selected, pick the button, menu or dialog where the person can say what to act on. Only "
+        "if there is none, pick the button and say what to select first.",
+        "A control that does something similar to the task is not the control for it. If the "
+        "exact one is not on the screen, pick the menu it is most likely in.",
+    ]
+)
+
+
 def guide_text(guide: Guide) -> str:
     """What the person has done so far. It comes after the question, so that the
     screen part of the prompt is the same as for a single question."""
