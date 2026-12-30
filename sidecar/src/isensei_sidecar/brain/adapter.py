@@ -15,7 +15,8 @@ from typing import Any
 
 import httpx2
 
-from isensei_sidecar.brain.config import ModelsConfig
+from isensei_sidecar.brain.config import ModelsConfig, ProviderConfig
+from isensei_sidecar.brain.connections import KeptClient, open_ahead
 from isensei_sidecar.brain.providers import make_provider
 from isensei_sidecar.brain.types import AdapterError, ChatRequest, ChatResult
 from isensei_sidecar.keys import KeyStore, KeyStoreError
@@ -41,7 +42,8 @@ class RoleOutcome:
 
 
 class Brain:
-    """The model adapter. ``transport`` is for tests (recorded responses)."""
+    """The model adapter. ``transport`` is for tests (recorded responses). ``client`` keeps
+    connections open between questions; without it each question opens its own."""
 
     def __init__(
         self,
@@ -49,17 +51,42 @@ class Brain:
         keys: KeyStore,
         transport: httpx2.AsyncBaseTransport | None = None,
         clock: Callable[[], float] = time.monotonic,
+        client: KeptClient | None = None,
     ) -> None:
         self.config = config
         self._keys = keys
         self._transport = transport
         self._clock = clock
+        self._client = client
 
     def with_keys(self, keys: KeyStore) -> Brain:
         """The same brain reading another key store, e.g. to try a key before saving it."""
-        return Brain(self.config, keys, self._transport, self._clock)
+        return Brain(self.config, keys, self._transport, self._clock, self._client)
+
+    async def connect(self, roles: Sequence[str]) -> None:
+        """Opens the connections these roles will need, so that the next question doesn't
+        wait for them. Only to providers a question could call: allowed, not on this
+        machine, and with a key stored."""
+        if self._client is None or self.config.local_only:
+            return
+        wanted: dict[str, ProviderConfig] = {}
+        for name in roles:
+            if name not in self.config.roles:
+                continue
+            _, provider = self.config.role(name)
+            if not provider.is_local and self._has_key(provider):
+                wanted[provider.id] = provider
+        await open_ahead(self._client, wanted.values())
+
+    def _has_key(self, provider: ProviderConfig) -> bool:
+        try:
+            return provider.key is not None and bool(self._keys.get(provider.key))
+        except KeyStoreError:
+            return False
 
     def _http_client(self) -> httpx2.AsyncClient | None:
+        if self._client is not None:
+            return self._client
         if self._transport is None:
             return None  # each SDK's own default client
         return httpx2.AsyncClient(transport=self._transport)
