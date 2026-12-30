@@ -242,19 +242,35 @@ def _group(spec: TargetSpec) -> str:
     return normalize(spec.containers[-1]) if spec.containers else ""
 
 
-def proves(step: Step, match: TargetMatch | None) -> bool:
+def _in_top_menu(lesson: Lesson, index: int) -> bool:
+    """The step is an entry directly in a menu of the menu bar: an earlier step opened
+    that menu, and its name was on screen from the start. Not an entry of a submenu."""
+    t = lesson.steps[index].target
+    if t is None or not t.containers or t.control_type != "MenuItem":
+        return False
+    return any(
+        b.control_type == "MenuItem"
+        and b.shown_at_start is True
+        and _same_name(t.containers[0], b.name)
+        for b in (s.target for s in lesson.steps[:index])
+        if b is not None
+    )
+
+
+def proves(lesson: Lesson, index: int, match: TargetMatch | None) -> bool:
     """Seeing this step's control shows the person got at least this far: it was not
     on screen when the lesson started, it is found exactly once in the same group,
     and it is not a button every dialog has."""
-    t = step.target
+    t = lesson.steps[index].target
     if t is None or match is None or match.found != "exact" or match.candidate is None:
         return False
     if t.shown_at_start is not False or generic(t.name):
         return False
     c = match.candidate
-    if not c.containers and t.control_type == c.control_type == "MenuItem":
+    if not c.containers and c.control_type == "MenuItem" and _in_top_menu(lesson, index):
         # The entries of an open menu are listed without the menu's name. They are only on
-        # screen while it is open.
+        # screen while it is open. In a submenu the name is not enough: Format > Columns and
+        # Format > Rows both have "Hide".
         return True
     return not t.containers or (bool(c.containers) and _same_name(t.containers[0], c.containers[0]))
 
@@ -291,14 +307,14 @@ def current_step(
     n = len(steps)
     if last_pointed is not None and last_pointed + 1 < n:
         nxt = last_pointed + 1
-        if steps[nxt].target is None or proves(steps[nxt], found.get(nxt)):
+        if steps[nxt].target is None or proves(lesson, nxt, found.get(nxt)):
             return nxt, found
         last = found.get(last_pointed)
         if last is not None and last.found != "absent":
             return last_pointed, found
         if not any(m.found != "absent" for m in found.values()):
             return nxt, found  # nothing recognisable (another UI language): the models judge
-    proof = [i for i in range(n) if proves(steps[i], found.get(i))]
+    proof = [i for i in range(n) if proves(lesson, i, found.get(i))]
     if proof:
         at = max(proof)
         while at - 1 in proof and _walks_back(steps[at], steps[at - 1]):
@@ -340,7 +356,7 @@ def needs_step_question(
     the lesson's, and no step's control proves how far the person got."""
     if len(lesson.steps) < 2 or not in_other_language(lesson, candidates):
         return False
-    return not any(proves(s, found.get(i)) for i, s in enumerate(lesson.steps))
+    return not any(proves(lesson, i, found.get(i)) for i in range(len(lesson.steps)))
 
 
 STEP_SYSTEM = """\
@@ -462,7 +478,7 @@ def next_step(
     match = found.get(done)
     if match is not None and match.found == "absent":
         for i in range(done + 1, len(lesson.steps)):
-            if proves(lesson.steps[i], found.get(i)):
+            if proves(lesson, i, found.get(i)):
                 return i, found
     return done, found
 

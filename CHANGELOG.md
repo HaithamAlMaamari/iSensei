@@ -7,7 +7,7 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 ### Fixed
 
 - Recorded lessons, used with the app in another language than they were recorded in (English and Arabic): when no control name matches, both models are first asked which step you are on. iSensei used to start from step 1 there, so it often said "not sure" in the middle of a dialog. Both must still agree on the control before it points.
-- Recorded lessons: with the menu of the next step open, a new question now goes on to the entry in that menu. It used to point at the menu itself again.
+- Recorded lessons: with the menu of the next step open, a new question now goes on to the entry in that menu. It used to point at the menu itself again. Entries of a submenu are not covered yet.
 
 ## [0.1.5] - 2026-12-24
 

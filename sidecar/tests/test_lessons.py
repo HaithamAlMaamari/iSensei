@@ -19,6 +19,7 @@ from isensei_sidecar.lessons.match import (
     current_step,
     find_target,
     lesson_request,
+    next_step,
     normalize,
     shortlist,
     step_question,
@@ -831,6 +832,48 @@ def test_current_step_in_a_submenu_is_the_revealed_item() -> None:
     lesson = _with_third_step(["Sort Ascending"], [])
     screen = _screen_with_underline_in(["Sort Ascending"])
     assert current_step(lesson, screen, None)[0] == 2
+
+
+def _hide_columns() -> Any:
+    def step(name: str, containers: list[str], start: bool) -> dict[str, Any]:
+        target = {"name": name, "control_type": "MenuItem", "containers": containers}
+        return {
+            "action": "click",
+            "say": {"en": f"Choose {name}."},
+            "target": {**target, "shown_at_start": start},
+        }
+
+    data = tomllib.loads(SORT_LESSON)
+    data["steps"] = [
+        step("Format", [], True),
+        step("Columns", ["Format"], False),
+        step("Hide", ["Columns", "Format"], False),
+    ]
+    return parse_lesson(data)
+
+
+def _open_menus(*names: str) -> tuple[Candidate, ...]:
+    # An open menu's entries come without the name of their menu.
+    entries = [{**menu_item(50 + i, n, ""), "containers": []} for i, n in enumerate(names)]
+    return tuple(Candidate.from_json(c) for c in entries)
+
+
+def test_an_entry_of_an_open_top_menu_moves_the_lesson_on() -> None:
+    screen = _open_menus("Format", "Rows", "Columns")
+    assert current_step(_hide_columns(), screen, None)[0] == 1
+    assert current_step(_hide_columns(), screen, 0)[0] == 1
+
+
+@pytest.mark.parametrize("last", [None, 0, 1])
+def test_the_same_entry_in_another_submenu_proves_nothing(last: int | None) -> None:
+    # Format > Rows is open. Its "Hide" would hide the row, not the column.
+    screen = _open_menus("Format", "Rows", "Columns", "Height...", "Hide", "Show")
+    lesson = _hide_columns()
+    assert current_step(lesson, screen, last)[0] == 1
+    assert next_step(lesson, screen, 1)[0] == 1
+    # Not even when the entry that opens the right submenu isn't listed.
+    assert current_step(lesson, _open_menus("Format", "Hide"), last)[0] < 2
+    assert next_step(lesson, _open_menus("Format", "Hide"), 1)[0] == 1
 
 
 def test_models_agreeing_on_another_kind_of_control_is_not_a_lesson_point(

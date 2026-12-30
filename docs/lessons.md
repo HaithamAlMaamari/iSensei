@@ -171,6 +171,9 @@ Known limits:
   both models for the step first, which has not been tested with the models yet. Such an
   answer takes one more short round. Recording in the language the app is used in is still
   the safest.
+- With a submenu open, iSensei can't tell which submenu it is when the app lists its entries
+  without the menu's name, as LibreOffice does. Asking again there points at the entry that
+  opens the submenu, not at the one inside it. A step-by-step guide does go on.
 - iSensei can't tell that a choice in an open dialog is already made, so asking again there
   can point at the same choice instead of the next step.
 - The check that the models picked the right kind of control compares control types
