@@ -5,12 +5,14 @@ Accuracy first (a wrong point is far worse than "not sure"):
 1. The picker and the checker (models from different families) each pick a box on
    the full marked screenshot, independently and at the same time.
 2. Both pick the same control: point at it. Two marks for one control (a combo box
-   and the text box inside it, same name) count as the same.
+   and the text box inside it, same name) count as the same. If the words to be shown
+   name the control beside it instead, say "not sure".
 3. Both say none: don't point. If either saw the control without a box, ask the
    raw-vision grounder (step 6).
 4. They disagree: show both models only the boxes that were proposed, close up,
    and ask each again on its own. Both pick the same one, and it was first proposed
-   with high confidence: point. If each keeps its own box but both say the other's
+   with high confidence: point. If the picker had found no box at first, it must now be
+   highly confident of the checker's. If each keeps its own box but both say the other's
    box also works (same action), point at that box under the same condition.
    Otherwise say "not sure" and name the boxes, without pointing.
 5. The checker failed (no key, no credit, network): never point on the picker
@@ -40,6 +42,8 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import re
+import unicodedata
 from collections.abc import Callable, Sequence
 from dataclasses import replace
 from typing import Any, Protocol
@@ -335,14 +339,34 @@ class _Run:
             # fields never overlap on screen, so the pointer could land on the
             # wrong one: say so rather than point.
             return self.not_sure("unclear_position")
+        words = self.explanation(picks, c.id)
+        if self.names_a_neighbour(words, c):
+            # In a list or a row of tabs a model can mean one entry and give the number
+            # of the next ("Click Header" with Footer's number).
+            return self.not_sure("words_name_another")
         target = Target(c.id, c.name, c.control_type, c.rect, c.enabled)
         return self.decision(
             "point",
             reason,
             target=target,
-            explanation=self.explanation(picks, c.id),
+            explanation=words,
             risk=self.risk(picks, c.name),
             less_sure=less_sure,
+        )
+
+    def names_a_neighbour(self, words: str, c: Candidate) -> bool:
+        """True if the first sentence names another control of the same kind in the same
+        place, and no part of the words names `c`."""
+        own = [w for w in _plain(c.name).split() if len(w) > 2]
+        said = f" {_plain(words)} "
+        if not own or not c.containers or any(f" {w} " in said for w in own):
+            return False
+        first = f" {_plain(_SENTENCE_END.split(words, maxsplit=1)[0])} "
+        return any(
+            f" {name} " in first
+            for d in self.by_id.values()
+            if d.control_type == c.control_type and d.containers == c.containers
+            if (name := _plain(d.name))
         )
 
     def crosses_another_field(self, c: Candidate) -> bool:
@@ -559,6 +583,10 @@ class _Run:
             )
 
         p2, c2 = second[self.picker], second[c.role]
+        if p.box is None and p2.ok and p2.box is not None and p2.confidence != "high":
+            # It found nothing on the whole screen and only gives way to the checker. Such
+            # points were wrong half the time in the test runs, and never at high confidence.
+            return self.not_sure("picker_unsure")
         if (
             p2.ok
             and c2.ok
@@ -724,6 +752,20 @@ FIELD_TYPES = frozenset({"Edit", "Spinner", "ComboBox"})
 
 def _norm(name: str) -> str:
     return " ".join(name.split()).casefold()
+
+
+_SENTENCE_END = re.compile(r"(?<=[.!?؟])\s")
+
+
+def _plain(text: str) -> str:
+    """Only the words, for looking up a name in a sentence: without case, punctuation,
+    invisible signs, Arabic vowel marks and the hamza on an alef."""
+    kept = "".join(
+        ch
+        for ch in unicodedata.normalize("NFKC", text).casefold()
+        if unicodedata.category(ch) not in ("Cf", "Mn") and ch != "&"
+    )
+    return " ".join(re.sub(r"[^\w]+", " ", re.sub("[أإآ]", "ا", kept)).split())
 
 
 def _pick_point(outcome: RoleOutcome) -> tuple[Pick, tuple[float, float] | None]:

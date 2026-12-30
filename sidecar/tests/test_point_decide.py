@@ -81,16 +81,58 @@ def test_disagree_then_agree_in_the_runoff() -> None:
     assert zw > 300 and zh > 300  # enlarged crop of a small region
 
 
-def test_runoff_agreement_on_a_confident_proposal_points_at_any_runoff_confidence() -> None:
-    # Recorded on the PC (main.ar.007): the picker had no pick, the checker proposed
-    # Font Size with high confidence, and the picker then agreed with medium.
-    d, _ = run(
-        {
-            "picker": [reply(None, confidence="medium"), reply(7, confidence="medium")],
-            "checker": [reply(7), reply(7)],
-        }
-    )
+def test_a_picker_that_found_nothing_must_be_sure_of_the_checkers_box() -> None:
+    # The picker had no box and the checker was sure of one. Giving way to it with less
+    # than high confidence was wrong 10 times of 19 in the recorded runs, never with high.
+    def settled(first: str | None, runoff: str) -> Decision:
+        start = reply(None, confidence="medium") if first is None else reply(8, confidence=first)
+        d, _ = run({"picker": [start, reply(7, confidence=runoff)], "checker": [reply(7)] * 2})
+        return d
+
+    d = settled(None, "medium")
+    assert d.action == "not_sure" and d.reason == "picker_unsure"
+    assert [a["id"] for a in d.alternatives] == [7]
+    d = settled(None, "high")
     assert d.action == "point" and d.reason == "agreed_after_runoff"
+    # One that had a box of its own weighed the two: medium is enough.
+    assert settled("medium", "medium").action == "point"
+
+
+def _page_tabs(**names: str) -> dict[str, Any]:
+    """The list of pages in Writer's Page Style window, one above the other."""
+    snap = snapshot()
+    pages = {"1": "Header", "2": "Footer", "3": "Borders", **names}
+    for c in snap["candidates"]:
+        if name := pages.get(str(c["id"])):
+            c.update(name=name, control_type="ListItem", containers=["Page Style"])
+    return snap
+
+
+@pytest.mark.parametrize(
+    ("words", "names", "points"),
+    [
+        ("Click the Header tab on the left. Then tick Header on.", {}, False),
+        ("انقر على رأس الصفحة في القائمة.", {"1": "رأسَ الصفحة", "2": "تذييل"}, False),
+        ("Click Footer, just below Header.", {}, True),
+        ("Click this page on the left. It comes after Header.", {}, True),
+        ("Click Save, then go on.", {}, True),  # not one of the pages
+    ],
+)
+def test_words_that_name_the_control_beside_it_are_not_shown_on_this_one(
+    words: str, names: dict[str, str], points: bool
+) -> None:
+    # Recorded on "Add a header" (writer.page.en.006): both meant Header, both said Footer's number.
+    question = "أضف رأس صفحة" if names else "Add a header"
+    d, _ = run(
+        {"picker": [reply(2, words)], "checker": [reply(2, words)]},
+        question=question,
+        snap=_page_tabs(**names),
+    )
+    if points:
+        assert d.action == "point" and d.explanation == words
+    else:
+        assert d.action == "not_sure" and d.reason == "words_name_another"
+        assert d.explanation == ""
 
 
 def test_runoff_cannot_settle_on_a_shaky_first_proposal() -> None:
