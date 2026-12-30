@@ -97,6 +97,7 @@ uv run python -m isensei_sidecar keys status
 | `models.reload` | none                                 | re-reads the config file                     |
 | `models.save`   | `{"roles": {role: {"provider"?, "model"?, "effort"?}}, "local_only"?}` | writes the models file, then returns the new config |
 | `models.ask`    | `{"roles": [...], "request": {...}}` | `{"results": {role: {"ok": true, "result"}   \| {"ok": false, "error": {"code", "message"}}}}` |
+| `models.connect` | `{}` | `{}`; opens the connections for the next question, sending no key and no question |
 | `point.ask`     | `{"question", "snapshot", "language"?, "settings"?}` | the pointing decision (see below) |
 | `lessons.list`  | `{"process"?}`                       | `{"lessons", "errors", "folder"}`            |
 | `lessons.record.start` | `{"title", "language", "app": {"name", "process"}, "ui_language"?, "candidates"?}` | `{"recording": true}` |
