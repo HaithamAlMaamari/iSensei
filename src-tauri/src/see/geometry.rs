@@ -358,6 +358,66 @@ fn on_another(nodes: &[UiNode], i: usize, rect: &Rect, unsure: &[usize]) -> bool
     })
 }
 
+/// Shows the controls of a small mirrored LibreOffice window that the app marks as hidden
+/// only because the place it reports for them is outside the window. `told` holds the boxes
+/// as reported; [`apply`] has turned the nodes. One that would lie on a control in view
+/// stays hidden: it may be hidden for a reason.
+pub fn show_turned_into_view(window: &WindowInfo, nodes: &mut [UiNode], told: &[Rect]) {
+    if !small_libreoffice(window) {
+        return;
+    }
+    let outside = |r: &Rect| {
+        let (x, _) = r.center();
+        x < f64::from(window.rect.left) || x >= f64::from(window.rect.right)
+    };
+    let system = system_drawn(nodes);
+    let in_menu = popups::under_menu_item(nodes);
+    let back: Vec<usize> = (1..nodes.len())
+        .filter(|&i| {
+            let n = &nodes[i];
+            n.offscreen
+                && !system[i]
+                && !in_menu[i]
+                && !told[i].is_empty()
+                && outside(&told[i])
+                && n.rect.fraction_inside(&window.rect) >= 0.9
+                // Password boxes always come back, so they are painted over.
+                && (n.is_password || !on_another(nodes, i, &n.rect, &[]))
+        })
+        .collect();
+    for i in back {
+        nodes[i].offscreen = false;
+    }
+}
+
+/// Hides the rows of a LibreOffice list that are scrolled out of it. The app says so of
+/// most, but still calls a few shown that would lie below the list, on the buttons there.
+pub fn hide_scrolled_rows(window: &WindowInfo, nodes: &mut [UiNode]) {
+    if !window.class_name.starts_with(LIBREOFFICE_CLASS) {
+        return;
+    }
+    // The box of the list or tree each node is in, the nearest one.
+    let mut list: Vec<Option<Rect>> = vec![None; nodes.len()];
+    for i in 1..nodes.len() {
+        let Some(p) = nodes[i].parent.filter(|&p| p < i) else {
+            continue;
+        };
+        let holds = matches!(nodes[p].control_type.as_str(), "List" | "Tree");
+        list[i] = if holds && !nodes[p].rect.is_empty() {
+            Some(nodes[p].rect)
+        } else {
+            list[p]
+        };
+        let (_, y) = nodes[i].rect.center();
+        // Password boxes stay, so they are always painted over.
+        if !nodes[i].is_password
+            && list[i].is_some_and(|l| y < f64::from(l.top) || y >= f64::from(l.bottom))
+        {
+            nodes[i].offscreen = true;
+        }
+    }
+}
+
 /// Recent verdicts per window, so a quick re-read without OCR (the check just
 /// before pointing) applies the same correction.
 struct Cached {
@@ -755,6 +815,75 @@ pub(crate) mod tests {
             let found: Vec<_> = nodes[1..].iter().map(|n| n.rect).collect();
             assert_eq!(found, drawn, "moved by {moved}");
         }
+    }
+
+    #[test]
+    fn controls_hidden_by_moving_a_small_window_are_shown() {
+        // Moved 100 to the left, LibreOffice hides Replace All: it reports the button to
+        // the right of the window. A control hidden inside the window stays hidden.
+        let (w, mut nodes, ocr, drawn) = off_centre_dialog(-100);
+        nodes[4].offscreen = true;
+        let inside = Rect::new(900, 340, 1000, 360);
+        nodes.push(node("Button", "مخفي", inside, Some(0)));
+        // On Close once turned, and outside the window even then.
+        nodes.push(node("Button", "تحت", mirror(&drawn[4], 960.0), Some(0)));
+        nodes.push(node(
+            "Button",
+            "بعيد",
+            Rect::new(1700, 340, 1800, 360),
+            Some(0),
+        ));
+        for n in &mut nodes[6..] {
+            n.offscreen = true;
+        }
+        let told: Vec<_> = nodes.iter().map(|n| n.rect).collect();
+        apply(&w, &mut nodes, &ocr, 960.0);
+        let turned = nodes.clone();
+        show_turned_into_view(&w, &mut nodes, &told);
+        let hidden: Vec<_> = (0..nodes.len()).filter(|&i| nodes[i].offscreen).collect();
+        assert_eq!(hidden, [6, 7, 8]);
+        assert_eq!(nodes[4].rect, drawn[3]);
+        // A main window hides nothing this way.
+        let mut nodes = turned.clone();
+        let main = WindowInfo {
+            owner_title: String::new(),
+            owner_rect: None,
+            ..w
+        };
+        show_turned_into_view(&main, &mut nodes, &told);
+        assert_eq!(nodes, turned);
+    }
+
+    #[test]
+    fn rows_scrolled_out_of_a_list_do_not_lie_on_the_buttons_below() {
+        // Writer's Attributes window as measured: the list ends at 771, and LibreOffice
+        // calls the rows down to 845 shown. Two of them lie on OK.
+        let row = |name, top| {
+            let r = Rect::new(702, top, 983, top + 19);
+            node("CheckBox", name, r, Some(1))
+        };
+        let before = vec![
+            node("Window", "Attributes", Rect::new(693, 502, 1011, 832), None),
+            node("List", "", Rect::new(702, 541, 1002, 771), Some(0)),
+            row("Position", 541),
+            row("Rotation", 750),
+            row("Shadow", 769),
+            row("Spacing", 788),
+            row("Strikethrough", 807),
+            node("Button", "OK", Rect::new(821, 788, 906, 818), Some(0)),
+        ];
+        let hidden = |class: &str| {
+            let w = WindowInfo {
+                class_name: class.into(),
+                ..win(false)
+            };
+            let mut nodes = before.clone();
+            hide_scrolled_rows(&w, &mut nodes);
+            let hidden = (0..nodes.len()).filter(|&i| nodes[i].offscreen);
+            hidden.collect::<Vec<_>>()
+        };
+        assert_eq!(hidden("SALSUBFRAME"), [4, 5, 6]);
+        assert_eq!(hidden("Notepad"), [0; 0]);
     }
 
     #[test]
