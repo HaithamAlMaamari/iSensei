@@ -9,6 +9,8 @@ export const en = {
   },
   question: {
     placeholder: "Ask how to do something…",
+    tooLong:
+      "This question is too long: {{length, n}} characters, and the limit is {{max, n}}. Shorten it to ask.",
     hintAsk: "to ask",
     hintClose: "to close",
     hintOpen: "to open",
@@ -39,7 +41,7 @@ export const en = {
     sizeTooBig:
       "That table is bigger than this grid allows. Open the Table menu, choose Insert Table and type the size.",
     sizeUnclear:
-      "I'm not sure what size of table you want. Ask again with the number of columns and rows, for example 4 columns and 3 rows.",
+      "I couldn't work out the table's size. Ask again with the number of columns and rows, for example 4 columns and 3 rows.",
     cantSee: "I can't see this window. It may be running as administrator.",
     riskyDelete: "Careful: this step deletes something.",
     riskySend: "Careful: this step sends something.",

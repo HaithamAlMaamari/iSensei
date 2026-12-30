@@ -154,6 +154,24 @@ describe("displayText", () => {
     );
   });
 
+  it("keeps both sides of a formula in order when it has spaces", () => {
+    expect(shown("اكتب =A1 - B1 في الخلية")).toBe("اكتب ⟨=A1 - B1⟩ في الخلية");
+    expect(shown("اكتب =SUM(A1:A5) / 2.")).toBe("اكتب ⟨=SUM(A1:A5) / 2⟩.");
+    expect(shown('اكتب =A1 & " " & B1، ثم')).toBe('اكتب ⟨=A1 & " " & B1⟩، ثم');
+    expect(shown("اكتب =(A1 + B1) * -2 ثم اضغط Enter")).toBe(
+      "اكتب ⟨=(A1 + B1) * -2⟩ ثم اضغط Enter",
+    );
+    expect(shown("اكتب =A1- B1 >= $C$1 هنا")).toBe(
+      "اكتب ⟨=A1- B1 >= $C$1⟩ هنا",
+    );
+    expect(shown("اكتب =-A1 + 5 هنا")).toBe("اكتب ⟨=-A1 + 5⟩ هنا");
+    // The sentence goes on after the formula.
+    expect(shown("اكتب =A1 - ثم اضغط Enter")).toBe(
+      "اكتب ⟨=A1⟩ - ثم اضغط Enter",
+    );
+    expect(shown("اكتب =A1 Enter")).toBe("اكتب ⟨=A1⟩ Enter");
+  });
+
   it("keeps a quoted name in order, once", () => {
     expect(shown("اضغط «Save As...».")).toBe("اضغط «⟨Save As...⟩».");
     expect(shown("Click “حفظ باسم...”.")).toBe("Click “⟨حفظ باسم...⟩”.");

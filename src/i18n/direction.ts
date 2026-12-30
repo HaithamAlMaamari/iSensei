@@ -49,9 +49,16 @@ const nested = (inner: string) =>
   `\\((?:"[^"]*"|[^()"«»\\u0600-\\u06FF\\u2066-\\u2069]${inner})*\\)`;
 const BRACKETS = nested(`|${nested(`|${nested(`|${nested("")}`)}`)}`);
 
+const PIECE = `${BRACKETS}|"[^"]*"|[^\\s)"«»“”\\u0600-\\u06FF\\u2066-\\u2069]`;
+
+/** The spaces around an operator, as in `=A1 - B1`: the formula goes on after them. */
+const OPERATOR = "[+\\-−*/^&<>=×÷]";
+const OPERAND = `[+\\-−]?[A-Za-z0-9($"]`;
+const SPACES = `\\s+(?=${OPERATOR}{1,2}\\s*${OPERAND})|(?<=${OPERATOR})\\s+(?=${OPERAND})`;
+
 /** A formula or a signed number, and names in quotes. */
 const LTR_OR_QUOTED = new RegExp(
-  `(?<=^|[\\s(])[=+\\-−](?=[A-Za-z0-9($"])(?:${BRACKETS}|"[^"]*"|[^\\s)"«»“”\\u0600-\\u06FF\\u2066-\\u2069])*|${QUOTED}`,
+  `(?<=^|[\\s(])(?:=(?=[+\\-−]?[A-Za-z0-9($"])(?:${PIECE}|${SPACES})*|[+\\-−](?=[A-Za-z0-9($"])(?:${PIECE})*)|${QUOTED}`,
   "g",
 );
 

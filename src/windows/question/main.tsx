@@ -51,6 +51,7 @@ function speak(speech: Speech | null) {
 
 /** Longest question the sidecar accepts. */
 const MAX_QUESTION = 2000;
+const questionLength = (text: string) => [...text.trim()].length;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -177,19 +178,24 @@ function QuestionWindow() {
       invoke("cancel_question").catch(report);
       setBusy(null);
       setView(null);
-      // The box can open again with this text: typing then replaces it.
-      input.current?.select();
+      // The box can open again with this text. If it was asked, typing replaces it;
+      // a question never sent stays as it is.
+      if (input.current?.value === lastAsked.current) input.current.select();
       invoke("hide_question_box").catch(report);
     };
     window.addEventListener("keydown", onEsc);
     return () => window.removeEventListener("keydown", onEsc);
   }, []);
 
+  const length = questionLength(text);
+  const tooLong = length > MAX_QUESTION;
+
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (
       e.key === "Enter" &&
       !busy &&
       text.trim() &&
+      !tooLong &&
       !e.nativeEvent.isComposing
     ) {
       ask(text);
@@ -244,7 +250,6 @@ function QuestionWindow() {
           ref={input}
           dir={text ? "auto" : dir}
           value={text}
-          maxLength={MAX_QUESTION}
           placeholder={t("question.placeholder")}
           aria-label={t("question.placeholder")}
           onChange={(e) => setText(e.target.value)}
@@ -276,7 +281,12 @@ function QuestionWindow() {
           </span>
         </div>
       )}
-      {!busy && view && (
+      {!busy && tooLong && (
+        <div className="answer" data-tone="warn" role="status">
+          <p>{t("question.tooLong", { length, max: MAX_QUESTION })}</p>
+        </div>
+      )}
+      {!busy && !tooLong && view && (
         <div
           className="answer"
           data-tone={view.tone}
@@ -292,8 +302,9 @@ function QuestionWindow() {
             <button
               type="button"
               onClick={() => {
-                // What it says may no longer be true after a visit there.
-                setView(null);
+                // What it says may no longer be true after a visit there. An answer
+                // that only couldn't be read aloud still is.
+                if (view.settings !== "voice") setView(null);
                 invoke("open_settings", { section: view.settings }).catch(
                   report,
                 );
