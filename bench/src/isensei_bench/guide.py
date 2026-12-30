@@ -33,7 +33,7 @@ from isensei_sidecar.brain.types import ChatResult, Usage
 from isensei_sidecar.point import PointRequest, decide
 from isensei_sidecar.point.decide import FIELD_TYPES
 
-from isensei_bench.docs import Meter
+from isensei_bench.docs import ONE_AT_A_TIME, Meter
 from isensei_bench.load import DATA_DIR, DataError, TestSet
 from isensei_bench.match import candidate_at, resolve, screen_digest, target_matches
 from isensei_bench.model import LANGS, Case, Item, Lang, Screen
@@ -198,6 +198,7 @@ def request_json(ts: TestSet, case: GuideCase) -> dict[str, Any]:
         "question": item.question,
         "language": item.lang,
         "snapshot": snapshot_json(Case(item, screen)),
+        "settings": ONE_AT_A_TIME,
     }
     done = []
     for step in task.steps[: case.at]:

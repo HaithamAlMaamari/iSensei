@@ -76,6 +76,9 @@ Good pages say one task per heading and name controls as the app shows them
    Then the page is not used: its steps would send the person to a control that isn't
    there (most often the page is for an older version of the app). iSensei answers as
    it would without docs, labelled a best guess.
+   When the best passage is a strong match, this step is asked about it at the same time
+   as step 4, so the answer comes sooner. It is used only if both models pick that
+   passage; otherwise it is dropped.
 6. The answer says it comes from your docs and names the page and section.
 
 ## What leaves the computer
@@ -89,7 +92,8 @@ is passed to the models as data, never as instructions.
 
 Nothing extra when there are no pages. When there are, a question may add a short
 search call and one text-only call to both models to pick a passage, roughly 1 to 2
-cents with the default cloud models.
+cents with the default cloud models. When the best match turns out not to be the page both
+models pick, the question that was asked early about it is wasted: about 1 to 4 cents more, the most on a screen that has not been asked about yet.
 
 ## Testing
 

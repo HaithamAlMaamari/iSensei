@@ -169,7 +169,8 @@ candidates: [WP2 Candidate JSON], controls?: [{name, control_type, rect}],
 image: {width, height, bgra: base64} | {png: base64}}`; optional `language`
 (`ar`/`en`, detected from the question otherwise) and `settings` (`picker`,
 `checker`, `grounder` role names, `null` to turn one off; `zoom`; `lesson_exact`,
-off by default). Rects are
+off by default; `ahead`, on by default: ask the likely next question while the models still
+answer the one before it, and drop it if it isn't needed). Rects are
 physical screen pixels; the image is the window at `window.rect`.
 
 Result: `action` (`point`, `none`, `not_sure`, `cannot_see`, `error`), `target`
@@ -180,7 +181,9 @@ from delete/send/pay words in the question and target name, English and Arabic),
 `alternatives` (boxes the models picked when not sure), `less_sure`, `best_guess`
 (false when the answer came from a recorded lesson), `source` (`lesson` or `model`),
 `lesson` (`{id, title, step, steps}` when from a lesson, else null), `reason`,
-`rounds` (each role's pick per round, for the test bench), `latency_ms`, `usage`.
+`rounds` (each role's pick per round, for the test bench; `overlap_ms` is the time a round
+ran beside another one), `latency_ms` (what the person waited for the models), `usage`
+(without questions that were dropped).
 
 A recorded lesson for the app in front answers first (`docs/lessons.md`). Send the
 app's process name as `snapshot.window.process`, its name as `snapshot.window.app`

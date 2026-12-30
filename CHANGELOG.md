@@ -4,6 +4,11 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
+### Changed
+
+- Answers from company docs come sooner, about 3 seconds in the middle when worked out from our saved test runs: when one page is a strong match, iSensei looks for its control on the screen while both models still pick the page. Both must still pick that page and agree on the control. If they pick another page, the early question is dropped, which costs about 1 to 4 cents.
+- When the two models don't agree at first, the closer look at both suggestions starts while Gemini thinks again. It counts only if Gemini stays with its suggestion.
+
 ## [0.1.5] - 2026-12-24
 
 First answers come sooner, and LibreOffice in Arabic is read more exactly. No new features.
