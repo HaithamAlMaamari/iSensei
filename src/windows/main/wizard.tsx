@@ -3,7 +3,6 @@ import { invoke } from "@tauri-apps/api/core";
 import { useLanguage } from "../../i18n";
 import {
   errorKey,
-  mainModelsLocal,
   providerInText,
   roleKey,
   type KeysStatus,
@@ -16,7 +15,9 @@ import {
   keyProblemKey,
   keySteps,
   missingSetupKeys,
+  modelChecks,
   type KeyStep,
+  type ModelCheck,
 } from "./setup";
 
 // First-run setup (v0.1.1): a short guided walk through the API keys a new user
@@ -97,8 +98,8 @@ export async function tryAndSaveKey(
   return { saved: true, error };
 }
 
-/** Where each required key stands on the last step. */
-type KeyCheck = "checking" | "ok" | "missing" | CmdError;
+/** Where each required model stands on the last step. */
+type CheckState = "checking" | "ok" | "missing" | CmdError;
 
 interface WizardProps {
   models: ModelsInfo;
@@ -112,9 +113,12 @@ interface WizardProps {
   onUseLocal: () => void;
 }
 
-/** Starts again when the models change to ones that need other keys. */
+/** Starts again when the models change to ones that need other keys. With no key to
+ * add there is only the test, so any other model starts it again. */
 export function SetupWizard(props: WizardProps) {
-  const id = JSON.stringify(keySteps(props.models));
+  const steps = keySteps(props.models);
+  const { picker, checker } = props.models.roles;
+  const id = JSON.stringify(steps.length > 0 ? steps : [picker, checker]);
   const [openedWith] = useState(id);
   return <WizardSteps key={id} {...props} takeFocus={id === openedWith} />;
 }
@@ -149,38 +153,47 @@ function WizardSteps({
   const step = index >= 1 && index <= steps.length ? steps[index - 1] : null;
   const isDone = index === total - 1;
   const missing = missingSetupKeys(models, keys);
-  const [checks, setChecks] = useState<Record<string, KeyCheck>>({});
+  const toCheck = modelChecks(models);
+  const [checks, setChecks] = useState<Record<string, CheckState>>({});
 
-  // Arriving at the last step tests every saved key again, so "ready" is only
-  // said when both models really answer (right key, credit, model name).
+  // Arriving at the last step tests both models, saved keys and local ones alike, so
+  // "ready" is only said when both really answer (key, credit, model name, running).
   const runId = useRef(0);
-  const go = (i: number) => {
-    setIndex(i);
-    if (i !== total - 1) return;
+  const missingKey = (c: ModelCheck) => c.key !== null && !keys[c.key];
+  const startTests = () => {
     const id = ++runId.current;
-    const start: Record<string, KeyCheck> = {};
-    for (const s of steps) start[s.key] = keys[s.key] ? "checking" : "missing";
-    setChecks(start);
-    for (const s of steps) {
-      if (!keys[s.key]) continue;
-      void testRoles(s.roles).then((err) => {
+    for (const c of toCheck) {
+      if (missingKey(c)) continue;
+      void testRoles(c.roles).then((err) => {
         if (runId.current === id) {
-          setChecks((c) => ({ ...c, [s.key]: err ?? "ok" }));
+          setChecks((all) => ({ ...all, [c.id]: err ?? "ok" }));
         }
       });
     }
   };
+  const runChecks = () => {
+    setChecks(
+      Object.fromEntries(
+        toCheck.map((c) => [c.id, missingKey(c) ? "missing" : "checking"]),
+      ),
+    );
+    startTests();
+  };
+  const go = (i: number) => {
+    setIndex(i);
+    if (i === total - 1) runChecks();
+  };
+  // With no key to add, the last step is the first one shown.
+  useEffect(() => {
+    if (total === 1) startTests();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when it opens
+  }, []);
 
-  const checking = Object.values(checks).includes("checking");
-  const failed = steps.filter(
-    (s) => typeof checks[s.key] === "object" && checks[s.key] !== null,
-  );
-  const local = mainModelsLocal(models);
+  const failed = toCheck.filter((c) => typeof checks[c.id] === "object");
   const ready =
-    isDone &&
-    !checking &&
-    (steps.length > 0 || local) &&
-    steps.every((s) => checks[s.key] === "ok");
+    isDone && toCheck.length > 0 && toCheck.every((c) => checks[c.id] === "ok");
+  const checking =
+    isDone && toCheck.some((c) => (checks[c.id] ?? "checking") === "checking");
   const list = (names: string[]) =>
     names.map(providerInText).join(lang === "ar" ? "، " : " and ");
 
@@ -252,19 +265,30 @@ function WizardSteps({
             </p>
           )}
           {!checking &&
-            failed.map((s) => (
-              <p key={s.key} className="note" data-tone="error" role="alert">
-                {t(errorKey((checks[s.key] as CmdError).code), {
-                  provider: providerInText(s.key),
+            failed.map((c) => (
+              <p key={c.id} className="note" data-tone="error" role="alert">
+                {t(errorKey((checks[c.id] as CmdError).code), {
+                  provider: providerInText(c.id),
                 })}
               </p>
             ))}
           {!checking && failed.length > 0 && (
-            <p className="muted">{t("wizard.doneFix")}</p>
+            <p className="row">
+              <span className="grow muted">
+                {t(
+                  failed.some((c) => c.key !== null)
+                    ? "wizard.doneFix"
+                    : "wizard.doneFixLocal",
+                )}
+              </span>
+              <button type="button" className="quiet" onClick={runChecks}>
+                {t("wizard.testAgain")}
+              </button>
+            </p>
           )}
           {ready && (
             <p className="note" data-tone="ok">
-              {t(local ? "setup.keysNotNeeded" : "wizard.doneReady")}
+              {t("wizard.doneReady")}
             </p>
           )}
           <p>

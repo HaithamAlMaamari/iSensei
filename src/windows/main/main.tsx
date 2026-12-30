@@ -12,6 +12,7 @@ import {
   effortKey,
   errorKey,
   isolatePath,
+  localOnlyBlocks,
   listSeparator,
   orderedKeys,
   orderedRoles,
@@ -311,7 +312,9 @@ function MainWindow() {
           keys={keys}
           onRecheck={runCheck}
           onOpenSetup={
-            wizard === false && models && !nothingToSetUp(models)
+            wizard === false &&
+            models &&
+            (localOnlyBlocks(models) || !nothingToSetUp(models))
               ? () => openSetup(models)
               : undefined
           }
@@ -439,20 +442,30 @@ function SetupChecks({
       {models && keys && (
         <div
           className="note row"
-          data-tone={mainKeysReady(models, keys) ? "ok" : "warn"}
+          data-tone={
+            mainKeysReady(models, keys) && !localOnlyBlocks(models)
+              ? "ok"
+              : "warn"
+          }
         >
           <span className="grow">
             {t(
-              mainModelsLocal(models)
-                ? "setup.keysNotNeeded"
-                : mainKeysReady(models, keys)
-                  ? "setup.keysOk"
-                  : "setup.keysMissing",
+              localOnlyBlocks(models)
+                ? "setup.localOnlyBlocks"
+                : mainModelsLocal(models)
+                  ? "setup.keysNotNeeded"
+                  : mainKeysReady(models, keys)
+                    ? "setup.keysOk"
+                    : "setup.keysMissing",
             )}
           </span>
           {onOpenSetup && (
             <button type="button" className="quiet" onClick={onOpenSetup}>
-              {t("wizard.runAgain")}
+              {t(
+                localOnlyBlocks(models)
+                  ? "setup.chooseModels"
+                  : "wizard.runAgain",
+              )}
             </button>
           )}
         </div>
@@ -684,6 +697,11 @@ function ModelsSection({
         <span className="grow">{t("settings.localOnly")}</span>
       </label>
       {forced && <p className="muted">{t("settings.localOnlyForced")}</p>}
+      {localOnlyBlocks({ ...models, local_only: localOnly, roles: edited }) && (
+        <p className="note" data-tone="warn" role="status">
+          {t("settings.localOnlyBlocks")}
+        </p>
+      )}
       <div className="row">
         <span className="grow muted" dir="auto">
           {fromFile

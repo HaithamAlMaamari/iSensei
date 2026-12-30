@@ -154,6 +154,9 @@ export const en = {
       "Both models run on this computer, so no API keys are needed.",
     keysMissing:
       "iSensei needs keys for both the Picker and the Checker before it can point. Run setup or add them below.",
+    localOnlyBlocks:
+      "Local models only is on, but the Picker or the Checker is still a cloud model, so iSensei can't answer. Choose local ones for both.",
+    chooseModels: "Choose models",
     notWindows: "Reading other apps works on Windows only in this version.",
   },
   settings: {
@@ -192,6 +195,8 @@ export const en = {
     testOk: "Works.",
     localOnly: "Local models only (nothing leaves this computer)",
     modelMissing: "Enter a model name.",
+    localOnlyBlocks:
+      "The Picker or the Checker is still a cloud model, so iSensei won't be able to answer. For both, choose a provider marked “on this computer”.",
     localOnlyForced: "Turned on by the ISENSEI_LOCAL_ONLY setting.",
     saveModels: "Save models",
     saved: "Saved.",
@@ -336,9 +341,11 @@ export const en = {
     doneTitle: "You're ready",
     doneTitleNot: "Almost ready",
     doneReady: "Both models are set up and answered a test just now.",
-    doneChecking: "Testing your keys…",
+    doneChecking: "Testing both models…",
     doneFix:
       "iSensei won't point until both models answer. Go back to fix the key, or fix it later under API keys.",
+    doneFixLocal:
+      "iSensei won't point until both models answer. Fix this, then test again.",
     keptOld:
       "{{provider}} didn't accept this key, so your saved key was kept. Copy the key again from your {{provider}} account.",
     doneMissing:

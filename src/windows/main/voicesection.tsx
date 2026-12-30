@@ -2,7 +2,7 @@
 // The computer's own voice works with no key; Azure (default cloud voice) and
 // ElevenLabs are optional and use the user's own key, kept in Credential Manager.
 
-import { useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { i18n, useLanguage } from "../../i18n";
 import { isolate } from "./settings";
@@ -21,6 +21,7 @@ import {
   keyTestLanguage,
   playedKey,
   regionProblem,
+  sameSettings,
   showsAzure,
   systemVoicesFor,
   voiceErrorKey,
@@ -72,6 +73,15 @@ export function VoiceSection({
     setNote(null);
     setEdits(e);
   };
+
+  // The settings as saved now, for a key test that ends after they changed.
+  const savedNow = useRef<VoiceInfo | null>(voice);
+  useEffect(() => {
+    savedNow.current = voice;
+    return () => {
+      savedNow.current = null;
+    };
+  }, [voice]);
 
   const problem = azureProblem(edits);
 
@@ -198,6 +208,7 @@ export function VoiceSection({
               voice={voice}
               edits={edits}
               onChange={change}
+              savedNow={savedNow}
               onStored={onSaved}
             />
           )}
@@ -206,6 +217,7 @@ export function VoiceSection({
               voice={voice}
               edits={edits}
               onChange={change}
+              savedNow={savedNow}
               onStored={onSaved}
             />
           )}
@@ -321,11 +333,13 @@ function AzureCard({
   voice,
   edits,
   onChange,
+  savedNow,
   onStored,
 }: {
   voice: VoiceInfo;
   edits: VoiceEdits;
   onChange: (e: VoiceEdits) => void;
+  savedNow: RefObject<VoiceInfo | null>;
   onStored: (v: VoiceInfo) => void;
 }) {
   const { t, dir } = useLanguage();
@@ -381,6 +395,7 @@ function AzureCard({
         engine="azure"
         voice={voice}
         edits={edits}
+        savedNow={savedNow}
         onStored={onStored}
       />
     </div>
@@ -442,11 +457,13 @@ function ElevenLabsCard({
   voice,
   edits,
   onChange,
+  savedNow,
   onStored,
 }: {
   voice: VoiceInfo;
   edits: VoiceEdits;
   onChange: (e: VoiceEdits) => void;
+  savedNow: RefObject<VoiceInfo | null>;
   onStored: (v: VoiceInfo) => void;
 }) {
   const { t, dir } = useLanguage();
@@ -510,6 +527,7 @@ function ElevenLabsCard({
         engine="elevenlabs"
         voice={voice}
         edits={edits}
+        savedNow={savedNow}
         onStored={onStored}
       />
     </div>
@@ -524,11 +542,13 @@ function CloudKey({
   engine,
   voice,
   edits,
+  savedNow,
   onStored,
 }: {
   engine: CloudEngine;
   voice: VoiceInfo;
   edits: VoiceEdits;
+  savedNow: RefObject<VoiceInfo | null>;
   onStored: (v: VoiceInfo) => void;
 }) {
   const { t, lang, dir } = useLanguage();
@@ -571,8 +591,11 @@ function CloudKey({
         value: key,
       });
       setValue(""); // the key never stays in the page
-      // Keep the settings it was tested with (region, voices) too.
-      const v = await invoke<VoiceInfo>("voice_save", { changes });
+      // Keep the settings it was tested with (region, voices) too, unless others were
+      // saved while it ran: voice may have been turned off.
+      const v = await (sameSettings(voice, savedNow.current)
+        ? invoke<VoiceInfo>("voice_save", { changes })
+        : invoke<VoiceInfo>("voice_settings"));
       onStored({ ...v, system: voice.system });
       setNote({ key: "settings.keySavedWorks", tone: "ok" });
     } catch (e) {

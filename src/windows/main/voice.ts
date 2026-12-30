@@ -195,6 +195,14 @@ export function isDirty(v: VoiceInfo, e: VoiceEdits): boolean {
   return JSON.stringify(cleanEdits(e)) !== JSON.stringify(editsFrom(v));
 }
 
+/** Whether the saved settings are still the ones a key test started with. */
+export function sameSettings(before: VoiceInfo, now: VoiceInfo | null) {
+  return (
+    now !== null &&
+    JSON.stringify(editsFrom(before)) === JSON.stringify(editsFrom(now))
+  );
+}
+
 /**
  * The voice that will actually speak with these settings, as the sidecar
  * chooses it: local-only mode keeps everything on the computer; Auto means

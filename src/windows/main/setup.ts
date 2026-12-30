@@ -34,6 +34,32 @@ export function keySteps(models: ModelsInfo): KeyStep[] {
   return steps;
 }
 
+/** What setup tests before it says "ready": every required model, once each. */
+export interface ModelCheck {
+  /** The provider's key name, or its id when it needs no key. */
+  id: string;
+  /** Null for a model on this computer. */
+  key: string | null;
+  roles: string[];
+}
+
+export function modelChecks(models: ModelsInfo): ModelCheck[] {
+  const checks: ModelCheck[] = keySteps(models).map((s) => ({
+    id: s.key,
+    key: s.key,
+    roles: s.roles,
+  }));
+  const keyed = new Set(checks.flatMap((c) => c.roles));
+  for (const role of REQUIRED_ROLES) {
+    const id = models.roles[role]?.provider;
+    if (!id || keyed.has(role)) continue;
+    const check = checks.find((c) => c.key === null && c.id === id);
+    if (check) check.roles.push(role);
+    else checks.push({ id, key: null, roles: [role] });
+  }
+  return checks;
+}
+
 /** Keys setup still needs, so the app can open setup when one is missing. */
 export function missingSetupKeys(
   models: ModelsInfo,

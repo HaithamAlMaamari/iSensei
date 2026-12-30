@@ -7,6 +7,7 @@ import {
   keyProblem,
   keySteps,
   missingSetupKeys,
+  modelChecks,
   nothingToSetUp,
   shouldOpenSetup,
 } from "./setup";
@@ -87,6 +88,23 @@ describe("setup steps", () => {
     m.roles.checker = { provider: "ollama", model: "q", effort: null };
     expect(nothingToSetUp(m)).toBe(true);
     expect(shouldOpenSetup(m, {}, false)).toBe(false);
+  });
+
+  it("tests every required model at the end, local ones too, once each", () => {
+    const m = models();
+    expect(modelChecks(m)).toEqual([
+      { id: "anthropic", key: "anthropic", roles: ["picker"] },
+      { id: "gemini", key: "gemini", roles: ["checker"] },
+    ]);
+    m.roles.picker = { provider: "ollama", model: "q", effort: null };
+    expect(modelChecks(m)).toEqual([
+      { id: "gemini", key: "gemini", roles: ["checker"] },
+      { id: "ollama", key: null, roles: ["picker"] },
+    ]);
+    m.roles.checker = { provider: "ollama", model: "r", effort: null };
+    expect(modelChecks(m)).toEqual([
+      { id: "ollama", key: null, roles: ["picker", "checker"] },
+    ]);
   });
 });
 

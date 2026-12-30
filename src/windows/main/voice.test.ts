@@ -11,6 +11,7 @@ import {
   voiceLabel,
   cleanRegion,
   regionProblem,
+  sameSettings,
   arabicUnheard,
   cleanEdits,
   editsFrom,
@@ -103,6 +104,13 @@ describe("voice settings", () => {
         .region,
     ).toBe("westeurope");
     expect(isDirty(v, { ...e, enabled: false })).toBe(true);
+  });
+
+  it("sees that other settings were saved while a key was tested", () => {
+    const v = info();
+    expect(sameSettings(v, info({ stored: v.stored }))).toBe(true);
+    expect(sameSettings(v, info({ enabled: !v.enabled }))).toBe(false);
+    expect(sameSettings(v, null)).toBe(false); // the section is gone
   });
 
   it("knows when Arabic answers would go unheard", () => {

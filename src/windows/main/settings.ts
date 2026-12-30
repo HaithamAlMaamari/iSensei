@@ -176,6 +176,12 @@ export function mainModelsLocal(models: ModelsInfo): boolean {
   );
 }
 
+/** Only local models may be used, but the Picker or the Checker is still a cloud one:
+ * no question can be answered until that changes. */
+export function localOnlyBlocks(models: ModelsInfo): boolean {
+  return models.local_only && !mainModelsLocal(models);
+}
+
 /**
  * A role moved to another provider. A model name belongs to its provider, so it
  * starts empty, or as saved when going back to the saved provider.

@@ -5,6 +5,7 @@ import {
   afterSave,
   errorKey,
   isolatePath,
+  localOnlyBlocks,
   orderedKeys,
   orderedRoles,
   mainKeysReady,
@@ -88,6 +89,17 @@ describe("settings", () => {
       mainModelsLocal({ ...models, roles: { ...roles, checker: local } }),
     ).toBe(true);
     expect(mainModelsLocal({ ...models, roles: {} })).toBe(false);
+  });
+
+  it("sees that local-only mode leaves a cloud model unusable", () => {
+    const local = { provider: "ollama", model: "qwen", effort: null };
+    const only = { ...models, local_only: true };
+    expect(localOnlyBlocks(models)).toBe(false);
+    expect(localOnlyBlocks(only)).toBe(true);
+    const one = { ...only, roles: { ...models.roles, picker: local } };
+    expect(localOnlyBlocks(one)).toBe(true);
+    const both = { ...only, roles: { ...one.roles, checker: local } };
+    expect(localOnlyBlocks(both)).toBe(false);
   });
 
   it("keeps both keys when two are saved at the same time", () => {
