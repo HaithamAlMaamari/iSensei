@@ -6,7 +6,7 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ## [0.1.6] - date to be set
 
-What was rough in daily use is repaired: the question box, setup, messages and guides. Company docs answers and guide steps wait less, and secrets are hidden more reliably. No model test was repeated for this version.
+What was rough in daily use is repaired: the question box, setup, messages and guides. Company docs answers and guide steps wait less, and secrets are hidden more reliably. The accuracy test was not repeated for this version. Before the release, 11 questions from the 0.1.5 test were asked again with both models: 10 right, 1 not sure, 0 wrong. That checks that it works, it is not an accuracy figure.
 
 ### Added
 
