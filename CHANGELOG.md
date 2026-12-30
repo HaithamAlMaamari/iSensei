@@ -4,6 +4,10 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
+## [0.1.6] - date to be set
+
+What was rough in daily use is repaired: the question box, setup, messages and guides. Company docs answers and guide steps wait less, and secrets are hidden more reliably. No model test was repeated for this version.
+
 ### Added
 
 - **Open folder** under Company docs and Recorded lessons. It creates the docs folder the first time: iSensei showed its path, but the folder wasn't there. Both lists refresh when you come back to the window.
@@ -170,7 +174,8 @@ First release, for Windows 10 and 11.
 - Per-user installer (no administrator rights), in English and Arabic.
 - Accuracy on the LibreOffice Calc test set (213 questions per language): English 96.7% right and 0% wrong, Arabic 93.9% right and 0.5% wrong.
 
-[Unreleased]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.5...HEAD
+[Unreleased]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.6...HEAD
+[0.1.6]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.5...v0.1.6
 [0.1.5]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.2...v0.1.3
