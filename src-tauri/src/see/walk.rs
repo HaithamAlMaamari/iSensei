@@ -5,7 +5,7 @@
 use std::collections::VecDeque;
 use std::time::{Duration, Instant};
 
-use super::platform::{SeeError, WalkLimits};
+use super::platform::WalkLimits;
 use super::types::UiNode;
 
 /// One element of an app's accessibility tree.
@@ -144,25 +144,6 @@ pub fn has_controls(nodes: &[UiNode]) -> bool {
             && !matches!(n.control_type.as_str(), "Pane" | "Window")
             && !in_title_bar(i)
     })
-}
-
-/// Reads a window again, `wait` apart and at most `tries` times more, until it is
-/// `ready`. The last read counts, ready or not.
-pub fn read_until(
-    ready: impl Fn(&[UiNode]) -> bool,
-    tries: u32,
-    wait: Duration,
-    mut read: impl FnMut() -> Result<Vec<UiNode>, SeeError>,
-) -> Result<Vec<UiNode>, SeeError> {
-    let mut nodes = read()?;
-    for _ in 0..tries {
-        if ready(&nodes) {
-            break;
-        }
-        std::thread::sleep(wait);
-        nodes = read()?;
-    }
-    Ok(nodes)
 }
 
 #[cfg(test)]
@@ -320,39 +301,6 @@ mod tests {
         let mut small = bare();
         small.push(el("Button", "OK", vec![]));
         assert!(has_controls(&app(small)));
-    }
-
-    #[test]
-    fn a_window_is_read_again_until_it_has_controls() {
-        let mut full = bare();
-        full.push(el("Button", "Table", vec![]));
-        // Reads made, and whether the button was there, when it comes with read `at`.
-        let run = |at: u32| {
-            let mut reads = 0;
-            let got = read_until(has_controls, 3, Duration::ZERO, || {
-                reads += 1;
-                Ok(app(if reads >= at { full.clone() } else { bare() }))
-            });
-            (reads, has_controls(&got.unwrap()))
-        };
-        assert_eq!(run(1), (1, true));
-        assert_eq!(run(2), (2, true));
-        assert_eq!(run(4), (4, true));
-        assert_eq!(run(9), (4, false));
-    }
-
-    #[test]
-    fn a_window_that_closes_meanwhile_is_an_error() {
-        let mut reads = 0;
-        let got = read_until(has_controls, 3, Duration::ZERO, || {
-            reads += 1;
-            if reads == 1 {
-                Ok(app(bare()))
-            } else {
-                Err(SeeError::WindowGone)
-            }
-        });
-        assert!(matches!(got, Err(SeeError::WindowGone)));
     }
 
     #[test]

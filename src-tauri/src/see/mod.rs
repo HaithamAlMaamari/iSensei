@@ -180,12 +180,28 @@ pub fn element_at<R: WindowReader>(
     Ok(Some(answer))
 }
 
+/// How often, and how far apart, a LibreOffice window is read again when it gave no
+/// control of its own yet.
+const EMPTY_TRIES: u32 = 3;
+const EMPTY_WAIT: Duration = Duration::from_millis(200);
+
 /// Reads one window with the given backend. Blocking; run it off the UI thread
 /// (see [`read_window_blocking`] for a version with a timeout).
 pub fn read_window<R: WindowReader>(
     reader: &R,
     target: Target,
     opts: &ReadOptions,
+) -> Result<Snapshot, SeeError> {
+    read_window_again(reader, target, opts, EMPTY_TRIES)
+}
+
+/// [`read_window`], with the number of times it may still start over. It starts over
+/// from the top, so the picture and the controls are of the same moment.
+fn read_window_again<R: WindowReader>(
+    reader: &R,
+    target: Target,
+    opts: &ReadOptions,
+    tries: u32,
 ) -> Result<Snapshot, SeeError> {
     let start = Instant::now();
     let platform = reader.platform();
@@ -273,6 +289,15 @@ pub fn read_window<R: WindowReader>(
         }
     };
     timings.accessibility = ms(t);
+    if tries > 0 && geometry::drawn_by_libreoffice(&window) && !walk::has_controls(&nodes) {
+        std::thread::sleep(EMPTY_WAIT);
+        let mut snap = read_window_again(reader, Target::Handle(window.handle), opts, tries - 1)?;
+        if tries == EMPTY_TRIES {
+            snap.warnings
+                .push("read_again: no controls at first".into());
+        }
+        return Ok(snap);
+    }
     if check_name {
         // The picture taken above is dropped here, before anything else sees it.
         if nodes.len() <= 1 {
@@ -1038,6 +1063,100 @@ mod tests {
             .unwrap()
             .unwrap();
         assert_eq!((at.node.name.as_str(), at.node.rect), ("غامق", told));
+    }
+
+    /// A window that gives its controls with read `full_at`. Every picture is as wide as
+    /// the number of pictures taken, plus 100.
+    struct SlowStart {
+        class_name: &'static str,
+        full_at: usize,
+        reads: std::cell::Cell<usize>,
+        pictures: std::cell::Cell<usize>,
+    }
+
+    impl WindowReader for SlowStart {
+        fn platform(&self) -> &'static str {
+            "fake"
+        }
+        fn find_window(&self, _t: Target) -> Result<Option<WindowInfo>, SeeError> {
+            Ok(Some(WindowInfo {
+                handle: 6401,
+                class_name: self.class_name.into(),
+                ..geometry::tests::win(false)
+            }))
+        }
+        fn capture(&self, _w: &WindowInfo) -> Result<Captured, SeeError> {
+            self.pictures.set(self.pictures.get() + 1);
+            let width = 100 + self.pictures.get() as u32;
+            Ok(Captured {
+                image: Image {
+                    width,
+                    height: 40,
+                    bgra: [0, 90, 200, 255].repeat(width as usize * 40),
+                },
+                from_screen: false,
+            })
+        }
+        fn accessibility_tree(
+            &self,
+            w: &WindowInfo,
+            _l: &WalkLimits,
+        ) -> Result<Vec<UiNode>, SeeError> {
+            self.reads.set(self.reads.get() + 1);
+            let node = |kind: &str, name: &str, parent| UiNode {
+                control_type: kind.into(),
+                name: name.into(),
+                rect: w.rect,
+                parent,
+                ..UiNode::default()
+            };
+            let mut nodes = vec![
+                node("Window", "Untitled 1", None),
+                node("TitleBar", "Untitled 1", Some(0)),
+                node("Button", "Close", Some(1)),
+            ];
+            if self.reads.get() >= self.full_at {
+                nodes.push(node("Button", "Table", Some(0)));
+            }
+            Ok(nodes)
+        }
+        fn ocr_languages(&self) -> Vec<String> {
+            Vec::new()
+        }
+        fn ocr_max_dimension(&self) -> u32 {
+            4096
+        }
+        fn ocr(&self, _img: &Image, _lang: &str) -> Result<Vec<RawLine>, SeeError> {
+            Ok(Vec::new())
+        }
+        fn element_at(&self, _x: i32, _y: i32) -> Result<Option<PointedElement>, SeeError> {
+            Ok(None)
+        }
+    }
+
+    #[test]
+    fn a_libreoffice_window_without_controls_is_read_again_picture_and_all() {
+        // Reads made, whether the button is there, and which picture was kept.
+        let run = |class_name, full_at| {
+            let window = SlowStart {
+                class_name,
+                full_at,
+                reads: Default::default(),
+                pictures: Default::default(),
+            };
+            let opts = ReadOptions {
+                keep_image: true,
+                ..ReadOptions::default()
+            };
+            let snap = read_window(&window, Target::Handle(6401), &opts).unwrap();
+            let table = snap.nodes.iter().any(|n| n.name == "Table");
+            (window.reads.get(), table, snap.image.unwrap().width - 100)
+        };
+        assert_eq!(run("SALFRAME", 1), (1, true, 1));
+        assert_eq!(run("SALFRAME", 2), (2, true, 2));
+        assert_eq!(run("SALFRAME", 4), (4, true, 4));
+        assert_eq!(run("SALFRAME", 9), (4, false, 4));
+        assert_eq!(run("Notepad", 2), (1, false, 1));
     }
 
     #[test]
