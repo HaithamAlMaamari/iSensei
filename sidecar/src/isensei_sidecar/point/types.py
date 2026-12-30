@@ -183,6 +183,9 @@ class PointSettings:
     # control on screen fits its description. Off: both models must agree on every
     # point, lessons included. Kept as a switch so the bench can measure it.
     lesson_exact: bool = False
+    # Ask what will most likely be asked next while the models still answer, and drop it if
+    # it turns out not to be needed. The questions and the rule stay the same.
+    ahead: bool = True
 
     @classmethod
     def from_json(cls, obj: Any) -> PointSettings:
@@ -190,7 +193,7 @@ class PointSettings:
             return cls()
         if not isinstance(obj, dict):
             raise RequestError("settings must be an object")
-        unknown = set(obj) - {"picker", "checker", "grounder", "zoom", "lesson_exact"}
+        unknown = set(obj) - {"picker", "checker", "grounder", "zoom", "lesson_exact", "ahead"}
         if unknown:
             raise RequestError(f"unknown settings {sorted(unknown)}")
         d = cls()
@@ -211,12 +214,16 @@ class PointSettings:
         lesson_exact = obj.get("lesson_exact", d.lesson_exact)
         if not isinstance(lesson_exact, bool):
             raise RequestError("settings.lesson_exact must be true or false")
+        ahead = obj.get("ahead", d.ahead)
+        if not isinstance(ahead, bool):
+            raise RequestError("settings.ahead must be true or false")
         return cls(
             picker=picker,
             checker=role("checker", d.checker, optional=True),
             grounder=role("grounder", d.grounder, optional=True),
             zoom=zoom,
             lesson_exact=lesson_exact,
+            ahead=ahead,
         )
 
 
@@ -323,6 +330,7 @@ class Pick:
     unmarked_visible: bool = False
     also_ok: tuple[int, ...] = ()  # runoff: other proposed boxes it says would also work
     lesson: str | None = None  # lesson round only: the lesson id it picked, if any
+    lesson_step: int | None = None  # lesson_step round only: the step it picked, 1-based
     done: bool = False  # guide only: it says the person has finished the task
     size: tuple[int | None, int | None] | None = None  # size round only: columns, rows
     goal: str = ""  # arrival round only: "place" or "task"
@@ -359,6 +367,8 @@ class Pick:
         }
         if self.lesson is not None:
             out["lesson"] = self.lesson
+        if self.lesson_step is not None:
+            out["lesson_step"] = self.lesson_step
         if self.done:
             out["done"] = True
         if self.goal:
@@ -372,6 +382,7 @@ class Pick:
 class Round:
     kind: Literal[
         "lesson",
+        "lesson_step",
         "docs_search",
         "docs",
         "full",
@@ -385,6 +396,11 @@ class Round:
     picks: tuple[Pick, ...]
     candidate_ids: tuple[int, ...] = ()
     point: tuple[int, int] | None = None  # grounder only, screen pixels
+    overlap_ms: int = 0  # of its time, how much ran beside other rounds
+
+    @property
+    def latency_ms(self) -> int:
+        return max((p.latency_ms for p in self.picks), default=0)
 
     def to_json(self) -> dict[str, Any]:
         out: dict[str, Any] = {
@@ -394,6 +410,8 @@ class Round:
         }
         if self.point is not None:
             out["point"] = {"x": self.point[0], "y": self.point[1]}
+        if self.overlap_ms:
+            out["overlap_ms"] = self.overlap_ms
         return out
 
 
@@ -464,6 +482,12 @@ class Decision:
     step_in_words: bool = False
     is_task: bool = False  # guide only: send it back as `guide.is_task` with the next steps
 
+    @property
+    def latency_ms(self) -> int:
+        """How long the models took. Roles in one round run at once, so a round takes as
+        long as its slowest role."""
+        return sum(r.latency_ms - r.overlap_ms for r in self.rounds)
+
     def to_json(self) -> dict[str, Any]:
         picks = [p for r in self.rounds for p in r.picks]
         return {
@@ -483,8 +507,7 @@ class Decision:
             "lesson": self.lesson.to_json() if self.lesson else None,
             "doc": self.doc.to_json() if self.doc else None,
             "rounds": [r.to_json() for r in self.rounds],
-            # Roles in one round run at once, so a round takes as long as its slowest role.
-            "latency_ms": sum(max((p.latency_ms for p in r.picks), default=0) for r in self.rounds),
+            "latency_ms": self.latency_ms,
             "usage": {
                 "input_tokens": sum(p.input_tokens or 0 for p in picks),
                 "output_tokens": sum(p.output_tokens or 0 for p in picks),

@@ -24,6 +24,8 @@ enum Act {
     Screen(WindowInfo, Vec<UiNode>),
     /// Another window comes over a part of it, or goes.
     Over(Option<Rect>),
+    /// The app draws here. Nothing it says about its controls changes.
+    Draw(Rect),
     Stop,
 }
 
@@ -44,6 +46,10 @@ struct Fake {
     over_process: u32,
     /// Names of what holds the control at the spot.
     inside: Vec<&'static str>,
+    /// How long the read for a question takes, and when each one began.
+    read_takes: Duration,
+    drawn: RefCell<Vec<Rect>>,
+    read_at: RefCell<Vec<Duration>>,
 }
 
 impl Fake {
@@ -64,6 +70,9 @@ impl Fake {
             over: RefCell::default(),
             over_process: window().process_id,
             inside: vec![],
+            read_takes: Duration::ZERO,
+            drawn: RefCell::default(),
+            read_at: RefCell::default(),
         }
     }
 
@@ -86,7 +95,38 @@ impl Eyes for Fake {
             window: Some(w),
             nodes: self.nodes.borrow().clone(),
         };
-        read_window(&os, target, opts)
+        let mut read = read_window(&os, target, opts);
+        if let Ok(Some(img)) = read.as_mut().map(|s| s.image.as_mut()) {
+            crate::see::image::mask(img, (100, 100), &self.drawn.borrow());
+        }
+        if !opts.skip_ocr {
+            self.read_at.borrow_mut().push(self.now.get());
+            let until = self.now.get() + self.read_takes;
+            // What happens meanwhile shows in the next look; presses wait.
+            while let Some((at, act)) = {
+                let mut acts = self.acts.borrow_mut();
+                let screen = |(at, a): &(Duration, Act)| {
+                    *at <= until && matches!(a, Act::Screen(..) | Act::Draw(_))
+                };
+                if acts.front().is_some_and(screen) {
+                    acts.pop_front()
+                } else {
+                    None
+                }
+            } {
+                self.now.set(self.now.get().max(at));
+                match act {
+                    Act::Screen(w, n) => {
+                        self.window.replace(w);
+                        self.nodes.replace(n);
+                    }
+                    Act::Draw(r) => self.drawn.borrow_mut().push(r),
+                    _ => {}
+                }
+            }
+            self.now.set(until);
+        }
+        read
     }
     fn foreground(&self) -> Option<u64> {
         Some(self.window.borrow().handle)
@@ -160,6 +200,7 @@ impl Stage for Fake {
                 Act::Over(rect) => {
                     self.over.replace(rect);
                 }
+                Act::Draw(r) => self.drawn.borrow_mut().push(r),
                 Act::Stop => {
                     self.running.set(false);
                     return None;
@@ -490,6 +531,117 @@ fn a_rested_field_is_still_looked_at_until_the_window_is_still() {
     fake.nodes.replace(with_field(None));
     let brain = guide(&fake, vec![field(), done()]);
     assert!(brain.asked.borrow()[0].to_string().contains("1 result"));
+}
+
+/// A guide of one typing step on a window that takes 0.4 s to read, and how long it looked.
+fn typed_on_a_slow_window(mut acts: Vec<(f64, Act)>) -> (Fake, Replies, Duration) {
+    acts.insert(0, (3.0, Act::Screen(window(), with_field(Some("Hall")))));
+    let mut fake = Fake::new(acts);
+    fake.read_takes = Duration::from_millis(400);
+    fake.nodes.replace(with_field(None));
+    let brain = guide(&fake, vec![field(), done()]);
+    let shown = fake.shown_at.borrow().clone();
+    let last = shown.len() - 1;
+    (fake, brain, shown[last] - shown[last - 1])
+}
+
+#[test]
+fn the_window_is_read_while_the_field_rests() {
+    let (fake, brain, looked) = typed_on_a_slow_window(vec![]);
+    // Two looks to see that it is still, and no read after them.
+    assert!(looked <= Duration::from_millis(410), "{looked:?}");
+    assert_eq!(fake.read_at.borrow().len(), 2); // the first question's and this one
+    assert!(brain.asked.borrow()[0].to_string().contains("Hall"));
+}
+
+#[test]
+fn what_was_read_while_the_field_rested_is_dropped_if_the_window_changed() {
+    for at in [5.6, 6.2] {
+        let mut searched = with_field(Some("Hall"));
+        let place = Rect::from_xywh(170, 124, 20, 16);
+        searched.push(node("Button", "1 result", place, 2));
+        let acts = vec![(at, Act::Screen(window(), searched))];
+        let (fake, brain, _) = typed_on_a_slow_window(acts);
+        assert_eq!(fake.read_at.borrow().len(), 3, "{at}");
+        assert!(brain.asked.borrow()[0].to_string().contains("1 result"));
+    }
+}
+
+#[test]
+fn typing_on_after_the_early_read_starts_the_rest_again() {
+    let more = Act::Screen(window(), with_field(Some("Hall 5")));
+    let (fake, brain, _) = typed_on_a_slow_window(vec![(5.8, more)]);
+    assert!(fake.clock() >= Duration::from_millis(8800));
+    assert_eq!(brain.count(), 1);
+    assert!(brain.asked.borrow()[0].to_string().contains("Hall 5"));
+}
+
+fn menu(entry: &str) -> Act {
+    let mut all = nodes();
+    all.push(node(
+        "MenuItem",
+        entry,
+        Rect::from_xywh(170, 124, 20, 16),
+        2,
+    ));
+    Act::Screen(window(), all)
+}
+
+/// A press at 3 s on a window that takes 0.4 s to read.
+fn pressed_on_a_slow_window(mut acts: Vec<(f64, Act)>, replies: Vec<Value>) -> (Fake, Replies) {
+    acts.insert(0, (3.0, press(SUM)));
+    let mut fake = Fake::new(acts);
+    fake.read_takes = Duration::from_millis(400);
+    let brain = guide(&fake, replies);
+    (fake, brain)
+}
+
+#[test]
+fn after_a_press_the_window_is_read_between_two_looks() {
+    let (fake, brain) = pressed_on_a_slow_window(vec![(3.1, menu("Average"))], vec![sum(), done()]);
+    assert!(brain.asked.borrow()[0].to_string().contains("Average"));
+    assert_eq!(fake.read_at.borrow().len(), 2);
+    let shown = fake.shown_at.borrow();
+    let looked = shown[shown.len() - 1] - shown[shown.len() - 2];
+    // One look, the read, and the look after it.
+    assert!(looked <= Duration::from_millis(610), "{looked:?}");
+}
+
+#[test]
+fn a_window_that_changes_during_the_read_is_read_again() {
+    let acts = vec![(3.1, menu("Average")), (3.5, menu("Median"))];
+    let (fake, brain) = pressed_on_a_slow_window(acts, vec![sum(), done()]);
+    let asked = brain.asked.borrow()[0].to_string();
+    assert!(asked.contains("Median") && !asked.contains("Average"));
+    assert_eq!(fake.read_at.borrow().len(), 3);
+}
+
+#[test]
+fn a_window_drawn_after_it_was_told_is_read_again() {
+    // The menu is in the list at 3.1 s and on the screen a moment later.
+    let entry = Rect::from_xywh(170, 124, 20, 16);
+    let acts = vec![(3.1, menu("Average")), (3.4, Act::Draw(entry))];
+    let (fake, brain) = pressed_on_a_slow_window(acts, vec![sum(), done()]);
+    let sent = |b: &Replies| b.asked.borrow()[0]["snapshot"]["image"].to_string();
+    assert_eq!(fake.read_at.borrow().len(), 3);
+    let acts = vec![(3.1, menu("Average")), (3.1, Act::Draw(entry))];
+    let (drawn, at_once) = pressed_on_a_slow_window(acts, vec![sum(), done()]);
+    assert_eq!(drawn.read_at.borrow().len(), 2);
+    assert_eq!(sent(&brain), sent(&at_once));
+    // The same after typing, where the window was read during the rest.
+    let (fake, _, _) = typed_on_a_slow_window(vec![(6.2, Act::Draw(entry))]);
+    assert_eq!(fake.read_at.borrow().len(), 3);
+    // A text cursor that blinks is no reason to read again.
+    let cursor = Rect::from_xywh(170, 124, 1, 16);
+    let (fake, _, _) = typed_on_a_slow_window(vec![(6.2, Act::Draw(cursor))]);
+    assert_eq!(fake.read_at.borrow().len(), 2);
+}
+
+#[test]
+fn a_press_during_the_read_is_not_the_next_step() {
+    let acts = vec![(3.1, menu("Average")), (3.4, press(BOLD)), (9.0, Act::Stop)];
+    let (_, brain) = pressed_on_a_slow_window(acts, vec![sum(), bold()]);
+    assert_eq!(brain.count(), 1);
 }
 
 #[test]

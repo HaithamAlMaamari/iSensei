@@ -87,6 +87,10 @@ class DocCase:
 _KEYS = {"app", "lang", "question", "expect", "decoys", "never", "kind"}
 _KEYS |= {"search_en", "search_ar"}
 
+# The app also asks its likely next question early, and drops it if it isn't needed. The
+# answers are the same; here it would only make runs dearer and saved replies run out.
+ONE_AT_A_TIME = {"ahead": False}
+
 
 def load_cases(path: Path | None = None) -> list[DocCase]:
     path = path or DOCS_DIR / "cases.toml"
@@ -387,7 +391,12 @@ def live_request(ts: TestSet, screen: Screen, case: DocCase) -> PointRequest:
     if screen.image_png:
         snap["image"] = {"png": base64.b64encode(screen.image_png).decode("ascii")}
     return PointRequest.from_json(
-        {"question": case.question, "language": case.lang, "snapshot": snap}
+        {
+            "question": case.question,
+            "language": case.lang,
+            "snapshot": snap,
+            "settings": ONE_AT_A_TIME,
+        }
     )
 
 

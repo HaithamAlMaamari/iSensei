@@ -284,8 +284,9 @@ def cmd_lessons(args: argparse.Namespace) -> int:
     from isensei_bench import lessons as lb
 
     ts = _ts(args)
-    lessons = lb.load_lessons()
-    cases = cases_all = lb.load_cases()
+    root = lb.SETS[args.set]
+    lessons = lb.load_lessons(root)
+    cases = cases_all = lb.load_cases(root / "cases.toml")
     title = "Product path: recorded lessons with both models (shortcut off)"
     if args.results:
         # Saved live runs, scored again and reported together (both stages in one table).
@@ -308,6 +309,8 @@ def cmd_lessons(args: argparse.Namespace) -> int:
         cases = [c for c in cases if c.screen.split("/")[0] in args.app.split(",")]
     if args.lang:
         cases = [c for c in cases if c.lang == args.lang]
+    if args.other_language:
+        cases = [c for c in cases if lb.other_language(lessons[c.lesson], c)]
     if args.skip_screen:
         cases = [c for c in cases if c.screen not in args.skip_screen.split(",")]
     spent_before = 0.0
@@ -348,7 +351,7 @@ def cmd_lessons(args: argparse.Namespace) -> int:
     brain = Brain(load_config(args.config), KeyringStore())
     label = args.label or f"lessons-{args.stage or 'all'}-{dt.datetime.now():%Y%m%d-%H%M}"
     out = args.out or RESULTS_DIR / f"{_slug(label)}.jsonl"
-    names = ("stage", "kind", "app", "lang", "skip_screen", "limit")
+    names = ("set", "other_language", "stage", "kind", "app", "lang", "skip_screen", "limit")
     selection = {k: getattr(args, k) for k in names}
     head = lb.header(label, lb.describe_brain(brain), selection, args.cap)
 
@@ -749,6 +752,17 @@ def parser() -> argparse.ArgumentParser:
         "--stage",
         choices=["risky", "normal"],
         help="risky: wrong state, stale, other UI language, follow-ups; normal: right state",
+    )
+    les.add_argument(
+        "--set",
+        choices=["main", "languages"],
+        default="main",
+        help="languages: lessons recorded with the app in one language, used in the other",
+    )
+    les.add_argument(
+        "--other-language",
+        action="store_true",
+        help="only cases where the app is in another language than the lesson",
     )
     les.add_argument("--kind", help="only these case kinds, comma separated")
     les.add_argument(

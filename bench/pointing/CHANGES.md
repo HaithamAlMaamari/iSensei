@@ -4,6 +4,23 @@ Changes to targets and items after they were checked against real captures. Item
 ids never change; only what an item accepts does. Results are scored against the
 key as it is now, so older results can be re-scored with `isensei-bench report`.
 
+## 2026-12-30: two stricter rules for 0.1.6, checked on saved answers
+
+No new model calls and no change to the key. Both rules only turn a point into "not
+sure"; what the models are asked is the same, so the saved answers of the 0.1.5 test show
+what the rules do. That test had 15 wrong points, 8 on ordinary questions and 7 in guides.
+
+| Rule                                                                       | Wrong points stopped | Right points lost |
+| -------------------------------------------------------------------------- | -------------------: | ----------------: |
+| A picker that first found no box must be highly confident of the checker's |                    4 |                 2 |
+| The words must not name another control of the same kind beside it         |                    1 |                 0 |
+
+In all saved runs since 11 December together, the first rule stops the points of 7
+questions that were wrong and 8 that were right, so such a point is wrong about half the
+time. With high confidence, giving way to the checker was never wrong. The second rule is
+for `writer.page.en.006`, "Add a header": both models wrote Header and gave Footer's number.
+The rules were written after seeing these answers, so expect less on new questions.
+
 ## 2026-12-16: Calc result under the current rules
 
 The Calc runs of 2026-12-11 replayed through the current decision rules, no new
@@ -380,3 +397,14 @@ Recorded lessons, the same day, at 76f3bd8 (the app's code is that of 0.1.5; onl
 bench's dollar stop is newer): 270 cases, 257 right, 0 wrong, 13 without the point they
 should have had. The 5 cases on `calc/delete_sheet.ar` were left out. Table and limits:
 [docs/lessons.md](../../docs/lessons.md#how-well-it-works).
+
+## 2026-12-30: lessons used in the other app language
+
+`lesson-languages/` is new: 8 Calc and Writer tasks, each as a lesson recorded in English and
+one recorded in Arabic, asked with the app in the other language (58 cases that should point,
+46 that should not). 12 more ask in the lesson's own language with a menu open. The names and
+pictures come from the saved screens, and the step words name controls as the app showed them
+while recording, as the recorder writes them. None of the cases has been asked of a model.
+States where the step's choice is already made are left out: iSensei can't tell that yet.
+`lessons/` is unchanged, and for the 223 cases there in the lesson's own app language the
+step proposed is the same as in 0.1.5.

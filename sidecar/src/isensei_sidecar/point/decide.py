@@ -5,12 +5,14 @@ Accuracy first (a wrong point is far worse than "not sure"):
 1. The picker and the checker (models from different families) each pick a box on
    the full marked screenshot, independently and at the same time.
 2. Both pick the same control: point at it. Two marks for one control (a combo box
-   and the text box inside it, same name) count as the same.
+   and the text box inside it, same name) count as the same. If the words to be shown
+   name the control beside it instead, say "not sure".
 3. Both say none: don't point. If either saw the control without a box, ask the
    raw-vision grounder (step 6).
 4. They disagree: show both models only the boxes that were proposed, close up,
    and ask each again on its own. Both pick the same one, and it was first proposed
-   with high confidence: point. If each keeps its own box but both say the other's
+   with high confidence: point. If the picker had found no box at first, it must now be
+   highly confident of the checker's. If each keeps its own box but both say the other's
    box also works (same action), point at that box under the same condition.
    Otherwise say "not sure" and name the boxes, without pointing.
 5. The checker failed (no key, no credit, network): never point on the picker
@@ -25,7 +27,9 @@ While guiding step by step (``req.guide``) both models also say whether the task
 finished. "Done" needs both to say it; if only one does, the answer is "not sure".
 A person is waiting between two steps, so the checker first thinks less, where it can.
 If it then agrees with the picker, that stands. If not, it is asked again with its usual
-thinking, and the steps above go on from that reply.
+thinking, and the steps above go on from that reply. While it thinks, step 4 is already
+asked with the boxes so far. That counts only if the checker stays with its box: then it is
+the very question that would have been asked next.
 
 In the grid of table sizes under Writer's Table button the pointer has to go to one square,
 so both are also asked how many columns and rows the person wants (`size_grid.py`).
@@ -40,6 +44,8 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import re
+import unicodedata
 from collections.abc import Callable, Sequence
 from dataclasses import replace
 from typing import Any, Protocol
@@ -218,6 +224,7 @@ class _Run:
     ) -> None:
         self.ahead = ahead
         self.sizes: tuple[Pick, ...] | None = None  # read already for this question
+        self.second: Round | None = None  # the runoff, when it was asked ahead
         self.brain = brain
         self.req = req
         self.snap = req.snapshot
@@ -241,6 +248,20 @@ class _Run:
         proposed: tuple[int, ...] = (),
         light: bool = False,
     ) -> dict[str, Pick]:
+        found = await self.ask_round(kind, roles, view, zoomed, proposed, light)
+        self.rounds.append(found)
+        return {p.role: p for p in found.picks}
+
+    async def ask_round(
+        self,
+        kind: str,
+        roles: list[str],
+        view: marks.View,
+        zoomed: bool,
+        proposed: tuple[int, ...] = (),
+        light: bool = False,
+    ) -> Round:
+        """One question to these models. The caller adds the round if it counts."""
         # Stable parts first: the instructions, the screenshot and the box list are
         # the same for every question about this screen, so they are cached and
         # only the question at the end is new.
@@ -269,10 +290,32 @@ class _Run:
         outcomes = await self.brain.ask_roles(roles, request)
         valid = {c.id for c in view.candidates}
         picks = tuple(_pick(o, lambda text: parse_reply(text, valid)) for o in outcomes)
-        self.rounds.append(
-            Round(kind=kind, picks=picks, candidate_ids=tuple(sorted(valid)))  # type: ignore[arg-type]
-        )
-        return {p.role: p for p in picks}
+        return Round(kind=kind, picks=picks, candidate_ids=tuple(sorted(valid)))  # type: ignore[arg-type]
+
+    async def runoff(self, roles: list[str], p: Pick, c: Pick) -> Round:
+        """Both models again, each on its own, with only the boxes they proposed, close up."""
+        proposed = tuple(b for b in (p.box, c.box) if b is not None)
+        view = marks.proposal_view(self.snap, tuple(self.by_id[b] for b in proposed))
+        return await self.ask_round("runoff", roles, view, zoomed=True, proposed=proposed)
+
+    async def full_again(self, roles: list[str], p: Pick, c: Pick, view: marks.View) -> Pick:
+        """The checker's answer with its usual thinking, after a quick one (`c`) that didn't
+        agree with the picker. The runoff between the two boxes is asked at the same time,
+        and kept for :meth:`answer` if the checker stays with its box."""
+        ahead: asyncio.Task[Round] | None = None
+        s = self.req.settings
+        if s.ahead and s.zoom and not p.done and not c.done:
+            ahead = asyncio.create_task(self.runoff(roles, p, c))
+        try:
+            again = (await self.ask("full", [c.role], view, zoomed=False))[c.role]
+            if ahead is not None and again.ok and not again.done and again.box == c.box:
+                beside = self.rounds[-1].latency_ms
+                second = await ahead
+                self.second = replace(second, overlap_ms=min(beside, second.latency_ms))
+        finally:
+            if ahead is not None:
+                ahead.cancel()
+        return again
 
     # --- results ---
 
@@ -335,14 +378,36 @@ class _Run:
             # fields never overlap on screen, so the pointer could land on the
             # wrong one: say so rather than point.
             return self.not_sure("unclear_position")
+        words = self.explanation(picks, c.id)
+        if self.names_a_neighbour(words, c):
+            # In a list or a row of tabs a model can mean one entry and give the number
+            # of the next ("Click Header" with Footer's number).
+            return self.not_sure("words_name_another")
         target = Target(c.id, c.name, c.control_type, c.rect, c.enabled)
         return self.decision(
             "point",
             reason,
             target=target,
-            explanation=self.explanation(picks, c.id),
+            explanation=words,
             risk=self.risk(picks, c.name),
             less_sure=less_sure,
+        )
+
+    def names_a_neighbour(self, words: str, c: Candidate) -> bool:
+        """True if the first sentence names another control of the same kind in the same
+        place, and no part of the words names `c`."""
+        own = [w for w in _plain(c.name).split() if len(w) > 2]
+        said = _plain(words)
+        # Also inside a longer word: Arabic joins "in" and "the" to the name.
+        if not own or not c.containers or any(w in said for w in own):
+            return False
+        first = f" {_plain(_SENTENCE_END.split(words, maxsplit=1)[0])} "
+        return any(
+            f" {name} " in first
+            for d in self.by_id.values()
+            if d.control_type == c.control_type and d.containers == c.containers
+            # A one-letter name is also a word: "A" in "a cell".
+            if len(name := _plain(d.name)) > 2
         )
 
     def crosses_another_field(self, c: Candidate) -> bool:
@@ -511,7 +576,7 @@ class _Run:
         p = first[self.picker]
         c = first.get(self.checker) if self.checker else None
         if light and c is not None and p.ok and c.ok and not self.agree(p, c):
-            c = (await self.ask("full", [c.role], view, zoomed=False))[c.role]
+            c = await self.full_again(roles, p, c, view)
 
         if not p.ok:
             # Never fall back to the checker alone: it is the weaker model by design.
@@ -545,9 +610,9 @@ class _Run:
 
         # They disagree. Show both models only the proposed boxes, close up, and ask
         # each again on its own. Point only if both now pick the same one.
-        proposed = tuple(b for b in (p.box, c.box) if b is not None)
-        view = marks.proposal_view(self.snap, tuple(self.by_id[b] for b in proposed))
-        second = await self.ask("runoff", roles, view, zoomed=True, proposed=proposed)
+        runoff = self.second or await self.runoff(roles, p, c)
+        self.rounds.append(runoff)
+        second = {q.role: q for q in runoff.picks}
 
         def confident(box: int) -> bool:
             # The box they settle on must have been first proposed with high
@@ -559,6 +624,10 @@ class _Run:
             )
 
         p2, c2 = second[self.picker], second[c.role]
+        if p.box is None and p2.ok and p2.box is not None and p2.confidence != "high":
+            # It found nothing on the whole screen and only gives way to the checker. Such
+            # points were wrong about half the time in the test runs, and never at high confidence.
+            return self.not_sure("picker_unsure")
         if (
             p2.ok
             and c2.ok
@@ -724,6 +793,20 @@ FIELD_TYPES = frozenset({"Edit", "Spinner", "ComboBox"})
 
 def _norm(name: str) -> str:
     return " ".join(name.split()).casefold()
+
+
+_SENTENCE_END = re.compile(r"(?<=[.!?؟])\s")
+
+
+def _plain(text: str) -> str:
+    """Only the words, for looking up a name in a sentence: without case, punctuation,
+    invisible signs, Arabic vowel marks and the hamza on an alef."""
+    kept = "".join(
+        ch
+        for ch in unicodedata.normalize("NFKC", text).casefold()
+        if unicodedata.category(ch) not in ("Cf", "Mn") and ch != "&"
+    )
+    return " ".join(re.sub(r"[^\w]+", " ", re.sub("[أإآ]", "ا", kept)).split())
 
 
 def _pick_point(outcome: RoleOutcome) -> tuple[Pick, tuple[float, float] | None]:

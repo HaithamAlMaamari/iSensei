@@ -19,9 +19,10 @@ use super::again::{self, Place, value_at};
 use super::flow::{self, Brain, Cover, Eyes, Kind, Outcome, Question, recheck_options};
 use super::on_top::{OnTop, has_own_press, on_top};
 use super::recheck::{Chosen, Recheck, recheck, same_text};
-use crate::see::is_browser;
+use crate::see::image::same_but_cursor;
 use crate::see::platform::{PointedElement, SeeError, Target};
 use crate::see::types::{Candidate, Rect, Snapshot, UiNode, WindowInfo};
+use crate::see::{ReadOptions, is_browser};
 
 /// Most paid questions in one guide, the first included.
 pub const MAX_STEPS: u32 = 15;
@@ -53,6 +54,9 @@ const SETTLE_MAX: Duration = Duration::from_secs(10);
 /// Paid looks in a row that iSensei takes by itself while it finds nothing to point at.
 /// After that it waits for the "next" shortcut.
 const MAX_OWN_LOOKS: u32 = 3;
+/// After this much of [`TYPING_REST`] the window is already read for the next question.
+const READ_IN_REST: Duration = Duration::from_secs(2);
+
 /// How long a changed window must stay the same before such a look, and how long when only
 /// what is in its fields changed: the person may still be typing.
 const REST: Duration = Duration::from_secs(1);
@@ -242,6 +246,22 @@ pub fn run(
     guide.run(first, first_shown);
 }
 
+/// A window that was read for the next question while it was still being watched. Used only
+/// if every look after the read shows the same as the one before it.
+struct Ahead {
+    /// When the look before the read was taken.
+    at: Duration,
+    seen: u64,
+    snapshot: Snapshot,
+}
+
+/// A window that is still: which one, its signature, and its read if there is one already.
+struct Settled {
+    window: u64,
+    seen: Option<u64>,
+    read: Option<Snapshot>,
+}
+
 struct Guide<'a> {
     stage: &'a dyn Stage,
     brain: &'a dyn Brain,
@@ -262,6 +282,8 @@ impl Guide<'_> {
         let mut own_looks = 0;
         let mut found_nothing: Vec<u64> = Vec::new();
         let mut asked_about: Option<u64> = None;
+        // The window as it was read while the person rested from typing.
+        let mut ahead: Option<Ahead> = None;
         loop {
             trail.follow(&out);
             if out.kind == Kind::Point {
@@ -274,7 +296,7 @@ impl Guide<'_> {
                 if !shown {
                     self.show(State::Step, "", Some(&out));
                 }
-                self.wait_for_press(&mut out)
+                self.wait_for_press(&mut out, &mut ahead)
             } else if out.hidden.is_some() {
                 self.show(State::Unsure, "", Some(&out));
                 found_nothing.extend(out.hidden.as_ref().map(|p| p.seen));
@@ -316,6 +338,7 @@ impl Guide<'_> {
                 SETTLE_BLIND
             };
             let seen = out.pointed.as_ref().map(|p| p.seen).filter(|_| !typed);
+            let mut ahead = ahead.take().filter(|_| end == End::Rested);
             let mut tries = 0;
             loop {
                 if asked >= MAX_STEPS {
@@ -328,15 +351,16 @@ impl Guide<'_> {
                 } else {
                     (None, SETTLE_BLIND)
                 };
-                let (window, before) = match self.settle(seen, at_least) {
-                    Ok(w) => w,
+                let still = match self.settle(seen, at_least, ahead.take()) {
+                    Ok(s) => s,
                     Err(End::Stop(why)) => return self.show(State::Stopped, why, None),
                     Err(_) => return,
                 };
                 asked += 1;
+                let before = still.seen;
                 asked_about = before;
                 let settled = self.stage.clock();
-                out = self.ask(window, &trail);
+                out = self.ask(still.window, still.read, &trail);
                 let t = &out.timings;
                 // Timings only: never the task, the answer or any pixels.
                 eprintln!(
@@ -378,11 +402,11 @@ impl Guide<'_> {
         }
     }
 
-    fn ask(&self, window: u64, trail: &Trail) -> Outcome {
+    fn ask(&self, window: u64, read: Option<Snapshot>, trail: &Trail) -> Outcome {
         let q = Question {
             text: self.goal.to_owned(),
             target: Target::Handle(window),
-            prefetched: None,
+            prefetched: read,
             guide: trail.to_json(),
             guiding: true,
         };
@@ -448,7 +472,7 @@ impl Guide<'_> {
     }
 
     /// The pointed control: wait until it is pressed (or typed in), or has gone.
-    fn wait_for_press(&self, out: &mut Outcome) -> End {
+    fn wait_for_press(&self, out: &mut Outcome, ahead: &mut Option<Ahead>) -> End {
         let Some(mut pointed) = out.pointed.clone() else {
             return End::Again;
         };
@@ -642,8 +666,16 @@ impl Guide<'_> {
                 if field.look(text, now) {
                     last = now;
                 }
-                if field.changed() && now.saturating_sub(field.since) >= TYPING_REST {
+                let rested = now.saturating_sub(field.since);
+                if field.changed() && rested >= TYPING_REST {
                     return End::Rested;
+                }
+                let fresh = ahead.as_ref().is_some_and(|a| a.at >= field.since);
+                if field.changed() && rested >= READ_IN_REST && !fresh {
+                    *ahead = self.stage.front().and_then(|w| {
+                        let seen = self.look(w.handle)?.all;
+                        self.read_ahead(w.handle, seen, now)
+                    });
                 }
             }
         }
@@ -913,37 +945,70 @@ impl Guide<'_> {
     }
 
     fn look(&self, window: u64) -> Option<Look> {
-        let read = self.stage.read(Target::Handle(window), &recheck_options());
-        read.ok().map(|s| Look {
+        self.look_and_picture(window, false).0
+    }
+
+    /// The same, with the window's picture if `picture`.
+    fn look_and_picture(&self, window: u64, picture: bool) -> (Option<Look>, Option<Snapshot>) {
+        let opts = ReadOptions {
+            keep_image: picture,
+            ..recheck_options()
+        };
+        let Ok(s) = self.stage.read(Target::Handle(window), &opts) else {
+            return (None, None);
+        };
+        let look = Look {
             all: signature(&s),
             texts: texts(&s),
             opened: s.window.as_ref().and_then(|w| flow::opened(w, &s.menus)),
-        })
+        };
+        (Some(look), picture.then_some(s))
+    }
+
+    /// Reads the window as a question needs it, after a look at `at` that showed `seen`.
+    fn read_ahead(&self, window: u64, seen: u64, at: Duration) -> Option<Ahead> {
+        let read = self
+            .stage
+            .read(Target::Handle(window), &ReadOptions::default());
+        read.ok().map(|snapshot| Ahead { at, seen, snapshot })
     }
 
     /// Waits until the app has reacted and two looks in a row are the same, and returns
     /// the window to read (a dialog the step opened is a new one) with its signature.
     /// With no `before` to compare with, it waits `at_least` that long.
-    fn settle(&self, before: Option<u64>, at_least: Duration) -> Result<(u64, Option<u64>), End> {
+    ///
+    /// Reading the window for the question takes about as long as the time between two looks,
+    /// so it is done between them. An app can tell of its controls before it has drawn them, so
+    /// the picture must be the same in the last look too; if not, `read` is `None` and the
+    /// window is read afresh. `ahead`:
+    /// such a look and read from before, which leaves only the looks to wait for.
+    fn settle(
+        &self,
+        before: Option<u64>,
+        at_least: Duration,
+        mut ahead: Option<Ahead>,
+    ) -> Result<Settled, End> {
         let start = self.stage.clock();
         let mut last: Option<u64> = None;
+        let mut looked = start;
         let mut opened: Option<Rect> = None;
         let mut window = self.app.handle;
         let mut away = 0;
         loop {
             // Presses made meanwhile are not steps.
-            let until = self.stage.clock() + SETTLE_EVERY;
+            let until = looked + SETTLE_EVERY;
             loop {
-                let now = self.stage.clock();
-                if now >= until {
-                    break;
-                }
-                self.stage.wait(until.checked_sub(now).unwrap_or(POLL));
+                let left = until.saturating_sub(self.stage.clock());
+                let event = self.stage.wait(left);
                 if !self.stage.running() {
                     return Err(End::Quiet);
                 }
+                if event.is_none() && self.stage.clock() >= until {
+                    break;
+                }
             }
-            let waited = self.stage.clock().saturating_sub(start);
+            looked = self.stage.clock();
+            let waited = looked.saturating_sub(start);
             let front = self.stage.front();
             if self.other_app(front.as_ref()) {
                 away += 1;
@@ -957,26 +1022,45 @@ impl Guide<'_> {
             if let Some(w) = front {
                 window = w.handle;
             }
-            let look = self.look(window);
+            let (look, shown) = self.look_and_picture(window, ahead.is_some());
             if let Some(l) = look.as_ref().filter(|l| l.opened != opened) {
                 opened = l.opened;
                 self.show_opened(opened);
             }
             let now = look.map(|l| l.all);
             let same = now.is_some() && now == last;
+            ahead = ahead.filter(|a| now == Some(a.seen));
             let enough = if before.is_some() {
                 SETTLE_SAME
             } else {
                 at_least
             };
-            if same && (before.is_some_and(|b| now != Some(b)) || waited >= enough)
-                || waited >= SETTLE_MAX
-            {
-                return Ok((window, now));
+            let reacted = before.is_some_and(|b| now != Some(b));
+            if same && (reacted || waited >= enough) || waited >= SETTLE_MAX {
+                return Ok(Settled {
+                    window,
+                    seen: now,
+                    read: ahead
+                        .map(|a| a.snapshot)
+                        .filter(|read| shown.is_some_and(|now| drawn_alike(read, &now))),
+                });
             }
             last = now;
+            // The next look can be the last one.
+            if let Some(seen) = now
+                && ahead.is_none()
+                && (reacted || waited + SETTLE_EVERY >= enough)
+            {
+                ahead = self.read_ahead(window, seen, looked);
+            }
         }
     }
+}
+
+/// The two pictures of a window show the same.
+fn drawn_alike(a: &Snapshot, b: &Snapshot) -> bool {
+    let scale = a.window.as_ref().map_or(1.0, |w| w.scale);
+    matches!((&a.image, &b.image), (Some(a), Some(b)) if same_but_cursor(a, b, scale))
 }
 
 /// What a window shows, as [`signature`] tells it.

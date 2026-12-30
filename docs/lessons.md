@@ -112,7 +112,10 @@ shown_at_start = false
    every dialog has (OK, Cancel ...) prove nothing. From there it goes back to the first
    step of the same dialog, even one that isn't on screen (the right dialog on the wrong
    tab). Right after iSensei points at a step, the next question moves on only when the
-   next step's control proves it.
+   next step's control proves it. When the app is in Arabic and the lesson was recorded in
+   English, or the other way round, no name matches. Then both models are first asked, in
+   text only, which step the person is on. If they don't agree, iSensei starts from what it
+   found itself.
 4. Both models must then agree on the step's control, with the step's small picture, and
    they are asked to answer "none" when this step doesn't fit the question on this screen
    (wrong tab, another dialog or app, an earlier step not done).
@@ -164,8 +167,15 @@ Known limits:
   is left out when it is the first click in that window, and so are clicks in a window with
   very little text. The main window says how many weren't saved.
 - A lesson recorded with the app in one language, used with the app in the other, often
-  gets "not sure", most of all in the middle of a dialog. Record lessons in the language
-  the app is used in.
+  got "not sure" in the test above, most of all in the middle of a dialog. iSensei now asks
+  both models for the step first, which has not been tested with the models yet. Such an
+  answer takes one more short round. Recording in the language the app is used in is still
+  the safest.
+- With a submenu open, iSensei can't tell which submenu it is when the app lists its entries
+  without the menu's name, as LibreOffice does. Asking again there points at the entry that
+  opens the submenu, not at the one inside it. A step-by-step guide does go on.
+- iSensei can't tell that a choice in an open dialog is already made, so asking again there
+  can point at the same choice instead of the next step.
 - The check that the models picked the right kind of control compares control types
   only. A wrong control of the same type (another spinner, the OK of another dialog) is
   caught only if the models catch it.

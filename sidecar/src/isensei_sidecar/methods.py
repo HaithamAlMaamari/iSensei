@@ -7,6 +7,7 @@
 | `models.reload` | none                                 | same as `models.config`                 |
 | `models.save`   | `{"roles": {...}, "local_only": bool}` | same as `models.config`, after saving |
 | `models.ask`    | `{"roles": [str], "request": {...}}` | `{"results": {role: {"ok", ...}}}`      |
+| `models.connect` | none                                | `{}`, once connected to the providers   |
 | `point.ask`     | question, snapshot, settings (WP4)   | the pointing decision (lesson first)    |
 | `lessons.list`  | `{"process"?: str}`                  | lessons, load problems, save folder     |
 | `docs.list`     | none                                 | how-to pages, load problems, folders    |
@@ -112,6 +113,11 @@ def build_methods(
         except AdapterError as exc:
             raise _app_error(exc) from None
         return {"results": {o.role: o.to_json() for o in outcomes}}
+
+    async def models_connect(_: dict[str, Any]) -> dict[str, Any]:
+        # A question is likely soon. Sends no key and nothing about it.
+        await brain.connect(["picker", "checker"])
+        return {}
 
     async def point_ask(params: dict[str, Any]) -> dict[str, Any]:
         try:
@@ -299,6 +305,7 @@ def build_methods(
         "models.reload": models_reload,
         "models.save": models_save,
         "models.ask": models_ask,
+        "models.connect": models_connect,
         "point.ask": point_ask,
         "lessons.list": lessons_list,
         "docs.list": docs_list,

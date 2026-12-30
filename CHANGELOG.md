@@ -4,6 +4,22 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
+### Changed
+
+- Guide steps come sooner: iSensei reads the window while it checks that the window is still, where it used to read it afterwards, and after typing it reads it during the pause it waits for anyway. If the window changes meanwhile, it is read again.
+- Text on the screen is recognised in English and Arabic at the same time instead of one after the other.
+- Answers from company docs come sooner, about 3 seconds in the middle when worked out from our saved test runs: when one page is a strong match, iSensei looks for its control on the screen while both models still pick the page. Both must still pick that page and agree on the control. If they pick another page, the early question is dropped, which costs about 1 to 4 cents.
+- When the two models don't agree at first, the closer look at both suggestions starts while Gemini thinks again. It counts only if Gemini stays with its suggestion.
+- Answers and guide steps wait less for the network: iSensei keeps its connections to Anthropic, Google and OpenAI open between questions, and opens them when the question box opens. It used to open new ones for every question, about 0.25 to 0.4 seconds each time on the computer we measured. No key, question or picture is sent before you ask.
+
+### Fixed
+
+- Recorded lessons, used with the app in another language than they were recorded in (English and Arabic): when no control name matches, both models are first asked which step you are on. iSensei used to start from step 1 there, so it often said "not sure" in the middle of a dialog. Both must still agree on the control before it points.
+- Recorded lessons: with the menu of the next step open, a new question now goes on to the entry in that menu. It used to point at the menu itself again. Entries of a submenu are not covered yet.
+- iSensei says it isn't sure in two more cases where it used to point, sometimes at the wrong control. One is when the first model found nothing on the whole screen and then only gave way to the other one's choice: it must now be highly confident of it. The other is when the words name the entry beside the one picked, such as "Click Header" with the pointer on Footer in Writer's Page Style window. On the saved answers of the 0.1.5 test, this stops 5 of 15 wrong points and costs 2 right ones.
+- LibreOffice in Arabic: buttons and options of a small window you have moved to the side are no longer missed. LibreOffice marks the ones it reports outside the window as hidden, though they are on the screen. iSensei now shows them to your models where they are drawn.
+- Lists in LibreOffice: rows scrolled out of view are left out. In Writer's **Attributes** window (Find and Replace), LibreOffice calls four such rows shown, and two of them lie on **OK**, so iSensei could point at OK for an attribute that wasn't in view.
+
 ## [0.1.5] - 2026-12-24
 
 First answers come sooner, and LibreOffice in Arabic is read more exactly. No new features.

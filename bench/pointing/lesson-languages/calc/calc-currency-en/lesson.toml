@@ -1,0 +1,61 @@
+# iSensei lesson. Steps say what each control is, never where it was on screen.
+# Edit the wording freely; see docs/lessons.md for the format.
+format = 1
+id = "calc-currency-en"
+recorded = "2026-12-30"
+
+[app]
+name = "LibreOffice Calc"
+module = "calc"
+process = "soffice.bin"
+
+[title]
+en = "Show numbers as currency"
+ar = "عرض الأرقام كعملة"
+
+[questions]
+en = ["show my prices as currency", "turn these numbers into money"]
+ar = ["كيف أخلي الأسعار تظهر كعملة", "تحويل الأرقام إلى مبالغ مالية"]
+
+[[steps]]
+action = "click"
+say.en = "Open the \"Format\" menu."
+say.ar = "افتح قائمة «Format»."
+[steps.target]
+name = "Format"
+control_type = "MenuItem"
+image = "step-1.png"
+shown_at_start = true
+
+[[steps]]
+action = "click"
+say.en = "Choose \"Cells...\"."
+say.ar = "اختر «Cells...»."
+[steps.target]
+name = "Cells..."
+control_type = "MenuItem"
+containers = ["Format"]
+image = "step-2.png"
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Under Category, choose \"Currency\"."
+say.ar = "من قائمة الأصناف اختر «Currency»."
+[steps.target]
+name = "Currency"
+control_type = "ListItem"
+containers = ["Category", "Category", "Format Cells"]
+image = "step-3.png"
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Click \"OK\"."
+say.ar = "اضغط «OK»."
+[steps.target]
+name = "OK"
+control_type = "Button"
+containers = ["Format Cells"]
+image = "step-4.png"
+shown_at_start = false

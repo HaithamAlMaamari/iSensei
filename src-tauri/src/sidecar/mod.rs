@@ -11,7 +11,7 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use serde_json::{Value, json};
-use tauri::{App, Manager};
+use tauri::{App, AppHandle, Manager};
 
 pub use rpc::SidecarError;
 
@@ -64,6 +64,17 @@ pub fn setup(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
         }
     });
     Ok(())
+}
+
+/// A question is likely soon: connect to the models' providers in the background, so that
+/// it doesn't wait for that. Sends nothing about the question or the screen.
+pub fn connect_ahead(app: &AppHandle) {
+    let handle = app.clone();
+    std::thread::spawn(move || {
+        let state = handle.state::<SidecarState>();
+        // The question itself reports what is wrong.
+        let _ = state.call("models.connect", json!({}), QUICK_TIMEOUT);
+    });
 }
 
 pub mod commands {
