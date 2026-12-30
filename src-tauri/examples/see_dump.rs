@@ -15,6 +15,9 @@
 //! `--on-top` also asks what is on top at each control, as the check before pointing
 //! does, and lists the controls something covers.
 //!
+//! `--first HWND` reads that window before, as the app has when a small window opens from
+//! one it knows. A small Arabic LibreOffice window has too little text to be read alone.
+//!
 //! `--image` puts the screenshot under the boxes. It is refused unless the window
 //! belongs to a public demo app (Notepad, Paint, Settings, Calculator, LibreOffice),
 //! password fields are painted over first, and files go to `debug-captures/`,
@@ -53,6 +56,7 @@ struct Args {
     image: bool,
     public_page: bool,
     handle: Option<u64>,
+    first: Option<u64>,
     no_ocr: bool,
     on_top: bool,
 }
@@ -64,6 +68,7 @@ fn parse() -> Result<Args, String> {
         image: false,
         public_page: false,
         handle: None,
+        first: None,
         no_ocr: false,
         on_top: false,
     };
@@ -88,9 +93,16 @@ fn parse() -> Result<Args, String> {
                         .ok_or("--handle needs a number")?,
                 )
             }
+            "--first" => {
+                a.first = Some(
+                    it.next()
+                        .and_then(|v| v.parse().ok())
+                        .ok_or("--first needs a number")?,
+                )
+            }
             "-h" | "--help" => {
                 return Err(
-                    "usage: see_dump [--delay SECONDS] [--out FOLDER] [--image] [--public-page] [--no-ocr] [--on-top] [--handle HWND]"
+                    "usage: see_dump [--delay SECONDS] [--out FOLDER] [--image] [--public-page] [--no-ocr] [--on-top] [--handle HWND] [--first HWND]"
                         .into(),
                 );
             }
@@ -202,6 +214,16 @@ fn main() {
         );
         let _ = std::io::stdout().flush();
         std::thread::sleep(Duration::from_secs(args.delay));
+    }
+    if let Some(h) = args.first {
+        let read = ReadOptions::default();
+        match read_window_blocking(Target::Handle(h), read, Duration::from_secs(30)) {
+            Ok(s) => println!("read first: {:?} {:?}", s.status, s.warnings),
+            Err(e) => {
+                eprintln!("could not read the first window: {e}");
+                std::process::exit(1);
+            }
+        }
     }
     let target = match args.handle {
         Some(h) => Target::Handle(h),
