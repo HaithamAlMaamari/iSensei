@@ -56,6 +56,29 @@ pub fn is_blank(img: &Image) -> bool {
     same as f64 / seen as f64 > 0.995
 }
 
+/// Two pictures of a window show the same, but for a blinking text cursor: one narrow,
+/// upright bar. `scale`: how much the screen enlarges.
+pub fn same_but_cursor(a: &Image, b: &Image, scale: f64) -> bool {
+    if !a.is_valid() || !b.is_valid() || (a.width, a.height) != (b.width, b.height) {
+        return false;
+    }
+    let row = a.width as usize * 4;
+    let (mut left, mut right, mut top, mut bottom) = (usize::MAX, 0, usize::MAX, 0);
+    for (y, (p, q)) in a.bgra.chunks(row).zip(b.bgra.chunks(row)).enumerate() {
+        if p == q {
+            continue;
+        }
+        for (x, (p, q)) in p.chunks(4).zip(q.chunks(4)).enumerate() {
+            if p[..3] != q[..3] {
+                (left, right) = (left.min(x), right.max(x + 1));
+                (top, bottom) = (top.min(y), bottom.max(y + 1));
+            }
+        }
+    }
+    let most = |px: f64| (px * scale.max(1.0)).ceil() as usize;
+    right <= left || (right - left <= most(3.0) && bottom - top <= most(64.0))
+}
+
 /// Enlarges by a whole factor with bilinear filtering. Windows OCR reads small UI
 /// captions (about 11 px tall) much better at 2x.
 pub fn upscale(img: &Image, factor: u32) -> Image {
@@ -152,6 +175,24 @@ mod tests {
             height: 3,
             bgra: vec![]
         }));
+    }
+
+    #[test]
+    fn only_a_text_cursor_may_differ() {
+        let white = Image::filled(200, 100, [255, 255, 255, 255]);
+        let with = |r: Rect| {
+            let mut img = white.clone();
+            mask(&mut img, (0, 0), &[r]);
+            img
+        };
+        let alike = |r, scale| same_but_cursor(&white, &with(r), scale);
+        assert!(same_but_cursor(&white, &white, 1.0));
+        assert!(alike(Rect::from_xywh(10, 10, 2, 20), 1.0));
+        assert!(!alike(Rect::from_xywh(10, 10, 5, 20), 1.0));
+        assert!(alike(Rect::from_xywh(10, 10, 5, 20), 2.0));
+        assert!(!alike(Rect::from_xywh(10, 10, 2, 80), 1.0));
+        let smaller = Image::filled(200, 99, [255, 255, 255, 255]);
+        assert!(!same_but_cursor(&white, &smaller, 1.0));
     }
 
     #[test]

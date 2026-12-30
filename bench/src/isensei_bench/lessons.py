@@ -31,7 +31,7 @@ from isensei_sidecar.lessons.match import TargetMatch, current_step, needs_step_
 from isensei_sidecar.point import PointRequest
 from isensei_sidecar.point.types import Candidate
 
-from isensei_bench.docs import PRICES, Meter
+from isensei_bench.docs import ONE_AT_A_TIME, PRICES, Meter
 from isensei_bench.load import DATA_DIR, DataError, TestSet
 from isensei_bench.model import Screen
 from isensei_bench.run import git_commit
@@ -453,7 +453,12 @@ def request_for(ts: TestSet, lesson: Lesson, case: LessonCase) -> PointRequest:
     if screen.image_png:
         snap["image"] = {"png": base64.b64encode(screen.image_png).decode("ascii")}
     return PointRequest.from_json(
-        {"question": question_for(lesson, case.lang), "language": case.lang, "snapshot": snap}
+        {
+            "question": question_for(lesson, case.lang),
+            "language": case.lang,
+            "snapshot": snap,
+            "settings": ONE_AT_A_TIME,
+        }
     )
 
 
