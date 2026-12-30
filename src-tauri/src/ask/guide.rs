@@ -19,6 +19,7 @@ use super::again::{self, Place, value_at};
 use super::flow::{self, Brain, Cover, Eyes, Kind, Outcome, Question, recheck_options};
 use super::on_top::{OnTop, has_own_press, on_top};
 use super::recheck::{Chosen, Recheck, recheck, same_text};
+use crate::see::image::same_but_cursor;
 use crate::see::platform::{PointedElement, SeeError, Target};
 use crate::see::types::{Candidate, Rect, Snapshot, UiNode, WindowInfo};
 use crate::see::{ReadOptions, is_browser};
@@ -944,12 +945,24 @@ impl Guide<'_> {
     }
 
     fn look(&self, window: u64) -> Option<Look> {
-        let read = self.stage.read(Target::Handle(window), &recheck_options());
-        read.ok().map(|s| Look {
+        self.look_and_picture(window, false).0
+    }
+
+    /// The same, with the window's picture if `picture`.
+    fn look_and_picture(&self, window: u64, picture: bool) -> (Option<Look>, Option<Snapshot>) {
+        let opts = ReadOptions {
+            keep_image: picture,
+            ..recheck_options()
+        };
+        let Ok(s) = self.stage.read(Target::Handle(window), &opts) else {
+            return (None, None);
+        };
+        let look = Look {
             all: signature(&s),
             texts: texts(&s),
             opened: s.window.as_ref().and_then(|w| flow::opened(w, &s.menus)),
-        })
+        };
+        (Some(look), picture.then_some(s))
     }
 
     /// Reads the window as a question needs it, after a look at `at` that showed `seen`.
@@ -965,7 +978,9 @@ impl Guide<'_> {
     /// With no `before` to compare with, it waits `at_least` that long.
     ///
     /// Reading the window for the question takes about as long as the time between two looks,
-    /// so it is done between them: if both show the same, so does what was read. `ahead`:
+    /// so it is done between them. An app can tell of its controls before it has drawn them, so
+    /// the picture must be the same in the last look too; if not, `read` is `None` and the
+    /// window is read afresh. `ahead`:
     /// such a look and read from before, which leaves only the looks to wait for.
     fn settle(
         &self,
@@ -1007,7 +1022,7 @@ impl Guide<'_> {
             if let Some(w) = front {
                 window = w.handle;
             }
-            let look = self.look(window);
+            let (look, shown) = self.look_and_picture(window, ahead.is_some());
             if let Some(l) = look.as_ref().filter(|l| l.opened != opened) {
                 opened = l.opened;
                 self.show_opened(opened);
@@ -1025,7 +1040,9 @@ impl Guide<'_> {
                 return Ok(Settled {
                     window,
                     seen: now,
-                    read: ahead.map(|a| a.snapshot),
+                    read: ahead
+                        .map(|a| a.snapshot)
+                        .filter(|read| shown.is_some_and(|now| drawn_alike(read, &now))),
                 });
             }
             last = now;
@@ -1038,6 +1055,12 @@ impl Guide<'_> {
             }
         }
     }
+}
+
+/// The two pictures of a window show the same.
+fn drawn_alike(a: &Snapshot, b: &Snapshot) -> bool {
+    let scale = a.window.as_ref().map_or(1.0, |w| w.scale);
+    matches!((&a.image, &b.image), (Some(a), Some(b)) if same_but_cursor(a, b, scale))
 }
 
 /// What a window shows, as [`signature`] tells it.
