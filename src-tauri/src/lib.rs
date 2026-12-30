@@ -56,6 +56,7 @@ pub fn run() {
         // Managed before any window loads: a window can call a settings command
         // before the setup hook below has run.
         .manage(sidecar::SidecarState::default())
+        .manage(overlay::OverlayState::default())
         .setup(|app| {
             overlay::setup(app)?;
             see::setup(app)?;
@@ -74,6 +75,7 @@ pub fn run() {
             overlay::commands::overlay_test_points,
             overlay::commands::hide_question_box,
             overlay::commands::fit_question_box,
+            overlay::commands::question_shortcut,
             overlay::commands::overlay_page_report,
             overlay::commands::overlay_diagnostics,
             sidecar::commands::sidecar_ping,
@@ -113,7 +115,7 @@ pub fn run() {
             {
                 api.prevent_close();
                 if window.label() == overlay::windows::QUESTION_LABEL {
-                    overlay::windows::hide_question_box(window.app_handle()).ok();
+                    overlay::close_question_box(window.app_handle()).ok();
                 } else {
                     window.hide().ok();
                 }

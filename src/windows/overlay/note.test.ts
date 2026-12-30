@@ -77,15 +77,36 @@ describe("answer bubble", () => {
     const guide = {
       typing: true,
       next: "Ctrl+Shift+Enter",
+      stop: "Ctrl+Shift+F7",
       unavailable: false,
     };
     const keys = noteLines({ ...base, guide }).map(keyOf);
     expect(keys.slice(-2)).toEqual(["guide.typing", "guide.keys"]);
     expect(keys).not.toContain("answer.youClick");
-    const off = { typing: false, next: "", unavailable: true };
+    expect(noteLines({ ...base, guide }).at(-1)).toMatchObject({
+      options: {
+        next: "\u2066Ctrl+Shift+Enter\u2069",
+        stop: "\u2066Ctrl+Shift+F7\u2069",
+      },
+    });
+    const off = { typing: false, next: "", stop: "", unavailable: true };
     expect(noteLines({ ...base, guide: off }).map(keyOf)).toContain(
       "guide.unavailable",
     );
+  });
+
+  it("never promises to go on by itself after a password", () => {
+    const guide = {
+      typing: false,
+      byHand: true,
+      next: "Ctrl+Shift+Enter",
+      stop: "Ctrl+Shift+Space",
+      unavailable: false,
+    };
+    const keys = noteLines({ ...base, guide }).map(keyOf);
+    expect(keys.at(-1)).toBe("guide.nextWhenDone");
+    expect(keys).not.toContain("guide.typing");
+    expect(keys).not.toContain("guide.keys");
   });
 
   it("every key exists in both languages", () => {

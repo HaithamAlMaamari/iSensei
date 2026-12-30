@@ -39,6 +39,8 @@ pub struct Around {
     named: Vec<Named>,
     /// Text in the field, when it is one.
     pub value: Option<String>,
+    /// It is a password field: whether something was typed in it can't be told.
+    pub is_password: bool,
 }
 
 /// Where the control is in a fresh read of its window.
@@ -83,6 +85,11 @@ impl Around {
             answered: nodes.len() > 1,
             named,
             value: value_at(chosen, nodes),
+            is_password: nodes.iter().any(|n| {
+                n.is_password
+                    && n.control_type == chosen.control_type
+                    && n.rect.iou(&chosen.rect) >= SAME_PLACE
+            }),
         }
     }
 

@@ -21,12 +21,14 @@ import {
 import { measureBox, neededHeight } from "./fit";
 import { spokenText, type Speech } from "./speech";
 import { guideSpeech, type GuideCard } from "../overlay/guide";
+import { hideBrowserMenu, type QuestionShortcut } from "../../lib/app";
 import { Mark } from "../../lib/mark";
 import "../../lib/theme.css";
 import "./question.css";
 
 initI18n();
 loadFonts();
+hideBrowserMenu();
 
 // Typed-question box (small, focusable window). Owned by WP1; strings by WP6;
 // the ask loop (Enter → read the window → brain → point or say why not) by WP5.
@@ -64,6 +66,7 @@ function QuestionWindow() {
   const [view, setView] = useState<View | null>(null);
   const [last, setLast] = useState<Outcome["timings"]>(undefined);
   const [guide, setGuide] = useState(false);
+  const [shortcut, setShortcut] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const box = useRef<HTMLElement>(null);
 
@@ -93,6 +96,13 @@ function QuestionWindow() {
     };
   }, []);
 
+  useEffect(() => {
+    invoke<QuestionShortcut>("question_shortcut").then(
+      (s) => setShortcut(s.name),
+      () => {},
+    );
+  }, []);
+
   const say = (o: Outcome) => {
     if (!boxSpeaks(o)) return;
     const speechLang = isLanguage(o.language) ? o.language : lang;
@@ -106,6 +116,22 @@ function QuestionWindow() {
   const selectAsked = () => {
     selectQuestion.current = input.current?.value === lastAsked.current;
   };
+
+  // Put away with the shortcut or Alt+F4: the question was dropped, as with Esc.
+  useEffect(() => {
+    const un = getCurrentWebviewWindow().listen(
+      "isensei://question-closed",
+      () => {
+        setBusy(null);
+        setView(null);
+        // New typing replaces a question that was asked, not one never sent.
+        if (input.current?.value === lastAsked.current) input.current.select();
+      },
+    );
+    return () => {
+      un.then((f) => f());
+    };
+  }, []);
 
   // While a guide runs this box is hidden, but its page still reads each step aloud.
   useEffect(() => {
@@ -327,7 +353,7 @@ function QuestionWindow() {
               <Key k="Esc" action={t("question.hintClose")} />
             </>
           )}
-          <Key k="Ctrl+Shift+Space" action={t("question.hintOpen")} />
+          {shortcut && <Key k={shortcut} action={t("question.hintOpen")} />}
         </span>
         <button
           type="button"

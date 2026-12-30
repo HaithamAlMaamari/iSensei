@@ -1686,3 +1686,332 @@ fn a_button_of_the_window_on_top_listed_with_the_apps_is_no_change() {
     // Something else changed too: a new look.
     assert_eq!(run(moved_by(1)).1, 1);
 }
+
+/// Models that take `secs` to answer. What the person does meanwhile waits, as on a PC.
+struct Slow<'a> {
+    fake: &'a Fake,
+    replies: Replies,
+    secs: u64,
+}
+impl Brain for Slow<'_> {
+    fn point_ask(&self, params: Value) -> Result<Value, SidecarError> {
+        let until = self.fake.now.get() + Duration::from_secs(self.secs);
+        self.fake.now.set(until);
+        self.replies.point_ask(params)
+    }
+}
+
+/// Sum is pressed at 3 s, and the models think about the next step until about 9 s.
+fn while_thinking(acts: Vec<(f64, Act)>, replies: Vec<Value>) -> (Fake, Replies) {
+    let mut all = vec![(3.0, press(SUM))];
+    all.extend(acts);
+    let fake = Fake::new(all);
+    let q = Question {
+        text: "make it bold".into(),
+        target: Target::Handle(7),
+        prefetched: None,
+        guide: None,
+        guiding: true,
+    };
+    let out = flow::run(&fake, &Replies::new(vec![sum()]), &q, &mut |_| {});
+    let brain = Slow {
+        fake: &fake,
+        replies: Replies::new(replies),
+        secs: 5,
+    };
+    guide::run(&fake, &brain, "make it bold", &window(), out, true);
+    let asked = brain.replies;
+    (fake, asked)
+}
+
+#[test]
+fn next_while_the_models_think_does_not_skip_the_step_they_answer_with() {
+    let words = json!({"action": "none", "language": "en", "explanation": "Press Ctrl+S.",
+                       "step_in_words": true});
+    for (step, state) in [(bold(), State::Step), (words, State::Words)] {
+        let acts = vec![(6.0, next()), (7.0, next()), (60.0, Act::Stop)];
+        let (fake, brain) = while_thinking(acts, vec![step]);
+        assert_eq!(brain.count(), 1);
+        assert_eq!(fake.states(), [State::Looking, state]);
+    }
+}
+
+#[test]
+fn a_press_while_the_models_think_still_counts() {
+    let acts = vec![(6.0, next()), (7.0, press(BOLD)), (60.0, Act::Stop)];
+    let (fake, brain) = while_thinking(acts, vec![bold(), done()]);
+    assert_eq!(brain.count(), 2);
+    assert_eq!(brain.guide(1)["steps"][1]["name"], "Bold");
+    assert_eq!(fake.last().state, State::Done);
+}
+
+#[test]
+fn stopping_after_next_while_the_models_think_still_stops() {
+    let acts = vec![(6.0, next()), (7.0, Act::Stop)];
+    let (fake, brain) = while_thinking(acts, vec![bold()]);
+    assert_eq!(brain.count(), 1);
+    assert_eq!(fake.states(), [State::Looking]);
+}
+
+/// The desktop is in front between these two moments, because the app's window was
+/// minimized or closed.
+struct Desktop<'a> {
+    fake: &'a Fake,
+    from: Duration,
+    until: Duration,
+    closed: bool,
+}
+
+impl Desktop<'_> {
+    fn shows(&self) -> bool {
+        (self.from..self.until).contains(&self.fake.now.get())
+    }
+}
+
+impl Eyes for Desktop<'_> {
+    fn read(&self, target: Target, opts: &ReadOptions) -> Result<Snapshot, SeeError> {
+        if !self.shows() {
+            return self.fake.read(target, opts);
+        }
+        if self.closed {
+            return Err(SeeError::WindowGone);
+        }
+        let os = FakeOs {
+            window: Some(WindowInfo {
+                minimized: true,
+                ..window()
+            }),
+            nodes: vec![],
+        };
+        read_window(&os, target, opts)
+    }
+    fn foreground(&self) -> Option<u64> {
+        self.fake.foreground().filter(|_| !self.shows())
+    }
+    fn element_at(&self, x: i32, y: i32) -> Result<Option<PointedElement>, SeeError> {
+        if !self.shows() {
+            return self.fake.element_at(x, y);
+        }
+        Ok(Some(PointedElement {
+            node: node("List", "Desktop", Rect::from_xywh(0, 0, 1920, 1080), 0),
+            containers: vec![],
+            window: 1000,
+            process_id: 4242,
+        }))
+    }
+}
+
+impl Stage for Desktop<'_> {
+    fn front(&self) -> Option<WindowInfo> {
+        self.fake.front().filter(|_| !self.shows())
+    }
+    fn wait(&self, most: Duration) -> Option<Event> {
+        self.fake.wait(most)
+    }
+    fn clock(&self) -> Duration {
+        self.fake.clock()
+    }
+    fn running(&self) -> bool {
+        self.fake.running()
+    }
+    fn show(&self, shown: Shown) {
+        self.fake.show(shown);
+    }
+}
+
+/// A guide that starts with Sum, with the desktop in front from 4.1 s until `until`.
+fn on_the_desktop(
+    acts: Vec<(f64, Act)>,
+    until: f64,
+    closed: bool,
+    replies: Vec<Value>,
+) -> (Fake, Replies) {
+    let fake = Fake::new(acts);
+    let q = Question {
+        text: "make it bold".into(),
+        target: Target::Handle(7),
+        prefetched: None,
+        guide: None,
+        guiding: true,
+    };
+    let out = flow::run(&fake, &Replies::new(vec![sum()]), &q, &mut |_| {});
+    let desktop = Desktop {
+        fake: &fake,
+        from: Duration::from_secs_f64(4.1),
+        until: Duration::from_secs_f64(until),
+        closed,
+    };
+    let brain = Replies::new(replies);
+    guide::run(&desktop, &brain, "make it bold", &window(), out, true);
+    (fake, brain)
+}
+
+#[test]
+fn a_minimized_window_is_said_and_pointed_at_again_once_it_is_open() {
+    let acts = vec![(4.0, press((180, 102))), (30.0, press(SUM))];
+    let (fake, brain) = on_the_desktop(acts, 20.0, false, vec![done()]);
+    assert_eq!(
+        fake.states(),
+        [State::Unsure, State::Moved, State::Looking, State::Done]
+    );
+    assert_eq!(fake.shown.borrow()[0].reason, "minimized");
+    let at = fake.shown_at.borrow();
+    assert!(at[0] < Duration::from_secs(7), "{:?}", at[0]);
+    assert!(at[1] < Duration::from_secs(22), "{:?}", at[1]);
+    // Pointing again is free: the one question is the one after the press.
+    assert_eq!(brain.count(), 1);
+}
+
+#[test]
+fn a_closed_app_ends_the_guide() {
+    let by_the_step = vec![(4.0, press(SUM))];
+    let by_its_x = vec![(4.0, press((180, 102)))];
+    let by_the_keyboard = vec![];
+    for (acts, states) in [
+        (by_the_step, vec![State::Looking, State::Stopped]),
+        (by_its_x, vec![State::Looking, State::Stopped]),
+        (by_the_keyboard, vec![State::Unsure, State::Stopped]),
+    ] {
+        let (fake, brain) = on_the_desktop(acts, 1000.0, true, vec![]);
+        assert_eq!(fake.states(), states);
+        assert_eq!(fake.last().reason, "closed");
+        // The pointer doesn't stay on the desktop meanwhile.
+        let first = fake.shown_at.borrow()[0];
+        assert!(first < Duration::from_secs(8), "{first:?}");
+        assert!(fake.clock() < Duration::from_secs(17), "{:?}", fake.clock());
+        assert_eq!(brain.count(), 0);
+    }
+}
+
+#[test]
+fn an_app_closed_while_nothing_was_pointed_at_ends_the_guide() {
+    let unsure = json!({"action": "not_sure", "reason": "disagree", "language": "en"});
+    let fake = Fake::new(vec![(1.0, press(SUM))]);
+    let q = Question {
+        text: "make it bold".into(),
+        target: Target::Handle(7),
+        prefetched: None,
+        guide: None,
+        guiding: true,
+    };
+    let out = flow::run(&fake, &Replies::new(vec![unsure]), &q, &mut |_| {});
+    let desktop = Desktop {
+        fake: &fake,
+        from: Duration::from_secs(5),
+        until: Duration::from_secs(1000),
+        closed: true,
+    };
+    let brain = Replies::new(vec![]);
+    guide::run(&desktop, &brain, "make it bold", &window(), out, false);
+    assert_eq!(fake.states(), [State::Unsure, State::Stopped]);
+    assert_eq!(fake.last().reason, "closed");
+    assert!(fake.clock() < Duration::from_secs(17), "{:?}", fake.clock());
+}
+
+#[test]
+fn an_app_without_a_window_for_a_moment_is_not_closed() {
+    // A sign-in window has gone and the main one comes one, three or nine seconds later.
+    for back in [5.1, 7.0, 13.0] {
+        let acts = vec![(4.0, press(SUM)), (30.0, Act::Stop)];
+        let (fake, brain) = on_the_desktop(acts, back, true, vec![bold()]);
+        assert_eq!(brain.count(), 1, "{back}");
+        assert_eq!(fake.states(), [State::Looking, State::Step], "{back}");
+    }
+}
+
+#[test]
+fn a_window_minimized_while_the_models_think_is_read_again_once_it_is_open() {
+    // The models are asked about the window at about 6 s and take 5 s.
+    for back in [13.0, 30.0] {
+        let fake = Fake::new(vec![(4.0, press(SUM)), (60.0, Act::Stop)]);
+        let q = Question {
+            text: "make it bold".into(),
+            target: Target::Handle(7),
+            prefetched: None,
+            guide: None,
+            guiding: true,
+        };
+        let out = flow::run(&fake, &Replies::new(vec![sum()]), &q, &mut |_| {});
+        let desktop = Desktop {
+            fake: &fake,
+            from: Duration::from_secs(8),
+            until: Duration::from_secs_f64(back),
+            closed: false,
+        };
+        let brain = Slow {
+            fake: &fake,
+            replies: Replies::new(vec![bold(), bold()]),
+            secs: 5,
+        };
+        guide::run(&desktop, &brain, "make it bold", &window(), out, true);
+        assert_eq!(brain.replies.count(), 2, "{back}");
+        assert_eq!(fake.last().state, State::Step, "{back}");
+    }
+}
+
+#[test]
+fn a_dialog_closed_with_enter_is_said_and_asks_nothing() {
+    let dialog = WindowInfo {
+        handle: 8,
+        title: "Page Style".into(),
+        owner_title: "Untitled 1".into(),
+        ..window()
+    };
+    let ok = Rect::from_xywh(104, 104, 16, 16);
+    let fake = Fake::new(vec![
+        (3.0, press(SUM)),
+        (
+            3.2,
+            Act::Screen(
+                dialog,
+                vec![nodes()[0].clone(), node("Button", "OK", ok, 1)],
+            ),
+        ),
+        (12.0, Act::Screen(window(), nodes())),
+        (40.0, Act::Stop),
+    ]);
+    let brain = guide(&fake, vec![sum(), point(1, "OK", "Button", ok)]);
+    assert_eq!(brain.count(), 1);
+    assert_eq!(
+        fake.states(),
+        [State::Looking, State::Looking, State::Step, State::Unsure]
+    );
+    assert_eq!(fake.last().reason, "window_closed");
+}
+
+#[test]
+fn a_password_field_is_told_from_other_fields() {
+    let is_password = |secret: bool| {
+        let fake = Fake::new(vec![]);
+        let mut all = with_field(None);
+        all.last_mut().unwrap().is_password = secret;
+        fake.nodes.replace(all);
+        let q = Question {
+            text: "sign in".into(),
+            target: Target::Handle(7),
+            prefetched: None,
+            guide: None,
+            guiding: true,
+        };
+        let out = flow::run(&fake, &Replies::new(vec![field()]), &q, &mut |_| {});
+        out.pointed.expect("not pointed").around.is_password
+    };
+    assert!(is_password(true));
+    assert!(!is_password(false));
+}
+
+#[test]
+fn a_window_minimized_after_the_step_is_read_once_it_is_open() {
+    let acts = vec![(4.0, press(SUM)), (40.0, Act::Stop)];
+    let (fake, brain) = on_the_desktop(acts, 20.0, false, vec![bold()]);
+    // Nothing was asked about the minimized window.
+    assert_eq!(brain.count(), 1);
+    assert_eq!(
+        fake.states(),
+        [State::Looking, State::Unsure, State::Looking, State::Step]
+    );
+    let shown = fake.shown.borrow();
+    let out = shown[1].outcome.as_ref().expect("no outcome");
+    assert_eq!(out.reason, "window_minimized");
+    assert!(shown[1].looks_again);
+}

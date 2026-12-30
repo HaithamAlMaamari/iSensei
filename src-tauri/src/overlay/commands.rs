@@ -5,7 +5,7 @@
 
 use super::geometry::{self, MonitorRect, Point};
 use super::platform::{self, OverlayPlatform, WindowFlags};
-use super::{PageReport, windows};
+use super::{OverlayState, PageReport, QuestionShortcut, windows};
 use serde::Serialize;
 use tauri::{AppHandle, Manager, WebviewWindow};
 
@@ -50,6 +50,13 @@ pub async fn overlay_test_points(app: AppHandle) -> Result<Vec<Point>, String> {
 #[tauri::command]
 pub async fn hide_question_box(app: AppHandle) -> Result<(), String> {
     windows::hide_question_box(&app).map_err(err)
+}
+
+/// The hotkey that opens the question box. A window can ask before startup has
+/// registered it, so this waits for that.
+#[tauri::command]
+pub async fn question_shortcut(app: AppHandle) -> QuestionShortcut {
+    app.state::<OverlayState>().shortcut.wait().clone()
 }
 
 /// The question box page asks for the height its content needs (logical pixels).

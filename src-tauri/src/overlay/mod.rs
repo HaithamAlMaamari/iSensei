@@ -15,7 +15,7 @@ pub mod windows;
 use geometry::{MonitorRect, Point};
 use platform::OverlayPlatform;
 use serde::Serialize;
-use std::sync::Mutex;
+use std::sync::{Mutex, OnceLock};
 use tauri::{App, AppHandle, Emitter, Manager};
 use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Modifiers, Shortcut, ShortcutState};
 
@@ -24,9 +24,42 @@ pub const FLIGHT_EVENT: &str = "isensei://flight";
 /// Event sent to every overlay window to hide the pointer.
 pub const HIDE_EVENT: &str = "isensei://hide";
 
-/// Placeholder hotkey for the question box: Ctrl+Shift+Space. WP5 owns the final choice.
-pub fn question_shortcut() -> Shortcut {
-    Shortcut::new(Some(Modifiers::CONTROL | Modifiers::SHIFT), Code::Space)
+/// Event sent to the question box when the person puts it away without Esc.
+pub const BOX_CLOSED_EVENT: &str = "isensei://question-closed";
+
+/// The hotkey of the question box: Ctrl+Shift+Space, or Ctrl+Shift+F7 when another app
+/// owns that.
+fn question_shortcuts() -> [NamedShortcut; 2] {
+    let with = Some(Modifiers::CONTROL | Modifiers::SHIFT);
+    [
+        (Shortcut::new(with, Code::Space), "Ctrl+Shift+Space"),
+        (Shortcut::new(with, Code::F7), "Ctrl+Shift+F7"),
+    ]
+}
+
+pub type NamedShortcut = (Shortcut, &'static str);
+
+/// Registers the first of these that no other app owns.
+pub fn register_first(
+    shortcuts: [NamedShortcut; 2],
+    register: impl Fn(Shortcut) -> bool,
+) -> Option<NamedShortcut> {
+    shortcuts.into_iter().find(|(s, _)| register(*s))
+}
+
+/// The hotkey of the question box as registered at startup, for the windows to name.
+#[derive(Debug, Clone, Serialize)]
+pub struct QuestionShortcut {
+    /// `None` when other apps own both.
+    name: Option<&'static str>,
+    tried: [&'static str; 2],
+}
+
+/// Name of the hotkey that opens the question box and stops a guide.
+pub fn question_shortcut_name(app: &AppHandle) -> &'static str {
+    let state = app.state::<OverlayState>();
+    let registered = state.shortcut.get().and_then(|s| s.name);
+    registered.unwrap_or(question_shortcuts()[0].1)
 }
 
 /// What one overlay window's web page reports about itself, to check DPI and size on a real PC.
@@ -41,6 +74,8 @@ pub struct PageReport {
 #[derive(Default)]
 pub struct OverlayState {
     inner: Mutex<Inner>,
+    /// Set once, at startup.
+    shortcut: OnceLock<QuestionShortcut>,
 }
 
 #[derive(Default)]
@@ -106,8 +141,11 @@ pub struct PointNote {
 pub struct GuideNote {
     /// The step is typing into a field: the guide goes on when the typing stops.
     pub typing: bool,
-    /// Name of the "next step" shortcut.
+    /// The step is a password: what is typed can't be told, so only "next" goes on.
+    pub by_hand: bool,
+    /// Names of the shortcuts for the next step and to stop.
     pub next: String,
+    pub stop: String,
     /// The person asked for a guide but presses can't be watched, so this is one answer.
     pub unavailable: bool,
 }
@@ -166,7 +204,6 @@ pub fn show_card(
 
 /// Called once at startup from [`crate::run`].
 pub fn setup(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
-    app.manage(OverlayState::default());
     let handle = app.handle().clone();
     refresh_monitors(&handle)?;
     windows::build_question_box(&handle)?;
@@ -178,7 +215,9 @@ pub fn setup(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
                 {
                     crate::ask::guide_next(app);
                 }
-                if event.state() == ShortcutState::Pressed && *shortcut == question_shortcut() {
+                if event.state() == ShortcutState::Pressed
+                    && question_shortcuts().iter().any(|(s, _)| s == shortcut)
+                {
                     // Opening or closing the box ends the last spoken answer.
                     crate::voice::stop(app);
                     // It also ends a step-by-step guide.
@@ -193,11 +232,19 @@ pub fn setup(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
             })
             .build(),
     )?;
-    if let Err(e) = handle.global_shortcut().register(question_shortcut()) {
-        // Another app may own the hotkey. Open the box at startup instead, so
-        // iSensei can still be asked something. Otherwise the main window (and its
-        // first-run setup) is the only thing shown at start.
-        eprintln!("iSensei: could not register Ctrl+Shift+Space: {e}");
+    let registered = register_first(question_shortcuts(), |s| {
+        handle.global_shortcut().register(s).is_ok()
+    });
+    let shortcut = QuestionShortcut {
+        name: registered.map(|(_, name)| name),
+        tried: question_shortcuts().map(|(_, name)| name),
+    };
+    let _ = handle.state::<OverlayState>().shortcut.set(shortcut);
+    if registered.is_none() {
+        // Other apps own both. Open the box at startup instead, so iSensei can still be
+        // asked something. Otherwise the main window (and its first-run setup) is the
+        // only thing shown at start.
+        eprintln!("iSensei: could not register a shortcut for the question box");
         let monitors = monitors(&handle);
         windows::show_question_box(&handle, monitors.iter().find(|m| m.primary))?;
     }
@@ -209,7 +256,7 @@ pub fn setup(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
 /// typed question never lands in the app underneath.
 fn toggle_question_box(app: &AppHandle) {
     let result = if windows::question_box_focused(app) {
-        windows::hide_question_box(app)
+        close_question_box(app)
     } else {
         let monitors = monitors(app);
         let mouse = app.cursor_position().ok().map(|p| Point::new(p.x, p.y));
@@ -219,6 +266,15 @@ fn toggle_question_box(app: &AppHandle) {
     if let Err(e) = result {
         eprintln!("iSensei: question box: {e}");
     }
+}
+
+/// The person puts the question box away. As with Esc, a question still working is dropped,
+/// so no pointer or voice follows later.
+pub fn close_question_box(app: &AppHandle) -> tauri::Result<()> {
+    crate::ask::cancel(app);
+    app.emit_to(windows::QUESTION_LABEL, BOX_CLOSED_EVENT, ())
+        .ok();
+    windows::hide_question_box(app)
 }
 
 /// Re-read the monitors and make the overlay windows match them.
@@ -340,4 +396,23 @@ fn page_report(app: &AppHandle, label: &str) -> Option<PageReport> {
     let state = app.state::<OverlayState>();
     let inner = state.inner.lock().unwrap_or_else(|e| e.into_inner());
     inner.pages.get(label).cloned()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_hotkey_another_app_owns_is_replaced_by_the_second() {
+        let [first, second] = question_shortcuts();
+        let named = |taken: &[Shortcut]| {
+            register_first(question_shortcuts(), |s| !taken.contains(&s)).map(|(_, name)| name)
+        };
+        assert_eq!(named(&[]), Some("Ctrl+Shift+Space"));
+        assert_eq!(named(&[first.0]), Some("Ctrl+Shift+F7"));
+        assert_eq!(named(&[first.0, second.0]), None);
+        // A guide registers its own beside it.
+        assert!(!crate::ask::is_next_shortcut(&first.0));
+        assert!(!crate::ask::is_next_shortcut(&second.0));
+    }
 }

@@ -144,6 +144,9 @@ export const en = {
     stoppedSteps:
       "That was 15 questions, my limit for one guide. To go on, tick “Guide me step by step” and ask again.",
     unavailable: "I can't guide you step by step right now, only this step.",
+    minimized: "The window is minimized. Open it and I'll point again.",
+    windowClosed: "That window has closed. Press {{next}} and I'll look again.",
+    stoppedClosed: "The app has closed, so I've stopped guiding you.",
   },
   main: {
     sections: "Sections",
@@ -181,6 +184,8 @@ export const en = {
       "Local models only is on, but the Picker or the Checker is still a cloud model, so iSensei can't answer. Choose local ones for both.",
     chooseModels: "Choose models",
     notWindows: "Reading other apps works on Windows only in this version.",
+    hotkeyTaken:
+      "Another program uses {{first}} and {{second}}, so the shortcut doesn't work. Close that program, then restart iSensei.",
   },
   settings: {
     keysTitle: "API keys",

@@ -4,6 +4,11 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
+### Added
+
+- **Open folder** under Company docs and Recorded lessons. It creates the docs folder the first time: iSensei showed its path, but the folder wasn't there. Both lists refresh when you come back to the window.
+- A second shortcut for the question box: when another program owns **Ctrl+Shift+Space**, iSensei uses **Ctrl+Shift+F7**, and names the one that works everywhere. If both are taken, **Before you start** says so. Until now nothing said so, and the box could not be opened again.
+
 ### Changed
 
 - Guide steps come sooner: iSensei reads the window while it checks that the window is still, where it used to read it afterwards, and after typing it reads it during the pause it waits for anyway. If the window changes meanwhile, it is read again.
@@ -19,6 +24,17 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 - iSensei says it isn't sure in two more cases where it used to point, sometimes at the wrong control. One is when the first model found nothing on the whole screen and then only gave way to the other one's choice: it must now be highly confident of it. The other is when the words name the entry beside the one picked, such as "Click Header" with the pointer on Footer in Writer's Page Style window. On the saved answers of the 0.1.5 test, this stops 5 of 15 wrong points and costs 2 right ones.
 - LibreOffice in Arabic: buttons and options of a small window you have moved to the side are no longer missed. LibreOffice marks the ones it reports outside the window as hidden, though they are on the screen. iSensei now shows them to your models where they are drawn.
 - Lists in LibreOffice: rows scrolled out of view are left out. In Writer's **Attributes** window (Find and Replace), LibreOffice calls four such rows shown, and two of them lie on **OK**, so iSensei could point at OK for an attribute that wasn't in view.
+- Secrets on the screen are hidden before long text is shortened. Half a key or card number no longer looked like one, so its start could be sent to your models. A card number, account, ID, key or password in the name of a list row, cell, link or text is painted over in the picture when text recognition missed it. More Arabic field labels count as secret (such as رقم بطاقة الائتمان and رمز المرور), and so do email addresses beside Arabic punctuation and IBANs with dashes or Arabic-Indic digits.
+- With **Local models only**, questions to a model on your computer no longer go through a proxy set in Windows.
+- Asking about something like an API key no longer ends in a long wait when the answer itself holds words such as `api_key=...`. The same goes for full-size windows on 5K to 8K screens.
+- What you type while iSensei works on a question is no longer erased, and after Esc new typing replaces a question you had asked. A question over 2,000 characters is kept and the box says it is too long; the end used to be cut off without a word. Closing the box with the shortcut or Alt+F4 now drops the question, as Esc does; the pointer or the voice could follow later.
+- When iSensei won't point or can't answer, it names the real cause in more cases: only one of the two models could answer, the provider is overloaded, Ollama or LM Studio isn't running, the model's name may be wrong, a table is too big for Writer's grid, or the step's control isn't on the screen. Messages about a finished setup no longer stay in the box.
+- Fewer false "Careful" lines: converting text or units, presentations, scanning, unsubscribing, and Send to Back or Bring Forward no longer count as paying, sending or deleting.
+- Arabic answers keep formulas, negative numbers and English names in the right order, stay right-to-left when they start with an English word, and always show 1, 2, 3. Lists and paths in the main window read in order too, and dropdowns no longer cut the dots off ي.
+- The bubble wraps long names and isn't cut at the edge of narrow screens. The question box opens centred on a screen with another scaling.
+- Guides: pressing **Ctrl+Shift+Enter** while iSensei is thinking no longer skips the step that comes next. When you minimize or close the app, or close a dialog with Enter, the guide says so; it used to leave the pointer on the desktop or tell you to scroll. The first step of some lessons is no longer read aloud twice.
+- Setup finishes when both models run on your computer, and says "You're ready" only after each has answered a test. **Local models only** with a cloud model still chosen now says so. Settings: "Saved." shows again, two keys can be saved one after the other, a changed model no longer keeps the old "Works.", a mistyped Azure region says so and no longer keeps you from turning the voice off, and an ElevenLabs key can be added from the Arabic interface.
+- Settings files saved by Notepad are read, and one in another encoding no longer stops iSensei from starting.
 
 ## [0.1.5] - 2026-12-24
 

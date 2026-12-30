@@ -92,12 +92,13 @@ export function noteLines(note: PointNote): NoteLine[] {
     out.push({ kind: "small", key: "answer.sourceGuess" });
   }
   if (note.guide && !note.guide.unavailable) {
-    if (note.guide.typing) out.push({ kind: "notice", key: "guide.typing" });
-    out.push({
-      kind: "small",
-      key: "guide.keys",
-      options: guideKeys(note.guide.next),
-    });
+    const keys = guideKeys(note.guide);
+    if (note.guide.byHand) {
+      out.push({ kind: "notice", key: "guide.nextWhenDone", options: keys });
+    } else {
+      if (note.guide.typing) out.push({ kind: "notice", key: "guide.typing" });
+      out.push({ kind: "small", key: "guide.keys", options: keys });
+    }
   } else {
     if (note.guide) out.push({ kind: "notice", key: "guide.unavailable" });
     out.push({ kind: "small", key: "answer.youClick" });

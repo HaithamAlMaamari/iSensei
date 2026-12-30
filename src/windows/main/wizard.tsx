@@ -104,6 +104,8 @@ type CheckState = "checking" | "ok" | "missing" | CmdError;
 interface WizardProps {
   models: ModelsInfo;
   keys: KeysStatus;
+  /** Opens the question box; `null` when no shortcut could be had ("Before you start" says so). */
+  shortcut: string | null;
   arabicOcrMissing: boolean;
   /** Arabic answers would go unheard: no Arabic voice and no cloud voice. */
   arabicVoiceMissing: boolean;
@@ -126,6 +128,7 @@ export function SetupWizard(props: WizardProps) {
 function WizardSteps({
   models,
   keys,
+  shortcut,
   arabicOcrMissing,
   arabicVoiceMissing,
   onStored,
@@ -291,9 +294,11 @@ function WizardSteps({
               {t("wizard.doneReady")}
             </p>
           )}
-          <p>
-            {t("wizard.doneHow")} <kbd dir="ltr">Ctrl+Shift+Space</kbd>
-          </p>
+          {shortcut && (
+            <p>
+              {t("wizard.doneHow")} <kbd dir="ltr">{shortcut}</kbd>
+            </p>
+          )}
           {arabicOcrMissing && (
             <p className="note" data-tone="warn">
               {t("wizard.doneOcr")}

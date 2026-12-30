@@ -35,6 +35,7 @@ const card = (
   language: "en",
   outcome: o && { ...outcome, ...o },
   next: "Ctrl+Shift+Enter",
+  stop: "Ctrl+Shift+Space",
 });
 const said = (c: GuideCard) =>
   cardLines(c, "en").map((l) => ("text" in l ? l.text : l.key));
@@ -130,7 +131,35 @@ describe("guide card", () => {
     ]);
   });
 
+  it("says that the window is minimized, never to ask again", () => {
+    expect(said(card("unsure", null, "minimized"))).toEqual([
+      "guide.minimized",
+      "guide.keys",
+    ]);
+    // Read for the next question, or minimized while the models were thinking.
+    for (const o of [
+      { kind: "cannot_see" as const, reason: "window_minimized" },
+      { kind: "changed" as const, reason: "minimized" },
+    ]) {
+      const c = card("unsure", o);
+      expect(said(c)).toEqual(["guide.minimized", "guide.lookAgain"]);
+      expect(said({ ...c, looksAgain: true })).toEqual([
+        "guide.minimized",
+        "guide.keys",
+      ]);
+    }
+  });
+
+  it("says that the control's window has closed", () => {
+    expect(said(card("unsure", null, "window_closed"))).toEqual([
+      "guide.windowClosed",
+    ]);
+  });
+
   it("says why it stopped", () => {
+    expect(said(card("stopped", null, "closed"))).toEqual([
+      "guide.stoppedClosed",
+    ]);
     expect(said(card("stopped", null, "idle"))).toEqual(["guide.stoppedIdle"]);
     expect(
       said(card("stopped", { kind: "cannot_see", reason: "window_private" })),
