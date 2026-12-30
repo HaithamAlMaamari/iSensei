@@ -1,0 +1,72 @@
+# iSensei lesson. Steps say what each control is, never where it was on screen.
+# Edit the wording freely; see docs/lessons.md for the format.
+format = 1
+id = "writer-top-margin-en"
+recorded = "2026-12-30"
+
+[app]
+name = "LibreOffice Writer"
+module = "writer"
+process = "soffice.bin"
+
+[title]
+en = "Make the top margin bigger"
+ar = "تكبير الهامش العلوي"
+
+[questions]
+en = ["make the space at the top of the page bigger", "change the top margin"]
+ar = ["كيف أكبر المسافة أعلى الصفحة", "تغيير الهامش العلوي"]
+
+[[steps]]
+action = "click"
+say.en = "Open the \"Format\" menu."
+say.ar = "افتح قائمة «Format»."
+[steps.target]
+name = "Format"
+control_type = "MenuItem"
+image = "step-1.png"
+shown_at_start = true
+
+[[steps]]
+action = "click"
+say.en = "Choose \"Page Style...\"."
+say.ar = "اختر «Page Style...»."
+[steps.target]
+name = "Page Style..."
+control_type = "MenuItem"
+containers = ["Format"]
+image = "step-2.png"
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Open the \"Page\" tab."
+say.ar = "افتح تبويب «Page»."
+[steps.target]
+name = "Page"
+control_type = "ListItem"
+containers = ["Page Style: Default Page Style"]
+image = "step-3.png"
+shown_at_start = false
+
+[[steps]]
+action = "type"
+say.en = "Set \"Top:\" to the size you want."
+say.ar = "اضبط «Top:» على المسافة التي تريدها."
+[steps.target]
+name = "Top:"
+control_type = "Spinner"
+containers = ["Margins", "Page Style: Default Page Style"]
+image = "step-4.png"
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Click \"OK\"."
+say.ar = "اضغط «OK»."
+[steps.target]
+name = "OK"
+control_type = "Button"
+containers = ["Page Style: Default Page Style"]
+image = "step-5.png"
+shown_at_start = false

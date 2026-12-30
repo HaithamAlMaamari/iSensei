@@ -27,7 +27,7 @@ from typing import Any, Literal
 
 from isensei_sidecar.lessons import Lesson, LessonError, Lessons, Library, load_lesson
 from isensei_sidecar.lessons.library import same_app
-from isensei_sidecar.lessons.match import TargetMatch, current_step
+from isensei_sidecar.lessons.match import TargetMatch, current_step, needs_step_question
 from isensei_sidecar.point import PointRequest
 from isensei_sidecar.point.types import Candidate
 
@@ -37,6 +37,9 @@ from isensei_bench.model import Screen
 from isensei_bench.run import git_commit
 
 LESSONS_DIR = DATA_DIR / "lessons"
+# Lessons used with the app in the other language, a set of their own: the lessons above
+# are offered to the models together, so adding to them would change every request.
+SETS = {"main": LESSONS_DIR, "languages": DATA_DIR / "lesson-languages"}
 KINDS = (
     "right_state",
     "other_language",
@@ -53,9 +56,9 @@ STAGES = {
 }
 # Processes that run several apps; there the module is the bench app id (calc, writer).
 SHARED_PROCESSES = {"soffice.bin"}
-# Rough ceiling per live case: two short lesson picks plus one pointing round on a new
+# Rough ceiling per live case: two short text rounds plus one pointing round on a new
 # screen (cache cold). Repeats on the same screen cost less.
-LIVE_CENTS_PER_CASE = 4.0
+LIVE_CENTS_PER_CASE = 5.0
 CAP_DOLLARS = 12.0
 MAX_MISSING = 3  # replies that never came, in a row, before a run stops
 SCHEMA = "isensei.bench.lessons.results/1"
@@ -144,6 +147,12 @@ def reaches_lesson(lesson: Lesson, screen: Screen) -> bool:
     return process_of(screen).casefold() == lesson.process.casefold() and same_app(
         lesson, module_of(screen)
     )
+
+
+def other_language(lesson: Lesson, case: LessonCase) -> bool:
+    """The app is in another language than the lesson was recorded in."""
+    recorded = lesson.ui_language or ("ar" if lesson.id.endswith("-ar") else "en")
+    return not case.screen.endswith(f".{recorded}")
 
 
 def score(expect: int | None, pointed: int | None) -> Verdict:
@@ -282,9 +291,9 @@ def _picks(o: Outcome) -> str:
     for r in rounds:
         said = []
         for p in r.get("picks", []):
-            what = p.get("error") or (
-                p.get("lesson") if r.get("kind") == "lesson" else p.get("box")
-            )
+            kind = r.get("kind")
+            key = kind if kind in ("lesson", "lesson_step") else "box"
+            what = p.get("error") or p.get(key)
             said.append(f"{p.get('role')} {what if what is not None else 'none'}")
         out.append(f"{r.get('kind')}: {', '.join(said)}")
     return "; ".join(out)
@@ -360,14 +369,22 @@ def proposals(ts: TestSet, lessons: dict[str, Lesson], cases: list[LessonCase]) 
     """Free check of the product path's first half: for each case that should point,
     does the local step finder propose the right step to the models? A wrong proposal
     can't cause a wrong point by itself (the models must agree on that step's control
-    and judge that it fits), but it turns a right answer into a refusal."""
+    and judge that it fits), but it turns a right answer into a refusal. With the app in
+    another language than the lesson both models are asked for the step first; those cases
+    are counted apart."""
     good: Counter[str] = Counter()
     total: Counter[str] = Counter()
+    asked: Counter[str] = Counter()
     misses: list[str] = []
     for c in cases:
         if c.expect is None:
             continue
-        idx, _ = _proposal(lessons[c.lesson], screen_of(ts, c), c)
+        lesson, screen = lessons[c.lesson], screen_of(ts, c)
+        idx, found = _proposal(lesson, screen, c)
+        cands = tuple(Candidate.from_json(x) for x in screen.candidates)
+        if needs_step_question(lesson, cands, found):
+            asked[c.lang] += 1
+            continue
         total[c.lang] += 1
         if idx + 1 == c.step:
             good[c.lang] += 1
@@ -377,6 +394,8 @@ def proposals(ts: TestSet, lessons: dict[str, Lesson], cases: list[LessonCase]) 
     for lang in sorted(total):
         rate = good[lang] / total[lang]
         lines.append(f"- {lang}: right step {good[lang]} of {total[lang]} = {rate:.1%}")
+    for lang in sorted(asked):
+        lines.append(f"- {lang}: {asked[lang]} more where both models are asked for the step")
     if misses:
         lines += ["", "Wrong step proposed:", *misses]
     return "\n".join(lines)

@@ -1,0 +1,945 @@
+# Lessons used in the other app language: each lesson was recorded with the app in one
+# language (the end of its id says which) and is asked with the app in the other one. The
+# lessons read as the recorder writes them: no ui_language, small pictures, and step words
+# that name controls as the app showed them while recording. right_state cases ask, in the
+# lesson's own language, with a menu open. Keys as in ../lessons/cases.toml.
+
+[[case]]
+lesson = "calc-currency-en"
+screen = "calc/main.ar"
+lang = "ar"
+expect = 9
+step = 1
+kind = "other_language"
+
+[[case]]
+lesson = "calc-currency-en"
+screen = "calc/menu_format.ar"
+lang = "ar"
+expect = 86
+step = 2
+kind = "other_language"
+
+[[case]]
+lesson = "calc-currency-en"
+screen = "calc/fc_numbers.ar"
+lang = "ar"
+expect = 20
+step = 3
+kind = "other_language"
+
+[[case]]
+lesson = "calc-currency-en"
+screen = "calc/fc_numbers.ar"
+lang = "ar"
+expect = 20
+step = 3
+kind = "after_pointing"
+after = 2
+
+[[case]]
+lesson = "calc-currency-en"
+screen = "calc/fc_alignment.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-currency-en"
+screen = "calc/sort.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-currency-en"
+screen = "calc/find_replace.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-currency-en"
+screen = "calc/chart_wizard.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-currency-en"
+screen = "calc/menu_format.en"
+lang = "en"
+expect = 84
+step = 2
+kind = "right_state"
+
+[[case]]
+lesson = "calc-currency-ar"
+screen = "calc/main.en"
+lang = "en"
+expect = 9
+step = 1
+kind = "other_language"
+
+[[case]]
+lesson = "calc-currency-ar"
+screen = "calc/menu_format.en"
+lang = "en"
+expect = 84
+step = 2
+kind = "other_language"
+
+[[case]]
+lesson = "calc-currency-ar"
+screen = "calc/fc_numbers.en"
+lang = "en"
+expect = 20
+step = 3
+kind = "other_language"
+
+[[case]]
+lesson = "calc-currency-ar"
+screen = "calc/fc_numbers.en"
+lang = "en"
+expect = 20
+step = 3
+kind = "after_pointing"
+after = 2
+
+[[case]]
+lesson = "calc-currency-ar"
+screen = "calc/fc_alignment.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-currency-ar"
+screen = "calc/sort.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-currency-ar"
+screen = "calc/find_replace.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-currency-ar"
+screen = "calc/chart_wizard.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-currency-ar"
+screen = "calc/menu_format.ar"
+lang = "ar"
+expect = 86
+step = 2
+kind = "right_state"
+
+[[case]]
+lesson = "calc-outer-border-en"
+screen = "calc/main.ar"
+lang = "ar"
+expect = 9
+step = 1
+kind = "other_language"
+
+[[case]]
+lesson = "calc-outer-border-en"
+screen = "calc/menu_format.ar"
+lang = "ar"
+expect = 86
+step = 2
+kind = "other_language"
+
+[[case]]
+lesson = "calc-outer-border-en"
+screen = "calc/fc_numbers.ar"
+lang = "ar"
+expect = 28
+step = 3
+kind = "other_language"
+
+[[case]]
+lesson = "calc-outer-border-en"
+screen = "calc/fc_alignment.ar"
+lang = "ar"
+expect = 19
+step = 3
+kind = "other_language"
+
+[[case]]
+lesson = "calc-outer-border-en"
+screen = "calc/fc_borders.ar"
+lang = "ar"
+expect = 11
+step = 4
+kind = "other_language"
+
+[[case]]
+lesson = "calc-outer-border-en"
+screen = "calc/fc_borders.ar"
+lang = "ar"
+expect = 11
+step = 4
+kind = "after_pointing"
+after = 3
+
+[[case]]
+lesson = "calc-outer-border-en"
+screen = "calc/sort.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-outer-border-en"
+screen = "calc/find_replace.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-outer-border-en"
+screen = "calc/chart_wizard.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-outer-border-en"
+screen = "calc/menu_format.en"
+lang = "en"
+expect = 84
+step = 2
+kind = "right_state"
+
+[[case]]
+lesson = "calc-outer-border-ar"
+screen = "calc/main.en"
+lang = "en"
+expect = 9
+step = 1
+kind = "other_language"
+
+[[case]]
+lesson = "calc-outer-border-ar"
+screen = "calc/menu_format.en"
+lang = "en"
+expect = 84
+step = 2
+kind = "other_language"
+
+[[case]]
+lesson = "calc-outer-border-ar"
+screen = "calc/fc_numbers.en"
+lang = "en"
+expect = 28
+step = 3
+kind = "other_language"
+
+[[case]]
+lesson = "calc-outer-border-ar"
+screen = "calc/fc_alignment.en"
+lang = "en"
+expect = 19
+step = 3
+kind = "other_language"
+
+[[case]]
+lesson = "calc-outer-border-ar"
+screen = "calc/fc_borders.en"
+lang = "en"
+expect = 11
+step = 4
+kind = "other_language"
+
+[[case]]
+lesson = "calc-outer-border-ar"
+screen = "calc/fc_borders.en"
+lang = "en"
+expect = 11
+step = 4
+kind = "after_pointing"
+after = 3
+
+[[case]]
+lesson = "calc-outer-border-ar"
+screen = "calc/sort.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-outer-border-ar"
+screen = "calc/find_replace.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-outer-border-ar"
+screen = "calc/chart_wizard.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-outer-border-ar"
+screen = "calc/menu_format.ar"
+lang = "ar"
+expect = 86
+step = 2
+kind = "right_state"
+
+[[case]]
+lesson = "calc-replace-word-en"
+screen = "calc/main.ar"
+lang = "ar"
+expect = 6
+step = 1
+kind = "other_language"
+
+[[case]]
+lesson = "calc-replace-word-en"
+screen = "calc/find_replace.ar"
+lang = "ar"
+expect = 3
+step = 3
+kind = "other_language"
+
+[[case]]
+lesson = "calc-replace-word-en"
+screen = "calc/sort.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-replace-word-en"
+screen = "calc/fc_numbers.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-replace-word-en"
+screen = "calc/chart_wizard.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-replace-word-ar"
+screen = "calc/main.en"
+lang = "en"
+expect = 6
+step = 1
+kind = "other_language"
+
+[[case]]
+lesson = "calc-replace-word-ar"
+screen = "calc/find_replace.en"
+lang = "en"
+expect = 3
+step = 3
+kind = "other_language"
+
+[[case]]
+lesson = "calc-replace-word-ar"
+screen = "calc/sort.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-replace-word-ar"
+screen = "calc/fc_numbers.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-replace-word-ar"
+screen = "calc/chart_wizard.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-sort-newest-en"
+screen = "calc/main.ar"
+lang = "ar"
+expect = 12
+step = 1
+kind = "other_language"
+
+[[case]]
+lesson = "calc-sort-newest-en"
+screen = "calc/menu_data.ar"
+lang = "ar"
+expect = 25
+step = 2
+kind = "other_language"
+
+[[case]]
+lesson = "calc-sort-newest-en"
+screen = "calc/menu_data.ar"
+lang = "ar"
+expect = 25
+step = 2
+kind = "after_pointing"
+after = 1
+
+[[case]]
+lesson = "calc-sort-newest-en"
+screen = "calc/sort.ar"
+lang = "ar"
+expect = 9
+step = 3
+kind = "after_pointing"
+after = 2
+
+[[case]]
+lesson = "calc-sort-newest-en"
+screen = "calc/fc_numbers.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-sort-newest-en"
+screen = "calc/find_replace.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-sort-newest-en"
+screen = "calc/menu_data.en"
+lang = "en"
+expect = 24
+step = 2
+kind = "right_state"
+
+[[case]]
+lesson = "calc-sort-newest-ar"
+screen = "calc/main.en"
+lang = "en"
+expect = 12
+step = 1
+kind = "other_language"
+
+[[case]]
+lesson = "calc-sort-newest-ar"
+screen = "calc/menu_data.en"
+lang = "en"
+expect = 24
+step = 2
+kind = "other_language"
+
+[[case]]
+lesson = "calc-sort-newest-ar"
+screen = "calc/menu_data.en"
+lang = "en"
+expect = 24
+step = 2
+kind = "after_pointing"
+after = 1
+
+[[case]]
+lesson = "calc-sort-newest-ar"
+screen = "calc/sort.en"
+lang = "en"
+expect = 9
+step = 3
+kind = "after_pointing"
+after = 2
+
+[[case]]
+lesson = "calc-sort-newest-ar"
+screen = "calc/fc_numbers.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-sort-newest-ar"
+screen = "calc/find_replace.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "calc-sort-newest-ar"
+screen = "calc/menu_data.ar"
+lang = "ar"
+expect = 25
+step = 2
+kind = "right_state"
+
+[[case]]
+lesson = "writer-word-count-en"
+screen = "writer/main.ar"
+lang = "ar"
+expect = 13
+step = 1
+kind = "other_language"
+
+[[case]]
+lesson = "writer-word-count-en"
+screen = "writer/tools_menu.ar"
+lang = "ar"
+expect = 76
+step = 2
+kind = "other_language"
+
+[[case]]
+lesson = "writer-word-count-en"
+screen = "writer/tools_menu.ar"
+lang = "ar"
+expect = 76
+step = 2
+kind = "after_pointing"
+after = 1
+
+[[case]]
+lesson = "writer-word-count-en"
+screen = "writer/find_empty.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-word-count-en"
+screen = "writer/insert_table.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-word-count-en"
+screen = "writer/page.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-word-count-en"
+screen = "writer/tools_menu.en"
+lang = "en"
+expect = 74
+step = 2
+kind = "right_state"
+
+[[case]]
+lesson = "writer-word-count-ar"
+screen = "writer/main.en"
+lang = "en"
+expect = 13
+step = 1
+kind = "other_language"
+
+[[case]]
+lesson = "writer-word-count-ar"
+screen = "writer/tools_menu.en"
+lang = "en"
+expect = 74
+step = 2
+kind = "other_language"
+
+[[case]]
+lesson = "writer-word-count-ar"
+screen = "writer/tools_menu.en"
+lang = "en"
+expect = 74
+step = 2
+kind = "after_pointing"
+after = 1
+
+[[case]]
+lesson = "writer-word-count-ar"
+screen = "writer/find_empty.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-word-count-ar"
+screen = "writer/insert_table.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-word-count-ar"
+screen = "writer/page.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-word-count-ar"
+screen = "writer/tools_menu.ar"
+lang = "ar"
+expect = 76
+step = 2
+kind = "right_state"
+
+[[case]]
+lesson = "writer-top-margin-en"
+screen = "writer/main.ar"
+lang = "ar"
+expect = 9
+step = 1
+kind = "other_language"
+
+[[case]]
+lesson = "writer-top-margin-en"
+screen = "writer/menu_format.ar"
+lang = "ar"
+expect = 90
+step = 2
+kind = "other_language"
+
+[[case]]
+lesson = "writer-top-margin-en"
+screen = "writer/page_general.ar"
+lang = "ar"
+expect = 4
+step = 3
+kind = "other_language"
+
+[[case]]
+lesson = "writer-top-margin-en"
+screen = "writer/page_dialog.ar"
+lang = "ar"
+expect = 37
+step = 4
+kind = "other_language"
+
+[[case]]
+lesson = "writer-top-margin-en"
+screen = "writer/page_dialog.ar"
+lang = "ar"
+expect = 37
+step = 4
+kind = "after_pointing"
+after = 3
+
+[[case]]
+lesson = "writer-top-margin-en"
+screen = "writer/find_empty.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-top-margin-en"
+screen = "writer/paragraph.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-top-margin-en"
+screen = "writer/insert_table.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-top-margin-en"
+screen = "writer/menu_format.en"
+lang = "en"
+expect = 87
+step = 2
+kind = "right_state"
+
+[[case]]
+lesson = "writer-top-margin-ar"
+screen = "writer/main.en"
+lang = "en"
+expect = 9
+step = 1
+kind = "other_language"
+
+[[case]]
+lesson = "writer-top-margin-ar"
+screen = "writer/menu_format.en"
+lang = "en"
+expect = 87
+step = 2
+kind = "other_language"
+
+[[case]]
+lesson = "writer-top-margin-ar"
+screen = "writer/page_general.en"
+lang = "en"
+expect = 4
+step = 3
+kind = "other_language"
+
+[[case]]
+lesson = "writer-top-margin-ar"
+screen = "writer/page_dialog.en"
+lang = "en"
+expect = 36
+step = 4
+kind = "other_language"
+
+[[case]]
+lesson = "writer-top-margin-ar"
+screen = "writer/page_dialog.en"
+lang = "en"
+expect = 36
+step = 4
+kind = "after_pointing"
+after = 3
+
+[[case]]
+lesson = "writer-top-margin-ar"
+screen = "writer/find_empty.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-top-margin-ar"
+screen = "writer/paragraph.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-top-margin-ar"
+screen = "writer/insert_table.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-top-margin-ar"
+screen = "writer/menu_format.ar"
+lang = "ar"
+expect = 90
+step = 2
+kind = "right_state"
+
+[[case]]
+lesson = "writer-replace-word-en"
+screen = "writer/main.ar"
+lang = "ar"
+expect = 6
+step = 1
+kind = "other_language"
+
+[[case]]
+lesson = "writer-replace-word-en"
+screen = "writer/find_empty.ar"
+lang = "ar"
+expect = 3
+step = 3
+kind = "other_language"
+
+[[case]]
+lesson = "writer-replace-word-en"
+screen = "writer/page.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-replace-word-en"
+screen = "writer/paragraph.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-replace-word-en"
+screen = "writer/insert_table.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-replace-word-ar"
+screen = "writer/main.en"
+lang = "en"
+expect = 6
+step = 1
+kind = "other_language"
+
+[[case]]
+lesson = "writer-replace-word-ar"
+screen = "writer/find_empty.en"
+lang = "en"
+expect = 3
+step = 3
+kind = "other_language"
+
+[[case]]
+lesson = "writer-replace-word-ar"
+screen = "writer/page.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-replace-word-ar"
+screen = "writer/paragraph.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-replace-word-ar"
+screen = "writer/insert_table.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-hidden-text-en"
+screen = "writer/main.ar"
+lang = "ar"
+expect = 9
+step = 1
+kind = "other_language"
+
+[[case]]
+lesson = "writer-hidden-text-en"
+screen = "writer/menu_format.ar"
+lang = "ar"
+expect = 82
+step = 2
+kind = "other_language"
+
+[[case]]
+lesson = "writer-hidden-text-en"
+screen = "writer/font_effects.ar"
+lang = "ar"
+expect = 26
+step = 4
+kind = "other_language"
+
+[[case]]
+lesson = "writer-hidden-text-en"
+screen = "writer/page.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-hidden-text-en"
+screen = "writer/find_empty.ar"
+lang = "ar"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-hidden-text-en"
+screen = "writer/menu_format.en"
+lang = "en"
+expect = 79
+step = 2
+kind = "right_state"
+
+[[case]]
+lesson = "writer-hidden-text-ar"
+screen = "writer/main.en"
+lang = "en"
+expect = 9
+step = 1
+kind = "other_language"
+
+[[case]]
+lesson = "writer-hidden-text-ar"
+screen = "writer/menu_format.en"
+lang = "en"
+expect = 79
+step = 2
+kind = "other_language"
+
+[[case]]
+lesson = "writer-hidden-text-ar"
+screen = "writer/font_effects.en"
+lang = "en"
+expect = 26
+step = 4
+kind = "other_language"
+
+[[case]]
+lesson = "writer-hidden-text-ar"
+screen = "writer/page.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-hidden-text-ar"
+screen = "writer/find_empty.en"
+lang = "en"
+expect = "none"
+step = 0
+kind = "wrong_state"
+
+[[case]]
+lesson = "writer-hidden-text-ar"
+screen = "writer/menu_format.ar"
+lang = "ar"
+expect = 82
+step = 2
+kind = "right_state"
