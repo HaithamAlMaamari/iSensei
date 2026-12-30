@@ -37,6 +37,17 @@ def test_load_user_file(tmp_path: Path) -> None:
     assert config.summary()["providers"]["local"]["local"] is True
 
 
+def test_a_file_from_notepad(tmp_path: Path) -> None:
+    path = tmp_path / "models.toml"
+    path.write_text("# نماذجي\n" + GOOD, encoding="utf-8-sig")  # with a byte order mark
+    assert list(load_config(path).roles) == ["picker"]
+    for other in ("utf-16", "utf-16-le", "cp1256"):
+        path.write_bytes(("# نماذجي\n" + GOOD).encode(other))
+        with pytest.raises(AdapterError) as info:
+            load_config(path)
+        assert info.value.code == "config" and str(path) in info.value.message
+
+
 def test_env_var_points_at_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     path = tmp_path / "models.toml"
     path.write_text(GOOD, encoding="utf-8")

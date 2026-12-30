@@ -16,7 +16,9 @@ import base64
 import getpass
 import json
 import logging
+import os
 import sys
+import threading
 from pathlib import Path
 
 from isensei_sidecar import __version__
@@ -33,6 +35,9 @@ from isensei_sidecar.voice import Speaker, VoiceConfig, load_voice_config
 log = logging.getLogger("isensei_sidecar")
 
 _MEDIA = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp"}
+
+# How long the process may take to wind down once the app has quit.
+EXIT_SECONDS = 2.0
 
 
 def _load(path: Path | None) -> ModelsConfig:
@@ -60,8 +65,17 @@ def _serve(config_path: Path | None) -> int:
     methods = build_methods(brain, keys, reload=lambda: load_config(config_path), speaker=speaker)
     log.info("isensei-sidecar %s ready (stdio)", __version__)
     load_ahead(brain.config.kinds_in_use())
-    asyncio.run(Server(methods).serve(sys.stdin.buffer, sys.stdout.buffer))
+    server = Server(methods, on_closed=_leave_soon)
+    asyncio.run(server.serve(sys.stdin.buffer, sys.stdout.buffer))
     return 0
+
+
+def _leave_soon() -> None:
+    """The app quit. Drawing on a big window, a name lookup or a library being loaded can't
+    be cancelled, only left behind."""
+    timer = threading.Timer(EXIT_SECONDS, os._exit, (0,))
+    timer.daemon = True
+    timer.start()
 
 
 def _keys(args: argparse.Namespace) -> int:

@@ -89,11 +89,77 @@ def test_local_server_not_running(brain: Brain, server: FakeServer) -> None:
     server.fail("localhost", httpx2.ConnectError("connection refused"))
     roles = dict(brain.config.roles)
     roles["picker"] = RoleConfig("picker", provider="ollama", model="qwen3.8:27b")
-    brain.config = replace(brain.config, roles=roles)
+    here = replace(brain.config.providers["gemini"], base_url="http://localhost:4000")
+    brain.config = replace(
+        brain.config, roles=roles, providers={**brain.config.providers, "gemini": here}
+    )
     with pytest.raises(AdapterError) as info:
         asyncio.run(brain.ask("picker", question()))
-    assert info.value.code == "unavailable"
+    assert info.value.code == "local_down"
     assert "local model server" in info.value.message
+    assert _code(brain, "checker") == "local_down"
+
+
+@pytest.mark.parametrize(
+    ("host", "role"),
+    [(ANTHROPIC, "picker"), (GEMINI, "checker"), ("api.hcompany.ai", "grounder")],
+)
+def test_no_way_to_a_cloud_provider(brain: Brain, server: FakeServer, host: str, role: str) -> None:
+    server.fail(host, httpx2.ConnectError("getaddrinfo failed"))
+    assert _code(brain, role) == "unavailable"
+
+
+@pytest.mark.parametrize("status", [500, 502, 503, 529])
+@pytest.mark.parametrize(
+    ("host", "role"),
+    [(ANTHROPIC, "picker"), (GEMINI, "checker"), ("api.hcompany.ai", "grounder")],
+)
+def test_a_fault_at_the_provider_is_not_the_persons_connection(
+    brain: Brain, server: FakeServer, host: str, role: str, status: int
+) -> None:
+    server.routes[host] = lambda _r: httpx2.Response(
+        status, json={"error": {"type": "overloaded_error", "message": "Overloaded"}}
+    )
+    assert _code(brain, role) == "overloaded"
+
+
+def test_a_gateway_that_gave_up_waiting_is_a_timeout(brain: Brain, server: FakeServer) -> None:
+    server.routes[ANTHROPIC] = lambda _r: httpx2.Response(504, json={"error": {"message": "x"}})
+    assert _code(brain, "picker") == "timeout"
+
+
+@pytest.mark.parametrize(
+    ("host", "role"),
+    [(ANTHROPIC, "picker"), (GEMINI, "checker"), ("api.hcompany.ai", "grounder")],
+)
+def test_403_tells_a_web_filter_from_the_provider(
+    brain: Brain, server: FakeServer, host: str, role: str
+) -> None:
+    page = "<html><title>Blocked</title>Category: AI. Questions? billing@example.com</html>"
+    server.routes[host] = lambda _r: httpx2.Response(403, html=page)
+    assert _code(brain, role) == "unavailable"
+    for body in (
+        {"error": {"message": "Your API key was reported as leaked.", "status": "DENIED"}},
+        {"error": "Forbidden"},
+    ):
+        server.routes[host] = lambda _r, b=body: httpx2.Response(403, json=b)  # type: ignore[misc]
+        assert _code(brain, role) == "auth"
+    server.routes[host] = lambda _r: httpx2.Response(403, text="Incorrect API key provided")
+    assert _code(brain, role) == "auth"
+
+
+def test_403_for_a_model_is_not_about_the_key(brain: Brain, server: FakeServer) -> None:
+    server.routes["api.hcompany.ai"] = lambda _r: httpx2.Response(
+        403,
+        json={
+            "error": {
+                "message": "Project does not have access to model `gpt-9`",
+                "type": "invalid_request_error",
+                "code": "model_not_found",
+            }
+        },
+    )
+    assert _code(brain, "grounder") == "bad_request"
 
 
 def test_one_role_fails_others_still_answer(brain: Brain, server: FakeServer) -> None:
@@ -103,7 +169,7 @@ def test_one_role_fails_others_still_answer(brain: Brain, server: FakeServer) ->
     )
     picker, checker = asyncio.run(brain.ask_roles(["picker", "checker"], question()))
     assert picker.result is not None
-    assert checker.error is not None and checker.error.code == "unavailable"
+    assert checker.error is not None and checker.error.code == "overloaded"
     assert checker.to_json()["ok"] is False
 
 

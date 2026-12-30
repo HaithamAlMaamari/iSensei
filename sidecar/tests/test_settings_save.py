@@ -1,7 +1,5 @@
 """The settings screen saves model roles to the user's models file (WP9)."""
 
-import asyncio
-import io
 import json
 import tomllib
 from pathlib import Path
@@ -19,7 +17,7 @@ from isensei_sidecar.brain.config import (
 )
 from isensei_sidecar.keys import MemoryStore
 from isensei_sidecar.methods import build_methods
-from isensei_sidecar.rpc import Server
+from tests.conftest import talk
 
 
 def test_toml_round_trip_keeps_everything() -> None:
@@ -66,11 +64,9 @@ def test_bad_changes_are_refused(roles: dict[str, Any], message: str) -> None:
 
 
 def _rpc(brain: Brain, path: Path, *requests: dict[str, Any]) -> dict[Any, Any]:
-    inp = io.BytesIO(b"\n".join(json.dumps(r).encode() for r in requests) + b"\n")
-    out = io.BytesIO()
     methods = build_methods(brain, MemoryStore(), save_path=lambda: path)
-    asyncio.run(Server(methods).serve(inp, out))
-    return {r["id"]: r for r in map(json.loads, out.getvalue().splitlines())}
+    out = talk(methods, *(json.dumps(r).encode() for r in requests))
+    return {r["id"]: r for r in map(json.loads, out.splitlines())}
 
 
 def test_models_save_writes_the_file_and_switches(tmp_path: Path) -> None:

@@ -143,16 +143,36 @@ def _is_bad_key(status: int | None, detail: str, body: Any) -> bool:
     return any(marker in text for marker in _BAD_KEY_MARKERS)
 
 
+def _is_blocked(status: int | None, body: Any) -> bool:
+    """A 403 that isn't the provider's, which answers in JSON: a company's web filter
+    sends a page of its own. ``body`` is text when it wasn't JSON."""
+    if status != 403 or not isinstance(body, str):
+        return False
+    text = body.lower()
+    return not any(marker in text for marker in (*_BILLING_MARKERS, *_BAD_KEY_MARKERS))
+
+
+def cannot_reach(config: ProviderConfig) -> AdapterError:
+    if config.is_local:
+        return AdapterError("local_down", "cannot reach the local model server")
+    return AdapterError("unavailable", "cannot reach the provider")
+
+
 def error_from_status(status: int | None, detail: str, body: Any = None) -> AdapterError:
     """Map an HTTP error from any provider to one of our error codes.
 
-    ``body`` is the parsed error body, when the SDK has one; it carries the
-    provider's own error type, which tells billing apart from bad requests.
+    ``body`` is the parsed error body, when the SDK has one, or its text when it isn't
+    JSON; it carries the provider's own error type, which tells billing apart from bad
+    requests.
     """
+    if _is_blocked(status, body):
+        return AdapterError("unavailable", "something on the network blocked the provider (403)")
     if _is_billing(status, detail, body):
         detail = redact(detail)[:_MAX_ERROR_CHARS]
         return AdapterError("no_credit", f"the provider account has no credit ({status}): {detail}")
     detail = redact(detail)[:_MAX_ERROR_CHARS]
+    if status == 403 and "model_not_found" in _body_text(body):  # OpenAI: no access to it
+        return AdapterError("bad_request", f"request rejected ({status}): {detail}")
     if status in (401, 403) or _is_bad_key(status, detail, body):
         return AdapterError("auth", f"the provider rejected the key ({status}): {detail}")
     if status == 429:
@@ -160,7 +180,7 @@ def error_from_status(status: int | None, detail: str, body: Any = None) -> Adap
     if status in (408, 504):
         return AdapterError("timeout", f"the provider timed out ({status})")
     if status is not None and status >= 500:
-        return AdapterError("unavailable", f"provider error {status}: {detail}")
+        return AdapterError("overloaded", f"provider error {status}: {detail}")
     return AdapterError("bad_request", f"request rejected ({status}): {detail}")
 
 

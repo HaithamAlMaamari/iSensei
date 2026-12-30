@@ -10,7 +10,7 @@ from google.genai import errors as genai_errors
 from google.genai import types
 
 from isensei_sidecar.brain.config import ProviderConfig, RoleConfig, can_think_less
-from isensei_sidecar.brain.providers import error_from_status
+from isensei_sidecar.brain.providers import cannot_reach, error_from_status
 from isensei_sidecar.brain.types import (
     AdapterError,
     ChatRequest,
@@ -75,13 +75,14 @@ class GeminiProvider:
                 config=types.GenerateContentConfig(**config),
             )
         except genai_errors.APIError as exc:
-            raise error_from_status(
-                exc.code, exc.message or exc.status or "", exc.details
-            ) from None
+            body = exc.details
+            if isinstance(body, dict) and set(body) == {"message", "status"}:
+                body = body["message"]  # the SDK's own wrapping of a reply that wasn't JSON
+            raise error_from_status(exc.code, exc.message or exc.status or "", body) from None
         except httpx2.TimeoutException:
             raise AdapterError("timeout", "the provider did not answer in time") from None
         except httpx2.TransportError:
-            raise AdapterError("unavailable", "cannot reach the provider") from None
+            raise cannot_reach(self._config) from None
         finally:
             await self._client.aio.aclose()
 

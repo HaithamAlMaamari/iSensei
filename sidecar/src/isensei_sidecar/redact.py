@@ -10,6 +10,7 @@ from __future__ import annotations
 import logging
 import re
 import threading
+from typing import Any
 
 MASK = "[redacted]"
 
@@ -23,6 +24,9 @@ _PATTERNS = [
         r"(?i)((?:api[_-]?key|x-api-key|x-goog-api-key)[\"']?\s*[:=]\s*[\"']?)[^\s\"',&]{8,}"
     ),
 ]
+
+# A field with one of these names holds a key, whatever the key looks like.
+_KEY_FIELD = re.compile(r"(?i)(?:x-|x-goog-)?api[_-]?key")
 
 # Image data (base64) is never logged: it may be a screenshot.
 _IMAGE_DATA = re.compile(r"[A-Za-z0-9+/=_\-]{200,}")
@@ -64,6 +68,23 @@ def redact(text: str) -> str:
         else:
             text = pattern.sub(MASK, text)
     return text
+
+
+def redact_values(value: Any) -> Any:
+    """``value`` with every string in it redacted. Use it before writing JSON: a mask on
+    the finished line could take a quote or a backslash with it and break the line."""
+    if isinstance(value, str):
+        return redact(value)
+    if isinstance(value, dict):
+        return {
+            redact_values(k): MASK
+            if isinstance(k, str) and isinstance(v, str) and v and _KEY_FIELD.fullmatch(k)
+            else redact_values(v)
+            for k, v in value.items()
+        }
+    if isinstance(value, list | tuple):
+        return [redact_values(v) for v in value]
+    return value
 
 
 class RedactingFilter(logging.Filter):

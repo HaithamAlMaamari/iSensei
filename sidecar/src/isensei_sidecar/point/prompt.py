@@ -107,7 +107,7 @@ _RISK_WORDS: dict[RiskKind, tuple[str, ...]] = {
         "انشر",
         "مشاركة",
         "شارك",
-        "تقديم",
+        "تقديم(?!ي)",  # not "عرض تقديمي", a presentation
     ),
     "pay": (
         r"\bpay",
@@ -124,8 +124,14 @@ _RISK_WORDS: dict[RiskKind, tuple[str, ...]] = {
         "شراء",
         "اشتر",
         "اشترِ",
-        "تحويل",
-        "حوّل",
+        # The same word is used for converting text, units or a file, so only with money or
+        # an account, or alone on a button.
+        "(?:تحويل(?:ات)?|حوّل) (?:(?:إلى|الى|من|بين) |ل)?(?:ال|ل)?"
+        "(?:أموال|اموال|مال|مبلغ|مبالغ|نقود|فلوس|رصيد|راتب|بنك|مصرف|حساب|مستفيد|محفظة)",
+        r"(?:تحويل|حوّل) [\d.,]+ (?:ألف )?(?:درهم|ريال|دولار|يورو|جنيه|دينار)",
+        r"تحويل(?:ات)?\s*$",
+        "(?:تحويل|حوّل) الآن",
+        "حوالة",
         "اشتراك",
         "اشترك",
         "تبرع",
@@ -133,9 +139,22 @@ _RISK_WORDS: dict[RiskKind, tuple[str, ...]] = {
 }
 _RISK_RE = {k: re.compile("|".join(v), re.IGNORECASE) for k, v in _RISK_WORDS.items()}
 
+# Phrases that use one of those words for something harmless: moving a picture in front of
+# or behind the others, scanning paper, ending a subscription.
+_HARMLESS = re.compile(
+    r"\b(?:send|bring|move)"
+    r"(?: (?:it|(?:(?:this|the|my) )?(?:picture|image|photo|shape|object|text box|logo)))?"
+    r" (?:to (?:the )?(?:back|front)|backwards?|forwards?|behind text)\b(?! (?:office|desk))"
+    r"|(?:إرسال|ارسال|أرسل|ارسل)(?: (?:هذه |هذا )?(?:الصورة|الشكل|الكائن|الشعار))?"
+    r" (?:(?:إلى|الى) ال|لل)(?:خلفية|خلف|وراء)\b"
+    r"|مسح (?:ال)?ضوئي"
+    r"|(?:إلغاء|الغاء|ألغي) (?:ال)?اشتراك",
+    re.IGNORECASE,
+)
+
 
 def risk_from_text(*texts: str) -> tuple[RiskKind, ...]:
-    joined = " ".join(texts)
+    joined = _HARMLESS.sub("-", " ".join(texts))
     return tuple(k for k in RISK_KINDS if _RISK_RE[k].search(joined))
 
 

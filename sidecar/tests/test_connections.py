@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field, replace
@@ -18,6 +19,7 @@ from isensei_sidecar.brain.config import builtin_config
 from isensei_sidecar.brain.connections import KeptClient
 from isensei_sidecar.keys import MemoryStore
 from isensei_sidecar.methods import build_methods
+from isensei_sidecar.privacy import is_local_url
 from tests.conftest import KEYS, question
 
 ANSWERS = {
@@ -217,3 +219,49 @@ def test_only_a_provider_a_question_could_call_is_connected_to() -> None:
     connect(Brain(replace(config, providers=here), MemoryStore(KEYS), client=seen.client()))
     connect(Brain(config, MemoryStore(KEYS)))  # keeps no connections
     assert seen.requests == []
+
+
+@pytest.fixture
+def no_proxy_set(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Whatever proxy the machine running the tests has."""
+    for name in [n for n in os.environ if n.lower().endswith("_proxy")]:
+        monkeypatch.delenv(name)
+
+
+@pytest.mark.usefixtures("no_proxy_set")
+@pytest.mark.parametrize("kept_open", [True, False])
+@pytest.mark.parametrize("host", ["127.0.0.1", "localhost"])
+def test_a_local_question_goes_around_the_system_proxy(
+    monkeypatch: pytest.MonkeyPatch, host: str, kept_open: bool
+) -> None:
+    async def go() -> None:
+        async with local() as proxy, local() as here:
+            monkeypatch.setenv("HTTP_PROXY", f"http://127.0.0.1:{proxy.port}")
+            client = KeptClient() if kept_open else None
+            for url, asked in ((f"http://{host}:{here.port}", here), ("http://ai.test", proxy)):
+                brain = brain_at(here, client)
+                providers = {k: replace(p, base_url=url) for k, p in brain.config.providers.items()}
+                brain.config = replace(brain.config, providers=providers)
+                seen = len(proxy.asked)
+                for o in await brain.ask_roles(["picker", "checker"], question()):
+                    assert o.error is None, o.error
+                assert len(asked.asked) == 2
+                assert (len(proxy.asked) > seen) is (asked is proxy)
+            if client is not None:
+                await client.close_for_good()
+
+    asyncio.run(go())
+
+
+@pytest.mark.usefixtures("no_proxy_set")
+def test_every_address_that_counts_as_local_goes_around_the_proxy(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("ALL_PROXY", "http://127.0.0.1:9")
+    client = KeptClient()
+    straight = client._transport
+    for url in ("http://[::1]:11434/v1", "http://127.0.0.2:1/", "https://LOCALHOST/v1"):
+        assert is_local_url(url)
+        assert client._transport_for_url(httpx2.URL(url)) is straight
+    for url in ("https://localhost.example.com/", "https://api.anthropic.com/"):
+        assert client._transport_for_url(httpx2.URL(url)) is not straight

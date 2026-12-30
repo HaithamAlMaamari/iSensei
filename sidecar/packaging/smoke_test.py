@@ -4,7 +4,7 @@ stdio, and load every provider SDK? Standard library only.
     python sidecar/packaging/smoke_test.py path/to/isensei-sidecar.exe [--keychain]
 
 No network call leaves the machine: every provider is pointed at a closed local
-port, so a working build answers "unavailable" for each role. With --keychain it
+port, so a working build answers "local_down" for each role. With --keychain it
 also stores a dummy key for each cloud provider that has none (and removes it
 afterwards), to reach the cloud SDK code paths. Use that on CI or a test VM only.
 """
@@ -110,12 +110,12 @@ def main() -> int:
             )
             codes = {role: r.get("error", {}).get("code") for role, r in reply["results"].items()}
             print("ask:", codes)
-            want = "unavailable" if args.keychain else None
+            want = "local_down" if args.keychain else None
             for role, code in codes.items():
                 # Without --keychain a missing key is fine; an import error is not.
-                if code not in ("unavailable", "no_key") or (want and code != want):
+                if code not in ("local_down", "no_key") or (want and code != want):
                     raise SystemExit(
-                        f"{role}: expected '{want or 'unavailable/no_key'}', got {code}"
+                        f"{role}: expected '{want or 'local_down/no_key'}', got {code}"
                     )
         finally:
             for name in added:

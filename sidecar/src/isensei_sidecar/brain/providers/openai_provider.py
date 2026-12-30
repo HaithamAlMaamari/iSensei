@@ -8,7 +8,7 @@ import httpx2
 import openai
 
 from isensei_sidecar.brain.config import ProviderConfig, RoleConfig
-from isensei_sidecar.brain.providers import error_from_status
+from isensei_sidecar.brain.providers import cannot_reach, error_from_status
 from isensei_sidecar.brain.types import (
     AdapterError,
     ChatRequest,
@@ -81,10 +81,13 @@ class OpenAICompatProvider:
         except openai.APITimeoutError:
             raise AdapterError("timeout", "the provider did not answer in time") from None
         except openai.APIConnectionError:
-            where = "the local model server" if self._config.is_local else "the provider"
-            raise AdapterError("unavailable", f"cannot reach {where}") from None
+            raise cannot_reach(self._config) from None
         except openai.APIStatusError as exc:
-            raise error_from_status(exc.status_code, exc.message, exc.body) from None
+            try:
+                body = exc.response.json()  # the SDK keeps only the inside of "error"
+            except ValueError:
+                body = exc.response.text
+            raise error_from_status(exc.status_code, exc.message, body) from None
         finally:
             await self._client.close()
 
