@@ -328,6 +328,14 @@ pub fn recheck_options() -> ReadOptions {
     }
 }
 
+/// The same with the window's picture, for a window that is still being watched.
+pub fn watch_options() -> ReadOptions {
+    ReadOptions {
+        keep_image: true,
+        ..recheck_options()
+    }
+}
+
 /// Runs the loop once. `progress` is told each phase as it starts.
 pub fn run(
     eyes: &dyn Eyes,

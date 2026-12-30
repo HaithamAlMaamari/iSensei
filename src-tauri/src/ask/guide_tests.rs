@@ -11,7 +11,7 @@ use super::guide::{self, Event, IDLE, MAX_STEPS, Shown, Stage, State};
 use super::tests::{FakeOs, node, nodes, window};
 use crate::see::platform::{PointedElement, SeeError, Target};
 use crate::see::types::{Rect, Snapshot, UiNode, WindowInfo};
-use crate::see::{ReadOptions, read_window};
+use crate::see::{ReadOptions, Reading, Taken, finish_window, read_window, take_window};
 use crate::sidecar::SidecarError;
 
 const BOLD: (i32, i32) = (132, 112);
@@ -48,8 +48,12 @@ struct Fake {
     inside: Vec<&'static str>,
     /// How long the read for a question takes, and when each one began.
     read_takes: Duration,
+    /// How long a look at a window that is being watched takes.
+    take_takes: Duration,
     drawn: RefCell<Vec<Rect>>,
     read_at: RefCell<Vec<Duration>>,
+    /// When the last one that went on beside the looks is done.
+    read_by: Cell<Duration>,
 }
 
 impl Fake {
@@ -71,8 +75,44 @@ impl Fake {
             over_process: window().process_id,
             inside: vec![],
             read_takes: Duration::ZERO,
+            take_takes: Duration::ZERO,
             drawn: RefCell::default(),
             read_at: RefCell::default(),
+            read_by: Cell::default(),
+        }
+    }
+
+    /// Time goes by in a read.
+    fn pass(&self, until: Duration) {
+        // What happens meanwhile shows in the next look; presses wait.
+        while let Some((at, act)) = {
+            let mut acts = self.acts.borrow_mut();
+            let screen = |(at, a): &(Duration, Act)| {
+                *at <= until && matches!(a, Act::Screen(..) | Act::Draw(_))
+            };
+            if acts.front().is_some_and(screen) {
+                acts.pop_front()
+            } else {
+                None
+            }
+        } {
+            self.now.set(self.now.get().max(at));
+            match act {
+                Act::Screen(w, n) => {
+                    self.window.replace(w);
+                    self.nodes.replace(n);
+                }
+                Act::Draw(r) => self.drawn.borrow_mut().push(r),
+                _ => {}
+            }
+        }
+        self.now.set(self.now.get().max(until));
+    }
+
+    fn os(&self) -> FakeOs {
+        FakeOs {
+            window: Some(self.window.borrow().clone()),
+            nodes: self.nodes.borrow().clone(),
         }
     }
 
@@ -102,29 +142,7 @@ impl Eyes for Fake {
         if !opts.skip_ocr {
             self.read_at.borrow_mut().push(self.now.get());
             let until = self.now.get() + self.read_takes;
-            // What happens meanwhile shows in the next look; presses wait.
-            while let Some((at, act)) = {
-                let mut acts = self.acts.borrow_mut();
-                let screen = |(at, a): &(Duration, Act)| {
-                    *at <= until && matches!(a, Act::Screen(..) | Act::Draw(_))
-                };
-                if acts.front().is_some_and(screen) {
-                    acts.pop_front()
-                } else {
-                    None
-                }
-            } {
-                self.now.set(self.now.get().max(at));
-                match act {
-                    Act::Screen(w, n) => {
-                        self.window.replace(w);
-                        self.nodes.replace(n);
-                    }
-                    Act::Draw(r) => self.drawn.borrow_mut().push(r),
-                    _ => {}
-                }
-            }
-            self.now.set(until);
+            self.pass(until);
         }
         read
     }
@@ -215,6 +233,30 @@ impl Stage for Fake {
     }
     fn running(&self) -> bool {
         self.running.get()
+    }
+    fn take(&self, window: u64) -> Result<(Snapshot, Taken), SeeError> {
+        if window != self.window.borrow().handle {
+            return Err(SeeError::WindowGone);
+        }
+        let os = self.os();
+        let walk = ReadOptions::default().walk;
+        let mut taken = take_window(&os, Target::Handle(window), &walk)?;
+        if let Some(img) = taken.image_mut() {
+            crate::see::image::mask(img, (100, 100), &self.drawn.borrow());
+        }
+        let look = finish_window(&os, taken.clone(), &flow::watch_options());
+        self.pass(self.now.get() + self.take_takes);
+        Ok((look, taken))
+    }
+    fn read_on(&self, taken: Taken) -> Option<Reading> {
+        self.read_at.borrow_mut().push(self.now.get());
+        self.read_by.set(self.now.get() + self.read_takes);
+        let read = finish_window(&self.os(), taken, &ReadOptions::default());
+        Some(Reading::already(read))
+    }
+    fn finished(&self, reading: Reading) -> Option<Snapshot> {
+        self.pass(self.read_by.get());
+        reading.done(Duration::ZERO).ok()
     }
     fn show(&self, shown: Shown) {
         self.shown.borrow_mut().push(shown);
@@ -605,6 +647,56 @@ fn after_a_press_the_window_is_read_between_two_looks() {
     let looked = shown[shown.len() - 1] - shown[shown.len() - 2];
     // One look, the read, and the look after it.
     assert!(looked <= Duration::from_millis(610), "{looked:?}");
+}
+
+#[test]
+fn the_text_is_read_while_the_next_look_is_taken() {
+    let mut fake = Fake::new(vec![(3.0, press(SUM)), (3.1, menu("Average"))]);
+    fake.read_takes = Duration::from_millis(400);
+    fake.take_takes = Duration::from_millis(250);
+    guide(&fake, vec![sum(), done()]);
+    let shown = fake.shown_at.borrow();
+    let looked = shown[shown.len() - 1] - shown[shown.len() - 2];
+    // A pause and a look, twice. The read goes on beside the second.
+    assert!(looked <= Duration::from_millis(900), "{looked:?}");
+    assert_eq!(fake.read_at.borrow().len(), 2);
+}
+
+#[test]
+fn a_window_drawn_just_after_a_slow_look_is_not_sent_undrawn() {
+    // The look ends at 3.45 s, and the menu is drawn after that.
+    let entry = Rect::from_xywh(170, 124, 20, 16);
+    let sent = |drawn_at: f64| {
+        let mut fake = Fake::new(vec![
+            (3.0, press(SUM)),
+            (3.1, menu("Average")),
+            (drawn_at, Act::Draw(entry)),
+        ]);
+        fake.read_takes = Duration::from_millis(400);
+        fake.take_takes = Duration::from_millis(250);
+        let brain = guide(&fake, vec![sum(), done()]);
+        let asked = brain.asked.borrow();
+        asked[0]["snapshot"]["image"].to_string()
+    };
+    let drawn = sent(3.1);
+    for at in [3.3, 3.47, 3.64] {
+        assert_eq!(sent(at), drawn, "{at}");
+    }
+}
+
+#[test]
+fn a_dialog_that_opens_during_the_read_is_the_one_asked_about() {
+    let dialog = WindowInfo {
+        handle: 8,
+        title: "Function Wizard".into(),
+        ..window()
+    };
+    let mut inside = nodes();
+    inside.push(node("Button", "Next", Rect::from_xywh(170, 124, 20, 16), 2));
+    let acts = vec![(3.1, menu("Average")), (3.5, Act::Screen(dialog, inside))];
+    let (_, brain) = pressed_on_a_slow_window(acts, vec![sum(), done()]);
+    let asked = brain.asked.borrow()[0].to_string();
+    assert!(asked.contains("Next") && !asked.contains("Average"));
 }
 
 #[test]
