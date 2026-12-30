@@ -1,7 +1,7 @@
 app = "calc"
 state = "sheet_dialog"
 ui = "ar"
-captured = "2026-12-23"
+captured = "2026-12-30"
 process = "soffice.bin"
 title = "ألحِق ورقة"
 image_size = [295, 144]

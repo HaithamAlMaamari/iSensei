@@ -8,10 +8,17 @@
   "process_name": "soffice.bin",
   "title": "التأكيد",
   "class_name": "SALSUBFRAME",
+  "owner_title": "budget-ar.fods ‏ — LibreOffice Calc",
+  "owner_rect": {
+   "left": 0,
+   "top": 0,
+   "right": 1920,
+   "bottom": 1032
+  },
   "rect": {
-   "left": 796,
+   "left": 797,
    "top": 443,
-   "right": 1122,
+   "right": 1123,
    "bottom": 581
   },
   "scale": 1.0,
@@ -19,6 +26,7 @@
   "minimized": false,
   "elevated_above_us": false
  },
+ "menus": [],
  "image_size": [
   326,
   138
@@ -27,21 +35,23 @@
   "ar-SA",
   "en-GB"
  ],
- "warnings": [],
+ "warnings": [
+  "geometry_mirrored_fixed"
+ ],
  "timings_ms": {
   "find_window": 0,
-  "capture": 2,
-  "accessibility": 42,
-  "ocr": 70,
+  "capture": 4,
+  "accessibility": 16,
+  "ocr": 73,
   "candidates": 0,
-  "total": 118
+  "total": 96
  },
  "counts": {
   "accessibility_nodes": 11,
   "ocr_lines": 3,
-  "candidates": 6,
+  "candidates": 5,
   "from_accessibility": 4,
-  "from_ocr": 2,
+  "from_ocr": 1,
   "masked": 0
  },
  "candidates": [
@@ -51,9 +61,9 @@
    "control_type": "Text",
    "name": "usi-Lll",
    "rect": {
-    "left": 806,
+    "left": 807,
     "top": 450,
-    "right": 836,
+    "right": 837,
     "bottom": 464
    },
    "enabled": true,
@@ -67,9 +77,9 @@
    "control_type": "Button",
    "name": "Close",
    "rect": {
-    "left": 1088,
+    "left": 1089,
     "top": 444,
-    "right": 1122,
+    "right": 1123,
     "bottom": 474
    },
    "enabled": true,
@@ -82,11 +92,14 @@
    "source": "uia",
    "control_type": "Edit",
    "name": "?Are you sure you want to delete the selected sheet",
+   "nearby_text": [
+    "usi-Lll"
+   ],
    "value": "Are you sure you want to delete the selected sheet?",
    "rect": {
-    "left": 846,
+    "left": 803,
     "top": 479,
-    "right": 1116,
+    "right": 1073,
     "bottom": 495
    },
    "enabled": true,
@@ -96,29 +109,13 @@
   },
   {
    "id": 4,
-   "source": "ocr",
-   "control_type": "Text",
-   "name": "concz",
-   "rect": {
-    "left": 808,
-    "top": 541,
-    "right": 983,
-    "bottom": 570
-   },
-   "enabled": true,
-   "actionable": false,
-   "masked": false,
-   "script": "latin"
-  },
-  {
-   "id": 5,
    "source": "uia",
    "control_type": "Button",
-   "name": "نعم",
+   "name": "لا",
    "rect": {
-    "left": 935,
+    "left": 808,
     "top": 540,
-    "right": 1020,
+    "right": 893,
     "bottom": 570
    },
    "enabled": true,
@@ -127,14 +124,15 @@
    "script": "ar"
   },
   {
-   "id": 6,
+   "id": 5,
    "source": "uia",
    "control_type": "Button",
-   "name": "لا",
+   "name": "نعم",
+   "ocr_text": "concz",
    "rect": {
-    "left": 1026,
+    "left": 899,
     "top": 540,
-    "right": 1111,
+    "right": 984,
     "bottom": 570
    },
    "enabled": true,
@@ -147,18 +145,18 @@
   {
    "text": "usi-Lll",
    "rect": {
-    "left": 806,
+    "left": 807,
     "top": 450,
-    "right": 836,
+    "right": 837,
     "bottom": 464
    },
    "words": [
     {
      "text": "usi-Lll",
      "rect": {
-      "left": 806,
+      "left": 807,
       "top": 450,
-      "right": 836,
+      "right": 837,
       "bottom": 464
      }
     }
@@ -169,99 +167,99 @@
   {
    "text": "?Are you sure you want to delete the selected sheet",
    "rect": {
-    "left": 802,
+    "left": 803,
     "top": 483,
-    "right": 1072,
+    "right": 1073,
     "bottom": 496
    },
    "words": [
     {
      "text": "?Are",
      "rect": {
-      "left": 802,
+      "left": 803,
       "top": 483,
-      "right": 826,
+      "right": 827,
       "bottom": 493
      }
     },
     {
      "text": "you",
      "rect": {
-      "left": 828,
+      "left": 829,
       "top": 486,
-      "right": 848,
+      "right": 849,
       "bottom": 496
      }
     },
     {
      "text": "sure",
      "rect": {
-      "left": 851,
+      "left": 852,
       "top": 486,
-      "right": 874,
+      "right": 875,
       "bottom": 493
      }
     },
     {
      "text": "you",
      "rect": {
-      "left": 876,
+      "left": 877,
       "top": 486,
-      "right": 896,
+      "right": 897,
       "bottom": 496
      }
     },
     {
      "text": "want",
      "rect": {
-      "left": 899,
+      "left": 900,
       "top": 484,
-      "right": 926,
+      "right": 927,
       "bottom": 493
      }
     },
     {
      "text": "to",
      "rect": {
-      "left": 928,
+      "left": 929,
       "top": 484,
-      "right": 939,
+      "right": 940,
       "bottom": 493
      }
     },
     {
      "text": "delete",
      "rect": {
-      "left": 942,
+      "left": 943,
       "top": 483,
-      "right": 975,
+      "right": 976,
       "bottom": 493
      }
     },
     {
      "text": "the",
      "rect": {
-      "left": 977,
+      "left": 978,
       "top": 483,
-      "right": 995,
+      "right": 996,
       "bottom": 493
      }
     },
     {
      "text": "selected",
      "rect": {
-      "left": 997,
+      "left": 998,
       "top": 483,
-      "right": 1040,
+      "right": 1041,
       "bottom": 493
      }
     },
     {
      "text": "sheet",
      "rect": {
-      "left": 1043,
+      "left": 1044,
       "top": 483,
-      "right": 1072,
+      "right": 1073,
       "bottom": 493
      }
     }
@@ -272,18 +270,18 @@
   {
    "text": "concz",
    "rect": {
-    "left": 808,
+    "left": 809,
     "top": 541,
-    "right": 983,
+    "right": 984,
     "bottom": 570
    },
    "words": [
     {
      "text": "concz",
      "rect": {
-      "left": 808,
+      "left": 809,
       "top": 541,
-      "right": 983,
+      "right": 984,
       "bottom": 570
      }
     }
