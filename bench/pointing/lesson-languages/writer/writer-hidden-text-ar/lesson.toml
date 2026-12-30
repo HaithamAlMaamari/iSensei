@@ -1,0 +1,72 @@
+# iSensei lesson. Steps say what each control is, never where it was on screen.
+# Edit the wording freely; see docs/lessons.md for the format.
+format = 1
+id = "writer-hidden-text-ar"
+recorded = "2026-12-30"
+
+[app]
+name = "LibreOffice Writer"
+module = "writer"
+process = "soffice.bin"
+
+[title]
+en = "Hide some text"
+ar = "إخفاء جزء من النص"
+
+[questions]
+en = ["hide some of my text", "make this paragraph invisible"]
+ar = ["كيف أخفي جزء من النص", "خلي الفقرة هذه مخفية"]
+
+[[steps]]
+action = "click"
+say.en = "Open the \"تنسيق\" menu."
+say.ar = "افتح قائمة «تنسيق»."
+[steps.target]
+name = "تنسيق"
+control_type = "MenuItem"
+image = "step-1.png"
+shown_at_start = true
+
+[[steps]]
+action = "click"
+say.en = "Choose \"محرف...\"."
+say.ar = "اختر «محرف...»."
+[steps.target]
+name = "محرف..."
+control_type = "MenuItem"
+containers = ["تنسيق"]
+image = "step-2.png"
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Open the \"Font Effects\" tab."
+say.ar = "افتح تبويب «Font Effects»."
+[steps.target]
+name = "Font Effects"
+control_type = "ListItem"
+containers = ["المحرف"]
+image = "step-3.png"
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Tick \"مخفي\"."
+say.ar = "فعّل «مخفي»."
+[steps.target]
+name = "مخفي"
+control_type = "CheckBox"
+containers = ["التأثيرات", "المحرف"]
+image = "step-4.png"
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Click \"حسنا\"."
+say.ar = "اضغط «حسنا»."
+[steps.target]
+name = "حسنا"
+control_type = "Button"
+containers = ["المحرف"]
+image = "step-5.png"
+shown_at_start = false

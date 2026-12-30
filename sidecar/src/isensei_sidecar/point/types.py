@@ -323,6 +323,7 @@ class Pick:
     unmarked_visible: bool = False
     also_ok: tuple[int, ...] = ()  # runoff: other proposed boxes it says would also work
     lesson: str | None = None  # lesson round only: the lesson id it picked, if any
+    lesson_step: int | None = None  # lesson_step round only: the step it picked, 1-based
     done: bool = False  # guide only: it says the person has finished the task
     size: tuple[int | None, int | None] | None = None  # size round only: columns, rows
     goal: str = ""  # arrival round only: "place" or "task"
@@ -359,6 +360,8 @@ class Pick:
         }
         if self.lesson is not None:
             out["lesson"] = self.lesson
+        if self.lesson_step is not None:
+            out["lesson_step"] = self.lesson_step
         if self.done:
             out["done"] = True
         if self.goal:
@@ -372,6 +375,7 @@ class Pick:
 class Round:
     kind: Literal[
         "lesson",
+        "lesson_step",
         "docs_search",
         "docs",
         "full",

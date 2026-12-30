@@ -1,0 +1,72 @@
+# iSensei lesson. Steps say what each control is, never where it was on screen.
+# Edit the wording freely; see docs/lessons.md for the format.
+format = 1
+id = "writer-top-margin-ar"
+recorded = "2026-12-30"
+
+[app]
+name = "LibreOffice Writer"
+module = "writer"
+process = "soffice.bin"
+
+[title]
+en = "Make the top margin bigger"
+ar = "تكبير الهامش العلوي"
+
+[questions]
+en = ["make the space at the top of the page bigger", "change the top margin"]
+ar = ["كيف أكبر المسافة أعلى الصفحة", "تغيير الهامش العلوي"]
+
+[[steps]]
+action = "click"
+say.en = "Open the \"تنسيق\" menu."
+say.ar = "افتح قائمة «تنسيق»."
+[steps.target]
+name = "تنسيق"
+control_type = "MenuItem"
+image = "step-1.png"
+shown_at_start = true
+
+[[steps]]
+action = "click"
+say.en = "Choose \"طراز الصفحة...\"."
+say.ar = "اختر «طراز الصفحة...»."
+[steps.target]
+name = "طراز الصفحة..."
+control_type = "MenuItem"
+containers = ["تنسيق"]
+image = "step-2.png"
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Open the \"Page\" tab."
+say.ar = "افتح تبويب «Page»."
+[steps.target]
+name = "Page"
+control_type = "ListItem"
+containers = ["طراز الصفحة: طراز الفقرة المبدئي"]
+image = "step-3.png"
+shown_at_start = false
+
+[[steps]]
+action = "type"
+say.en = "Set \"أعلى:\" to the size you want."
+say.ar = "اضبط «أعلى:» على المسافة التي تريدها."
+[steps.target]
+name = "أعلى:"
+control_type = "Spinner"
+containers = ["الهوامش", "طراز الصفحة: طراز الفقرة المبدئي"]
+image = "step-4.png"
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Click \"حسنا\"."
+say.ar = "اضغط «حسنا»."
+[steps.target]
+name = "حسنا"
+control_type = "Button"
+containers = ["طراز الصفحة: طراز الفقرة المبدئي"]
+image = "step-5.png"
+shown_at_start = false

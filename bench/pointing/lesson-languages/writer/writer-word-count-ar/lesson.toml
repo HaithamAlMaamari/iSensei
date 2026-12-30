@@ -1,0 +1,39 @@
+# iSensei lesson. Steps say what each control is, never where it was on screen.
+# Edit the wording freely; see docs/lessons.md for the format.
+format = 1
+id = "writer-word-count-ar"
+recorded = "2026-12-30"
+
+[app]
+name = "LibreOffice Writer"
+module = "writer"
+process = "soffice.bin"
+
+[title]
+en = "Count the words"
+ar = "عد الكلمات"
+
+[questions]
+en = ["how many words are in my document", "see the word count"]
+ar = ["كم كلمة في المستند", "كيف أعرف عدد الكلمات"]
+
+[[steps]]
+action = "click"
+say.en = "Open the \"أدوات\" menu."
+say.ar = "افتح قائمة «أدوات»."
+[steps.target]
+name = "أدوات"
+control_type = "MenuItem"
+image = "step-1.png"
+shown_at_start = true
+
+[[steps]]
+action = "click"
+say.en = "Choose \"عدد الكلمات…\"."
+say.ar = "اختر «عدد الكلمات…»."
+[steps.target]
+name = "عدد الكلمات…"
+control_type = "MenuItem"
+containers = ["أدوات"]
+image = "step-2.png"
+shown_at_start = false
