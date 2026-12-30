@@ -5,7 +5,7 @@
 use std::collections::VecDeque;
 use std::time::{Duration, Instant};
 
-use super::platform::WalkLimits;
+use super::platform::{SeeError, WalkLimits};
 use super::types::UiNode;
 
 /// One element of an app's accessibility tree.
@@ -124,6 +124,45 @@ pub fn has_page(nodes: &[UiNode]) -> bool {
             .and_then(|p| nodes.get(p))
             .is_some_and(|p| p.control_type == "Document")
     })
+}
+
+/// Whether a window gave any control of its own: a named one outside the title bar,
+/// which Windows itself adds. LibreOffice builds its tree only once something asks for
+/// it, so the first read after it starts can have the title bar alone.
+pub fn has_controls(nodes: &[UiNode]) -> bool {
+    let in_title_bar = |mut at: usize| {
+        while let Some(up) = nodes[at].parent {
+            if nodes[at].control_type == "TitleBar" {
+                return true;
+            }
+            at = up;
+        }
+        false
+    };
+    nodes.iter().enumerate().skip(1).any(|(i, n)| {
+        !n.name.trim().is_empty()
+            && !matches!(n.control_type.as_str(), "Pane" | "Window")
+            && !in_title_bar(i)
+    })
+}
+
+/// Reads a window again, `wait` apart and at most `tries` times more, until it is
+/// `ready`. The last read counts, ready or not.
+pub fn read_until(
+    ready: impl Fn(&[UiNode]) -> bool,
+    tries: u32,
+    wait: Duration,
+    mut read: impl FnMut() -> Result<Vec<UiNode>, SeeError>,
+) -> Result<Vec<UiNode>, SeeError> {
+    let mut nodes = read()?;
+    for _ in 0..tries {
+        if ready(&nodes) {
+            break;
+        }
+        std::thread::sleep(wait);
+        nodes = read()?;
+    }
+    Ok(nodes)
 }
 
 #[cfg(test)]
@@ -252,6 +291,68 @@ mod tests {
         assert!(!has_page(&read(vec![bar(), el("Document", "", vec![])])));
         let page = el("Document", "Shop", vec![el("Button", "Buy", vec![])]);
         assert!(has_page(&read(vec![bar(), page])));
+    }
+
+    /// A LibreOffice window before it has built its tree: what Windows adds, no more.
+    fn bare() -> Vec<Fake> {
+        let system = el("MenuItem", "System", vec![]);
+        let bar = vec![
+            el("MenuBar", "System", vec![system]),
+            el("Button", "Close", vec![]),
+        ];
+        vec![el("TitleBar", "Untitled 1", bar), el("Pane", "", vec![])]
+    }
+
+    fn app(parts: Vec<Fake>) -> Vec<UiNode> {
+        let window = el("Window", "Untitled 1", parts);
+        walk(window, &WalkLimits::default(), false)
+    }
+
+    #[test]
+    fn a_title_bar_alone_is_not_a_window_with_controls() {
+        assert!(!has_controls(&app(vec![])));
+        assert!(!has_controls(&app(bare())));
+        let mut full = bare();
+        let menu = el("MenuItem", "File", vec![]);
+        full.push(el("Pane", "", vec![el("MenuBar", "", vec![menu])]));
+        assert!(has_controls(&app(full)));
+        // A small dialog has few, and counts.
+        let mut small = bare();
+        small.push(el("Button", "OK", vec![]));
+        assert!(has_controls(&app(small)));
+    }
+
+    #[test]
+    fn a_window_is_read_again_until_it_has_controls() {
+        let mut full = bare();
+        full.push(el("Button", "Table", vec![]));
+        // Reads made, and whether the button was there, when it comes with read `at`.
+        let run = |at: u32| {
+            let mut reads = 0;
+            let got = read_until(has_controls, 3, Duration::ZERO, || {
+                reads += 1;
+                Ok(app(if reads >= at { full.clone() } else { bare() }))
+            });
+            (reads, has_controls(&got.unwrap()))
+        };
+        assert_eq!(run(1), (1, true));
+        assert_eq!(run(2), (2, true));
+        assert_eq!(run(4), (4, true));
+        assert_eq!(run(9), (4, false));
+    }
+
+    #[test]
+    fn a_window_that_closes_meanwhile_is_an_error() {
+        let mut reads = 0;
+        let got = read_until(has_controls, 3, Duration::ZERO, || {
+            reads += 1;
+            if reads == 1 {
+                Ok(app(bare()))
+            } else {
+                Err(SeeError::WindowGone)
+            }
+        });
+        assert!(matches!(got, Err(SeeError::WindowGone)));
     }
 
     #[test]

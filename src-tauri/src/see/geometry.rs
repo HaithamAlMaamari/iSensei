@@ -248,12 +248,17 @@ pub fn check(window: &WindowInfo, nodes: &[UiNode], ocr: &[OcrLine]) -> (Verdict
 /// drawn by Windows and are never mirrored by the app.
 const LIBREOFFICE_CLASS: &str = "SAL";
 
+/// Whether LibreOffice draws this window itself.
+pub fn drawn_by_libreoffice(window: &WindowInfo) -> bool {
+    window.class_name.starts_with(LIBREOFFICE_CLASS)
+}
+
 /// For a small LibreOffice dialog whose own text doesn't settle [`check`]: mirrored, when
 /// another of the app's windows has shown lately that it is. The app mirrors all of its
 /// windows or none, and a new language needs a restart.
 pub fn from_the_app(window: &WindowInfo, votes: Votes) -> Option<Verdict> {
     let against = votes.direct >= MIN_VOTES || votes.direct > votes.mirrored;
-    if against || !window.class_name.starts_with(LIBREOFFICE_CLASS) {
+    if against || !drawn_by_libreoffice(window) {
         return None;
     }
     if !app_is_mirrored(window) {
@@ -393,7 +398,7 @@ pub fn show_turned_into_view(window: &WindowInfo, nodes: &mut [UiNode], told: &[
 /// Hides the rows of a LibreOffice list that are scrolled out of it. The app says so of
 /// most, but still calls a few shown that would lie below the list, on the buttons there.
 pub fn hide_scrolled_rows(window: &WindowInfo, nodes: &mut [UiNode]) {
-    if !window.class_name.starts_with(LIBREOFFICE_CLASS) {
+    if !drawn_by_libreoffice(window) {
         return;
     }
     // The box of the list or tree each node is in, the nearest one.

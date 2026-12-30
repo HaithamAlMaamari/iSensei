@@ -57,7 +57,7 @@ use crate::privacy::without_folders;
 use crate::see::ocr::RawLine;
 use crate::see::popups::Popup;
 use crate::see::types::{Image, OcrWord, Rect, UiNode, WindowInfo};
-use crate::see::walk::{Element, has_page, walk};
+use crate::see::walk::{Element, has_controls, has_page, read_until, walk};
 
 /// PW_RENDERFULLCONTENT: lets PrintWindow capture GPU-drawn (DirectComposition) windows.
 const PW_RENDERFULLCONTENT: u32 = 0x2;
@@ -679,6 +679,10 @@ fn node_of(el: &IUIAutomationElement, depth: u32, parent: Option<usize>) -> UiNo
 const PAGE_TRIES: u32 = 5;
 const PAGE_WAIT: Duration = Duration::from_millis(300);
 
+/// The same for a LibreOffice window that gave its title bar alone.
+const APP_TRIES: u32 = 3;
+const APP_WAIT: Duration = Duration::from_millis(200);
+
 /// What reading elements needs, shared by all elements of one read.
 struct Reading {
     cache: IUIAutomationCacheRequest,
@@ -968,16 +972,18 @@ impl WindowReader for Backend {
         if !unsafe { IsWindow(Some(h)) }.as_bool() {
             return Err(SeeError::WindowGone);
         }
-        let web = crate::see::is_browser(&window.process_name);
-        let mut nodes = read_tree(h, limits, web)?;
-        // The read above made the browser start on its page's tree; give it a moment.
-        let mut tries = 0;
-        while web && !has_page(&nodes) && tries < PAGE_TRIES {
-            std::thread::sleep(PAGE_WAIT);
-            nodes = read_tree(h, limits, web)?;
-            tries += 1;
+        // The first read makes the app start on its tree; give it a moment.
+        if crate::see::is_browser(&window.process_name) {
+            read_until(has_page, PAGE_TRIES, PAGE_WAIT, || {
+                read_tree(h, limits, true)
+            })
+        } else if crate::see::geometry::drawn_by_libreoffice(window) {
+            read_until(has_controls, APP_TRIES, APP_WAIT, || {
+                read_tree(h, limits, false)
+            })
+        } else {
+            read_tree(h, limits, false)
         }
-        Ok(nodes)
     }
 
     fn ocr_languages(&self) -> Vec<String> {
