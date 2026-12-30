@@ -6,12 +6,14 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
 import pytest
 
-from isensei_sidecar.brain.types import TextPart
+from isensei_sidecar.brain.adapter import RoleOutcome
+from isensei_sidecar.brain.types import ChatRequest, ChatResult, TextPart
 from isensei_sidecar.docs import Docs, Library, PageError, load_page, parse_page
 from isensei_sidecar.docs.answer import passage_text
 from isensei_sidecar.docs.library import app_fits
@@ -307,6 +309,67 @@ def test_disagreement_on_the_control_is_not_sure_with_the_pages_words(docs: Docs
     )
     assert d.action == "not_sure" and d.target is None
     assert d.explanation == "Open the Sheet menu." and d.source == "docs"
+
+
+class ByQuestion(ReplayBrain):
+    """Answers by what is asked, whatever the order. Pointing questions wait for the
+    passage pick, which waits for them to be asked when ``together``."""
+
+    def __init__(self, picks: dict[str, str], together: bool = True) -> None:
+        super().__init__({"picker": [], "checker": []})
+        self.picks, self.together = picks, together
+        self.asked, self.picked = asyncio.Event(), asyncio.Event()
+        self.dropped = 0
+
+    async def ask_roles(self, roles: Sequence[str], request: ChatRequest) -> list[RoleOutcome]:
+        self.requests.append((tuple(roles), request))
+        text = "".join(p.text for p in request.messages[0].parts if isinstance(p, TextPart))
+        if "<passage>" in text:
+            if self.together:
+                await asyncio.wait_for(self.asked.wait(), 5)
+            answers, ms = self.picks, 300
+            self.picked.set()
+        else:
+            self.asked.set()
+            try:
+                await self.picked.wait()
+                await asyncio.sleep(0.01)
+            except asyncio.CancelledError:
+                self.dropped += 1
+                raise
+            answers, ms = dict.fromkeys(roles, reply(3)), 400
+        return [
+            RoleOutcome(r, ChatResult(answers[r], "replay", "replay", latency_ms=ms)) for r in roles
+        ]
+
+
+def ask_ahead(docs: Docs, brain: ByQuestion, **settings: Any) -> Any:
+    obj = {"question": "How do I sort my list from A to Z?", "snapshot": snap()}
+    req = PointRequest.from_json({**obj, "settings": settings})
+    return asyncio.run(docs.trace(brain, req))
+
+
+def test_a_strong_match_is_pointed_for_while_the_page_is_picked(docs: Docs) -> None:
+    picks = dict.fromkeys(("picker", "checker"), doc_reply("p1", "Open the Sheet menu."))
+    ahead, after = ByQuestion(picks), ByQuestion(picks, together=False)
+    d, _ = ask_ahead(docs, ahead)
+    e, _ = ask_ahead(docs, after, ahead=False)
+    assert d.action == "point" and d.source == "docs" and ahead.dropped == 0
+    # The same questions and the same answer, only sooner.
+    assert len(ahead.requests) == len(after.requests) == 2
+    assert all(r in after.requests for r in ahead.requests)
+    assert [r.picks for r in d.rounds] == [r.picks for r in e.rounds]
+    assert (d.target, d.reason, d.explanation) == (e.target, e.reason, e.explanation)
+    assert (d.latency_ms, e.latency_ms) == (400, 700)
+
+
+@pytest.mark.parametrize("checker", [doc_reply(None), doc_reply("p1", confidence="low")])
+def test_what_was_asked_early_is_dropped_when_the_page_is_not_agreed(
+    docs: Docs, checker: str
+) -> None:
+    brain = ByQuestion({"picker": doc_reply("p1"), "checker": checker})
+    d, _ = ask_ahead(docs, brain)
+    assert d is None and brain.dropped == 1
 
 
 def test_arabic_question_on_english_pages_asks_for_search_words(docs: Docs) -> None:

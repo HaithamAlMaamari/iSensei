@@ -10,7 +10,8 @@ models' own knowledge.
    With no checker configured there is no docs answer, and a checker that fails means
    "not sure": iSensei never relies on one model.
 4. Both models then find the control for the passage's next step under the normal
-   pointing rule, with the passage attached as data.
+   pointing rule, with the passage attached as data. When the best passage is a strong
+   match, this is already asked about it during step 3, and used if both models pick it.
 
 In a step-by-step guide the page is chosen once, on the first step; later steps read the
 same passage. There, a step whose control isn't on screen is said in the page's words.
@@ -21,6 +22,7 @@ scrub. Returns ``None`` when no passage applies, so the caller asks the models a
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import unicodedata
@@ -234,6 +236,22 @@ def doc_context(passage: Passage, limit: int = MAX_SENT_CHARS) -> str:
     )
 
 
+def _pointing(req: PointRequest, passage: Passage, language: Language) -> PointRequest:
+    """The question with the passage attached: where is the control for its next step?"""
+    return PointRequest(
+        question=req.question,
+        snapshot=req.snapshot,
+        language=language,
+        settings=req.settings,
+        context=doc_context(passage, MAX_SENT_CHARS if req.guide is None else MAX_GUIDE_CHARS),
+        guide=req.guide,
+    )
+
+
+def _strong(hits: list[Hit]) -> bool:
+    return bool(hits) and hits[0].coverage >= STRONG and hits[0].matched >= STRONG_WORDS
+
+
 def _meta(o: RoleOutcome, pick: DocPick | None = None) -> Pick:
     if o.result is None:
         return Pick(role=o.role, error=o.error.code if o.error else "bad_response")
@@ -269,7 +287,7 @@ class Docs:
             return [], ()
         hits = idx.search(req.question, PASSAGES, allowed)
         rounds: tuple[Round, ...] = ()
-        if not hits or hits[0].coverage < STRONG or hits[0].matched < STRONG_WORDS:
+        if not _strong(hits):
             outcomes = await brain.ask_roles([picker], search_request(req.question, snap.app))
             o = outcomes[0]
             rounds = (Round(kind="docs_search", picks=(_meta(o),)),)
@@ -304,8 +322,30 @@ class Docs:
         if not hits:
             return None, "nothing_found"
         language = req.language or detect_language(req.question)
+        ahead: asyncio.Task[Decision] | None = None
+        if req.settings.ahead and _strong(hits):
+            first = _pointing(req, hits[0].passage, language)
+            ahead = asyncio.create_task(decide(brain, first))
+        try:
+            return await self._pick(brain, req, hits, language, rounds, ahead)
+        finally:
+            if ahead is not None:
+                ahead.cancel()  # nothing to stop if it was used
 
-        request, ids = doc_request(req.question, hits, snap.app, language)
+    async def _pick(
+        self,
+        brain: Asker,
+        req: PointRequest,
+        hits: list[Hit],
+        language: Language,
+        rounds: tuple[Round, ...],
+        ahead: asyncio.Task[Decision] | None,
+    ) -> tuple[Decision | None, str]:
+        """The passage both models pick, then the control for its next step. ``ahead`` is
+        that second question, asked already about the first passage."""
+        picker, checker = req.settings.picker, req.settings.checker
+        assert checker is not None  # noqa: S101 - see trace
+        request, ids = doc_request(req.question, hits, req.snapshot.app, language)
         outcomes = await brain.ask_roles([picker, checker], request)
         picks: dict[str, DocPick] = {}
         meta: list[Pick] = []
@@ -338,7 +378,13 @@ class Docs:
         words = next(
             (x.answer for x in (p, c) if x.answer and matches_language(x.answer, language)), ""
         )
-        return await self._point(brain, req, passage, language, rounds, words)
+        if ahead is None or passage is not hits[0].passage:
+            return await self._point(brain, req, passage, language, rounds, words)
+        d = await ahead
+        # Both began together, so the person waited for the longer one only.
+        beside = min(rounds[-1].latency_ms, d.latency_ms)
+        rounds = (*rounds[:-1], replace(rounds[-1], overlap_ms=beside))
+        return self._answered(req, d, passage, language, rounds, words)
 
     async def _guide(self, brain: Asker, req: PointRequest) -> tuple[Decision | None, str]:
         """The next step of the page this guide follows, without a new search."""
@@ -367,15 +413,19 @@ class Docs:
         first: tuple[Round, ...],
         words: str,
     ) -> tuple[Decision | None, str]:
-        sub = PointRequest(
-            question=req.question,
-            snapshot=req.snapshot,
-            language=language,
-            settings=req.settings,
-            context=doc_context(passage, MAX_SENT_CHARS if req.guide is None else MAX_GUIDE_CHARS),
-            guide=req.guide,
-        )
-        d = await decide(brain, sub)
+        d = await decide(brain, _pointing(req, passage, language))
+        return self._answered(req, d, passage, language, first, words)
+
+    def _answered(
+        self,
+        req: PointRequest,
+        d: Decision,
+        passage: Passage,
+        language: Language,
+        first: tuple[Round, ...],
+        words: str,
+    ) -> tuple[Decision | None, str]:
+        """The pointing decision `d` for a passage, as an answer from the page."""
         common: dict[str, Any] = {
             "source": "docs",
             "best_guess": False,

@@ -7,6 +7,7 @@ import asyncio
 import hashlib
 import importlib
 import json
+from collections.abc import Sequence
 from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
@@ -14,8 +15,9 @@ from typing import Any
 
 import pytest
 
+from isensei_sidecar.brain.adapter import RoleOutcome
 from isensei_sidecar.brain.config import RoleConfig
-from isensei_sidecar.brain.types import TextPart
+from isensei_sidecar.brain.types import ChatRequest, TextPart
 from isensei_sidecar.docs import Docs
 from isensei_sidecar.docs import Library as DocLibrary
 from isensei_sidecar.lessons import Lessons, Library
@@ -105,6 +107,61 @@ def test_a_hasty_checker_never_settles_a_disagreement() -> None:
     d = asyncio.run(decide(brain, request(None, snapshot())))
     assert d.action == "not_sure"
     assert [r.light for _, r in brain.requests] == [("checker",), (), ()]
+
+
+class Beside(RealRoles):
+    """The checker's full answer comes only once the runoff was asked, if ``together``."""
+
+    together, dropped = True, 0
+
+    async def ask_roles(self, roles: Sequence[str], request: ChatRequest) -> list[RoleOutcome]:
+        out = await super().ask_roles(roles, request)
+        if len(self.requests) == 2 and self.together:
+            for _ in range(50):
+                if len(self.requests) == 3:
+                    break
+                await asyncio.sleep(0.01)
+            assert len(self.requests) == 3
+        elif len(self.requests) == 3:
+            try:
+                await asyncio.sleep(0.1)
+            except asyncio.CancelledError:
+                self.dropped += 1
+                raise
+        return out
+
+
+@pytest.mark.parametrize("guide", [None, {"steps": [SHEET]}])
+def test_the_runoff_is_asked_beside_the_second_look(guide: Any) -> None:
+    replies = {"picker": [reply(10), reply(10)], "checker": [reply(7), reply(7), reply(10)]}
+    ahead, after = Beside(replies), Beside(replies)
+    after.together = False
+    d = asyncio.run(decide(ahead, request(guide, snapshot())))
+    req = request(guide, snapshot())
+    settings = replace(req.settings, ahead=False)
+    e = asyncio.run(decide(after, replace(req, settings=settings)))
+    assert d.reason == e.reason == "agreed_after_runoff" and d.target == e.target
+    assert ahead.dropped == 0 and ahead.requests == after.requests
+    assert [r.kind for r in d.rounds] == ["full", "full", "runoff"]
+    assert [r.picks for r in d.rounds] == [r.picks for r in e.rounds]
+    assert (d.latency_ms, e.latency_ms) == (200, 300)
+
+
+def test_a_runoff_asked_early_is_dropped_when_the_checker_changes_its_mind() -> None:
+    brain = Beside({"picker": [reply(10), reply(10)], "checker": [reply(7), reply(10), reply(7)]})
+    d = asyncio.run(decide(brain, request(None, snapshot())))
+    assert d.reason == "agreed" and brain.dropped == 1
+    assert [r.kind for r in d.rounds] == ["full", "full"]
+
+
+def test_a_second_look_with_another_box_gets_a_runoff_of_its_own() -> None:
+    # The early one showed boxes 10 and 7; the checker now says 4.
+    checker = [reply(7), reply(4), reply(7), reply(10)]
+    brain = Beside({"picker": [reply(10)] * 3, "checker": checker})
+    d = asyncio.run(decide(brain, request(None, snapshot())))
+    assert d.reason == "agreed_after_runoff" and brain.dropped == 1
+    assert [r.kind for r in d.rounds] == ["full", "full", "runoff"]
+    assert d.rounds[2].candidate_ids == (4, 10)
 
 
 def test_docs_and_a_checker_with_an_effort_of_its_own_get_the_full_question() -> None:

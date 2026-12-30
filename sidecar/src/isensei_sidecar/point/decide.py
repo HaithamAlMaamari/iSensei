@@ -30,7 +30,9 @@ While guiding step by step (``req.guide``) both models also say whether the task
 finished. "Done" needs both to say it; if only one does, the answer is "not sure".
 A person is waiting between two steps, so the checker first thinks less, where it can.
 If it then agrees with the picker, that stands. If not, it is asked again with its usual
-thinking, and the steps above go on from that reply.
+thinking, and the steps above go on from that reply. While it thinks, step 4 is already
+asked with the boxes so far. That counts only if the checker stays with its box: then it is
+the very question that would have been asked next.
 
 In the grid of table sizes under Writer's Table button the pointer has to go to one square,
 so both are also asked how many columns and rows the person wants (`size_grid.py`).
@@ -226,6 +228,7 @@ class _Run:
     ) -> None:
         self.ahead = ahead
         self.sizes: tuple[Pick, ...] | None = None  # read already for this question
+        self.second: Round | None = None  # the runoff, when it was asked ahead
         self.brain = brain
         self.req = req
         self.snap = req.snapshot
@@ -249,6 +252,20 @@ class _Run:
         proposed: tuple[int, ...] = (),
         light: bool = False,
     ) -> dict[str, Pick]:
+        found = await self.ask_round(kind, roles, view, zoomed, proposed, light)
+        self.rounds.append(found)
+        return {p.role: p for p in found.picks}
+
+    async def ask_round(
+        self,
+        kind: str,
+        roles: list[str],
+        view: marks.View,
+        zoomed: bool,
+        proposed: tuple[int, ...] = (),
+        light: bool = False,
+    ) -> Round:
+        """One question to these models. The caller adds the round if it counts."""
         # Stable parts first: the instructions, the screenshot and the box list are
         # the same for every question about this screen, so they are cached and
         # only the question at the end is new.
@@ -279,10 +296,32 @@ class _Run:
         outcomes = await self.brain.ask_roles(roles, request)
         valid = {c.id for c in view.candidates}
         picks = tuple(_pick(o, lambda text: parse_reply(text, valid)) for o in outcomes)
-        self.rounds.append(
-            Round(kind=kind, picks=picks, candidate_ids=tuple(sorted(valid)))  # type: ignore[arg-type]
-        )
-        return {p.role: p for p in picks}
+        return Round(kind=kind, picks=picks, candidate_ids=tuple(sorted(valid)))  # type: ignore[arg-type]
+
+    async def runoff(self, roles: list[str], p: Pick, c: Pick) -> Round:
+        """Both models again, each on its own, with only the boxes they proposed, close up."""
+        proposed = tuple(b for b in (p.box, c.box) if b is not None)
+        view = marks.proposal_view(self.snap, tuple(self.by_id[b] for b in proposed))
+        return await self.ask_round("runoff", roles, view, zoomed=True, proposed=proposed)
+
+    async def full_again(self, roles: list[str], p: Pick, c: Pick, view: marks.View) -> Pick:
+        """The checker's answer with its usual thinking, after a quick one (`c`) that didn't
+        agree with the picker. The runoff between the two boxes is asked at the same time,
+        and kept for :meth:`answer` if the checker stays with its box."""
+        ahead: asyncio.Task[Round] | None = None
+        s = self.req.settings
+        if s.ahead and s.zoom and not p.done and not c.done:
+            ahead = asyncio.create_task(self.runoff(roles, p, c))
+        try:
+            again = (await self.ask("full", [c.role], view, zoomed=False))[c.role]
+            if ahead is not None and again.ok and not again.done and again.box == c.box:
+                beside = self.rounds[-1].latency_ms
+                second = await ahead
+                self.second = replace(second, overlap_ms=min(beside, second.latency_ms))
+        finally:
+            if ahead is not None:
+                ahead.cancel()
+        return again
 
     # --- results ---
 
@@ -543,7 +582,7 @@ class _Run:
         p = first[self.picker]
         c = first.get(self.checker) if self.checker else None
         if light and c is not None and p.ok and c.ok and not self.agree(p, c):
-            c = (await self.ask("full", [c.role], view, zoomed=False))[c.role]
+            c = await self.full_again(roles, p, c, view)
 
         if not p.ok:
             # Never fall back to the checker alone: it is the weaker model by design.
@@ -577,9 +616,9 @@ class _Run:
 
         # They disagree. Show both models only the proposed boxes, close up, and ask
         # each again on its own. Point only if both now pick the same one.
-        proposed = tuple(b for b in (p.box, c.box) if b is not None)
-        view = marks.proposal_view(self.snap, tuple(self.by_id[b] for b in proposed))
-        second = await self.ask("runoff", roles, view, zoomed=True, proposed=proposed)
+        runoff = self.second or await self.runoff(roles, p, c)
+        self.rounds.append(runoff)
+        second = {q.role: q for q in runoff.picks}
 
         def confident(box: int) -> bool:
             # The box they settle on must have been first proposed with high

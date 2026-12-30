@@ -18,7 +18,7 @@ from isensei_sidecar.keys import KeyringStore
 from isensei_sidecar.point import PointRequest, decide
 from isensei_sidecar.redact import redact
 
-from isensei_bench.docs import Meter
+from isensei_bench.docs import ONE_AT_A_TIME, Meter
 from isensei_bench.model import Case, Decision
 from isensei_bench.pointers.saved import SavedReplies, SavedRuns
 
@@ -152,8 +152,7 @@ class Wp4Pointer:
 
     def _request(self, case: Case) -> PointRequest:
         obj = request_json(case)
-        if self._settings:
-            obj["settings"] = dict(self._settings)
+        obj["settings"] = self._settings | ONE_AT_A_TIME
         if self.guiding:
             obj["guiding"] = True
         return PointRequest.from_json(obj)
