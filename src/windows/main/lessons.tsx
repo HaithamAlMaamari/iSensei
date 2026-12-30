@@ -1,15 +1,18 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { useLanguage } from "../../i18n";
+import { FolderLine } from "./folder";
 import {
   lessonTitle,
   recordErrorKey,
   sortLessons,
+  titleAfterStop,
   type LessonList,
   type RecordStatus,
   type SavedLesson,
 } from "./recording";
+import { isolatePath } from "./settings";
 
 // Recorded lessons (v0.1.4): the lessons iSensei answers from first, and recording
 // a new one. Recording only watches the teacher's clicks; iSensei never clicks.
@@ -31,7 +34,7 @@ export function LessonsSection() {
   const reload = useCallback(() => {
     invoke<LessonList>("lessons_list")
       .then(setList)
-      .catch(() => setList(null));
+      .catch(() => {}); // keep the list already shown
   }, []);
 
   useEffect(() => {
@@ -43,6 +46,19 @@ export function LessonsSection() {
     return () => {
       void off.then((f) => f());
     };
+  }, [reload]);
+
+  // Lessons may have been edited or added while another window was in front.
+  const recording = useRef(false);
+  useEffect(() => {
+    recording.current = status !== null;
+  }, [status]);
+  useEffect(() => {
+    const onFocus = () => {
+      if (!recording.current) reload();
+    };
+    window.addEventListener("focus", onFocus);
+    return () => window.removeEventListener("focus", onFocus);
   }, [reload]);
 
   const start = async () => {
@@ -60,12 +76,15 @@ export function LessonsSection() {
     try {
       const out = await invoke<SavedLesson>("record_stop", { save });
       setStatus(null);
-      setTitle("");
+      setTitle((old) => titleAfterStop(old, out));
       if (out.saved) {
         setNote({
           key: "lessons.saved",
           tone: "ok",
-          vars: { count: out.steps ?? 0, folder: out.folder ?? "" },
+          vars: {
+            count: out.steps ?? 0,
+            folder: isolatePath(out.folder ?? ""),
+          },
         });
       } else {
         setNote(save ? { key: "lessons.nothing", tone: "error" } : null);
@@ -119,7 +138,13 @@ export function LessonsSection() {
           </div>
         </div>
       ) : (
-        <div className="row">
+        <form
+          className="row"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (title.trim()) void start();
+          }}
+        >
           <input
             className="grow"
             value={title}
@@ -128,14 +153,10 @@ export function LessonsSection() {
             aria-label={t("lessons.titleLabel")}
             onChange={(e) => setTitle(e.target.value)}
           />
-          <button
-            type="button"
-            disabled={!title.trim()}
-            onClick={() => void start()}
-          >
+          <button type="submit" disabled={!title.trim()}>
             {t("lessons.record")}
           </button>
-        </div>
+        </form>
       )}
 
       {note && (
@@ -151,9 +172,10 @@ export function LessonsSection() {
         <ul>
           {lessons.map((l) => (
             <li key={l.id}>
-              {lessonTitle(l, lang)}{" "}
+              <bdi>{lessonTitle(l, lang)}</bdi>{" "}
               <span className="muted">
-                · {l.app} · {t("lessons.steps", { count: l.steps })}
+                · <bdi>{l.app}</bdi> ·{" "}
+                <bdi>{t("lessons.steps", { count: l.steps })}</bdi>
               </span>
             </li>
           ))}
@@ -165,7 +187,10 @@ export function LessonsSection() {
         </p>
       )}
       {list && (
-        <p className="muted">{t("lessons.folder", { folder: list.folder })}</p>
+        <FolderLine
+          which="lessons"
+          text={t("lessons.folder", { folder: isolatePath(list.folder) })}
+        />
       )}
     </section>
   );

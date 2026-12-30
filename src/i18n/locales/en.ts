@@ -130,6 +130,7 @@ export const en = {
     quit: "Quit iSensei",
     closeHint:
       "Closing this window keeps iSensei running. Use Quit to stop it.",
+    openFolder: "Open folder",
   },
   setup: {
     title: "Before you start",
@@ -149,6 +150,8 @@ export const en = {
     englishMissing:
       "English text reading isn't installed. Add English in Language & region.",
     keysOk: "API keys are saved for the Picker and the Checker.",
+    keysNotNeeded:
+      "Both models run on this computer, so no API keys are needed.",
     keysMissing:
       "iSensei needs keys for both the Picker and the Checker before it can point. Run setup or add them below.",
     notWindows: "Reading other apps works on Windows only in this version.",
@@ -188,6 +191,7 @@ export const en = {
     testing: "Testing…",
     testOk: "Works.",
     localOnly: "Local models only (nothing leaves this computer)",
+    modelMissing: "Enter a model name.",
     localOnlyForced: "Turned on by the ISENSEI_LOCAL_ONLY setting.",
     saveModels: "Save models",
     saved: "Saved.",
@@ -195,15 +199,19 @@ export const en = {
     file: "Settings file: {{path}}",
     builtIn: "Using the built-in defaults.",
     sidecarDown:
-      "iSensei's helper isn't running, so settings can't load. Restart iSensei.",
+      "iSensei's helper didn't answer, so settings can't load. Choose Quit iSensei, then open it again. If this keeps happening, install iSensei again.",
     theProvider: "The provider",
     errNoKey: "No {{provider}} key is saved yet. Add it under API keys.",
     errAuth:
-      "{{provider}} didn't accept this key. It may be mistyped, deleted or from another account. Copy it again from your {{provider}} account.",
+      "{{provider}} didn't accept this key. It may be mistyped or deleted, or your account or country may not be allowed to use this model. Check it in your {{provider}} account.",
     errNoCredit:
       "Your {{provider}} account has no credit left. Add credit or billing on the {{provider}} website, then test again.",
     errRateLimit:
-      "{{provider}} is busy right now. Wait a minute, then test again.",
+      "{{provider}} isn't taking more requests right now. Wait a minute, then test again. If it keeps happening, check your account's daily limit on the {{provider}} website.",
+    errOverloaded:
+      "{{provider}} is busy or having trouble right now. Wait a few minutes, then test again.",
+    errLocalDown:
+      "{{provider}} isn't running on this computer. Start it, then test again.",
     errTimeout:
       "{{provider}} took too long to answer. Check your internet connection and test again.",
     errUnavailable:
@@ -216,7 +224,8 @@ export const en = {
     errRefused: "{{provider}} declined to answer the test. Test again.",
     errBadResponse:
       "{{provider}} sent back an answer iSensei can't read. Check the model name under Models.",
-    errSidecar: "iSensei's helper stopped. Restart iSensei.",
+    errSidecar:
+      "iSensei's helper stopped. Try again and it will start by itself. If this keeps happening, install iSensei again.",
     errFailed:
       "Something went wrong. Try again, and restart iSensei if it keeps happening.",
   },
@@ -247,6 +256,7 @@ export const en = {
       "Azure's neural voices sound natural in Arabic and English. Its free tier covers 500,000 characters a month (about 2,500 answers); after that you pay Microsoft directly. Enter the region your Speech resource is in.",
     region: "Region",
     recommended: "recommended",
+    multilingual: "multilingual",
     otherVoice: "Other voice…",
     otherVoiceHint: "Azure voice name, e.g. en-US-BrianNeural",
     regionHint: "For example: uaenorth",
@@ -254,11 +264,13 @@ export const en = {
       "Enter the region of your Azure Speech resource first, for example uaenorth. It's on the resource's Keys and Endpoint page.",
     regionInvalid:
       "That doesn't look like an Azure region. Copy it from the resource's Keys and Endpoint page, for example uaenorth or westeurope.",
+    nameMissing: "Type an Azure voice name, or pick one from the list.",
     elevenIntro:
       "ElevenLabs voices are optional. Paste a voice ID for each language from its voice library; its multilingual model reads Arabic and English. Until you add an Arabic voice, Arabic answers use this computer's voice. You pay ElevenLabs directly.",
     voiceIdEnglish: "English voice ID",
     voiceIdArabic: "Arabic voice ID",
     pasteVoiceId: "Paste a voice ID",
+    arabicIdMissing: "Add an Arabic voice ID first.",
     azureGet:
       "In the Azure portal, create a Speech resource, then copy Key 1 and its region from Keys and Endpoint.",
     elevenGet: "In ElevenLabs, create an API key with text to speech allowed.",
@@ -279,6 +291,10 @@ export const en = {
       "{{provider}} refused the request. Check the region and the voice names.",
     errLocalOnly:
       "Local models only is on, so iSensei won't send answers to {{provider}}. Turn it off under Models to use it.",
+    errUnavailable:
+      "Couldn't reach {{provider}}. Check your internet connection. If you use Azure, also check the region's spelling.",
+    errAuth:
+      "{{provider}} didn't accept this key. Copy it again. If you use Azure, the region must be the one the key belongs to.",
   },
   wizard: {
     title: "Setup",
@@ -309,6 +325,8 @@ export const en = {
     savedEarlier: "Your {{provider}} key is already saved.",
     keyEmpty: "Paste the key first.",
     keySpaces: "The key has spaces in it. Copy it again in one piece.",
+    keyCharacters:
+      "The key has characters that don't belong in it. Copy it again with the website's copy button.",
     keyShort: "That's too short to be an API key. Copy the whole key.",
     keyOtherProvider:
       "This looks like a {{owner}} key. Paste your {{provider}} key here.",
@@ -342,7 +360,7 @@ export const en = {
     previewNote:
       "Lessons are a preview. iSensei points from a lesson only when both models agree on the step. In our tests it never pointed at the wrong control, but it often said it wasn't sure instead, most of all when the lesson was recorded with the app in another language. Record lessons with the app in the language you use it in.",
     intro:
-      "Do a task once while iSensei watches, and it answers from that lesson first. It saves which controls you used, never what you type.",
+      "Do a task once while iSensei watches, and it answers from that lesson first. It saves which controls you used, with a small picture of each, never what you type on the keyboard. A picture can show text that is already on the screen.",
     titleLabel: "Lesson title",
     titlePlaceholder: "What it teaches, e.g. Freeze the top row",
     record: "Record",

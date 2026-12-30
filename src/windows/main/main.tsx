@@ -8,19 +8,27 @@ import { loadFonts } from "../../i18n/fonts";
 import {
   ARABIC_OCR_COMMAND,
   EFFORTS,
+  afterSave,
   effortKey,
   errorKey,
+  isolatePath,
+  listSeparator,
   orderedKeys,
   orderedRoles,
   mainKeysReady,
+  mainModelsLocal,
   providerInText,
   providerName,
+  reloaded,
   roleChanges,
   roleKey,
   rolesUsingKey,
   supportsEffort,
+  withKey,
+  withProvider,
   type Effort,
   type KeysStatus,
+  type Loaded,
   type ModelsInfo,
   type RoleInfo,
 } from "./settings";
@@ -29,6 +37,7 @@ import {
   cleanKey,
   keyProblem,
   keyProblemKey,
+  nothingToSetUp,
   shouldOpenSetup,
 } from "./setup";
 import { SetupWizard, tryAndSaveKey } from "./wizard";
@@ -148,37 +157,54 @@ function MainWindow() {
   const { t, lang, dir, setLanguage } = useLanguage();
   const [info, setInfo] = useState<AppInfo | null>(null);
   const [check, setCheck] = useState<SystemCheck | null>(null);
-  const [models, setModels] = useState<ModelsInfo | null>(null);
+  const [loadedModels, setModels] = useState<Loaded<ModelsInfo> | null>(null);
   const [keys, setKeys] = useState<KeysStatus | null>(null);
-  const [voice, setVoice] = useState<VoiceInfo | null>(null);
+  const [loadedVoice, setVoice] = useState<Loaded<VoiceInfo> | null>(null);
   const [down, setDown] = useState(false);
   // Bumped when keys change outside the key cards (setup, a reload), so old
   // notes on the cards are cleared.
   const [keysEpoch, setKeysEpoch] = useState(0);
   // null until settings load; then whether the setup walk-through is open.
   const [wizard, setWizard] = useState<boolean | null>(null);
+  const models = loadedModels?.value ?? null;
+  // Local-only mode is saved with the models and decides which voice speaks.
+  const voice = loadedVoice && {
+    ...loadedVoice.value,
+    local_only: models?.local_only ?? loadedVoice.value.local_only,
+  };
   const [current, pickSection] = useCurrentSection(
     models !== null && voice !== null,
   );
 
   const loadSettings = useCallback(() => {
-    invoke<VoiceInfo>("voice_settings").then(setVoice, () => setVoice(null));
+    invoke<VoiceInfo>("voice_settings").then(
+      (v) => setVoice((old) => reloaded(old, v)),
+      () => setVoice(null),
+    );
     return Promise.all([
       invoke<ModelsInfo>("settings_models"),
       invoke<KeysStatus>("settings_keys"),
     ]).then(
       ([m, k]) => {
-        setModels(m);
+        setModels((old) => reloaded(old, m));
         setKeys(k);
         setKeysEpoch((e) => e + 1);
         setDown(false);
         setWizard((w) => w ?? shouldOpenSetup(m, k, setupFinishedBefore()));
+        return m;
       },
-      () => setDown(true),
+      () => {
+        setDown(true);
+        return null;
+      },
     );
   }, []);
 
-  const openSetup = useCallback(() => {
+  const openSetup = useCallback((m: ModelsInfo | null) => {
+    if (m && nothingToSetUp(m)) {
+      scrollToSection("models");
+      return;
+    }
     setWizard(true);
     scrollToSection("setup");
   }, []);
@@ -205,8 +231,8 @@ function MainWindow() {
     const un = getCurrentWebviewWindow().listen<string>(
       "isensei://open-settings",
       ({ payload }) => {
-        void loadSettings();
-        if (payload === "setup") openSetup();
+        const loading = loadSettings();
+        if (payload === "setup") void loading.then(openSetup);
         else scrollToSection(payload);
       },
     );
@@ -267,8 +293,8 @@ function MainWindow() {
             keys={keys}
             arabicOcrMissing={check?.platform === "windows" && !check.arabicOcr}
             arabicVoiceMissing={voice !== null && arabicUnheard(voice)}
-            onKeys={(k) => {
-              setKeys(k);
+            onStored={(name) => {
+              setKeys((k) => withKey(k, name, true));
               setKeysEpoch((e) => e + 1);
             }}
             onClose={closeSetup}
@@ -284,7 +310,11 @@ function MainWindow() {
           models={models}
           keys={keys}
           onRecheck={runCheck}
-          onOpenSetup={wizard === false ? openSetup : undefined}
+          onOpenSetup={
+            wizard === false && models && !nothingToSetUp(models)
+              ? () => openSetup(models)
+              : undefined
+          }
         />
 
         {down && (
@@ -298,13 +328,16 @@ function MainWindow() {
               models={models}
               keys={keys}
               epoch={keysEpoch}
-              onChange={setKeys}
+              onStored={(name, stored) =>
+                setKeys((k) => withKey(k, name, stored))
+              }
             />
-            {/* Keyed by what was loaded, so a reload resets unsaved edits. */}
+            {/* Keyed by what was loaded, so a reload resets unsaved edits but
+                a save keeps its note and the keyboard's place. */}
             <ModelsSection
-              key={JSON.stringify(models)}
+              key={loadedModels?.load}
               models={models}
-              onSaved={setModels}
+              onSaved={(m) => setModels((old) => afterSave(old, m))}
             />
             <LessonsSection />
             <DocsSection />
@@ -312,10 +345,10 @@ function MainWindow() {
         )}
         {voice && (
           <VoiceSection
-            key={JSON.stringify(voice)}
+            key={loadedVoice?.load}
             voice={voice}
             canOpenLanguageSettings={check?.canOpenLanguageSettings ?? false}
-            onSaved={setVoice}
+            onSaved={(v) => setVoice((old) => afterSave(old, v))}
           />
         )}
 
@@ -410,9 +443,11 @@ function SetupChecks({
         >
           <span className="grow">
             {t(
-              mainKeysReady(models, keys)
-                ? "setup.keysOk"
-                : "setup.keysMissing",
+              mainModelsLocal(models)
+                ? "setup.keysNotNeeded"
+                : mainKeysReady(models, keys)
+                  ? "setup.keysOk"
+                  : "setup.keysMissing",
             )}
           </span>
           {onOpenSetup && (
@@ -430,12 +465,12 @@ function KeysSection({
   models,
   keys,
   epoch,
-  onChange,
+  onStored,
 }: {
   models: ModelsInfo;
   keys: KeysStatus;
   epoch: number;
-  onChange: (k: KeysStatus) => void;
+  onStored: (name: string, stored: boolean) => void;
 }) {
   const { t } = useLanguage();
   return (
@@ -448,7 +483,7 @@ function KeysSection({
           name={name}
           stored={keys[name]}
           usedBy={rolesUsingKey(models, name)}
-          onStored={(stored) => onChange({ ...keys, [name]: stored })}
+          onStored={(stored) => onStored(name, stored)}
         />
       ))}
     </section>
@@ -466,14 +501,14 @@ function KeyRow({
   usedBy: string[];
   onStored: (stored: boolean) => void;
 }) {
-  const { t, lang } = useLanguage();
+  const { t, lang, dir } = useLanguage();
   const [value, setValue] = useState("");
   const [note, setNote] = useState<Note>(null);
   const [testing, setTesting] = useState(false);
   const provider = providerInText(name);
   const roleNames = usedBy
     .map((r) => (roleKey(r) ? t(roleKey(r) as string) : r))
-    .join(lang === "ar" ? "، " : ", ");
+    .join(listSeparator(lang));
 
   const save = async () => {
     const problem = keyProblem(name, value);
@@ -546,10 +581,11 @@ function KeyRow({
           id={id}
           className="grow"
           type="password"
-          dir="ltr"
+          dir={value ? "ltr" : dir}
           autoComplete="off"
           spellCheck={false}
           value={value}
+          readOnly={testing}
           placeholder={t("settings.keyPlaceholder")}
           onChange={(e) => {
             setValue(e.target.value);
@@ -560,7 +596,12 @@ function KeyRow({
           {t("settings.save")}
         </button>
         {stored && (
-          <button type="button" className="quiet" onClick={() => void remove()}>
+          <button
+            type="button"
+            className="quiet"
+            disabled={testing}
+            onClick={() => void remove()}
+          >
             {t("settings.remove")}
           </button>
         )}
@@ -584,20 +625,28 @@ function ModelsSection({
   const { t } = useLanguage();
   const [edited, setEdited] = useState<Record<string, RoleInfo>>(models.roles);
   const [localOnly, setLocalOnly] = useState(models.local_only);
+  // Still on after a save that turned it off: the environment variable keeps it on.
+  const [forced, setForced] = useState(false);
   const [note, setNote] = useState<Note>(null);
 
   const changes = roleChanges(models, edited);
   const dirty =
     Object.keys(changes).length > 0 || localOnly !== models.local_only;
-  const forced = models.local_only && !localOnly; // env var keeps it on
 
   const save = async () => {
+    if (Object.values(changes).some((c) => !c.model)) {
+      setNote({ key: "settings.modelMissing", tone: "error" });
+      return;
+    }
     try {
       const m = await invoke<ModelsInfo>("settings_save_models", {
         roles: changes,
         localOnly,
       });
       onSaved(m);
+      setEdited(m.roles);
+      setLocalOnly(m.local_only);
+      if (!localOnly) setForced(m.local_only);
       setNote({ key: "settings.saved", tone: "ok" });
     } catch (e) {
       setNote({ key: errorKey((e as CmdError).code), tone: "error" });
@@ -611,14 +660,15 @@ function ModelsSection({
       <p className="muted">{t("settings.modelsIntro")}</p>
       {orderedRoles(models).map((role) => (
         <RoleRow
-          key={role}
+          // Local-only mode changes what a test would say.
+          key={`${role}-${models.local_only}`}
           role={role}
           value={edited[role] ?? models.roles[role]}
           models={models}
           changed={role in changes}
           onChange={(v) => {
             setNote(null);
-            setEdited({ ...edited, [role]: v });
+            setEdited((all) => ({ ...all, [role]: v }));
           }}
         />
       ))}
@@ -637,11 +687,16 @@ function ModelsSection({
       <div className="row">
         <span className="grow muted" dir="auto">
           {fromFile
-            ? t("settings.file", { path: models.source })
+            ? t("settings.file", { path: isolatePath(models.source) })
             : t("settings.builtIn")}
         </span>
         {dirty && <span className="muted">{t("settings.unsaved")}</span>}
-        <button type="button" disabled={!dirty} onClick={() => void save()}>
+        {/* Not `disabled`: after a save the keyboard would lose its place. */}
+        <button
+          type="button"
+          aria-disabled={!dirty}
+          onClick={() => dirty && void save()}
+        >
           {t("settings.saveModels")}
         </button>
       </div>
@@ -670,10 +725,22 @@ function RoleRow({
   const { t } = useLanguage();
   const [testing, setTesting] = useState(false);
   const [result, setResult] = useState<Note>(null);
+  // A result is only about the model that was tested, so a change drops it.
+  const testId = useRef(0);
   const provider = models.providers[value.provider];
   const name = roleKey(role);
 
+  const change = (v: RoleInfo) => {
+    testId.current++;
+    setResult(null);
+    onChange(v);
+  };
+
   const test = async () => {
+    const id = ++testId.current;
+    const show = (r: Note) => {
+      if (testId.current === id) setResult(r);
+    };
     setTesting(true);
     setResult(null);
     try {
@@ -681,13 +748,13 @@ function RoleRow({
         "settings_check_role",
         { role },
       );
-      setResult(
+      show(
         r.ok
           ? { key: "settings.testOk", tone: "ok" }
           : { key: errorKey(r.error?.code), tone: "error" },
       );
     } catch (e) {
-      setResult({ key: errorKey((e as CmdError).code), tone: "error" });
+      show({ key: errorKey((e as CmdError).code), tone: "error" });
     } finally {
       setTesting(false);
     }
@@ -710,7 +777,9 @@ function RoleRow({
           {t("settings.provider")}
           <select
             value={value.provider}
-            onChange={(e) => onChange({ ...value, provider: e.target.value })}
+            onChange={(e) =>
+              change(withProvider(e.target.value, models.roles[role]))
+            }
           >
             {Object.entries(models.providers).map(([id, p]) => (
               <option key={id} value={id}>
@@ -726,7 +795,7 @@ function RoleRow({
             dir="ltr"
             spellCheck={false}
             value={value.model}
-            onChange={(e) => onChange({ ...value, model: e.target.value })}
+            onChange={(e) => change({ ...value, model: e.target.value })}
           />
         </label>
         {supportsEffort(provider) && (
@@ -735,7 +804,7 @@ function RoleRow({
             <select
               value={value.effort ?? ""}
               onChange={(e) =>
-                onChange({
+                change({
                   ...value,
                   effort: (e.target.value || null) as Effort | null,
                 })

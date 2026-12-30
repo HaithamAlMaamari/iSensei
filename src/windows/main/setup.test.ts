@@ -7,6 +7,7 @@ import {
   keyProblem,
   keySteps,
   missingSetupKeys,
+  nothingToSetUp,
   shouldOpenSetup,
 } from "./setup";
 
@@ -77,6 +78,16 @@ describe("setup steps", () => {
     const m = models({ local_only: true });
     expect(shouldOpenSetup(m, {}, false)).toBe(false);
   });
+
+  it("stays closed when both models are local, without local-only mode", () => {
+    const m = models();
+    expect(nothingToSetUp(m)).toBe(false);
+    m.roles.picker = { provider: "ollama", model: "q", effort: null };
+    expect(shouldOpenSetup(m, { gemini: true }, false)).toBe(true);
+    m.roles.checker = { provider: "ollama", model: "q", effort: null };
+    expect(nothingToSetUp(m)).toBe(true);
+    expect(shouldOpenSetup(m, {}, false)).toBe(false);
+  });
 });
 
 describe("pasted keys", () => {
@@ -86,6 +97,18 @@ describe("pasted keys", () => {
   it("strips spaces, line breaks and quotes copied along with the key", () => {
     expect(cleanKey(`  "${anthropicKey}"\n`)).toBe(anthropicKey);
     expect(keyProblem("anthropic", ` '${anthropicKey}' `)).toBeNull();
+  });
+
+  it("drops invisible characters and refuses others that aren't in keys", () => {
+    const marked = `\u200F\u202B${anthropicKey.slice(0, 9)}\u200B${anthropicKey.slice(9)}\u2069\uFEFF`;
+    expect(cleanKey(marked)).toBe(anthropicKey);
+    expect(cleanKey(`\u200E "${anthropicKey}" \u200E`)).toBe(anthropicKey);
+    expect(keyProblem("anthropic", marked)).toBeNull();
+    for (const bad of ["é", "…", "\u00AD", "ي", "\u0007"]) {
+      expect(keyProblem("anthropic", anthropicKey + bad), bad).toEqual({
+        code: "characters",
+      });
+    }
   });
 
   it("catches keys that can't work before calling the provider", () => {

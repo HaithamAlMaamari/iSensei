@@ -2,15 +2,21 @@ import { describe, expect, it } from "vitest";
 import { i18n, initI18n } from "../../i18n";
 import {
   ALL_KEYS,
+  afterSave,
   errorKey,
+  isolatePath,
   orderedKeys,
   orderedRoles,
   mainKeysReady,
+  mainModelsLocal,
   providerInText,
+  reloaded,
   roleChanges,
   rolesMissingKey,
   rolesUsingKey,
   supportsEffort,
+  withKey,
+  withProvider,
   type ModelsInfo,
 } from "./settings";
 
@@ -73,6 +79,45 @@ describe("settings", () => {
     );
   });
 
+  it("needs no keys when the Picker and the Checker are both local", () => {
+    const local = { provider: "ollama", model: "qwen", effort: null };
+    const roles = { ...models.roles, picker: local };
+    expect(mainModelsLocal(models)).toBe(false);
+    expect(mainModelsLocal({ ...models, roles })).toBe(false);
+    expect(
+      mainModelsLocal({ ...models, roles: { ...roles, checker: local } }),
+    ).toBe(true);
+    expect(mainModelsLocal({ ...models, roles: {} })).toBe(false);
+  });
+
+  it("keeps both keys when two are saved at the same time", () => {
+    const start = { anthropic: false, gemini: false };
+    // Each save works on the state as it is then, not as it was at the start.
+    const both = withKey(withKey(start, "gemini", true), "anthropic", true);
+    expect(both).toEqual({ anthropic: true, gemini: true });
+    expect(withKey(null, "gemini", true)).toBeNull();
+  });
+
+  it("starts a section again after a reload with other values, not after a save", () => {
+    const first = reloaded(null, models);
+    const changed = { ...models, local_only: true };
+    const kept = afterSave(first, changed);
+    expect(kept).toEqual({ value: changed, load: first.load });
+    expect(reloaded(kept, { ...changed })).toBe(kept); // nothing new
+    expect(reloaded(kept, models).load).not.toBe(kept.load);
+  });
+
+  it("doesn't keep one company's model name for another", () => {
+    const saved = models.roles.picker;
+    expect(withProvider("gemini", saved)).toEqual({
+      provider: "gemini",
+      model: "",
+      effort: null,
+    });
+    expect(withProvider("anthropic", saved)).toEqual(saved);
+    expect(withProvider("ollama", undefined).model).toBe("");
+  });
+
   it("sends only the roles that changed", () => {
     const edited = {
       picker: {
@@ -95,6 +140,7 @@ describe("settings", () => {
 
   it("isolates company names so brackets keep their order in Arabic", () => {
     expect(providerInText("gemini")).toBe("\u2068Google (Gemini)\u2069");
+    expect(isolatePath("C:\\فريق\\docs")).toBe("\u2066C:\\فريق\\docs\u2069");
   });
 
   it("has wording for every error, out of credit included", () => {
@@ -106,7 +152,15 @@ describe("settings", () => {
 
   it("names the company in every error that is about one", () => {
     initI18n("en");
-    for (const code of ["auth", "no_credit", "unavailable", "timeout"]) {
+    for (const code of [
+      "auth",
+      "no_credit",
+      "unavailable",
+      "timeout",
+      "overloaded",
+      "local_down",
+    ]) {
+      expect(errorKey(code)).not.toBe("settings.errFailed");
       for (const lng of ["en", "ar"]) {
         const text = i18n.t(errorKey(code), { lng, provider: "Acme" });
         expect(text, `${lng}:${code}`).toContain("Acme");

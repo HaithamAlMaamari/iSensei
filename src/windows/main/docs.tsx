@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { useLanguage } from "../../i18n";
+import { FolderLine } from "./folder";
+import { isolate, isolatePath, listSeparator } from "./settings";
 
 // Company docs (v0.2): the team's how-to pages iSensei answers from after recorded
 // lessons. They stay on this computer; only the passages that fit a question are sent
@@ -15,13 +17,18 @@ export interface DocsList {
 }
 
 export function DocsSection() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [list, setList] = useState<DocsList | null>(null);
 
   useEffect(() => {
-    invoke<DocsList>("docs_list")
-      .then(setList)
-      .catch(() => setList(null));
+    const reload = () =>
+      void invoke<DocsList>("docs_list")
+        .then(setList)
+        .catch(() => {}); // keep the list already shown
+    reload();
+    // Pages may have been added while another window was in front.
+    window.addEventListener("focus", reload);
+    return () => window.removeEventListener("focus", reload);
   }, []);
 
   const pages = list?.pages ?? [];
@@ -37,11 +44,12 @@ export function DocsSection() {
         <ul>
           {pages.map((p) => (
             <li key={p.file}>
-              {p.title}{" "}
+              <bdi>{p.title}</bdi>{" "}
               <span className="muted">
-                · {p.file}
-                {p.apps.length > 0 && ` · ${p.apps.join(", ")}`} ·{" "}
-                {t("docs.passages", { count: p.passages })}
+                · <bdi>{p.file}</bdi>
+                {p.apps.length > 0 &&
+                  ` · ${p.apps.map(isolate).join(listSeparator(lang))}`}{" "}
+                · <bdi>{t("docs.passages", { count: p.passages })}</bdi>
               </span>
             </li>
           ))}
@@ -53,7 +61,10 @@ export function DocsSection() {
         </p>
       )}
       {list && (
-        <p className="muted">{t("docs.folder", { folder: list.folder })}</p>
+        <FolderLine
+          which="docs"
+          text={t("docs.folder", { folder: isolatePath(list.folder) })}
+        />
       )}
     </section>
   );

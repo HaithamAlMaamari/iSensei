@@ -61,6 +61,12 @@ body {
   outline-offset: -2px;
 }
 
+/* The current section is ink itself, so its ring is white, inside. */
+.sections a[aria-current]:focus-visible {
+  outline-color: var(--on-ink);
+  outline-offset: -4px;
+}
+
 @media (width < 720px) {
   .shell {
     flex-direction: column;
@@ -135,11 +141,13 @@ header .language {
 
 .grow {
   flex: 1 1 auto;
+  min-inline-size: 0;
 }
 
 .muted {
   color: var(--slate);
   font-size: 0.92rem;
+  overflow-wrap: anywhere; /* long paths */
 }
 
 .tag {
@@ -170,6 +178,11 @@ header .language {
   gap: 0.6rem;
 }
 
+/* Wide enough for the longest Azure voice label. */
+.fields.wide {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+}
+
 .fields label {
   display: flex;
   flex-direction: column;
@@ -191,6 +204,16 @@ select {
   background: var(--surface);
   color: inherit;
   min-inline-size: 0;
+}
+
+/* Height from the box, not padding: padding cuts the dots off a final Arabic ي. */
+select {
+  padding-block: 0;
+  min-block-size: 2.4rem;
+}
+
+input[readonly] {
+  opacity: 0.6;
 }
 
 input:focus-visible,
@@ -215,11 +238,12 @@ button {
   cursor: pointer;
 }
 
-button:hover:not(:disabled) {
+button:hover:not(:disabled, [aria-disabled="true"]) {
   background: var(--ink-raised);
 }
 
-button:disabled {
+button:disabled,
+button[aria-disabled="true"] {
   opacity: 0.45;
   cursor: default;
 }
@@ -243,6 +267,7 @@ button:disabled {
   border-radius: 0.6rem;
   background: var(--surface);
   border: 1px solid var(--line);
+  overflow-wrap: anywhere;
 }
 
 .note[data-tone="ok"] {

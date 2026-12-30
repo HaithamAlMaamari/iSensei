@@ -14,6 +14,8 @@
 pub mod commands;
 mod platform;
 
+use std::path::PathBuf;
+
 use serde::Serialize;
 
 /// The main window: language, setup checks and settings.
@@ -79,6 +81,25 @@ pub fn key_page_url(provider: &str) -> Option<&'static str> {
     }
 }
 
+/// The sidecar method that says where a folder the user fills is.
+pub fn folder_method(which: &str) -> Option<&'static str> {
+    match which {
+        "docs" => Some("docs.list"),
+        "lessons" => Some("lessons.list"),
+        _ => None,
+    }
+}
+
+/// The folder in a `docs.list` or `lessons.list` reply, created if it isn't there.
+pub fn ready_folder(reply: &serde_json::Value) -> Result<PathBuf, String> {
+    let folder = PathBuf::from(reply["folder"].as_str().ok_or("no folder in the reply")?);
+    if !folder.is_absolute() {
+        return Err("the folder is not a full path".into());
+    }
+    std::fs::create_dir_all(&folder).map_err(|e| format!("could not create the folder: {e}"))?;
+    Ok(folder)
+}
+
 /// The question we send to check that a role's model answers (key, credit, model name).
 /// Tiny on purpose: it costs a fraction of a cent.
 pub fn check_request() -> serde_json::Value {
@@ -122,6 +143,24 @@ mod tests {
         }
         assert!(key_page_url("https://example.com").is_none());
         assert!(key_page_url("hcompany").is_none());
+    }
+
+    #[test]
+    fn a_folder_to_open_comes_from_the_sidecar_and_is_created() {
+        assert_eq!(folder_method("docs"), Some("docs.list"));
+        assert_eq!(folder_method("lessons"), Some("lessons.list"));
+        assert_eq!(folder_method("C:\\Windows"), None);
+
+        let root = std::env::temp_dir().join(format!("isensei-folder-{}", std::process::id()));
+        let folder = root.join("فريق, one").join("docs");
+        let reply = serde_json::json!({"pages": [], "folder": folder.to_str().unwrap()});
+        assert_eq!(ready_folder(&reply).unwrap(), folder);
+        assert!(folder.is_dir());
+        assert_eq!(ready_folder(&reply).unwrap(), folder, "already there");
+        std::fs::remove_dir_all(&root).unwrap();
+
+        assert!(ready_folder(&serde_json::json!({})).is_err());
+        assert!(ready_folder(&serde_json::json!({"folder": "docs"})).is_err());
     }
 
     #[test]

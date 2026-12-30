@@ -5,18 +5,23 @@
 import { useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { i18n, useLanguage } from "../../i18n";
-import { cleanKey } from "./setup";
+import { isolate } from "./settings";
+import { cleanKey, keyProblem, keyProblemKey } from "./setup";
 import {
   ENGINES,
   SAMPLE_KEY,
   AZURE_SUGGESTIONS,
   activeEngine,
   arabicUnheard,
-  cleanEdits,
+  azureProblem,
+  changesToSend,
   editsFrom,
   engineName,
   isDirty,
+  keyTestLanguage,
+  playedKey,
   regionProblem,
+  showsAzure,
   systemVoicesFor,
   voiceErrorKey,
   type CloudEngine,
@@ -46,8 +51,6 @@ type Note = {
 
 const LANGS: VoiceLang[] = ["en", "ar"];
 
-const isolate = (s: string) => `⁨${s}⁩`;
-
 export function VoiceSection({
   voice,
   canOpenLanguageSettings,
@@ -70,22 +73,20 @@ export function VoiceSection({
     setEdits(e);
   };
 
-  // Azure is chosen, or will be picked automatically once its key is saved.
-  const azureRegionProblem =
-    edits.enabled && (edits.engine === "azure" || active === "azure")
-      ? regionProblem(edits.azure.region)
-      : null;
+  const problem = azureProblem(edits);
 
   const save = async () => {
-    if (azureRegionProblem && edits.engine === "azure") {
-      setNote({ key: azureRegionProblem, tone: "error" });
+    if (problem) {
+      setNote({ key: problem, tone: "error" });
       return;
     }
     try {
       const v = await invoke<VoiceInfo>("voice_save", {
-        changes: cleanEdits(edits),
+        changes: changesToSend(voice, edits),
       });
-      onSaved({ ...v, system: voice.system });
+      const saved = { ...v, system: voice.system };
+      onSaved(saved);
+      setEdits(editsFrom(saved));
       setNote({ key: "settings.saved", tone: "ok" });
     } catch (e) {
       setNote(errorNote(e as CmdError, active));
@@ -93,8 +94,16 @@ export function VoiceSection({
   };
 
   const test = async (lang: VoiceLang) => {
-    if (azureRegionProblem) {
-      setNote({ key: azureRegionProblem, tone: "error" });
+    if (problem) {
+      setNote({ key: problem, tone: "error" });
+      return;
+    }
+    if (
+      active === "elevenlabs" &&
+      lang === "ar" &&
+      !edits.elevenlabs.voice_ar.trim()
+    ) {
+      setNote({ key: "voice.arabicIdMissing", tone: "error" });
       return;
     }
     setBusy(true);
@@ -104,16 +113,21 @@ export function VoiceSection({
         engine: active,
         text: i18n.getFixedT(lang)(SAMPLE_KEY),
         language: lang,
-        changes: cleanEdits(edits),
+        changes: changesToSend(voice, edits),
       });
-      setNote({
-        key: r.engine === "builtin" ? "voice.playedBuiltin" : "voice.played",
-        tone: "ok",
-        vars:
-          r.engine === "builtin"
-            ? {}
-            : { provider: isolate(engineName(r.engine as CloudEngine)) },
-      });
+      const played = playedKey(r.engine);
+      setNote(
+        played
+          ? {
+              key: played,
+              tone: "ok",
+              vars:
+                r.engine === "builtin"
+                  ? {}
+                  : { provider: isolate(engineName(r.engine as CloudEngine)) },
+            }
+          : null,
+      );
     } catch (e) {
       setNote(errorNote(e as CmdError, active));
     } finally {
@@ -179,7 +193,7 @@ export function VoiceSection({
           {(edits.engine === "builtin" || active === "builtin") && windows && (
             <BuiltinCard voice={voice} edits={edits} onChange={change} />
           )}
-          {(edits.engine === "azure" || edits.engine === "auto") && (
+          {showsAzure(edits) && (
             <AzureCard
               voice={voice}
               edits={edits}
@@ -212,7 +226,12 @@ export function VoiceSection({
           ))}
         <span className="grow" />
         {dirty && <span className="muted">{t("settings.unsaved")}</span>}
-        <button type="button" disabled={!dirty} onClick={() => void save()}>
+        {/* Not `disabled`: after a save the keyboard would lose its place. */}
+        <button
+          type="button"
+          aria-disabled={!dirty}
+          onClick={() => dirty && void save()}
+        >
           {t("voice.save")}
         </button>
       </div>
@@ -275,7 +294,6 @@ function BuiltinCard({
             <label key={l}>
               {t(l === "en" ? "voice.voiceEnglish" : "voice.voiceArabic")}
               <select
-                dir="ltr"
                 value={edits.builtin[field]}
                 onChange={(e) =>
                   onChange({
@@ -287,7 +305,7 @@ function BuiltinCard({
                 <option value="">{t("voice.systemDefault")}</option>
                 {systemVoicesFor(voice, l).map((v) => (
                   <option key={v.name} value={v.name}>
-                    {v.name} ({v.language})
+                    {isolate(v.name)} ({isolate(v.language)})
                   </option>
                 ))}
               </select>
@@ -310,7 +328,7 @@ function AzureCard({
   onChange: (e: VoiceEdits) => void;
   onStored: (v: VoiceInfo) => void;
 }) {
-  const { t } = useLanguage();
+  const { t, dir } = useLanguage();
   return (
     <div className="card">
       <div className="row">
@@ -324,11 +342,11 @@ function AzureCard({
         </span>
       </div>
       <p className="muted">{t("voice.azureIntro")}</p>
-      <div className="fields">
+      <div className="fields wide">
         <label>
           {t("voice.region")}
           <input
-            dir="ltr"
+            dir={edits.azure.region ? "ltr" : dir}
             spellCheck={false}
             placeholder={t("voice.regionHint")}
             value={edits.azure.region}
@@ -382,13 +400,12 @@ function AzureVoicePicker({
   value: string;
   onChange: (v: string) => void;
 }) {
-  const { t } = useLanguage();
+  const { t, lang: ui, dir } = useLanguage();
   const listed = AZURE_SUGGESTIONS[lang];
   const [other, setOther] = useState(!listed.includes(value));
   return (
     <>
       <select
-        dir="ltr"
         value={other ? OTHER_VOICE : value}
         onChange={(e) => {
           if (e.target.value === OTHER_VOICE) {
@@ -401,7 +418,7 @@ function AzureVoicePicker({
       >
         {listed.map((name, i) => (
           <option key={name} value={name}>
-            {voiceLabel(name)}
+            {voiceLabel(name, t("voice.multilingual"), ui)}
             {i === 0 ? ` · ${t("voice.recommended")}` : ""}
           </option>
         ))}
@@ -409,7 +426,7 @@ function AzureVoicePicker({
       </select>
       {other && (
         <input
-          dir="ltr"
+          dir={value ? "ltr" : dir}
           spellCheck={false}
           placeholder={t("voice.otherVoiceHint")}
           aria-label={t("voice.otherVoice")}
@@ -432,7 +449,7 @@ function ElevenLabsCard({
   onChange: (e: VoiceEdits) => void;
   onStored: (v: VoiceInfo) => void;
 }) {
-  const { t } = useLanguage();
+  const { t, dir } = useLanguage();
   return (
     <div className="card">
       <div className="row">
@@ -457,7 +474,7 @@ function ElevenLabsCard({
             <label key={l}>
               {t(l === "en" ? "voice.voiceIdEnglish" : "voice.voiceIdArabic")}
               <input
-                dir="ltr"
+                dir={edits.elevenlabs[field] ? "ltr" : dir}
                 spellCheck={false}
                 placeholder={t("voice.pasteVoiceId")}
                 value={edits.elevenlabs[field]}
@@ -514,7 +531,7 @@ function CloudKey({
   edits: VoiceEdits;
   onStored: (v: VoiceInfo) => void;
 }) {
-  const { t, lang } = useLanguage();
+  const { t, lang, dir } = useLanguage();
   const [value, setValue] = useState("");
   const [note, setNote] = useState<Note>(null);
   const [busy, setBusy] = useState(false);
@@ -524,24 +541,29 @@ function CloudKey({
 
   const save = async () => {
     const key = cleanKey(value);
-    if (/\s/.test(key) || key.length < 16) {
-      setNote({ key: "wizard.keyShort", tone: "error" });
+    const wrong = keyProblem(voice.keys[engine], value);
+    if (wrong) {
+      setNote({ key: keyProblemKey(wrong), tone: "error" });
       return;
     }
-    const region =
-      engine === "azure" ? regionProblem(edits.azure.region) : null;
-    if (region) {
-      setNote({ key: region, tone: "error" });
+    const problem =
+      engine === "azure"
+        ? (regionProblem(edits.azure.region) ?? azureProblem(edits))
+        : null;
+    if (problem) {
+      setNote({ key: problem, tone: "error" });
       return;
     }
+    const changes = changesToSend(voice, edits);
+    const spoken = keyTestLanguage(edits, engine, lang);
     setBusy(true);
     setNote({ key: "settings.keyTesting", tone: "ok" });
     try {
       await invoke<Spoken>("voice_test", {
         engine,
-        text: i18n.getFixedT(lang)(SAMPLE_KEY),
-        language: lang,
-        changes: cleanEdits(edits),
+        text: i18n.getFixedT(spoken)(SAMPLE_KEY),
+        language: spoken,
+        changes,
         value: key,
       });
       await invoke("settings_set_key", {
@@ -550,9 +572,7 @@ function CloudKey({
       });
       setValue(""); // the key never stays in the page
       // Keep the settings it was tested with (region, voices) too.
-      const v = await invoke<VoiceInfo>("voice_save", {
-        changes: cleanEdits(edits),
-      });
+      const v = await invoke<VoiceInfo>("voice_save", { changes });
       onStored({ ...v, system: voice.system });
       setNote({ key: "settings.keySavedWorks", tone: "ok" });
     } catch (e) {
@@ -604,10 +624,11 @@ function CloudKey({
           aria-label={t("wizard.keyLabel", { provider })}
           className="grow"
           type="password"
-          dir="ltr"
+          dir={value ? "ltr" : dir}
           autoComplete="off"
           spellCheck={false}
           value={value}
+          readOnly={busy}
           placeholder={t("settings.keyPlaceholder")}
           onChange={(e) => setValue(e.target.value)}
         />
@@ -615,7 +636,12 @@ function CloudKey({
           {t("wizard.saveTest")}
         </button>
         {stored && (
-          <button type="button" className="quiet" onClick={() => void remove()}>
+          <button
+            type="button"
+            className="quiet"
+            disabled={busy}
+            onClick={() => void remove()}
+          >
             {t("settings.remove")}
           </button>
         )}

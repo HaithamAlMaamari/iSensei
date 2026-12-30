@@ -3,6 +3,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { useLanguage } from "../../i18n";
 import {
   errorKey,
+  mainModelsLocal,
   providerInText,
   roleKey,
   type KeysStatus,
@@ -99,34 +100,50 @@ export async function tryAndSaveKey(
 /** Where each required key stands on the last step. */
 type KeyCheck = "checking" | "ok" | "missing" | CmdError;
 
-export function SetupWizard({
-  models,
-  keys,
-  arabicOcrMissing,
-  arabicVoiceMissing,
-  onKeys,
-  onClose,
-  onUseLocal,
-}: {
+interface WizardProps {
   models: ModelsInfo;
   keys: KeysStatus;
   arabicOcrMissing: boolean;
   /** Arabic answers would go unheard: no Arabic voice and no cloud voice. */
   arabicVoiceMissing: boolean;
-  onKeys: (k: KeysStatus) => void;
+  onStored: (name: string) => void;
   /** `finished` is true when both keys passed and the user pressed Finish; setup opens again at the next start otherwise. */
   onClose: (finished: boolean) => void;
   onUseLocal: () => void;
+}
+
+/** Starts again when the models change to ones that need other keys. */
+export function SetupWizard(props: WizardProps) {
+  const id = JSON.stringify(keySteps(props.models));
+  const [openedWith] = useState(id);
+  return <WizardSteps key={id} {...props} takeFocus={id === openedWith} />;
+}
+
+function WizardSteps({
+  models,
+  keys,
+  arabicOcrMissing,
+  arabicVoiceMissing,
+  onStored,
+  onClose,
+  onUseLocal,
+  takeFocus,
+}: WizardProps & {
+  /** False when it starts again while the user works in another section. */
+  takeFocus: boolean;
 }) {
   const { t, lang } = useLanguage();
   const steps = keySteps(models);
-  const total = steps.length + 2; // welcome, one per key, done
+  // Welcome, one per key, done. With no key to add, only the last page is left.
+  const total = steps.length > 0 ? steps.length + 2 : 1;
   const [index, setIndex] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);
 
   // Move focus to each step's heading so screen readers announce it.
+  const focused = useRef(takeFocus ? -1 : 0);
   useEffect(() => {
-    heading.current?.focus();
+    if (focused.current !== index) heading.current?.focus();
+    focused.current = index;
   }, [index]);
 
   const step = index >= 1 && index <= steps.length ? steps[index - 1] : null;
@@ -158,10 +175,11 @@ export function SetupWizard({
   const failed = steps.filter(
     (s) => typeof checks[s.key] === "object" && checks[s.key] !== null,
   );
+  const local = mainModelsLocal(models);
   const ready =
     isDone &&
     !checking &&
-    steps.length > 0 &&
+    (steps.length > 0 || local) &&
     steps.every((s) => checks[s.key] === "ok");
   const list = (names: string[]) =>
     names.map(providerInText).join(lang === "ar" ? "، " : " and ");
@@ -179,13 +197,14 @@ export function SetupWizard({
       aria-labelledby="wizard-title"
     >
       <p className="muted">
-        {t("wizard.title")} · {t("wizard.stepOf", { n: index + 1, total })}
+        {t("wizard.title")}
+        {total > 1 && ` · ${t("wizard.stepOf", { n: index + 1, total })}`}
       </p>
       <h2 id="wizard-title" ref={heading} tabIndex={-1}>
         {title}
       </h2>
 
-      {index === 0 && (
+      {index === 0 && !isDone && (
         <>
           <p>{t("wizard.intro1")}</p>
           <p>{t("wizard.intro2")}</p>
@@ -214,7 +233,7 @@ export function SetupWizard({
           key={step.key}
           step={step}
           stored={keys[step.key] === true}
-          onStored={(v) => onKeys({ ...keys, [step.key]: v })}
+          onStored={() => onStored(step.key)}
           onBack={() => setIndex(index - 1)}
           onNext={() => go(index + 1)}
         />
@@ -245,7 +264,7 @@ export function SetupWizard({
           )}
           {ready && (
             <p className="note" data-tone="ok">
-              {t("wizard.doneReady")}
+              {t(local ? "setup.keysNotNeeded" : "wizard.doneReady")}
             </p>
           )}
           <p>
@@ -264,13 +283,15 @@ export function SetupWizard({
             )}
           </p>
           <div className="row">
-            <button
-              type="button"
-              className="quiet"
-              onClick={() => setIndex(index - 1)}
-            >
-              {t("wizard.back")}
-            </button>
+            {index > 0 && (
+              <button
+                type="button"
+                className="quiet"
+                onClick={() => setIndex(index - 1)}
+              >
+                {t("wizard.back")}
+              </button>
+            )}
             <span className="grow" />
             <button type="button" onClick={() => onClose(ready)}>
               {t("wizard.finish")}
@@ -291,11 +312,11 @@ function KeyStepView({
 }: {
   step: KeyStep;
   stored: boolean;
-  onStored: (stored: boolean) => void;
+  onStored: () => void;
   onBack: () => void;
   onNext: () => void;
 }) {
-  const { t } = useLanguage();
+  const { t, dir } = useLanguage();
   const provider = providerInText(step.key);
   const [value, setValue] = useState("");
   const [busy, setBusy] = useState(false);
@@ -335,7 +356,7 @@ function KeyStepView({
     setBusy(false);
     if (r.saved) {
       setValue(""); // the key never stays in the page
-      onStored(true);
+      onStored();
     }
     if (!r.error) {
       setResult({ tone: "ok", key: "wizard.works" });
@@ -390,13 +411,13 @@ function KeyStepView({
           id={id}
           className="grow"
           type="password"
-          dir="ltr"
+          dir={value ? "ltr" : dir}
           autoComplete="off"
           spellCheck={false}
           value={value}
           placeholder={t("settings.keyPlaceholder")}
           onChange={(e) => setValue(e.target.value)}
-          disabled={busy}
+          readOnly={busy}
         />
         <button type="submit" disabled={busy || !value.trim()}>
           {t(busy ? "wizard.testing" : "wizard.saveTest")}
@@ -418,12 +439,22 @@ function KeyStepView({
         </p>
       )}
       <div className="row">
-        <button type="button" className="quiet" onClick={onBack}>
+        <button
+          type="button"
+          className="quiet"
+          disabled={busy}
+          onClick={onBack}
+        >
           {t("wizard.back")}
         </button>
         <span className="grow" />
         {!works && !stored && (
-          <button type="button" className="quiet" onClick={onNext}>
+          <button
+            type="button"
+            className="quiet"
+            disabled={busy}
+            onClick={onNext}
+          >
             {t("wizard.skip")}
           </button>
         )}

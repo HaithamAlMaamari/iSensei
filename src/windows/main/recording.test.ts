@@ -5,6 +5,7 @@ import {
   lessonTitle,
   recordErrorKey,
   sortLessons,
+  titleAfterStop,
   type LessonInfo,
 } from "./recording";
 
@@ -35,6 +36,13 @@ describe("lessons", () => {
       "en",
     );
     expect(sorted.map((l) => l.id)).toEqual(["c", "a", "b"]);
+  });
+
+  it("keeps the typed title when no lesson was saved", () => {
+    expect(titleAfterStop("Freeze a row", { saved: false })).toBe(
+      "Freeze a row",
+    );
+    expect(titleAfterStop("Freeze a row", { saved: true })).toBe("");
   });
 
   it("every recording error has words in both languages", () => {
