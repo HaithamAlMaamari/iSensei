@@ -17,6 +17,7 @@ import {
   textDirection,
   currentLanguage,
 } from "../../i18n";
+import { answerDirection, displayText } from "../../i18n/direction";
 import { bubbleSide, lookingLines, noteLines } from "./note";
 import { cardFades, cardLines, cardStays, type GuideCardEvent } from "./guide";
 import { bubbleLayout, withHeight, type Box } from "../../i18n/bubble";
@@ -306,8 +307,12 @@ function NoteBubble({
       }}
     >
       {lines.map((l, i) => (
-        <div key={i} className={`line ${l.kind}`} dir="auto">
-          {"text" in l ? l.text : t(l.key, l.options ?? {})}
+        <div
+          key={i}
+          className={`line ${l.kind}`}
+          dir={"text" in l ? answerDirection(l.text, note.language) : dir}
+        >
+          {"text" in l ? displayText(l.text) : t(l.key, l.options ?? {})}
         </div>
       ))}
     </div>
@@ -325,21 +330,22 @@ function Card({ event }: { event: GuideCardEvent }) {
   const { card } = event;
   const lang = isLanguage(card.language) ? card.language : currentLanguage();
   const t = i18n.getFixedT(lang);
+  const dir = directionOf(lang);
   return (
     <div className="card-place">
       <div
         className="bubble answer card"
         data-state={card.state}
         lang={lang}
-        dir={lang === "ar" ? "rtl" : "ltr"}
+        dir={dir}
       >
         {cardLines(card, lang).map((l, i) => (
           <div
             key={i}
             className={`line ${i === 0 ? "words" : "small"}`}
-            dir="auto"
+            dir={"text" in l ? answerDirection(l.text, l.lang) : dir}
           >
-            {"text" in l ? l.text : t(l.key, l.options ?? {})}
+            {"text" in l ? displayText(l.text) : t(l.key, l.options ?? {})}
           </div>
         ))}
       </div>

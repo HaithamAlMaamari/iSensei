@@ -51,7 +51,12 @@ const STOPPED_KEYS: Record<string, string> = {
 export function cardLines(card: GuideCard, lang: "ar" | "en"): Line[] {
   const o = card.outcome;
   const keys = guideKeys(card.next);
-  const said = o ? (describeOutcome(o, lang)?.lines ?? []) : [];
+  const said = (o ? (describeOutcome(o, lang)?.lines ?? []) : []).map((l) =>
+    // A guide has its own way to go on: nothing to ask again.
+    "key" in l && l.key === "answer.checkerDown"
+      ? { key: "guide.checkerDown" }
+      : l,
+  );
   switch (card.state) {
     case "looking":
       return [{ key: "guide.looking" }];
@@ -177,6 +182,7 @@ export const GUIDE_KEYS: string[] = [
   "guide.lookAgain",
   "guide.looksAgain",
   "guide.maybeDone",
+  "guide.checkerDown",
   "guide.covered",
   "guide.coveredBy",
   "guide.coveredByUs",
