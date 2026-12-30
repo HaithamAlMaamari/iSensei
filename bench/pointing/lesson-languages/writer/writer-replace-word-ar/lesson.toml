@@ -1,0 +1,71 @@
+# iSensei lesson. Steps say what each control is, never where it was on screen.
+# Edit the wording freely; see docs/lessons.md for the format.
+format = 1
+id = "writer-replace-word-ar"
+recorded = "2026-12-30"
+
+[app]
+name = "LibreOffice Writer"
+module = "writer"
+process = "soffice.bin"
+
+[title]
+en = "Replace a word everywhere"
+ar = "استبدال كلمة في كل المستند"
+
+[questions]
+en = ["replace a word everywhere in my document", "swap one name for another in the whole text"]
+ar = ["كيف أستبدل كلمة في كل المستند", "تغيير اسم في النص كله"]
+
+[[steps]]
+action = "click"
+say.en = "Open the \"تحرير\" menu."
+say.ar = "افتح قائمة «تحرير»."
+[steps.target]
+name = "تحرير"
+control_type = "MenuItem"
+image = "step-1.png"
+shown_at_start = true
+
+[[steps]]
+action = "click"
+say.en = "Choose \"جِد واستبدل...\"."
+say.ar = "اختر «جِد واستبدل...»."
+[steps.target]
+name = "جِد واستبدل..."
+control_type = "MenuItem"
+containers = ["تحرير"]
+shown_at_start = false
+
+[[steps]]
+action = "type"
+say.en = "In \"جِد:\", type the word to look for."
+say.ar = "اكتب الكلمة التي تبحث عنها في «جِد:»."
+[steps.target]
+name = "جِد:"
+control_type = "ComboBox"
+containers = ["ابحث عن", "جِد واستبدل"]
+image = "step-3.png"
+shown_at_start = false
+
+[[steps]]
+action = "type"
+say.en = "In \"استبدل:\", type the new word."
+say.ar = "اكتب الكلمة الجديدة في «استبدل:»."
+[steps.target]
+name = "استبدل:"
+control_type = "ComboBox"
+containers = ["استبدل ب‍", "جِد واستبدل"]
+image = "step-4.png"
+shown_at_start = false
+
+[[steps]]
+action = "click"
+say.en = "Click \"استبدل الكل\"."
+say.ar = "اضغط «استبدل الكل»."
+[steps.target]
+name = "استبدل الكل"
+control_type = "Button"
+containers = ["جِد واستبدل"]
+image = "step-5.png"
+shown_at_start = false
