@@ -9,6 +9,11 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 - Guide steps come sooner: iSensei reads the window while it checks that the window is still, where it used to read it afterwards, and after typing it reads it during the pause it waits for anyway. If the window changes meanwhile, it is read again.
 - Text on the screen is recognised in English and Arabic at the same time instead of one after the other.
 
+### Fixed
+
+- LibreOffice in Arabic: buttons and options of a small window you have moved to the side are no longer missed. LibreOffice marks the ones it reports outside the window as hidden, though they are on the screen. iSensei now shows them to your models where they are drawn.
+- Lists in LibreOffice: rows scrolled out of view are left out. In Writer's **Attributes** window (Find and Replace), LibreOffice calls four such rows shown, and two of them lie on **OK**, so iSensei could point at OK for an attribute that wasn't in view.
+
 ## [0.1.5] - 2026-12-24
 
 First answers come sooner, and LibreOffice in Arabic is read more exactly. No new features.
