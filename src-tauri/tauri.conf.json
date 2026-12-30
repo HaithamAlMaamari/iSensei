@@ -18,7 +18,8 @@
         "width": 980,
         "height": 760,
         "minWidth": 560,
-        "minHeight": 480
+        "minHeight": 480,
+        "browserAcceleratorKeys": false
       }
     ],
     "security": {

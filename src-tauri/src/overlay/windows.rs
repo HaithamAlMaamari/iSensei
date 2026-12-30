@@ -116,6 +116,9 @@ pub fn build_question_box(app: &AppHandle) -> tauri::Result<WebviewWindow> {
         .skip_taskbar(true)
         .resizable(false)
         .visible(false)
+        // No F5 or Ctrl+R: a reload loses the question and its answer. Editing keys such
+        // as Ctrl+C and Ctrl+V are not among these.
+        .browser_accelerator_keys(false)
         // Hidden until the hotkey shows and focuses it. Without this the
         // webview takes keyboard focus as soon as it is built, so typing
         // right after launch goes into the invisible box.
@@ -129,15 +132,20 @@ pub fn show_question_box(app: &AppHandle, on: Option<&MonitorRect>) -> tauri::Re
         return Ok(());
     };
     if let Some(m) = on {
-        let size = window.outer_size()?;
-        let x = f64::from(m.x) + (f64::from(m.width) - f64::from(size.width)) / 2.0;
-        let y = f64::from(m.y) + f64::from(m.height) * 0.12;
-        // Rounding to whole pixels is intended.
-        window.set_position(PhysicalPosition::new(x.round() as i32, y.round() as i32))?;
+        window.set_position(question_box_spot(m))?;
     }
     window.show()?;
     window.set_focus()?;
     Ok(())
+}
+
+/// Centred near the top of `m`. The box takes that monitor's scale once it is there, so
+/// its width now, on another monitor, doesn't count.
+fn question_box_spot(m: &MonitorRect) -> PhysicalPosition<i32> {
+    let x = f64::from(m.x) + (f64::from(m.width) - QUESTION_WIDTH * m.scale) / 2.0;
+    let y = f64::from(m.y) + f64::from(m.height) * 0.12;
+    // Rounding to whole pixels is intended.
+    PhysicalPosition::new(x.round() as i32, y.round() as i32)
 }
 
 /// The height the question box takes when its page needs `wanted` logical pixels.
@@ -185,6 +193,30 @@ pub fn question_box_visible(app: &AppHandle) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn question_box_is_centred_at_the_scale_of_its_monitor() {
+        let monitor = |x, width, height, scale| MonitorRect {
+            index: 0,
+            name: String::new(),
+            x,
+            y: 0,
+            width,
+            height,
+            scale,
+            primary: false,
+        };
+        let spot = |m| question_box_spot(&m);
+        assert_eq!(
+            spot(monitor(0, 1920, 1080, 1.0)),
+            PhysicalPosition::new(680, 130)
+        );
+        // 840 pixels wide there, with 1360 on each side of it.
+        assert_eq!(
+            spot(monitor(-3560, 3560, 2000, 1.5)),
+            PhysicalPosition::new(-2200, 240)
+        );
+    }
 
     #[test]
     fn question_box_grows_within_bounds() {

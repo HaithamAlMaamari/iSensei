@@ -121,6 +121,9 @@ export const en = {
     stoppedSteps:
       "That was 15 questions, my limit for one guide. Ask again to go on.",
     unavailable: "I can't guide you step by step right now, only this step.",
+    minimized: "The window is minimized. Open it and I'll point again.",
+    windowClosed: "That window has closed. Press {{next}} and I'll look again.",
+    stoppedClosed: "The app has closed, so I've stopped guiding you.",
   },
   main: {
     sections: "Sections",
@@ -152,6 +155,8 @@ export const en = {
     keysMissing:
       "iSensei needs keys for both the Picker and the Checker before it can point. Run setup or add them below.",
     notWindows: "Reading other apps works on Windows only in this version.",
+    hotkeyTaken:
+      "Another program uses {{first}} and {{second}}, so the shortcut doesn't work. Close that program, then restart iSensei.",
   },
   settings: {
     keysTitle: "API keys",

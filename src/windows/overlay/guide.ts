@@ -19,8 +19,9 @@ export type GuideState =
 /** Payload of `isensei://guide`, and the card in `isensei://guide-card`. */
 export interface GuideCard {
   state: GuideState;
-  /** Why it stopped (`other_app`, `idle`, `steps`), why the control can't be pointed at
-   * any more (`gone`, `covered`), or empty (see the outcome). */
+  /** Why it stopped (`other_app`, `closed`, `idle`, `steps`), why the control can't be
+   * pointed at any more (`gone`, `covered`, `minimized`, `window_closed`), or empty (see
+   * the outcome). */
   reason: string;
   /** Language of the question; the card's fixed wording follows it. */
   language: string;
@@ -31,8 +32,9 @@ export interface GuideCard {
   opened?: ScreenRect | null;
   /** iSensei looks again by itself after the person's next press. */
   looksAgain?: boolean;
-  /** Name of the "next step" shortcut. */
+  /** Names of the shortcuts for the next step and to stop. */
   next: string;
+  stop: string;
 }
 
 export interface GuideCardEvent {
@@ -44,13 +46,14 @@ export interface GuideCardEvent {
 
 const STOPPED_KEYS: Record<string, string> = {
   other_app: "guide.stoppedOtherApp",
+  closed: "guide.stoppedClosed",
   idle: "guide.stoppedIdle",
   steps: "guide.stoppedSteps",
 };
 
 export function cardLines(card: GuideCard, lang: "ar" | "en"): Line[] {
   const o = card.outcome;
-  const keys = guideKeys(card.next);
+  const keys = guideKeys(card);
   const said = o ? (describeOutcome(o, lang)?.lines ?? []) : [];
   switch (card.state) {
     case "looking":
@@ -81,6 +84,17 @@ export function cardLines(card: GuideCard, lang: "ar" | "en"): Line[] {
           { key: "guide.keys", options: keys },
         ];
       }
+      if (isMinimized(card)) {
+        // The same here, once the window is open.
+        const byItself = card.reason === "minimized" || card.looksAgain;
+        return [
+          { key: "guide.minimized" },
+          { key: byItself ? "guide.keys" : "guide.lookAgain", options: keys },
+        ];
+      }
+      if (card.reason === "window_closed") {
+        return [{ key: "guide.windowClosed", options: keys }];
+      }
       const lines: Line[] =
         card.reason === "gone"
           ? [{ key: "guide.gone" }]
@@ -105,6 +119,12 @@ export function cardLines(card: GuideCard, lang: "ar" | "en"): Line[] {
     case "moved":
       return [];
   }
+}
+
+/** Seen while a step was shown, or when the window was read for the next one. */
+function isMinimized(card: GuideCard): boolean {
+  const reason = card.reason || card.outcome?.reason;
+  return reason === "minimized" || reason === "window_minimized";
 }
 
 function isCovered(card: GuideCard): boolean {
@@ -183,5 +203,7 @@ export const GUIDE_KEYS: string[] = [
   "guide.keys",
   "guide.gone",
   "guide.moved",
+  "guide.minimized",
+  "guide.windowClosed",
   ...Object.values(STOPPED_KEYS),
 ];

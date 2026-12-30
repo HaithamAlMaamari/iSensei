@@ -171,7 +171,8 @@ pub async fn ask_question(
         };
         outcome.guiding = started.is_some();
         let next = started.as_ref().map_or("", |(_, (_, next))| *next);
-        let note = note_for(&outcome, guide, next);
+        let stop = overlay::question_shortcut_name(&app);
+        let note = note_for(&outcome, guide, next, stop);
         overlay::point_at_with_note(&app, Point::new(p.x, p.y), note).map_err(|e| e.to_string())?;
         if let Some((window, begun)) = started {
             spawn_guide(&app, id, begun, goal, window, outcome.clone(), true);
@@ -226,8 +227,9 @@ fn once_box_is_gone(eyes: &dyn Eyes, p: &Pointed) -> Result<ScreenPoint, Cover> 
 }
 
 /// The bubble beside the pointer. `guide`: the person asked to be guided step by step.
-fn note_for(outcome: &Outcome, guide: bool, next: &str) -> PointNote {
+fn note_for(outcome: &Outcome, guide: bool, next: &str, stop: &str) -> PointNote {
     let pointed = outcome.pointed.as_ref();
+    let field = pointed.filter(|p| guide::takes_text(&p.chosen.control_type));
     PointNote {
         language: outcome.language.clone().unwrap_or_default(),
         explanation: outcome.explanation.clone(),
@@ -242,8 +244,10 @@ fn note_for(outcome: &Outcome, guide: bool, next: &str) -> PointNote {
         lesson: outcome.lesson.clone(),
         doc: outcome.doc.clone(),
         guide: guide.then(|| GuideNote {
-            typing: pointed.is_some_and(|p| guide::takes_text(&p.chosen.control_type)),
+            typing: field.is_some_and(|p| !p.around.is_password),
+            by_hand: field.is_some_and(|p| p.around.is_password),
             next: next.to_owned(),
+            stop: stop.to_owned(),
             unavailable: !outcome.guiding,
         }),
     }
@@ -320,6 +324,7 @@ impl Stage for GuideStage {
 
     fn show(&self, mut shown: Shown) {
         shown.next = self.next;
+        shown.stop = overlay::question_shortcut_name(&self.app);
         if shown.state == State::Looking && shown.opened.is_none() {
             // The next question follows once the window is still.
             crate::sidecar::connect_ahead(&self.app);
@@ -331,7 +336,11 @@ impl Stage for GuideStage {
                 let at = o
                     .point
                     .map_or(Point::new(0.0, 0.0), |p| Point::new(p.x, p.y));
-                overlay::point_at_with_note(&self.app, at, note_for(&o, true, self.next))
+                overlay::point_at_with_note(
+                    &self.app,
+                    at,
+                    note_for(&o, true, self.next, shown.stop),
+                )
             }
             _ => {
                 let near = *self.near.lock().unwrap_or_else(|e| e.into_inner());
@@ -442,8 +451,7 @@ fn pointer_should_hide(
 /// Esc while working, or the box closed: drop whatever answer comes back.
 #[tauri::command]
 pub fn cancel_question(app: AppHandle) {
-    app.state::<AskState>().cancel();
-    crate::voice::stop(&app);
+    super::cancel(&app);
 }
 
 #[cfg(test)]

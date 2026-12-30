@@ -19,12 +19,14 @@ import {
 import { measureBox, neededHeight } from "./fit";
 import { spokenText, type Speech } from "./speech";
 import { guideSpeech, type GuideCard } from "../overlay/guide";
+import { hideBrowserMenu, type QuestionShortcut } from "../../lib/app";
 import { Mark } from "../../lib/mark";
 import "../../lib/theme.css";
 import "./question.css";
 
 initI18n();
 loadFonts();
+hideBrowserMenu();
 
 // Typed-question box (small, focusable window). Owned by WP1; strings by WP6;
 // the ask loop (Enter → read the window → brain → point or say why not) by WP5.
@@ -58,6 +60,7 @@ function QuestionWindow() {
   const [view, setView] = useState<View | null>(null);
   const [last, setLast] = useState<Outcome["timings"]>(undefined);
   const [guide, setGuide] = useState(false);
+  const [shortcut, setShortcut] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const box = useRef<HTMLElement>(null);
 
@@ -81,6 +84,27 @@ function QuestionWindow() {
     const un = getCurrentWebviewWindow().listen<ProgressEvent>(
       "isensei://ask-progress",
       ({ payload }) => setBusy((b) => (b ? payload.phase : b)),
+    );
+    return () => {
+      un.then((f) => f());
+    };
+  }, []);
+
+  useEffect(() => {
+    invoke<QuestionShortcut>("question_shortcut").then(
+      (s) => setShortcut(s.name),
+      () => {},
+    );
+  }, []);
+
+  // Put away with the shortcut or Alt+F4: the question was dropped, as with Esc.
+  useEffect(() => {
+    const un = getCurrentWebviewWindow().listen(
+      "isensei://question-closed",
+      () => {
+        setBusy(null);
+        setView(null);
+      },
     );
     return () => {
       un.then((f) => f());
@@ -287,7 +311,7 @@ function QuestionWindow() {
         <span className="grow hint">
           <Key k="Enter" action={t("question.hintAsk")} />
           <Key k="Esc" action={t("question.hintClose")} />
-          <Key k="Ctrl+Shift+Space" action={t("question.hintOpen")} />
+          {shortcut && <Key k={shortcut} action={t("question.hintOpen")} />}
         </span>
         <button
           type="button"

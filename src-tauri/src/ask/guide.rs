@@ -9,6 +9,8 @@
 //! Plain Rust over [`Stage`], so it is tested anywhere with a fake window, a fake clock
 //! and recorded replies. [`super::commands`] wires it to the OS and the overlay.
 
+use std::cell::{Cell, RefCell};
+use std::collections::VecDeque;
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::time::Duration;
 
@@ -50,6 +52,9 @@ const SETTLE_SAME: Duration = Duration::from_millis(1500);
 /// The same, when there is nothing to compare the window with.
 const SETTLE_BLIND: Duration = Duration::from_millis(1000);
 const SETTLE_MAX: Duration = Duration::from_secs(10);
+/// The app is closed when its windows have been gone for this long with nothing in front.
+/// Between a splash screen or a dialog and the next window there is none for a moment.
+const CLOSED: Duration = Duration::from_millis(1500);
 
 /// Paid looks in a row that iSensei takes by itself while it finds nothing to point at.
 /// After that it waits for the "next" shortcut.
@@ -89,7 +94,8 @@ pub enum State {
 }
 
 /// One thing to show. `outcome` has the words; `reason` says why it stopped,
-/// or why the control can't be pointed at any more (`gone`, `covered`).
+/// or why the control can't be pointed at any more (`gone`, `covered`, `minimized`,
+/// `window_closed`).
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Shown {
@@ -106,8 +112,9 @@ pub struct Shown {
     /// Nothing to point at: iSensei looks again by itself once the person has pressed
     /// something and the window has changed.
     pub looks_again: bool,
-    /// Name of the "next step" shortcut; the stage knows it.
+    /// Names of the shortcuts for the next step and to stop; the stage knows them.
     pub next: &'static str,
+    pub stop: &'static str,
 }
 
 /// The world the guide runs in. The real one is in `commands`; tests use a fake.
@@ -242,6 +249,9 @@ pub fn run(
         goal,
         app,
         language,
+        kept: RefCell::default(),
+        window: Cell::new(app.handle),
+        closed_since: Cell::new(None),
     };
     guide.run(first, first_shown);
 }
@@ -268,6 +278,12 @@ struct Guide<'a> {
     goal: &'a str,
     app: &'a WindowInfo,
     language: String,
+    /// Presses made while the models were thinking, for the step they answered with.
+    kept: RefCell<VecDeque<Event>>,
+    /// The app's window that was last in front.
+    window: Cell<u64>,
+    /// Since when the app's windows are gone with nothing in front.
+    closed_since: Cell<Option<Duration>>,
 }
 
 impl Guide<'_> {
@@ -361,6 +377,7 @@ impl Guide<'_> {
                 asked_about = before;
                 let settled = self.stage.clock();
                 out = self.ask(still.window, still.read, &trail);
+                self.keep_presses();
                 let t = &out.timings;
                 // Timings only: never the task, the answer or any pixels.
                 eprintln!(
@@ -421,6 +438,22 @@ impl Guide<'_> {
         out
     }
 
+    /// What the person did next, waiting up to `most` for it.
+    fn wait(&self, most: Duration) -> Option<Event> {
+        let kept = self.kept.borrow_mut().pop_front();
+        kept.or_else(|| self.stage.wait(most))
+    }
+
+    /// Drops every "next" from while the models were thinking: nobody has seen the step it
+    /// would skip. The person may have pressed the right control already, so presses stay.
+    fn keep_presses(&self) {
+        while let Some(event) = self.stage.wait(Duration::ZERO) {
+            if event != Event::Next {
+                self.kept.borrow_mut().push_back(event);
+            }
+        }
+    }
+
     fn show(&self, state: State, reason: &'static str, outcome: Option<&Outcome>) {
         let cover = outcome.and_then(|o| o.cover.clone());
         self.show_with(state, reason, outcome, cover, false);
@@ -444,6 +477,7 @@ impl Guide<'_> {
                 looks_again,
                 opened: None,
                 next: "",
+                stop: "",
             });
         }
     }
@@ -460,6 +494,7 @@ impl Guide<'_> {
                 opened,
                 looks_again: false,
                 next: "",
+                stop: "",
             });
         }
     }
@@ -469,6 +504,26 @@ impl Guide<'_> {
         front.is_some_and(|w| {
             w.process_id != self.app.process_id || w.process_name != self.app.process_name
         })
+    }
+
+    /// The app has been closed: for [`CLOSED`] its windows are gone and nothing is in front.
+    /// `front`: the window in front now, when it is not another app's.
+    fn app_closed(&self, front: Option<&WindowInfo>) -> bool {
+        if let Some(w) = front {
+            self.window.set(w.handle);
+        }
+        let gone = |handle| {
+            let read = || self.stage.read(Target::Handle(handle), &recheck_options());
+            self.stage.window(handle).is_none() && matches!(read(), Err(SeeError::WindowGone))
+        };
+        if front.is_some() || !gone(self.window.get()) || !gone(self.app.handle) {
+            self.closed_since.set(None);
+            return false;
+        }
+        let now = self.stage.clock();
+        let since = self.closed_since.get().unwrap_or(now);
+        self.closed_since.set(Some(since));
+        now.saturating_sub(since) >= CLOSED
     }
 
     /// The pointed control: wait until it is pressed (or typed in), or has gone.
@@ -505,7 +560,7 @@ impl Guide<'_> {
         // Why the pointer is hidden, while the control can't be pointed at.
         let mut lost: Option<&'static str> = None;
         loop {
-            let event = self.stage.wait(POLL);
+            let event = self.wait(POLL);
             if !self.stage.running() {
                 return End::Quiet;
             }
@@ -570,6 +625,9 @@ impl Guide<'_> {
                 if away >= SURE {
                     return End::Stop("other_app");
                 }
+                if away == 0 && self.app_closed(front.as_ref()) {
+                    return End::Stop("closed");
+                }
             }
             if away > 0 {
                 continue;
@@ -602,7 +660,7 @@ impl Guide<'_> {
                     pointed.place.rect = *rect;
                 }
                 let open = match &found {
-                    Found::Gone { .. } => None,
+                    Found::Gone { .. } | Found::Minimized => None,
                     Found::Unknown => continue,
                     _ => match on_top(&pointed.chosen, &pointed.place, std::process::id(), look) {
                         OnTop::Clear(p) => Some(p),
@@ -631,7 +689,14 @@ impl Guide<'_> {
                         self.show(State::Moved, "", Some(out));
                         continue;
                     }
-                    (Found::Gone { scrolled, page, .. }, None) => {
+                    (
+                        Found::Gone {
+                            scrolled,
+                            closed,
+                            page,
+                        },
+                        None,
+                    ) => {
                         // Typing or pressing in it closed it: that was the step.
                         if field.changed() || pressed && !scrolled {
                             return End::Done {
@@ -649,12 +714,19 @@ impl Guide<'_> {
                         if recent && !scrolled {
                             return End::Again;
                         }
-                        Some("gone")
+                        Some(if *closed { "window_closed" } else { "gone" })
                     }
+                    (Found::Minimized, None) => Some("minimized"),
                     _ => Some("covered"),
                 };
                 if let Some(why) = trouble {
-                    if lost != trouble && (why == "gone" || missing >= SURE) {
+                    let sure = match why {
+                        "gone" => true,
+                        // The whole app may be closing: that ends the guide.
+                        "window_closed" => self.closed_since.get().is_none(),
+                        _ => missing >= SURE,
+                    };
+                    if lost != trouble && sure {
                         lost = trouble;
                         let by = (why == "covered").then(|| flow::cover_of(self.stage, &pointed));
                         self.show_with(State::Unsure, why, None, by, false);
@@ -693,7 +765,7 @@ impl Guide<'_> {
         let mut next_look = last + LOOK_EVERY;
         let mut away = 0;
         loop {
-            let event = self.stage.wait(POLL);
+            let event = self.wait(POLL);
             if !self.stage.running() {
                 return End::Quiet;
             }
@@ -713,7 +785,8 @@ impl Guide<'_> {
                 continue;
             }
             next_look = now + LOOK_EVERY;
-            away = if self.other_app(self.stage.front().as_ref()) {
+            let front = self.stage.front();
+            away = if self.other_app(front.as_ref()) {
                 away + 1
             } else {
                 0
@@ -723,6 +796,9 @@ impl Guide<'_> {
             }
             if away > 0 {
                 continue;
+            }
+            if self.app_closed(front.as_ref()) {
+                return End::Stop("closed");
             }
             let look = |x: i32, y: i32| self.stage.element_at(x, y);
             if let OnTop::Clear(at) = on_top(&p.chosen, &p.place, std::process::id(), look) {
@@ -754,6 +830,8 @@ impl Guide<'_> {
     /// already pressed something since.
     fn wait_for_next(&self, out: &Outcome, seen: Option<&Vec<u64>>, mut pressed: bool) -> End {
         let mut known = seen.cloned().unwrap_or_default();
+        // A minimized window only has to be opened.
+        pressed |= out.reason == "window_minimized";
         // The last read of the window, and until when it has to stay like that.
         let mut still: Option<(Look, Duration)> = None;
         if seen.is_some()
@@ -768,7 +846,7 @@ impl Guide<'_> {
         let mut next_look = start + LOOK_EVERY;
         let (mut away, mut last) = (0, start);
         loop {
-            let event = self.stage.wait(POLL);
+            let event = self.wait(POLL);
             if !self.stage.running() {
                 return End::Quiet;
             }
@@ -800,6 +878,9 @@ impl Guide<'_> {
             };
             if away >= SURE {
                 return End::Stop("other_app");
+            }
+            if away == 0 && self.app_closed(front.as_ref()) {
+                return End::Stop("closed");
             }
             if away > 0 || !pressed || seen.is_none() {
                 continue;
@@ -900,7 +981,10 @@ impl Guide<'_> {
             return Found::closed();
         };
         let by_place = recheck(&p.window, &p.menus, &p.chosen, &after, None);
-        if by_place == Recheck::Changed("minimized") || p.around.unanswered(&after) {
+        if by_place == Recheck::Changed("minimized") {
+            return Found::Minimized;
+        }
+        if p.around.unanswered(&after) {
             return Found::Unknown;
         }
         let gone = |scrolled| {
@@ -908,6 +992,7 @@ impl Guide<'_> {
                 |n: &&UiNode| is_browser(&window.process_name) && n.control_type == "Document";
             Found::Gone {
                 scrolled,
+                closed: false,
                 page: after.nodes.iter().filter(page).map(|n| n.rect).collect(),
             }
         };
@@ -999,7 +1084,7 @@ impl Guide<'_> {
             let until = looked + SETTLE_EVERY;
             loop {
                 let left = until.saturating_sub(self.stage.clock());
-                let event = self.stage.wait(left);
+                let event = self.wait(left);
                 if !self.stage.running() {
                     return Err(End::Quiet);
                 }
@@ -1019,6 +1104,9 @@ impl Guide<'_> {
                 continue;
             }
             away = 0;
+            if self.app_closed(front.as_ref()) {
+                return Err(End::Stop("closed"));
+            }
             if let Some(w) = front {
                 window = w.handle;
             }
@@ -1106,9 +1194,13 @@ enum Found {
     Gone {
         /// What was around it is still there, further up or down.
         scrolled: bool,
+        /// Its whole window is gone.
+        closed: bool,
         /// In a browser: where web pages show in its window.
         page: Vec<Rect>,
     },
+    /// Its window is minimized.
+    Minimized,
     /// It can't be told; try again later.
     Unknown,
 }
@@ -1118,6 +1210,7 @@ impl Found {
     fn closed() -> Self {
         Self::Gone {
             scrolled: false,
+            closed: true,
             page: vec![],
         }
     }

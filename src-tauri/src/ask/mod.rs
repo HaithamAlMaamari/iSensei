@@ -26,6 +26,7 @@ use tauri::{App, AppHandle, Manager};
 use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Modifiers, Shortcut};
 
 use crate::overlay::platform::OverlayPlatform;
+use crate::overlay::{NamedShortcut, register_first};
 use crate::record::platform::{InputWatcher, WatchError, Watching};
 use crate::see::platform::{PointedElement, SeeError, Target, WindowReader};
 use crate::see::types::Snapshot;
@@ -160,7 +161,7 @@ impl AskState {
 
 /// The "next step" shortcut, registered only while a guide runs: Ctrl+Shift+Enter, or
 /// Ctrl+Shift+F9 when another app owns that.
-fn next_shortcuts() -> [(Shortcut, &'static str); 2] {
+fn next_shortcuts() -> [NamedShortcut; 2] {
     let with = Some(Modifiers::CONTROL | Modifiers::SHIFT);
     [
         (Shortcut::new(with, Code::Enter), "Ctrl+Shift+Enter"),
@@ -184,9 +185,8 @@ fn begin_guide(
     let watching = crate::record::platform::backend().watch_presses(Box::new(move |x, y| {
         let _ = presses.send(guide::Event::Press { x, y });
     }))?;
-    let next = next_shortcuts()
-        .into_iter()
-        .find(|(s, _)| app.global_shortcut().register(*s).is_ok())
+    let register = |s| app.global_shortcut().register(s).is_ok();
+    let next = register_first(next_shortcuts(), register)
         .ok_or_else(|| WatchError::Os("no free shortcut for the next step".into()))?;
     let state = app.state::<AskState>();
     *state.guide.lock().unwrap_or_else(|e| e.into_inner()) = Some(RunningGuide {
@@ -209,6 +209,14 @@ fn end_guide(app: &AppHandle, only: Option<u64>) -> bool {
     };
     let _ = app.global_shortcut().unregister(ended.next);
     true
+}
+
+/// The person put the question away: drop whatever answer comes back, and say nothing more.
+pub fn cancel(app: &AppHandle) {
+    if let Some(state) = app.try_state::<AskState>() {
+        state.cancel();
+    }
+    crate::voice::stop(app);
 }
 
 /// The person stops the guide: the hotkey, or starting to record a lesson.

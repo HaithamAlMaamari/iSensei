@@ -2,7 +2,12 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import ReactDOM from "react-dom/client";
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
-import { APP_NAME, LANGUAGES } from "../../lib/app";
+import {
+  APP_NAME,
+  hideBrowserMenu,
+  LANGUAGES,
+  type QuestionShortcut,
+} from "../../lib/app";
 import { initI18n, isLanguage, useLanguage } from "../../i18n";
 import { loadFonts } from "../../i18n/fonts";
 import {
@@ -36,12 +41,14 @@ import { arabicUnheard, type VoiceInfo } from "./voice";
 import { VoiceSection } from "./voicesection";
 import { DocsSection } from "./docs";
 import { LessonsSection } from "./lessons";
+import { keyName } from "../overlay/keys";
 import { Mark } from "../../lib/mark";
 import "../../lib/theme.css";
 import "./main.css";
 
 initI18n();
 loadFonts();
+hideBrowserMenu();
 
 // Main window (WP9): language, first-run setup and checks, and settings (API
 // keys, models, voice). Shown at start; closing it only hides it. Setup opens on its
@@ -148,6 +155,7 @@ function MainWindow() {
   const { t, lang, dir, setLanguage } = useLanguage();
   const [info, setInfo] = useState<AppInfo | null>(null);
   const [check, setCheck] = useState<SystemCheck | null>(null);
+  const [shortcut, setShortcut] = useState<QuestionShortcut | null>(null);
   const [models, setModels] = useState<ModelsInfo | null>(null);
   const [keys, setKeys] = useState<KeysStatus | null>(null);
   const [voice, setVoice] = useState<VoiceInfo | null>(null);
@@ -200,6 +208,7 @@ function MainWindow() {
 
   useEffect(() => {
     invoke<AppInfo>("get_app_info").then(setInfo, () => {});
+    invoke<QuestionShortcut>("question_shortcut").then(setShortcut, () => {});
     invoke<SystemCheck>("system_check").then(setCheck, () => setCheck(null));
     void loadSettings();
     const un = getCurrentWebviewWindow().listen<string>(
@@ -265,6 +274,7 @@ function MainWindow() {
           <SetupWizard
             models={models}
             keys={keys}
+            shortcut={shortcut?.name ?? null}
             arabicOcrMissing={check?.platform === "windows" && !check.arabicOcr}
             arabicVoiceMissing={voice !== null && arabicUnheard(voice)}
             onKeys={(k) => {
@@ -281,6 +291,7 @@ function MainWindow() {
 
         <SetupChecks
           check={check}
+          shortcut={shortcut}
           models={models}
           keys={keys}
           onRecheck={runCheck}
@@ -330,12 +341,14 @@ function MainWindow() {
 
 function SetupChecks({
   check,
+  shortcut,
   models,
   keys,
   onRecheck,
   onOpenSetup,
 }: {
   check: SystemCheck | null;
+  shortcut: QuestionShortcut | null;
   models: ModelsInfo | null;
   keys: KeysStatus | null;
   onRecheck: () => void;
@@ -352,12 +365,29 @@ function SetupChecks({
   return (
     <section id="section-ocr" aria-labelledby="setup-title">
       <h2 id="setup-title">{t("setup.title")}</h2>
-      <p>{t("setup.hotkey")}</p>
-      <p className="hotkey">
-        <span dir="ltr">
-          <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd>
-        </span>
-      </p>
+      {shortcut?.name && (
+        <>
+          <p>{t("setup.hotkey")}</p>
+          <p className="hotkey">
+            <span dir="ltr">
+              {shortcut.name.split("+").map((key, i) => (
+                <React.Fragment key={key}>
+                  {i > 0 && " + "}
+                  <kbd>{key}</kbd>
+                </React.Fragment>
+              ))}
+            </span>
+          </p>
+        </>
+      )}
+      {shortcut && !shortcut.name && (
+        <p className="note" data-tone="warn" role="alert">
+          {t("setup.hotkeyTaken", {
+            first: keyName(shortcut.tried[0]),
+            second: keyName(shortcut.tried[1]),
+          })}
+        </p>
+      )}
       {check && !windows && <p className="note">{t("setup.notWindows")}</p>}
       {check && windows && check.arabicOcr && (
         <p className="note" data-tone="ok">

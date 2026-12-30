@@ -41,7 +41,7 @@ The main window has a side menu for its sections:
 - **Company docs** (preview). Point iSensei at your team's how-to pages: [company-docs.md](company-docs.md).
 - **Voice.** Turn reading answers aloud on or off and pick a voice for each language: [voice.md](voice.md).
 
-Then press **Ctrl+Shift+Space** in any app and type your question. If a key is missing or rejected, the answer says so and offers **Open setup**; if an account is out of credit or a model name is wrong, it offers **Open Settings**.
+Then press **Ctrl+Shift+Space** in any app and type your question. If another program already uses that shortcut, iSensei uses **Ctrl+Shift+F7** instead; **Before you start** names the one that works. If a key is missing or rejected, the answer says so and offers **Open setup**; if an account is out of credit or a model name is wrong, it offers **Open Settings**.
 
 Closing the main window keeps iSensei running in the background. Use **Quit iSensei** at the bottom of the side menu to stop it.
 
