@@ -1,6 +1,8 @@
 // Settings screen logic: plain functions over what the sidecar reports, tested in
 // settings.test.ts. Mirrors the sidecar's `models.config` and `keys.status`.
 
+import type { Language } from "../../lib/app";
+
 export interface ProviderInfo {
   kind: "openai" | "anthropic" | "gemini";
   base_url: string | null;
@@ -22,6 +24,36 @@ export interface ModelsInfo {
 }
 
 export type KeysStatus = Record<string, boolean>;
+
+/**
+ * `keys` after one key was saved or removed. For a state update, so two keys
+ * tested at the same time don't undo each other.
+ */
+export function withKey(
+  keys: KeysStatus | null,
+  name: string,
+  stored: boolean,
+): KeysStatus | null {
+  return keys && { ...keys, [name]: stored };
+}
+
+/** Settings a section edits. `load` keys the section. */
+export interface Loaded<T> {
+  value: T;
+  load: number;
+}
+
+/** After reading the settings: other values start the section again from them. */
+export function reloaded<T>(old: Loaded<T> | null, value: T): Loaded<T> {
+  if (!old) return { value, load: 0 };
+  if (JSON.stringify(old.value) === JSON.stringify(value)) return old;
+  return { value, load: old.load + 1 };
+}
+
+/** After the section saved: it stays as it is, with its note and unsaved edits. */
+export function afterSave<T>(old: Loaded<T> | null, value: T): Loaded<T> {
+  return { value, load: old?.load ?? 0 };
+}
 
 export const EFFORTS = ["low", "medium", "high", "xhigh", "max"] as const;
 export type Effort = (typeof EFFORTS)[number];
@@ -47,12 +79,27 @@ export function providerName(id: string): string {
 }
 
 /**
- * A company name to put inside a sentence. Wrapped in Unicode isolates so a
- * Latin name with brackets, such as "Google (Gemini)", keeps its order inside
- * an Arabic sentence. The marks are invisible.
+ * Text to put inside a sentence. Wrapped in Unicode isolates so a Latin name
+ * with brackets, such as "Google (Gemini)", keeps its order inside an Arabic
+ * sentence. The marks are invisible.
  */
+export function isolate(text: string): string {
+  return `\u2068${text}\u2069`;
+}
+
+/** A folder or file path, kept left to right even when a folder has an Arabic name. */
+export function isolatePath(path: string): string {
+  return `\u2066${path}\u2069`;
+}
+
+/** What goes between the items of a list. */
+export function listSeparator(lang: Language): string {
+  return lang === "ar" ? "، " : ", ";
+}
+
+/** A company name to put inside a sentence. */
 export function providerInText(id: string): string {
-  return `\u2068${providerName(id)}\u2069`;
+  return isolate(providerName(id));
 }
 
 /** String key for a role's name. */
@@ -122,6 +169,32 @@ export function mainKeysReady(models: ModelsInfo, keys: KeysStatus): boolean {
   );
 }
 
+/** True when the Picker and the Checker both run on this computer. */
+export function mainModelsLocal(models: ModelsInfo): boolean {
+  return (["picker", "checker"] as const).every(
+    (r) => models.providers[models.roles[r]?.provider]?.local === true,
+  );
+}
+
+/** Only local models may be used, but the Picker or the Checker is still a cloud one:
+ * no question can be answered until that changes. */
+export function localOnlyBlocks(models: ModelsInfo): boolean {
+  return models.local_only && !mainModelsLocal(models);
+}
+
+/**
+ * A role moved to another provider. A model name belongs to its provider, so it
+ * starts empty, or as saved when going back to the saved provider.
+ */
+export function withProvider(
+  provider: string,
+  saved: RoleInfo | undefined,
+): RoleInfo {
+  return saved?.provider === provider
+    ? saved
+    : { provider, model: "", effort: null };
+}
+
 /** The roles that changed, in the shape `models.save` takes. */
 export function roleChanges(
   saved: ModelsInfo,
@@ -158,6 +231,8 @@ const CHECK_ERRORS: Record<string, string> = {
   rate_limit: "settings.errRateLimit",
   timeout: "settings.errTimeout",
   unavailable: "settings.errUnavailable",
+  overloaded: "settings.errOverloaded",
+  local_down: "settings.errLocalDown",
   config: "settings.errConfig",
   local_only: "settings.errLocalOnly",
   bad_request: "settings.errBadRequest",

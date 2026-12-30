@@ -14,6 +14,7 @@ bar for them yet. Figures and limits: [How well it works](#how-well-it-works).
 ## Where the pages live
 
 Put pages in `docs/` in the iSensei data folder (`%APPDATA%\iSensei\docs` on Windows).
+**Open folder** under Company docs in the main window opens it, and creates it the first time.
 To add more folders, for example a git repo of your team's how-to pages, set
 `ISENSEI_DOCS_DIRS` to a list of folders separated like `PATH`. Subfolders are read;
 hidden folders such as `.git` are not. The main window lists the pages it found and any
