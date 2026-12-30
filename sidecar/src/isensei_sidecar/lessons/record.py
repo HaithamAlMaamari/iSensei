@@ -12,6 +12,7 @@ This and the models config are the only places the sidecar writes files.
 
 from __future__ import annotations
 
+import asyncio
 import datetime as dt
 import logging
 import re
@@ -221,7 +222,11 @@ class Recorder:
         if not any(s.action in NEEDS_TARGET for s in rec.steps):
             raise RecordError("nothing was recorded")
         now = dt.datetime.now()
-        wording = await draft_wording(brain, role, rec) if draft and brain is not None else None
+        try:
+            wording = await draft_wording(brain, role, rec) if draft and brain is not None else None
+        except asyncio.CancelledError:  # the app quit: the lesson is kept, in plain words
+            save(build_lesson(rec, None, now), rec, folder)
+            raise
         lesson = save(build_lesson(rec, wording, now), rec, folder)
         self.current = None
         return {

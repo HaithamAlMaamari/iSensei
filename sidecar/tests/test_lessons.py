@@ -722,6 +722,25 @@ def test_wording_falls_back_to_templates(tmp_path: Path) -> None:
     assert lesson.title == {"ar": "ترتيب الصفوف"}
 
 
+def test_quitting_while_the_wording_is_written_keeps_the_lesson(tmp_path: Path) -> None:
+    class Slow(ReplayBrain):
+        async def ask_roles(self, roles: Any, request: Any) -> Any:
+            await asyncio.sleep(30)
+
+    rec = Recorder()
+    start(rec)
+    rec.add(step_params("Sheet"))
+
+    async def quit_soon() -> None:
+        async with asyncio.timeout(0.05):
+            await rec.finish(Slow({"picker": []}), "picker", tmp_path)
+
+    with pytest.raises(TimeoutError):
+        asyncio.run(quit_soon())
+    (lesson,) = Library([tmp_path]).for_app(PROCESS)
+    assert lesson.steps[0].say["en"] == 'Click "Sheet".'
+
+
 def test_recording_mistakes_are_refused(tmp_path: Path) -> None:
     rec = Recorder()
     with pytest.raises(RecordError, match="not recording"):

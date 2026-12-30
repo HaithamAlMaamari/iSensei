@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import asyncio
+import io
 import json
+import threading
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -14,6 +17,7 @@ import pytest
 from isensei_sidecar.brain import Brain, ChatRequest, ImagePart, Message, TextPart
 from isensei_sidecar.brain.config import builtin_config
 from isensei_sidecar.keys import MemoryStore
+from isensei_sidecar.rpc import Handler, Server
 
 RECORDED = Path(__file__).parent / "recorded"
 
@@ -87,6 +91,27 @@ def keys() -> MemoryStore:
 @pytest.fixture
 def brain(server: FakeServer, keys: MemoryStore) -> Brain:
     return Brain(builtin_config(), keys, transport=httpx2.MockTransport(server.handler))
+
+
+def talk(methods: dict[str, Handler], *lines: bytes) -> bytes:
+    """What the server writes to stdout for these request lines. Like the app, it keeps
+    stdin open until every line has its reply."""
+    replied = threading.Semaphore(0)
+
+    class Stdin(io.BytesIO):
+        def readline(self, size: int | None = -1, /) -> bytes:
+            line = super().readline(size)
+            for _ in lines if not line else ():
+                assert replied.acquire(timeout=30), "a request got no reply"
+            return line
+
+    class Stdout(io.BytesIO):
+        def flush(self) -> None:
+            replied.release()
+
+    out = Stdout()
+    asyncio.run(Server(methods).serve(Stdin(b"\n".join(lines) + b"\n"), out))
+    return out.getvalue()
 
 
 def question(text: str = "Where is the Bold button?", schema: bool = False) -> ChatRequest:

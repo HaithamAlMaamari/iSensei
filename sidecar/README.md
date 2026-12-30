@@ -114,7 +114,9 @@ A request is `{"system"?, "max_tokens"?, "json_schema"?, "messages": [{"role":
 up to 5 images of 15 MB each. Roles are asked concurrently; one failing role never
 hides the others. Error codes: `bad_request`, `config`, `no_key`, `auth`,
 `rate_limit`, `no_credit` (account out of credit, over its spend limit or without
-billing), `timeout`, `unavailable`, `refused`, `bad_response`.
+billing), `timeout`, `unavailable` (no way to the provider), `overloaded` (a fault at the
+provider), `local_down` (the model server on this machine isn't running), `refused`,
+`bad_response`.
 
 `models.save` is how the settings screen changes roles. It writes the file named
 by `ISENSEI_MODELS_CONFIG`, or else `%APPDATA%\iSensei\models.toml`, keeping

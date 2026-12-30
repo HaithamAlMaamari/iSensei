@@ -8,7 +8,7 @@ import anthropic
 import httpx2
 
 from isensei_sidecar.brain.config import ProviderConfig, RoleConfig
-from isensei_sidecar.brain.providers import error_from_status
+from isensei_sidecar.brain.providers import cannot_reach, error_from_status
 from isensei_sidecar.brain.types import (
     AdapterError,
     ChatRequest,
@@ -102,7 +102,7 @@ class AnthropicProvider:
         except anthropic.APITimeoutError:
             raise AdapterError("timeout", "the provider did not answer in time") from None
         except anthropic.APIConnectionError:
-            raise AdapterError("unavailable", "cannot reach the provider") from None
+            raise cannot_reach(self._config) from None
         except anthropic.APIStatusError as exc:
             raise error_from_status(exc.status_code, exc.message, exc.body) from None
         finally:

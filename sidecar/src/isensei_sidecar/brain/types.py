@@ -16,7 +16,9 @@ ErrorCode = Literal[
     "rate_limit",
     "no_credit",  # the account is out of credit, over its spend limit, or has no billing set up
     "timeout",
-    "unavailable",  # network error, 5xx, local server not running
+    "unavailable",  # network error, or something on the network answered for the provider
+    "overloaded",  # the provider has too much to do or a fault of its own (5xx)
+    "local_down",  # the model server on this machine isn't running
     "refused",  # the model declined to answer
     "bad_response",  # the provider answered with something we cannot read
     "local_only",  # local-only mode is on and this role uses a cloud model
