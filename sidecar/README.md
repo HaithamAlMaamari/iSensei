@@ -97,6 +97,7 @@ uv run python -m isensei_sidecar keys status
 | `models.reload` | none                                 | re-reads the config file                     |
 | `models.save`   | `{"roles": {role: {"provider"?, "model"?, "effort"?}}, "local_only"?}` | writes the models file, then returns the new config |
 | `models.ask`    | `{"roles": [...], "request": {...}}` | `{"results": {role: {"ok": true, "result"}   \| {"ok": false, "error": {"code", "message"}}}}` |
+| `models.connect` | `{}` | `{}`; opens the connections for the next question, sending no key and no question |
 | `point.ask`     | `{"question", "snapshot", "language"?, "settings"?}` | the pointing decision (see below) |
 | `lessons.list`  | `{"process"?}`                       | `{"lessons", "errors", "folder"}`            |
 | `lessons.record.start` | `{"title", "language", "app": {"name", "process"}, "ui_language"?, "candidates"?}` | `{"recording": true}` |
@@ -146,12 +147,14 @@ first: a wrong point is far worse than "not sure".
 1. Picker and checker (different model families) each pick a box on the marked
    screenshot plus a text list of the boxes, at the same time.
 2. Same control: point. A combo box and the text box inside it (same name, one
-   inside the other) count as one control. Both none: don't point.
+   inside the other) count as one control. Both none: don't point. "Not sure" when the
+   words name another control of the same kind beside it, and not the one picked.
 3. Different boxes: a runoff. Both models see only the proposed boxes, close up,
    are told what was proposed, and pick again on their own. They must agree on a
    box first proposed with `high` confidence (the picker's medium-confidence picks
    were wrong about half the time on the first PC run, and in the re-run both
-   models twice talked each other into one). Otherwise "not sure", naming the boxes.
+   models twice talked each other into one). A picker that found no box at first must
+   be highly confident of the checker's. Otherwise "not sure", naming the boxes.
 4. The checker failed (no key, no credit, network): never point on the picker
    alone; `not_sure` with reason `checker_failed` (or `none` /
    `checker_failed_none` when the picker found nothing). Only with no checker
@@ -169,7 +172,8 @@ candidates: [WP2 Candidate JSON], controls?: [{name, control_type, rect}],
 image: {width, height, bgra: base64} | {png: base64}}`; optional `language`
 (`ar`/`en`, detected from the question otherwise) and `settings` (`picker`,
 `checker`, `grounder` role names, `null` to turn one off; `zoom`; `lesson_exact`,
-off by default). Rects are
+off by default; `ahead`, on by default: ask the likely next question while the models still
+answer the one before it, and drop it if it isn't needed). Rects are
 physical screen pixels; the image is the window at `window.rect`.
 
 Result: `action` (`point`, `none`, `not_sure`, `cannot_see`, `error`), `target`
@@ -180,7 +184,9 @@ from delete/send/pay words in the question and target name, English and Arabic),
 `alternatives` (boxes the models picked when not sure), `less_sure`, `best_guess`
 (false when the answer came from a recorded lesson), `source` (`lesson` or `model`),
 `lesson` (`{id, title, step, steps}` when from a lesson, else null), `reason`,
-`rounds` (each role's pick per round, for the test bench), `latency_ms`, `usage`.
+`rounds` (each role's pick per round, for the test bench; `overlap_ms` is the time a round
+ran beside another one), `latency_ms` (what the person waited for the models), `usage`
+(without questions that were dropped).
 
 A recorded lesson for the app in front answers first (`docs/lessons.md`). Send the
 app's process name as `snapshot.window.process`, its name as `snapshot.window.app`
@@ -200,6 +206,7 @@ step's, such as a tab when the step is a field on it; the step is said in words)
 `checker_failed_none`, `..._low_confidence`, `..._not_confirmed`, `..._no_zoom`,
 `no_candidates`, `picker_unsure`, `container_unsure`, `unclear_position` (the target is a field
 reported on top of another field, so the pointer could land on the wrong one),
+`words_name_another` (the words name the control beside the picked one),
 `unmarked` / `no_candidates` + `_ground_confirmed`,
 `_ground_none`, `_ground_off_target`, `_ground_not_confirmed`,
 `window_<status>` (`cannot_see`), `no_picker`, `picker_<error code>`.
