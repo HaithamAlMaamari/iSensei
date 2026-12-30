@@ -124,13 +124,9 @@ _RISK_WORDS: dict[RiskKind, tuple[str, ...]] = {
         "شراء",
         "اشتر",
         "اشترِ",
-        # The same word is used for converting text, units or a file, so only with money or
-        # an account, or alone on a button.
-        "(?:تحويل(?:ات)?|حوّل) (?:(?:إلى|الى|من|بين) |ل)?(?:ال|ل)?"
-        "(?:أموال|اموال|مال|مبلغ|مبالغ|نقود|فلوس|رصيد|راتب|بنك|مصرف|حساب|مستفيد|محفظة)",
-        r"(?:تحويل|حوّل) [\d.,]+ (?:ألف )?(?:درهم|ريال|دولار|يورو|جنيه|دينار)",
-        r"تحويل(?:ات)?\s*$",
-        "(?:تحويل|حوّل) الآن",
+        # Also the word for converting text, units or a file: see `_CONVERTING`.
+        "تحويل",
+        "حوّل",
         "حوالة",
         "اشتراك",
         "اشترك",
@@ -152,9 +148,42 @@ _HARMLESS = re.compile(
     re.IGNORECASE,
 )
 
+# Arabic has one word for transferring money and for converting. It counts as a payment
+# unless it is surely converting: something that isn't money, or into a format, a unit or
+# the dark theme. Any word for money or an account keeps the warning.
+_UNITS = (
+    "(?:كيلو|سنتي|ملي)?متر|كيلو|كيلوغرام|كيلوجرام|[غج]رام|ميل|أميال|قدم|أقدام|بوصة|بوصات|إنش"
+    "|رطل|باوند|لتر|جالون|فهرنهايت|مئوية?|سيلسيوس|كلفن|درجات|راديان|واط|حصان|سعرات|جول|بار"
+    "|ساعات|دقائق|ثواني|(?:كيلو|ميغا|ميجا|غيغا|جيجا)بايت"
+)
+_CONVERTED = (
+    "نص|نصوص|جدول|جداول|ملف|ملفات|مستند|مستندات|صورة|صور|صفحة|شريحة|شرائح|قائمة|تنسيق|صيغة"
+    "|معادلة|خلية|خلايا|أرقام|أحرف|حروف|تاريخ|وحدة|وحدات|عملة|عملات|طول|أطوال|وزن|مساحة|حجم"
+    f"|سرعة|حرارة|درجة|زوايا|شاشة|{_UNITS}"
+)
+_CONVERTED_INTO = (
+    "نص|جدول|ملف|مستند|صورة|رابط|قائمة|قيم|أرقام|أحرف|حروف|تاريخ|نسبة"
+    "|PDF|Word|Excel|PowerPoint|CSV|JPE?G|PNG|DOCX?|XLSX?|ODT|ODS|HTML|MP[34]"
+    "|(?:ال)?(?:وضع|مظهر|سمة) (?:ال)?(?:داكن|ليلي|فاتح|نهاري)"
+    f"|{_UNITS}"
+)
+_CONVERTING = re.compile(
+    rf"(?:تحويل|حوّل) (?:هذه |هذا )?(?:ال)?(?:{_CONVERTED})\b"
+    rf"|(?:تحويل|حوّل) من (?:ال)?(?:{_UNITS})\b"
+    rf"|(?:تحويل|حوّل) (?:\S+ ){{0,4}}?(?:(?:إلى|الى) (?:ال)?|لل|ل)(?:{_CONVERTED_INTO})\b",
+    re.IGNORECASE,
+)
+_MONEY = re.compile(
+    r"\b(?:و|ب)?(?:ال|لل|ل)?"
+    "(?:أموال|اموال|مال|مبلغ|مبالغ|نقود|فلوس|رصيد|راتب|بنك|بنكي|بنكية|بنوك|مصرف|حساب|حسابات"
+    r"|حسابي|مستفيد|محفظة|درهم|ريال|دولار|يورو|جنيه|دينار)\b"
+)
+
 
 def risk_from_text(*texts: str) -> tuple[RiskKind, ...]:
     joined = _HARMLESS.sub("-", " ".join(texts))
+    if not _MONEY.search(joined):
+        joined = _CONVERTING.sub("-", joined)
     return tuple(k for k in RISK_KINDS if _RISK_RE[k].search(joined))
 
 
