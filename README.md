@@ -24,10 +24,13 @@ Asked on version 0.1.5 (24 December 2026), on saved screens, each question once:
 
 The bar is counted for Calc alone, and for the other four apps together: 351 questions per language, 97.4% right in English and 96.0% in Arabic, 3 and 4 wrong points. Both pass. That is about the same as in 0.1.2.
 
+On these saved screens, 0.1.6 asks the models the same questions as 0.1.5. Before the release, 11 questions from the 0.1.5 test were asked again with both models: 10 right, 1 not sure, 0 wrong. That checks that it works, it is not an accuracy figure.
+
 - "Under 2% wrong" is what we measured, not proof: with 3 and 4 wrong of 351, the true rate could be up to 2.5% in English and 2.9% in Arabic.
 - The screens were saved on 11 and 16 December, and the questions were used in earlier tests, and part of the answer key was corrected in December, before this test. Later changes in how iSensei reads screens are not in these figures.
 - Arabic questions were asked on Calc in English and in Arabic, on Writer in Arabic, and on the three Windows apps in English.
-- Four Arabic questions on one Calc window were left out, because its saved screen is faulty.
+- Four Arabic questions on one Calc window were left out, because its saved screen was faulty.
+- On four saved Arabic LibreOffice screens the numbered boxes were drawn 13 to 40 pixels beside their controls. Without them, Arabic is 95.3% right on Calc and 95.6% on the four apps, with the same number of wrong points.
 - Writer's table grid was tested apart: 6 of 6 right in each language.
 
 Step-by-step guides, company docs and recorded lessons have their own tests: see [Limits](#limits).
@@ -56,7 +59,7 @@ Full guide: [docs/installing.md](docs/installing.md).
 
 iSensei is Windows 10 and 11 only, takes typed questions only (it can read its answers aloud), and can't see apps running as administrator. A question costs about 4 US cents with the default models.
 
-Recorded lessons are a preview: asked on version 0.1.5, they pointed wrong 0 times in 270 cases, and pointed when they should 85 of 88 times in English and 84 of 94 in Arabic. A lesson recorded with the app in one language often says "not sure" on the other (6 of 14 here). Details: [docs/lessons.md](docs/lessons.md).
+Recorded lessons are a preview: asked on version 0.1.5, they pointed wrong 0 times in 270 cases, and pointed when they should 85 of 88 times in English and 84 of 94 in Arabic. In that test, a lesson recorded with the app in one language often said "not sure" on the other (6 of 14). 0.1.6 finds the step in a new way there. An English lesson in the Arabic app, in the middle of the task: tried on 3 cases with both models, 3 pointed right. Details: [docs/lessons.md](docs/lessons.md).
 
 Company docs answers are a preview. In the 0.1.5 test (98 questions, 5 apps) they were right 36 of 39 times in English and 23 of 26 in Arabic on questions that have a page, with 1 wrong answer in Arabic and none in English; all 33 questions without a fitting page got no docs answer. When a page's next control isn't on screen yet, iSensei answers as a best guess instead of from the page. Details: [docs/company-docs.md](docs/company-docs.md).
 

@@ -4,6 +4,10 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 
 ## [Unreleased]
 
+## [0.1.6] - 2026-12-31
+
+What was rough in daily use is repaired: the question box, setup, messages and guides. Company docs answers and guide steps wait less, and secrets are hidden more reliably. The accuracy test was not repeated for this version. Before the release, 11 questions from the 0.1.5 test were asked again with both models: 10 right, 1 not sure, 0 wrong. That checks that it works, it is not an accuracy figure.
+
 ### Added
 
 - **Open folder** under Company docs and Recorded lessons. It creates the docs folder the first time: iSensei showed its path, but the folder wasn't there. Both lists refresh when you come back to the window.
@@ -14,7 +18,7 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 - Guide steps come sooner: iSensei reads the window while it checks that the window is still, where it used to read it afterwards, and after typing it reads it during the pause it waits for anyway. If the window changes meanwhile, it is read again.
 - Text on the screen is recognised in English and Arabic at the same time instead of one after the other.
 - Answers from company docs come sooner, about 3 seconds in the middle when worked out from our saved test runs: when one page is a strong match, iSensei looks for its control on the screen while both models still pick the page. Both must still pick that page and agree on the control. If they pick another page, the early question is dropped, which costs about 1 to 4 cents.
-- When the two models don't agree at first, the closer look at both suggestions starts while Gemini thinks again. It counts only if Gemini stays with its suggestion.
+- When the two models don't agree at first, the closer look at both suggestions starts while Gemini thinks again. It counts only if Gemini stays with its suggestion. If not, the early look is wasted, which costs about 2 cents; worked out from our saved test runs, that happens in a bit under half of these cases.
 - Answers and guide steps wait less for the network: iSensei keeps its connections to Anthropic, Google and OpenAI open between questions, and opens them when the question box opens. It used to open new ones for every question, about 0.25 to 0.4 seconds each time on the computer we measured. No key, question or picture is sent before you ask.
 
 ### Fixed
@@ -32,7 +36,7 @@ All notable changes to iSensei. Versions follow [Semantic Versioning](https://se
 - Fewer false "Careful" lines: converting text or units, presentations, scanning, unsubscribing, and Send to Back or Bring Forward no longer count as paying, sending or deleting.
 - Arabic answers keep formulas, negative numbers and English names in the right order, stay right-to-left when they start with an English word, and always show 1, 2, 3. Lists and paths in the main window read in order too, and dropdowns no longer cut the dots off ي.
 - The bubble wraps long names and isn't cut at the edge of narrow screens. The question box opens centred on a screen with another scaling.
-- Guides: pressing **Ctrl+Shift+Enter** while iSensei is thinking no longer skips the step that comes next. When you minimize or close the app, or close a dialog with Enter, the guide says so; it used to leave the pointer on the desktop or tell you to scroll. The first step of some lessons is no longer read aloud twice.
+- Guides: pressing **Ctrl+Shift+Enter** while iSensei is thinking no longer skips the step that comes next. When you minimize or close the app, or close a dialog with Enter, the guide says so. If another app comes to the front then, it stops and says that. It used to leave the pointer on the desktop or tell you to scroll. The first step of some lessons is no longer read aloud twice.
 - Setup finishes when both models run on your computer, and says "You're ready" only after each has answered a test. **Local models only** with a cloud model still chosen now says so. Settings: "Saved." shows again, two keys can be saved one after the other, a changed model no longer keeps the old "Works.", a mistyped Azure region says so and no longer keeps you from turning the voice off, and an ElevenLabs key can be added from the Arabic interface.
 - Settings files saved by Notepad are read, and one in another encoding no longer stops iSensei from starting.
 
@@ -170,7 +174,8 @@ First release, for Windows 10 and 11.
 - Per-user installer (no administrator rights), in English and Arabic.
 - Accuracy on the LibreOffice Calc test set (213 questions per language): English 96.7% right and 0% wrong, Arabic 93.9% right and 0.5% wrong.
 
-[Unreleased]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.5...HEAD
+[Unreleased]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.6...HEAD
+[0.1.6]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.5...v0.1.6
 [0.1.5]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/HaithamAlMaamari/iSensei/compare/v0.1.2...v0.1.3
